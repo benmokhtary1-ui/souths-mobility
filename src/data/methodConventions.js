@@ -38,8 +38,8 @@ export const methodConventions = [
     label: { fr: "Millésimes", en: "Vintages" },
     value: { fr: "Datés, non alignés", en: "Dated, not aligned" },
     detail: {
-      fr: "Les séries ne partagent pas toutes la même année de référence. Chaque champ concerné porte son année d’observation (transferts de fonds, activité des migrants, ratifications). Aucune interpolation n’est pratiquée pour produire une homogénéité de façade.",
-      en: "Series do not all share a reference year. Each affected field carries its own observation year (remittances, migrant activity, ratifications). No interpolation is applied to manufacture surface-level homogeneity."
+      fr: "Les séries ne partagent pas toutes la même année de référence. Les transferts portent leur année d’observation. Chaque liste de traités indique sa date de publication ou de mise à jour.",
+      en: "Series do not all share a reference year. Remittances carry their observation year. Each treaty list has its own publication or revision date."
     }
   },
   {

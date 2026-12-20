@@ -34,8 +34,10 @@ le Zimbabwe au Sud.
 | `idp_disaster` | déplacés internes par catastrophe | IDMC, *GRID* 2026, fin 2025 | |
 | `refugees_hosted` | réfugiés accueillis | HCR, *Refugee Data Finder* 2024 | |
 | `normlex` | conventions OIT ratifiées, par catégorie | OIT, base NORMLEX | `total` inclut les conventions techniques |
-| `au_treaties` | six instruments de l'UA, ratifié ou non | listes officielles de statut de l'UA | base du score d'ancrage |
+| `au_treaties` | dépôt enregistré pour chacun des six instruments | `treatyLists.js`, sources et dates propres à chaque liste | base du score d'ancrage |
 | `history` | série `{ year, value }` | UN DESA | effectifs |
+
+Les dates ISO dans `records` sont les dates de dépôt. `signed` indique une signature sans dépôt enregistré et `null` l’absence de mention dans cette édition. La situation peut avoir évolué depuis. Le champ CSV historique `au_treaties_ratified` énumère les dépôts recensés.
 
 **Score d'ancrage.** Il n'est pas stocké : il se calcule en comptant les six
 booléens de `au_treaties`. C'est une mesure construite pour cette plateforme, pas

@@ -1,3 +1,17 @@
+import { treatyLists } from './data/treatyLists.js';
+
+function treatyStatus(key, iso2) {
+  const entry = treatyLists[key].records[iso2];
+  return entry === 'signed' ? 'signed_only' : entry ? 'deposited' : 'not_listed';
+}
+
+function treatyLabel(key, iso2, lang) {
+  const status = treatyStatus(key, iso2);
+  if (status === 'signed_only') return tr({fr:'Signature seule',en:'Signed only',ar:'توقيع فقط'},lang);
+  if (status === 'not_listed') return tr({fr:'Aucun acte indiqué',en:'No action listed',ar:'لا إجراء مسجّل'},lang);
+  return tr({fr:'Dépôt',en:'Deposit',ar:'إيداع'},lang)+' · '+treatyLists[key].records[iso2];
+}
+
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback, useId } from 'react';
 import { sectionIntro, thresholds, interval, scaleLabel } from './editorial.js';
 import { flushSync } from 'react-dom';
@@ -165,8 +179,8 @@ const PLAIN_TERMS = {
   },
   ancrage: {
     label: { fr: "score d’ancrage", en: 'anchoring score' },
-    fr: "Un compte simple, de 0 à 6 : combien des six grands textes de l’Union africaine un pays a-t-il officiellement ratifiés. C’est une mesure construite pour cette plateforme.",
-    en: 'A simple count from 0 to 6: how many of the African Union’s six major instruments a country has formally ratified. It is a measure built for this platform.',
+    fr: "Nombre de dépôts enregistrés pour les six instruments suivis. Ce décompte ne mesure pas leur application.",
+    en: 'Number of deposits recorded for the six instruments tracked. This count does not measure implementation.',
   },
   iiag: {
     label: { fr: 'IIAG', en: 'IIAG' },
@@ -2940,7 +2954,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
               ].map(t => (
                 <tr key={t.key}>
                   <th scope="row" className="k">{tr({ fr: t.fr, en: t.en }, lang)}</th>
-                  <td className="v" data-etat={display.au_treaties[t.key] ? 'oui' : 'non'}>{display.au_treaties[t.key] ? L('Ratifié', 'Ratified') : L('Non ratifié', 'Not ratified')}</td>
+                  <td className="v" data-etat={display.au_treaties[t.key] ? 'oui' : 'non'}>{treatyLabel(t.key, display.iso2, lang)} · {treatyLists[t.key].asOf}</td>
                 </tr>
               ))}
             </tbody></table>
@@ -3275,7 +3289,7 @@ const t = {
           badge: "Gouvernance & Cadres Stratégiques",
           title: "L’Afrique s’est dotée de ses propres instruments, souvent avant la norme mondiale.",
           highlight: "Reste ce que les États en font.",
-          desc: "Six instruments continentaux, {etats} États, un tableau de ratification. L’Acte constitutif les réunit tous ; le Protocole sur la libre circulation des personnes en réunit quatre.",
+          desc: "Six instruments continentaux et {etats} pays. La matrice compare les dépôts enregistrés par l’Union africaine.",
           plain: "Qui fixe les règles de circulation en Afrique — l’Union africaine, les blocs régionaux, ou chaque État ? Cette section montre les règles écrites, puis lesquelles s’appliquent réellement."
         },
         library: {
@@ -3289,7 +3303,7 @@ const t = {
           badge: "Travail & compétences",
           title: "La mobilité africaine est d’abord",
           highlight: "une mobilité de travail.",
-          desc: "Treize millions de travailleurs migrants, concentrés dans des secteurs à forte intensité de main-d’œuvre et largement informels. Ce volet croise les quatre éditions du rapport continental sur les statistiques de migration de travail avec l’état réel des ratifications de conventions de l’OIT — là où se jouent les droits effectivement opposables.",
+          desc: "La rubrique présente les statistiques de migration de travail en Afrique et les ratifications des instruments de l’OIT par pays.",
           plain: "La plupart des Africains qui partent le font pour travailler. Cette section montre dans quels métiers, dans quels pays, et avec quels droits."
         },
         forced: {
@@ -3601,7 +3615,7 @@ const t = {
           badge: "Governance & Strategic Frameworks",
           title: "Africa built its own instruments, often ahead of the global norm.",
           highlight: "What states do with them is another matter.",
-          desc: "Six continental instruments, {etats} states, one ratification table. The Constitutive Act binds every one of them; the Free Movement Protocol binds four.",
+          desc: "Six continental instruments and {etats} countries. The matrix compares deposits recorded by the African Union.",
           plain: "Who sets the rules of movement in Africa — the African Union, the regional blocs, or each state? This section shows the rules on paper, then which ones actually apply."
         },
         library: {
@@ -3615,7 +3629,7 @@ const t = {
           badge: "Labour & skills",
           title: "African mobility is first and foremost",
           highlight: "a mobility of labour.",
-          desc: "Thirteen million migrant workers, concentrated in labour-intensive and largely informal sectors. This section crosses the four editions of the continental report on labour migration statistics with the actual state of ILO convention ratifications — where enforceable rights are decided.",
+          desc: "Explore labour migration statistics in Africa and ratifications of ILO instruments by country.",
           plain: "Most Africans who leave do so in order to work. This section shows in which trades, in which countries, and with which rights."
         },
         forced: {
@@ -4844,8 +4858,8 @@ const COUCHES_ATLAS = [
     question:{fr:'Quelle est la part des femmes parmi les migrants ?',en:'What share of migrants are women?',ar:'ما نسبة النساء بين المهاجرين؟'} },
   { cle: 'ratifie', ind: () => CARTE_ANCRAGE, mene: 'governance', sousOnglet: 'au',
     question:{fr:'Combien de textes chaque pays a-t-il ratifiés ?',en:'How many instruments has each country ratified?',ar:'كم صكًا صادقت عليه كل دولة؟'},
-    plain: { fr: "Combien des six grands textes de l’Union africaine chaque pays a officiellement ratifiés. Six, c’est l’engagement complet ; zéro, aucun.",
-             en: 'How many of the African Union’s six major instruments each country has formally ratified. Six is full commitment; zero is none.' },
+    plain: { fr: "Nombre de dépôts enregistrés pour chaque pays parmi les six textes retenus.",
+             en: 'Number of deposits recorded for each country across the six selected instruments.' },
     hint: { fr: "Décompte établi sur les listes officielles de statut de l’Union africaine.", en: 'Counted from the African Union’s official status lists.' } },
   { cle: 'compte', ind: () => CARTE_RECENSEMENT, mene: 'data',
     question: { fr: 'Qui compte sa population ?', en: 'Who counts its people?', ar: 'مَن يُحصي سكانه؟' },
@@ -6008,7 +6022,7 @@ const indicatorThemes = [
 const ENTREES_ACCUEIL = [
   {cle:'effectif',quoi:{fr:'Comparez les effectifs résidents puis leur part dans la population de chaque pays.',en:'Compare resident migrant numbers with their share of each country’s population.'}},
   {cle:'argent',quoi:{fr:'Comparez les transferts personnels reçus en proportion du PIB, en vérifiant le millésime.',en:'Compare personal remittances received as a share of GDP and check the reference year.'}},
-  {cle:'ratifie',quoi:{fr:'Consultez les ratifications recensées pour six instruments de l’Union africaine.',en:'Review recorded ratifications for six African Union instruments.'}},
+  {cle:'ratifie',quoi:{fr:'Consultez les dépôts recensés pour six instruments de l’Union africaine.',en:'Review recorded deposits for six African Union instruments.'}},
 
 
 
@@ -7212,7 +7226,14 @@ const AnchoringMatrix = ({ lang }) => {
   const exportMatrix = () => {
     downloadCSV('african_mobility_ancrage_continental.csv', toCSV(rows.map(r => {
       const line = { pays: r.name, iso2: r.iso2 || '' };
-      ANCHOR_INSTRUMENTS.forEach(i => { line[i.key] = r.t[i.key] ? 1 : 0; });
+      ANCHOR_INSTRUMENTS.forEach(i => {
+        const list = treatyLists[i.key];
+        line[i.key] = r.t[i.key] ? 1 : 0;
+        line[i.key + '_deposit_date'] = r.t[i.key] ? list.records[r.iso2] : '';
+        line[i.key + '_status'] = treatyStatus(i.key, r.iso2);
+        line[i.key + '_list_date'] = list.asOf;
+        line[i.key + '_source'] = list.url;
+      });
       line.score_sur_6 = r.score;
       return line;
     })));
@@ -7226,15 +7247,15 @@ const AnchoringMatrix = ({ lang }) => {
             {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
           </span>
           <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L("L’engagement décroche dès qu’il devient contraignant",
-               'Anchoring: what states have actually ratified')}
+            {L("Quels traités les États ont-ils rejoints ?",
+               'Which treaties have states joined?')}
           </h3>
         </div>
   
         <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
           <Prose className="text-justify" lang={lang}>{L(
-              `Adhérer à l’Union est une chose, s’engager sur la mobilité des personnes en est une autre. En rangeant les six instruments continentaux du plus consensuel au plus contraignant, on obtient une courbe de décrochage : l’appartenance est unanime, la libre circulation ne l’est presque pas.\n\nLa descente n’est pourtant pas régulière, et l’irrégularité est instructive. Deux textes ouverts à la signature en 2018, à quelques semaines d’intervalle, ont connu des sorts opposés : la Zone de libre-échange, qui libère la circulation des marchandises, compte ${nInstr('zlecaf')} ratifications ; le Protocole sur la libre circulation des personnes en compte ${nInstr('free_movement')}. Ce n’est donc pas l’engagement continental qui se referme à mesure qu’il devient contraignant, c’est celui qui porte sur le mouvement des personnes.`,
-              `Joining the Union is one thing; committing on the mobility of persons is another. Ordering the six continental instruments from the most consensual to the most binding produces a curve of attrition: membership is unanimous, free movement almost non-existent.\n\nThe descent is not regular, however, and the irregularity is instructive. Two texts opened for signature in 2018, weeks apart, met opposite fates: the Continental Free Trade Area, which frees the movement of goods, has ${nInstr('zlecaf')} ratifications; the Protocol on Free Movement of Persons has ${nInstr('free_movement')}. What closes as commitment becomes binding is therefore not continental engagement in general, but the part of it that bears on the movement of people.`
+              `Deux textes adoptés en 2018 illustrent les différences de participation. Parmi les 54 pays étudiés, les listes de l’Union africaine recensent ${nInstr('zlecaf')} dépôts pour l’accord sur la ZLECAf et ${nInstr('free_movement')} pour le protocole sur la libre circulation des personnes. Les dates des listes diffèrent. Ces chiffres ne permettent pas à eux seuls de connaître les conditions de passage aux frontières.`,
+              `Two instruments adopted in 2018 illustrate differences in participation. Among the 54 countries covered, African Union lists record ${nInstr('zlecaf')} deposits for the AfCFTA Agreement and ${nInstr('free_movement')} for the Free Movement Protocol. The lists have different dates. These counts alone cannot establish how border crossings work in practice.`
             )}</Prose>
   
           {/* ------- La frise des ratifications -------
@@ -7248,7 +7269,7 @@ const AnchoringMatrix = ({ lang }) => {
               au-dessus du remplissage est le nombre d'États qui manquent. */}
           <div>
             <div className="flex items-baseline justify-between gap-4 mb-1">
-              <span className="surtitre">{L(`Ratifications, sur ${total} États`, `Ratifications, out of ${total} states`)}</span>
+              <span className="surtitre">{L(`Dépôts sur ${total} pays`, `Deposits across ${total} countries`)}</span>
               <span className="surtitre">{L('du plus consensuel au plus contraignant', 'most consensual to most binding')}</span>
             </div>
             <div className="frise">
@@ -7274,15 +7295,18 @@ const AnchoringMatrix = ({ lang }) => {
           {/* L’asymetrie de protection */}
           <div className="aparte aparte--contre">
             <p className="surtitre" style={{ color: 'var(--bad)' }}>
-              {L('Une asymétrie que personne ne compte', 'An asymmetry nobody counts')}
+              {L('Réfugiés et personnes déplacées internes', 'Refugees and internally displaced people')}
             </p>
             <Prose className="text-[13px] leading-relaxed text-justify" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
           "Les deux conventions couvrent des situations distinctes. La Convention de l’OUA de 1969 concerne les réfugiés. La Convention de Kampala traite des personnes déplacées à l’intérieur de leur propre pays. Le tableau compare la participation aux deux instruments.",
           "The 1969 OAU Convention concerns refugees. The Kampala Convention addresses displacement within a country. The table compares participation in the two instruments."
               )}</Prose>
             <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--ink-mute)' }}>
-              <span className="surtitre">{L('Concernés :', 'Concerned:')}</span>{' '}
+              <span className="surtitre">{L('Dépôt pour la seule Convention de 1969', 'Deposit for the 1969 Convention only')} ({asym.refOnly.length})</span>{' '}
               {asym.refOnly.map(r => r.name).join(', ')}.
+              <br /><span className="surtitre">{L('Dépôt pour la seule Convention de Kampala', 'Deposit for the Kampala Convention only')} ({asym.kampOnly.length})</span>{' '}
+              {asym.kampOnly.map(r => r.name).join(', ')}.
+              <br />{L('Dépôt pour les deux conventions', 'Deposits for both conventions')} · {asym.both}
             </p>
           </div>
   
@@ -7290,7 +7314,7 @@ const AnchoringMatrix = ({ lang }) => {
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
               <span className="surtitre">
-                {L('Matrice des ratifications — 54 pays × 6 instruments', 'Ratification matrix — 54 countries × 6 instruments')}
+                {L('Matrice des dépôts — 54 pays × 6 instruments', 'Deposit matrix — 54 countries × 6 instruments')}
               </span>
               <div className="flex items-center gap-2">
                 {/* Le cadre serre les deux tris ; l’export CSV est une action, pas une sélection. */}
@@ -7315,8 +7339,8 @@ const AnchoringMatrix = ({ lang }) => {
             <div className="overflow-x-auto border border-slate-200">
               <table className="w-full text-[12px]">
                 <caption className="table-titre">
-                  {L('Ratification des six instruments continentaux, pays par pays. Cliquez un en-tête pour trier.',
-                     'Ratification of the six continental instruments, country by country. Click a header to sort.')}
+                  {L('Dépôts pour les six instruments continentaux, pays par pays. Cliquez un en-tête pour trier.',
+                     'Deposits for the six continental instruments, country by country. Click a header to sort.')}
                 </caption>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -7348,7 +7372,7 @@ const AnchoringMatrix = ({ lang }) => {
                         <td key={i.key} className="px-2 py-1.5 text-center">
                           <span className="dot mx-auto"
                                 style={{ backgroundColor: r.t[i.key] ? 'var(--ok)' : 'var(--rule-strong)' }}
-                                title={`${tr(i.full, lang)} — ${r.t[i.key] ? L('ratifié', 'ratified') : L('non ratifié', 'not ratified')}`} />
+                          title={`${tr(i.full, lang)} — ${treatyLabel(i.key,r.iso2,lang)} · ${treatyLists[i.key].asOf}`} />
                         </td>
                       ))}
                       <td className="px-3 py-1.5 text-end font-bold tabular-nums"
@@ -7368,9 +7392,10 @@ const AnchoringMatrix = ({ lang }) => {
             {L('Provenance et réserve', 'Provenance and caveat')}
           </p>
           <Prose className="note-source text-justify" lang={lang}>{L(
-              "Matrice constituée par l’auteur d’après les listes de ratification de l’Union africaine. La colonne ZLECAf a été reprise en août 2026 sur la liste nominative de tralac et de l’UA : 48 États ont déposé leur instrument. Les six qui manquent sont l’Érythrée, non signataire ; le Bénin, la Libye, le Soudan et le Soudan du Sud, dont la ratification n’est pas approuvée ; et la Somalie, qui a approuvé sans déposer. Le Liberia et Madagascar, marqués non-ratifiants à tort, ont été corrigés.\n\nLa colonne Kampala a été reprise sur la liste de statut officielle de l’UA arrêtée au 8 juillet 2024, qui donne 33 ratifications et 33 dépôts. Sao Tomé-et-Principe, marqué non-ratifiant à tort, a été corrigé.\n\nLa matrice concorde avec les listes de l’UA, État par État.",
-              "Matrix compiled by the author from African Union ratification lists. The AfCFTA column was revised in August 2026 against the named list from tralac and the AU: 48 states have deposited their instrument. The six outstanding are Eritrea, not a signatory; Benin, Libya, Sudan and South Sudan, whose ratification is not approved; and Somalia, which approved without depositing. Liberia and Madagascar, wrongly marked as non-ratifiers, have been corrected.\n\nThe Kampala column was revised against the AU’s official status list as at 8 July 2024, which records 33 ratifications and 33 deposits. Sao Tome and Principe, wrongly marked as a non-ratifier, has been corrected.\n\nThe matrix matches the AU lists state by state."
+              "Chaque point coloré correspond à un dépôt enregistré par l’Union africaine pour l’un des 54 pays étudiés. Un point gris peut correspondre à une signature seule ou à une absence de mention dans la liste. Un dépôt ultérieur à la date de la liste peut manquer.",
+              "A coloured dot marks a deposit recorded by the African Union for one of the 54 countries covered. Grey indicates a signature alone or no entry in that edition. Later deposits may be missing."
             )}</Prose>
+            <Sources lang={lang} items={ANCHOR_INSTRUMENTS.map(i => ({label:tr(i.full,lang)+' · '+treatyLists[i.key].asOf,url:treatyLists[i.key].url}))} />
         </div>
       </section>
     </Chapitre>
@@ -8129,7 +8154,7 @@ const TabLabour = ({ text, lang, children }) => {
             quoi: { fr: 'des migrants en âge de travailler sont dans la population active', en: 'of working-age migrants are in the labour force' },
             source: { fr: 'sur 20,4 millions de migrants en âge de travailler', en: 'of 20.4 million working-age migrants' } },
           { valeur: `${ilo.complet.length}/${ilo.total}`,
-            quoi: { fr: 'États ont ratifié les onze conventions fondamentales de l’OIT', en: 'states have ratified all eleven fundamental ILO conventions' },
+            quoi: { fr: 'États ont ratifié les onze instruments fondamentaux de l’OIT', en: 'states have ratified all eleven fundamental ILO instruments' },
             source: { fr: 'OIT, base NORMLEX', en: 'ILO, NORMLEX database' } },
           { valeur: '19,1', unite: { fr: '%', en: '%' },
             quoi: { fr: 'de la population africaine couverte par une protection sociale', en: 'of the African population covered by social protection' },
@@ -8257,20 +8282,20 @@ const TabLabour = ({ text, lang, children }) => {
                 {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
               </span>
               <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-                {L("Les droits opposables : sept États sur cinquante-quatre ont le socle complet",
-                   'Enforceable rights: seven states out of fifty-four have the full floor')}
+                {L("Quels instruments de l’OIT les pays ont-ils ratifiés ?",
+                   'Which ILO instruments have countries ratified?')}
               </h3>
             </div>
   
             <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
               <Prose className="text-justify" lang={lang}>{L(
-                  "Onze conventions de l’OIT posent le socle des droits d’un travailleur migrant : liberté syndicale, négociation collective, abolition du travail forcé, âge minimum, pires formes de travail des enfants, égalité de rémunération, non-discrimination, sécurité et santé au travail. Ce sont elles qu’il faut compter, et non le nombre total de textes ratifiés par le pays d’accueil : un État peut avoir ratifié beaucoup de conventions sans avoir ratifié celles-là, auquel cas le travailleur migrant ne peut invoquer aucun de ces droits devant un juge national.",
-                  "Eleven ILO conventions set the floor of a migrant worker’s rights: freedom of association, collective bargaining, abolition of forced labour, minimum age, worst forms of child labour, equal remuneration, non-discrimination, occupational safety and health. These are the ones to count, not the total number of instruments the host country has ratified: a state may have ratified many conventions without ratifying these, in which case the migrant worker can invoke none of those rights before a national court."
+                "L’OIT distingue dix conventions fondamentales et le protocole de 2014 relatif à la convention sur le travail forcé. Ces instruments portent sur la liberté syndicale, la négociation collective, le travail forcé, le travail des enfants, la discrimination et la sécurité et la santé au travail. Pour connaître les recours ouverts à une personne migrante, il faut aussi examiner le droit national et les procédures accessibles.",
+                "The ILO identifies ten fundamental conventions and the 2014 Protocol to the Forced Labour Convention. They address freedom of association, collective bargaining, forced labour, child labour, discrimination and occupational safety and health. The remedies available to a migrant worker also depend on domestic law and access to procedures."
                 )}</Prose>
   
               <div>
                 <p className="surtitre">
-                  {L('Combien des 11 conventions fondamentales, et combien de pays', 'How many of the 11 fundamental conventions, and how many countries')}
+                  {L('Combien des 11 instruments fondamentaux, et combien de pays', 'How many of the 11 fundamental instruments, and how many countries')}
                 </p>
                 <div className="space-y-2">
                   {ilo.buckets.map((b, i) => (
@@ -8308,8 +8333,8 @@ const TabLabour = ({ text, lang, children }) => {
               <div className="overflow-x-auto border border-slate-200">
                 <table className="w-full text-[12px]">
                   <caption className="table-titre">
-                    {L("Conventions de l’OIT ratifiées par pays, réparties entre conventions fondamentales, de gouvernance et techniques.",
-                       "ILO conventions ratified by country, split between fundamental, governance and technical conventions.")}
+                    {L("Ratifications des instruments de l’OIT par pays et par catégorie.",
+                       "Ratifications of ILO instruments by country and category.")}
                   </caption>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -8343,9 +8368,9 @@ const TabLabour = ({ text, lang, children }) => {
                 label: L('OIT — base NORMLEX (ratifications par pays)',
                          'ILO — NORMLEX database (ratifications by country)'),
                 url: 'https://normlex.ilo.org/',
-              }]}
-                note={L("Compilation integree a la base pays de la plateforme ; chaque fiche pays renvoie a la page NORMLEX de l’Etat concerne.",
-                        'Compiled into the platform country base; each country profile links to that state’s NORMLEX page.')} />
+              }, {label: L('OIT · Guide NORMLEX', 'ILO · NORMLEX user guide'),url:'https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A71%3A0%3A%3ANO%3A%3A%3A'}]}
+                note={L("Le tableau reprend les données de 2025. Les profils nationaux NORMLEX peuvent inclure des ratifications plus récentes.",
+                        'The table uses 2025 data. NORMLEX country profiles may include more recent ratifications.')} />
             </div>
           </section>
         </Chapitre>
@@ -8354,8 +8379,8 @@ const TabLabour = ({ text, lang, children }) => {
       {/* La jeunesse, que la 4e edition chiffre pour la premiere fois. */}
       <Reveal delay={45} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Six millions de jeunes, et un déséquilibre qui ne bouge pas',
-             'Six million young workers, and an imbalance that does not move')}
+            {L('Âge et participation au marché du travail en 2022',
+               'Age and labour force participation in 2022')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger mb-6">
           {[
@@ -8364,7 +8389,7 @@ const TabLabour = ({ text, lang, children }) => {
             { v: '20,4 M', l: L('Migrants en âge de travailler', 'Migrants of working age'),
               s: L('sur 26 millions de migrants internationaux', 'out of 26 million international migrants') },
             { v: '64 %', l: L('Part effectivement dans la population active', 'Share actually in the labour force'),
-              s: L('le reste étudie, élève, ou n’est pas compté', 'the rest study, raise children, or go uncounted') },
+                s: L('parmi les migrants en âge de travailler', 'among working-age migrants') },
           ].map((k, i) => (
             <div key={i} className="border border-slate-200 p-5 lift">
               <span className="num block font-serif font-bold text-slate-900 text-2xl">{k.v}</span>
@@ -9884,22 +9909,22 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                  en: 'Signing, ratifying, depositing: what actually binds a state',
                  ar: 'التوقيع والتصديق والإيداع: ما يُلزم الدولة فعلاً' }}
         chapeau={{
-          fr: "Cette section compte des ratifications. Le mot recouvre quatre actes distincts, et seul le dernier lie juridiquement — c’est pourquoi les totaux affichés ici sont parfois inférieurs à ceux qu’on lit ailleurs.",
-          en: 'This section counts ratifications. The word covers four distinct acts, and only the last one binds — which is why the totals shown here are sometimes lower than those read elsewhere.'
+          fr: "La matrice compte les dépôts enregistrés par l’Union africaine. Pour savoir si un traité lie un État à une date donnée, il faut aussi vérifier ses clauses d’entrée en vigueur.",
+          en: "The matrix counts deposits recorded by the African Union. Determining whether a treaty binds a state on a given date also requires checking its entry into force provisions."
         }}
         notions={[
           { mot: { fr: 'Signature', en: 'Signature' },
-            sens: { fr: "L’État marque son accord sur le texte. Elle l’oblige à ne rien entreprendre qui aille contre l’objet du traité, et rien de plus.",
-                    en: 'The state marks its agreement with the text. It obliges the state to do nothing that defeats the treaty’s object, and no more.' } },
+            sens: { fr: "Pour un traité soumis à ratification, l’État signataire doit en principe préserver son objet et son but tant qu’il n’a pas clairement renoncé à devenir partie.",
+                    en: 'When ratification is required, a signatory generally must refrain from defeating the treaty’s object and purpose until it makes clear that it will not become a party.' } },
           { mot: { fr: 'Ratification', en: 'Ratification' },
-            sens: { fr: "L’organe interne compétent, le plus souvent le parlement, approuve le texte. L’acte reste national tant qu’il n’est pas notifié.",
-                    en: 'The competent domestic organ, usually parliament, approves the text. The act remains national until it is notified.' } },
+            sens: { fr: "Acte international par lequel l’État exprime son consentement à être lié. L’approbation parlementaire éventuellement requise relève du droit interne.",
+                    en: 'The international act by which a state expresses consent to be bound. Any required parliamentary approval is a domestic step.' } },
           { mot: { fr: "Dépôt de l’instrument", en: 'Deposit of the instrument' },
-            sens: { fr: "La notification à la Commission de l’Union africaine. C’est ce dépôt qui lie l’État, et c’est lui que cette plateforme compte.",
-                    en: 'Notification to the African Union Commission. This deposit is what binds the state, and it is what this platform counts.' } },
+            sens: { fr: "L’État remet son instrument de ratification ou d’adhésion au dépositaire. La date enregistrée sert de référence dans les fiches pays.",
+                    en: 'The state lodges its instrument of ratification or accession with the depositary. Country profiles use the recorded date.' } },
           { mot: { fr: 'Entrée en vigueur', en: 'Entry into force' },
-            sens: { fr: "Le texte devient obligatoire quand un nombre-seuil d’États ont déposé. Pour les protocoles de l’UA, ce seuil est de quinze.",
-                    en: 'The text becomes binding once a threshold number of states have deposited. For AU protocols that threshold is fifteen.' } },
+            sens: { fr: "Chaque traité fixe ses conditions et ses délais. Pour un État qui le rejoint plus tard, la date applicable peut différer de celle de l’entrée en vigueur générale.",
+                    en: 'Conditions and time limits vary by treaty. A state joining later may be bound from a different date.' } },
         ]}
         colonnes={[
           { fr: 'Famille de norme', en: 'Family of norm' },
@@ -9908,10 +9933,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         ]}
         lignes={[
           { source: { fr: 'Traité continental', en: 'Continental treaty' },
-            mesure: { fr: "Les États qui ont déposé leur instrument auprès de l’Union africaine.", en: 'States that have deposited their instrument with the African Union.' },
-            angle: { fr: "Demeure sans effet sur ceux qui ne l’ont pas fait, même signataires.", en: 'Has no effect on those that have not, signatories included.' } },
+            mesure: { fr: "Les États pour lesquels le traité est en vigueur.", en: 'States for which the treaty is in force.' },
+            angle: { fr: "Des obligations limitées peuvent précéder l’entrée en vigueur.", en: 'Limited obligations may arise before entry into force.' } },
           { source: { fr: 'Protocole de CER', en: 'REC protocol' },
-            mesure: { fr: "Les membres de la communauté économique régionale concernée.", en: 'Members of the regional economic community concerned.' },
+            mesure: { fr: "Les États liés selon les règles de la communauté et du protocole.", en: 'States bound under the rules of the community and the protocol.' },
             angle: { fr: "S’arrête aux frontières de la région, et les appartenances se chevauchent.", en: 'Stops at the region’s borders, and memberships overlap.' } },
           { source: { fr: "Cadre d’orientation", en: 'Policy framework' },
             mesure: { fr: "Oriente les politiques nationales — MPFA, Agenda 2063.", en: 'Steers national policy — MPFA, Agenda 2063.' },
@@ -9921,8 +9946,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
             angle: { fr: "Adopté sans force obligatoire, et lu différemment d’un continent à l’autre.", en: 'Adopted without binding force, and read differently from one continent to the next.' } },
         ]}
         pied={{
-          fr: "Un État peut donc avoir signé sans ratifier, ratifié sans déposer, ou déposé sans appliquer. Les colonnes de la matrice distinguent ces situations plutôt que de les additionner.",
-          en: 'A state may therefore have signed without ratifying, ratified without depositing, or deposited without applying. The matrix columns separate these situations rather than adding them up.'
+          fr: "Référence juridique · Convention de Vienne sur le droit des traités (1969), articles 11 à 18 et 24. Pour chaque instrument, consulter aussi les clauses finales.",
+          en: 'Legal reference · Vienna Convention on the Law of Treaties (1969), Articles 11–18 and 24. See also the final clauses of each instrument.'
         }}
       />
 
@@ -10447,8 +10472,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 kicker={tr({ fr: "Géographie de l’engagement", en: 'Geography of commitment' }, lang)}
             titre={tr({ fr: "Combien de traités chaque État a-t-il ratifiés ?", en: "How many treaties has each state ratified?", ar: "كم معاهدة صادقت عليها كل دولة؟" }, lang)}
                 plain={{
-              fr: "La carte porte sur six instruments de l’Union africaine. Plus la teinte est foncée, plus le nombre de ratifications est élevé.",
-              en: "The map covers six African Union instruments. Darker shades indicate more ratifications.", ar: "تشمل الخريطة ستة صكوك للاتحاد الأفريقي. يشير اللون الأغمق إلى عدد أكبر من التصديقات.",
+              fr: "La carte porte sur six instruments de l’Union africaine. Plus la teinte est foncée, plus le nombre de dépôts enregistrés est élevé.",
+              en: "The map covers six African Union instruments. Darker shades indicate more deposits.", ar: "تشمل الخريطة ستة صكوك للاتحاد الأفريقي. يشير اللون الأغمق إلى عدد أكبر من الإيداعات.",
                 }}
                 sources={[{ label: tr({ fr: "Union africaine — listes officielles de statut des traités", en: 'African Union — official treaty status lists' }, lang),
                             url: 'https://au.int/en/treaties' }]}
@@ -13632,7 +13657,7 @@ export default function App() {
         ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026'],
         ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026'],
         ['Visa openness (/100)',display.avoi,2026,'AfDB / AUC, AVOI 2026, Annex 2'],
-        ...Object.entries(display.au_treaties || {}).map(([k,v]) => ['Treaty: '+k,v,null,'AU status lists · snapshot, not year of ratification']),
+        ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url]),
       ] : []),
 
     ];
@@ -14266,7 +14291,7 @@ export default function App() {
                       <p className="ratif-compte">
                         <span className="ratif-n">{n}</span>
                         <span className="ratif-sur"> / {INSTRUMENTS.length}</span>
-                        <span className="ratif-dit">{tr({ fr: 'textes ratifiés et déposés', en: 'instruments ratified and deposited' }, lang)}</span>
+                          <span className="ratif-dit">{tr({ fr: 'dépôts enregistrés', en: 'recorded deposits', ar:'إيداعات مسجلة' }, lang)}</span>
                       </p>
                       <details className="hub-disclosure"><summary>{tr({fr:'Voir les instruments',en:'View instruments',ar:'عرض الصكوك'},lang)}<ChevronDown size={18} aria-hidden="true" /></summary>
                       <ul className="ratif-liste">
@@ -14275,16 +14300,16 @@ export default function App() {
                           return (
                             <li key={t.key} className="ratif-ligne" data-ratifie={ratified ? 'oui' : 'non'}>
                               <span className="ratif-marque" aria-hidden="true">{ratified ? <Check className="w-3.5 h-3.5" /> : null}</span>
-                              <span className="ratif-nom">{tr({ fr: t.fr, en: t.en }, lang)}</span>
+                                <span className="ratif-nom"><a href={treatyLists[t.key].url} target="_blank" rel="noopener noreferrer">{tr({fr:t.fr,en:t.en},lang)} ↗</a><small style={{display:'block'}}>{tr({fr:'Liste de l’UA du',en:'AU list dated',ar:'قائمة الاتحاد الأفريقي بتاريخ'},lang)} {treatyLists[t.key].asOf}</small></span>
                               <span className="ratif-etat">
-                                {ratified ? tr({ fr: 'Ratifié', en: 'Ratified' }, lang) : tr({ fr: 'Non ratifié', en: 'Not ratified' }, lang)}
+                                  {treatyLabel(t.key,display.iso2,lang)}
                               </span>
                             </li>
                           );
                         })}
                       </ul>
                       </details>
-                      <Sources lang={lang} items={[{label:tr({fr:'UA (2025) · État des ratifications',en:'AU (2025) · Treaty status'},lang),url:'https://au.int/en/treaties'}]} />
+                      <p className="fiche-note">{tr({fr:'Chaque lien ouvre la liste officielle. Un dépôt plus récent peut ne pas y figurer.',en:'Each link opens the official list. Later deposits may be missing.',ar:'يفتح كل رابط القائمة الرسمية وقد لا تشمل الإيداعات اللاحقة.'},lang)}</p>
                     </div>
                   );
                 })()}
@@ -14352,7 +14377,7 @@ export default function App() {
                         d’eux. */}
                     <dl className="fiche-releve">
                       <div className="fiche-releve-ligne">
-                        <dt>{tr({ fr: 'Conventions fondamentales', en: 'Fundamental conventions' }, lang)}</dt>
+                        <dt>{tr({ fr: 'Instruments fondamentaux', en: 'Fundamental instruments' }, lang)}</dt>
                         <dd>{display.normlex.fundamental} <span className="fiche-releve-sur">/ 11</span></dd>
                       </div>
                       <div className="fiche-releve-ligne">

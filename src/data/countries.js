@@ -1,3 +1,4 @@
+import { recordedDeposits } from './treatyLists.js';
 import { visa2026 } from './visa2026.js';
 import { genericDesc } from './genericDesc.js';
 import { unhcrByCountry } from '../unhcrData.js';
@@ -27,7 +28,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "273954" }, { "year": 2024, "value": "259458" } ], "remittances": 0.67, "labour_participation": "40.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.6", 
       "idp_conflict": 0, "idp_disaster": 10, "refugees_hosted": 0, "avoi_2024": 11, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 48, "total": 60, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103006"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("dz"),
       ...genericDesc 
     },
     { 
@@ -35,7 +36,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "144713" }, { "year": 2024, "value": "1139820" } ], "remittances": 11.37, "labour_participation": "59.9", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.1", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 834200, "avoi_2024": 11, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 54, "total": 65, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103254"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("eg"),
       ...genericDesc,
       "origDest": { "fr": "L’Égypte est structurellement un pays d’émigration de travail vers le Golfe. L’Arabie saoudite héberge à elle seule environ 1,5 million d’Égyptiens. Les pays du Golfe fournissent plus de 40 % des 19,5 milliards de dollars de transferts reçus par le pays en 2023 (Banque mondiale).", "en": "Egypt is structurally a labour-emigration country toward the Gulf: Saudi Arabia alone hosts around 1.5 million Egyptians. Gulf countries provide over 40% of the $19.5 billion in remittances the country received in 2023 (World Bank)." },
       "impact": { "fr": "L’Égypte reçoit 31 % du total des transferts de fonds captés par l’ensemble du continent africain (Rapport UA 2021).", "en": "Egypt receives 31% of total diaspora remittances captured by the entire African continent (AU Report 2021)." }
@@ -45,7 +46,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "457075" }, { "year": 2024, "value": "897751" } ], "remittances": null, "labour_participation": "61.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "12.8", 
       "idp_conflict": 85000, "idp_disaster": 21000, "refugees_hosted": 551700, "avoi_2024": 4, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 19, "total": 29, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102919"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": false, "kampala": false, "free_movement": false, "zlecaf": false },
+      "au_treaties": recordedDeposits("ly"),
       ...genericDesc 
     },
     { 
@@ -53,7 +54,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "54895" }, { "year": 2024, "value": "111069" } ], "remittances": 7.49, "labour_participation": "46.3", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "0.3", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 15, 
       "normlex": {"fundamental": 8, "governance": 4, "technical": 53, "total": 65, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102993"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": false, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ma"),
       ...genericDesc,
       "origDest": { "fr": "Environ 72 % de la diaspora marocaine réside dans trois pays européens : la France (env. 1,1 million de personnes), l’Espagne (env. 770 000) et l’Italie (env. 490 000) — un corridor historique remontant aux migrations de travail des années 1960-1970.", "en": "About 72% of the Moroccan diaspora lives in three European countries: France (approx. 1.1 million people), Spain (approx. 770,000), and Italy (approx. 490,000) — a historic corridor dating back to the labour migrations of the 1960s-1970s." }
     },
@@ -62,7 +63,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "37984" }, { "year": 2024, "value": "63201" } ], "remittances": 6.34, "labour_participation": "52.4", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.5", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 40, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 53, "total": 65, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102980"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("tn"),
       ...genericDesc 
     },
     { 
@@ -70,7 +71,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "111650" }, { "year": 2024, "value": "195937" } ], "remittances": 0.87, "labour_participation": "68.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.0", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 83, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 34, "total": 46, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103031"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("mr"),
       ...genericDesc 
     }
   ],
@@ -80,7 +81,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "76751" }, { "year": 2024, "value": "418202" } ], "remittances": 1.72, "labour_participation": "64.4", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "3.0", 
       "idp_conflict": 26000, "idp_disaster": 1100, "refugees_hosted": 0, "avoi_2024": 100, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 22, "total": 32, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103009"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": false },
+      "au_treaties": recordedDeposits("bj"),
       ...genericDesc 
     },
     { 
@@ -88,7 +89,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "349652" }, { "year": 2024, "value": "739820" } ], "remittances": 2.57, "labour_participation": "64.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.2", 
       "idp_conflict": 2063000, "idp_disaster": 210, "refugees_hosted": 0, "avoi_2024": 32, 
       "normlex": {"fundamental": 9, "governance": 4, "technical": 31, "total": 44, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103058"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("bf"),
       ...genericDesc 
     },
     { 
@@ -96,7 +97,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "8931" }, { "year": 2024, "value": "16515" } ], "remittances": 11.67, "labour_participation": "72.2", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "3.0", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 86, 
       "normlex": {"fundamental": 9, "governance": 2, "technical": 5, "total": 16, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102978"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("cv"),
       ...genericDesc 
     },
     { 
@@ -104,7 +105,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "1822374" }, { "year": 2024, "value": "2880839" } ], "remittances": 2.03, "labour_participation": "74.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "9.0", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 42, 
       "normlex": {"fundamental": 11, "governance": 4, "technical": 33, "total": 48, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103023"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ci"),
       ...genericDesc 
     },
     { 
@@ -112,7 +113,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "118123" }, { "year": 2024, "value": "236137" } ], "remittances": 22.0, "labour_participation": "72.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "8.6", 
       "idp_conflict": 0, "idp_disaster": 250, "refugees_hosted": 0, "avoi_2024": 100, 
       "normlex": {"fundamental": 8, "governance": 0, "technical": 11, "total": 19, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103004"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("gm"),
       ...genericDesc 
     },
     { 
@@ -120,7 +121,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "164851" }, { "year": 2024, "value": "532286" } ], "remittances": 2.12, "labour_participation": "64.4", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.6", 
       "idp_conflict": 3900, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 87, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 42, "total": 52, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103271"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("gh"),
       ...genericDesc 
     },
     { 
@@ -128,7 +129,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "403621" }, { "year": 2024, "value": "117416" } ], "remittances": 2.46, "labour_participation": "44.0", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.8", 
       "idp_conflict": 0, "idp_disaster": 130, "refugees_hosted": 0, "avoi_2024": 38, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 50, "total": 62, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103001"},
-      "au_treaties": { "constitutive": true, "abuja": false, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("gn"),
       ...genericDesc 
     },
     { 
@@ -136,7 +137,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "15368" }, { "year": 2024, "value": "15064" } ], "remittances": 9.88, "labour_participation": "61.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.7", 
       "idp_conflict": 0, "idp_disaster": 700, "refugees_hosted": 0, "avoi_2024": 85, 
       "normlex": {"fundamental": 8, "governance": 1, "technical": 25, "total": 34, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103328"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("gw"),
       ...genericDesc 
     },
     { 
@@ -144,7 +145,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "94964" }, { "year": 2024, "value": "72423" } ], "remittances": 21.28, "labour_participation": "60.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.3", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 26, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 17, "total": 27, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102941"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("lr"),
       ...genericDesc 
     },
     { 
@@ -152,7 +153,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "160736" }, { "year": 2024, "value": "545323" } ], "remittances": 3.99, "labour_participation": "76.0", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.3", 
       "idp_conflict": 409000, "idp_disaster": 5900, "refugees_hosted": 0, "avoi_2024": 39, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 23, "total": 36, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102987"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": true, "zlecaf": true },
+      "au_treaties": recordedDeposits("ml"),
       ...genericDesc 
     },
     { 
@@ -160,7 +161,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "115464" }, { "year": 2024, "value": "449236" } ], "remittances": 3.3, "labour_participation": "50.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.7", 
       "idp_conflict": 392000, "idp_disaster": 25000, "refugees_hosted": 0, "avoi_2024": 34, 
       "normlex": {"fundamental": 11, "governance": 3, "technical": 29, "total": 43, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103028"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": true, "zlecaf": true },
+      "au_treaties": recordedDeposits("ne"),
       ...genericDesc 
     },
     { 
@@ -168,7 +169,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "456621" }, { "year": 2024, "value": "1403281" } ], "remittances": 7.84, "labour_participation": "84.7", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "0.6", 
       "idp_conflict": 3496000, "idp_disaster": 170000, "refugees_hosted": 0, "avoi_2024": 86, 
       "normlex": {"fundamental": 10, "governance": 2, "technical": 32, "total": 44, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103259"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ng"),
       ...genericDesc,
       "origDest": { "fr": "Malgré une diaspora nombreuse au Royaume-Uni et aux États-Unis, les premières destinations réelles des Nigérians sont des pays voisins. Le Cameroun et le Niger accueillent à eux deux plus de 320 000 Nigérians — davantage que le Royaume-Uni (OIM, Rapport sur les migrations dans le monde 2024).", "en": "Despite a large diaspora in the UK and US, Nigerians' top real destinations are neighboring countries: Cameroon and Niger together host over 320,000 Nigerians, more than the UK (IOM, World Migration Report 2024)." },
       "impact": { "fr": "Le Nigéria perçoit 28 % de l’ensemble des envois de fonds diasporiques du continent (Rapport UA 2021). De plus, c’est le seul pays échantillonné où les femmes sont majoritaires parmi les travailleurs migrants occupés (52,8 %).", "en": "Nigeria receives 28% of all continental diaspora remittances (AU Report 2021). Furthermore, it is the only sampled country where women represent the majority of employed migrant workers (52.8%)." }
@@ -178,7 +179,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "270410" }, { "year": 2024, "value": "281867" } ], "remittances": 10.64, "labour_participation": "55.7", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "1.6", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 79, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 31, "total": 44, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103046"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("sn"),
       ...genericDesc 
     },
     { 
@@ -186,7 +187,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "222148" }, { "year": 2024, "value": "49997" } ], "remittances": 4.6, "labour_participation": "68.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.6", 
       "idp_conflict": 0, "idp_disaster": 4500, "refugees_hosted": 0, "avoi_2024": 81, 
       "normlex": {"fundamental": 11, "governance": 2, "technical": 33, "total": 46, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103212"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("sl"),
       ...genericDesc 
     },
     { 
@@ -194,7 +195,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "84844" }, { "year": 2024, "value": "281994" } ], "remittances": 8.69, "labour_participation": "59.0", "remittances_year": 2020, "labour_participation_year": 2022, "evolution": "3.1", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 28, 
       "normlex": {"fundamental": 9, "governance": 4, "technical": 15, "total": 28, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103134"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("tg"),
       ...genericDesc 
     }
   ],
@@ -204,7 +205,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "265967" }, { "year": 2024, "value": "642948" } ], "remittances": 1.29, "labour_participation": "84.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.2", 
       "idp_conflict": 954000, "idp_disaster": 50000, "refugees_hosted": 0, "avoi_2024": 11, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 39, "total": 51, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102973"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("cm"),
       ...genericDesc 
     },
     { 
@@ -212,7 +213,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "67234" }, { "year": 2024, "value": "94556" } ], "remittances": null, "labour_participation": "77.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "1.8", 
       "idp_conflict": 427000, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 25, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 35, "total": 47, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103002"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("cf"),
       ...genericDesc 
     },
     { 
@@ -220,7 +221,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "74342" }, { "year": 2024, "value": "1269673" } ], "remittances": null, "labour_participation": "60.5", "remittances_year": null, "labour_participation_year": 2022, "evolution": "6.3", 
       "idp_conflict": 593000, "idp_disaster": 48000, "refugees_hosted": 1500000, "avoi_2024": 28, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 17, "total": 28, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103022"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("td"),
       ...genericDesc 
     },
     { 
@@ -228,7 +229,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "129391" }, { "year": 2024, "value": "385589" } ], "remittances": 0.3, "labour_participation": "60.6", "remittances_year": 2021, "labour_participation_year": 2022, "evolution": "6.1", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 22, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 23, "total": 35, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103014"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("cg"),
       ...genericDesc 
     },
     { 
@@ -236,7 +237,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "754194" }, { "year": 2024, "value": "1085090" } ], "remittances": 3.65, "labour_participation": "62.3", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.0", 
       "idp_conflict": 4276000, "idp_disaster": 630000, "refugees_hosted": 0, "avoi_2024": 12, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 27, "total": 37, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102981"},
-      "au_treaties": { "constitutive": true, "abuja": false, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("cd"),
       ...genericDesc,
       "origDest": { "fr": "Plus de 1,2 million de Congolais réfugiés sont hébergés en Afrique, près de la moitié en Ouganda seul (env. 560 000-575 000 personnes), avec le Burundi, la Tanzanie, le Rwanda et la Zambie comme autres pays d’accueil majeurs (HCR, 2025).", "en": "Over 1.2 million Congolese refugees are hosted across Africa, nearly half in Uganda alone (approx. 560,000-575,000 people), with Burundi, Tanzania, Rwanda, and Zambia as other major host countries (UNHCR, 2025)." }
     },
@@ -245,7 +246,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "2740" }, { "year": 2024, "value": "248930" } ], "remittances": null, "labour_participation": "78.0", "remittances_year": null, "labour_participation_year": 2022, "evolution": "13.2", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 4, 
       "normlex": {"fundamental": 8, "governance": 0, "technical": 6, "total": 14, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103102"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("gq"),
       ...genericDesc 
     },
     { 
@@ -253,7 +254,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "128188" }, { "year": 2024, "value": "449746" } ], "remittances": 0.13, "labour_participation": "64.7", "remittances_year": 2015, "labour_participation_year": 2022, "evolution": "17.7", 
       "idp_conflict": 0, "idp_disaster": 1500, "refugees_hosted": 0, "avoi_2024": 17, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 30, "total": 42, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103008"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ga"),
       ...genericDesc 
     },
     { 
@@ -261,7 +262,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "5582" }, { "year": 2024, "value": "1955" } ], "remittances": 9.71, "labour_participation": "51.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.8", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 15, 
       "normlex": {"fundamental": 10, "governance": 2, "technical": 13, "total": 25, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103126"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": false, "kampala": true, "free_movement": true, "zlecaf": true },
+      "au_treaties": recordedDeposits("st"),
       ...genericDesc 
     },
     { 
@@ -269,7 +270,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "333110" }, { "year": 2024, "value": "387101" } ], "remittances": 8.12, "labour_participation": "69.7", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "2.6", 
       "idp_conflict": 6800, "idp_disaster": 82000, "refugees_hosted": 0, "avoi_2024": 82, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 21, "total": 31, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102988"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("bi"),
       ...genericDesc 
     },
   ],
@@ -279,7 +280,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "160024" }, { "year": 2024, "value": "513316" } ], "remittances": 3.42, "labour_participation": "63.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.6", 
       "idp_conflict": 0, "idp_disaster": 81, "refugees_hosted": 0, "avoi_2024": 100, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 22, "total": 35, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103153"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": true, "zlecaf": true },
+      "au_treaties": recordedDeposits("rw"),
       ...genericDesc 
     },
     { 
@@ -287,7 +288,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "14079" }, { "year": 2024, "value": "12449" } ], "remittances": 20.84, "labour_participation": "36.7", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "1.4", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 80, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 26, "total": 38, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103322"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("km"),
       ...genericDesc 
     },
     { 
@@ -295,7 +296,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "122221" }, { "year": 2024, "value": "125996" } ], "remittances": 1.35, "labour_participation": "44.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "10.8", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 80, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 58, "total": 70, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102996"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": false, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("dj"),
       ...genericDesc 
     },
     { 
@@ -303,7 +304,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "11848" }, { "year": 2024, "value": "12512" } ], "remittances": null, "labour_participation": "80.6", "remittances_year": null, "labour_participation_year": 2022, "evolution": "0.3", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 7, 
       "normlex": {"fundamental": 8, "governance": 0, "technical": 0, "total": 8, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103290"},
-      "au_treaties": { "constitutive": true, "abuja": false, "refugees_1969": false, "kampala": false, "free_movement": false, "zlecaf": false },
+      "au_treaties": recordedDeposits("er"),
       ...genericDesc 
     },
     { 
@@ -311,7 +312,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "875325" }, { "year": 2024, "value": "1168455" } ], "remittances": 4.77, "labour_participation": "65.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.9", 
       "idp_conflict": 2378000, "idp_disaster": 757000, "refugees_hosted": 521400, "avoi_2024": 73, 
       "normlex": {"fundamental": 9, "governance": 1, "technical": 13, "total": 23, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102950"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("et"),
       ...genericDesc 
     },
     { 
@@ -319,7 +320,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "298089" }, { "year": 2024, "value": "992536" } ], "remittances": 4.15, "labour_participation": "64.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.8", 
       "idp_conflict": 10000, "idp_disaster": 3800, "refugees_hosted": 0, "avoi_2024": 11, 
       "normlex": {"fundamental": 7, "governance": 3, "technical": 42, "total": 52, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103315"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ke"),
       ...genericDesc 
     },
     { 
@@ -327,7 +328,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "23917" }, { "year": 2024, "value": "38625" } ], "remittances": 2.31, "labour_participation": "71.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.1", 
       "idp_conflict": 0, "idp_disaster": 70000, "refugees_hosted": 0, "avoi_2024": 79, 
       "normlex": {"fundamental": 11, "governance": 4, "technical": 38, "total": 53, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102956"},
-      "au_treaties": { "constitutive": true, "abuja": false, "refugees_1969": false, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("mg"),
       ...genericDesc 
     },
     { 
@@ -335,7 +336,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "3613" }, { "year": 2024, "value": "29142" } ], "remittances": 1.92, "labour_participation": "73.4", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.3", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 83, 
       "normlex": {"fundamental": 10, "governance": 2, "technical": 40, "total": 52, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103139"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": false, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("mu"),
       ...genericDesc 
     },
     { 
@@ -343,7 +344,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "3721" }, { "year": 2024, "value": "13261" } ], "remittances": 0.54, "labour_participation": null, "remittances_year": 2024, "labour_participation_year": null, "evolution": "10.2", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 100,
       "normlex": {"fundamental": 9, "governance": 2, "technical": 27, "total": 38, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103310"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("sc"),
       ...genericDesc 
     },
     { 
@@ -351,7 +352,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "478294" }, { "year": 2024, "value": "77972" } ], "remittances": null, "labour_participation": "41.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "0.4", 
       "idp_conflict": 3347000, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 79, 
       "normlex": {"fundamental": 8, "governance": 1, "technical": 17, "total": 26, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103112"},
-      "au_treaties": { "constitutive": true, "abuja": false, "refugees_1969": false, "kampala": true, "free_movement": false, "zlecaf": false },
+      "au_treaties": recordedDeposits("so"),
       ...genericDesc,
       "origDest": { "fr": "Le Kenya et l’Éthiopie hébergent l’essentiel des réfugiés somaliens du continent : près de 450 000 rien qu’au Kenya. La majorité vit dans le seul complexe de camps de Dadaab, ouvert depuis plus de trois décennies (HCR, 2025).", "en": "Kenya and Ethiopia host the bulk of Somali refugees on the continent — nearly 450,000 in Kenya alone, most of them in the Dadaab camp complex, open for more than three decades (UNHCR, 2025)." }
     },
@@ -360,7 +361,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "652365" }, { "year": 2024, "value": "914001" } ], "remittances": 9.49, "labour_participation": "76.8", "remittances_year": 2015, "labour_participation_year": 2022, "evolution": "8.0", 
       "idp_conflict": 945000, "idp_disaster": 630000, "refugees_hosted": 571100, "avoi_2024": 9, 
       "normlex": {"fundamental": 7, "governance": 0, "technical": 0, "total": 7, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103154"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": false },
+      "au_treaties": recordedDeposits("ss"),
       ...genericDesc 
     },
     { 
@@ -368,7 +369,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "1402896" }, { "year": 2024, "value": "2397113" } ], "remittances": 2.9, "labour_participation": "28.9", "remittances_year": 2022, "labour_participation_year": 2022, "evolution": "4.8", 
       "idp_conflict": 9117000, "idp_disaster": 0, "refugees_hosted": 635000, "avoi_2024": 3, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 7, "total": 19, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102958"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": false },
+      "au_treaties": recordedDeposits("sd"),
       ...genericDesc 
     },
     { 
@@ -376,7 +377,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "574025" }, { "year": 2024, "value": "462371" } ], "remittances": 1.42, "labour_participation": "78.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.7", 
       "idp_conflict": 0, "idp_disaster": 6300, "refugees_hosted": 0, "avoi_2024": 71, 
       "normlex": {"fundamental": 8, "governance": 1, "technical": 28, "total": 37, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103136"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("tz"),
       ...genericDesc 
     },
     { 
@@ -384,7 +385,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "560570" }, { "year": 2024, "value": "2057759" } ], "remittances": 2.65, "labour_participation": "68.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.3", 
       "idp_conflict": 2000, "idp_disaster": 20000, "refugees_hosted": 1900000, "avoi_2024": 40, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 21, "total": 32, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103324"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ug"),
       ...genericDesc 
     }
   ],
@@ -394,7 +395,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "33517" }, { "year": 2024, "value": "676507" } ], "remittances": 0.04, "labour_participation": "80.3", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.8", 
       "idp_conflict": 0, "idp_disaster": 27000, "refugees_hosted": 0, "avoi_2024": 36, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 30, "total": 43, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102951"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ao"),
       ...genericDesc 
     },
     { 
@@ -402,7 +403,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "1127724" }, { "year": 2024, "value": "186719" } ], "remittances": 1.65, "labour_participation": "70.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.8", 
       "idp_conflict": 0, "idp_disaster": 24000, "refugees_hosted": 0, "avoi_2024": 47, 
       "normlex": {"fundamental": 11, "governance": 3, "technical": 19, "total": 33, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103138"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("mw"),
       ...genericDesc 
     },
     { 
@@ -410,7 +411,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "122332" }, { "year": 2024, "value": "353143" } ], "remittances": 1.17, "labour_participation": "82.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.1", 
       "idp_conflict": 465000, "idp_disaster": 144000, "refugees_hosted": 0, "avoi_2024": 82, 
       "normlex": {"fundamental": 11, "governance": 3, "technical": 12, "total": 26, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103149"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("mz"),
       ...genericDesc 
     },
     { 
@@ -418,7 +419,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "279463" }, { "year": 2024, "value": "249205" } ], "remittances": 1.32, "labour_participation": "66.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.2", 
       "idp_conflict": 0, "idp_disaster": 2300, "refugees_hosted": 0, "avoi_2024": 43, 
       "normlex": {"fundamental": 10, "governance": 4, "technical": 35, "total": 49, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103233"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("zm"),
       ...genericDesc 
     },
     { 
@@ -426,7 +427,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "634621" }, { "year": 2024, "value": "429108" } ], "remittances": 8.45, "labour_participation": "69.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.6", 
       "idp_conflict": 0, "idp_disaster": 2200, "refugees_hosted": 0, "avoi_2024": 47, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 14, "total": 27, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103183"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("zw"),
       ...genericDesc,
       "origDest": { "fr": "L’Afrique du Sud concentre à elle seule quatre diasporas zimbabwéennes sur cinq recensées officiellement (env. 773 000 personnes, Zimstat 2022) ; en juillet 2024, ce seul corridor représentait 92 % de tous les mouvements frontaliers officiels du Zimbabwe (OIM).", "en": "South Africa alone accounts for four out of five officially recorded Zimbabwean diaspora members (approx. 773,000 people, Zimstat 2022); in July 2024, this single corridor accounted for 92% of all official cross-border movements out of Zimbabwe (IOM)." }
     },
@@ -435,7 +436,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "27510" }, { "year": 2024, "value": "116402" } ], "remittances": 0.67, "labour_participation": "76.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.4", 
       "idp_conflict": 0, "idp_disaster": 7, "refugees_hosted": 0, "avoi_2024": 32, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 6, "total": 17, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103184"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("bw"),
       ...genericDesc 
     },
     { 
@@ -443,7 +444,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "74991" }, { "year": 2024, "value": "33268" } ], "remittances": 0.69, "labour_participation": "67.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.7", 
       "idp_conflict": 0, "idp_disaster": 8, "refugees_hosted": 0, "avoi_2024": 32, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 23, "total": 33, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103185"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("sz"),
       ...genericDesc 
     },
     { 
@@ -451,7 +452,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "8240" }, { "year": 2024, "value": "15039" } ], "remittances": 20.72, "labour_participation": "63.8", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "0.7", 
       "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 30, 
       "normlex": {"fundamental": 11, "governance": 2, "technical": 14, "total": 27, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103186"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": true, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("ls"),
       ...genericDesc 
     },
     { 
@@ -459,7 +460,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "120641" }, { "year": 2024, "value": "116035" } ], "remittances": 0.71, "labour_participation": "70.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.3", 
       "idp_conflict": 0, "idp_disaster": 1300, "refugees_hosted": 0, "avoi_2024": 65, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 7, "total": 19, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103187"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("na"),
       ...genericDesc 
     },
     { 
@@ -467,7 +468,7 @@ export const countryData = {
       "history": [ { "year": 1990, "value": "1285707" }, { "year": 2024, "value": "2631100" } ], "remittances": 0.24, "labour_participation": "72.5", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "4.3", 
       "idp_conflict": 0, "idp_disaster": 28000, "refugees_hosted": 0, "avoi_2024": 38, 
       "normlex": {"fundamental": 9, "governance": 2, "technical": 17, "total": 28, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103188"},
-      "au_treaties": { "constitutive": true, "abuja": true, "refugees_1969": true, "kampala": false, "free_movement": false, "zlecaf": true },
+      "au_treaties": recordedDeposits("za"),
       ...genericDesc 
     }
   ]
