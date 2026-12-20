@@ -38,7 +38,8 @@ export function SectionNav({ items, active, go, lang }) {
         ))}
       </div>
       <label className="hub-all">
-        <List size={20} aria-hidden="true" />
+        <List size={18} aria-hidden="true" />
+        <span>{tr({fr:'Rubriques', en:'Sections', ar:'الأقسام'}, lang)}</span>
         <select aria-label={tr({fr:'Toutes les rubriques',en:'All sections',ar:'كل الأقسام'},lang)}
           value={active} onChange={e => go(e.target.value)}>
           {items.map(item => <option key={item.id} value={item.id}>{tr(item.label, lang)}</option>)}

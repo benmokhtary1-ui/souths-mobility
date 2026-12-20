@@ -197,11 +197,13 @@
   #contenu .note-cadrage-corps :is(p,li) { overflow-wrap:anywhere }
   footer { padding-bottom:4.6rem !important }
 }
-@media screen and (max-width:72rem) {
-  .hub-all { display:flex; width:2.55rem; height:2.55rem; padding:0; margin-inline-start:.45rem }
+@media screen and (max-width:72rem), screen and (max-width:80rem) and (orientation:portrait) {
+  .hub-all { display:flex; min-height:2.5rem; padding-inline:.8rem; margin-inline-start:.45rem; font-size:.88rem }
   .hub-tabs { margin:0; flex:1 }
-  .hub-sections { padding-inline:.55rem }
-  .hub-tabs .nav-tab { padding-inline:.77rem; font-size:.9rem }
+  .hub-sections { padding-inline:clamp(.7rem,3vw,2rem) }
+  .hub-tabs .nav-tab:not([aria-current]) { display:none }
+  .hub-tabs .nav-tab[aria-current] { min-width:0; flex-shrink:1; white-space:normal; text-align:start; padding-inline:.77rem; font-size:.93rem }
+  .hub-tabs .nav-tab[aria-current] svg { flex:none }
 }
 @media screen and (max-width:53.125rem) {
   .nav-chrome :is(.prefs,.recherche,.barre-outils) { position:static }
@@ -225,6 +227,15 @@
   .hub-language { padding-inline:.55rem; gap:.18rem }
   .hub-tabs .nav-tab { min-height:2.5rem; padding:.45rem .72rem }
   .hub-tabs svg { display:none }
+  #contenu .hub-front h1 { font-size:calc(clamp(1.6rem,7.45vw,2.3rem) * var(--corps)) !important; text-wrap:pretty; line-height:1.13 !important }
+  #contenu .page-bandeau p { hyphens:none !important; font-size:calc(1rem * var(--corps)) !important; line-height:1.53 !important }
+  #contenu .hub-front .relative > span:first-child { margin-bottom:.85rem }
+  #contenu .hub-front .relative > span:first-child > span:last-child { font-size:.77rem; letter-spacing:.065em !important }
+  #contenu .hub-front .relative > .mt-6 { margin-top:1rem }
+  #contenu .hub-front .relative > .mt-8 { margin-top:1.2rem; gap:.65rem }
+  #contenu .hub-front .cta { padding:.72rem .75rem }
+  .hub-all { padding-inline:.62rem }
+  .hub-index > button { font-size:.87rem; padding:.65rem .85rem }
   .hub-index { inset-inline-end:.75rem; bottom:calc(.75rem + env(safe-area-inset-bottom)) }
   #contenu .hub-front .cta { width:100% }
   #contenu .scene-flux-texte { padding:1.2rem }
