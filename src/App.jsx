@@ -2662,7 +2662,7 @@ const poserLesChiffres = (t) => (typeof t === "string"
   ? t.replace(/\{(etats|references|notions|enonces)\}/g, (_, k) => CHIFFRES_DU_CORPUS()[k])
   : t);
 
-const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, lang = 'fr', icon: Icon = Globe }) => (
+const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, preview, lang = 'fr', icon: Icon = Globe }) => (
   <>
   <header
     /* Le bandeau portait deux halos indigo écrits en dur : la même couleur dans
@@ -2670,7 +2670,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, lang
        gamme de la section — l’accent en haut à gauche, sa variante claire en
        bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
        là que la couleur de section doit se voir. */
-    className="page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16"
+    className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${preview ? " hub-front" : ""}`}
   >
     {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
     <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
@@ -2679,7 +2679,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, lang
           section à l’autre au lieu de rester bleu partout. */}
       <span className="trait-trace trait-trace--ouverture" />
     </div>
-    <AfricaPlate plate={plate} />
+    {!preview && <AfricaPlate plate={plate} />}
     {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
         traverser le titre.
 
@@ -2743,6 +2743,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, lang
         </div>
       )}
     </div>
+    {preview}
   </header>
   {/* Le bloc « En clair » a été retiré : il redisait le descriptif dans quatre
       sections, et définissait le mot-clé de la section dans les autres — ce que
@@ -6174,6 +6175,47 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
   );
 };
 
+// L'aperçu et l'Atlas lisent le même champ AVOI, sur la même géométrie.
+function VisaPreview({ lang, allerAtlas }) {
+  const [selected, choose] = useState('504');
+  const [hover, preview] = useState(null);
+  const active = hover ?? selected;
+  const L = faireL(lang);
+  const title = L('Ouverture des visas', 'Visa openness', { ar: 'الانفتاح في منح التأشيرات' });
+  const name = id => tr(countryById[id]?.name, lang) || id;
+  const ids = Object.keys(africaCountryPaths).filter(id => countryById[id])
+    .sort((a,b) => name(a).localeCompare(name(b), tagDe(lang)));
+  const score = id => toNumber(countryById[id]?.avoi);
+  const shade = id => score(id) == null ? '#626d7b' : 'hsl(172 61% ' + (21 + .58 * score(id)) + '%)';
+  return (
+    <figure className="visa-preview print:hidden">
+      <figcaption>{title} · 2024</figcaption>
+      <svg viewBox={AFRICA_VIEWBOX} aria-hidden="true" focusable="false"
+        onPointerLeave={() => preview(null)}>
+        {ids.map(id => (
+          <path key={id} d={africaCountryPaths[id]} fill={shade(id)}
+            onPointerEnter={e => { if (e.pointerType === 'mouse') preview(id); }}
+            onClick={() => { choose(id); preview(null); }} />
+        ))}
+        <path d={africaCountryPaths[active]} fill="#ffbc76" pointerEvents="none" />
+      </svg>
+      <div className="visa-scale" dir="ltr">0 <i /> 100</div>
+      <div className="visa-picker">
+        <select aria-label={L('Pays', 'Country', { ar: 'البلد' })} value={active}
+          onFocus={() => preview(null)} onChange={e => choose(e.target.value)}>
+          {ids.map(id => <option key={id} value={id}>{name(id)}</option>)}
+        </select>
+        <ChevronDown aria-hidden="true" size={16} />
+        <bdi dir="ltr">{score(active) == null ? '—' : formatNumber(score(active), lang) + ' / 100'}</bdi>
+      </div>
+      <div className="visa-credit">
+        <small>{L('BAD & CUA', 'AfDB & AUC', { ar: 'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي' })} · AVOI</small>
+        <button type="button" onClick={() => allerAtlas('ouvre')}>{L('Ouvrir la carte', 'Open the map', {ar:'فتح الخريطة'})}</button>
+      </div>
+    </figure>
+  );
+}
+
 const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
   const L = faireL(lang);
   const totalCountries = Object.values(countryData).flat().length;
@@ -6205,6 +6247,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
         badge={text.headers.home.badge}
+        preview={<VisaPreview lang={lang} allerAtlas={allerAtlas} />}
         plate={"Pl. II"}
         lang={lang}
         title={text.headers.home.title}
@@ -6260,8 +6303,9 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
               <button
                 key={cle}
                 onClick={() => allerAtlas(cle)}
-                className="hub-card lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full"
+                className="hub-card atlas-door lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full"
               >
+                {React.createElement(({reste: Globe, argent: TrendingUp, ratifie: Landmark})[cle] || MapIcon, {className:'door-symbol', 'aria-hidden':true})}
                 <h3 className="font-serif font-bold text-lg text-slate-900 mb-2 leading-snug">
                   {tr(couche.question, lang)}
                 </h3>
