@@ -436,8 +436,18 @@
   #contenu .spectrum-top strong { font-size:1rem; color:#fff }
   .spectrum-top bdi { margin-inline-start:.25em; white-space:nowrap }
   .spectrum-top strong bdi { color:#ffbc76 }
-  .spectrum-bottom { font-size:.81rem; color:#b9d5de }
-  .spectrum-track { position:relative; display:flex; align-items:flex-end; height:4.1rem; gap:clamp(1px,.18vw,3px); margin:.7rem 0; border-bottom:1px solid #bfe7ea44 }
+  .spectrum-bottom { font-size:.81rem; color:#b9d5de; align-items:center }
+  .spectrum-steps { display:flex; align-items:center; gap:.6rem }
+  #contenu .spectrum-steps button { display:grid; place-items:center; padding:0; width:2.6rem; height:2.6rem; border-radius:50%; color:#e0fff7; border:1px solid #a7ffef55; background:#97ffec0d }
+  #contenu .spectrum-steps button:disabled { opacity:.38; cursor:default }
+  #contenu .spectrum-steps button:enabled:is(:hover,:focus-visible) { color:#092932; background:#a4f7e6 }
+  #contenu .spectrum-steps button:focus-visible { outline:2px solid #ffbc76; outline-offset:3px }
+  @media (max-width:640px) {
+    .spectrum-steps { width:100%; justify-content:space-between }
+    .spectrum-bottom > span { width:100%; text-align:center }
+    #contenu .spectrum-steps button { width:44px; height:44px }
+  }
+  .spectrum-track { position:relative; display:flex; align-items:flex-end; height:4.7rem; gap:clamp(1px,.18vw,3px); margin:.7rem 0; border-bottom:1px solid #bfe7ea44 }
   .spectrum-track i { flex:1; height:var(--level); min-height:2px; background:var(--tint); border-radius:3px 3px 0 0; opacity:.88 }
   .spectrum-track i[data-active=true] { background:#ffbc76; opacity:1; box-shadow:0 0 10px #ffbc764a; position:relative }
   .spectrum-track i[data-active=true]::before { content:""; position:absolute; left:50%; transform:translateX(-50%); top:-9px; width:7px; height:7px; border-radius:50%; background:#ffbc76 }
@@ -461,7 +471,7 @@
   .reader .fiche-corps[data-reading=m1] #fiche-m1,.reader .fiche-corps[data-reading=m2] #fiche-m2,.reader .fiche-corps[data-reading=m3] #fiche-m3,.reader .fiche-corps[data-reading=m4] #fiche-m4,.reader .fiche-corps[data-reading=m5] #fiche-m5 { --profile-dot:var(--accent) }
   .reader .profile-title::before { background:var(--profile-dot,transparent); background-clip:content-box; padding:2px }
   #contenu .brand-canvas { --mqs-voile:#163a49; --mqs-filet:#528787; --mqs-bas:#41b69f; --mqs-haut:#a8ffed; --mqs-point:#ffbc76 }
-  #contenu .hub-front .spectrum-track i:not([data-active=true]) { background:color-mix(in srgb,var(--tint) 72%,#9ff7e8) }
+  #contenu .hub-front .spectrum-track i:not([data-active=true]) { background:color-mix(in srgb,var(--tint) 54%,#9ff7e8) }
   #contenu .spectrum-track input::-webkit-slider-thumb { width:1px; appearance:none }
   #contenu .spectrum-track input { appearance:none }
 }

@@ -2685,7 +2685,8 @@ function SceneHeading({view,lang}) {
 }
 
 const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, preview, lang = 'fr', icon: Icon = Globe }) => {
-  const intro = (    <div className="relative z-10 max-w-4xl">
+  const intro = (
+    <div className="relative z-10 max-w-4xl">
 
       {/* Le numero de planche, l’etiquette et le mot en italique du titre
           prenaient le meme indigo dans les neuf sections : la couleur de
@@ -6130,7 +6131,7 @@ function CountryDistribution({ ids, score, active, choose, name, format, lang, v
   const value = id => format(score(id)) + (visa ? ' / 100' : '');
   const label = L('Parcourir les pays par valeur croissante','Browse countries by increasing value',{ar:'تصفّح البلدان حسب القيمة تصاعديًا'});
   return <div className="hub-spectrum">
-    <div className="spectrum-top">
+    <div className="spectrum-top" aria-live="polite" aria-atomic="true">
       <strong>{name(active)} <bdi dir="ltr">{at < 0 ? '—' : value(active)}</bdi></strong>
       <span>{L('Médiane','Median',{ar:'الوسيط'})} <bdi dir="ltr">{format(median)}{visa ? ' / 100' : ''}</bdi></span>
     </div>
@@ -6142,7 +6143,13 @@ function CountryDistribution({ ids, score, active, choose, name, format, lang, v
         onChange={e => choose(sorted[Number(e.target.value)])} />
     </div>
     <div className="spectrum-bottom">
-      <span>{L(`Parcourir les ${n} pays`,`Explore ${n} countries`,{ar:`استكشف ${n} دولة`})}</span>
+      <div className="spectrum-steps" dir="ltr">
+        <button type="button" aria-label={L('Pays précédent','Previous country',{ar:'الدولة السابقة'})}
+          disabled={at <= 0} onClick={() => choose(sorted[at-1])}><ChevronLeft size={18} aria-hidden="true" /></button>
+        <span dir="auto">{L(`Parcourir les ${n} pays`,`Explore ${n} countries`,{ar:`استكشف ${n} دولة`})}</span>
+        <button type="button" aria-label={L('Pays suivant','Next country',{ar:'الدولة التالية'})}
+          disabled={at >= n-1} onClick={() => choose(sorted[at+1])}><ChevronRight size={18} aria-hidden="true" /></button>
+      </div>
       <span>{visa ? L('Indice d’ouverture des visas','Visa openness index',{ar:'مؤشر الانفتاح في منح التأشيرات'}) : L('Part des migrants','Migrant share',{ar:'نسبة المهاجرين'})} · 2024</span>
     </div>
   </div>;
