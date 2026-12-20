@@ -12,7 +12,9 @@ import {
   PlayCircle
 } from 'lucide-react';
 import { evidenceCheckData } from './narrativesData';
-import { LANGUES, ACTIVES, LANGUE_DEFAUT, estRTL, tagDe, estPartielle } from './i18n/langues';
+import { ACTIVES, LANGUE_DEFAUT, estRTL, tagDe, estPartielle } from './i18n/langues';
+import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
+import './hub.css';
 import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
 import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
          AFRICA_CADRES_REGIONS, AFRICA_CADRES_PLANCHES, AFRICA_PETITS_ETATS } from './africaMapPaths';
@@ -1378,14 +1380,6 @@ const headerAccents = {
   amber: { badge: "bg-amber-900/50 border-amber-800 text-amber-200", highlight: "text-amber-300", border: "border-amber-900/50", bar: "from-amber-500 via-amber-400 to-transparent" },
   teal: { badge: "bg-teal-900/50 border-teal-800 text-teal-200", highlight: "text-teal-300", border: "border-teal-900/50", bar: "from-teal-500 via-teal-400 to-transparent" },
 };
-
-// Onglet actif : un intercalaire de repertoire. Filet terracotta en tete, encre
-// legerement relevee, libelle au papier. Un seul accent pour les huit rubriques :
-// la couleur signale la position, elle ne code plus la rubrique.
-const navTabStyle = (isActive) => isActive
-  ? { backgroundColor: '#241E1A', color: 'var(--reserve)', borderTopColor: 'var(--accent)',
-      boxShadow: 'inset 0 -1px 0 rgba(255,253,249,.06)' }
-  : { backgroundColor: 'transparent', color: '#A79E92', borderTopColor: 'transparent' };
 
 // ---------------------------------------------------------------------------
 // La marque.
@@ -3318,7 +3312,7 @@ const t = {
         p3: "La méthode qui en découle est délibérément étroite. La plateforme ne produit pas de données : elle réunit celles que les institutions publient, les date, et les rapporte à la population dont il est question — un nombre absolu ne dit rien tant qu’on ignore à quoi le rapporter. Elle place l’architecture africaine, Union africaine et Communautés économiques régionales, avant les cadres venus d’ailleurs, sans ignorer que le financement et le pouvoir de nommer restent très inégalement répartis (Bakewell, 2008 ; Bayart, 2000).",
         p3b: "Cette architecture produit un paradoxe, et le paradoxe se chiffre. L’Afrique a devancé la norme mondiale plus d’une fois : avec la Convention de Kampala (2009), elle s’est dotée du premier traité contraignant au monde sur les personnes déplacées internes, et il reste le seul. Quatre États — le Bénin, la Gambie, le Rwanda et les Seychelles — accueillent déjà sans visa tous les ressortissants africains. Et pourtant le Protocole sur la libre circulation, adopté à Kigali en 2018, ne compte que 4 ratifications sur 54, quand il en faut 15 pour entrer en vigueur. Ce qui manque n’est donc pas le texte, mais son ancrage dans les administrations qui devraient l’appliquer — et c’est cet intervalle, entre la norme proclamée et la pratique des guichets, que la thèse dont ce travail est issu appelle l’« entre-deux national ».",
         pullquote: "Entre les principes proclamés à Addis-Abeba et leur application aux postes-frontières s’ouvre un « entre-deux national » : l’espace où le régime africain de gouvernance migratoire se joue réellement (Ben Mokhtar, 2026).",
-        p4: "Cette plateforme ne produit aucune statistique officielle, ne remplace aucun institut national et ne formule aucune recommandation de politique publique. Elle consolide un matériau déjà public, le situe, et le rend citable. Choisir ce qu’on met en avant et l’échelle à laquelle on le rapporte est déjà un geste d’analyse : elle l’assume plutôt que de se donner pour un simple reflet des données.\n\nElle est le travail d’une seule personne — Yassine Ben Mokhtar, docteur en Sciences Poltiiques (relations internationales), dont la thèse porte sur la gouvernance des mobilités africaines — et elle n’engage aucune institution. Reste à dire ce qui ferait changer cette lecture, puisqu’un travail se juge aussi à cela. Trois faits la déplaceraient : une révision des matrices bilatérales qui ramènerait la part intra-africaine sous la moitié ; un instrument continental qui franchirait le seuil de quinze ratifications et entrerait en vigueur ; ou un appareil statistique qui commencerait à compter les mobilités qui ne franchissent aucune frontière. La plateforme est faite pour enregistrer ces trois faits, non pour les absorber.\n\nQui est pressé peut s’en tenir aux chiffres ; qui veut vérifier trouvera, sous chacun, la source qui le porte.",
+        p4: "Cette plateforme ne produit aucune statistique officielle, ne remplace aucun institut national et ne formule aucune recommandation de politique publique. Elle consolide un matériau déjà public, le situe, et le rend citable. Choisir ce qu’on met en avant et l’échelle à laquelle on le rapporte est déjà un geste d’analyse : elle l’assume plutôt que de se donner pour un simple reflet des données.\n\nElle est le travail d’une seule personne — Yassine Ben Mokhtar, docteur en sciences politiques (relations internationales), dont la thèse porte sur la gouvernance des mobilités africaines — et elle n’engage aucune institution. Reste à dire ce qui ferait changer cette lecture, puisqu’un travail se juge aussi à cela. Trois faits la déplaceraient : une révision des matrices bilatérales qui ramènerait la part intra-africaine sous la moitié ; un instrument continental qui franchirait le seuil de quinze ratifications et entrerait en vigueur ; ou un appareil statistique qui commencerait à compter les mobilités qui ne franchissent aucune frontière. La plateforme est faite pour enregistrer ces trois faits, non pour les absorber.\n\nQui est pressé peut s’en tenir aux chiffres ; qui veut vérifier trouvera, sous chacun, la source qui le porte.",
         refs_title: "Pour aller plus loin",
         refs: [
           { text: "Sheller, M. & Urry, J. (2006). The new mobilities paradigm. Environment and Planning A, 38(2), 207-226.", url: "https://doi.org/10.1068/a37268" },
@@ -4728,7 +4722,7 @@ const RechercheGlobale = ({ lang, aller }) => {
     const clavier = (e) => {
       if (e.key === 'Escape') setOuvert(false);
       // Barre oblique : le raccourci de recherche le plus repandu.
-      if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) {
+      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
         e.preventDefault(); setOuvert(true); setTimeout(() => champRef.current?.focus(), 20);
       }
     };
@@ -6102,7 +6096,7 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
     const cycle = censusRoundMeta.find(r => r.key === 'r2010');
     return [
       {
-        v: `${formatNumber(INTRA_AFRICAIN_UA.part, lang)} %`,
+        v: pourCent(INTRA_AFRICAIN_UA.part, lang),
         question: L('Les Africains qui partent vont-ils vers le Nord ?',
                     'Do Africans who leave head north?'),
         quoi: L('des personnes nées dans un État de l’Union africaine et vivant hors de leur pays résident dans un autre pays africain',
@@ -6166,7 +6160,6 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
             <p className="note-source">{c.source}</p>
             <button type="button" onClick={c.ou} className="surtitre hub-card-cta flex items-center mt-4 group">
               {c.mot}
-              <ArrowRight className="w-3 h-3 ms-1.5 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         ))}
@@ -6175,42 +6168,52 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
   );
 };
 
-// L'aperçu et l'Atlas lisent le même champ AVOI, sur la même géométrie.
-function VisaPreview({ lang, allerAtlas }) {
+// Each layer links to the equivalent Atlas question, with its own unit and scale.
+function AtlasPreview({ lang, allerAtlas }) {
+  const [layer, setLayer] = useState('ouvre');
+  const visa = layer === 'ouvre';
   const [selected, choose] = useState('504');
   const [hover, preview] = useState(null);
   const active = hover ?? selected;
   const L = faireL(lang);
-  const title = L('Ouverture des visas', 'Visa openness', { ar: 'الانفتاح في منح التأشيرات' });
+  const title = visa ? L('Indice d’ouverture des visas', 'Visa openness index', {ar:'مؤشر الانفتاح في منح التأشيرات'})
+    : L('Part des migrants internationaux dans la population', 'International migrants as a share of the population', {ar:'نسبة المهاجرين الدوليين من السكان'});
   const name = id => tr(countryById[id]?.name, lang) || id;
   const ids = Object.keys(africaCountryPaths).filter(id => countryById[id])
     .sort((a,b) => name(a).localeCompare(name(b), tagDe(lang)));
-  const score = id => toNumber(countryById[id]?.avoi);
-  const shade = id => score(id) == null ? '#626d7b' : 'hsl(172 61% ' + (21 + .58 * score(id)) + '%)';
+  const score = id => toNumber(countryById[id]?.[visa ? 'avoi' : 'evolution']);
+  const max = visa ? 100 : Math.max(5, Math.ceil(Math.max(...ids.map(id => score(id) ?? 0)) / 5) * 5);
+  const shade = id => score(id) == null ? '#626d7b' : 'hsl(172 61% ' + (21 + 58 * score(id) / max) + '%)';
   return (
     <figure className="visa-preview print:hidden">
-      <figcaption>{title} · 2024</figcaption>
+      <figcaption>
+        <div className="atlas-layers">
+          <button type="button" aria-pressed={visa} onClick={() => setLayer('ouvre')}>{L('Visas','Visas',{ar:'التأشيرات'})}</button>
+          <button type="button" aria-pressed={!visa} onClick={() => setLayer('accueil')}>{L('Population','Population',{ar:'السكان'})}</button>
+        </div>
+        <span>{title} · 2024</span>
+      </figcaption>
       <svg viewBox={AFRICA_VIEWBOX} aria-hidden="true" focusable="false"
-        onPointerLeave={() => preview(null)}>
+        onPointerLeave={() => preview(null)} onPointerCancel={() => preview(null)}>
         {ids.map(id => (
           <path key={id} d={africaCountryPaths[id]} fill={shade(id)}
             onPointerEnter={e => { if (e.pointerType === 'mouse') preview(id); }}
             onClick={() => { choose(id); preview(null); }} />
         ))}
-        <path d={africaCountryPaths[active]} fill="#ffbc76" pointerEvents="none" />
+        <path d={africaCountryPaths[active]} fill="none" pointerEvents="none" />
       </svg>
-      <div className="visa-scale" dir="ltr">0 <i /> 100</div>
+      <div className="visa-scale" dir="ltr">0 <i /> {visa ? max : pourCent(max, lang)}</div>
       <div className="visa-picker">
         <select aria-label={L('Pays', 'Country', { ar: 'البلد' })} value={active}
           onFocus={() => preview(null)} onChange={e => choose(e.target.value)}>
           {ids.map(id => <option key={id} value={id}>{name(id)}</option>)}
         </select>
         <ChevronDown aria-hidden="true" size={16} />
-        <bdi dir="ltr">{score(active) == null ? '—' : formatNumber(score(active), lang) + ' / 100'}</bdi>
+        <bdi dir="ltr" aria-live="polite">{score(active) == null ? '—' : visa ? formatNumber(score(active), lang) + ' / 100' : pourCent(score(active), lang)}</bdi>
       </div>
       <div className="visa-credit">
-        <small>{L('BAD & CUA', 'AfDB & AUC', { ar: 'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي' })} · AVOI</small>
-        <button type="button" onClick={() => allerAtlas('ouvre')}>{L('Ouvrir la carte', 'Open the map', {ar:'فتح الخريطة'})}</button>
+        <small>{visa ? L('BAD & CUA · AVOI', 'AfDB & AUC · AVOI', { ar: 'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي · AVOI' }) : 'UN DESA'}</small>
+        <button type="button" onClick={() => allerAtlas(layer)}>{L('Ouvrir dans l’Atlas', 'Open in Atlas', {ar:'فتح في الأطلس'})}</button>
       </div>
     </figure>
   );
@@ -6247,7 +6250,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
         badge={text.headers.home.badge}
-        preview={<VisaPreview lang={lang} allerAtlas={allerAtlas} />}
+        preview={<AtlasPreview lang={lang} allerAtlas={allerAtlas} />}
         plate={"Pl. II"}
         lang={lang}
         title={text.headers.home.title}
@@ -6256,18 +6259,17 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
         actions={<>
           <button
             type="button"
-            onClick={() => allerAtlas('reste')}
+            onClick={() => allerVers('data')}
             className="cta cta--plein"
           >
-            {L('Voir les données', 'See the data')}
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <BarChart3 size={18} aria-hidden="true" />{L('Voir les données', 'See the data', {ar:'عرض البيانات'})}
           </button>
           <button
             type="button"
-            onClick={() => document.querySelector('.note-cadrage')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            onClick={() => document.querySelector('.note-cadrage')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'instant' : 'smooth', block: 'start' })}
             className="cta cta--creux"
           >
-            {L('Comprendre la démarche', 'Understand the approach')}
+            <BookOpen size={18} aria-hidden="true" />{L('Comprendre la démarche', 'Understand the approach', {ar:'فهم المنهج'})}
           </button>
         </>}
         icon={Globe}
@@ -6312,7 +6314,6 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
                 <Prose className="text-xs text-slate-500 leading-relaxed flex-1" lang={lang} nu>{tr(quoi, lang)}</Prose>
                 <span className="surtitre hub-card-cta flex items-center mt-5">
                   {L('Ouvrir la carte', 'Open the map')}
-                  <ArrowRight className="w-3 h-3 ms-1.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </button>
             );
@@ -6332,7 +6333,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
           en: "Enter through the map, test a received idea, look at where the figure comes from, read the analyses, then check the apparatus that produces them."
         }, lang)}</Prose>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
-          {homeCards.map((card, i) => {
+          {homeCards.map(card => {
             const Icon = card.icon;
             return (
               <button
@@ -6340,18 +6341,11 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers }) => {
                 onClick={() => setActiveTab(card.id)}
                 className="hub-card lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full relative"
               >
-                {/* Numerotation d’entree : la rubrique se lit comme une section d’ouvrage. */}
-                <div className="flex items-baseline justify-between mb-5">
-                  <span className="font-serif font-bold text-2xl leading-none tabular-nums" style={{ color: 'var(--accent-deep)' }}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <Icon className="w-[18px] h-[18px] shrink-0" style={{ color: 'var(--rule-strong)' }} />
-                </div>
-                <span className="block h-px w-full mb-4" style={{ backgroundColor: 'var(--rule)' }} />
+                <Icon className="door-symbol" aria-hidden="true" />
                 <h3 className="font-serif font-bold text-lg text-slate-900 mb-2 leading-snug">{tr(card.label, lang)}</h3>
                 <Prose className="text-xs text-slate-500 leading-relaxed flex-1" lang={lang} nu>{tr(card.desc, lang).replace('{count}', totalLibrary).replace('{notions}', totalNotions)}</Prose>
                 <span className="surtitre hub-card-cta flex items-center mt-5">
-                  {tr({ fr: "Découvrir", en: "Discover" }, lang)} <ArrowRight className="w-3 h-3 ms-1.5 group-hover:translate-x-1 transition-transform" />
+                  {tr({ fr: "Découvrir", en: "Discover", ar: "استكشف" }, lang)}
                 </span>
               </button>
             );
@@ -6663,7 +6657,16 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
         desc={text.headers.evidence.desc}
         icon={Search}
       />
-
+      <div className="claims-jump print:hidden">
+        <button type="button" onClick={() => {
+            const field = document.getElementById('claim-query');
+            field?.focus({preventScroll:true});
+            field?.scrollIntoView({block:'center', behavior:prefersReducedMotion() ? 'instant' : 'smooth'});
+          }}>
+          <Search size={17} aria-hidden="true" />
+          {L('Rechercher une affirmation', 'Find a claim', {ar:'البحث عن ادعاء'})}
+        </button>
+      </div>
       <BarreSection lang={lang} />
 
       <Reperes
@@ -6723,12 +6726,12 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
             "Chaque fiche confronte un énoncé à ses sources, expose ce qu’elles établissent, et énonce ce qu’elles ne permettent pas de conclure.",
             "Each file sets a claim against its sources, states what they establish, and states what they do not allow to be concluded."
           )}</Prose>
-      <div className="bg-white border border-slate-200 print:hidden">
+      <div className="claim-filters bg-white border border-slate-200 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center gap-3 px-3 py-2.5 border-b border-slate-100">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
-              type="search"
+              id="claim-query" type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label={L('Rechercher parmi les affirmations v\u00e9rifi\u00e9es', 'Search the fact-checked claims')}
@@ -6738,9 +6741,14 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
             />
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="surtitre whitespace-nowrap">
+            <span className="surtitre whitespace-nowrap" role="status">
               {results.length}/{evidenceCheckData.length}
             </span>
+            {(query || activeCategory !== 'All' || activeTier !== 'All') && (
+              <button className="filter-clear" type="button" onClick={() => {
+                setQuery(''); setActiveCategory('All'); setActiveTier('All');
+              }}><X size={15} aria-hidden="true" />{L('Effacer les filtres','Clear filters',{ar:'مسح الفلاتر'})}</button>
+            )}
             <CsvButton onClick={exportEvidenceCSV} label="CSV" />
           </div>
         </div>
@@ -6786,7 +6794,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
               {L("Filtrer", "Filter")}
             </span>
             <select
-              value={activeCategory}
+              aria-label={L('Thème','Theme',{ar:'الموضوع'})} value={activeCategory}
               onChange={(e) => setActiveCategory(e.target.value)}
               className="text-xs font-semibold bg-transparent border border-slate-200 px-2.5 py-1.5"
               style={{ borderRadius: 999 }}
@@ -13234,7 +13242,6 @@ export default function App() {
   const depart = useRef(lireURL()).current;
   const [lang, setLang] = useState(depart.lang);
   const [activeTab, setActiveTab] = useState(depart.tab);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   // Chaque analyse devient citable : un identifiant tiré de son titre, et un
   // pied-de-mouche qui copie le lien. Voir useAncresDeCitation.
@@ -13323,7 +13330,6 @@ export default function App() {
   // Le volet ouvert dans la section Mobilites : contraintes ou travail.
   const [voletMobilites, setVoletMobilites] = useState('contraintes');
 
-  useEffect(() => { setIsLoaded(true); }, []);
 
   // La fiche pays laissait le site défiler derrière elle : en la refermant, on
   // se retrouvait là où le doigt avait emmené l’arrière-plan — souvent tout en
@@ -13698,7 +13704,7 @@ export default function App() {
   const mainMaxWidth = 'max-w-7xl';
 
   return (
-    <div className={`min-h-screen bg-[#f8f9fa] font-sans text-slate-800 text-sm transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'} print:bg-white print:text-black`}>
+    <div className="min-h-screen bg-[#f8f9fa] font-sans text-slate-800 text-sm print:bg-white print:text-black">
       {/* Lien d’evitement : au clavier, la premiere tabulation saute les neuf
           onglets de navigation et mene directement au contenu. */}
       <a href="#contenu" className="skip-link">
@@ -13836,42 +13842,15 @@ export default function App() {
                 }}
               />
               <PrefsLecture lang={lang} />
-              {/* Le sélecteur parcourt ACTIVES : le jour où l’arabe ou le
-                  kiswahili y entre, il apparaît ici sans qu’on touche à ce
-                  bouton. Avec deux langues, c’est la bascule d’avant. */}
-              <button onClick={() => setLang(ACTIVES[(ACTIVES.indexOf(lang) + 1) % ACTIVES.length] || LANGUE_DEFAUT)}
-                      aria-label={`${tr({ fr: 'Langue', en: 'Language' }, lang)} : ${tr(LANGUES, lang)?.endonyme || lang} — ${tr({ fr: 'changer', en: 'change' }, lang)}`}
-                      title={ACTIVES.map(c => LANGUES[c]?.endonyme || c).join(' · ')}
-                      className="flex items-center space-x-1 rtl:space-x-reverse text-[10px] font-bold bg-slate-800 px-3 py-1.5 rounded-sm border border-slate-700 transition hover:bg-blue-900 hover:text-white hover:border-blue-700">
-                <Languages className="h-3 w-3" aria-hidden="true" /> <span>{lang.toUpperCase()}</span>
-              </button>
+              <LanguagePicker lang={lang} setLang={setLang} />
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto custom-scrollbar">
-          <div className="flex space-x-1 rtl:space-x-reverse py-2">
-            {navigation.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => allerVers(item.id)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className="nav-tab flex items-center px-4 py-2.5 text-xs font-semibold whitespace-nowrap border-t-2"
-                  style={navTabStyle(isActive)}
-                >
-                  <Icon className="w-4 h-4 me-2" style={{ color: isActive ? 'var(--accent-light)' : '#7A7167' }} />
-                  {tr(item.label, lang)}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <SectionNav items={navigation} active={activeTab} go={allerVers} lang={lang} />
         <ScrollProgress />
       </nav>
-
+      {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')} lang={lang} />}
       {/* Ce que la langue choisie couvre reellement.
 
           Bascule en arabe, le lecteur obtient une navigation arabe et des

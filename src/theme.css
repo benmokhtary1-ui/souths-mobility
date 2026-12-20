@@ -2305,7 +2305,7 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
   width: auto;
   z-index: 0;
 }
-:root[dir='rtl'] .scene-flux-carte { inset-inline-end: -5%; transform: translateY(-50%) scaleX(-1); }
+:root[dir='rtl'] .scene-flux-carte { inset-inline-end: -5%; transform: translateY(-50%); }
 
 /* Le trait du continent : present, jamais bavard. */
 .flux-continent path {
@@ -6496,64 +6496,3 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
   line-height: 1.5;
 }
 
-/* Accueil et aperçu de l'Atlas */
-@media screen {
-  #contenu .hub-front {
-    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(18rem,1fr);
-    align-items:center; gap:clamp(1.5rem,4vw,5rem);
-    padding:clamp(1.4rem,3.4vw,3.75rem) !important;
-    background:radial-gradient(ellipse at 80% 48%,#13414c,transparent 51%),linear-gradient(120deg,#0c1220,#11273a) !important;
-    border-radius:1.3rem !important;
-  }
-  #contenu .hub-front > .absolute.inset-0 { display:none }
-  #contenu .hub-front h1 { font-size:clamp(2rem,3.25vw,3.55rem) !important; line-height:1.12 !important; text-wrap:balance }
-  #contenu .hub-front .titre-reprise { color:#94ead6 !important; font-size: .95em !important }
-  #contenu .hub-front p { color:#dce5ee !important; font-size:1.04rem !important; line-height:1.65 !important }
-  #contenu .hub-front .cta { border-radius:2rem !important; min-height:2.9rem; font-size:.94rem !important }
-  #contenu .hub-front .cta--plein { background:#9af3df !important; color:#092932 !important; border-color:transparent !important }
-  #contenu .hub-front .cta--plein:hover { background:white !important }
-  #contenu .visa-preview {
-    position:relative; color:#f6fbff; width:100%; max-width:28rem; margin:auto;
-    background:radial-gradient(ellipse at center,#489caa1a,transparent 70%);
-    isolation:isolate;
-  }
-  .visa-preview::before {
-    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-    background-image:radial-gradient(#b5f5f544 .8px,transparent 1px);
-    background-size:14px 14px; mask-image:radial-gradient(ellipse,#000 35%,transparent 75%);
-  }
-  #contenu .visa-preview figcaption { color:#e0eff6; text-align:center; font-size:1rem; font-weight:600 }
-  .visa-preview > svg { width:100%; height:clamp(17rem,26vw,23rem); margin:1rem auto; filter:drop-shadow(0 12px 14px #0003) }
-  .visa-preview path { stroke:#0e2837; stroke-width:2.5; cursor:pointer }
-  .visa-preview path:last-child { stroke:#fff4cb; stroke-width:4 }
-  .visa-scale,.visa-picker,.visa-credit { display:flex; align-items:center; gap:.8rem; justify-content:space-between }
-  .visa-scale { width:10rem; margin:0 auto 1rem; font-size:.85rem; color:#ddedf4 }
-  .visa-scale i { flex:1; height:6px; border-radius:8px; background:linear-gradient(90deg,hsl(172 61% 21%),hsl(172 61% 79%)) }
-  #contenu .visa-picker { background:#091a29cc; border:1px solid #ffffff40; border-radius:12px; padding-inline:1rem; color:#fff }
-  #contenu .visa-picker select { min-width:0; width:0; flex:1; appearance:none; background:transparent; color:#fff; border:0; font-size:1rem; padding:.8rem 0; cursor:pointer; text-overflow:ellipsis }
-  .visa-picker select option { background:#0b2030; color:white }
-  .visa-picker svg { pointer-events:none; margin-inline-start:-1.7rem }
-  #contenu .visa-picker select { padding-inline-end:1.6rem }
-  .visa-picker bdi { color:#ffbc76; font-size:1.16rem; font-weight:700; white-space:nowrap }
-  .visa-credit { margin-top:.6rem; flex-wrap:wrap }
-  .visa-credit small { font-size:.84rem; color:#c2d5df }
-  #contenu .visa-credit button { color:#a4f7e6; text-decoration:underline; text-underline-offset:4px; padding:.45rem 0; font-size:.94rem }
-  .visa-preview :focus-visible { outline:2px solid #ffbc76 !important; outline-offset:3px }
-  #contenu .atlas-door { border-radius:1rem !important; padding:1.45rem !important }
-  #contenu .atlas-door .door-symbol { width:2.7rem; height:2.7rem; padding:.64rem; border-radius:50%; color:var(--accent-deep); background:var(--accent-soft) }
-  #contenu .atlas-door > h3 { font-size:1.38rem !important; line-height:1.22 !important }
-  #contenu .atlas-door .text-xs { font-size:1rem !important }
-  .nav-chrome .nav-tab[aria-current="page"] { background:#ffffff10 !important; color:#fff !important; border-top-color:#86dac9 !important }
-  .nav-chrome .nav-tab[aria-current="page"]::after { background:#86dac9 !important }
-}
-@media screen and (max-width: 850px) {
-  #contenu .hub-front { grid-template-columns:minmax(0,1fr); gap:2rem }
-  #contenu .hub-front h1 { font-size:clamp(1.85rem,6.6vw,2.7rem) !important }
-  #contenu .visa-preview { border-top:1px solid #ffffff30; padding-top:1.4rem }
-}
-@media screen and (prefers-reduced-motion:no-preference) {
-  .visa-preview > svg { animation:atlas-rise .65s ease-out both }
-  #contenu .atlas-door { transition:transform .24s ease, box-shadow .24s ease }
-  #contenu .atlas-door:is(:hover,:focus-visible) { transform:translateY(-4px); box-shadow:0 12px 28px #14294516 }
-}
-@keyframes atlas-rise { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:none} }
