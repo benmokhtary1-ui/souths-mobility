@@ -1,3 +1,5 @@
+import { countryRecAffiliations } from './data/recMembers.js';
+import { stayNotes, makeStayMatrix } from './data/stayNotes.js';
 import { treatyLists } from './data/treatyLists.js';
 
 function treatyStatus(key, iso2) {
@@ -3931,19 +3933,11 @@ const recFullNames = {
   censad: { fr: 'Communauté des États sahélo-sahariens', en: 'Community of Sahel-Saharan States' },
 };
 
-const countryRecAffiliations = {
-  dz: ['uma'], eg: ['censad', 'comesa'], ly: ['uma', 'censad', 'comesa'], ma: ['uma', 'censad'], tn: ['uma', 'censad', 'comesa'], mr: ['uma', 'censad'],
-  bj: ['cedeao', 'censad'], bf: ['censad'], cv: ['cedeao'], ci: ['cedeao', 'censad'], gm: ['cedeao', 'censad'], gh: ['cedeao', 'censad'], gn: ['cedeao'], gw: ['cedeao', 'censad'], lr: ['cedeao'], ml: ['censad'], ne: ['censad'], ng: ['cedeao', 'censad'], sn: ['cedeao', 'censad'], sl: ['cedeao', 'censad'], tg: ['cedeao', 'censad'],
-  ao: ['ceeac', 'sadc'], cm: ['ceeac'], cf: ['ceeac', 'censad'], td: ['ceeac', 'censad'], cg: ['ceeac'], cd: ['ceeac', 'cae', 'comesa', 'sadc'], gq: ['ceeac'], ga: ['ceeac'], st: ['ceeac'],
-  bi: ['cae', 'comesa', 'ceeac'], rw: ['cae', 'comesa'], km: ['censad', 'comesa', 'sadc'], dj: ['censad', 'comesa', 'igad'], er: ['censad', 'comesa'], et: ['igad', 'comesa'], ke: ['cae', 'igad', 'comesa'], mg: ['comesa', 'sadc'], mu: ['comesa', 'sadc'], sc: ['comesa', 'sadc'], so: ['cae', 'igad', 'comesa', 'censad'], ss: ['cae', 'igad'], sd: ['igad', 'comesa', 'censad'], tz: ['cae', 'sadc'], ug: ['cae', 'igad', 'comesa'],
-  mw: ['comesa', 'sadc'], mz: ['sadc'], zm: ['comesa', 'sadc'], zw: ['comesa', 'sadc'], bw: ['sadc'], sz: ['comesa', 'sadc'], ls: ['sadc'], na: ['sadc'], za: ['sadc'],
-};
-
 const countryRecNotes = {
   bf: { fr: "A quitté la CEDEAO en janvier 2025 (avec le Mali et le Niger, Alliance des États du Sahel).", en: "Left ECOWAS in January 2025 (with Mali and Niger, Alliance of Sahel States)." },
   ml: { fr: "A quitté la CEDEAO en janvier 2025 (avec le Burkina Faso et le Niger, Alliance des États du Sahel).", en: "Left ECOWAS in January 2025 (with Burkina Faso and Niger, Alliance of Sahel States)." },
   ne: { fr: "A quitté la CEDEAO en janvier 2025 (avec le Mali et le Burkina Faso, Alliance des États du Sahel).", en: "Left ECOWAS in January 2025 (with Mali and Burkina Faso, Alliance of Sahel States)." },
-  rw: { fr: "Retrait de la CEEAC annoncé en juin 2025, effectif fin 2025.", en: "ECCAS withdrawal announced June 2025, effective end of 2025." },
+  rw:{fr:'Le rapport AVOI 2026 exclut le Rwanda du calcul de la CEEAC après son retrait en 2025.',en:'AVOI 2026 excludes Rwanda from ECCAS calculations following its withdrawal in 2025.'},
   er: { fr: "Retrait de l’IGAD annoncé en décembre 2025, après un retour à l’organisation en 2023.", en: "Withdrew from IGAD in December 2025, after rejoining the organisation in 2023." },
 };
 
@@ -5764,29 +5758,6 @@ Object.values(countryData).flat().forEach(c => {
   countryIdIndex[c.id] = { iso2: c.iso2, name: c.name };
 });
 
-// Recherche par nom (la matrice juridique ne porte pas de code iso2).
-const countryNameToIso = {};
-Object.values(countryData).flat().forEach(c => {
-  if (c.name?.fr) countryNameToIso[c.name.fr.toLowerCase()] = c.iso2;
-  if (c.name?.en) countryNameToIso[c.name.en.toLowerCase()] = c.iso2;
-});
-// La matrice juridique emploie des variantes de dénomination ; on les réconcilie ici
-// plutôt que de renommer les jeux de données (les deux libellés sont légitimes à l’affichage).
-const countryNameAliases = {
-  'congo (rep)': 'cg',
-  'rdc': 'cd',
-  'rca': 'cf',
-  'cap-vert': 'cv',
-  'liberia': 'lr',
-  'nigeria': 'ng',
-  'sao tomé': 'st',
-};
-
-const opennessByName = (name) => {
-  const key = String(name || '').toLowerCase();
-  const iso = countryNameToIso[key] || countryNameAliases[key];
-  return iso ? visaOpenToAllAfrica[iso] : undefined;
-};
 
 // Carte de l’Afrique mettant en évidence les membres d’une CER, avec survol interactif.
 const AfricaRecMap = ({ recId, lang, accent = '#1F4E5F' }) => {
@@ -8970,14 +8941,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 1975,
       hq: { fr: 'Abuja, Nigeria', en: 'Abuja, Nigeria' },
       name: { fr: 'CEDEAO / ECOWAS (Afrique de l’Ouest)', en: 'ECOWAS (West Africa)' },
-      tag: tr({ fr: 'Ouverture standardisée & pionnière', en: 'Pioneering & standardized openness' }, lang),
+      tag: tr({"fr":"Visites et résidence","en":"Visits and residence"}, lang),
       desc: {
-        fr: "La CEDEAO est le bloc de référence du régime continental : c’est la seule Communauté où la libre circulation ne se déduit pas d’un objectif mais d’un droit ouvert depuis 1979, et où les administrations la traitent comme la règle plutôt que comme une faveur. La sécession de l’Alliance des États du Sahel en 2024-2025 — Mali, Burkina Faso, Niger — fragmente cet acquis sans l’abolir.",
-        en: "ECOWAS is the continental regime’s benchmark bloc: it is the only Community where free movement follows not from an objective but from a right open since 1979, and where administrations treat it as the rule rather than as a favour. The 2024-2025 secession of the Alliance of Sahel States — Mali, Burkina Faso, Niger — fragments that acquis without abolishing it."
+        fr: "Le protocole de 1979 distingue entrée, résidence et établissement. Le Burkina Faso, le Mali et le Niger ont quitté la CEDEAO le 29 janvier 2025. Le communiqué de retrait maintenait à titre transitoire des facilités de circulation pour leurs ressortissants.",
+        en: "The 1979 protocol distinguishes entry, residence and establishment. Burkina Faso, Mali and Niger left ECOWAS on 29 January 2025. The withdrawal notice retained transitional travel arrangements for their citizens."
       },
       instruments: {
-        fr: "Protocole de 1979 et Actes additionnels de 2014 (suppression de la limite de 90 jours). Processus consultatif : MIDWA (Dialogue sur la migration en Afrique de l’Ouest).",
-        en: "1979 Protocol and 2014 Additional Acts (removal of the 90-day limit). Consultative process: MIDWA (Migration Dialogue for West Africa)."
+        fr: "Protocole A/P.1/5/79, article 3",
+        en: "Protocol A/P.1/5/79, Article 3"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,681 (rang 1 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -8985,7 +8956,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        { label: "CEDEAO — Retrait du Burkina Faso, du Mali et du Niger (2025)", url: "https://www.ecowas.int/burkina-faso-mali-and-nigers-withdrawal-from-ecowas-is-now-a-reality/" },
+        {label:tr({"fr":"Protocole A/P.1/5/79, article 3","en":"Protocol A/P.1/5/79, Article 3"},lang),url:"https://ecowas.int/wp-content/uploads/2024/08/PROTOCOL-RELATING-TO-FREE-MOVEMENT-OF-PERSONS.pdf"},
+        {label:'CEDEAO · 29.01.2025',url:'https://www.ecowas.int/communique-de-presse-2/?lang=fr'},
 
         { label: "Union africaine — Fiche CER : CEDEAO", url: "https://au.int/en/recs/ecowas" },
       ]
@@ -8996,14 +8968,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 2000,
       hq: { fr: 'Arusha, Tanzanie', en: 'Arusha, Tanzania' },
       name: { fr: 'CAE / EAC (Communauté d’Afrique de l’Est)', en: 'EAC (East African Community)' },
-      tag: tr({ fr: 'Citoyenneté de marché & corridors', en: 'Market citizenship & corridors' }, lang),
+      tag: tr({"fr":"Marché commun","en":"Common market"}, lang),
       desc: {
-        fr: "La CAE fait de la mobilité une condition de crédibilité de son marché commun : sans circulation des personnes, la libre circulation des biens, des services et des capitaux resterait incomplète. Le Protocole de 2010 ouvre en conséquence le travail, la résidence et l’établissement, mais à des degrés inégaux, l’accès au marché du travail précédant partout la reconnaissance d’un droit au séjour.",
-        en: "The EAC makes mobility a condition of its common market’s credibility: without the movement of people, the free movement of goods, services and capital would remain incomplete. The 2010 Protocol accordingly opens work, residence and establishment, but to unequal degrees, access to the labour market everywhere preceding recognition of a right of residence."
+        fr: "La Somalie est le huitième État partenaire. Le marché commun distingue la circulation des personnes, l’accès à l’emploi, le droit de résidence et le droit d’établissement. Les formalités varient selon l’activité et la destination.",
+        en: "Somalia is the eighth partner state. The common market distinguishes movement of persons, employment, residence and establishment. Procedures vary by activity and destination."
       },
       instruments: {
-        fr: "Protocole du marché commun (2010), politique de migration de travail (2025-2030), et forte procéduralisation douanière via les Postes-frontières à arrêt unique (OSBP).",
-        en: "Common Market Protocol (2010), labor migration policy (2025-2030), and strong customs proceduralization via One-Stop Border Posts (OSBP)."
+        fr: "Protocole sur le marché commun, signé en 2009 et en vigueur depuis juillet 2010",
+        en: "Common Market Protocol, signed in 2009 and in force since July 2010"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,541 (rang 2 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9011,6 +8983,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
+        {label:tr({"fr":"Protocole sur le marché commun, signé en 2009 et en vigueur depuis juillet 2010","en":"Common Market Protocol, signed in 2009 and in force since July 2010"},lang),url:"https://www.eac.int/documents?controller=download&file=3b342f87-d7bb-4e7d-bd3e-1a000cefe451&name=Concept+Paper+on+the+High-Level+Summit+Retreat.pdf&task=download.file#page=2"},
         { label: "CAE — Vue d’ensemble et États partenaires", url: "https://www.eac.int/overview-of-eac" },
         { label: "CAE — Adhésion de la Somalie comme 8e État partenaire", url: "https://www.eac.int/press-releases/3049-somalia-finally-joins-eac-as-the-bloc-s-8th-partner-state" },
 
@@ -9022,14 +8995,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 1992,
       hq: { fr: 'Gaborone, Botswana', en: 'Gaborone, Botswana' },
       name: { fr: 'SADC (Communauté de Développement de l’Afrique australe)', en: 'SADC (Southern African Development Community)' },
-      tag: tr({ fr: 'Procéduralisation sectorielle & prudence', en: 'Sectoral approach & caution' }, lang),
+      tag: tr({"fr":"Facilitation des déplacements","en":"Travel facilitation"}, lang),
       desc: {
-        fr: "La SADC n’a pas obtenu l’ouverture générale que son Protocole de 2005 prévoyait, l’Afrique du Sud en particulier s’y étant opposée au nom de sa souveraineté migratoire. L’intégration y progresse donc par des voies choisies : la gestion logistique des corridors commerciaux et l’attraction ciblée de qualifications, plutôt que la levée uniforme des obligations de visa.",
-        en: "SADC has not achieved the general opening its 2005 Protocol provided for, South Africa in particular having opposed it in the name of its migration sovereignty. Integration therefore advances along chosen paths: logistical management of trade corridors and targeted attraction of qualifications, rather than uniform removal of visa requirements."
+        fr: "Le protocole prévoit une mise en œuvre progressive de l’entrée, de la résidence et de l’établissement. Pour un trajet donné, les exemptions de visa se vérifient auprès du pays de destination.",
+        en: "The protocol envisages a phased approach to entry, residence and establishment. For a specific journey, check visa exemptions with the destination country."
       },
       instruments: {
-        fr: "Protocole de 2005, plan sur la migration de travail (2020-2025). Processus consultatif : MIDSA (Dialogue sur la migration pour l’Afrique australe).",
-        en: "2005 Protocol, Labour migration plan (2020-2025). Consultative process: MIDSA (Migration Dialogue for Southern Africa)."
+        fr: "Protocole sur la facilitation de la circulation des personnes (2005)",
+        en: "Protocol on the Facilitation of Movement of Persons (2005)"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,496 (rang 3 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9037,6 +9010,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
+        {label:tr({"fr":"Protocole sur la facilitation de la circulation des personnes (2005)","en":"Protocol on the Facilitation of Movement of Persons (2005)"},lang),url:"https://www.sadc.int/document/protocol-facilitation-movement-persons-2005"},
         { label: "SADC — États membres", url: "https://www.sadc.int/member-states" },
         { label: "SADC — Histoire et Traité", url: "https://www.sadc.int/pages/history-and-treaty" },
 
@@ -9048,14 +9022,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 1994,
       hq: { fr: 'Lusaka, Zambie', en: 'Lusaka, Zambia' },
       name: { fr: 'COMESA (Marché Commun de l’Afrique Orientale et Australe)', en: 'COMESA (Common Market for Eastern and Southern Africa)' },
-      tag: tr({ fr: 'Facilitation macro-régionale', en: 'Macro-regional facilitation' }, lang),
+      tag: tr({"fr":"Visas et établissement","en":"Visas and establishment"}, lang),
       desc: {
-        fr: "Le COMESA réunit 21 États, de la Tunisie à l’Eswatini, dont les régimes migratoires n’ont ni la même histoire ni la même doctrine. Faute de socle commun sur lequel poser une ouverture générale, l’intégration humaine y progresse par facilités successives — visas d’affaires au premier chef — dont chacune abaisse un coût de transaction commerciale précis sans engager le régime dans son ensemble.",
-        en: "COMESA brings together 21 states, from Tunisia to Eswatini, whose migration regimes share neither the same history nor the same doctrine. Lacking a common basis on which to found a general opening, human integration advances there through successive facilities — business visas first among them — each of which lowers one specific trade transaction cost without committing the regime as a whole."
+        fr: "Les 21 pays du COMESA participent à un marché commun. Deux textes distincts traitent de l’assouplissement des visas et des conditions dans lesquelles une personne peut résider ou exercer une activité dans un autre pays membre.",
+        en: "COMESA brings 21 countries together in a common market. Separate instruments address visa facilitation and the conditions for living or pursuing an activity in another member country."
       },
       instruments: {
-        fr: "Protocoles de 1984 et 1998, d’application inégale. Processus consultatif : MIDCOM, qui produit l’essentiel des outils de capacitation technique du bloc.",
-        en: "1984 and 1998 Protocols, unevenly applied. Consultative process: MIDCOM, which produces most of the bloc’s technical capacity-building tools."
+        fr: "Protocoles sur les visas (1984) et sur la libre circulation (1998)",
+        en: "Visa facilitation (1984) and free movement (1998) protocols"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,474 (rang 5 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9063,6 +9037,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
+        {label:tr({"fr":"Protocoles sur les visas (1984) et sur la libre circulation (1998)","en":"Visa facilitation (1984) and free movement (1998) protocols"},lang),url:"https://www.comesa.int/un-nouvel-elan-pour-mettre-en-oeuvre-les-protocoles-du-comesa-sur-la-libre-circulation/?lang=fr"},
         { label: "COMESA — États membres", url: "https://www.comesa.int/comesa-members-states/" },
         { label: "Union africaine — Fiche CER : COMESA", url: "https://au.int/en/recs/comesa" },
 
@@ -9074,14 +9049,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 1996,
       hq: { fr: 'Djibouti, Djibouti', en: 'Djibouti City, Djibouti' },
       name: { fr: 'IGAD (Autorité intergouvernementale pour le développement)', en: 'IGAD (Intergovernmental Authority on Development)' },
-      tag: tr({ fr: 'Nexus sécurité-climat-mobilité', en: 'Security-climate-mobility nexus' }, lang),
+      tag: tr({"fr":"Mobilités pastorales","en":"Pastoral mobility"}, lang),
       desc: {
-        fr: "Dans une Corne de l’Afrique où les conflits et les chocs climatiques déplacent plus de personnes que le travail n’en attire, l’IGAD traite la mobilité comme une question de sécurité régionale autant que de développement. Ses deux protocoles de 2020 le montrent : l’un porte sur la libre circulation des personnes, l’autre sur la transhumance pastorale transfrontalière, forme de mobilité qu’aucun autre bloc africain ne régit par un texte dédié.",
-        en: "In a Horn of Africa where conflict and climate shocks displace more people than work attracts, IGAD treats mobility as a matter of regional security as much as of development. Its two 2020 protocols show this: one covers free movement of persons, the other cross-border pastoral transhumance, a form of mobility no other African bloc governs through a dedicated instrument."
+        fr: "L’IGAD traite séparément la circulation des personnes et le déplacement transfrontalier des troupeaux. La transhumance soulève notamment des questions d’accès saisonnier aux pâturages et aux points d’eau.",
+        en: "IGAD addresses the movement of people and cross-border livestock movements separately. Transhumance raises questions of seasonal access to pasture and water."
       },
       instruments: {
-        fr: "Deux protocoles pionniers en 2020 : Libre circulation des personnes ET Transhumance pastorale transfrontalière. Processus consultatif : MIDIGAD.",
-        en: "Two pioneering protocols in 2020: Free movement of persons AND Cross-border pastoral transhumance. Consultative process: MIDIGAD."
+        fr: "Protocole de l’IGAD sur la transhumance",
+        en: "IGAD Protocol on Transhumance"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,460 (rang 6 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9089,6 +9064,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
+        {label:tr({"fr":"Protocole de l’IGAD sur la transhumance","en":"IGAD Protocol on Transhumance"},lang),url:"https://igad.int/djibouti-igad-strengthens-policy-dialogue-to-accelerate-ratification-of-the-igad-protocol-on-transhumance/"},
         { label: "IGAD — Communiqué sur le retrait de l’Érythrée (2025)", url: "https://igad.int/igad-regrets-eritreas-decision-to-withdraw-from-the-organisation/" },
         { label: "IGAD — Présentation et structure", url: "https://igad.int/about/" },
         { label: "Union africaine — Fiche CER : IGAD", url: "https://au.int/en/recs/igad" },
@@ -9099,15 +9075,15 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       avoi: 0.265,
       founded: 1983,
       hq: { fr: 'Libreville, Gabon', en: 'Libreville, Gabon' },
-      name: { fr: 'CEEAC & CEMAC (Afrique centrale)', en: 'ECCAS & CEMAC (Central Africa)' },
-      tag: tr({ fr: 'Configuration à deux étages', en: 'Two-tier configuration' }, lang),
+      name:{fr:'CEEAC (Communauté économique des États de l’Afrique centrale)',en:'ECCAS (Economic Community of Central African States)'},
+      tag: tr({"fr":"Périmètres régionaux","en":"Regional coverage"}, lang),
       desc: {
-        fr: "L’Afrique centrale fonctionne à deux vitesses. La CEMAC, noyau resserré de six États, a supprimé les visas pour quatre-vingt-dix jours et institué un passeport biométrique communautaire ; la CEEAC, qui l’englobe, n’a pas transposé cet acquis à son propre périmètre. L’enclavement de plusieurs de ses membres y ajoute une contrainte matérielle : ouvrir un droit ne suffit pas là où la route manque.",
-        en: "Central Africa runs at two speeds. CEMAC, a tight core of six states, has removed visas for ninety days and established a community biometric passport; ECCAS, which contains it, has not transposed that acquis to its own perimeter. The landlocked position of several members adds a material constraint: opening a right is not enough where the road is missing."
+        fr: "Sur les dix pays de la CEEAC retenus par l’AVOI 2026, six appartiennent aussi à la CEMAC. La dispense de visa entre ces six pays ne s’étend pas automatiquement aux quatre autres.",
+        en: "Six of the ten ECCAS countries covered by AVOI 2026 also belong to CEMAC. Visa-free travel among these six does not automatically extend to the other four."
       },
       instruments: {
-        fr: "Traité révisé de la CEEAC (2019). Actes additionnels CEMAC (2013, 2017) instituant la suppression des visas pour 90 jours et le passeport biométrique communautaire.",
-        en: "Revised ECCAS Treaty (2019). CEMAC Additional Acts (2013, 2017) establishing visa abolition for 90 days and the community biometric passport."
+        fr: "Traité de la CEEAC et régime de circulation de la CEMAC",
+        en: "ECCAS Treaty and CEMAC movement arrangements"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,265 (rang 7 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9126,14 +9102,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 1989,
       hq: { fr: 'Rabat, Maroc (Secrétariat)', en: 'Rabat, Morocco (Secretariat)' },
       name: { fr: 'UMA (Union du Maghreb arabe)', en: 'AMU (Arab Maghreb Union)' },
-      tag: tr({ fr: 'Normativité d’horizon & gel institutionnel', en: 'Horizon normativity & institutional freeze' }, lang),
+      tag: tr({"fr":"Intégration maghrébine","en":"Maghreb integration"}, lang),
       desc: {
-        fr: "L’ambition fondatrice de 1989 est gelée : aucun sommet des chefs d’État ne s’est tenu depuis des décennies, et le différend algéro-marocain suffit à bloquer toute décision prise à l’unanimité. Ce qui subsiste d’intégration maghrébine se joue donc hors du cadre régional — dans des accords bilatéraux dispersés et dans les dispositifs d’externalisation du contrôle négociés avec l’Union européenne.",
-        en: "The founding ambition of 1989 is frozen: no heads-of-state summit has been held for decades, and the Algerian-Moroccan dispute is enough to block any decision requiring unanimity. What remains of Maghreb integration therefore plays out beyond the regional framework — in scattered bilateral agreements and in the control-externalisation arrangements negotiated with the European Union."
+        fr: "L’Algérie, la Libye, le Maroc, la Mauritanie et la Tunisie ont fondé l’UMA en 1989. Son traité prévoit la circulation progressive des personnes. Les formalités restent à vérifier pour chaque couple de pays.",
+        en: "Algeria, Libya, Mauritania, Morocco and Tunisia founded the AMU in 1989. Its treaty envisages progressively freer movement. Entry requirements depend on the country pair."
       },
       instruments: {
-        fr: "Traité de Marrakech (1989) comme pur horizon normatif.",
-        en: "Marrakech Treaty (1989) as a pure normative horizon."
+        fr: "Traité de Marrakech (1989)",
+        en: "Marrakech Treaty (1989)"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,181 (rang 8 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9141,6 +9117,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
+        {label:tr({"fr":"Traité de Marrakech (1989)","en":"Marrakech Treaty (1989)"},lang),url:"https://au.int/sites/default/files/documents/38176-doc-african_integration_report-eng_final.pdf#page=140"},
         { label: "UMA — Historique et institutions", url: "https://maghrebarabe.org/en/historical/" },
         { label: "Union africaine — Fiche CER : UMA", url: "https://au.int/en/recs/uma" },
 
@@ -9152,14 +9129,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       founded: 1998,
       hq: { fr: 'Tripoli, Libye', en: 'Tripoli, Libya' },
       name: { fr: 'CEN-SAD (Communauté des États sahélo-sahariens)', en: 'CEN-SAD (Community of Sahel-Saharan States)' },
-      tag: tr({ fr: 'Coordination sécuritaire de surcouche transrégionale', en: 'Transregional security overlay coordination' }, lang),
+      tag: tr({"fr":"Coopération transrégionale","en":"Cross-regional cooperation"}, lang),
       desc: {
-        fr: "Avec 24 États membres, dont beaucoup appartiennent déjà à d’autres Communautés, la CEN-SAD fonctionne comme un forum politique et sécuritaire plus que comme un régime juridique autonome. Son traité fondateur inscrit pourtant la libre circulation des personnes parmi ses objectifs centraux, sans l’assortir d’un protocole d’application comparable à ceux de la CEDEAO ou de l’IGAD — ce qui explique qu’elle produise peu d’effets propres.",
-        en: "With 24 member states, many of them already belonging to other Communities, CEN-SAD operates as a political and security forum more than as an autonomous legal regime. Its founding treaty nonetheless lists free movement of persons among its central objectives, without attaching an implementing protocol comparable to those of ECOWAS or IGAD — which explains why it produces few effects of its own."
+        fr: "Les 24 pays retenus dans l’édition 2026 de l’AVOI appartiennent souvent à plusieurs communautés. Une dispense de visa entre deux de ces pays peut relever d’un autre accord régional ou bilatéral.",
+        en: "Many of the 24 countries covered by AVOI 2026 belong to several communities. A visa exemption between two of them may derive from a different regional or bilateral agreement."
       },
       instruments: {
-        fr: "Traité de 1998 (révisé 2013). La libre circulation des personnes figure parmi les objectifs fondateurs, sans protocole dédié équivalent à ceux de la CEDEAO ou de l’IGAD.",
-        en: "1998 Treaty (revised 2013). Free movement of persons is listed among the founding objectives, without a dedicated protocol equivalent to those of ECOWAS or IGAD."
+        fr: "Traité instituant la CEN-SAD (1998)",
+        en: "Treaty establishing CEN-SAD (1998)"
       },
       dynamics: {
         fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,479 (rang 4 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
@@ -9167,6 +9144,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       },
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
+        {label:tr({"fr":"Traité instituant la CEN-SAD (1998)","en":"Treaty establishing CEN-SAD (1998)"},lang),url:"https://aucapps.au.int/en/recs/censad?qt-qt_documents_sp=0"},
         { label: "CEN-SAD — États membres et Secrétariat exécutif", url: "https://censad.int/en/who-are-we/member-states/" },
         { label: "Union africaine — Fiche CER : CEN-SAD", url: "https://au.int/en/recs/censad" },
         { label: "Xinhua — Réouverture du siège de la CEN-SAD à Tripoli (2026)", url: "https://english.news.cn/20260412/160868c2d62b40ff917e3c2b511748a0/c.html" },
@@ -9285,7 +9263,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       article: {
         ref: { fr: "KDMECC (2022) - 12 engagements", en: "KDMECC (2022) - 12 commitments" },
         textFr: "La déclaration engage les signataires sur trois points. Intégrer la mobilité liée au climat dans les stratégies nationales d’adaptation. Renforcer les données sur les déplacements environnementaux. Protéger les personnes déplacées par des chocs climatiques au titre des instruments existants (Convention de Kampala, 2009).",
-        en: "The declaration commits signatories in particular to mainstream climate-related mobility into national adaptation strategies, strengthen data on environmental displacement, and protect people displaced by climate shocks under existing instruments (2009 Kampala Convention)."
+        textEn: "The declaration commits signatories in particular to mainstream climate-related mobility into national adaptation strategies, strengthen data on environmental displacement, and protect people displaced by climate shocks under existing instruments (2009 Kampala Convention)."
       }
     }
   ];
@@ -9293,579 +9271,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
   // ========================================================================
   // 3. MATRICES ET PROFILS JURIDIQUES (54 PAYS)
   // ========================================================================
-  const legalMatrixData = [
-    {
-      region: { fr: "Afrique du Nord", en: "Northern Africa" },
-      intro: { fr: "La région méditerranéenne se caractérise par des systèmes d’immigration codifiés, influencés par le droit civil (Maghreb) ou des systèmes mixtes (Égypte, Soudan). Le seuil de résidence y est strictement policé, exigeant souvent une sortie du territoire ou des démarches bureaucratiques complexes pour étendre le séjour au-delà de l’allocation touristique standard.", en: "The Mediterranean region is characterized by codified immigration systems, shaped by civil law (Maghreb) or mixed systems (Egypt, Sudan). The residence threshold is strictly policed, often requiring an exit from the territory or complex bureaucratic steps to extend a stay beyond the standard tourist allowance." },
-      countries: [
-        {
-          name: { fr: "Algérie", en: "Algeria" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Max 180 jours/an. Carte de résident requise après 90 jours.", en: "Max 180 days/year. Resident card required after 90 days." },
-          instrument: { fr: "Loi N° 08-11 du 25 juin 2008 relative aux conditions d’entrée, de séjour et de circulation des étrangers.", en: "Law N° 08-11 of 25 June 2008 on the conditions of entry, stay and movement of foreigners." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "La durée maximale de séjour autorisé à chaque entrée est de 90 jours. Cette durée peut être exceptionnellement prorogée de 90 jours supplémentaires, mais le séjour effectif cumulé ne peut excéder 180 jours par an.", en: "The maximum authorized stay per entry is 90 days. This may exceptionally be extended by a further 90 days, but the cumulative effective stay cannot exceed 180 days per year." } },
-            { label: { fr: "Obligation de résidence", en: "Residence Obligation" }, text: { fr: "Tout étranger souhaitant séjourner au-delà de la validité de son visa (ou de l’extension) doit solliciter une « Carte de résident ». La loi opère une distinction nette entre le « visa de court séjour » et le permis de résidence. Le défaut d’obtention de la carte de résident après l’expiration du visa constitue un séjour illégal passible de sanctions pénales et administratives.", en: "Any foreigner wishing to stay beyond the validity of their visa (or its extension) must apply for a \"Resident Card\". The law draws a clear distinction between the \"short-stay visa\" and the residence permit. Failure to obtain the resident card after visa expiry constitutes an unlawful stay liable to criminal and administrative sanctions." } }
-          ]
-        },
-        {
-          name: { fr: "Égypte", en: "Egypt" },
-          threshold: { fr: "30-90 Jours", en: "30-90 Days" },
-          tableNotes: { fr: "Enregistrement requis sous 7 jours. Permis après expiration visa.", en: "Registration required within 7 days. Permit after visa expiry." },
-          instrument: { fr: "Loi N° 89 de 1960 sur l’entrée et le séjour des étrangers (amendée par Loi 88/2005 et Loi 173/2018).", en: "Law N° 89 of 1960 on the entry and residence of foreigners (amended by Law 88/2005 and Law 173/2018)." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "Les visas touristiques standard sont généralement délivrés pour 30 jours. Toutefois, la loi catégorise la résidence en trois niveaux temporels distincts : « Spéciale », « Ordinaire » et « Temporaire ».", en: "Standard tourist visas are generally issued for 30 days. However, the law categorizes residence into three distinct time-based tiers: \"Special\", \"Ordinary\" and \"Temporary\"." } },
-            { label: { fr: "Mécanisme de Transition", en: "Transition Mechanism" }, text: { fr: "Un visiteur souhaitant rester doit demander un permis de résidence temporaire (souvent valide pour 6 mois à 1 an) avant l’expiration de son visa touristique. Récemment, des décrets ont instauré une période de grâce pour la régularisation des résidents illégaux moyennant le paiement d’amendes (env. 1 000 USD), soulignant la volonté de l’État d’imposer le permis de résidence.", en: "A visitor wishing to stay must apply for a temporary residence permit (often valid 6 months to 1 year) before their tourist visa expires. Recent decrees have introduced a grace period for regularizing unlawful residents against payment of fines (approx. USD 1,000), underlining the State’s intent to enforce the residence permit." } }
-          ]
-        },
-        {
-          name: { fr: "Libye", en: "Libya" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Visa de Résidence requis pour séjours > 3 mois.", en: "Residence Visa required for stays > 3 months." },
-          instrument: { fr: "Loi N° 6 de 1987 organisant l’entrée, le séjour et la sortie des étrangers.", en: "Law N° 6 of 1987 organizing the entry, residence and exit of foreigners." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "Les visas d’entrée autorisent un séjour maximal de trois mois. L’article 5 de la loi classifie explicitement les visas en : entrée, transit, sortie et résidence.", en: "Entry visas authorize a maximum stay of three months. Article 5 of the law explicitly classifies visas into: entry, transit, exit and residence." } },
-            { label: { fr: "Obligation d’Enregistrement", en: "Registration Obligation" }, text: { fr: "Pour séjourner au-delà de trois mois, un étranger doit obtenir un « Visa de résidence » puis un permis. La loi impose une exigence d’enregistrement stricte : tout étranger doit s’enregistrer auprès de l’autorité des passeports la plus proche dans les sept jours suivant son arrivée. C’est l’une des fenêtres de surveillance administrative les plus étroites du continent.", en: "To stay beyond three months, a foreigner must obtain a \"Residence Visa\" and then a permit. The law imposes a strict registration requirement: every foreigner must register with the nearest passport authority within seven days of arrival — one of the narrowest administrative surveillance windows on the continent." } }
-          ]
-        },
-        {
-          name: { fr: "Maroc", en: "Morocco" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Extension possible, mais carte d’immatriculation requise > 90 jours.", en: "Extension possible, but registration card required > 90 days." },
-          instrument: { fr: "Loi N° 02-03 relative à l’entrée et au séjour des étrangers au Royaume du Maroc.", en: "Law N° 02-03 on the entry and residence of foreigners in the Kingdom of Morocco." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "L’article 8 de la Loi 02-03 stipule explicitement que tout étranger souhaitant séjourner sur le territoire marocain pour une durée supérieure à 90 jours est tenu de demander une « Carte d’Immatriculation ».", en: "Article 8 of Law 02-03 explicitly states that any foreigner wishing to stay in Moroccan territory for longer than 90 days must apply for a \"Registration Card\"." } },
-            { label: { fr: "Sanctions", en: "Sanctions" }, text: { fr: "Le dépassement de ce seuil de 90 jours sans dépôt de demande de carte constitue une infraction. Bien que des prolongations de visa soient possibles pour des motifs exceptionnels, la norme juridique fixe la fin du statut de simple visiteur au 90e jour.", en: "Exceeding this 90-day threshold without filing a card application constitutes an offence. While visa extensions are possible on exceptional grounds, the legal norm sets the end of simple visitor status at day 90." } }
-          ]
-        },
-        {
-          name: { fr: "Mauritanie", en: "Mauritania" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi N° 1965-046 et Décrets subséquents.", en: "Law N° 1965-046 and subsequent decrees." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "Les visas sont délivrés pour des durées de 30 à 90 jours. Un étranger désirant rester au-delà de la durée du visa doit obligatoirement solliciter une « Carte de séjour ».", en: "Visas are issued for 30 to 90 days. A foreigner wishing to stay beyond the visa’s validity must apply for a \"Residence Card\"." } },
-            { label: { fr: "Réforme", en: "Reform" }, text: { fr: "La validité de la carte de séjour a été récemment étendue d’un an à cinq ans, ce qui facilite la vie des résidents de longue durée. Le seuil qui déclenche cette obligation reste l’expiration du visa court séjour. Le système « e-visa » facilite l’entrée mais ne confère aucun droit de résidence.", en: "The residence card’s validity was recently extended from one year to five, easing life for long-term residents, but the triggering threshold remains the expiry of the short-stay visa. The \"e-visa\" system facilitates entry but confers no right of residence." } }
-          ]
-        },
-        {
-          name: { fr: "Tunisie", en: "Tunisia" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Carte de séjour obligatoire après 3 mois consécutifs.", en: "Residence card mandatory after 3 consecutive months." },
-          instrument: { fr: "Loi N° 68-7 du 8 mars 1968 relative à la condition des étrangers.", en: "Law N° 68-7 of 8 March 1968 on the status of foreigners." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "L’article 7 précise que le visa d’entrée spécifie la durée de séjour autorisée, qui ne peut excéder trois mois.", en: "Article 7 specifies that the entry visa states the authorized length of stay, which cannot exceed three months." } },
-            { label: { fr: "Obligation de résidence", en: "Residence Obligation" }, text: { fr: "Tout étranger souhaitant séjourner plus de 3 mois consécutifs ou 6 mois au total par an doit demander une « Carte de séjour » et un « Visa de séjour ». La règle des 3 mois est appliquée rigoureusement, avec des pénalités hebdomadaires pour tout dépassement non régularisé à la sortie.", en: "Any foreigner wishing to stay more than 3 consecutive months, or 6 months total per year, must apply for a \"Residence Card\" and a \"Residence Visa\". The 3-month rule is strictly enforced, with weekly penalties for any overstay not regularized on exit." } }
-          ]
-        }
-      ]
-    },
-    {
-      region: { fr: "Afrique de l’Ouest", en: "West Africa" },
-      intro: { fr: "L’Afrique de l’Ouest présente un régime d’immigration dual : l’un pour les citoyens de la CEDEAO et l’autre pour les ressortissants tiers. Le Protocole A/P.1/5/79 de la CEDEAO établit un privilège de 90 jours sans visa, qui est devenu le seuil de facto pour définir le « visiteur » dans toute la région. Reste la zone la plus intégrée avec 15 pays offrant une libre circulation totale.", en: "West Africa has a dual immigration regime: one for ECOWAS citizens, another for third-country nationals. ECOWAS Protocol A/P.1/5/79 establishes a 90-day visa-free privilege, which has become the de facto threshold defining a \"visitor\" across the region. It remains the most integrated zone, with 15 countries offering full free movement." },
-      countries: [
-        {
-          name: { fr: "Bénin", en: "Benin" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi N° 2022-31 / Loi N° 2025-15 (Nouvelle).", en: "Law N° 2022-31 / Law N° 2025-15 (New)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les e-visas de court séjour sont disponibles pour 30 ou 90 jours.", en: "Short-stay e-visas are available for 30 or 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Tout étranger souhaitant séjourner […] pour une période excédant 90 jours doit détenir une carte de séjour ». La nouvelle Loi 2025-15 renforce ces conditions, maintenant le seuil de 90 jours comme la ligne de démarcation entre visiteur et résident.", en: "\"Any foreigner wishing to stay […] for a period exceeding 90 days must hold a residence card.\" The new Law 2025-15 reinforces these conditions, keeping the 90-day threshold as the dividing line between visitor and resident." } }
-          ]
-        },
-        {
-          name: { fr: "Burkina Faso", en: "Burkina Faso" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Permis de résidence requis après 90 jours.", en: "Residence permit required after 90 days." },
-          instrument: { fr: "Loi 2024 (remplaçant l’Ordonnance n°84-049).", en: "2024 Law (replacing Ordinance n°84-049)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Tout étranger souhaitant séjourner au Burkina Faso pour une période excédant quatre-vingt-dix (90) jours doit détenir soit un visa long séjour, soit un permis de résidence ».", en: "\"Any foreigner wishing to stay in Burkina Faso for a period exceeding ninety (90) days must hold either a long-stay visa or a residence permit.\"" } },
-            { label: { fr: "Transition", en: "Transition" }, text: { fr: "Le visa long séjour (valide 1 an) ou la « Carte de résident » est requis immédiatement après l’expiration de la période visiteur de 90 jours. La loi de 2024 a durci les contrôles aux frontières.", en: "The long-stay visa (valid 1 year) or the \"Resident Card\" is required immediately upon expiry of the 90-day visitor period. The 2024 law tightened border controls." } }
-          ]
-        },
-        {
-          name: { fr: "Cap-Vert", en: "Cabo Verde" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Visa extensible, mais autorisation résidence nécessaire > 90 jours.", en: "Extendable visa, but residence authorization required > 90 days." },
-          instrument: { fr: "Loi N° 66/VIII/2014.", en: "Law N° 66/VIII/2014." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visas touristiques permettent un séjour jusqu’à 90 jours, prolongeable une fois. Pour les citoyens exemptés de visa, l’enregistrement EASE permet 30 jours.", en: "Tourist visas allow a stay of up to 90 days, extendable once. For visa-exempt citizens, EASE registration allows 30 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Les séjours dépassant la limite du visa (90 jours) nécessitent une « Autorização de Residência ». La loi distingue strictement le « Visa » de la « Résidence ». Des changements récents facilitent l’accès pour la CPLP.", en: "Stays exceeding the visa limit (90 days) require an \"Autorização de Residência\". The law strictly distinguishes the \"Visa\" from \"Residence\". Recent changes ease access for CPLP nationals." } }
-          ]
-        },
-        {
-          name: { fr: "Côte d’Ivoire", en: "Côte d’Ivoire" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Titre de séjour obligatoire après 3 mois.", en: "Residence permit mandatory after 3 months." },
-          instrument: { fr: "Loi N° 2004-303 (et Loi N° 2002-03).", en: "Law N° 2004-303 (and Law N° 2002-03)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Un permis de résidence (« Titre de Séjour ») est obligatoire pour quiconque a l’intention de séjourner plus de trois mois.", en: "A residence permit (\"Titre de Séjour\") is mandatory for anyone intending to stay more than three months." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "S’applique aux travailleurs, étudiants et dépendants. La « Carte de résident » est valide 5 ans pour les nationaux CEDEAO et 1 an pour les autres. Le système est biométrique et exige une présence à l’Office National d’Identification.", en: "Applies to workers, students and dependents. The \"Resident Card\" is valid 5 years for ECOWAS nationals and 1 year for others. The system is biometric and requires an in-person appearance at the National Identification Office." } }
-          ]
-        },
-        {
-          name: { fr: "Gambie", en: "Gambia" },
-          threshold: { fr: "28-90 Jours", en: "28-90 Days" },
-          tableNotes: { fr: "Non-CEDEAO besoin permis après 56-90 jours.", en: "Non-ECOWAS nationals need a permit after 56-90 days." },
-          instrument: { fr: "Immigration Act (Cap 16:02).", en: "Immigration Act (Cap 16:02)." },
-          details: [
-            { label: { fr: "Entrée Standard", en: "Standard Entry" }, text: { fr: "Les visiteurs reçoivent généralement un tampon de 28 jours initialement, extensible.", en: "Visitors generally receive an initial 28-day stamp, extendable." } },
-            { label: { fr: "Nationaux non-CEDEAO", en: "Non-ECOWAS Nationals" }, text: { fr: "Un permis de résidence est exigé au-delà de 56 jours : « Alien Card » et « Residential Permit B ». En pratique, les extensions dépassent rarement 90 jours avant que la règle de résidence ne s’applique strictement.", en: "Required to obtain a residence permit (\"Alien Card\" + \"Residential Permit B\") if staying beyond 56 days, although 90 days is often the practical maximum for extensions before residence is strictly enforced." } }
-          ]
-        },
-        {
-          name: { fr: "Ghana", en: "Ghana" },
-          threshold: { fr: "60-90 Jours", en: "60-90 Days" },
-          tableNotes: { fr: "Max 90 jours (CEDEAO). Permis résidence pour > 90 jours.", en: "Max 90 days (ECOWAS). Residence permit for > 90 days." },
-          instrument: { fr: "Immigration Act, 2000 (Act 573).", en: "Immigration Act, 2000 (Act 573)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visiteurs se voient accorder un maximum de 60 jours initialement (90 jours pour la CEDEAO). Cela peut être étendu jusqu’à 90 jours.", en: "Visitors are initially granted a maximum of 60 days (90 days for ECOWAS nationals). This can be extended up to 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Tout non-Ghanéen ayant l’intention de résider pour plus de 90 jours (ou extension maximale de 6 mois) doit obtenir un permis de résidence. La résidence indéfinie est possible après 5 ans.", en: "Any non-Ghanaian intending to reside for more than 90 days (or a maximum extension of 6 months) must obtain a residence permit. Indefinite residence is possible after 5 years." } }
-          ]
-        },
-        {
-          name: { fr: "Guinée", en: "Guinea" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi L/94/019/CTRN (1994).", en: "Law L/94/019/CTRN (1994)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le « Visa de court séjour » est valide jusqu’à 90 jours.", en: "The \"short-stay visa\" is valid for up to 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Les étrangers ayant l’intention de rester plus longtemps doivent demander une « Carte de séjour ». La validité du visa permet l’entrée, mais la carte est le document de résidence requis sur le territoire.", en: "Foreigners intending to stay longer must apply for a \"Residence Card\". The visa’s validity permits entry, but the card is the required residence document within the territory." } }
-          ]
-        },
-        {
-          name: { fr: "Guinée-Bissau", en: "Guinea-Bissau" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Permis de résidence requis après 90 jours.", en: "Residence permit required after 90 days." },
-          instrument: { fr: "Loi N° 2/92 (Citoyenneté) et Décret-Loi sur les Étrangers.", en: "Law N° 2/92 (Citizenship) and Decree-Law on Foreigners." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visas à l’arrivée sont valides pour un maximum de 90 jours.", en: "Visas on arrival are valid for a maximum of 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Pour les séjours dépassant cette période, une « Autorização de Residência » est requise. La loi mandate l’enregistrement pour tout séjour impliquant un établissement.", en: "For stays exceeding this period, an \"Autorização de Residência\" is required. The law mandates registration for any stay involving settlement." } }
-          ]
-        },
-        {
-          name: { fr: "Liberia", en: "Liberia" },
-          threshold: { fr: "60 Jours", en: "60 Days" },
-          tableNotes: { fr: "Séjour initial 60 jours. Permis résidence pour plus long.", en: "Initial 60-day stay. Residence permit for longer stays." },
-          instrument: { fr: "Aliens and Nationality Law (Titre 4).", en: "Aliens and Nationality Law (Title 4)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« La période pour laquelle un visiteur étranger est autorisé à entrer au Liberia sera fixée […] pour une période de 60 jours ».", en: "\"The period for which an alien visitor is permitted to enter Liberia shall be fixed […] for a period of 60 days.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Ce seuil est notablement plus court que la norme régionale de 90 jours. Pour tout séjour à long terme, un « Residence Permit » est requis immédiatement à l’expiration de l’admission visiteur de 60 jours.", en: "This threshold is notably shorter than the regional 90-day norm. For any long-term stay, a \"Residence Permit\" is required immediately upon expiry of the 60-day visitor admission." } }
-          ]
-        },
-        {
-          name: { fr: "Mali", en: "Mali" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi N° 04-058 (2004).", en: "Law N° 04-058 (2004)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le « Visa long séjour » est requis pour les séjours excédant 90 jours.", en: "The \"Long-Stay Visa\" is required for stays exceeding 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Dès l’arrivée avec un visa long séjour (ou après 90 jours sur un visa régulier), l’étranger doit solliciter une « Carte de séjour ». L’article 22 prévoit l’emprisonnement pour séjour sans permis.", en: "Upon arrival with a long-stay visa (or after 90 days on a regular visa), the foreigner must apply for a \"Residence Card\". Article 22 provides for imprisonment for staying without a permit." } }
-          ]
-        },
-        {
-          name: { fr: "Niger", en: "Niger" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Ordonnance N° 81-40 (1981).", en: "Ordinance N° 81-40 (1981)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les ressortissants étrangers ayant l’intention de séjourner plus de 90 jours doivent demander une « Carte de séjour » (permis de résidence temporaire).", en: "Foreign nationals intending to stay more than 90 days must apply for a \"Residence Card\" (Temporary Residence Permit)." } },
-            { label: { fr: "Procédure", en: "Procedure" }, text: { fr: "Cette ordonnance reste le socle du droit de l’immigration au Niger. Les citoyens de la CEDEAO nécessitent également des cartes de séjour pour l’établissement, bien que la procédure soit simplifiée.", en: "This ordinance remains the foundation of Nigerien immigration law. ECOWAS citizens also require residence cards for settlement, though the procedure is simplified." } }
-          ]
-        },
-        {
-          name: { fr: "Nigeria", en: "Nigeria" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "CERPAC requis pour emploi ou séjour > 90 jours (non-CEDEAO).", en: "CERPAC required for employment or stay > 90 days (non-ECOWAS)." },
-          instrument: { fr: "Immigration Act 2015.", en: "Immigration Act 2015." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les visas de court séjour permettent aux voyageurs de visiter le Nigeria pour une période n’excédant pas trois mois (90 jours) ».", en: "\"Short-Stay Visas allow travellers to visit Nigeria for a period not exceeding three months (90 days).\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Pour l’emploi ou la résidence au-delà de 90 jours, le CERPAC est obligatoire. Une mise à jour politique de 2025 a introduit des amendes journalières (15 USD) pour les dépassements de séjour, soulignant la rigueur de la limite.", en: "For employment or residence beyond 90 days, the CERPAC is mandatory. A 2025 policy update introduced daily fines (USD 15) for overstays, underlining the strictness of the limit." } }
-          ]
-        },
-        {
-          name: { fr: "Sénégal", en: "Senegal" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte d’identité d’étranger obligatoire après 90 jours.", en: "Foreigner’s ID card mandatory after 90 days." },
-          instrument: { fr: "Loi N° 71-10 (1971) et Décret 71-860.", en: "Law N° 71-10 (1971) and Decree 71-860." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Pour séjourner au Sénégal plus de 90 jours, vous devez obtenir une carte nationale d’identité étrangère (Carte d’Identité d’Étranger) ».", en: "\"To stay in Senegal beyond 90 days, you must obtain a foreigner’s national identity card (Carte d’Identité d’Étranger).\"" } },
-            { label: { fr: "Note", en: "Note" }, text: { fr: "Ceci s’applique même aux ressortissants exemptés de visa (comme les Français ou citoyens CEDEAO). La marque des 90 jours est le déclencheur légal définitif.", en: "This applies even to visa-exempt nationals (such as French or ECOWAS citizens). The 90-day mark is the definitive legal trigger." } }
-          ]
-        },
-        {
-          name: { fr: "Sierra Leone", en: "Sierra Leone" },
-          threshold: { fr: "30-90 Jours", en: "30-90 Days" },
-          tableNotes: { fr: "Permis de résidence requis pour séjours > 90 jours.", en: "Residence permit required for stays > 90 days." },
-          instrument: { fr: "Non-Citizens (Registration, Immigration and Expulsion) Act, 1965.", en: "Non-Citizens (Registration, Immigration and Expulsion) Act, 1965." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visas à entrer unique sont valides 90 jours à l’émission pour des visites jusqu’à un maximum de 30 jours.", en: "Single-entry visas are valid for 90 days from issuance, for visits of up to a maximum of 30 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Un permis de travail et de résidence doit être obtenu dans les 30 jours suivant l’arrivée » pour ceux qui ont l’intention de rester. L’un des seuils les plus courts du continent.", en: "\"A Work & Residence Permit must be obtained within 30 days of arrival\" for those intending to stay. One of the shortest thresholds on the continent." } }
-          ]
-        },
-        {
-          name: { fr: "Togo", en: "Togo" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi sur la police des étrangers (1987, actualisée 2022).", en: "Law on the Policing of Foreigners (1987, updated 2022)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visas touristiques sont valides jusqu’à 90 jours. « Tout étranger souhaitant séjourner […] pour une période excédant 90 jours doit détenir une carte de séjour ».", en: "Tourist visas are valid for up to 90 days. \"Any foreigner wishing to stay […] for a period exceeding 90 days must hold a residence card.\"" } },
-            { label: { fr: "Réforme", en: "Reform" }, text: { fr: "La nouvelle loi de 2022 a renforcé les pénalités pour dépassement de séjour et rationalisé le processus de permis de résidence.", en: "The new 2022 law strengthened overstay penalties and streamlined the residence permit process." } }
-          ]
-        }
-      ]
-    },
-    {
-      region: { fr: "Afrique centrale", en: "Central Africa" },
-      intro: { fr: "La région CEMAC soutient théoriquement la libre circulation, mais la mise en œuvre nationale est caractérisée par une haute sécurisation. Le seuil pour les visiteurs est généralement de 90 jours, mais l’exigence de permis de résidence (souvent liée à des cautions de rapatriement) est strictement appliquée.", en: "The CEMAC zone theoretically supports free movement, but national implementation is marked by high securitization. The visitor threshold is generally 90 days, but the residence permit requirement (often tied to repatriation bonds) is strictly enforced." },
-      countries: [
-        {
-          name: { fr: "Cameroun", en: "Cameroon" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Carte de séjour requise après 3 mois.", en: "Residence card required after 3 months." },
-          instrument: { fr: "Loi N° 97/012 (1997).", en: "Law N° 97/012 (1997)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "L’article 17 stipule : « Tout étranger […] doit, dans un délai de trois (3) mois […] se présenter aux autorités compétentes pour solliciter une carte de séjour ».", en: "Article 17 states: \"Any foreigner […] must, within three (3) months […] appear before the competent authorities to apply for a residence card.\"" } },
-            { label: { fr: "Mandat", en: "Mandate" }, text: { fr: "La marque des 3 mois est l’échéance statutaire pour demander une carte de séjour. Les visiteurs restant moins de ce délai sont des « visiteurs temporaires ».", en: "The 3-month mark is the statutory deadline to apply for a residence card. Visitors staying less than this period are \"temporary visitors\"." } }
-          ]
-        },
-        {
-          name: { fr: "RCA", en: "CAR" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Titre de séjour requis après 3 mois.", en: "Residence permit required after 3 months." },
-          instrument: { fr: "Code de l’Immigration.", en: "Immigration Code." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les exemptions de visa (pour la CEMAC) vont jusqu’à 90 jours. Pour les autres, les visas court séjour couvrent la même période.", en: "Visa exemptions (for CEMAC nationals) run up to 90 days. For others, short-stay visas cover the same period." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« À l’arrivée, l’individu doit demander un permis de résidence (Titre de Séjour) pour tout séjour supérieur à trois mois ».", en: "\"Upon arrival, the individual must apply for a residence permit (Titre de Séjour) for any stay exceeding three months.\"" } }
-          ]
-        },
-        {
-          name: { fr: "Tchad", en: "Chad" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Carte de séjour requise après 3 mois.", en: "Residence card required after 3 months." },
-          instrument: { fr: "Ordonnance N° 27-62.", en: "Ordinance N° 27-62." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Similaire aux autres États de la CEMAC, la période visiteur est plafonnée à 3 mois. « Une carte de séjour est requise pour les expatriés ».", en: "Similar to other CEMAC states, the visitor period is capped at 3 months. \"A residence card is required for expatriates.\"" } },
-            { label: { fr: "Enregistrement", en: "Registration" }, text: { fr: "L’enregistrement auprès de l’immigration est requis dans les 72 heures suivant l’arrivée, une mesure de sécurité commune au Sahel.", en: "Registration with immigration authorities is required within 72 hours of arrival, a security measure common across the Sahel." } }
-          ]
-        },
-        {
-          name: { fr: "Congo (Rep)", en: "Congo (Rep.)" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Permis de résidence requis après 3 mois.", en: "Residence permit required after 3 months." },
-          instrument: { fr: "Loi N° 23-96 (1996).", en: "Law N° 23-96 (1996)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les étrangers séjournant […] devront dans les trois mois, se soumettre aux dispositions qui précèdent » (concernant la résidence).", en: "\"Foreigners staying […] must, within three months, comply with the aforementioned provisions\" (regarding residence)." } },
-            { label: { fr: "Exigence", en: "Requirement" }, text: { fr: "Un permis de résidence est obligatoire après l’expiration de la fenêtre visiteur de 3 mois.", en: "A residence permit is mandatory upon expiry of the 3-month visitor window." } }
-          ]
-        },
-        {
-          name: { fr: "RDC", en: "DR Congo" },
-          threshold: { fr: "~6 Mois", en: "~6 Months" },
-          tableNotes: { fr: "Visa voyage max 6 mois. Visa établissement pour résidence.", en: "Travel visa max 6 months. Settlement visa for residence." },
-          instrument: { fr: "Ordonnance-Loi 83-033 relative à la Police des Étrangers.", en: "Ordinance-Law 83-033 on the Policing of Foreigners." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le « Visa de voyage » autorise un séjour jusqu’à 6 mois. C’est toutefois la limite supérieure pour un visiteur.", en: "The \"Travel Visa\" authorizes a stay of up to 6 months. This is nonetheless the upper limit for a visitor." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Pour l'« établissement » (résidence), un « Visa d’Établissement » spécifique est requis. La RDC permet une validité de visa visiteur jusqu’à 6 mois, mais l’intention de résidence doit être déclarée plus tôt.", en: "For \"settlement\" (residence), a specific \"Settlement Visa\" is required. The DRC allows a visitor visa validity of up to 6 months, but intent to reside must be declared earlier." } }
-          ]
-        },
-        {
-          name: { fr: "Guinée Équatoriale", en: "Equatorial Guinea" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Permis de résidence requis après 90 jours.", en: "Residence permit required after 90 days." },
-          instrument: { fr: "Loi Organique N° 3/2010.", en: "Organic Law N° 3/2010." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les visas de court terme sont valides pour 90 jours. Pour des séjours plus longs, vous devez vous adresser aux postes de police locaux ».", en: "\"Short-term visas are valid for 90 days. For longer stays, you must apply at local police stations.\"" } },
-            { label: { fr: "Exigence", en: "Requirement" }, text: { fr: "Les permis de résidence sont requis pour tout séjour à long terme au-delà de la limite de 3 mois. Les nationaux CEMAC peuvent entrer avec une CNI, mais le seuil s’applique.", en: "Residence permits are required for any long-term stay beyond the 3-month limit. CEMAC nationals may enter with a national ID card, but the threshold still applies." } }
-          ]
-        },
-        {
-          name: { fr: "Gabon", en: "Gabon" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi N° 5/86.", en: "Law N° 5/86." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les visiteurs qui souhaitent rester dans le pays pour plus de 90 jours doivent obtenir un permis de résidence (carte de séjour) ».", en: "\"Visitors wishing to remain in the country for more than 90 days must obtain a residence permit (residence card).\"" } },
-            { label: { fr: "Application", en: "Enforcement" }, text: { fr: "Stricte. Les visas de sortie ne sont plus requis pour les résidents, mais la carte de séjour est obligatoire après 3 mois.", en: "Strict. Exit visas are no longer required for residents, but the residence card is mandatory after 3 months." } }
-          ]
-        },
-        {
-          name: { fr: "Sao Tomé", en: "Sao Tome" },
-          threshold: { fr: "15-30 Jours", en: "15-30 Days" },
-          tableNotes: { fr: "Seuil très court. Résidence requise après 30-90 jours.", en: "Very short threshold. Residence required after 30-90 days." },
-          instrument: { fr: "Loi N° 5/2008.", en: "Law N° 5/2008." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les exemptions de visa sont souvent de 15 jours. Les visas touristiques sont généralement valides pour 30 jours.", en: "Visa exemptions are often 15 days. Tourist visas are generally valid for 30 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Pour les séjours plus longs que ces courtes durées, un permis de résidence est requis. Le seuil initial de visiteur est notablement plus court que la moyenne continentale.", en: "For stays longer than these short periods, a residence permit is required. The initial visitor threshold is notably shorter than the continental average." } }
-          ]
-        },
-        {
-          name: { fr: "Angola", en: "Angola" },
-          threshold: { fr: "90 Jours (Agrégé)", en: "90 Days (Aggregate)" },
-          tableNotes: { fr: "30 jours par visite, max 90 jours/an.", en: "30 days per visit, max 90 days/year." },
-          instrument: { fr: "Loi N° 13/19 (2019).", en: "Law N° 13/19 (2019)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visas touristiques sont valides pour 120 jours, permettant des entrées multiples pour un séjour de jusqu’à 30 jours par visite. Crucialement, le séjour total ne peut excéder 90 jours par an.", en: "Tourist visas are valid for 120 days, allowing multiple entries for stays of up to 30 days per visit. Crucially, the total stay cannot exceed 90 days per year." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Les permis de résidence sont requis pour l’établissement au-delà de cette limite agrégée.", en: "Residence permits are required for settlement beyond this aggregate limit." } }
-          ]
-        },
-        {
-          name: { fr: "Burundi", en: "Burundi" },
-          threshold: { fr: "30 Jours (extensible)", en: "30 Days (extendable)" },
-          tableNotes: { fr: "Permis de résidence généralement requis après 3 mois.", en: "Residence permit generally required after 3 months." },
-          instrument: { fr: "Loi N° 1/13 (2011).", en: "Law N° 1/13 (2011)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les voyageurs obtiennent un visa de 30 jours à l’arrivée. Ceci peut être étendu. « Ceux qui restent plus de 30 jours peuvent aussi demander un visa de trois mois […] Permis de résidence requis pour plus longtemps ».", en: "Travellers obtain a 30-day visa on arrival. This can be extended. \"Those staying more than 30 days may also apply for a three-month visa […] A residence permit is required for longer stays.\"" } },
-            { label: { fr: "Limite", en: "Limit" }, text: { fr: "Le plafond visiteur est généralement fixé à 3 mois avant que le permis de résidence ne devienne nécessaire.", en: "The visitor cap is generally set at 3 months before a residence permit becomes necessary." } }
-          ]
-        },
-        {
-          name: { fr: "Rwanda", en: "Rwanda" },
-          threshold: { fr: "30-90 Jours", en: "30-90 Days" },
-          tableNotes: { fr: "Permis requis après 30/90 jours selon origine.", en: "Permit required after 30/90 days depending on origin." },
-          instrument: { fr: "Loi N° 57/2018.", en: "Law N° 57/2018." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "30 jours pour beaucoup de nationaux ; 90 jours pour les accords spécifiques (ex: CAE, UA).", en: "30 days for many nationals; 90 days under specific agreements (e.g. EAC, AU)." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Permis de résidence temporaire […] période de grâce de 15 jours à l’arrivée […] pour postuler ». Les visiteurs purs peuvent rester jusqu’à la validité de leur visa.", en: "\"Temporary residence permit […] 15-day grace period upon arrival […] to apply.\" Pure visitors may stay until their visa’s validity expires." } }
-          ]
-        }
-      ]
-    },
-    {
-      region: { fr: "Afrique de l’Est", en: "East Africa" },
-      intro: { fr: "La Communauté d’Afrique de l’Est (CAE) fournit un cadre robuste pour le mouvement, mais des lois nationales distinctes s’appliquent aux non-citoyens de la CAE. Le seuil est généralement de 90 jours, avec des allocations spécifiques (souvent 6 mois) pour les visiteurs régionaux. Forte progression de la réciprocité, notamment entre la RDC, l’Ouganda et le Sud-Soudan.", en: "The East African Community (EAC) provides a robust framework for movement, but distinct national laws apply to non-EAC citizens. The threshold is generally 90 days, with specific allowances (often 6 months) for regional visitors. Strong progress on reciprocity, notably between the DRC, Uganda and South Sudan." },
-      countries: [
-        {
-          name: { fr: "Comores", en: "Comoros" },
-          threshold: { fr: "45 Jours", en: "45 Days" },
-          tableNotes: { fr: "Visa à l’arrivée 45 jours. Permis résidence pour plus long.", en: "45-day visa on arrival. Residence permit for longer stays." },
-          instrument: { fr: "Loi N° 88-025 (1988).", en: "Law N° 88-025 (1988)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le visa à l’arrivée est valide pour 45 jours.", en: "The visa on arrival is valid for 45 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Tout étranger souhaitant rester au-delà de cette période doit demander un permis de résidence. C’est une durée spécifique à l’archipel, légèrement plus courte que les 90 jours standards.", en: "Any foreigner wishing to stay beyond this period must apply for a residence permit. This is an archipelago-specific duration, slightly shorter than the standard 90 days." } }
-          ]
-        },
-        {
-          name: { fr: "Djibouti", en: "Djibouti" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de séjour requise après 90 jours.", en: "Residence card required after 90 days." },
-          instrument: { fr: "Loi N° 201/AN/07.", en: "Law N° 201/AN/07." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« La loi sur l’immigration djiboutienne permet aux visiteurs d’entrer et de rester pour 90 jours avec un eVisa ».", en: "\"Djiboutian immigration law allows visitors to enter and stay for 90 days with an eVisa.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Ceux souhaitant rester plus de 90 jours doivent travailler avec les autorités pour ajuster leur statut » (Carte de séjour).", en: "\"Those wishing to stay longer than 90 days must work with the authorities to adjust their status\" (Residence Card)." } }
-          ]
-        },
-        {
-          name: { fr: "Érythrée", en: "Eritrea" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Permis de résidence requis après 3-6 mois.", en: "Residence permit required after 3-6 months." },
-          instrument: { fr: "Proclamation N° 24/1992.", en: "Proclamation N° 24/1992." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Un visa touristique […] peut permettre au titulaire de rester en Érythrée pendant les trois mois ».", en: "\"A tourist visa […] may allow the holder to stay in Eritrea for the three months.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Tout étranger qui […] a séjourné pour pas plus de six mois doit demander un permis de résidence ». Bien que le visa touristique soit de 3 mois, la date limite absolue pour la résidence semble être de 6 mois.", en: "\"Any foreigner who […] has stayed for no more than six months must apply for a residence permit.\" While the tourist visa is 3 months, the absolute deadline for residence appears to be 6 months." } }
-          ]
-        },
-        {
-          name: { fr: "Éthiopie", en: "Ethiopia" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "ID de Résidence requise après 90 jours.", en: "Residence ID required after 90 days." },
-          instrument: { fr: "Immigration Proclamation N° 354/2003.", en: "Immigration Proclamation N° 354/2003." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Lese-visas touristiques sont émis pour 30 ou 90 jours.", en: "Tourist e-visas are issued for 30 or 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Tout étranger qui […] a l’intention de rester pour plus de quatre-vingt-dix jours […] doit s’enregistrer dans les trente jours suivant son arrivée ». La marque des 90 jours est le seuil critique.", en: "\"Any foreigner who […] intends to stay for more than ninety days […] must register within thirty days of arrival.\" The 90-day mark is the critical threshold." } }
-          ]
-        },
-        {
-          name: { fr: "Kenya", en: "Kenya" },
-          threshold: { fr: "90 Jours (extensible)", en: "90 Days (extendable)" },
-          tableNotes: { fr: "Max 6 mois pass visiteur. Permis requis ensuite.", en: "Max 6 months visitor pass. Permit required thereafter." },
-          instrument: { fr: "Kenya Citizenship and Immigration Act 2011.", en: "Kenya Citizenship and Immigration Act 2011." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Un pass visiteur est valide pour 3 mois initialement. Il peut être étendu pour 3 autres mois. La période agrégée maximale est de 6 mois.", en: "A visitor’s pass is initially valid for 3 months. It can be extended for a further 3 months. The maximum aggregate period is 6 months." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Au-delà de 6 mois, un permis (classe K, etc.) est strictement requis. La transition de visiteur à résident doit se produire avant le plafond de 6 mois.", en: "Beyond 6 months, a Permit (Class K, etc.) is strictly required. The transition from Visitor to Resident must occur before the 6-month cap." } }
-          ]
-        },
-        {
-          name: { fr: "Madagascar", en: "Madagascar" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Carte de résident requise après 3 mois.", en: "Resident card required after 3 months." },
-          instrument: { fr: "Loi N° 62-006 (1962).", en: "Law N° 62-006 (1962)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les étrangers entrant à Madagascar pour une période n’excédant pas trois mois sont des non-immigrants ».", en: "\"Foreigners entering Madagascar for a period not exceeding three months are non-immigrants.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Les étrangers séjournant […] durant une période supérieure à trois mois sont des immigrants ». Ainsi, le seuil de résidence est de 3 mois.", en: "\"Foreigners staying […] for a period exceeding three months are immigrants.\" The residence threshold is thus 3 months." } }
-          ]
-        },
-        {
-          name: { fr: "Maurice", en: "Mauritius" },
-          threshold: { fr: "90-180 Jours", en: "90-180 Days" },
-          tableNotes: { fr: "Max 180 jours/an touriste. Permis pour plus long/travail.", en: "Max 180 tourist days/year. Permit for longer stays/work." },
-          instrument: { fr: "Immigration Act 2022.", en: "Immigration Act 2022." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Les visas touristiques permettent un séjour cumulatif de 180 jours par an. Toutefois, une visite unique est souvent plafonnée à 90 jours.", en: "Tourist visas allow a cumulative stay of 180 days per year. However, a single visit is often capped at 90 days." } },
-            { label: { fr: "Premium Visa", en: "Premium Visa" }, text: { fr: "Maurice a introduit un « Premium Visa » permettant un séjour d'1 an pour les nomades numériques. Les permis de résidence standards sont pour l’emploi/investissement.", en: "Mauritius introduced a \"Premium Visa\" allowing a 1-year stay for digital nomads. Standard residence permits are for employment/investment." } }
-          ]
-        },
-        {
-          name: { fr: "Seychelles", en: "Seychelles" },
-          threshold: { fr: "3 Mois", en: "3 Months" },
-          tableNotes: { fr: "Permis visiteur extensible jusqu’à 12 mois.", en: "Visitor permit extendable up to 12 months." },
-          instrument: { fr: "Immigration Decree 1979.", en: "Immigration Decree 1979." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Un permis visiteur est valide pour 3 mois initialement.", en: "A visitor’s permit is initially valid for 3 months." } },
-            { label: { fr: "Extension", en: "Extension" }, text: { fr: "Il peut être étendu par tranches de 3 mois jusqu’à un maximum de 12 mois. On peut rester « visiteur » jusqu’à un an, mais cela exige une extension active.", en: "It can be extended in 3-month increments up to a maximum of 12 months. One can remain a \"visitor\" for up to a year, but this requires active extension." } }
-          ]
-        },
-        {
-          name: { fr: "Somalie", en: "Somalia" },
-          threshold: { fr: "30 Jours", en: "30 Days" },
-          tableNotes: { fr: "Permis de résidence requis pour plus long.", en: "Residence permit required for longer stays." },
-          instrument: { fr: "Immigration Law 1966.", en: "Immigration Law 1966." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le visa à l’arrivée est valide pour 30 jours.", en: "The visa on arrival is valid for 30 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Les visas long terme ont une durée qui excède 90 jours […] les détenteurs de ces types de visas reçoivent la résidence ». La limite visiteur est très courte.", en: "\"Long-term visas have a duration exceeding 90 days […] holders of these visa types receive residence.\" The visitor limit is very short." } }
-          ]
-        },
-        {
-          name: { fr: "Soudan", en: "Sudan" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Enregistrement étranger requis après 3 mois.", en: "Foreigner registration required after 3 months." },
-          instrument: { fr: "Passports and Immigration Act de 1994.", en: "Passports and Immigration Act of 1994." },
-          details: [
-            { label: { fr: "Analyse Juridique", en: "Legal Analysis" }, text: { fr: "La loi dispose qu'« aucun visa n’est requis pour les visiteurs qui ne restent pas au Soudan plus de trois mois ».", en: "The law provides that \"no visa is required for visitors who do not remain in Sudan for more than three months.\"" } },
-            { label: { fr: "Obligation de résidence", en: "Residence Obligation" }, text: { fr: "La section 25 impose que « tout étranger résidant au Soudan pour plus de trois mois doit s’adresser à l’officier d’enregistrement […] pour se faire enregistrer ». De plus, les étrangers doivent signaler leur présence dans les 3 jours suivant l’arrivée.", en: "Section 25 requires that \"any foreigner residing in Sudan for more than three months must apply to the registration officer […] to be registered.\" Foreigners must also report their presence within 3 days of arrival." } }
-          ]
-        },
-        {
-          name: { fr: "Soudan du Sud", en: "South Sudan" },
-          threshold: { fr: "90 Jours (3 Mois)", en: "90 Days (3 Months)" },
-          tableNotes: { fr: "Permis de résidence requis après 3 mois.", en: "Residence permit required after 3 months." },
-          instrument: { fr: "Passports and Immigration Act, 2011.", en: "Passports and Immigration Act, 2011." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les touristes séjournant pour une période n’excédant pas trois mois au Nouveau Soudan sont exemptés de prendre des permis de résidence ».", en: "\"Tourists staying for a period not exceeding three months in New Sudan are exempted from obtaining residence permits.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Permis de résidence requis strictement après 3 mois.", en: "Residence permit strictly required after 3 months." } }
-          ]
-        },
-        {
-          name: { fr: "Tanzanie", en: "Tanzania" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Permis de Résidence requis après 90 jours.", en: "Residence Permit required after 90 days." },
-          instrument: { fr: "Immigration Act 1995 (Cap 54).", en: "Immigration Act 1995 (Cap 54)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« La validité du Pass Visiteur n’excédera pas 90 jours ».", en: "\"The validity of the Visitor’s Pass shall not exceed 90 days.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Tout séjour au-delà de 90 jours nécessite un permis de résidence (Classe A, B, ou C).", en: "Any stay beyond 90 days requires a Residence Permit (Class A, B, or C)." } }
-          ]
-        },
-        {
-          name: { fr: "Ouganda", en: "Uganda" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Special Pass ou Entry Permit requis après 90 jours.", en: "Special Pass or Entry Permit required after 90 days." },
-          instrument: { fr: "Citizenship and Immigration Control Act (Cap 66).", en: "Citizenship and Immigration Control Act (Cap 66)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Un étranger en possession d’un pass visiteur valide ou spécial dont la période de séjour n’excède pas quatre-vingt-dix jours » est exempté de l’enregistrement des étrangers.", en: "\"A foreigner in possession of a valid visitor’s or special pass whose period of stay does not exceed ninety days\" is exempt from alien registration." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Les séjours au-delà de 90 jours nécessitent généralement un Special Pass (pour courtes extensions) ou un Entry Permit (Travail/Résidence).", en: "Stays beyond 90 days generally require a Special Pass (for short extensions) or an Entry Permit (Work/Residence)." } }
-          ]
-        }
-      ]
-    },
-    {
-      region: { fr: "Afrique australe", en: "Southern Africa" },
-      intro: { fr: "La région de la SADC se caractérise par un calcul « jours par an » pour les visiteurs. Ailleurs, une sortie suivie d’une réentrée — le « border run » — remet le compteur de 90 jours à zéro. Plusieurs pays de la SADC, dont l’Afrique du Sud et le Botswana, appliquent au contraire une limite annuelle cumulée, pour empêcher la résidence de fait.", en: "The SADC region is characterized by a \"days per year\" calculation for visitors. Unlike other regions where an exit-and-re-entry (\"border run\") resets the 90-day counter, SADC countries such as South Africa and Botswana often apply an aggregate annual cap to prevent de facto residence." },
-      countries: [
-        {
-          name: { fr: "Botswana", en: "Botswana" },
-          threshold: { fr: "90 Jours (Agrégé)", en: "90 Days (Aggregate)" },
-          tableNotes: { fr: "Limite stricte de 90 jours par année civile.", en: "Strict 90-day limit per calendar year." },
-          instrument: { fr: "Immigration Act 2011.", en: "Immigration Act 2011." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Un non-citoyen […] ne restera pas au Botswana pour plus de 90 jours au total dans une année quelconque ».", en: "\"A non-citizen […] shall not remain in Botswana for more than 90 days in aggregate in any given year.\"" } },
-            { label: { fr: "Limite Stricte", en: "Strict Limit" }, text: { fr: "Rester au-delà de 90 jours dans une année civile est strictement interdit sans un permis de résidence ou une dérogation spéciale.", en: "Staying beyond 90 days in a calendar year is strictly prohibited without a residence permit or special exemption." } }
-          ]
-        },
-        {
-          name: { fr: "Eswatini", en: "Eswatini" },
-          threshold: { fr: "60 Jours", en: "60 Days" },
-          tableNotes: { fr: "30 jours + 30 extension. Permis résidence après 60 jours.", en: "30 days + 30-day extension. Residence permit after 60 days." },
-          instrument: { fr: "Immigration Act 1982.", en: "Immigration Act 1982." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "L’entrée sans visa (ou visa à l’arrivée) est typiquement pour 30 jours. Elle peut être étendue pour 30 autres jours.", en: "Visa-free (or on-arrival visa) entry is typically for 30 days. It can be extended for a further 30 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Si vous voulez rester plus de 60 jours, vous devez demander un permis de résidence temporaire ». C’est plus serré que la norme de 90 jours.", en: "\"If you want to stay longer than 60 days, you must apply for a temporary residence permit.\" This is tighter than the 90-day norm." } }
-          ]
-        },
-        {
-          name: { fr: "Lesotho", en: "Lesotho" },
-          threshold: { fr: "44-90 Jours", en: "44-90 Days" },
-          tableNotes: { fr: "Permis de résidence requis après 90 jours.", en: "Residence permit required after 90 days." },
-          instrument: { fr: "Aliens Control Act 1966.", en: "Aliens Control Act 1966." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les visiteurs avec un visa à entrer unique […] peuvent rester pour une période maximale de 44 jours ». Des permis temporaires peuvent être émis jusqu’à 90 jours.", en: "\"Visitors with a single-entry visa […] may stay for a maximum period of 44 days.\" Temporary permits may be issued for up to 90 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Les séjours au-delà de la limite du permis temporaire (90 jours) exigent un permis de résidence.", en: "Stays beyond the temporary permit limit (90 days) require a residence permit." } }
-          ]
-        },
-        {
-          name: { fr: "Malawi", en: "Malawi" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "permis de résidence temporaire requis après 90 jours.", en: "Temporary Residence Permit required after 90 days." },
-          instrument: { fr: "Immigration Act (Cap 15:03).", en: "Immigration Act (Cap 15:03)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le permis visiteur est valide pour 30 jours, extensible pour 60 jours (Total 90).", en: "The visitor’s permit is valid for 30 days, extendable for 60 days (total 90)." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Délivré à un visiteur […] qui a résidé au Malawi pour le maximum de 90 jours […] Un permis de résidence temporaire » est alors requis.", en: "\"Issued to a visitor […] who has resided in Malawi for the maximum of 90 days […] A Temporary Residence Permit\" is then required." } }
-          ]
-        },
-        {
-          name: { fr: "Mozambique", en: "Mozambique" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Nouvelle loi permet 90 jours. Résidence (DIRE) pour plus long.", en: "New law allows 90 days. Residence (DIRE) for longer stays." },
-          instrument: { fr: "Loi N° 23/2022 (Nouvelle Loi Immigration).", en: "Law N° 23/2022 (New Immigration Law)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Les citoyens étrangers avec un visa touristique peuvent maintenant rester dans le pays pour une période de 90 jours, continus ou interrompus durant 12 mois ».", en: "\"Foreign nationals with a tourist visa may now stay in the country for a period of 90 days, continuous or interrupted, within 12 months.\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "« Le permis de résidence temporaire du Mozambique est requis pour les nationaux étrangers qui ont l’intention de rester […] pour plus de trois mois ».", en: "\"Mozambique’s Temporary Residence Permit is required for foreign nationals intending to stay […] for more than three months.\"" } }
-          ]
-        },
-        {
-          name: { fr: "Namibie", en: "Namibia" },
-          threshold: { fr: "90 Jours (Agrégé)", en: "90 Days (Aggregate)" },
-          tableNotes: { fr: "Limite stricte de 90 jours par année civile.", en: "Strict 90-day limit per calendar year." },
-          instrument: { fr: "Immigration Control Act 7 of 1993.", en: "Immigration Control Act 7 of 1993." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Le maximum de quatre-vingt-dix (90) jours par an pour visite peut être pris en une fois ou en partie ».", en: "\"The maximum of ninety (90) days per year for a visit may be taken all at once or in parts.\"" } },
-            { label: { fr: "Limite Stricte", en: "Strict Limit" }, text: { fr: "Similaire au Botswana, la limite annuelle de 90 jours est strictement appliquée pour empêcher le tourisme perpétuel.", en: "Similar to Botswana, the 90-day annual limit is strictly enforced to prevent perpetual tourism." } }
-          ]
-        },
-        {
-          name: { fr: "Afrique du Sud", en: "South Africa" },
-          threshold: { fr: "90 Jours (+90 ext)", en: "90 Days (+90 ext)" },
-          tableNotes: { fr: "Max 180 jours. Visa Résidence requis pour > 3 mois.", en: "Max 180 days. Residence Visa required for > 3 months." },
-          instrument: { fr: "Immigration Act 13 of 2002.", en: "Immigration Act 13 of 2002." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "Le visa visiteur est valide pour 90 jours. Il peut être étendu une fois pour 90 autres jours (Total 180).", en: "The visitor’s visa is valid for 90 days. It can be extended once for a further 90 days (total 180)." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Pour des séjours excédant 3 mois (qui ne sont pas de simples extensions touristiques) ou 3 ans (visa visiteur long séjour), un visa de résidence temporaire (TRV) est requis.", en: "For stays exceeding 3 months (that are not simple tourist extensions) or 3 years (long-stay visitor visa), a Temporary Residence Visa (TRV) is required." } }
-          ]
-        },
-        {
-          name: { fr: "Zambie", en: "Zambia" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Visiting Permit pour > 90 jours.", en: "Visiting Permit for > 90 days." },
-          instrument: { fr: "Immigration and Deportation Act 2010.", en: "Immigration and Deportation Act 2010." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Tous les visiteurs ordinaires et touristes ont droit à une visite gratuite de quatre-vingt-dix (90) jours dans toute période de douze (12) mois ». Les visiteurs d’affaires sont limités à 30 jours.", en: "\"All ordinary visitors and tourists are entitled to a free ninety (90) day visit within any twelve (12) month period.\" Business visitors are limited to 30 days." } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Pour rester plus longtemps, il faut demander un « Visiting Permit » (valide 3 mois, jusqu’à 9 mois total) ou un permis de résidence.", en: "To stay longer, one must apply for a \"Visiting Permit\" (valid 3 months, up to 9 months total) or a Residence Permit." } }
-          ]
-        },
-        {
-          name: { fr: "Zimbabwe", en: "Zimbabwe" },
-          threshold: { fr: "90 Jours", en: "90 Days" },
-          tableNotes: { fr: "Max 90 jours touriste. Permis requis ensuite.", en: "Max 90 tourist days. Permit required thereafter." },
-          instrument: { fr: "Immigration Act (Chapitre 4:02).", en: "Immigration Act (Chapter 4:02)." },
-          details: [
-            { label: { fr: "Analyse", en: "Analysis" }, text: { fr: "« Vous pouvez demander 2 extensions consécutives (pour un total de 90 jours) ».", en: "\"You may apply for 2 consecutive extensions (for a total of 90 days).\"" } },
-            { label: { fr: "Obligation", en: "Obligation" }, text: { fr: "Les séjours au-delà de 90 jours exigent un permis (étudiant, emploi ou résidence).", en: "Stays beyond 90 days require a permit (Student, Employment, or Residence)." } }
-          ]
-        }
-      ]
-    }
-  ];
-
+  const [stayFilter,setStayFilter] = useState('');
+  const legalMatrixData = makeStayMatrix(countryData,stayFilter);
+  const visibleCount = legalMatrixData.reduce((n,g) => n + g.countries.length,0);
   const exportRecsCSV = () => {
     const rows = recsList.map(r => ({
       rec_id: r.id, name_fr: r.name.fr, name_en: r.name.en,
@@ -9884,10 +9292,15 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
     const rows = legalMatrixData.flatMap(reg => reg.countries.map(c => ({
       region_fr: reg.region.fr, region_en: reg.region.en,
       country_fr: c.name.fr, country_en: c.name.en,
-      visitor_threshold_fr: c.threshold.fr, visitor_threshold_en: c.threshold.en,
-      legal_instrument_fr: c.instrument?.fr,
-      table_notes_fr: c.tableNotes?.fr,
-      visa_open_to_all_africa: opennessByName(c.name.fr)?.tier || '',
+      iso2:c.iso2, scope:c.scope, reference_fr:c.threshold.fr, reference_en:c.threshold.en,
+      category_fr:c.instrument.fr, category_en:c.instrument.en,
+      notes_fr:c.tableNotes.fr, notes_en:c.tableNotes.en,
+      source:c.url, reviewed_on:'2026-12-20',
+      visa_open_to_all_africa: visaOpenToAllAfrica[c.iso2]?.tier || '',
+      visa_source:visaSource,
+
+
+
     })));
     downloadCSV('african_mobility_legal_matrix.csv', toCSV(rows));
   };
@@ -9906,7 +9319,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
 
       <BarreSection lang={lang}>
         <CsvButton onClick={exportRecsCSV} label={tr({ fr: "CER (CSV)", en: "RECs (CSV)" }, lang)} />
-        <CsvButton onClick={exportLegalMatrixCSV} label={tr({ fr: "Matrice juridique (CSV)", en: "Legal matrix (CSV)" }, lang)} />
+        <CsvButton onClick={exportLegalMatrixCSV} label={tr({ fr: "Séjours · sélection (CSV)", en: "Stays · selection (CSV)" }, lang)} />
       </BarreSection>
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Visas en Afrique · édition 2026","en":"Visa openness in Africa · 2026"},lang)}</h2>
@@ -9999,7 +9412,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 family: tr({ fr: "États juridiques", en: "Legal frameworks" }, lang),
                 items: [
                   { id: 'matrix', label: tr({ fr: "Entrées & séjours", en: "Entry & residence" }, lang),
-                    hint: tr({ fr: "Les 54 pays : seuils légaux, instruments, ouverture", en: "All 54 countries: legal thresholds, instruments, openness" }, lang)},
+          hint:tr({fr:'54 pays · conditions de visite et démarches de séjour',en:'54 countries · visit conditions and residence procedures'},lang)},
                 ],
               },
             ].map((group, gi) => {
@@ -10728,12 +10141,12 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="bg-slate-900 text-white p-6 md:p-8 rounded-xl shadow-md border border-slate-800">
               <span className="surtitre text-blue-400">
-                {tr({ fr: "Cartographie Réglementaire Continentale", en: "Continental Regulatory Mapping" }, lang)}
+                {tr({fr:'54 pays · Entrée et séjour',en:'54 countries · Entry and stay'},lang)}
               </span>
               <h2 className="font-serif font-bold text-2xl md:text-3xl mb-4 leading-tight">
-                {tr({ fr: "Entre le visiteur et le résident, une frontière juridique nette", en: "Between visitor and resident, a sharp legal boundary" }, lang)}
+                {tr({fr:'Combien de temps peut-on rester ?',en:'How long can a visitor stay?'},lang)}
               </h2>
-              <Prose className="text-slate-300 text-sm md:text-base leading-relaxed max-w-4xl" lang={lang}>{tr({ fr: "La comparaison des seuils d’entrée et des obligations de résidence, État par État, fait apparaître une frontière juridique nette entre deux statuts. Le « visiteur » est admis de plein droit pour le commerce ou le tourisme de courte durée ; l’« immigrant », lui, ne s’établit qu’au terme d’une décision discrétionnaire de l’État. Le seuil qui sépare les deux est de 90 jours dans la grande majorité des législations africaines recensées ici, ce qui en fait le point de bascule le plus comparable d’un pays à l’autre.", en: "Comparing entry thresholds and residence obligations state by state brings out a sharp legal boundary between two statuses. The \"visitor\" is admitted as of right for trade or short-stay tourism; the \"immigrant\" settles only at the end of a discretionary decision by the state. The threshold separating the two is 90 days in the great majority of the African statutes surveyed here, which makes it the most comparable tipping point from one country to the next." }, lang)}</Prose>
+              <Prose className="text-slate-300 text-sm md:text-base leading-relaxed max-w-4xl" lang={lang}>{tr({fr:'La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.',en:'Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.'},lang)}</Prose>
             </div>
 
             {/* Disclaimer Methodologique */}
@@ -10743,82 +10156,22 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 <div>
                   <h3 className="text-sm font-bold text-amber-900 mb-1">{tr({ fr: "À propos de ces données", en: "About this data" }, lang)}</h3>
                   <p className="text-xs text-amber-800 leading-relaxed">
-                    {lang === 'fr' ? (
-                      <>Ce tableau de synthèse et les fiches détaillées par pays résultent d’une <strong>analyse comparative des instruments juridiques nationaux</strong> (Lois sur l’immigration et codes des étrangers) en vigueur sur le continent en 2025. Ces données contextualisent les indicateurs de l’Africa Visa Openness Index (BAD).</>
-                    ) : (
-                      <>This summary table and the detailed country sheets result from a <strong>comparative analysis of national legal instruments</strong> (immigration laws and codes on foreigners) in force across the continent in 2025. This data contextualizes the Africa Visa Openness Index (AfDB) indicators.</>
-                    )}
+                    {tr({fr:'Chaque pays présente un cas précis, selon la nationalité, le motif ou la démarche. Les durées ne sont pas directement comparables. Les étoiles suivent la classification AVOI 2026. Avant un voyage, vérifier les règles auprès des autorités compétentes.',en:'Each country illustrates a specific nationality, purpose or procedure. Durations cannot be compared directly. Stars follow the 2026 AVOI classification. Check with the relevant authorities before travel.'},lang)}
+
+
+
+
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Distribution des seuils légaux (54 pays) */}
-            {(() => {
-              const parseThresholdDays = (str) => {
-                const hasDays = /\d+\s*(Jours?|Days?)/i.test(str);
-                if (!hasDays) {
-                  const monthMatch = str.match(/(\d+)\s*(Mois|Months?)/i);
-                  if (monthMatch) return parseInt(monthMatch[1], 10) * 30;
-                }
-                const nums = str.match(/\d+/g);
-                if (!nums) return null;
-                return Math.max(...nums.map(Number));
-              };
-              const buckets = [
-                { key: '<=30', labelFr: '≤ 30 jours', labelEn: '≤ 30 days', test: (d) => d <= 30 },
-                { key: '31-89', labelFr: '31-89 jours', labelEn: '31-89 days', test: (d) => d > 30 && d < 90 },
-                { key: '90', labelFr: '90 jours (la norme)', labelEn: '90 days (the norm)', test: (d) => d === 90 },
-                { key: '91-179', labelFr: '91-179 jours', labelEn: '91-179 days', test: (d) => d > 90 && d < 180 },
-                { key: '>=180', labelFr: '≥ 180 jours', labelEn: '≥ 180 days', test: (d) => d >= 180 },
-              ];
-              const allCountries = legalMatrixData.flatMap((r) => r.countries);
-              const counts = buckets.map((b) => {
-                const members = allCountries.filter((c) => {
-                  const d = parseThresholdDays(c.threshold.en);
-                  return d !== null && b.test(d);
-                });
-                return { ...b, count: members.length, members };
-              });
-              const maxCount = Math.max(...counts.map((c) => c.count), 1);
-              return (
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                  <h3 className="text-sm font-bold text-slate-800 mb-1">
-                    {tr({ fr: "Distribution des seuils légaux de visiteur (54 pays)", en: "Distribution of legal visitor thresholds (54 countries)" }, lang)}
-                  </h3>
-                  <Prose className="text-xs text-slate-500 mb-5" lang={lang}>{tr({ fr: "Nombre de pays par palier de seuil, calculé en direct depuis la matrice ci-dessous.", en: "Number of countries per threshold band, computed live from the matrix below." }, lang)}</Prose>
-                  <div className="space-y-3">
-                    {counts.filter((b) => b.count > 0).map((b) => (
-                      <div key={b.key} className="flex items-center gap-3">
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide w-28 shrink-0">{tr({ fr: b.labelFr, en: b.labelEn }, lang)}</span>
-                        <div className="flex-1 h-4 bg-slate-100 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all duration-700 ${b.key === '90' ? 'bg-amber-600' : 'bg-slate-400'}`}
-                            style={{ width: `${Math.max(3, (b.count / maxCount) * 100)}%` }}
-                          ></div>
-                        </div>
-                        {/* Les pays s’affichent au survol du compte, pour garder le graphique lisible. */}
-                        <span className="group relative w-20 text-end shrink-0">
-                          <span className="text-xs font-bold text-slate-700 tabular-nums border-b border-dotted border-slate-300 cursor-help">
-                            {b.count} {tr({ fr: 'pays', en: 'countries' }, lang)}
-                          </span>
-                          <span className="pointer-events-none absolute end-0 bottom-full mb-2 z-20 hidden group-hover:block w-64 text-start bg-slate-900 text-white rounded-md shadow-lg p-3">
-                            <p className="surtitre">
-                              {tr({ fr: b.labelFr, en: b.labelEn }, lang)}
-                            </p>
-                            <span className="block text-[11px] leading-relaxed">
-                              {b.members.map((m) => tr(m.name, lang)).join(' · ')}
-                            </span>
-                          </span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <Prose className="note-source" lang={lang}>{tr({ fr: "Survolez un effectif pour afficher les pays concernés. Les paliers sans aucun pays ne sont pas représentés.", en: "Hover a count to reveal the countries concerned. Bands with no country are not shown." }, lang)}</Prose>
-                </div>
-              );
-            })()}
-
+            <label className="block text-sm font-semibold">
+              {tr({fr:'Rechercher un pays, une région ou une démarche',en:'Find a country, region or procedure'},lang)}
+              <input type="search" value={stayFilter} onChange={e=>setStayFilter(e.target.value)}
+                className="block rounded-lg border border-slate-300 p-3 w-full mt-2" style={{background:'var(--paper)',color:'var(--ink)'}} />
+              <span role="status" className="text-xs">{visibleCount} / 54 · {tr({fr:'pays affichés et inclus dans le CSV',en:'countries shown and included in the CSV'},lang)}</span>
+            </label>
             {/* Toggle Vue Tableau / Vue Fiches */}
             <div className="flex bg-slate-200 p-1.5 rounded-lg w-fit mx-auto md:mx-0">
               <button
@@ -10846,15 +10199,15 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                     <caption className="table-titre">
                       {/* TabGovernance compose avec `tr`, pas avec `L` : ce composant
                           ne définit pas le raccourci. */}
-                      {tr({ fr: "Seuil de séjour légal sans visa et obligation de retour, pour les 54 États. Les valeurs viennent des textes nationaux en vigueur.",
-                            en: "Legal visa-free stay threshold and return obligation, for the 54 states. Values are drawn from the national instruments in force." }, lang)}
+                      {tr({fr:'Entrée et séjour · Cas documentés par pays',en:'Entry and stay · Documented cases by country'},lang)}
+
                     </caption>
                     <thead>
                       <tr className="bg-slate-100 border-b border-slate-200 text-slate-600">
                         <th scope="col" className="py-4 px-4 font-bold text-[10px] uppercase tracking-widest">{tr({ fr: "Région", en: "Region" }, lang)}</th>
                         <th scope="col" className="py-4 px-4 font-bold text-[10px] uppercase tracking-widest">{tr({ fr: "Pays", en: "Country" }, lang)}</th>
-                        <th scope="col" className="py-4 px-4 font-bold text-[10px] uppercase tracking-widest">{tr({ fr: "Seuil légal visiteur", en: "Legal Visitor Threshold" }, lang)}</th>
-                        <th scope="col" className="py-4 px-4 font-bold text-[10px] uppercase tracking-widest">{tr({ fr: "Notes sur l’Obligation de résidence", en: "Notes on the Residence Obligation" }, lang)}</th>
+                        <th scope="col" className="py-4 px-4 font-bold text-[10px] uppercase tracking-widest">{tr({ fr: "Repère", en: "Reference" }, lang)}</th>
+                        <th scope="col" className="py-4 px-4 font-bold text-[10px] uppercase tracking-widest">{tr({ fr: "Champ et source", en: "Scope and source" }, lang)}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -10871,7 +10224,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                                 <span className="inline-flex items-center gap-1.5">
                                   {tr(country.name, lang)}
                                   {(() => {
-                                    const o = opennessByName(country.name.fr);
+                                    const o = visaOpenToAllAfrica[country.iso2];
                                     return o ? <Star className={`w-3 h-3 shrink-0 ${visaOpenTiers[o.tier].dot}`} title={`${tr(visaOpenTiers[o.tier].label, lang)} — ${tr(o.note, lang)}`} /> : null;
                                   })()}
                                 </span>
@@ -10881,7 +10234,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                                   {tr(country.threshold, lang)}
                                 </span>
                               </td>
-                              <td className="py-3 px-4 text-xs text-slate-600 leading-relaxed">{tr(country.tableNotes, lang)}</td>
+                          <td className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
+                            <a className="font-bold underline" href={country.url} target="_blank" rel="noopener noreferrer">{tr(country.instrument, lang)} ↗</a>
+                            <p>{tr(country.tableNotes,lang)}</p>
+                          </td>
                             </tr>
                           ))}
                         </React.Fragment>
@@ -10902,9 +10258,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                         <span>
                           <span className="text-[11px] font-bold text-slate-700 block">{tr(tier.label, lang)}</span>
                           <span className="text-[10px] text-slate-500">
-                            {key === 'full' && (tr({ fr: "Aucun visa requis, pour tous les Africains", en: "No visa required, for all Africans" }, lang))}
-                            {key === 'partial' && (tr({ fr: "Ouvert, à l’exception de certains États", en: "Open, with named exceptions" }, lang))}
-                            {key === 'announced' && (tr({ fr: "Mesure annoncée, pas encore effective", en: "Announced, not yet in force" }, lang))}
+                          {tr({fr:'Les 53 autres nationalités sont classées sans visa dans cette édition. Une formalité d’entrée peut subsister.',en:'All 53 other nationalities are classified as visa-free in this edition. Other entry formalities may apply.'},lang)}
+
+
                           </span>
                         </span>
                       </span>
@@ -10921,7 +10277,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 {legalMatrixData.map((regionObj, rIdx) => (
                   <div key={rIdx} className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                     <h3 className="text-xl font-serif font-bold text-slate-900 mb-2 border-b border-slate-100 pb-3">{tr(regionObj.region, lang)}</h3>
-                    <Prose className="text-sm text-slate-600 leading-relaxed mb-6 font-medium italic" lang={lang}>{tr(regionObj.intro, lang)}</Prose>
+
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {regionObj.countries.map((country, cIdx) => (
@@ -10930,23 +10286,25 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                             <h4 className="font-bold text-slate-900 text-lg flex items-center gap-2">
                               {tr(country.name, lang)}
                               {(() => {
-                                const o = opennessByName(country.name.fr);
+                                const o = visaOpenToAllAfrica[country.iso2];
                                 return o ? <Star className={`w-4 h-4 shrink-0 ${visaOpenTiers[o.tier].dot}`} title={`${tr(visaOpenTiers[o.tier].label, lang)} — ${tr(o.note, lang)}`} /> : null;
                               })()}
                             </h4>
                             <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">{tr(country.threshold, lang)}</span>
                           </div>
                           <div className="text-xs text-slate-500 mb-4 pb-3 border-b border-slate-200">
-                            <strong className="text-slate-700 uppercase tracking-widest">{tr({ fr: "Instrument : ", en: "Instrument: " }, lang)}</strong>
-                            <span className="italic">{tr(country.instrument, lang)}</span>
+                          <a className="underline" href={country.url} target="_blank" rel="noopener noreferrer">{tr(country.instrument,lang)} ↗</a>
+
                           </div>
                           <div className="space-y-3 flex-grow">
-                            {country.details.map((detail, dIdx) => (
-                              <div key={dIdx}>
-                                <p className="surtitre">{tr(detail.label, lang)}</p>
-                                <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(detail.text, lang)}</Prose>
-                              </div>
-                            ))}
+                          <Prose className="text-sm leading-relaxed" lang={lang}>{tr(country.tableNotes,lang)}</Prose>
+                          <p className="surtitre">{tr({fr:'AVOI 2026 · Nationalités exemptées de visa',en:'AVOI 2026 · Visa-exempt nationalities'},lang)}</p>
+                          <a href={visaSource} target="_blank" rel="noopener noreferrer">{visa2026[country.iso2].free} / 53 ↗</a>
+
+
+
+
+
                           </div>
                         </div>
                       ))}
@@ -10956,42 +10314,6 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
               </div>
             )}
 
-            {/* Sources Légales */}
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mt-8">
-              <h3 className="text-sm font-bold text-slate-800 mb-4 flex items-center">
-                <BookOpen className="w-4 h-4 me-2 text-slate-400" />
-                {tr({ fr: "Liste des instruments juridiques analysés (Sources)", en: "List of Legal Instruments Analyzed (Sources)" }, lang)}
-              </h3>
-              <div className="h-48 overflow-y-auto pe-4 custom-scrollbar text-xs text-slate-600 leading-relaxed space-y-3">
-                {lang === 'fr' ? (
-                  <>
-                    <p><strong>Afrique du Nord :</strong><br/>
-                    Algérie : Loi n° 08-11 (2008). Égypte : Loi n° 89 (1960, am. 2018). Libye : Loi n° 6 (1987). Maroc : Loi n° 02-03 (2003). Mauritanie : Loi n° 1965-046. Soudan : Passports and Immigration Act (1994). Tunisie : Loi n° 68-7 (1968).</p>
-                    <p><strong>Afrique de l’Ouest :</strong><br/>
-                    Bénin : Loi n° 2025-15. Burkina Faso : Loi de 2024. Cap-Vert : Loi n° 66/VIII/2014. Côte d’Ivoire : Loi n° 2004-303. Gambie : Immigration Act (Cap. 16:02). Ghana : Immigration Act (2000). Guinée : Loi L/94/019. Guinée-Bissau : Loi n° 2/92. Liberia : Aliens and Nationality Law. Mali : Loi n° 04-058. Niger : Ordonnance n° 81-40. Nigeria : Immigration Act 2015. Sénégal : Loi n° 71-10. Sierra Leone : Non-Citizens Act (1965). Togo : Loi sur la police des étrangers (2022).</p>
-                    <p><strong>Afrique centrale :</strong><br/>
-                    Angola : Loi n° 13/19. Burundi : Loi n° 1/13. Cameroun : Loi n° 97/012. Gabon : Loi n° 5/86. Guinée équat. : Loi org. n° 3/2010. RCA : Code de l’immigration. RDC : Ordonnance n° 83-033. Congo : Loi n° 23-96. Rwanda : Loi n° 57/2018. Sao Tomé : Loi n° 5/2008. Tchad : Ordonnance n° 27-62.</p>
-                    <p><strong>Afrique de l’Est :</strong><br/>
-                    Comores : Loi n° 88-025. Djibouti : Loi n° 201/AN/07. Érythrée : Proclamation n° 24/1992. Éthiopie : Proclamation n° 354/2003. Kenya : Citizenship and Immigration Act (2011). Madagascar : Loi n° 62-006. Maurice : Immigration Act 2022. Ouganda : Act (Cap. 66). Seychelles : Decree 1979. Somalie : Law 1966. Soudan du Sud : Act 2011. Tanzanie : Act 1995.</p>
-                    <p><strong>Afrique australe :</strong><br/>
-                    Afrique du Sud : Act 13 (2002). Botswana : Act 2011. Eswatini : Act 1982. Lesotho : Act 1966. Malawi : Act (Cap. 15:03). Mozambique : Loi n° 23/2022. Namibie : Act 7 (1993). Zambie : Act 2010. Zimbabwe : Act (Chapter 4:02).</p>
-                  </>
-                ) : (
-                  <>
-                    <p><strong>Northern Africa:</strong><br/>
-                    Algeria: Law No. 08-11 (2008). Egypt: Law No. 89 (1960, am. 2018). Libya: Law No. 6 (1987). Morocco: Law No. 02-03 (2003). Mauritania: Law No. 1965-046. Sudan: Passports and Immigration Act (1994). Tunisia: Law No. 68-7 (1968).</p>
-                    <p><strong>West Africa:</strong><br/>
-                    Benin: Law No. 2025-15. Burkina Faso: 2024 Law. Cabo Verde: Law No. 66/VIII/2014. Côte d’Ivoire: Law No. 2004-303. Gambia: Immigration Act (Cap. 16:02). Ghana: Immigration Act (2000). Guinea: Law L/94/019. Guinea-Bissau: Law No. 2/92. Liberia: Aliens and Nationality Law. Mali: Law No. 04-058. Niger: Ordinance No. 81-40. Nigeria: Immigration Act 2015. Senegal: Law No. 71-10. Sierra Leone: Non-Citizens Act (1965). Togo: Law on the Policing of Foreigners (2022).</p>
-                    <p><strong>Central Africa:</strong><br/>
-                    Angola: Law No. 13/19. Burundi: Law No. 1/13. Cameroon: Law No. 97/012. Gabon: Law No. 5/86. Equatorial Guinea: Organic Law No. 3/2010. CAR: Immigration Code. DRC: Ordinance No. 83-033. Congo (Rep.): Law No. 23-96. Rwanda: Law No. 57/2018. Sao Tome: Law No. 5/2008. Chad: Ordinance No. 27-62.</p>
-                    <p><strong>East Africa:</strong><br/>
-                    Comoros: Law No. 88-025. Djibouti: Law No. 201/AN/07. Eritrea: Proclamation No. 24/1992. Ethiopia: Proclamation No. 354/2003. Kenya: Citizenship and Immigration Act (2011). Madagascar: Law No. 62-006. Mauritius: Immigration Act 2022. Uganda: Act (Cap. 66). Seychelles: Decree 1979. Somalia: Law 1966. South Sudan: Act 2011. Tanzania: Act 1995.</p>
-                    <p><strong>Southern Africa:</strong><br/>
-                    South Africa: Act 13 (2002). Botswana: Act 2011. Eswatini: Act 1982. Lesotho: Act 1966. Malawi: Act (Cap. 15:03). Mozambique: Law No. 23/2022. Namibia: Act 7 (1993). Zambia: Act 2010. Zimbabwe: Act (Chapter 4:02).</p>
-                  </>
-                )}
-              </div>
-            </div>
 
           </div>
         )}
@@ -14324,7 +13646,13 @@ export default function App() {
                     </div>
                   );
                 })()}
-
+                {display.iso2 && stayNotes[display.iso2] && (
+                  <div className="fiche-bloc">
+                    <span className="surtitre">{tr({fr:'Entrée et séjour · Cas documenté',en:'Entry and stay · Documented case'},lang)}</span>
+                    <p className="fiche-note">{tr(stayNotes[display.iso2].tableNotes,lang)}</p>
+                    <Sources lang={lang} items={[{label:tr(stayNotes[display.iso2].instrument,lang),url:stayNotes[display.iso2].url}]} />
+                  </div>
+                )}
                 {display.iso2 && countryRecAffiliations[display.iso2] && (
                   <div className="fiche-sous">
                     <span className="surtitre">{tr({ fr: 'Communautés économiques régionales', en: 'Regional economic communities' }, lang)}</span>
