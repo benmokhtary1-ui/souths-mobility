@@ -4056,9 +4056,9 @@ const mapIndicators = [
   },
   {
     key: 'avoi', label: { fr: "Ouverture des visas (AVOI)", en: "Visa openness (AVOI)" },
-    unit: '/100', get: c => Number(c.avoi),
+    unit: '/100', get: c => toNumber(c.avoi),
     hint: { fr: "Indice d’ouverture des visas aux ressortissants africains (BAD/CUA, 2024).", en: "Visa openness index toward African nationals (AfDB/AUC, 2024)." },
-    plain: { fr: "Plus la teinte est dense, plus le pays ouvre sa frontière aux autres Africains. Le blanc marque une frontière fermée à presque tous.", en: "The denser the shade, the more the country opens its border to other Africans. White marks a border closed to nearly everyone." },
+    plain: { fr: "Une teinte plus foncée indique un indice d’ouverture plus élevé pour les ressortissants africains.", en: "Darker shades indicate greater visa openness for African nationals.", ar: "يشير اللون الأغمق إلى ارتفاع مؤشر الانفتاح على مواطني الدول الأفريقية." },
     term: 'avoi'
   },
   {
@@ -4069,7 +4069,7 @@ const mapIndicators = [
   },
   {
     key: 'idp_conflict', label: { fr: "Déplacés internes (conflit)", en: "IDPs (conflict)" },
-    unit: '', get: c => Number(c.idp_conflict),
+    unit: '', get: c => toNumber(c.idp_conflict),
     hint: { fr: "Personnes déplacées à l’intérieur du pays par les conflits (IDMC, GRID 2025).", en: "People displaced within the country by conflict (IDMC, GRID 2025)." },
     plain: { fr: "Le nombre de personnes chassées de chez elles par un conflit, mais restées dans leur propre pays. Elles ne franchissent aucune frontière.", en: "The number of people driven from their homes by conflict but still inside their own country. They cross no border." }
   },
@@ -4079,7 +4079,7 @@ const mapIndicators = [
   // charge de la protection sur le continent.
   {
     key: 'idp_disaster', label: { fr: "Déplacés internes (catastrophe)", en: "IDPs (disaster)" },
-    unit: '', get: c => Number(c.idp_disaster),
+    unit: '', get: c => toNumber(c.idp_disaster),
     hint: { fr: "Personnes déplacées à l’intérieur du pays par une catastrophe (IDMC, GRID 2025).", en: "People displaced within the country by a disaster (IDMC, GRID 2025)." },
     plain: { fr: "Le nombre de personnes chassées de chez elles par une inondation, une sécheresse ou une tempête, et restées dans leur pays. Contrairement à ce qu’on lit souvent, cette mobilité ne relève pas d’une projection : elle est enregistrée chaque année, pays par pays, depuis 2008.", en: "The number of people driven from home by flood, drought or storm and still inside their country. Contrary to what is often written, this mobility is not a projection: it has been recorded annually, country by country, since 2008." }
   },
@@ -4550,7 +4550,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         ) : (
           <>
             <span className="atlas-bins">
-              {CHORO_RAMP.map((c, i) => (
+              {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
                 <button key={i} {...brosser(String(i))}
                       title={scaleLabel(buckets,i,fmt)}
                       aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
@@ -6165,7 +6165,7 @@ function AtlasPreview({ lang, allerAtlas, openCountry }) {
           {ids.map(id => <option key={id} value={id}>{name(id)}</option>)}
         </select>
         <ChevronDown aria-hidden="true" size={16} />
-        <bdi dir="ltr" aria-live="polite">{score(active) == null ? '—' : visa ? formatNumber(score(active), lang) + ' / 100' : pourCent(score(active), lang)}</bdi>
+        <bdi dir="ltr" aria-live="polite">{!Number.isFinite(score(active)) ? '—' : visa ? formatNumber(score(active), lang) + ' / 100' : pourCent(score(active), lang)}</bdi>
       </div>
       <div className="visa-credit">
         <small>{visa ? L('BAD et CUA (2024) · AVOI', 'AfDB and AUC (2024) · AVOI', {ar:'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي (2024)'}) : 'UN DESA (2024)'}</small>
@@ -7489,7 +7489,7 @@ const Sources = ({ items = [], lang = 'fr', note = null }) => {
       {long && (
         <button type="button" className="provenance-plus" aria-expanded={ouvert}
                 onClick={() => setOuvert(o => !o)}>
-          {ouvert ? L('replier', 'collapse') : L(`+ ${liste.length - 1} autres`, `+${liste.length - 1} more`)}
+              {ouvert ? L('replier', 'collapse', {ar:'طيّ'}) : L(`+ ${liste.length - 1} autres`, `+${liste.length - 1} more`, {ar:`مصادر إضافية (${liste.length - 1})`})}
         </button>
       )}
       {note && <span className="provenance-note">{note}</span>}
@@ -10344,10 +10344,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 lang={lang}
                 indicateur={CARTE_ANCRAGE}
                 kicker={tr({ fr: "Géographie de l’engagement", en: 'Geography of commitment' }, lang)}
-                titre={tr({ fr: "Ce que les États ont signé, vu du continent", en: 'What states have signed, seen from the continent' }, lang)}
+            titre={tr({ fr: "Combien de traités chaque État a-t-il ratifiés ?", en: "How many treaties has each state ratified?", ar: "كم معاهدة صادقت عليها كل دولة؟" }, lang)}
                 plain={{
-                  fr: "Plus la teinte est dense, plus le pays a ratifié de ces six textes. Le blanc marque un État qui n’en a déposé aucun.",
-                  en: 'The denser the shade, the more of those six instruments the country has ratified. White marks a state that has deposited none.',
+              fr: "La carte porte sur six instruments de l’Union africaine. Plus la teinte est foncée, plus le nombre de ratifications est élevé.",
+              en: "The map covers six African Union instruments. Darker shades indicate more ratifications.", ar: "تشمل الخريطة ستة صكوك للاتحاد الأفريقي. يشير اللون الأغمق إلى عدد أكبر من التصديقات.",
                 }}
                 sources={[{ label: tr({ fr: "Union africaine — listes officielles de statut des traités", en: 'African Union — official treaty status lists' }, lang),
                             url: 'https://au.int/en/treaties' }]}
