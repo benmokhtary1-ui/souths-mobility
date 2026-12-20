@@ -236,18 +236,20 @@ const PLAIN_TERMS = {
   },
   remises: {
     label: { fr: 'transferts de fonds', en: 'remittances' },
-    fr: "L’argent que les personnes parties envoient à leur famille restée au pays. Pris ensemble, ces envois dépassent l’aide publique au développement dans de nombreux pays africains, et arrivent directement dans les ménages.",
-    en: 'The money people who have left send back to family at home. Taken together these transfers exceed official development aid in many African countries, and they reach households directly.',
+    fr:"Les transferts personnels reçus comprennent les transferts entre ménages et la rémunération des salariés selon la définition de la Banque mondiale.",
+    en:"The World Bank’s personal remittances measure combines personal transfers and compensation of employees.",
   },
   ratification: {
     label: { fr: 'ratification', en: 'ratification' },
-    fr: "Signer un traité ne l’engage pas encore. Le ratifier, si : l’État le fait approuver chez lui, puis dépose l’instrument auprès de l’organisation. C’est cette dernière étape qui compte dans les décomptes de cette plateforme.",
-    en: 'Signing a treaty does not yet bind a state. Ratifying does: the state has it approved at home, then deposits the instrument with the organisation. It is that last step the counts on this platform record.',
+    fr:"Pour un traité soumis à ratification, l’État exprime son consentement à être lié selon la procédure prévue. Le dépositaire enregistre le dépôt de l’instrument.",
+    en:"For a treaty subject to ratification, a state expresses consent to be bound under the prescribed procedure. The depositary records the deposit of the instrument.",
+
   },
   entree_vigueur: {
     label: { fr: 'entrée en vigueur', en: 'entry into force' },
-    fr: "Le moment où un traité commence réellement à s’appliquer. Il faut pour cela qu’un nombre minimum d’États l’aient ratifié — quinze, pour cette catégorie de protocoles de l’Union africaine. En dessous, le texte existe sans produire d’effet.",
-    en: 'The moment a treaty actually starts to apply. A minimum number of states must have ratified it first — fifteen, for this class of African Union protocols. Below that, the text exists without effect.',
+    fr:"Date à laquelle le traité prend effet selon ses clauses finales. Elle peut différer selon l’État concerné.",
+    en:"The date on which a treaty takes effect under its final clauses. It may differ between states.",
+
   },
   libre_circulation: {
     label: { fr: 'libre circulation', en: 'free movement' },
@@ -1222,44 +1224,44 @@ const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) =>
   );
 };
 
-const EconomicComparison = ({ remittances, remittancesYear, aid, lang }) => {
-  const hasRemittances = remittances !== null && remittances !== undefined;
-  const max = Math.max(hasRemittances ? remittances : 0, aid ?? 0) * 1.1;
-  const remPct = (!hasRemittances || max === 0) ? 0 : (remittances / max) * 100;
-  const aidPct = aid == null || max === 0 ? 0 : (aid / max) * 100;
-  const remLabel = tr({ fr: `Transferts des diasporas (BM, ${remittancesYear || 's.d.'})`, en: `Remittances (World Bank, ${remittancesYear || 'n.d.'})` }, lang);
 
-  return (
-    <div className="profile-compare space-y-5 mt-4">
-      <div>
-        <div className="surtitre flex justify-between font-black">
-          <span className="text-amber-600 print:!text-amber-600">{remLabel}</span>
-          {hasRemittances ? (
-            <span className="text-amber-700 print:!text-amber-700">{pourCent(remittances, lang)} {tr({ fr: 'du PIB', en: 'of GDP' }, lang)}</span>
-          ) : (
-            <span className="text-slate-400 italic normal-case tracking-normal print:!text-slate-400">{tr({ fr: "Donnée non disponible", en: "Data not available" }, lang)}</span>
-          )}
-        </div>
-        {hasRemittances ? (
-          <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden print:!bg-slate-200">
-            <div className="h-full bg-amber-500 rounded-full transition-all duration-1000 print:!bg-amber-500" style={{width: `${remPct}%`}}></div>
-          </div>
-        ) : (
-          <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden border border-dashed border-slate-300 print:!bg-slate-200" title={tr({ fr: "La Banque mondiale ne publie plus de série récente pour ce pays", en: "The World Bank no longer publishes a recent series for this country" }, lang)}></div>
-        )}
-      </div>
-      <div>
-        <div className="surtitre flex justify-between font-black">
-          <span className="text-slate-500 print:!text-slate-500">{tr({ fr: "Aide internationale — APD (OCDE, 2024)", en: "International aid — ODA (OECD, 2024)" }, lang)}</span>
-          <span className="text-slate-600 print:!text-slate-600">{aid == null ? '—' : pourCent(aid,lang) + ' ' + tr({ fr: 'du PIB', en: 'of GDP' }, lang)}</span>
-        </div>
-        <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden print:!bg-slate-200">
-          <div className="h-full bg-slate-400 rounded-full transition-all duration-1000 print:!bg-slate-400" style={{width: `${aidPct}%`}}></div>
-        </div>
-      </div>
-    </div>
-  );
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ---------- LE RANG CONTINENTAL -------------------------------------------
 //
@@ -2198,8 +2200,8 @@ const AspirationGap = ({ lang }) => {
             {L("Ce que l’écart démontre", 'What the gap demonstrates')}
           </p>
           <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-              "Chacune des deux mesures, prise isolément, autorise une conclusion fausse. L’aspiration seule donne le récit de l’invasion, puisqu’elle compte des intentions que le régime de mobilité n’autorisera pas. La capacité seule donne celui de l’immobilité, puisqu’elle enregistre des trajectoires accomplies sans rien dire de celles qui ont été empêchées. C’est leur écart que le cadre prend pour objet, et c’est par lui qu’il décrit le régime (Ben Mokhtar, 2026) : non que le droit, le coût du passage ou la géographie des réseaux n’y comptent pas, mais parce qu’aucun de ces éléments ne se lit sans la distance entre ce qu’on veut et ce qu’on peut.",
-              'Either measurement, taken on its own, licenses a false conclusion. Aspiration alone yields the invasion narrative, since it counts intentions the mobility regime will not permit. Capability alone yields the immobility narrative, since it records journeys completed while saying nothing of those that were prevented. It is that gap the framework takes as its object, and through it that it describes the regime (Ben Mokhtar, 2026): not that law, the cost of passage or the geography of networks do not count, but that none of them can be read without the distance between what people want and what they can do.'
+          "Les intentions recueillies par enquête peuvent évoluer. Pour mesurer la réalisation des projets, il faudrait suivre les mêmes personnes dans le temps.",
+          "Survey responses can change. Measuring how often plans turn into moves would require following the same people over time."
             )}</Prose>
         </div>
       </div>
@@ -2488,8 +2490,8 @@ const CensusRhythm = ({ lang }) => {
               {L('Pourquoi la moyenne trompe ici', 'Why the average misleads here')}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-                `L’intervalle médian est de ${data.median} ans, contre une moyenne de ${fmt(data.mean.toFixed(1))} : l’écart entre les deux mesure exactement la déformation produite par une poignée de très longues interruptions. ${data.metronomes.length} États ont conduit six recensements sans jamais dépasser douze ans d’écart — un rythme conforme à la recommandation onusienne, tenu sur un demi-siècle. À l’autre extrémité, ${data.jamais.length} n’ont aucune ou qu’une seule opération comptabilisable sur la période — dont la République démocratique du Congo, dont le seul recensement national date de 1984. Parler d’un « rythme africain » unique revient donc à moyenner un métronome et une horloge arrêtée : le résultat ne décrit ni l’un ni l’autre, et il masque là où l’appui statistique serait réellement utile (Ben Mokhtar, 2026).`,
-                `The median interval is ${data.median} years against a mean of ${fmt(data.mean.toFixed(1))}: the gap between the two measures exactly the distortion produced by a handful of very long interruptions. ${data.metronomes.length} states have conducted six censuses without ever exceeding twelve years between them — a rhythm consistent with the UN recommendation, sustained over half a century. At the other end, ${data.jamais.length} have no countable operation at all, or only one, over the period — among them the Democratic Republic of the Congo, whose only national census dates from 1984. Speaking of a single "African rhythm" therefore means averaging a metronome and a stopped clock: the result describes neither, and it hides where statistical support would actually be useful (Ben Mokhtar, 2026).`
+          "La médiane décrit le délai central entre deux recensements dans la série. Quelques intervalles très longs peuvent relever la moyenne.",
+          "The median gives the middle interval between censuses. A few long intervals can raise the mean."
               )}</Prose>
             <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }}>
               <span className="surtitre">{L('Au rythme de métronome :', 'Metronomic:')}</span>{' '}
@@ -2575,8 +2577,8 @@ const LateRound = ({ lang }) => {
               {L('Ce que le décompte par cycle ne peut pas dire', 'What a round-by-round count cannot say')}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-                "Ces quatre États sont voisins, et leur calendrier s’est resserré sur dix-huit mois : la Centrafrique en décembre 2025, le Cameroun en avril-mai 2026, le Gabon en mai, le Tchad en juin-août. Trois de ces opérations sont les premières entièrement numériques de leur pays ; deux sont couplées à un recensement agricole.\n\nLues à travers le seul cycle 2020, elles comptent pour zéro et alimentent le récit du déficit. Lues pour ce qu’elles sont, elles ouvrent la série 2030 — et sortent l’Afrique centrale d’une interruption qui durait, selon les pays, de treize à vingt-deux ans.\n\nLe découpage décennal sert la comparaison internationale ; il ne mesure pas l’effort statistique national. Il pénalise même les États dont l’opération a été retardée par un conflit ou par un financement tardif (Ben Mokhtar, 2026).",
-                "These four states are neighbours, and their calendars converged within eighteen months: the Central African Republic in December 2025, Cameroon in April-May 2026, Gabon in May, Chad in June-August. Three of these operations are their country’s first fully digital census; two are paired with an agricultural census.\n\nRead through the 2020 round alone, they count as zero and feed the deficit narrative. Read for what they are, they open the 2030 series — and pull Central Africa out of a gap that had lasted, depending on the country, from thirteen to twenty-two years.\n\nThe decennial split serves international comparison; it does not measure national statistical effort. It even penalises states whose operation was delayed by conflict or by late funding (Ben Mokhtar, 2026)."
+          "Une opération annoncée peut être reportée. Les comparaisons de couverture distinguent la date prévue, le dénombrement et la publication des résultats.",
+          "Planned operations may be delayed. Coverage comparisons distinguish scheduling, enumeration and publication."
               )}</Prose>
           </div>
         </div>
@@ -2642,7 +2644,7 @@ const MovementOpener = ({ n, sur, kicker, thesis, accent = 'var(--accent-deep)' 
 const MOUVEMENTS_FICHE = [
   {cle:'m1', court:{fr:'Mobilités',en:'Mobility',ar:'التنقلات'}, title:{fr:'Population migrante et déplacements',en:'Migrant population and displacement',ar:'المهاجرون والنزوح'}},
   {cle:'m2', court:{fr:'Population',en:'Population',ar:'السكان'}, title:{fr:'Profil des personnes migrantes',en:'Migrant characteristics',ar:'خصائص المهاجرين'}},
-  {cle:'m3', court:{fr:'Économie',en:'Economy',ar:'الاقتصاد'}, title:{fr:'Transferts et aide publique',en:'Remittances and development aid',ar:'التحويلات والمساعدات'}},
+  {cle:'m3',court:{fr:'Économie',en:'Economy',ar:'الاقتصاد'},title:{fr:'Transferts personnels reçus',en:'Personal remittances received',ar:'التحويلات الشخصية الواردة'}},
   {cle:'m4', court:{fr:'Gouvernance',en:'Governance',ar:'الحوكمة'}, title:{fr:'Traités, visas et droit du travail',en:'Treaties, visas and labour law',ar:'المعاهدات والتأشيرات وقانون العمل'}},
   {cle:'m5', court:{fr:'Sources',en:'Sources',ar:'المصادر'}, title:{fr:'Recensements et limites des données',en:'Censuses and data limitations',ar:'التعدادات وحدود البيانات'}},
 ];
@@ -2793,8 +2795,8 @@ const BarreSection = ({ lang, children = null }) => (
 );
 
 const PRINT_CITATION = {
-  fr: "Ben Mokhtar, Y. (2026). Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (Thèse doctorale). Université Internationale de Rabat (UIR).",
-  en: "Ben Mokhtar, Y. (2026). Dynamiques multiniveaux du régime africain de gouvernance migratoire: Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (Doctoral thesis). International University of Rabat (UIR)."
+  fr: "Ben Mokhtar, Y. (2026). African Mobility Hub. Fiche pays et sources des indicateurs. https://souths-mobility.vercel.app/",
+  en: "Ben Mokhtar, Y. (2026). African Mobility Hub. Country profile and indicator sources. https://souths-mobility.vercel.app/",
 };
 
 // ----------------------------------------------------------------------------
@@ -2828,7 +2830,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
     { lbl: L('Stock migrant (2024)', 'Migrant stock (2024)'), val: formatNumber(display.stock, lang) },
     { lbl: L('% pop. nationale', '% national pop.'), val: nn(display.evolution, '%') },
     { lbl: L('Part des femmes', 'Female share'), val: nn(display.female, '%') },
-    { lbl: L('Maintien en Afrique (estimation régionale)', 'Staying in Africa (regional estimate)'), val: nn(display.retention, '%') },
+
     { lbl: L('Transferts (% PIB)', 'Remittances (% GDP)'), val: nn(display.remittances, '%') },
     { lbl: L('Ouverture visa (AVOI)', 'Visa openness (AVOI)'), val: display.avoi === null || display.avoi === undefined ? '—' : `${display.avoi}/100` },
   ];
@@ -2876,7 +2878,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
             <tr><th scope="row" className="k">{L('Stock de migrants (2024)', 'Migrant stock (2024)')}</th><td className="v"><Num value={display.stock} lang={lang} /></td></tr>
             <tr><th scope="row" className="k">{L('Part de la population', 'Share of population')}</th><td className="v">{nn(display.evolution, '%')}</td></tr>
             <tr><th scope="row" className="k">{L('Part des femmes', 'Female share')}</th><td className="v">{nn(display.female, '%')}</td></tr>
-            <tr><th scope="row" className="k">{L('Activité des migrants (OIT)', 'Migrant labour activity (ILO)')}</th><td className="v">{nn(display.labour_participation, '%')}{display.labour_participation_year ? ` (${display.labour_participation_year})` : ''}</td></tr>
+
           </tbody></table>
         </div>
 
@@ -2886,7 +2888,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
             <tr><th scope="row" className="k">{L('Réfugiés accueillis (HCR 2024)', 'Refugees hosted (UNHCR 2024)')}</th><td className="v">{display.refugees_hosted === null || display.refugees_hosted === undefined ? '—' : <Num value={display.refugees_hosted} lang={lang} />}</td></tr>
             <tr><th scope="row" className="k">{L('Déplacés internes (conflit)', 'IDPs (conflict)')}</th><td className="v"><Num value={display.idp_conflict} lang={lang} /></td></tr>
             <tr><th scope="row" className="k">{L('Déplacés internes (catastrophes)', 'IDPs (disasters)')}</th><td className="v"><Num value={display.idp_disaster} lang={lang} /></td></tr>
-            <tr><th scope="row" className="k">{L('Maintien en Afrique (estimation régionale)', 'Staying in Africa (regional estimate)')}</th><td className="v">{nn(display.retention, '%')}</td></tr>
+
           </tbody></table>
         </div>
 
@@ -2894,7 +2896,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
           <h2>{L('Économie de la mobilité', 'Mobility economy')}</h2>
           <table><tbody>
             <tr><th scope="row" className="k">{L('Transferts de fonds (% PIB)', 'Remittances (% GDP)')}</th><td className="v">{nn(display.remittances, '%')}{display.remittances_year ? ` (${display.remittances_year})` : ''}</td></tr>
-            <tr><th scope="row" className="k">{L('Aide publique au dév. (% PIB)', 'ODA (% GDP)')}</th><td className="v">{nn(display.aid, '%')}</td></tr>
+
           </tbody></table>
         </div>
 
@@ -3197,22 +3199,22 @@ const t = {
       perspectives: { continent: "Perspective Continentale", subregion: "Perspective Sous-Régionale" },
       badge: { regional: "Données Macro-Régionales & Gouvernance UA", country: "Profil National" },
       regions: {
-        af_med: "Afrique Méditerranéenne", 
+        af_med: "Afrique du Nord", 
         af_west: "Afrique de l’Ouest", 
-        af_south: "Afrique Australe", 
+        af_south: "Afrique australe", 
         af_east: "Afrique de l’Est", 
-        af_central: "Afrique Centrale"
+        af_central: "Afrique centrale"
       },
       metrics: { stock: "Stock Total (2024)", female: "Parité (Femmes % 2024)", evolution: "Part Pop. Nationale (2024)" },
       comparative_view_title: "Analyse comparative : transition démographique & résilience Sud-Sud",
-      comparative_view_desc: "Le 3e Rapport de l’Union africaine sur les statistiques migratoires (2021) avance une part intra-africaine de 70 %, calculée hors Afrique méditerranéenne. Recalculée sur les 54 États de l’Union à partir de la matrice bilatérale d’UN DESA (2024), cette part est de 54,4 %. La proportion de migrants internationaux dans la population du continent, elle, reste structurellement stable autour de 1,9 % depuis 1990.",
+      comparative_view_desc:"Le stock régional additionne les effectifs des pays couverts. La part des femmes est pondérée par ces effectifs. La médiane des transferts accorde le même poids à chaque pays renseigné.",
       modal: {
         close: "Fermer", tabs: { demo: "Démographie", geo: "Géographie & Flux", econ: "Économie", rights: "Droits & engagements" },
         south_view: "Perspective analytique des Suds",
         evo_title: "Évolution de la population migrante", parity: "Part des femmes parmi les migrants", retention_title: "Maintien en Afrique",
-        orig_dest_title: "Origines et destinations", econ_title: "Transferts et aide publique",
+        orig_dest_title: "Origines et destinations", econ_title: "Transferts personnels reçus",
         causal_chain: "Contexte", trigger: "Facteur", response: "Mobilités", impact: "Conséquences",
-        data_source: "UN DESA (2024) · UA, OIT, OIM et CEA (2021) · IDMC (2025) · HCR (2024) · BAD et CUA (2024) · OIT, NORMLEX (2025)", export_csv: "Exporter (CSV)", export_pdf: "Rapport (PDF)",
+        data_source: "UN DESA (2024) · IDMC (2026) · HCR (2024) · BAD et CUA (2024) · OIT, NORMLEX (2025)", export_csv: "Exporter (CSV)", export_pdf: "Rapport (PDF)",
         raw_data_title: "Fiche de données", infographic_title: "Répartition des mobilités",
         idp_title: "Protection et déplacements forcés", idp_desc: "Les personnes déplacées internes restent dans leur pays. Les réfugiés sont comptés dans le pays d’asile.",
         idp_conflict: "Déplacés internes liés aux conflits", idp_disaster: "Déplacés internes liés aux catastrophes",
@@ -3319,16 +3321,16 @@ const t = {
         }
       },
       home_editorial: {
-        badge: "Note de cadrage scientifique",
-        title: "Pourquoi ce Hub de connaissances ?",
-        p1: "Un Africain qui vit hors de son pays de naissance a plus d’une chance sur deux d’être resté en Afrique. Un Africain chassé de chez lui par un conflit, lui, n’a le plus souvent pas quitté son pays du tout. Aucune de ces deux trajectoires ne ressemble à l’image que le débat européen se fait de « la migration africaine », et c’est cette image, autant que les mobilités elles-mêmes, que cette plateforme confronte aux chiffres.\n\nEn 2024, 304 millions de personnes vivaient hors de leur pays de naissance, soit 3,7 % de l’humanité — une proportion presque inchangée depuis 1990, où elle valait 2,9 % (UN DESA, 2024). L’Afrique en accueille environ 29 millions, 9,5 % du total mondial, pour près de 18 % de la population de la planète. Et parmi les personnes nées dans un État de l’Union africaine et parties de leur pays, 54,4 % vivent dans un autre État africain (calcul sur la matrice bilatérale d’UN DESA, 2024). Et cette part monte : elle valait 51,9 % en 2015, 53,0 % en 2020.\n\nLe chiffre appelle son objection, et elle est juste. Une majorité de 54,4 % est mince, et les 45,6 % qui restent représentent près de 21 millions de personnes parties hors du continent : c’est considérable, et aucune lecture ne doit le minorer. Ce que ces pages contestent n’est donc pas l’existence de l’émigration africaine vers le Nord, mais la place qu’elle occupe à elle seule dans le débat, et l’idée qu’elle serait la forme ordinaire du départ africain.",
-        p1b: "Ce que le débat regarde le moins est pourtant ce qui pèse le plus. La mobilité contrainte africaine se joue d’abord à l’intérieur des frontières : l’Afrique subsaharienne compte à elle seule 38,8 millions de personnes déplacées dans leur propre pays, sur les 82,2 millions recensés dans 104 pays, soit 46 % du total mondial (IDMC). C’est davantage que tous les migrants internationaux présents sur le continent. Un déplacement qui ne franchit aucune frontière ne produit ni image de traversée, ni entrée dans un registre d’arrivée, ni ligne dans une statistique d’asile. Il ne laisse aucune trace là où se fabrique le récit, et il en disparaît — non parce qu’on le cache, mais parce que rien ne le compte.",
-        caveats: "Ces chiffres se lisent avec leurs limites. Les statistiques migratoires africaines sont chroniquement sous-enregistrées : circulations transfrontalières non déclarées, mobilités informelles, capacités administratives très inégales d’un pays à l’autre. La plateforme travaille donc avec les meilleures données publiées sans prétendre qu’elles soient complètes, et chaque angle mort est documenté dans la section Méthode plutôt que passé sous silence.\n\nSur les définitions, la règle est constante. Pour les agrégats, c’est celle d’UN DESA : sans elle, aucune comparaison internationale ne tient. Pour les notions juridiques, c’est l’instrument africain qui fait référence — le réfugié se lit par la Convention de l’OUA de 1969, plus large que celle de Genève, et la personne déplacée par la Convention de Kampala de 2009. Ce choix tient à la justesse du compte : appliquer une définition genevoise à un continent qui s’est doté de la sienne le fausserait. Ce choix a un prix, qu’il vaut mieux énoncer : une donnée lue avec les définitions africaines ne se compare pas terme à terme avec une donnée européenne lue par Genève. La plateforme préfère une comparaison difficile à une équivalence commode, et signale l’écart partout où il joue.",
-        p2: "Deux idées commandent la lecture. La première tient au mot même : on compte ici des mobilités, non des migrations. Le départ définitif, la circulation quotidienne, l’aller-retour saisonnier et l’immobilité subie tiennent sur le même plan, parce qu’aucun n’a plus de réalité que les autres du seul fait qu’il franchit une frontière (Sheller & Urry, 2006). C’est ce qui explique la présence, ici, des personnes déplacées internes, qui ne migrent nulle part.\n\nLa seconde tient à ce qui décide du mouvement. Vouloir partir et pouvoir partir sont deux choses, et leur écart explique mieux la carte que la coupure habituelle entre départ volontaire et départ contraint : on reste souvent faute de moyens, on part parfois sans l’avoir choisi (de Haas, 2021). Deux travaux prolongent ce cadre du côté politique — les États africains négocient les agendas migratoires du Nord au lieu de les subir (Adamson & Tsourapas, 2019), et le droit international de la mobilité porte une asymétrie qui se lit à la lumière de l’histoire coloniale (Achiume, 2019).",
-        p3: "La méthode qui en découle est délibérément étroite. La plateforme ne produit pas de données : elle réunit celles que les institutions publient, les date, et les rapporte à la population dont il est question — un nombre absolu ne dit rien tant qu’on ignore à quoi le rapporter. Elle place l’architecture africaine, Union africaine et Communautés économiques régionales, avant les cadres venus d’ailleurs, sans ignorer que le financement et le pouvoir de nommer restent très inégalement répartis (Bakewell, 2008 ; Bayart, 2000).",
-        p3b: "Cette architecture produit un paradoxe, et le paradoxe se chiffre. L’Afrique a devancé la norme mondiale plus d’une fois : avec la Convention de Kampala (2009), elle s’est dotée du premier traité contraignant au monde sur les personnes déplacées internes, et il reste le seul. Quatre États — le Bénin, la Gambie, le Rwanda et les Seychelles — accueillent déjà sans visa tous les ressortissants africains. Et pourtant le Protocole sur la libre circulation, adopté à Kigali en 2018, ne compte que 4 ratifications sur 54, quand il en faut 15 pour entrer en vigueur. Ce qui manque n’est donc pas le texte, mais son ancrage dans les administrations qui devraient l’appliquer — et c’est cet intervalle, entre la norme proclamée et la pratique des guichets, que la thèse dont ce travail est issu appelle l’« entre-deux national ».",
-        pullquote: "Entre les principes proclamés à Addis-Abeba et leur application aux postes-frontières s’ouvre un « entre-deux national » : l’espace où le régime africain de gouvernance migratoire se joue réellement (Ben Mokhtar, 2026).",
-        p4: "Cette plateforme ne produit aucune statistique officielle, ne remplace aucun institut national et ne formule aucune recommandation de politique publique. Elle consolide un matériau déjà public, le situe, et le rend citable. Choisir ce qu’on met en avant et l’échelle à laquelle on le rapporte est déjà un geste d’analyse : elle l’assume plutôt que de se donner pour un simple reflet des données.\n\nElle est le travail d’une seule personne — Yassine Ben Mokhtar, docteur en sciences politiques (relations internationales), dont la thèse porte sur la gouvernance des mobilités africaines — et elle n’engage aucune institution. Reste à dire ce qui ferait changer cette lecture, puisqu’un travail se juge aussi à cela. Trois faits la déplaceraient : une révision des matrices bilatérales qui ramènerait la part intra-africaine sous la moitié ; un instrument continental qui franchirait le seuil de quinze ratifications et entrerait en vigueur ; ou un appareil statistique qui commencerait à compter les mobilités qui ne franchissent aucune frontière. La plateforme est faite pour enregistrer ces trois faits, non pour les absorber.\n\nQui est pressé peut s’en tenir aux chiffres ; qui veut vérifier trouvera, sous chacun, la source qui le porte.",
+        badge: "Guide de lecture",
+        title: "Que mesurent les chiffres des mobilités africaines ?",
+        p1: "En 2024, sur 45,7 millions de migrants internationaux originaires d’Afrique, 24,9 millions résidaient dans un autre pays africain. Cette proportion de 54,4 % est calculée par le Hub à partir de la matrice origine–destination d’UN DESA. Elle décrit les lieux de résidence à une date donnée.",
+        p1b: "Les recensements renseignent sur les personnes qui résident dans un pays. Les enquêtes recueillent aussi des projets de départ. Les relevés aux frontières comptent des passages, parfois plusieurs pour une même personne. Ces trois mesures répondent à des questions différentes.",
+        caveats: "La couverture varie selon les pays et les années. Les déplacements saisonniers, les séjours courts et les mobilités dans les zones de conflit peuvent échapper au dénombrement. Une absence de donnée ne permet pas de conclure à une absence de mobilité.",
+        p2: "Pour comparer deux pays, examinez à la fois le nombre de migrants et leur part dans la population. Un pays très peuplé peut accueillir davantage de personnes tout en affichant une proportion plus faible.",
+        p3: "Pour les déplacements forcés, distinguez le nombre de personnes encore déplacées à la fin de l’année et le nombre de déplacements enregistrés pendant l’année. Une personne peut avoir dû fuir plusieurs fois.",
+        p3b: "En matière de circulation, trois questions se posent. Quels textes le pays a-t-il ratifiés ? Quelles formalités impose-t-il aux voyageurs ? Comment ces règles sont-elles appliquées ? Répondre à la troisième demande des enquêtes et des observations de terrain.",
+        pullquote: "Chaque chiffre se lit avec son unité, son périmètre et son année de référence.",
+        p4: "La bibliothèque rassemble publications statistiques, textes juridiques et travaux de recherche. La rubrique Méthode présente les choix de calcul du Hub.",
         refs_title: "Pour aller plus loin",
         refs: [
           { text: "Sheller, M. & Urry, J. (2006). The new mobilities paradigm. Environment and Planning A, 38(2), 207-226.", url: "https://doi.org/10.1068/a37268" },
@@ -3338,7 +3340,7 @@ const t = {
           { text: "Adamson, F. & Tsourapas, G. (2019). Migration Diplomacy in World Politics. International Studies Perspectives.", url: "https://doi.org/10.1093/isp/eky015" },
           { text: "Achiume, E. T. (2019). Migration as Decolonization. Stanford Law Review.", url: "https://ssrn.com/abstract=3330353" },
           { text: "Bakewell, O. (2008). 'Keeping Them in Their Place'. Third World Quarterly.", url: "https://doi.org/10.1080/01436590802386492" },
-          { text: "IDMC. Global Report on Internal Displacement (GRID).", url: "https://www.internal-displacement.org/global-report/grid2025/" },
+          { text: "IDMC. Global Report on Internal Displacement (GRID).", url: "https://www.internal-displacement.org/global-report/" },
           { text: "BAD & CUA. Africa Visa Openness Report (2024).", url: "https://www.visaopenness.org/" },
         ]
       },
@@ -3398,29 +3400,29 @@ const t = {
       },
       indicator_desc: "Douze indicateurs proposés pour objectiver la gouvernance des mobilités et orienter la collecte de données ouvertes sur le terrain.",
       download_indicators: "Télécharger la matrice (CSV)",
-      debunk_cards: [
-        { myth: "L’explosion migratoire africaine incontournable.", real: "Stabilité de la proportion continentale (~1,9 %).", stat_text: "1.9% (2024)", stat_val: 1.9, color: "bg-blue-700", desc: "UNDESA (2024) : La part des migrants internationaux africains dans la population du continent stagne autour de 1,9 % depuis 1990. La hausse du volume absolu est un simple reflet de la croissance démographique globale." },
-        { myth: "L’Afrique migre massivement vers l’Europe.", real: "Un partant sur deux reste sur le continent.", stat_text: "54,4 % (2024)", stat_val: 54.4, color: "bg-teal-700", desc: "Calcul sur la matrice bilatérale d’UN DESA (2024), 54 États de l’Union africaine : sur 45,7 millions de personnes nées dans un État africain et vivant hors de leur pays, 24,9 millions résident dans un autre État africain." },
-        { myth: "Le Nord accueille l’écrasante majorité des réfugiés.", real: "73 % des réfugiés sont accueillis par des pays à revenu faible ou intermédiaire.", stat_text: "73 % (2024)", stat_val: 73, color: "bg-amber-700", desc: "UNHCR (2025) : Plus des trois quarts des personnes fuyant les conflits armés trouvent refuge dans un pays frontalier en développement (ex: Ouganda, Tchad, Éthiopie)." },
-        { myth: "La migration africaine est quasi-exclusivement masculine.", real: "Féminisation structurelle des flux (45 % à 47 %).", stat_text: "47% (2024)", stat_val: 47, color: "bg-purple-700", desc: "UNDESA (2024) / UA (2021) : Les femmes représentent près de la moitié des migrants internationaux en Afrique, redéfinissant l’économie autonome du soin et du commerce transfrontalier." },
-        { myth: "L’Afrique dépend financièrement de l’Aide Publique.", real: "86,4 milliards $ d’envois de fonds dépassent l’APD.", stat_text: "86.4 Mrd $ (2019)", stat_val: 85, color: "bg-amber-600", desc: "Banque mondiale / UA (2021) : Les transferts de la diaspora (86,4 Mrd $ en 2019) dépassent largement l’aide publique au développement (APD) et constituent le premier capital de résilience." },
-        { myth: "Le changement climatique va vider l’Afrique vers le Nord.", real: ">90% des déplacements climatiques sont internes.", stat_text: ">90% (2025)", stat_val: 90, color: "bg-cyan-700", desc: "IDMC (2025) : Plus de 90 % des personnes déplacées par des chocs climatiques (sécheresses, inondations) restent au sein de leurs frontières nationales ou sous-régionales." },
-        { myth: "Les pays d’Afrique côtière ne sont que de simples zones de transit.", real: "Transformation structurelle en pays de destination.", stat_text: "Mutation (2024)", stat_val: 65, color: "bg-indigo-700", desc: "Les données d’installation démontrent que les pays autrefois qualifiés de 'transit' deviennent des pôles d’ancrage économique durable pour la main-d’œuvre régionale." },
-        { myth: "Le développement économique stoppe mécaniquement les départs.", real: "Le paradoxe de la transition (Migration Hump).", stat_text: "Catalyseur (2024)", stat_val: 80, color: "bg-rose-700", desc: "Démontré empiriquement : l’augmentation initiale des revenus fournit aux ménages le capital financier nécessaire pour financer un projet migratoire régulier." },
-        { myth: "Les travailleurs migrants sont un fardeau pour le pays hôte.", real: "Moteurs de l’emploi et de la valeur ajoutée locale.", stat_text: "+ Valeur (2021)", stat_val: 85, color: "bg-emerald-700", desc: "Rapport UA/OIT (2021) : dans les dix États ayant déclaré leurs données d’emploi, 27,5 % des migrants occupés travaillent dans l’agriculture, la sylviculture ou la pêche. Ils y comblent des pénuries de main-d’œuvre et dynamisent les marchés locaux. La couverture déclarative reste le point faible : voir Données & Stats." }
-      ],
+
+
+
+
+
+
+
+
+
+
+
       about: {
-        intro_title: "À propos de African Mobility Hub",
+        intro_title: "À propos du projet",
         intro_subtitle: "Une infrastructure ouverte pour comprendre les mobilités africaines",
-        intro_p1: "African Mobility Hub est une plateforme indépendante de recherche, de données et de visualisation consacrée aux mobilités humaines africaines.",
-        intro_p2: "La plateforme se tient à l’intersection des sciences sociales, de la science des données et des études sur les migrations. Elle rassemble, harmonise et met en valeur des données, indicateurs, cartes, publications, instruments juridiques et ressources documentaires d’institutions internationales, régionales et nationales.",
-        intro_p3: "Son ambition est de rendre les données sur les mobilités humaines plus accessibles, plus comparables et plus intelligibles, afin de favoriser une compréhension empirique, nuancée et documentée des dynamiques migratoires contemporaines.",
+        intro_p1: "African Mobility Hub rassemble des données publiques sur les migrations et les déplacements dans 54 pays africains.",
+        intro_p2: "Les cartes, les fiches pays et les tableaux permettent de passer d’une comparaison continentale à l’examen d’un pays.",
+        intro_p3: "Les sources couvrent la démographie, le travail, les transferts de fonds, la protection, les politiques publiques et le droit.",
         
-        research_title: "D’où vient ce travail",
-        research_p1: "Un projet de recherche doctorale sur la gouvernance des migrations africaines est à l’origine de ce travail.",
-        research_p2: "Au cours de cette recherche, un constat s’est imposé. Une grande quantité de données de qualité est déjà produite par des institutions publiques et internationales, mais ces ressources restent dispersées, hétérogènes et parfois difficiles d’accès. Les croiser, les contextualiser ou simplement les retrouver représente souvent un travail considérable.",
-        research_p3: "Le projet est né de cette observation. Le projet rassemble ces ressources dans un environnement unique, ouvert et évolutif. Chercheurs, étudiants, journalistes, décideurs publics, organisations internationales — et quiconque s’intéresse aux mobilités humaines — peuvent ainsi les consulter, les comparer et les réutiliser.",
-        research_p4: "Il relève de la science ouverte : diffuser les connaissances et rendre la recherche utilisable.",
+        research_title: "Pourquoi réunir ces sources ?",
+        research_p1: "Les instituts nationaux, les organisations régionales et les agences internationales publient leurs résultats selon des calendriers différents.",
+        research_p2: "Deux séries consacrées au même pays peuvent retenir des populations différentes. Une enquête peut distinguer les résidents selon le lieu de naissance, une autre selon la nationalité.",
+        research_p3: "Le Hub indique les définitions retenues et les limites des rapprochements entre séries.",
+        research_p4: "Les calculs et les choix de classement du Hub relèvent de sa responsabilité éditoriale.",
 
         data_title: "Sur quelles données elle s’appuie",
         data_p1: "Le projet privilégie une approche empirique, transparente et méthodologiquement rigoureuse. Les données et ressources présentées proviennent principalement d’organisations reconnues, notamment :",
@@ -3482,9 +3484,9 @@ const t = {
         evolution_p2: "L’objectif est de construire progressivement une infrastructure de référence pour l’étude des mobilités humaines africaines.",
 
         founder_title: "Qui porte ce projet",
-        founder_p1: "African Mobility Hub a été fondé par Yassine Ben Mokhtar, docteur en Sciences Politiques (relations internationales) dont les recherches portent sur la gouvernance des migrations africaines, les dynamiques institutionnelles continentales et les politiques de mobilité.",
-        founder_p2: "Le projet s’appuie sur plusieurs années de recherche académique, d’analyse documentaire et de terrain, ainsi que sur une expérience professionnelle auprès d’institutions travaillant sur les questions migratoires et de gouvernance en Afrique.",
-        founder_p3: "La plateforme prolonge cette recherche et en assure la valorisation scientifique, destinée à rendre les connaissances, les données et les ressources plus accessibles au plus grand nombre.",
+        founder_p1: "Yassine Ben Mokhtar, docteur en science politique et chercheur en relations internationales, a fondé African Mobility Hub.",
+        founder_p2: "Ses recherches portent sur la gouvernance des migrations en Afrique et les relations entre institutions continentales, régionales et nationales.",
+        founder_p3: "Ses travaux sont présentés séparément des publications des organismes producteurs de données.",
         founder_p4: "Les analyses, interprétations et éventuelles erreurs relèvent de la seule responsabilité de son auteur et n’engagent aucune institution avec laquelle il a collaboré.",
 
         collab_title: "Contribuer, signaler, écrire",
@@ -3496,25 +3498,25 @@ const t = {
         citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub : Une infrastructure ouverte pour comprendre les mobilités africaines. Récupéré de https://souths-mobility.vercel.app/"
       },
       method: { 
-        summary: "La plateforme ne produit pas de données primaires : elle consolide des séries publiques et documente chaque opération appliquée. Six principes régissent ce traitement.",
-        m1: "Traçabilité de la source. Chaque indicateur est rattaché à une institution productrice nommée (UN DESA, HCR, IDMC, OIT, Banque mondiale, BAD, CUA, OIM) et à une série publiquement consultable. Les {libraryCount} références mobilisées sont listées dans la Bibliothèque ; aucune valeur n’est retenue sans provenance identifiable.",
-        m2: "Harmonisation du périmètre. Les séries sont ramenées à 54 pays et au découpage régional de l’Union africaine — et non à la nomenclature M49 des Nations unies. Une table d’alias réconcilie les variantes de dénomination entre jeux de données (« RDC » / « R.D. Congo », « Cap-Vert » / « Cabo Verde ») sans renommer les sources.",
-        m3: "Datation champ par champ. Les millésimes ne sont pas alignés artificiellement : transferts de fonds, activité des migrants et ratifications portent chacun leur année d’observation. Aucune interpolation n’est pratiquée pour produire une homogénéité de façade, et un chiffre non vérifiable est affiché daté et assorti d’une réserve plutôt que lissé.",
-        m4: "Proportion plutôt que valeur absolue. Les effectifs sont systématiquement rapportés à la population de référence. Les échelles ne sont jamais mélangées dans une même représentation (l’indice AVOI est stocké de 0 à 100 au niveau des pays, de 0 à 1 au niveau des CER). Les cartes choroplèthes utilisent un découpage par quantiles, robuste aux distributions très asymétriques comme celle des personnes déplacées internes.",
-        m5: "Évaluation juridique seuillée. Les décomptes de ratification sont vérifiés sur les portails officiels avant publication. Le seuil d’entrée en vigueur est stocké instrument par instrument : 15 États parties pour cette catégorie de protocoles. Il pilote directement l’affichage du statut, « en vigueur » ou « pas encore en vigueur ».",
-        m6: "Restitution reproductible. Les huit jeux de données affichés sont exportables en CSV conforme au format RFC 4180, et chaque dossier PDF embarque sa source, l’adresse de la plateforme et la référence de citation. Les fonds cartographiques dérivent de Natural Earth (50 m), simplifiés par l’algorithme de Douglas-Peucker et projetés en Eckert IV, méridien central 16° E. Cette projection conserve les aires : un pays y occupe la place que sa superficie lui donne, ce que Mercator — employée jusqu’en septembre 2026 — ne fait pas, puisqu’elle grossit les latitudes hautes. Le Maroc y est rendu d’un seul tenant.",
+        summary: "Le Hub rassemble des séries publiques, calcule des indicateurs dérivés et documente ses propres compilations.",
+        m1: "Chaque série doit être lue avec la définition et la couverture de son producteur. Les calculs du Hub sont distincts des résultats publiés.",
+        m2: "Les fiches couvrent 54 pays. Les comparaisons mondiales conservent les regroupements de la source, notamment la distinction entre Afrique subsaharienne et Afrique du Nord.",
+        m3: "L’année de référence indique quand la situation a été observée. Le rapport peut paraître plus tard. Un même tableau peut réunir plusieurs millésimes.",
+        m4: "Les cartes quantitatives classent les pays selon les valeurs disponibles pour chaque indicateur. Les seuils restent identiques lors d’un zoom régional. Les valeurs égales restent dans la même classe.",
+        m5: "Signature, ratification, dépôt et entrée en vigueur ont des effets distincts. Pour vérifier une situation juridique, consultez les clauses finales du texte et la liste de statut du dépositaire.",
+        m6: "Pour reproduire une comparaison, conservez le fichier exporté, sa date de consultation, le périmètre et le millésime de chaque série.",
         sources_title: "Accès aux jeux de données, rapports & cadres juridiques :",
         s1: "Union africaine & CUA / OIT / OIM / CEA - 3e Rapport sur les statistiques migratoires (2021)",
         s2: "UNDESA - Stock migratoire mondial (2024)",
         s3: "UNHCR - Global Trends Report (2025)",
-        s4: "IDMC - GRID Report (2025)",
+        s4: "IDMC · GRID 2026",
         s5: "OIM - World Migration Report (2024)",
         s6: "OIT NORMLEX — Normes internationales du travail (2025)",
         s7: "Union africaine — Traités, conventions et protocoles (2025)",
         s8: "Banque mondiale — Base de données des transferts de fonds (2024)"
       },
       myth: "Postulat", reality: "Donnée Factuelle",
-      footer: { tag: "Les données publiques sur les mobilités africaines, réunies, datées et rendues comparables. La plateforme n’en produit aucune : elle les rassemble et dit d’où elles viennent.", sources: "Sources : UA / OIT / OIM / CEA (2021) • UN DESA (2024) • UNHCR (2025) • IDMC (2025) • OIT NORMLEX (2025) • Banque mondiale (2024)" },
+      footer: { tag: "Les données publiques sur les mobilités africaines, réunies, datées et rendues comparables. La plateforme n’en produit aucune : elle les rassemble et dit d’où elles viennent.", sources: "Sources : UA / OIT / OIM / CEA (2021) • UN DESA (2024) • UNHCR (2025) • IDMC (2026) • OIT NORMLEX (2025) • Banque mondiale (2024)" },
       analysis_title: "Tableau de bord détaillé", analysis_btn: "Accéder au rapport"
     },
     en: {
@@ -3525,7 +3527,7 @@ const t = {
       perspectives: { continent: "Continental Perspective", subregion: "Sub-regional Perspective" },
       badge: { regional: "Macro-Regional Data & AU Governance", country: "National Profile" },
       regions: { 
-        af_med: "Mediterranean Africa", 
+        af_med: "Northern Africa", 
         af_west: "West Africa", 
         af_south: "Southern Africa", 
         af_east: "East Africa", 
@@ -3533,12 +3535,12 @@ const t = {
       },
       metrics: { stock: "Total Stock (2024)", female: "Parity (Women % 2024)", evolution: "Nat. Pop. Share (2024)" },
       comparative_view_title: "Comparative Analysis: Demographic Transition & South-South Resilience",
-      comparative_view_desc: "The African Union’s 3rd Report on Labour Migration Statistics (2021) puts the intra-African share at 70 per cent, computed excluding Mediterranean Africa. Recomputed across the Union’s 54 member states from the UN DESA bilateral matrix (2024), that share is 54.4 per cent. The proportion of international migrants in the continent’s population, for its part, has remained structurally stable at around 1.9 per cent since 1990.",
+      comparative_view_desc:"Regional stocks sum country counts. Women’s shares are weighted by migrant stocks. The remittance median gives equal weight to each reporting country.",
       modal: { 
         close: "Close", tabs: { demo: "Demography", geo: "Geography & Flows", econ: "Economy", rights: "Rights & commitments" }, 
         south_view:"Regional overview", evo_title:"Migrant population over time", parity:"Women among international migrants", retention_title:"Staying in Africa", orig_dest_title:"Origins and destinations", econ_title:"Remittances and aid",
         causal_chain:"Context", trigger:"Driver", response:"Mobility", impact:"Effects",
-        data_source:"UN DESA (2024) · AU, ILO, IOM and ECA (2021) · IDMC (2025) · UNHCR (2024) · AfDB and AUC (2024) · ILO, NORMLEX (2025)", export_csv:"Export (CSV)", export_pdf:"Report (PDF)",
+        data_source:"UN DESA (2024) · IDMC (2026) · UNHCR (2024) · AfDB and AUC (2024) · ILO, NORMLEX (2025)", export_csv:"Export (CSV)", export_pdf:"Report (PDF)",
         raw_data_title:"Data profile", infographic_title:"Mobility patterns",
         idp_title:"Protection and forced displacement", idp_desc:"Internally displaced people remain in their own country. Refugees are counted in their country of asylum.",
         idp_conflict:"People internally displaced by conflict", idp_disaster:"People internally displaced by disasters",
@@ -3645,16 +3647,16 @@ const t = {
         }
       },
       home_editorial: {
-        badge: "Scientific Framing Note",
-        title: "Why this Knowledge Hub?",
-        p1: "An African living outside their country of birth is more likely than not to have stayed in Africa. An African driven from home by conflict, meanwhile, has usually not left their country at all. Neither trajectory looks like the picture European debate holds of “African migration”, and it is that picture, as much as mobility itself, that this platform sets against the figures.\n\nIn 2024, 304 million people were living outside their country of birth — 3.7 per cent of humanity, a share almost unchanged since 1990, when it stood at 2.9 per cent (UN DESA, 2024). Africa hosts some 29 million of them, 9.5 per cent of the world total, for close to 18 per cent of the planet’s population. And among people born in an African Union member state who have left it, 54.4 per cent live in another African state (computed from the UN DESA bilateral matrix, 2024). And that share is rising: it stood at 51.9 per cent in 2015 and 53.0 per cent in 2020.\n\nThe figure invites its objection, and the objection is fair. A majority of 54.4 per cent is a narrow one, and the 45.6 per cent that remain are close to 21 million people who left the continent: that is considerable, and no reading should play it down. What these pages contest is not the existence of African emigration northward, but the place it occupies alone in the debate, and the idea that it is the ordinary shape of African departure.",
-        p1b: "What the debate looks at least is what weighs most. Forced mobility in Africa happens first of all inside borders: Sub-Saharan Africa alone counts 38.8 million people displaced within their own country, out of the 82.2 million recorded across 104 countries — 46 per cent of the world total (IDMC). That is more than every international migrant present on the continent. Displacement that crosses no border produces no crossing image, no entry in an arrivals register, no line in an asylum statistic. It leaves no trace where the story is made, and so it disappears from it — not because anyone hides it, but because nothing counts it.",
-        caveats: "These figures come with their limits. African migration statistics are chronically under-recorded: undeclared cross-border movement, informal mobility, administrative capacity that varies widely from one country to the next. The platform therefore works with the best published data without claiming they are complete, and each blind spot is documented in the Method section rather than passed over.\n\nOn definitions, the rule is constant. For aggregates it is UN DESA’s: without it no international comparison holds. For legal notions the African instrument governs — refugee status is read through the 1969 OAU Convention, broader than the Geneva one, and internal displacement through the 2009 Kampala Convention. The choice serves the accuracy of the count: applying a Geneva definition to a continent that wrote its own would distort it. The choice has a price, better stated than hidden: data read through African definitions does not compare term for term with European data read through Geneva. The platform prefers a difficult comparison to a convenient equivalence, and flags the divergence wherever it bears.",
-        p2: "Two ideas govern the reading. The first is in the word itself: what is counted here is mobility, not migration. Permanent departure, daily movement, seasonal back-and-forth and enforced immobility sit on the same plane, because none is more real than the others merely by crossing a border (Sheller & Urry, 2006). That is what explains the presence here of internally displaced people, who migrate nowhere.\n\nThe second concerns what decides movement. Wanting to leave and being able to leave are two different things, and the gap between them explains the map better than the usual split between voluntary and forced departure: people often stay for lack of means, and sometimes leave without having chosen to (de Haas, 2021). Two bodies of work extend this on the political side — African states negotiate the North’s migration agendas rather than submit to them (Adamson & Tsourapas, 2019), and international mobility law carries an asymmetry that reads in the light of colonial history (Achiume, 2019).",
-        p3: "The method that follows is deliberately narrow. The platform produces no data: it gathers what institutions publish, dates it, and sets it against the population in question — an absolute number says nothing until you know what to measure it against. It puts the African architecture, the African Union and the Regional Economic Communities, ahead of frameworks from elsewhere, without ignoring that funding and the power to name remain very unevenly distributed (Bakewell, 2008; Bayart, 2000).",
-        p3b: "That architecture produces a paradox, and the paradox has figures. Africa has been ahead of the global norm more than once: with the Kampala Convention (2009) it gave itself the world’s first binding treaty on internally displaced people, and it remains the only one. Four states — Benin, The Gambia, Rwanda and Seychelles — already admit all African nationals without a visa. Yet the Free Movement Protocol adopted in Kigali in 2018 has only 4 ratifications out of 54, where 15 are needed for entry into force. What is missing is not the text but its anchoring in the administrations that would have to apply it — and it is that interval, between the proclaimed norm and the practice of the counter, that the doctoral work behind this platform calls the “national in-between”.",
-        pullquote: "Between the principles proclaimed in Addis Ababa and their application at border posts lies a \"national in-between\": the space where the African migration governance regime is actually played out (Ben Mokhtar, 2026).",
-        p4: "This platform produces no official statistics, replaces no national institute and makes no policy recommendation. It consolidates material that is already public, situates it, and makes it citable. Choosing what to foreground, and the scale to measure it against, is already an analytical act: the platform owns that rather than presenting itself as a plain reflection of the data.\n\nIt is the work of one person — Yassine Ben Mokhtar, doctor in Political sciences (international relations) whose thesis concerns the governance of African mobility — and it commits no institution. What remains is to say what would change this reading, since a piece of work is judged on that too. Three facts would move it: a revision of the bilateral matrices that brought the intra-African share below half; a continental instrument crossing the threshold of fifteen ratifications and entering into force; or a statistical apparatus that began to count mobility crossing no border. The platform is built to record those three facts, not to absorb them.\n\nWhoever is in a hurry can stop at the figures; whoever wants to check will find, under each one, the source that carries it.",
+        badge: "Reading guide",
+        title: "What do the figures on African mobility measure?",
+        p1: "In 2024, 24.9 million of the 45.7 million international migrants from Africa lived in another African country. The Hub calculated this 54.4% share from the UN DESA origin–destination matrix. It describes where people lived at a given date.",
+        p1b: "Censuses describe residents. Surveys can record intentions to move. Border records count crossings, sometimes several for the same person. Each measure answers a different question.",
+        caveats: "Coverage varies by place and year. Seasonal movements, short stays and mobility in conflict areas can escape enumeration. Missing data cannot establish that no one moved.",
+        p2: "Compare both the number of migrants and their share of the population. A populous country can host more people while recording a smaller share.",
+        p3: "For forced displacement, distinguish people still displaced at year-end from movements recorded during the year. One person may have fled several times.",
+        p3b: "Three questions help assess mobility rules. Which instruments has the country ratified? What entry requirements apply? How are they enforced? The last question also calls for surveys and field observation.",
+        pullquote: "Read each figure with its unit, coverage and reference year.",
+        p4: "The library brings together statistical reports, legal texts and research. The Method section explains the Hub’s calculations.",
         refs_title: "Further Reading",
         refs: [
           { text: "Sheller, M. & Urry, J. (2006). The new mobilities paradigm. Environment and Planning A, 38(2), 207-226.", url: "https://doi.org/10.1068/a37268" },
@@ -3664,7 +3666,7 @@ const t = {
           { text: "Adamson, F. & Tsourapas, G. (2019). Migration Diplomacy in World Politics. International Studies Perspectives.", url: "https://doi.org/10.1093/isp/eky015" },
           { text: "Achiume, E. T. (2019). Migration as Decolonization. Stanford Law Review.", url: "https://ssrn.com/abstract=3330353" },
           { text: "Bakewell, O. (2008). 'Keeping Them in Their Place'. Third World Quarterly.", url: "https://doi.org/10.1080/01436590802386492" },
-          { text: "IDMC. Global Report on Internal Displacement (GRID).", url: "https://www.internal-displacement.org/global-report/grid2025/" },
+          { text: "IDMC. Global Report on Internal Displacement (GRID).", url: "https://www.internal-displacement.org/global-report/" },
           { text: "AfDB & AUC. Africa Visa Openness Report (2024).", url: "https://www.visaopenness.org/" },
         ]
       },
@@ -3724,29 +3726,29 @@ const t = {
       },
       indicator_desc: "Twelve indicators proposed to objectify mobility governance and guide open data collection in the field.",
       download_indicators: "Download Matrix (CSV)",
-      debunk_cards: [
-        { myth: "Unstoppable African migration explosion.", real: "Continental proportion remains stable (~1.9%).", stat_text: "1.9% (2024)", stat_val: 1.9, color: "bg-blue-700", desc: "UNDESA (2024): The proportion of international African migrants relative to the continent’s population has hovered around 1.9% since 1990. Absolute volume increases reflect total population growth." },
-        { myth: "Africa is massively invading Europe.", real: "One departure in two stays on the continent.", stat_text: "54.4% (2024)", stat_val: 54.4, color: "bg-teal-700", desc: "Computed from UN DESA’s bilateral matrix (2024) across the 54 African Union member states: of 45.7 million people born in an African state and living outside their country, 24.9 million reside in another African state." },
-        { myth: "The North hosts the vast majority of refugees.", real: "73% of refugees are hosted by low- and middle-income countries.", stat_text: "73% (2024)", stat_val: 73, color: "bg-amber-700", desc: "UNHCR (2025): Over three-quarters of people fleeing armed conflicts find safety in neighboring developing nations (e.g. Uganda, Chad, Ethiopia)." },
-        { myth: "African migration is almost exclusively male.", real: "Structural feminization of flows (45% to 47%).", stat_text: "47% (2024)", stat_val: 47, color: "bg-purple-700", desc: "UNDESA (2024) / AU (2021): Women account for nearly half of international migrants in Africa, reshaping autonomous care and cross-border trade economies." },
-        { myth: "Africa financially depends on Official Aid.", real: "$86.4 billion in remittances far exceed ODA.", stat_text: "$86.4B (2019)", stat_val: 85, color: "bg-amber-600", desc: "World Bank / AU (2021): Diaspora remittances ($86.4B in 2019) far surpass Official Development Assistance (ODA), serving as primary resilience capital." },
-        { myth: "Climate will empty Africa towards the North.", real: ">90% of climate displacements are internal.", stat_text: ">90% (2025)", stat_val: 90, color: "bg-cyan-700", desc: "IDMC (2025): Over 90% of people displaced by climate events (droughts, floods) remain within their national or sub-regional borders." },
-        { myth: "Coastal African nations are mere transit zones.", real: "Structural transition into long-term destination countries.", stat_text: "Mutation (2024)", stat_val: 65, color: "bg-indigo-700", desc: "Data proves that former 'transit' countries are becoming permanent regional economic poles for migrant workers." },
-        { myth: "Economic growth automatically stops emigration.", real: "The transition paradox (Migration Hump).", stat_text: "Catalyst (2024)", stat_val: 80, color: "bg-rose-700", desc: "Empirically proven: initial income growth provides households with the financial capital needed to undertake regular migration projects." },
-        { myth: "Migrant workers are a burden on host economies.", real: "Drivers of local employment and value creation.", stat_text: "+ Value (2021)", stat_val: 85, color: "bg-emerald-700", desc: "AU/ILO Report (2021): across the ten states that reported employment data, 27.5% of employed migrants work in agriculture, forestry or fishing — filling labour shortages and stimulating local trade. Reporting coverage remains the weak link: see Data & Stats." }
-      ],
+
+
+
+
+
+
+
+
+
+
+
       about: { 
-        intro_title: "About African Mobility Hub",
+        intro_title: "About the project",
         intro_subtitle: "An open infrastructure to understand African mobility",
-        intro_p1: "African Mobility Hub is an independent research, data, and visualization platform dedicated to African human mobility.",
-        intro_p2: "At the intersection of social sciences, data science, and migration studies, the platform gathers, harmonizes, and leverages data, indicators, maps, publications, legal instruments, and documentary resources from international, regional, and national institutions.",
-        intro_p3: "Its ambition is to make data on human mobility more accessible, comparable, and intelligible, in order to foster an empirical, nuanced, and documented understanding of contemporary migratory dynamics.",
+        intro_p1: "African Mobility Hub brings together public data on migration and displacement in 54 African countries.",
+        intro_p2: "Maps, profiles and tables let readers move from comparisons across Africa to individual countries.",
+        intro_p3: "Sources cover demography, labour, remittances, protection, public policy and law.",
         
-        research_title: "Where this work comes from",
-        research_p1: "A doctoral research project on the governance of African migration is where this work began.",
-        research_p2: "During this research, a clear observation emerged: a vast amount of quality data is already produced by public and international institutions, but these resources remain widely scattered, heterogeneous, and sometimes difficult to access. Cross-referencing, contextualizing, or simply finding them often requires considerable effort.",
-        research_p3: "The project was born from this observation. The project aims to gather these resources in a single, open, and scalable environment to facilitate their consultation, comparison, and reuse by researchers, students, journalists, public decision-makers, international organizations, and anyone interested in human mobility.",
-        research_p4: "It follows an Open Science approach: disseminate knowledge and make research usable.",
+        research_title: "Why bring these sources together?",
+        research_p1: "National statistical offices, regional bodies and international agencies publish on different schedules.",
+        research_p2: "Two series for the same country may cover different populations. One survey may classify residents by birthplace, another by citizenship.",
+        research_p3: "The Hub documents definitions and limits to comparisons between series.",
+        research_p4: "The Hub is responsible for its calculations and classifications.",
 
         data_title: "Which data it rests on",
         data_p1: "The project favors an empirical, transparent, and methodologically rigorous approach. The data and resources presented primarily come from recognized organizations, including:",
@@ -3808,9 +3810,9 @@ const t = {
         evolution_p2: "The goal is to progressively build a benchmark infrastructure for the study of African human mobility.",
 
         founder_title: "Who carries this project",
-        founder_p1: "African Mobility Hub was founded by Yassine Ben Mokhtar, a doctor in Poltiical sciences (international relations) whose research focuses on African migration governance, continental institutional dynamics, and mobility policies.",
-        founder_p2: "The project is built on several years of academic research, documentary and field analysis, as well as professional experience with institutions working on migration and governance issues in Africa.",
-        founder_p3: "The platform extends this research and carries its scientific dissemination, designed to make knowledge, data, and resources more accessible to a wider audience.",
+        founder_p1: "African Mobility Hub was founded by Yassine Ben Mokhtar, a researcher in international relations with a doctorate in political science.",
+        founder_p2: "His research examines migration governance in Africa and relations between continental, regional and national institutions.",
+        founder_p3: "His research is presented separately from publications by data providers.",
         founder_p4: "Analyses, interpretations, and any potential errors are the sole responsibility of the author and do not commit any institution with which he has collaborated.",
 
         collab_title: "Contribute, report, write",
@@ -3822,25 +3824,25 @@ const t = {
         citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub: An open infrastructure to understand African mobility. Retrieved from https://souths-mobility.vercel.app/"
       },
       method: { 
-        summary: "The platform produces no primary data: it consolidates public series and documents every operation applied to them. Six principles govern that processing.",
-        m1: "Source traceability. Each indicator is tied to a named producing institution (UN DESA, UNHCR, IDMC, ILO, World Bank, AfDB, AUC, IOM) and to a publicly consultable series. The {libraryCount} references drawn upon are listed in the Library; no value is retained without identifiable provenance.",
-        m2: "Perimeter harmonisation. Series are brought onto a 54-country perimeter and the African Union’s regional breakdown — not the UN M49 nomenclature. An alias table reconciles naming variants across datasets (\"DRC\" / \"D.R. Congo\", \"Cape Verde\" / \"Cabo Verde\") without renaming the sources.",
-        m3: "Field-level dating. Vintages are not artificially aligned: remittances, migrant activity, and ratifications each carry their own observation year. No interpolation is applied to manufacture surface-level homogeneity, and an unverifiable figure is shown dated and caveated rather than smoothed.",
-        m4: "Proportion over absolute value. Counts are systematically related to their reference population. Scales are never mixed within a single representation (the AVOI index is stored 0-100 at country level, 0-1 at REC level). Choropleth maps use quantile binning, which is robust to heavily skewed distributions such as internal displacement.",
-        m5: "Threshold-driven legal assessment. Ratification counts are checked against official portals before publication. The entry-into-force threshold — 15 states parties for this class of protocol — is stored per instrument and directly drives the \"in force\" or \"not yet in force\" status shown.",
-        m6: "Reproducible output. The eight displayed datasets are exportable as RFC 4180-compliant CSV, and every PDF dossier embeds its source, the platform address, and the citation reference. Map bases derive from Natural Earth (50m), simplified with the Douglas-Peucker algorithm and projected in Eckert IV, central meridian 16° E. This projection is equal-area: a country occupies the space its surface gives it, which Mercator — used until September 2026 — does not, since it inflates high latitudes. Morocco is rendered as a single whole.",
+        summary: "The Hub brings together public series, calculates derived indicators and documents its own compilations.",
+        m1: "Use the producer’s definition and coverage for each series. Hub calculations are distinct from published results.",
+        m2: "Profiles cover 54 countries. Global comparisons retain the source’s geographic groupings, including the distinction between sub-Saharan and Northern Africa.",
+        m3: "The reference year describes when the situation was observed. Reports may appear later. One table can contain several reference years.",
+        m4: "Quantitative maps group countries by the available values of each indicator. Thresholds are fixed across regional views and ties stay in the same class.",
+        m5: "Signature, ratification, deposit and entry into force have distinct effects. Check the final clauses and the depositary’s status list for each instrument.",
+        m6: "To reproduce a comparison, keep the exported file, access date, geographic coverage and reference year of each series.",
         sources_title: "Access Original Datasets, Reports & Legal Frameworks:",
         s1: "African Union & AUC / ILO / IOM / ECA - 3rd Labour Migration Statistics Report (2021)",
         s2: "UNDESA - International Migrant Stock Data (2024)",
         s3: "UNHCR - Global Trends Report (2025)",
-        s4: "IDMC - GRID Report (2025)",
+        s4: "IDMC · GRID 2026",
         s5: "IOM - World Migration Report (2024)",
         s6: "ILO NORMLEX - International Labour Standards Database (2025)",
         s7: "African Union — Treaties, Conventions, and Protocols (2025)",
         s8: "World Bank — Migration and Remittances Data (2024)"
       },
       myth: "Premise", reality: "Factual Data",
-      footer: { tag: "Public data on African mobility, gathered, dated and made comparable. The platform produces none of it: it assembles it and says where it comes from.", sources: "Sources : AU / ILO / IOM / ECA (2021) • UN DESA (2024) • UNHCR (2025) • IDMC (2025) • ILO NORMLEX (2025) • World Bank (2024)" },
+      footer: { tag: "Public data on African mobility, gathered, dated and made comparable. The platform produces none of it: it assembles it and says where it comes from.", sources: "Sources : AU / ILO / IOM / ECA (2021) • UN DESA (2024) • UNHCR (2025) • IDMC (2026) • ILO NORMLEX (2025) • World Bank (2024)" },
       analysis_title: "Detailed Dashboard", analysis_btn: "Access detailed report"
     }
 };
@@ -3861,7 +3863,7 @@ const aggregates = {
     ...genericDesc
   },
   'af_med_perspective': {
-    name: { fr: "Afrique Méditerranéenne (Sous-région)", en: "Mediterranean Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-teal-700", stock: '3,4 M', female: '43.7', evolution: '1.8', retention: 65, remittances: 3.9, aid: 1.3,
+    name: { fr: "Afrique du Nord (Sous-région)", en: "Northern Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-teal-700", stock: '3,4 M', female: '43.7', evolution: '1.8', retention: 65, remittances: 3.9, aid: 1.3,
     history: [{ year: 1990, value: '1.0' }, { year: 2024, value: '3.4' }], ...genericDesc
   },
   'af_west_perspective': {
@@ -3869,7 +3871,7 @@ const aggregates = {
     history: [{ year: 1990, value: '3.5' }, { year: 2024, value: '7.6' }], ...genericDesc
   },
   'af_central_perspective': {
-    name: { fr: "Afrique Centrale (Sous-région)", en: "Central Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-emerald-700", stock: '4,2 M', female: '48.9', evolution: '3.5', retention: 92, remittances: 1.5, aid: 5.9,
+    name: { fr: "Afrique centrale (Sous-région)", en: "Central Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-emerald-700", stock: '4,2 M', female: '48.9', evolution: '3.5', retention: 92, remittances: 1.5, aid: 5.9,
     history: [{ year: 1990, value: '1.5' }, { year: 2024, value: '4.2' }], ...genericDesc
   },
   'af_east_perspective': {
@@ -3877,7 +3879,7 @@ const aggregates = {
     history: [{ year: 1990, value: '4.5' }, { year: 2024, value: '6.8' }], ...genericDesc
   },
   'af_south_perspective': {
-    name: { fr: "Afrique Australe (Sous-région)", en: "Southern Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-rose-700", stock: '4,5 M', female: '44.8', evolution: '3.2', retention: 95, remittances: 1.9, aid: 2.3,
+    name: { fr: "Afrique australe (Sous-région)", en: "Southern Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-rose-700", stock: '4,5 M', female: '44.8', evolution: '3.2', retention: 95, remittances: 1.9, aid: 2.3,
     history: [{ year: 1990, value: '2.5' }, { year: 2024, value: '4.5' }], ...genericDesc
   }
 };
@@ -4048,13 +4050,17 @@ const mapIndicators = [
     hint: { fr: "Part des femmes parmi les migrants internationaux présents (UN DESA, 2024).", en: "Share of women among resident international migrants (UN DESA, 2024)." },
     plain: { fr: "Sur 100 personnes venues de l’étranger et vivant dans le pays, combien sont des femmes. Autour de 50, les départs concernent autant les femmes que les hommes.", en: "Out of every 100 foreign-born people living in the country, how many are women. Around 50 means departures involve women as much as men." }
   },
-  {
-    key: 'retention', label: { fr: 'Maintien en Afrique (estimation régionale)', en: 'Staying in Africa (regional estimate)', ar:'البقاء في أفريقيا (تقدير إقليمي)' },
-    unit: '%', get: c => toNumber(c.retention),
-    hint: { fr: 'UA, OIT, OIM et CEA (2021) · Estimation régionale appliquée au pays.', en: 'AU, ILO, IOM and ECA (2021) · Regional proxy applied to the country.' },
-    plain: { fr: 'La carte estime la part des personnes parties à l’étranger qui résident en Afrique. Cette approximation ne mesure pas directement les départs de chaque pays.', en: 'The map estimates the share of emigrants living in Africa. This proxy does not measure departures from each country directly.' },
-    term: 'retention'
+  { key:'stock', label:{fr:'Migrants internationaux',en:'International migrants',ar:'المهاجرون الدوليون'},
+    unit:'', get:c=>toNumber(c.stock),
+    hint:{fr:'Effectif estimé à mi-année, UN DESA (2024).',en:'Estimated mid-year stock, UN DESA (2024).'},
+    plain:{fr:'Nombre de migrants internationaux résidant dans le pays à la mi-2024. Une personne installée de longue date compte autant qu’une personne arrivée récemment.',en:'International migrants residing in the country in mid-2024, including both recent and long-term residents.'}
   },
+
+
+
+
+
+
   {
     key: 'avoi', label: { fr: "Ouverture des visas (AVOI)", en: "Visa openness (AVOI)" },
     unit: '/100', get: c => toNumber(c.avoi),
@@ -4066,12 +4072,12 @@ const mapIndicators = [
     key: 'remittances', label: { fr: "Transferts de fonds (% PIB)", en: "Remittances (% GDP)" },
     unit: '%', get: c => (c.remittances === null || c.remittances === undefined ? NaN : Number(c.remittances)),
     hint: { fr: "Transferts des diasporas rapportés au PIB (Banque mondiale, 2024).", en: "Diaspora remittances as a share of GDP (World Bank, 2024)." },
-    plain: { fr: "L’argent envoyé au pays par ceux qui vivent à l’étranger, rapporté à la richesse produite sur place. Sur les 48 États africains pour lesquels la Banque mondiale publie la mesure, ces transferts dépassent 5 % du produit intérieur brut dans seize d’entre eux, soit davantage que l’aide publique au développement reçue.", en: "Money sent home by people living abroad, measured against the wealth produced locally. Across the 48 African states for which the World Bank publishes the measurement, these transfers exceed 5 per cent of gross domestic product in sixteen of them, more than the official development assistance received." }
+    plain:{fr:'Les transferts personnels reçus sont rapportés au PIB du pays bénéficiaire. Les années disponibles peuvent varier.',en:'Personal remittances received are shown relative to the recipient country’s GDP. Reference years may differ.'},
   },
   {
     key: 'idp_conflict', label: { fr: "Déplacés internes (conflit)", en: "IDPs (conflict)" },
     unit: '', get: c => toNumber(c.idp_conflict),
-    hint: { fr: "Personnes déplacées à l’intérieur du pays par les conflits (IDMC, GRID 2025).", en: "People displaced within the country by conflict (IDMC, GRID 2025)." },
+    hint:{fr:'Personnes encore déplacées par un conflit fin 2025 (IDMC, GRID 2026).',en:'People still displaced by conflict at the end of 2025 (IDMC, GRID 2026).'},
     plain: { fr: "Le nombre de personnes chassées de chez elles par un conflit, mais restées dans leur propre pays. Elles ne franchissent aucune frontière.", en: "The number of people driven from their homes by conflict but still inside their own country. They cross no border." }
   },
   // Deux mesures que la base portait sans que la carte les interroge : le
@@ -4081,8 +4087,8 @@ const mapIndicators = [
   {
     key: 'idp_disaster', label: { fr: "Déplacés internes (catastrophe)", en: "IDPs (disaster)" },
     unit: '', get: c => toNumber(c.idp_disaster),
-    hint: { fr: "Personnes déplacées à l’intérieur du pays par une catastrophe (IDMC, GRID 2025).", en: "People displaced within the country by a disaster (IDMC, GRID 2025)." },
-    plain: { fr: "Le nombre de personnes chassées de chez elles par une inondation, une sécheresse ou une tempête, et restées dans leur pays. Contrairement à ce qu’on lit souvent, cette mobilité ne relève pas d’une projection : elle est enregistrée chaque année, pays par pays, depuis 2008.", en: "The number of people driven from home by flood, drought or storm and still inside their country. Contrary to what is often written, this mobility is not a projection: it has been recorded annually, country by country, since 2008." }
+    hint:{fr:'Personnes encore déplacées par une catastrophe fin 2025 (IDMC, GRID 2026).',en:'People still displaced by disasters at the end of 2025 (IDMC, GRID 2026).'},
+    plain:{fr:"Effectif de fin d’année pour l’ensemble des catastrophes, y compris les séismes. La série ne mesure pas la part attribuable au changement climatique.",en:"Year-end count for all disasters, including earthquakes. The series does not measure the share attributable to climate change."}
   },
   {
     key: 'refugees_hosted', label: { fr: "Réfugiés accueillis", en: "Refugees hosted" },
@@ -4139,7 +4145,7 @@ const RAYONS_TACTILES = Object.fromEntries(
 // Regarder l’Afrique de l’Ouest en affichant tout le continent oblige à
 // chercher la région dans l’image à chaque fois. Une carte régionale doit
 // cadrer sa région.
-const CADRES_REGIONS = AFRICA_CADRES_REGIONS;
+const CADRES_REGIONS = {...AFRICA_CADRES_REGIONS, af_south:[340,600,520,790], af_east:[505,195,532,895]};
 
 // Les cinq cadres n’ont pas le meme format — la bande mediterraneenne est large
 // et basse (709 x 423), l’Afrique centrale haute et etroite (346 x 756). Leur
@@ -4324,8 +4330,8 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
       { l: L('Migrants internationaux', 'International migrants'), v: formatNumber(c.stock, lang),
         brut: parseFloat(String(c.stock).replace(/[^0-9.]/g, '')) },
       { l: L('Ouverture des visas', 'Visa openness'), v: c.avoi == null ? '—' : `${c.avoi}/100`, brut: c.avoi },
-      { l: L('Maintien en Afrique (estimation régionale)', 'Staying in Africa (regional estimate)'), v: c.retention == null ? '—' : `${c.retention} %`, brut: c.retention },
-    ];
+      { l: L('Femmes parmi les migrants','Women among migrants'), v: pourCent(c.female,lang), brut:toNumber(c.female) },
+    ].filter((_,i)=>!i || ['','stock','avoi','female'][i]!==indicator.key);
   };
 
   const releve = paysLu ? lignesDe(lu) : [];
@@ -4595,7 +4601,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
 const CARTE_DEPLACES = {
   label: { fr: 'Déplacés internes par conflit', en: 'Conflict-displaced people' },
   unit: '',
-  get: (c) => Number(c.idp_conflict) || NaN,
+  get: c => toNumber(c.idp_conflict),
 };
 
 const CARTE_ANCRAGE = {
@@ -4646,7 +4652,7 @@ const construireIndex = (lang) => {
 
   // La region n’est pas un champ du pays : c’est la cle qui les regroupe.
   const REGIONS = {
-    af_med:     { fr: 'Afrique méditerranéenne', en: 'Mediterranean Africa' },
+    af_med:     { fr: 'Afrique du Nord', en: 'Northern Africa' },
     af_west:    { fr: "Afrique de l’Ouest",      en: 'West Africa' },
     af_south:   { fr: 'Afrique australe',        en: 'Southern Africa' },
     af_east:    { fr: "Afrique de l’Est",        en: 'East Africa' },
@@ -4816,9 +4822,9 @@ const RechercheGlobale = ({ lang, aller }) => {
 const COUCHES_ATLAS = [
   // Sans `mene` : la carte, le panneau et la vue d’ensemble repondent ici meme.
   { cle: 'accueil', ind: () => mapIndicators.find(i => i.key === 'evolution'),
-    question: { fr: 'Qui accueille le plus ?', en: 'Who hosts the most?', ar: 'مَن يستقبل الأكثر؟' } },
-  { cle: 'reste', ind: () => mapIndicators.find(i => i.key === 'retention'), mene: 'mobilites', volet: 'travail',
-    question: { fr: "Qui part sans quitter l’Afrique ?", en: 'Who leaves without leaving Africa?', ar: 'مَن يهاجر دون مغادرة أفريقيا؟' } },
+    question:{fr:'Quelle part de la population est migrante ?',en:'What share of the population are migrants?',ar:'ما نسبة المهاجرين من السكان؟'} },
+  { cle:'effectif', ind:() => mapIndicators.find(i=>i.key==='stock'), question:{fr:'Combien de migrants résident dans chaque pays ?',en:'How many migrants live in each country?',ar:'كم مهاجراً يقيم في كل بلد؟'} },
+
   { cle: 'ouvre', ind: () => mapIndicators.find(i => i.key === 'avoi'), mene: 'governance', sousOnglet: 'recs',
     question: { fr: 'Qui ouvre ses frontières aux Africains ?', en: 'Who opens its borders to Africans?', ar: 'مَن يفتح حدوده أمام الأفارقة؟' } },
   { cle: 'deplace', ind: () => mapIndicators.find(i => i.key === 'idp_conflict'), mene: 'mobilites', volet: 'contraintes',
@@ -4826,7 +4832,7 @@ const COUCHES_ATLAS = [
   // La mobilite climatique, deja mesuree : elle manquait a la carte alors que
   // la base la porte pays par pays.
   { cle: 'climat', ind: () => mapIndicators.find(i => i.key === 'idp_disaster'), mene: 'mobilites', volet: 'climat',
-    question: { fr: 'Qui est chassé par le climat ?', en: 'Who is driven out by the climate?', ar: 'مَن يطرده المناخ؟' } },
+    question:{fr:'Où recense-t-on des déplacements internes liés aux catastrophes ?',en:'Where is disaster displacement recorded?',ar:'أين يُسجَّل النزوح بسبب الكوارث؟'} },
   // Qui porte la charge de la protection : la reponse dement le recit du
   // fardeau europeen mieux qu’un paragraphe.
   { cle: 'refugies', ind: () => mapIndicators.find(i => i.key === 'refugees_hosted'), mene: 'mobilites', volet: 'contraintes',
@@ -4834,9 +4840,9 @@ const COUCHES_ATLAS = [
   { cle: 'argent', ind: () => mapIndicators.find(i => i.key === 'remittances'), mene: 'mobilites', volet: 'travail',
     question: { fr: "Où l’argent des diasporas revient-il ?", en: 'Where does diaspora money return?', ar: 'إلى أين تعود أموال المهجر؟' } },
   { cle: 'femmes', ind: () => mapIndicators.find(i => i.key === 'female'), mene: 'mobilites', volet: 'travail',
-    question: { fr: 'Où les femmes migrent-elles autant que les hommes ?', en: 'Where do women migrate as much as men?', ar: 'أين تهاجر النساء بقدر الرجال؟' } },
+    question:{fr:'Quelle est la part des femmes parmi les migrants ?',en:'What share of migrants are women?',ar:'ما نسبة النساء بين المهاجرين؟'} },
   { cle: 'ratifie', ind: () => CARTE_ANCRAGE, mene: 'governance', sousOnglet: 'au',
-    question: { fr: "Qui s’est vraiment engagé ?", en: 'Who has actually committed?', ar: 'مَن التزم فعلاً؟' },
+    question:{fr:'Combien de textes chaque pays a-t-il ratifiés ?',en:'How many instruments has each country ratified?',ar:'كم صكًا صادقت عليه كل دولة؟'},
     plain: { fr: "Combien des six grands textes de l’Union africaine chaque pays a officiellement ratifiés. Six, c’est l’engagement complet ; zéro, aucun.",
              en: 'How many of the African Union’s six major instruments each country has formally ratified. Six is full commitment; zero is none.' },
     hint: { fr: "Décompte établi sur les listes officielles de statut de l’Union africaine.", en: 'Counted from the African Union’s official status lists.' } },
@@ -5179,7 +5185,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche }) => {
     { cle: 'stock', l: L('Migrants présents', 'Resident migrants'), v: formatNumber(pays.stock, lang) },
     { cle: 'evolution', l: L('Part de la population', 'Share of population'), v: `${formatNumber(pays.evolution, lang)} %` },
     { cle: 'avoi', l: L('Ouverture des visas', 'Visa openness'), v: pays.avoi == null ? '—' : `${formatNumber(pays.avoi, lang)}/100` },
-    { cle: 'retention', l: L('Maintien en Afrique (estimation régionale)', 'Staying in Africa (regional estimate)'), v: pays.retention == null ? '—' : `${formatNumber(pays.retention, lang)} %` },
+    {cle:'female',l:L('Part des femmes parmi les migrants','Women among migrants'),v:pourCent(pays.female,lang)},
   ].filter(r => r.cle !== indicateur?.key);
 
   return (
@@ -5575,7 +5581,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
               // rapport à quoi ». En calant le cadre sur la région du pays, la
               // carte le montre parmi ses voisins et le bloc d'ensemble, en bas
               // de page, bascule sur la perspective correspondante — cliquer le
-              // Maroc donne la fiche du Maroc ET l'Afrique méditerranéenne.
+              // Maroc donne la fiche du Maroc ET l'Afrique du Nord.
               // `countryRegionMap` porte déjà l'association ; elle n'était pas
               // branchée.
               const ouvre = id !== paysOuvert;
@@ -5673,17 +5679,17 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
 
         <dl className="grid grid-cols-2 md:grid-cols-3 border-t border-slate-100 divide-x divide-y md:divide-y-0 divide-slate-100">
           {[
-            { v: display.stock, l: L('Personnes nées ailleurs', 'People born elsewhere', { ar: 'أشخاص وُلدوا في مكان آخر' }) },
-            { v: `${pourCent(display.evolution, lang)}`, l: L('Part dans la population', 'Share of the population', { ar: 'الحصة من السكان' }) },
+            { v: formatNumber(display.stock,lang), l: L('Migrants internationaux', 'People born elsewhere', { ar: 'أشخاص وُلدوا في مكان آخر' }) },
+            { v: formatNumber(display.countryCount,lang), l:L('Pays couverts','Countries covered',{ar:'البلدان المشمولة'}) },
             { v: `${pourCent(display.female, lang)}`, l: L('Part de femmes', 'Share who are women', { ar: 'نسبة النساء' }) },
             // La tuile ne paraît que si la valeur existe : elle est vérifiée pour
             // le continent, et incalculable pour une sous-région. Une case en
             // moins vaut mieux qu’un nombre fabriqué.
             ...(display.retention != null ? [{ v: `${pourCent(display.retention, lang)}`, l: L('Restés sur le continent', 'Stayed on the continent', { ar: 'بقوا في القارة' }) }] : []),
-            { v: display.remittances != null ? `${pourCent(display.remittances, lang)}` : L('n. d.', 'n/a', { ar: 'غ. م.' }),
-              l: L('Transferts, en part du PIB', 'Remittances, share of GDP', { ar: 'التحويلات كنسبة من الناتج' }) },
-            { v: display.labour_participation != null ? `${pourCent(display.labour_participation, lang)}` : L('n. d.', 'n/a', { ar: 'غ. م.' }),
-              l: L('Migrants en activité', 'Migrants in work', { ar: 'المهاجرون العاملون' }) },
+            { v: display.remittances == null ? '—' : pourCent(display.remittances,lang), l:L('Transferts reçus, médiane des pays (% du PIB)','Remittances, country median (% of GDP)',{ar:'وسيط التحويلات الواردة كنسبة من الناتج المحلي'}) },
+
+
+
           ].map((k, i) => (
             <div key={i} className="tuile-agregat">
               <dd className="text-2xl md:text-3xl font-serif font-bold text-slate-900 tabular-nums leading-none">{k.v}</dd>
@@ -5842,7 +5848,7 @@ const seriesContinentales = (() => {
     stock:        tous.map(c => c.stock),
     part:         tous.map(c => c.evolution),
     female:       tous.map(c => c.female),
-    retention:    tous.map(c => c.retention),
+
     remittances:  tous.map(c => c.remittances),
     labour:       tous.map(c => c.labour_participation),
   };
@@ -5858,9 +5864,14 @@ const computeRegionAggregate = (countries) => {
   // autrement. La grandeur n’est donc pas calculable ici : on ne la calcule
   // pas. Le continent, lui, a sa valeur vérifiée dans `INTRA_AFRICAIN_UA`.
   const retention = null;
-  const remittances = weightedAverage(countries, c => c.remittances);
-  const aid = weightedAverage(countries, c => c.aid);
-  const labourParticipation = weightedAverage(countries, c => c.labour_participation);
+  const shares = countries.map(c=>toNumber(c.remittances)).filter(Number.isFinite).sort((a,b)=>a-b);
+  const remittances = shares.length ? (shares[Math.floor((shares.length-1)/2)] + shares[Math.floor(shares.length/2)])/2 : null;
+  const history = [1990,2024].map(year => {
+    const counts = countries.map(c=>toNumber(c.history?.find(d=>d.year===year)?.value));
+    return {year, value:counts.every(Number.isFinite) ? counts.reduce((a,b)=>a+b,0) : null};
+  }).filter(d=>d.value!=null);
+
+
 
   const remittanceYears = countries.map(c => c.remittances != null ? c.remittances_year : null).filter(Boolean);
   let remittancesYearLabel = null;
@@ -5875,8 +5886,8 @@ const computeRegionAggregate = (countries) => {
     retention: retention !== null ? Math.round(retention) : null,
     remittances: remittances !== null ? Math.round(remittances * 100) / 100 : null,
     remittancesYearLabel,
-    aid: aid !== null ? Math.round(aid * 100) / 100 : null,
-    labourParticipation: labourParticipation !== null ? labourParticipation.toFixed(1) : null,
+    history, remittanceCoverage:shares.length,
+
     countryCount: countries.length
   };
 };
@@ -5994,12 +6005,14 @@ const indicatorThemes = [
 // les couches de l Atlas : elles les DESIGNENT par leur cle, si bien qu une
 // question reformulee la-bas se reformule ici sans qu on y touche.
 const ENTREES_ACCUEIL = [
-  { cle: 'reste',   quoi: { fr: 'Le débat suppose un départ vers le Nord. La carte donne, pays par pays, la part de ceux qui restent sur le continent.',
-                            en: 'Public debate assumes departure northward. The map gives, country by country, the share of those who stay on the continent.' } },
-  { cle: 'argent',  quoi: { fr: 'Dans une majorité d’États, ce que les diasporas renvoient dépasse ce que l’aide publique apporte. La carte dit lesquels, et de combien.',
-                            en: 'In most states, what diasporas send home exceeds what public aid brings. The map shows which ones, and by how much.' } },
-  { cle: 'ratifie', quoi: { fr: 'Six instruments continentaux engagent les États. La carte compte, pour chacun, ce qu’il a déposé — pas ce qu’il a signé.',
-                            en: 'Six continental instruments bind states. The map counts, for each one, what it has deposited — not what it has signed.' } },
+  {cle:'effectif',quoi:{fr:'Comparez les effectifs résidents puis leur part dans la population de chaque pays.',en:'Compare resident migrant numbers with their share of each country’s population.'}},
+  {cle:'argent',quoi:{fr:'Comparez les transferts personnels reçus en proportion du PIB, en vérifiant le millésime.',en:'Compare personal remittances received as a share of GDP and check the reference year.'}},
+  {cle:'ratifie',quoi:{fr:'Consultez les ratifications recensées pour six instruments de l’Union africaine.',en:'Review recorded ratifications for six African Union instruments.'}},
+
+
+
+
+
 ];
 
 const homeCards = [
@@ -6014,18 +6027,18 @@ const homeCards = [
     desc: { fr: `${evidenceCheckData.length} affirmations courantes sur les migrations confrontées aux meilleures données disponibles.`,
             en: `${evidenceCheckData.length} common migration claims tested against the best available data.` } },
   { id: 'data', icon: BarChart3, label: { fr: 'Données', en: 'Data' },
-    desc: { fr: "D’où viennent les chiffres, ce que chaque source mesure — et où se situe réellement le déficit africain.",
-            en: "Where the figures come from, what each source measures — and where Africa’s shortfall actually sits." } },
+    desc:{fr:'Recensements, enquêtes, registres et limites des comparaisons.',en:'Censuses, surveys, registers and limits to comparison.'} },
+
   { id: 'mobilites', icon: ShieldAlert, label: { fr: 'Mobilités', en: 'Mobilities' },
-    desc: { fr: "Déplacement contraint et migration de travail : ce qui pousse au départ, et ce qui se gagne à l’arrivée.",
-            en: "Forced displacement and labour migration: what drives departure, and what is earned on arrival." } },
+    desc:{fr:'Travail, déplacements forcés, environnement et corridors migratoires.',en:'Labour, forced displacement, environmental change and migration corridors.'} },
+
   { id: 'governance', icon: Landmark, label: { fr: 'Gouvernance', en: 'Governance' },
     desc: { fr: "L’architecture juridique panafricaine, et ce que les États ont réellement ratifié.",
             en: "The pan-African legal architecture, and what states have actually ratified." } },
   // {count} est substitué au rendu (libraryData est déclaré plus bas dans le module).
   { id: 'about', icon: BookOpen, label: { fr: 'À propos & méthode', en: 'About & method' },
-    desc: { fr: "{count} sources vérifiées et un glossaire de {notions} notions, définies d’abord par l’instrument africain.",
-            en: "{count} verified sources and a glossary of {notions} terms, defined first by the African instrument." } },
+    desc:{fr:'{count} références, {notions} notions et les méthodes de calcul.',en:'{count} references, {notions} terms and calculation methods.'} },
+
 ];
 
 
@@ -6060,15 +6073,17 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
     return [
       {
         v: pourCent(INTRA_AFRICAIN_UA.part, lang),
-        question: L('Les Africains qui partent vont-ils vers le Nord ?',
-                    'Do Africans who leave head north?'),
-        quoi: L('des personnes nées dans un État de l’Union africaine et vivant hors de leur pays résident dans un autre pays africain',
-                'of people born in an African Union state and living abroad reside in another African country'),
-        source: L('UN DESA, matrice bilatérale 2024 — recalculé sur les 54 États',
-                  'UN DESA bilateral matrix 2024 — recomputed across the 54 states'),
+        question:L('Où résident les personnes originaires d’Afrique établies à l’étranger ?', 'Where do international migrants from Africa live?'),
+        quoi:L('résident dans un autre pays africain, parmi les personnes originaires du continent établies hors de leur pays en 2024.', 'live in another African country, among international migrants from Africa in 2024.'),
+        source:L('Calcul du Hub sur la matrice origine–destination d’UN DESA (2024)','Hub calculation from the UN DESA origin–destination matrix (2024)'),
+
+
+
+
+
         tone: 'figure-inkblue',
-        ou: () => allerAtlas('reste'),
-        mot: L('Voir l’estimation régionale de 2021', 'See the 2021 regional estimate'),
+        ou:()=>allerVers('mobilites'), mot:L('Explorer les mobilités','Explore mobility'),
+
       },
       {
         v: `${compte('free_movement')}/${pays.length}`,
@@ -6084,10 +6099,11 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
       },
       {
         v: `${cycle?.conducted ?? 47}/${cycle?.base ?? 54}`,
-        question: L('L’Afrique manque-t-elle de données sur elle-même ?',
-                    'Does Africa lack data on itself?'),
-        quoi: L('États ont conduit un recensement national sur le cycle 2010 — la production existe, le déficit se situe en aval',
-                'states ran a national census in the 2010 round — production exists; the shortfall lies downstream'),
+        question:L('Combien de pays ont réalisé un recensement entre 2005 et 2014 ?', 'How many countries held a census between 2005 and 2014?'),
+        quoi:L('pays ont réalisé un recensement pendant le cycle 2010. Le contenu des questionnaires varie selon les pays.', 'countries held a census in the 2010 round. Questionnaires vary across countries.'),
+
+
+
         source: L(`Division de statistique des Nations unies, cycle ${cycle?.span ?? '2005-2014'}`,
                   `UN Statistics Division, ${cycle?.span ?? '2005-2014'} round`),
         tone: 'figure-warn',
@@ -6485,7 +6501,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack }) => {
   const VerdictIcon = t.Icon;
   const CatIcon = evidenceCategoryIcons[fiche.category.fr] || Globe;
   const L = faireL(lang);
-  const isSubstantiated = fiche.confidence_level === "🟢";
+
 
   return (
     <article className="bg-white border border-slate-200 break-inside-avoid">
@@ -6527,9 +6543,9 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack }) => {
         {fiche.why_persists && tr(fiche.why_persists, lang).length > 0 && (
           <section>
             <p className="surtitre">
-              {isSubstantiated
-                ? L("Pourquoi cette r\u00e9alit\u00e9 reste peu visible", "Why this reality is under-recognized")
-                : L("Pourquoi ce narratif persiste", "Why this narrative persists")}
+              {L('Pistes d’interprétation proposées par le Hub','Possible explanations proposed by the Hub',{ar:'تفسيرات محتملة تقترحها المنصة'})}
+
+
             </p>
             <ul className="space-y-1.5">
               {tr(fiche.why_persists, lang).map((reason, i) => (
@@ -6680,8 +6696,9 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
             sens: { fr: "Les données disponibles disent autre chose que l’affirmation.", en: 'The available data says something other than the claim.' } },
         ]}
         pied={{
-          fr: "Une fiche ne se résume jamais à son verdict : elle donne aussi les limites de ce qu’on sait, et pourquoi l’idée persiste. Ces deux rubriques comptent autant que le cran de la jauge.",
-          en: 'An entry never reduces to its verdict: it also gives the limits of what is known, and why the idea persists. Those two sections matter as much as the notch on the gauge.'
+          fr:"Chaque fiche présente une appréciation éditoriale, ses sources et les limites de la comparaison. Les pistes d’interprétation sont des hypothèses.",
+          en:"Each entry presents an editorial assessment, sources and limitations. Suggested explanations are hypotheses."
+
         }}
       />
 
@@ -6996,8 +7013,9 @@ const GovernanceCross = ({ lang }) => {
   
         <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
           <Prose className="text-justify" lang={lang}>{L(
-              "La plateforme porte trois mesures indépendantes pour chacun des 54 États : la qualité de gouvernance mesurée par l’Indice Ibrahim, l’ouverture effective des frontières mesurée par l’indice AVOI, et le nombre d’instruments continentaux ratifiés. Elle permet donc de soumettre à l’épreuve deux hypothèses que le débat public tient généralement pour acquises : qu’un État mieux gouverné ouvre davantage ses frontières, et qu’un État qui ratifie les textes de libre circulation les applique.",
-              'The platform carries three independent measurements for each of the 54 states: governance quality as measured by the Ibrahim Index, effective border openness as measured by the AVOI index, and the number of continental instruments ratified. It therefore allows two hypotheses that public debate generally takes for granted to be put to the test: that a better-governed state opens its borders more, and that a state which ratifies free-movement instruments applies them.'
+              "La comparaison porte sur le classement de gouvernance, les formalités de visa et la participation à six traités. Seuls les pays renseignés pour les variables comparées entrent dans le calcul.",
+              "The comparison covers governance ranks, visa requirements and participation in six treaties. Each calculation uses countries with data for the variables compared."
+
             )}</Prose>
   
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
@@ -7117,8 +7135,8 @@ const GovernanceCross = ({ lang }) => {
               {L('Ce que les trois coefficients disent ensemble', 'What the three coefficients say together')}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-                `Mieux gouverner va bien avec plus ouvrir : le lien existe, modéré mais net. En revanche, la qualité de gouvernance ne dit rien de l’ancrage juridique, et — résultat le plus net — l’ouverture effective des frontières ne dit rien des ratifications, ni l’inverse. Les États qui ouvrent et ceux qui signent forment deux groupes distincts. Le Rwanda est le seul à faire les deux pleinement. Les Seychelles ouvrent totalement tout en n’ayant ratifié que quatre instruments sur six ; le Botswana et le Lesotho sont bien gouvernés et fermés ; le Burundi et le Mozambique ouvrent largement avec une gouvernance mal classée. L’ouverture n’est donc ni un effet de la capacité administrative, ni la conséquence d’un engagement juridique : c’est une décision souveraine, prise instrument par instrument et frontière par frontière. C’est exactement ce que décrit l’entre-deux national (Ben Mokhtar, 2026).`,
-                `Governing better does go with opening more: the relationship exists, moderate but clear. Governance quality, however, says nothing about legal anchoring — and, the sharpest result, effective border openness says nothing about ratifications, nor the reverse. The states that open and the states that sign form two distinct groups. Rwanda alone does both fully. Seychelles opens completely while having ratified only four instruments out of six; Botswana and Lesotho are well governed and closed; Burundi and Mozambique open widely with poorly ranked governance. Openness is therefore neither a product of administrative capacity nor a consequence of legal commitment: it is a sovereign decision, taken instrument by instrument and border by border. That is precisely what the national in-between describes (Ben Mokhtar, 2026).`
+          "Les coefficients décrivent les associations observées entre trois mesures de nature différente. Les exigences de visa, les ratifications et les indicateurs de gouvernance portent sur des domaines et parfois des années distincts. Une corrélation ne permet pas d’établir le sens d’une relation causale.",
+          "The coefficients describe associations between three different measures. Visa requirements, ratifications and governance indicators cover different domains and sometimes different years. A correlation cannot establish the direction of causation."
               )}</Prose>
             <Prose className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L(
                 "Une corrélation de rang ne dit rien d’une causalité, et l’IIAG comme l’AVOI sont des indices composites dont la construction porte ses propres choix. Le résultat qui compte ici est négatif — l’absence de lien — et c’est le type de résultat le plus robuste à ces réserves.",
@@ -7258,8 +7276,8 @@ const AnchoringMatrix = ({ lang }) => {
               {L('Une asymétrie que personne ne compte', 'An asymmetry nobody counts')}
             </p>
             <Prose className="text-[13px] leading-relaxed text-justify" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
-                `${asym.refOnly.length} États ont ratifié la Convention de l’OUA de 1969 — celle qui protège le réfugié venu d’ailleurs — sans ratifier la Convention de Kampala, celle qui protège leur propre population déplacée à l’intérieur des frontières. L’inverse ne se produit que dans ${asym.kampOnly.length} cas. La protection s’arrête donc plus souvent à la frontière qu’elle ne la franchit — alors que le déplacement interne est, en Afrique, la forme de mobilité forcée la plus massive (Ben Mokhtar, 2026).`,
-                `${asym.refOnly.length} states have ratified the 1969 OAU Convention — which protects the refugee arriving from elsewhere — without ratifying the Kampala Convention, which protects their own population displaced inside their borders. The reverse occurs in only ${asym.kampOnly.length} cases. Protection therefore stops at the border more often than it crosses it — while internal displacement is, in Africa, the most massive form of forced mobility (Ben Mokhtar, 2026).`
+          "Les deux conventions couvrent des situations distinctes. La Convention de l’OUA de 1969 concerne les réfugiés. La Convention de Kampala traite des personnes déplacées à l’intérieur de leur propre pays. Le tableau compare la participation aux deux instruments.",
+          "The 1969 OAU Convention concerns refugees. The Kampala Convention addresses displacement within a country. The table compares participation in the two instruments."
               )}</Prose>
             <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--ink-mute)' }}>
               <span className="surtitre">{L('Concernés :', 'Concerned:')}</span>{' '}
@@ -7459,8 +7477,8 @@ const ReservePerimetre = ({ lang }) => {
   const L = faireL(lang);
   return (
     <p className="compare-reserve">
-      {L("Découpage régional des Nations unies, et non celui de l’Union africaine : l’Afrique subsaharienne y compte 51 pays, tandis que l’Afrique du Nord est rangée avec l’Asie de l’Ouest dans un ensemble de 25 pays qui va du Maroc à l’Iran. Ces parts ne décrivent donc pas les 54 États de l’Union africaine et ne s’additionnent pas à celles de la base pays.",
-        "United Nations regional grouping, not the African Union’s: Sub-Saharan Africa here counts 51 countries, while Northern Africa is grouped with Western Asia in a 25-country set running from Morocco to Iran. These shares therefore do not describe the African Union’s 54 member states, and cannot be added to those of the country base.")}
+      {L("Découpage régional des Nations unies, et non celui de l’Union africaine : l’Afrique subsaharienne y compte 51 pays, tandis que l’Afrique du Nord est rangée avec l’Asie de l’Ouest dans un ensemble de 25 pays qui va du Maroc à l’Iran. Ces parts ne décrivent donc pas les 54 pays africains étudiés et ne s’additionnent pas à celles de la base pays.",
+        "United Nations regional grouping, not the African Union’s: Sub-Saharan Africa here counts 51 countries, while Northern Africa is grouped with Western Asia in a 25-country set running from Morocco to Iran. These shares therefore do not describe the 54 African countries covered, and cannot be added to those of the country base.")}
     </p>
   );
 };
@@ -7658,13 +7676,13 @@ const TabForced = ({ text, lang, children }) => {
         <BandeChiffres lang={lang} className="stagger" chiffres={[
           { valeur: fmt(data.totalConflict),
             quoi: { fr: 'personnes déplacées par un conflit à l’intérieur de leur pays', en: 'people displaced by conflict inside their own country' },
-            source: L(`IDMC, GRID 2025 — dans ${data.conflict.length} pays`, `IDMC, GRID 2025 — across ${data.conflict.length} countries`) },
+            source: L(`IDMC, GRID 2026 · fin 2025 — dans ${data.conflict.length} pays`, `IDMC, GRID 2026 · end of 2025 — across ${data.conflict.length} countries`) },
           { valeur: fmt(data.totalDisaster),
             quoi: { fr: 'personnes déplacées par une catastrophe, sans quitter leur pays', en: 'people displaced by disaster, without leaving their country' },
-            source: L(`IDMC, GRID 2025 — dans ${data.disaster.length} pays`, `IDMC, GRID 2025 — across ${data.disaster.length} countries`) },
+            source: L(`IDMC, GRID 2026 · fin 2025 — dans ${data.disaster.length} pays`, `IDMC, GRID 2026 · end of 2025 — across ${data.disaster.length} countries`) },
           { valeur: `${data.kampalaRatified}/${data.total}`,
             quoi: { fr: 'États ont ratifié la Convention de Kampala', en: 'states have ratified the Kampala Convention' },
-            source: { fr: 'le seul traité contraignant au monde sur le déplacement interne', en: 'the world’s only binding treaty on internal displacement' } },
+            source:{fr:'Union africaine, Convention de Kampala (2009)',en:'African Union, Kampala Convention (2009)'} },
           { valeur: `${data.refOnly.length}`,
             quoi: { fr: 'États protègent le réfugié mais pas le déplacé interne', en: 'states protect the refugee but not the internally displaced' },
             source: { fr: 'ils ratifient la Convention de 1969 sans Kampala', en: 'they ratify the 1969 Convention without Kampala' } },
@@ -7932,8 +7950,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "Des populations exposées à un risque qu’elles ne peuvent fuir, faute des ressources qu’exige un départ. Ce sont les plus pauvres qui restent là où le risque est le plus fort, et parce qu’aucun mouvement n’est enregistré, aucune statistique de mobilité ne les fait apparaître.",
                       en: 'Populations exposed to a risk they cannot flee, lacking the resources departure demands. It is the poorest who stay where risk is greatest, and because no movement is recorded, no mobility statistic makes them visible.' } },
           ]}
-          pied={{ fr: "Sources : Black et al. (2011) ; Foresight (2011) ; Ben Mokhtar, Y. (2024), projet Go Green.",
-                  en: 'Sources: Black et al. (2011); Foresight (2011); Ben Mokhtar, Y. (2024), Go Green project.' }}
+          pied={{fr:'Sources · GIEC (2022), groupe II, chap. 9 · Black et al. (2011) · Foresight (2011)',en:'Sources · IPCC (2022), WGII, ch. 9 · Black et al. (2011) · Foresight (2011)'}}
+
         />
       ) : volet === 'travail' ? (
         <Reperes
@@ -8193,8 +8211,8 @@ const TabLabour = ({ text, lang, children }) => {
               {L("Là où la donnée manque vraiment", "Where the data really runs out")}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-                "Le chiffre vaut pour ces dix pays et ne vaut pas pour le continent, puisque rien ne garantit que les quarante-quatre absents présentent la même structure d’emploi. Cet écart porte sur la chaîne de remontée, non sur la production : les données brutes existent dans les appareils nationaux. Il porte sur la chaîne qui les fait remonter et les rend comparables (Ben Mokhtar, 2026).",
-                "The figure holds for these ten countries and does not hold for the continent, since nothing guarantees that the forty-four absent ones share the same employment structure. The gap lies in the reporting chain rather than in production: the raw data exist within national systems. It concerns the chain that reports them upward and makes them comparable (Ben Mokhtar, 2026)."
+          "Le résultat porte sur les dix pays observés. La couverture ne permet pas d’en déduire une proportion pour les 54 pays.",
+          "The result covers the ten countries observed. Coverage does not support an estimate for all 54 countries."
               )}</Prose>
           </div>
 
@@ -8276,8 +8294,8 @@ const TabLabour = ({ text, lang, children }) => {
                   {L('Le volume ne dit pas la protection', 'Volume does not equal protection')}
                 </p>
                 <Prose className="text-[13px] leading-relaxed text-justify" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
-                    `Le nombre total de conventions ratifiées varie de ${ilo.rows[ilo.rows.length - 1].total} à ${ilo.rows[0].total}, pour une moyenne de ${fmt(ilo.moyenne)}. Mais un total élevé ne garantit rien : plusieurs États figurant en tête du classement général n’ont pas le socle complet, tandis que Madagascar l’a intégralement avec un total bien plus modeste. C’est le même motif que celui observé sur les instruments continentaux — l’adhésion large précède, et parfois remplace, l’engagement contraignant (Ben Mokhtar, 2026).`,
-                    `The total number of ratified conventions ranges from ${ilo.rows[ilo.rows.length - 1].total} to ${ilo.rows[0].total}, averaging ${fmt(ilo.moyenne)}. But a high total guarantees nothing: several states at the top of the overall ranking lack the complete fundamental floor, while Madagascar holds it in full with a far more modest total. It is the same pattern observed on continental instruments — broad accession precedes, and sometimes replaces, binding commitment (Ben Mokhtar, 2026).`
+          "Le total des ratifications varie aussi selon l’ancienneté de l’adhésion à l’OIT et les conventions considérées. Pour étudier les droits des travailleurs migrants, vérifiez les instruments pertinents et les observations des organes de contrôle.",
+          "Ratification totals also reflect length of ILO membership and the instruments counted. To assess migrant workers’ rights, consult the relevant instruments and supervisory observations."
                   )}</Prose>
               </div>
   
@@ -8418,7 +8436,7 @@ const TabClimat = ({ text, lang, children }) => {
       deplaces_catastrophe: c.cata,
       deplaces_conflit: c.conflit,
       catastrophe_devance_conflit: c.domine ? 'oui' : 'non',
-      source: 'IDMC — Global Report on Internal Displacement',
+      source:'IDMC, GRID 2026', annee_stock:2025,
     }))));
   };
 
@@ -8442,11 +8460,11 @@ const TabClimat = ({ text, lang, children }) => {
       <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
         {[
           { v: formatNumber(totalCata, lang), l: L('Déplacés par une catastrophe', 'Displaced by disaster'),
-            s: L('sur le continent, IDMC', 'across the continent, IDMC') },
+            s:L('fin 2025 · IDMC, GRID 2026','end of 2025 · IDMC, GRID 2026') },
           { v: formatNumber(totalConflit, lang), l: L('Déplacés par un conflit', 'Displaced by conflict'),
-            s: L('dix fois plus, à la même date', 'ten times more, at the same date') },
+            s:L('fin 2025 · IDMC, GRID 2026','end of 2025 · IDMC, GRID 2026') },
           { v: nbDomine + '/54', l: L('États où la catastrophe devance', 'States where disaster leads'),
-            s: L('le rapport s’inverse chez un tiers du continent', 'the ratio inverts for a third of the continent') },
+            s:L('plus de personnes déplacées par les catastrophes que par les conflits','more people displaced by disasters than by conflict') },
         ].map((k, i) => (
           <div key={i} className="bg-white border border-slate-200 p-5 lift">
             <span className="num block font-serif font-bold text-slate-900 text-2xl">{k.v}</span>
@@ -8462,8 +8480,9 @@ const TabClimat = ({ text, lang, children }) => {
           {L('Où la catastrophe déplace', 'Where disaster displaces')}
         </h2>
         <Prose className="text-sm text-slate-700 leading-relaxed text-justify max-w-4xl mb-5" lang={lang}>{L(
-          "Le déplacement par catastrophe pèse dix fois moins que le déplacement par conflit à l’échelle du continent. Le rapport s’inverse pourtant dans dix-neuf États, et dans quelques-uns le conflit ne déplace personne : la catastrophe y est la seule cause enregistrée.",
-          'Disaster displacement weighs ten times less than conflict displacement continent-wide. The ratio inverts in nineteen states, and in a few the conflict displaces no one: disaster is the only recorded cause there.'
+          "Le tableau recense les personnes encore déplacées dans leur pays fin 2025. Il inclut les séismes et d’autres aléas sans lien direct avec le climat. Ces chiffres ne permettent donc pas d’attribuer chaque déplacement au changement climatique.",
+          "The table counts people still displaced within their country at the end of 2025. Disasters include earthquakes and other non-climatic hazards. The figures cannot attribute individual movements to climate change."
+
         )}</Prose>
 
         <nav className="flex flex-wrap gap-2 mb-5" aria-label={L('Filtrer le classement', 'Filter the ranking')}>
@@ -8492,8 +8511,8 @@ const TabClimat = ({ text, lang, children }) => {
           ))}
         </ol>
         <Sources lang={lang} items={[
-          L("IDMC — Global Report on Internal Displacement : déplacements internes par cause, intégrés à la base pays de la plateforme.",
-            'IDMC — Global Report on Internal Displacement: internal displacement by cause, integrated into the platform country base.'),
+          L('IDMC, GRID 2026 · personnes déplacées internes à la fin de 2025.','IDMC, GRID 2026 · people living in internal displacement at the end of 2025.'),
+
         ]} />
       </Reveal>
 
@@ -8501,34 +8520,50 @@ const TabClimat = ({ text, lang, children }) => {
       <Reveal delay={50}>
         <AfricanCounterpoint
           lang={lang}
-          kicker={L("Ce que les politiques climatiques disent des personnes",
-                    'What climate policy says about people')}
-          title={L("L’engagement est continental, les instruments sont nationaux",
-                   'The commitment is continental, the instruments are national')}
+          kicker={L('Environnement et mobilités','Environment and mobility')}
+          title={L('Pourquoi les réponses varient-elles face au même aléa ?', 'Why do responses to the same hazard differ?')}
           sources={[
-            L("Ben Mokhtar, Y. (2024) — Charting New COURSES in the Southern Mediterranean, projet Go Green : analyse documentaire des stratégies climatiques nationales, NDC, PNA et communications nationales.",
-              'Ben Mokhtar, Y. (2024) — Charting New COURSES in the Southern Mediterranean, Go Green project: document analysis of national climate strategies, NDCs, NAPs and national communications.'),
-            L("Déclaration ministérielle de Kampala sur la migration, l’environnement et le changement climatique (KDMECC, 2022), étendue au continent en 2023.",
-              'Kampala Ministerial Declaration on Migration, Environment and Climate Change (KDMECC, 2022), extended continent-wide in 2023.'),
-            L("Climate Change Laws of the World — base de lois et politiques climatiques (Grantham Research Institute, LSE, et Climate Policy Radar).",
-              'Climate Change Laws of the World — database of climate laws and policies (Grantham Research Institute, LSE, and Climate Policy Radar).'),
+            {label:L('GIEC (2022), groupe II, chapitre 9, Afrique','IPCC (2022), Working Group II, Chapter 9, Africa'),url:'https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/'},
+            'Black et al. (2011). The effect of environmental change on human migration. Global Environmental Change, 21, S3–S11.',
           ]}
         >
           <Prose lang={lang}>{L(
-            "La Déclaration de Kampala engage ses signataires sur un point précis : intégrer la mobilité liée au climat dans les stratégies nationales d’adaptation. L’engagement est pris à l’échelle du continent. Reste à savoir ce que les instruments nationaux en ont fait, et la réponse se lit dans les documents que les États déposent eux-mêmes auprès de la Convention-cadre des Nations unies sur les changements climatiques.",
-            'The Kampala Declaration commits its signatories on one precise point: to mainstream climate-related mobility into national adaptation strategies. The commitment is made at continental scale. What the national instruments did with it is a separate question, and the answer is legible in the documents states themselves file with the UN Framework Convention on Climate Change.'
+            'Une sécheresse peut réduire les revenus agricoles, inciter une partie du ménage à chercher du travail ailleurs ou priver la famille des moyens de partir. Les effets dépendent notamment des ressources, des réseaux et de l’accès aux services.',
+            'Drought can reduce farm income, lead a household member to seek work elsewhere or leave a family unable to afford a move. Outcomes depend in part on assets, networks and access to services.'
           )}</Prose>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
             {[
-              { t: L("Les stratégies climatiques", 'Climate strategies'),
-                d: L("Les deux cadres structurants du Maroc — la stratégie nationale de développement durable à 2030 et le plan climat national — n’y consacrent aucune disposition nommée, et le plan climat algérien, par ailleurs complet sur l’atténuation comme sur l’adaptation, pas davantage. Ce silence porte sur la nomination, et sur elle seule : des mesures d’irrigation, de gestion de la ressource en eau ou de résorption de l’habitat précaire agissent sur les mêmes déterminants sans jamais employer le mot.",
-                     "Morocco’s two structuring frameworks — the national sustainable development strategy to 2030 and the national climate plan — devote no named provision to it, and Algeria’s climate plan, otherwise thorough on both mitigation and adaptation, none either. That silence concerns naming, and naming alone: irrigation schemes, water-resource management or slum-upgrading act on the same determinants without ever using the word.") },
-              { t: L("Les rapports d’étape", 'Progress reports'),
-                d: L("Les rapports biennaux actualisés du Maroc reconnaissent en revanche une migration interne d’origine environnementale, des campagnes vers les villes. Le constat figure donc dans ce que l’État adresse à la Convention-cadre, sans qu’un dispositif nommé lui réponde dans les documents de programmation — l’écart se lit entre deux familles de textes, l’une qui observe et l’autre qui engage.",
-                     "Morocco’s biennial update reports do, by contrast, acknowledge internal migration of environmental origin, from countryside to cities. The observation thus appears in what the state submits to the Framework Convention, without a named mechanism answering it in the programming documents — the gap sits between two families of text, one that observes and one that commits.") },
-              { t: L("Les instances de coordination", 'Coordinating bodies'),
-                d: L("Le Maroc dispose par ailleurs d’une commission interministérielle sur la migration et l’asile, dont l’ordre du jour ne porte pas la mobilité climatique : dans la répartition des compétences telle que les textes l’établissent, le sujet revient aux autorités environnementales, dont le mandat ne couvre pas la mobilité. L’observation vaut pour l’organigramme ; elle ne dit rien des échanges qui peuvent avoir lieu entre administrations.",
-                     'Morocco also has an interministerial commission on migration and asylum, whose agenda does not carry climate mobility: in the division of competences as the texts establish it, the subject falls to the environmental authorities, whose mandate does not cover mobility. The observation holds for the organisation chart; it says nothing about the exchanges that may take place between administrations.') },
+              {t:L('Déplacement','Displacement'),d:L('Après une inondation, distinguer les évacuations immédiates des situations qui se prolongent après la décrue.','After flooding, distinguish immediate evacuations from displacement that persists after waters recede.')},
+              {t:L('Mobilité saisonnière','Seasonal mobility'),d:L('Dans les espaces pastoraux, les itinéraires varient avec l’eau, les pâturages et les conditions d’accès aux terres.','In pastoral areas, routes vary with water, pasture and access to land.')},
+              {t:L('Immobilité','Immobility'),d:L('Rester peut relever d’un choix ou de contraintes de coût, de santé ou de sécurité.','Staying may reflect a preference or constraints such as cost, health or safety.')},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             ].map((x, i) => (
               <div key={i} className="border border-slate-200 p-5 lift">
                 <span className="block font-serif font-bold text-slate-900 mb-2">{x.t}</span>
@@ -8536,14 +8571,14 @@ const TabClimat = ({ text, lang, children }) => {
               </div>
             ))}
           </div>
-          <Prose lang={lang}>{L(
-            "Le motif se répète : le phénomène est reconnu dans les documents d’observation et absent des documents d’action. Il tient à la façon dont l’État se répartit le sujet. La mobilité climatique traverse l’agriculture, l’eau, l’urbanisme, la prévention des risques et les affaires sociales, et chacun de ces secteurs la traite depuis son propre guichet. L’Égypte fait exception dans la région : sa stratégie nationale d’adaptation prévoit des mesures ciblées sur les zones côtières, y compris des relogements planifiés.",
-            'The pattern repeats: the phenomenon is acknowledged in observation documents and absent from action documents. It follows from how the state divides the subject up. Climate mobility cuts across agriculture, water, urban planning, disaster risk reduction and social affairs, and each of those sectors handles it from its own desk. Egypt is the regional exception: its national adaptation strategy sets out targeted measures for coastal zones, including planned relocations.'
-          )}</Prose>
-          <p className="text-[11px] italic leading-snug" style={{ color: 'var(--label)' }}>
-            {L("Portée du relevé : les États d’Afrique du Nord couverts par l’analyse documentaire de 2024. L’extension aux 54 suppose un dépouillement complet de la base Climate Change Laws of the World, qui n’est pas encore fait.",
-               'Scope: the North African states covered by the 2024 document analysis. Extending to all 54 requires a full pass over the Climate Change Laws of the World database, which has not yet been done.')}
-          </p>
+          <Prose lang={lang}>{L('Pour comparer les politiques nationales, examinez les plans d’adaptation, les budgets et les évaluations locales. La mention d’une mesure dans un plan renseigne sur son objectif. Son financement et ses effets demandent des sources complémentaires.','Compare adaptation plans, budgets and local evaluations. A plan documents intended measures. Funding and outcomes require additional evidence.')}</Prose>
+
+
+
+
+
+
+
         </AfricanCounterpoint>
       </Reveal>
     </div>
@@ -8701,8 +8736,8 @@ const TabCorridors = ({ text, lang, children }) => {
           'Routes leading off the continent have a dedicated measuring apparatus: monitored crossing points, monthly counts, maps refreshed three times a year. Interior corridors, carrying a far larger movement, have nothing of the kind. They are reconstructed from stock tables published every two years, designed for other purposes.'
         )}</Prose>
         <Prose className="text-sm leading-relaxed text-justify" lang={lang}>{L(
-          "L’écart ne tient pas à la difficulté technique : compter les passages à Ouagadougou-Abidjan ne serait pas plus dur qu’à Agadez. Il tient à ce qu’on attend de la mesure. Un instrument se construit là où une question est posée, et la question posée aux migrations africaines est venue d’ailleurs — celle de savoir qui arrive en Europe. Le mouvement qui reste sur le continent ne déclenche aucune commande d’instrument, et devient donc invisible dans les termes mêmes où on prétend le décrire (Ben Mokhtar, 2026).",
-          'The gap is not technical: counting crossings between Ouagadougou and Abidjan would be no harder than at Agadez. It lies in what is expected of the measurement. An instrument gets built where a question is asked, and the question asked of African migration came from elsewhere — who arrives in Europe. Movement that stays on the continent triggers no commissioning of instruments, and so becomes invisible in the very terms used to describe it (Ben Mokhtar, 2026).'
+          "Le nombre de passages enregistrés dépend de l’emplacement des points de suivi, des périodes couvertes et des itinéraires empruntés. Deux routes ne peuvent être comparées directement si les dispositifs d’observation diffèrent.",
+          "Recorded crossings depend on monitoring locations, coverage periods and routes taken. Direct comparisons require comparable monitoring arrangements."
         )}</Prose>
         <Prose className="text-sm leading-relaxed text-justify" lang={lang}>{L(
           "La conséquence est mesurable sur cette page : cinq corridors chiffrés d’un côté, une vingtaine de segments de route de l’autre, pour un mouvement dix fois moindre. La carte de l’Atlas trace les deux à la même échelle, ce qui rend l’écart visible plutôt que de le reconduire.",
@@ -8755,8 +8790,8 @@ const TabCorridors = ({ text, lang, children }) => {
         />
 
         <Prose className="text-sm text-slate-600 mt-5" lang={lang}>{L(
-          "L’Afrique subsaharienne est à 64 %, au-dessus de la moyenne mondiale et derrière l’Europe, dont 74 % des natifs partis vivent dans un autre pays européen.\n\nCe 64 % ne décrit toutefois pas le périmètre de cette plateforme : recalculée sur les 54 États de l’Union africaine, Afrique méditerranéenne comprise, la part intra-africaine tombe à 54,4 %.\n\nÀ l’autre bout, trois régions envoient l’essentiel de leur diaspora au-delà de leurs frontières régionales : l’Asie centrale et du Sud (75 % hors région), l’Amérique du Nord (73 %) et l’Amérique latine et les Caraïbes (71 %).",
-          "Sub-Saharan Africa stands at 64 per cent, above the world average and behind Europe, 74 per cent of whose emigrants live in another European country.\n\nThat 64 per cent does not describe this platform’s perimeter, however: recomputed across the 54 African Union member states, Mediterranean Africa included, the intra-African share falls to 54.4 per cent.\n\nAt the other end, three regions send most of their diaspora beyond their regional borders: Central and Southern Asia (75 per cent outside the region), Northern America (73 per cent) and Latin America and the Caribbean (71 per cent)."
+          "L’Afrique subsaharienne est à 64 %, au-dessus de la moyenne mondiale et derrière l’Europe, dont 74 % des natifs partis vivent dans un autre pays européen.\n\nCe 64 % ne décrit toutefois pas le périmètre de cette plateforme : recalculée sur les 54 pays africains étudiés, Afrique du Nord comprise, la part intra-africaine tombe à 54,4 %.\n\nÀ l’autre bout, trois régions envoient l’essentiel de leur diaspora au-delà de leurs frontières régionales : l’Asie centrale et du Sud (75 % hors région), l’Amérique du Nord (73 %) et l’Amérique latine et les Caraïbes (71 %).",
+          "Sub-Saharan Africa stands at 64 per cent, above the world average and behind Europe, 74 per cent of whose emigrants live in another European country.\n\nThat 64 per cent does not describe this platform’s perimeter, however: recomputed across the 54 African countries covered, Northern Africa included, the intra-African share falls to 54.4 per cent.\n\nAt the other end, three regions send most of their diaspora beyond their regional borders: Central and Southern Asia (75 per cent outside the region), Northern America (73 per cent) and Latin America and the Caribbean (71 per cent)."
         )}</Prose>
 
         {/* LA PHRASE LA PLUS LONGUE DU SITE — soixante-douze mots — était une
@@ -8948,14 +8983,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       avoi: 0.547,
       founded: 1992,
       hq: { fr: 'Gaborone, Botswana', en: 'Gaborone, Botswana' },
-      name: { fr: 'SADC (Communauté de Développement de l’Afrique Australe)', en: 'SADC (Southern African Development Community)' },
+      name: { fr: 'SADC (Communauté de Développement de l’Afrique australe)', en: 'SADC (Southern African Development Community)' },
       tag: tr({ fr: 'Procéduralisation sectorielle & prudence', en: 'Sectoral approach & caution' }, lang),
       desc: {
         fr: "La SADC n’a pas obtenu l’ouverture générale que son Protocole de 2005 prévoyait, l’Afrique du Sud en particulier s’y étant opposée au nom de sa souveraineté migratoire. L’intégration y progresse donc par des voies choisies : la gestion logistique des corridors commerciaux et l’attraction ciblée de qualifications, plutôt que la levée uniforme des obligations de visa.",
         en: "SADC has not achieved the general opening its 2005 Protocol provided for, South Africa in particular having opposed it in the name of its migration sovereignty. Integration therefore advances along chosen paths: logistical management of trade corridors and targeted attraction of qualifications, rather than uniform removal of visa requirements."
       },
       instruments: {
-        fr: "Protocole de 2005, plan sur la migration de travail (2020-2025). Processus consultatif : MIDSA (Dialogue sur la migration pour l’Afrique Australe).",
+        fr: "Protocole de 2005, plan sur la migration de travail (2020-2025). Processus consultatif : MIDSA (Dialogue sur la migration pour l’Afrique australe).",
         en: "2005 Protocol, Labour migration plan (2020-2025). Consultative process: MIDSA (Migration Dialogue for Southern Africa)."
       },
       dynamics: {
@@ -9023,7 +9058,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       avoi: 0.320,
       founded: 1983,
       hq: { fr: 'Libreville, Gabon', en: 'Libreville, Gabon' },
-      name: { fr: 'CEEAC & CEMAC (Afrique Centrale)', en: 'ECCAS & CEMAC (Central Africa)' },
+      name: { fr: 'CEEAC & CEMAC (Afrique centrale)', en: 'ECCAS & CEMAC (Central Africa)' },
       tag: tr({ fr: 'Configuration à deux étages', en: 'Two-tier configuration' }, lang),
       desc: {
         fr: "L’Afrique centrale fonctionne à deux vitesses. La CEMAC, noyau resserré de six États, a supprimé les visas pour quatre-vingt-dix jours et institué un passeport biométrique communautaire ; la CEEAC, qui l’englobe, n’a pas transposé cet acquis à son propre périmètre. L’enclavement de plusieurs de ses membres y ajoute une contrainte matérielle : ouvrir un droit ne suffit pas là où la route manque.",
@@ -9205,7 +9240,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
   // ========================================================================
   const legalMatrixData = [
     {
-      region: { fr: "Afrique Méditerranéenne", en: "Mediterranean Africa" },
+      region: { fr: "Afrique du Nord", en: "Northern Africa" },
       intro: { fr: "La région méditerranéenne se caractérise par des systèmes d’immigration codifiés, influencés par le droit civil (Maghreb) ou des systèmes mixtes (Égypte, Soudan). Le seuil de résidence y est strictement policé, exigeant souvent une sortie du territoire ou des démarches bureaucratiques complexes pour étendre le séjour au-delà de l’allocation touristique standard.", en: "The Mediterranean region is characterized by codified immigration systems, shaped by civil law (Maghreb) or mixed systems (Egypt, Sudan). The residence threshold is strictly policed, often requiring an exit from the territory or complex bureaucratic steps to extend a stay beyond the standard tourist allowance." },
       countries: [
         {
@@ -9427,7 +9462,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       ]
     },
     {
-      region: { fr: "Afrique Centrale", en: "Central Africa" },
+      region: { fr: "Afrique centrale", en: "Central Africa" },
       intro: { fr: "La région CEMAC soutient théoriquement la libre circulation, mais la mise en œuvre nationale est caractérisée par une haute sécurisation. Le seuil pour les visiteurs est généralement de 90 jours, mais l’exigence de permis de résidence (souvent liée à des cautions de rapatriement) est strictement appliquée.", en: "The CEMAC zone theoretically supports free movement, but national implementation is marked by high securitization. The visitor threshold is generally 90 days, but the residence permit requirement (often tied to repatriation bonds) is strictly enforced." },
       countries: [
         {
@@ -9679,7 +9714,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       ]
     },
     {
-      region: { fr: "Afrique Australe", en: "Southern Africa" },
+      region: { fr: "Afrique australe", en: "Southern Africa" },
       intro: { fr: "La région de la SADC se caractérise par un calcul « jours par an » pour les visiteurs. Ailleurs, une sortie suivie d’une réentrée — le « border run » — remet le compteur de 90 jours à zéro. Plusieurs pays de la SADC, dont l’Afrique du Sud et le Botswana, appliquent au contraire une limite annuelle cumulée, pour empêcher la résidence de fait.", en: "The SADC region is characterized by a \"days per year\" calculation for visitors. Unlike other regions where an exit-and-re-entry (\"border run\") resets the 90-day counter, SADC countries such as South Africa and Botswana often apply an aggregate annual cap to prevent de facto residence." },
       countries: [
         {
@@ -10001,7 +10036,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 { when: "2018", what: tr({ fr: "Le Protocole sur la libre circulation des personnes est adopté à Kigali — c’est lui qui doit donner au passeport sa portée juridique.", en: "The Protocol on Free Movement of Persons is adopted in Kigali — it is what would give the passport its legal reach." }, lang)},
               ]} />
 
-              <Prose className="text-justify" lang={lang}>{tr({ fr: "C’est ici que le geste symbolique et l’ancrage juridique se séparent. Le passeport africain a été lancé en 2016, mais le Protocole censé le rendre opposable ne comptait, à la dernière vérification, que 4 ratifications sur 54 — très loin des 15 requises pour son entrée en vigueur. L’Agenda 2063 ne bute donc ni sur un défaut de vision ni sur l’absence d’un texte : l’un et l’autre existent, et c’est leur transposition dans les administrations nationales qui n’a pas eu lieu (Ben Mokhtar, 2026).", en: "This is where the symbolic gesture and the legal anchoring part company. The African passport was launched in 2016, yet the Protocol meant to make it enforceable stood, at the last check, at 4 ratifications out of 54 — far short of the 15 required for entry into force. Agenda 2063 therefore founders neither on a lack of vision nor on the absence of a text: both exist, and what has not happened is their transposition into national administrations (Ben Mokhtar, 2026)." }, lang)}</Prose>
+              <Prose className="text-justify" lang={lang}>{tr({"fr":"Le dépôt d’un instrument de ratification et l’entrée en vigueur du traité sont deux étapes distinctes. Les conditions figurent dans les clauses finales de chaque texte.","en":"Deposit and entry into force are distinct steps. Each instrument sets out its own conditions."}, lang)}</Prose>
             </AfricanCounterpoint>
           </div>
         )}
@@ -10195,7 +10230,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 { when: "2018", what: tr({ fr: "Pacte mondial sur les réfugiés — il érige en principe un partage des charges que le continent assumait déjà.", en: "Global Compact on Refugees — it turns into a principle a sharing of responsibility the continent was already carrying." }, lang)},
               ]} />
 
-              <Prose className="text-justify" lang={lang}>{tr({ fr: "Cette antériorité change la façon de lire le Pacte. Le « partage équitable des charges » qu’il proclame ne décrit pas une charge à venir mais une charge déjà assumée : d’après le HCR, six pays accueillent à eux seuls plus du tiers des réfugiés du monde, dont deux africains, l’Ouganda et le Tchad. Pour le continent, l’enjeu de la négociation n’est donc pas d’adhérer à une norme venue d’ailleurs, mais d’obtenir que la norme mondiale reconnaisse cette pratique et la finance à la hauteur de ce qu’elle coûte (Ben Mokhtar, 2026).", en: "That precedence changes how the Compact reads. The \"equitable sharing of burdens\" it proclaims describes not a burden to come but one already carried: according to UNHCR, six countries alone host more than a third of the world’s refugees, two of them African, Uganda and Chad. For the continent, what is at stake in the negotiation is therefore not adherence to a norm from elsewhere, but securing that the global norm recognise this practice and fund it in proportion to its cost (Ben Mokhtar, 2026)." }, lang)}</Prose>
+              <Prose className="text-justify" lang={lang}>{tr({"fr":"La Convention de 1969 et le Pacte mondial sur les réfugiés abordent le partage des responsabilités dans des cadres juridiques différents. Le premier texte lie les États parties. Le Pacte organise une coopération volontaire.","en":"The 1969 Convention binds its parties. The Global Compact on Refugees provides a framework for voluntary cooperation on responsibility sharing."}, lang)}</Prose>
             </AfricanCounterpoint>
           </div>
         )}
@@ -10226,7 +10261,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                 <h2 className="font-serif font-bold text-2xl md:text-3xl mb-4 leading-tight">
                   {tr({ fr: "Normer sans ancrer : une architecture dense, et des États qui suivent inégalement", en: "Norming without anchoring: a dense architecture, unevenly followed" }, lang)}
                 </h2>
-                <Prose className="text-emerald-100 text-sm md:text-base leading-relaxed max-w-4xl text-justify" lang={lang}>{tr({ fr: "La gouvernance des mobilités en Afrique ne se réduit pas aux pactes mondiaux. Elle s’enracine dans une architecture institutionnelle propre, structurée par l’Union africaine (UA).\n\nCette architecture illustre la tension du « normer sans ancrer ». La production normative y est dense — traités, positions communes, agences — mais elle se heurte souvent aux capacités et aux réticences des États dans l'« entre-deux national » (Ben Mokhtar, 2026).\n\nLe régime continental repose sur la construction d’une souveraineté épistémique (produire ses propres données et diagnostics) et sur un maillage de textes et de bureaucraties interconnectés.", en: "African mobility governance is not reduced to global compacts. It is rooted in its own institutional architecture, structured by the African Union (AU).\n\nThis architecture illustrates the tension of 'norming without anchoring': dense normative production that often clashes with State capacities and reluctance in the 'national in-between' (Ben Mokhtar, 2026).\n\nThe continental regime relies on building epistemic sovereignty and a network of interconnected texts and bureaucracies." }, lang)}</Prose>
+                <Prose className="text-emerald-100 text-sm md:text-base leading-relaxed max-w-4xl text-justify" lang={lang}>{tr({"fr":"Les règles de mobilité se construisent à plusieurs niveaux. Consultez les textes continentaux, les accords régionaux et les dispositions nationales selon le droit étudié.","en":"Mobility rules operate at several levels. Consult continental instruments, regional agreements and national provisions for the right in question."}, lang)}</Prose>
                 <div className="flex flex-wrap gap-5 mt-6 pt-5 border-t border-emerald-800">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-3.5 h-3.5 text-emerald-400" />
@@ -10517,7 +10552,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                   </AuAgencyCard>
                 </div>
 
-                <Prose className="text-xs text-slate-500 leading-relaxed mt-5 pt-4" style={{ borderTop: '1px solid var(--rule)' }} lang={lang}>{tr({ fr: "AIR et STATAFRIC sont souvent cités ensemble, à tort : le premier est un institut sectoriel adossé à la régulation bancaire kényane, le second l’appareil statistique de l’Union tout entière. Les confondre revient à confondre une source de données avec le système qui les rend comparables (Ben Mokhtar, 2026).", en: "AIR and STATAFRIC are often cited together, wrongly: the first is a sectoral institute anchored in Kenyan banking regulation, the second the statistical apparatus of the Union as a whole. Conflating them means conflating a data source with the system that makes data comparable (Ben Mokhtar, 2026)." }, lang)}</Prose>
+                <Prose className="text-xs text-slate-500 leading-relaxed mt-5 pt-4" style={{ borderTop: '1px solid var(--rule)' }} lang={lang}>{tr({"fr":"La composition des communautés régionales se chevauche. Un pays peut figurer dans plusieurs groupes, ce qui influe sur la comparaison des moyennes.","en":"Regional memberships overlap. One country can appear in several groups, affecting comparisons of averages."}, lang)}</Prose>
               </div>
 
             </div>
@@ -10870,7 +10905,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
               <div className="h-48 overflow-y-auto pe-4 custom-scrollbar text-xs text-slate-600 leading-relaxed space-y-3">
                 {lang === 'fr' ? (
                   <>
-                    <p><strong>Afrique méditerranéenne :</strong><br/>
+                    <p><strong>Afrique du Nord :</strong><br/>
                     Algérie : Loi n° 08-11 (2008). Égypte : Loi n° 89 (1960, am. 2018). Libye : Loi n° 6 (1987). Maroc : Loi n° 02-03 (2003). Mauritanie : Loi n° 1965-046. Soudan : Passports and Immigration Act (1994). Tunisie : Loi n° 68-7 (1968).</p>
                     <p><strong>Afrique de l’Ouest :</strong><br/>
                     Bénin : Loi n° 2025-15. Burkina Faso : Loi de 2024. Cap-Vert : Loi n° 66/VIII/2014. Côte d’Ivoire : Loi n° 2004-303. Gambie : Immigration Act (Cap. 16:02). Ghana : Immigration Act (2000). Guinée : Loi L/94/019. Guinée-Bissau : Loi n° 2/92. Liberia : Aliens and Nationality Law. Mali : Loi n° 04-058. Niger : Ordonnance n° 81-40. Nigeria : Immigration Act 2015. Sénégal : Loi n° 71-10. Sierra Leone : Non-Citizens Act (1965). Togo : Loi sur la police des étrangers (2022).</p>
@@ -10883,7 +10918,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                   </>
                 ) : (
                   <>
-                    <p><strong>Mediterranean Africa:</strong><br/>
+                    <p><strong>Northern Africa:</strong><br/>
                     Algeria: Law No. 08-11 (2008). Egypt: Law No. 89 (1960, am. 2018). Libya: Law No. 6 (1987). Morocco: Law No. 02-03 (2003). Mauritania: Law No. 1965-046. Sudan: Passports and Immigration Act (1994). Tunisia: Law No. 68-7 (1968).</p>
                     <p><strong>West Africa:</strong><br/>
                     Benin: Law No. 2025-15. Burkina Faso: 2024 Law. Cabo Verde: Law No. 66/VIII/2014. Côte d’Ivoire: Law No. 2004-303. Gambia: Immigration Act (Cap. 16:02). Ghana: Immigration Act (2000). Guinea: Law L/94/019. Guinea-Bissau: Law No. 2/92. Liberia: Aliens and Nationality Law. Mali: Law No. 04-058. Niger: Ordinance No. 81-40. Nigeria: Immigration Act 2015. Senegal: Law No. 71-10. Sierra Leone: Non-Citizens Act (1965). Togo: Law on the Policing of Foreigners (2022).</p>
@@ -11936,8 +11971,8 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
           </div>
 
           <Prose className="text-justify" lang={lang}>{L(
-              "L’ordre de ces thèmes porte un sens. La production vient d’abord, la coordination ensuite, la capacité institutionnelle en troisième — c’est-à-dire que le problème identifié par les États africains eux-mêmes porte sur la comparabilité de ce qui est déjà collecté. Harmoniser des concepts et des définitions à l’échelle de 54 appareils statistiques nationaux, c’est exactement l’enjeu que soulève le Glossaire de cette plateforme, porté au niveau continental (Ben Mokhtar, 2026).",
-              "The order of these themes is not incidental. Production comes first, coordination second, institutional capacity third — meaning that the problem African states themselves identify is the comparability of what is already collected. Harmonising concepts and definitions across 54 national statistical systems is exactly the issue this platform’s Glossary raises, carried to continental scale (Ben Mokhtar, 2026)."
+          "Ces domaines permettent de repérer les étapes pour lesquelles des informations manquent, de la collecte à la diffusion.",
+          "These areas help identify gaps from collection to publication."
             )}</Prose>
         </AfricanCounterpoint>
       </Reveal>
@@ -12179,8 +12214,9 @@ const methodLimits = [
     en: "Stocks, not flows: most demographic indicators measure a stock of persons present at a given date. They therefore fail to capture circular, seasonal, or temporary mobility, which is nonetheless central on the continent."
   },
   {
-    fr: "Droit formel et pratique administrative : la matrice juridique décrit des textes en vigueur, non leur application effective aux guichets. L’écart entre la norme écrite et la pratique n’est pas mesuré ici.",
-    en: "Formal law versus administrative practice: the legal matrix describes texts in force, not their effective application at the counter. The gap between written norm and practice is not measured here."
+    fr:"La matrice juridique est un relevé documentaire. Les règles peuvent évoluer selon la date, la nationalité et le motif du séjour. Pour une démarche individuelle, consultez les autorités compétentes.",
+    en:"The legal matrix is a documentary snapshot. Rules may vary by date, nationality and purpose of stay. For an individual case, consult the competent authorities."
+
   },
   {
     fr: "Matrice d’indicateurs prospective : les 12 indicateurs alternatifs ci-dessous sont une proposition méthodologique, non un jeu de données déjà collecté à l’échelle continentale.",
@@ -12460,7 +12496,7 @@ const TabMethodology = ({ text, lang, children }) => (
           {tr({ fr: "Régionalisation : Union africaine (et non M49/ONU)", en: "Regionalization: African Union (not UN M49)" }, lang)}
         </p>
         <div className="bg-slate-50 p-5 rounded-lg border border-slate-200">
-          <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Les sous-régions affichées dans l’Explorateur et dans la matrice « Entrées & séjours » suivent le découpage officiel de l’Union africaine, en cinq régions. UN DESA publie les siens selon la nomenclature M49 des Nations unies : les deux grilles divergent sur sept pays.\n\nLa Mauritanie est en Afrique du Nord pour l’UA, en Afrique de l’Ouest pour l’ONU. Le Burundi et le Rwanda passent d’Afrique centrale à Afrique de l’Est. Le Malawi, le Mozambique, la Zambie et le Zimbabwe, d’Afrique australe à Afrique de l’Est.\n\nLes sous-totaux par région affichés ici ne coïncideront donc pas exactement avec les tableaux régionaux publiés directement par UNDESA pour ces pays. Ce choix aligne le site sur le cadrage institutionnel de l’Union africaine utilisé par ailleurs dans la section Gouvernance.", en: "The sub-regions shown in the Explorer and in the \"Entry & Residence\" matrix follow the African Union’s official five-region breakdown — not the UN M49 classification UNDESA uses to publish its own migrant stock tables. The two groupings diverge on seven countries.\n\nMauritania sits in North Africa under the AU, in West Africa under the UN. Burundi and Rwanda move from Central to East Africa. Malawi, Mozambique, Zambia and Zimbabwe, from Southern to East Africa.\n\nAs a result, the regional subtotals shown here will not exactly match UNDESA’s own published regional tables for these countries. This choice aligns the site with the African Union institutional framing used elsewhere in the Governance section." }, lang)}</Prose>
+          <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({fr:"L’Atlas reprend les cinq régions de l’Union africaine pour les 54 pays étudiés. Par exemple, l’Angola relève de l’Afrique australe, le Burundi de l’Afrique centrale et le Rwanda de l’Afrique de l’Est. Les regroupements de l’ONU diffèrent selon les publications. Avant de comparer deux totaux, vérifiez les pays inclus.",en:"The Atlas groups the 54 countries covered into the African Union’s five regions. Angola is in Southern Africa, Burundi in Central Africa and Rwanda in Eastern Africa. UN groupings vary by publication. Check country coverage before comparing totals."}, lang)}</Prose>
         </div>
       </div>
     </section>
@@ -13447,17 +13483,17 @@ export default function App() {
     const country = showModal ? countryById[activeSubTab] : currentCountries.find(c => c.id === activeSubTab);
     
     if (country && activeSubTab !== 'perspective') {
-      const localText = key => country[key] === genericDesc[key] ? '' : tr(country[key],lang) || '';
+
       return {
         // `id` est l identifiant M49, celui qui indexe aussi `africaCountryPaths` :
         // la fiche peut donc montrer la silhouette du pays dont elle parle.
         id: country.id,
         name: tr(country.name, lang) || country.name?.fr || 'Unknown', flag: country.flag, iso2: country.iso2, flagIcon: null, flagColor: null, stock: country.stock, female: country.female, evolution: country.evolution,
-        retention: country.retention ?? null,
+        retention:null,
         remittances: country.remittances ?? null, remittances_year: country.remittances_year ?? null,
-        labour_participation: country.labour_participation ?? null, labour_participation_year: country.labour_participation_year ?? null,
-        aid: country.aid ?? null, history: country.history || [],
-        evo_desc: localText('evo_desc'), origDest: localText('origDest'), trigger: localText('trigger'), response: localText('response'), impact: localText('impact'),
+
+        aid:null, history:country.history || [],
+
         idp_conflict: country.idp_conflict ?? null, idp_disaster: country.idp_disaster ?? null, refugees_hosted: country.refugees_hosted ?? null, avoi: country.avoi ?? null,
         normlex: country.normlex || null,
         au_treaties: country.au_treaties || null,
@@ -13475,25 +13511,27 @@ export default function App() {
       iso2: null,
       flagIcon: fallback.flagIcon,
       flagColor: fallback.flagColor,
-      stock: formatNumber(Math.round(agg.stock), lang),
+      stock:agg.stock,
       female: agg.female ?? fallback.female,
-      evolution: fallback.evolution,
+      evolution:null,
       // Vérifiée pour l’Union entière, incalculable pour une sous-région — et
       // surtout pas « 50 » par défaut, qui n’est pas une valeur mais un nombre
       // inventé ayant l’air d’une mesure.
       retention: activeSubRegion === 'all' ? INTRA_AFRICAIN_UA.part : null,
       remittances: agg.remittances,
       remittances_year: agg.remittancesYearLabel,
-      labour_participation: agg.labourParticipation,
-      labour_participation_year: null,
-      aid: agg.aid ?? null,
-      history: fallback.history, distribution: fallback.distribution || null,
-      evo_desc: typeof fallback.evo_desc === 'object' ? (tr(fallback.evo_desc, lang) || fallback.evo_desc?.fr || "") : (fallback.evo_desc || ""),
-      origDest: typeof fallback.origDest === 'object' ? (tr(fallback.origDest, lang) || fallback.origDest?.fr || "") : (fallback.origDest || ""),
-      trigger: typeof fallback.trigger === 'object' ? (tr(fallback.trigger, lang) || fallback.trigger?.fr || "") : (fallback.trigger || ""),
-      response: typeof fallback.response === 'object' ? (tr(fallback.response, lang) || fallback.response?.fr || "") : (fallback.response || ""),
-      impact: typeof fallback.impact === 'object' ? (tr(fallback.impact, lang) || fallback.impact?.fr || "") : (fallback.impact || ""),
-      idp_conflict: 0, idp_disaster: 0, refugees_hosted: 0, avoi: null, normlex: null, au_treaties: null,
+      labour_participation:null, labour_participation_year:null, aid:null,
+      history:agg.history, remittanceCoverage:agg.remittanceCoverage, distribution:fallback.distribution || null,
+      idp_conflict:null,idp_disaster:null,refugees_hosted:null,avoi:null,normlex:null,au_treaties:null,
+
+
+
+
+
+
+
+
+
       isRegion: true,
       countryCount: agg.countryCount
     };
@@ -13553,20 +13591,21 @@ export default function App() {
   const exportCountryProfileCSV = () => {
     const records = [
       ['International migrant stock',display.stock,2024,'UN DESA'],
-      ['International migrants (% population)',display.evolution,2024,'UN DESA'],
+      ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA']] : []),
       ['Women (% international migrants)',display.female,2024,'UN DESA'],
-      [display.isRegion ? 'Intra-African share (%)' : 'Intra-African share (regional proxy, %)',display.retention,display.isRegion ? 2024 : 2021,display.isRegion ? 'UN DESA' : 'AU, ILO, IOM, ECA'],
-      ['Remittances (% GDP)',display.remittances,display.remittances_year,'World Bank'],
-      ['Development aid (% GDP)',display.aid,2024,'OECD'],
-      ['Migrant labour participation (%)',display.labour_participation,display.labour_participation_year,'ILO'],
+      ...(display.retention != null ? [['Intra-African share (%)',display.retention,2024,'Hub / UN DESA bilateral matrix']] : []),
+      [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS'],
+
+
+
       ...(!display.isRegion ? [
         ['Refugees hosted',display.refugees_hosted,2024,'UNHCR'],
-        ['IDP conflict',display.idp_conflict,2025,'IDMC GRID (report year)'],
-        ['IDP disaster',display.idp_disaster,2025,'IDMC GRID (report year)'],
+        ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026'],
+        ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026'],
         ['Visa openness (/100)',display.avoi,2024,'AfDB, AUC'],
-        ...Object.entries(display.au_treaties || {}).map(([k,v]) => ['Treaty: '+k,v,2025,'AU']),
+        ...Object.entries(display.au_treaties || {}).map(([k,v]) => ['Treaty: '+k,v,null,'AU status lists · snapshot, not year of ratification']),
       ] : []),
-      ...['origDest','trigger','response','impact'].filter(k => display[k]).map(k => [k,display[k],null,'African Mobility Hub']),
+
     ];
     const csvContent = toCSV(records.map(([Metric,Value,Year,Source]) => ({Profile:display.name,Metric,Value,Year,Source})));
     downloadCSV(`Profile_${display.name}.csv`, csvContent);
@@ -13577,10 +13616,10 @@ export default function App() {
     const rows = Object.entries(countryData).flatMap(([region, list]) => list.map(c => ({
       id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region: region,
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
-      south_south_retention_pct: c.retention, remittances_pct_gdp: c.remittances, remittances_year: c.remittances_year,
-      oda_pct_gdp: c.aid, migrant_labour_participation_pct: c.labour_participation, labour_year: c.labour_participation_year,
+      remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
+      idp_reference_year:2025, refugees_reference_year:2024,
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
-      avoi_0_100: c.avoi,
+      avoi_0_100:c.avoi, avoi_year:2024,
       recs: (countryRecAffiliations[c.iso2] || []).join(' | '),
       visa_open_to_all_africa: visaOpenToAllAfrica[c.iso2]?.tier || '',
       ilo_conventions_total: c.normlex?.total,
@@ -14037,32 +14076,36 @@ export default function App() {
                 <div className="fiche-paire">
                   <div className="fiche-bloc">
                     <span className="surtitre">
-                  {display.isRegion && activeSubRegion === 'all' ? tr({fr:'Part des migrants dans la population',en:'Migrant share of population',ar:'نسبة المهاجرين من السكان'},lang) : tr({fr:'Stock de migrants internationaux',en:'International migrant stock',ar:'عدد المهاجرين الدوليين'},lang)}
+                    {tr({fr:'Stock de migrants internationaux',en:'International migrant stock',ar:'عدد المهاجرين الدوليين'},lang)}
                     </span>
-                    <HistoricalChart unit={!display.isRegion ? 'count' : activeSubRegion === 'all' ? 'percent' : 'millions'} data={display.history} colorClass="bar-fill" lang={lang} />
+                  <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
                     <Sources lang={lang} items={['UN DESA (2024) · International Migrant Stock']} />
                   </div>
 
                   {display.retention != null && <div className="fiche-bloc">
                   <span className="surtitre">{tr({fr:'Mobilité intra-africaine',en:'Intra-African mobility',ar:'التنقل داخل أفريقيا'},lang)}</span>
                     <p className="fiche-mesure"><span className="fiche-mesure-n">{pourCent(display.retention,lang)}</span></p>
-                    <p className="fiche-note">{display.isRegion
-                      ? tr({fr:'Part des émigrés africains résidant dans un autre pays africain.',en:'Share of African emigrants living in another African country.'},lang)
-                      : tr({fr:'Estimation régionale appliquée au pays. La part nationale n’est pas mesurée directement.',en:'Regional proxy applied to this country. The national share is not measured directly.'},lang)}</p>
-                    <Sources lang={lang} items={[display.isRegion ? 'UN DESA (2024)' : tr({fr:'UA, OIT, OIM et CEA (2021)',en:'AU, ILO, IOM and ECA (2021)'},lang)]} />
+                    <p className="fiche-note">{tr({fr:'Part des migrants originaires d’Afrique qui résident dans un autre pays africain.',en:'Share of migrants from Africa who reside in another African country.'},lang)}</p>
+                    <Sources lang={lang} items={['African Mobility Hub · UN DESA (2024)']} />
+
+
+
                   </div>}
                 </div>
                 {display.origDest && <details className="hub-disclosure">
                   <summary>{text.modal.orig_dest_title}<ChevronDown size={18} aria-hidden="true" /></summary>
                   <Prose className="fiche-texte" lang={lang}>{display.origDest}</Prose>
+
+
+
                 </details>}
 
                 {!display.isRegion && <div className="fiche-sous">
                   <span className="surtitre">{text.modal.idp_title}</span>
                   <dl className="fiche-releve">
                     {[[text.modal.hcr_hosted,display.refugees_hosted,tr({fr:'HCR (2024)',en:'UNHCR (2024)'},lang)],
-                      [text.modal.idp_conflict,display.idp_conflict,'IDMC · GRID (2025)'],
-                      [text.modal.idp_disaster,display.idp_disaster,'IDMC · GRID (2025)']].map(([label,value,source]) =>
+                      [text.modal.idp_conflict,display.idp_conflict,'IDMC · 2025 (GRID 2026)'],
+                      [text.modal.idp_disaster,display.idp_disaster,'IDMC · 2025 (GRID 2026)']].map(([label,value,source]) =>
                       <div className="fiche-releve-ligne" key={label}>
                         <dt>{label}<small>{source}</small></dt>
                         <dd>{value == null ? tr({fr:'Non renseigné',en:'Not reported',ar:'غير متوفر'},lang) : <Num value={value} lang={lang} />}</dd>
@@ -14091,7 +14134,7 @@ export default function App() {
                 <ProfileHeading index={1} lang={lang} />
 
                 <div className="fiche-paire">
-                  <div className="fiche-bloc">
+                  {!display.isRegion && <div className="fiche-bloc">
                     <span className="surtitre">{tr({fr:'Migrants internationaux',en:'International migrants',ar:'المهاجرون الدوليون'},lang)}</span>
                     <p className="fiche-mesure">
                       <span className="fiche-mesure-n">{display.evolution == null ? '—' : pourCent(display.evolution,lang)}</span>
@@ -14102,7 +14145,7 @@ export default function App() {
                                        libelle={tr({ fr: 'Part des migrants dans la population', en: 'Migrants as a share of population' }, lang)}
                                        lang={lang} teinte="bar-fill" encre="text-slate-900" />
                     )}
-                  </div>
+                  </div>}
 
                   <div className="fiche-bloc">
                     <span className="surtitre">{text.modal.parity}</span>
@@ -14118,40 +14161,43 @@ export default function App() {
                 </div>
 
                 <Sources lang={lang} items={['UN DESA (2024) · International Migrant Stock']} />
-                <div className="fiche-sous">
-                  <span className="surtitre">
-                    {tr({ fr: `Taux d’activité des migrants${display.labour_participation_year ? ` (OIT ${display.labour_participation_year})` : ' (OIT)'}`, en: `Migrant labour participation${display.labour_participation_year ? ` (ILO ${display.labour_participation_year})` : ' (ILO)'}` }, lang)}
-                  </span>
-                  <p className="fiche-mesure">
-                    <span className="fiche-mesure-n">
-                      {display.labour_participation !== null && display.labour_participation !== undefined
-                        ? pourCent(display.labour_participation,lang)
-                        : tr({ fr: 'N/D', en: 'N/A' }, lang)}
-                    </span>
-                    <span className="fiche-mesure-quoi">{tr({ fr: 'des migrants en âge de travailler sont actifs', en: 'of working-age migrants are economically active' }, lang)}</span>
-                  </p>
-                  <p className="fiche-note">{display.labour_participation == null
-                    ? tr({fr:'Aucune valeur disponible dans la base.',en:'No value available in the dataset.'},lang)
-                    : tr({fr:'Estimation modélisée par l’OIT.',en:'Modelled ILO estimate.'},lang)}</p>
-                  {!display.isRegion && (
-                    <RangContinental valeur={display.labour_participation} serie={seriesContinentales.labour}
-                                     libelle={tr({ fr: 'Taux d’activité des migrants', en: 'Migrant labour participation' }, lang)}
-                                     lang={lang} teinte="bar-fill" encre="text-slate-900" />
-                  )}
-                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               </section>
 
               {/* 03 — CE QUE ÇA PÈSE --------------------------------------- */}
               <section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
                 <ProfileHeading index={2} lang={lang} />
 
-                <EconomicComparison remittances={display.remittances} remittancesYear={display.remittances_year} aid={display.aid} lang={lang} />
+                <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
+                  <span className="fiche-mesure-quoi">{tr({fr:'du PIB',en:'of GDP',ar:'من الناتج المحلي الإجمالي'},lang)}</span></p>
+                {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries',ar:'وسيط البلدان المتاحة'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
+                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank',ar:'البنك الدولي'},lang)+' · BX.TRF.PWKR.DT.GD.ZS'+(display.remittances_year?' ('+display.remittances_year+')':''),url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}]} />
 
-                {!display.isRegion && display.remittances != null && display.aid > 0 && (
-                  <p className="fiche-note">{tr({
-                    fr:'Rapport entre transferts et aide publique, en parts du PIB',
-                    en:'Ratio of remittances to development aid as shares of GDP'},lang)} · <strong>{formatNumber(Number((display.remittances/display.aid).toPrecision(3)),lang)}</strong></p>
-                )}
+
+
+
+
+
 
                 {!display.isRegion && (
                   <RangContinental valeur={display.remittances} serie={seriesContinentales.remittances}
@@ -14159,9 +14205,9 @@ export default function App() {
                                    lang={lang} teinte="bar-fill" encre="text-slate-900" />
                 )}
 
-                <details className="hub-disclosure"><summary>{tr({fr:'Comment lire la comparaison ?',en:'How to read this comparison',ar:'كيف تُقرأ المقارنة؟'},lang)}<ChevronDown size={18} aria-hidden="true" /></summary>
-                  <Prose className="fiche-note" lang={lang}>{tr({ fr: 'Les transferts des diasporas vont directement aux ménages — logement, santé, scolarité — sans passer par un budget d’État ni par un bailleur. Sur les 48 États africains pour lesquels la Banque mondiale publie la mesure, ils représentent plus de 5 % du produit intérieur brut dans seize d’entre eux et plus de 10 % dans sept ; la médiane continentale est de 2,7 %.', en: 'Diaspora transfers go straight to households — housing, health, schooling — without passing through a state budget or a donor. Across the 48 African states for which the World Bank publishes the measure, they exceed 5 per cent of gross domestic product in sixteen and 10 per cent in seven; the continental median is 2.7 per cent.' }, lang)}</Prose>
-                </details>
+                <p className="fiche-note">{tr({fr:'La série inclut les transferts personnels et la rémunération des salariés. Les circuits informels peuvent être sous-estimés.',en:'The series includes personal transfers and compensation of employees. Informal transfers may be undercounted.'},lang)}</p>
+
+
               </section>
 
               {/* 04 — CE QUE L’ÉTAT A SIGNÉ -------------------------------- */}
