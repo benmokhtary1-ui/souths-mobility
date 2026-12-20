@@ -1438,7 +1438,7 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
   // recouvriraient, et la marque du pied de page prendrait les tons de l’en-tete
   const dg = `mq${useId().replace(/:/g, '')}`;
   return (
-    <svg viewBox={MARQUE_VUE} className={className} style={style} role="img" aria-label="African Mobility Hub">
+    <svg data-emblem="" viewBox={MARQUE_VUE} className={className} style={style} role="img" aria-label="African Mobility Hub">
       <defs>
         <linearGradient id={dg} gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="0">
           <stop offset="0" stopColor={t.bas} /><stop offset="1" stopColor={t.haut} />
@@ -1447,10 +1447,10 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
       {/* le fond s’ouvre de la meme breche que l’anneau : elle traverse tout */}
       <path d="M50 50 L83.77 69.5 A39 39 0 1 1 83.77 30.5 Z" fill={teinte('fond', t.voile)} />
       <path d="M90.13 79.15 A49.6 49.6 0 1 1 90.13 20.85" fill="none" stroke={teinte('fond', t.filet)} strokeWidth="0.9" />
-      <path d="M89.84 73 A46 46 0 1 1 89.84 27" fill="none" stroke={teinte('anneau', `url(#${dg})`)} strokeWidth="3" />
+      <path className="emblem-ring" pathLength="100" d="M89.84 73 A46 46 0 1 1 89.84 27" fill="none" stroke={teinte('anneau', `url(#${dg})`)} strokeWidth="3" />
       <path d="M95.09 63.91 L94.34 75.6 L90.84 71.27 L85.33 70.4 Z" fill={teinte('pointes', `url(#${dg})`)} />
       <path d="M95.09 36.09 L85.33 29.6 L90.84 28.73 L94.34 24.4 Z" fill={teinte('pointes', `url(#${dg})`)} />
-      <circle cx="96" cy="50" r="6.3" fill={teinte('point', t.point)} />
+      <circle className="emblem-dot" cx="96" cy="50" r="6.3" fill={teinte('point', t.point)} />
       <g transform="translate(25.523 26.844) scale(0.04796)"
          fill={teinte('afrique', t.afrique)} stroke={teinte('afrique', t.afrique)}
          strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
@@ -2684,38 +2684,8 @@ function SceneHeading({view,lang}) {
   </>;
 }
 
-const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, preview, lang = 'fr', icon: Icon = Globe }) => (
-  <>
-  <header
-    /* Le bandeau portait deux halos indigo écrits en dur : la même couleur dans
-       les neuf sections, quelle que soit leur teinte. Il prend maintenant la
-       gamme de la section — l’accent en haut à gauche, sa variante claire en
-       bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
-       là que la couleur de section doit se voir. */
-    className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${preview ? " hub-front" : ""}`}
-  >
-    {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
-    <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
-      {/* Le dégradé vient de la section, plus d’un indigo écrit en dur ici :
-          c’est ce qui fait que le filet d’ouverture change de teinte d’une
-          section à l’autre au lieu de rester bleu partout. */}
-      <span className="trait-trace trait-trace--ouverture" />
-    </div>
-    {!preview && <AfricaPlate plate={plate} />}
-    {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
-        traverser le titre.
-
-        Il était peint avec `var(--ink)`. De jour l'encre est sombre, donc le
-        voile assombrissait ; de nuit elle devient claire, et le voile posait un
-        dégradé BLANC en travers du titre de section. C'est le plan encré qu'il
-        lui faut — une surface, pas une couleur de texte. Le second arrêt, écrit
-        en dur rgba(20,17,15,.72), se compose maintenant du même plan. */}
-    <div
-      className="absolute inset-0 pointer-events-none"
-      style={{ background: 'linear-gradient(90deg, var(--plan-encre) 18%, color-mix(in oklab, var(--plan-encre) 72%, transparent) 45%, transparent 78%)' }}
-    />
-
-    <div className="relative z-10 max-w-4xl">
+const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, preview, lang = 'fr', icon: Icon = Globe }) => {
+  const intro = (    <div className="relative z-10 max-w-4xl">
 
       {/* Le numero de planche, l’etiquette et le mot en italique du titre
           prenaient le meme indigo dans les neuf sections : la couleur de
@@ -2751,15 +2721,45 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
           {actions}
         </div>
       )}
+    </div>);
+  return (
+
+  <header
+    /* Le bandeau portait deux halos indigo écrits en dur : la même couleur dans
+       les neuf sections, quelle que soit leur teinte. Il prend maintenant la
+       gamme de la section — l’accent en haut à gauche, sa variante claire en
+       bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
+       là que la couleur de section doit se voir. */
+    className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${preview ? " hub-front" : ""}`}
+  >
+    {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
+    <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
+      {/* Le dégradé vient de la section, plus d’un indigo écrit en dur ici :
+          c’est ce qui fait que le filet d’ouverture change de teinte d’une
+          section à l’autre au lieu de rester bleu partout. */}
+      <span className="trait-trace trait-trace--ouverture" />
     </div>
-    {preview}
+    {!preview && <AfricaPlate plate={plate} />}
+    {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
+        traverser le titre.
+
+        Il était peint avec `var(--ink)`. De jour l'encre est sombre, donc le
+        voile assombrissait ; de nuit elle devient claire, et le voile posait un
+        dégradé BLANC en travers du titre de section. C'est le plan encré qu'il
+        lui faut — une surface, pas une couleur de texte. Le second arrêt, écrit
+        en dur rgba(20,17,15,.72), se compose maintenant du même plan. */}
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{ background: 'linear-gradient(90deg, var(--plan-encre) 18%, color-mix(in oklab, var(--plan-encre) 72%, transparent) 45%, transparent 78%)' }}
+    />
+
+    {preview ? <AtlasPreview {...preview} lang={lang} intro={intro} /> : intro}
+
+
   </header>
-  {/* Le bloc « En clair » a été retiré : il redisait le descriptif dans quatre
-      sections, et définissait le mot-clé de la section dans les autres — ce que
-      les « Repères », juste en dessous, font déjà et mieux. Une section s'ouvre
-      donc sur un titre et un paragraphe, rien de plus. */}
-  </>
-);
+  );
+};
+
 
 // Barre d’outils de section : sous le bandeau, alignee a droite, la meme
 // partout.
@@ -4348,7 +4348,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           const nom = tr(countryById[id]?.name, lang) || id;
           return (
             <path
-              key={id}
+                key={id} data-current={isLu || isSel}
               d={d}
               fill={hors ? CHORO_NODATA : colorFor(v)}
               stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#F7F6F2'}
@@ -6119,7 +6119,36 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
 };
 
 // Each layer links to the equivalent Atlas question, with its own unit and scale.
-function AtlasPreview({ lang, allerAtlas, openCountry }) {
+function CountryDistribution({ ids, score, active, choose, name, format, lang, visa, shade }) {
+  const L = faireL(lang);
+  const sorted = ids.filter(id => Number.isFinite(score(id))).sort((a,b) => score(a)-score(b));
+  const n = sorted.length;
+  if (n < 2) return null;
+  const median = (score(sorted[Math.floor((n-1)/2)]) + score(sorted[Math.floor(n/2)]))/2;
+  const max = score(sorted[n-1]) || 1;
+  const at = sorted.indexOf(active);
+  const value = id => format(score(id)) + (visa ? ' / 100' : '');
+  const label = L('Parcourir les pays par valeur croissante','Browse countries by increasing value',{ar:'تصفّح البلدان حسب القيمة تصاعديًا'});
+  return <div className="hub-spectrum">
+    <div className="spectrum-top">
+      <strong>{name(active)} <bdi dir="ltr">{at < 0 ? '—' : value(active)}</bdi></strong>
+      <span>{L('Médiane','Median',{ar:'الوسيط'})} <bdi dir="ltr">{format(median)}{visa ? ' / 100' : ''}</bdi></span>
+    </div>
+    <div className="spectrum-track" dir="ltr">
+      {sorted.map(id => <i key={id} aria-hidden="true" data-active={active === id}
+        style={{'--level':(score(id)/max * 100)+'%', '--tint':shade(id)}} />)}
+      <input type="range" min="0" max={n-1} step="1" value={Math.max(at,0)}
+        aria-label={label} aria-valuetext={at < 0 ? '—' : name(active)+' '+value(active)}
+        onChange={e => choose(sorted[Number(e.target.value)])} />
+    </div>
+    <div className="spectrum-bottom">
+      <span>{L(`Parcourir les ${n} pays`,`Explore ${n} countries`,{ar:`استكشف ${n} دولة`})}</span>
+      <span>{visa ? L('Indice d’ouverture des visas','Visa openness index',{ar:'مؤشر الانفتاح في منح التأشيرات'}) : L('Part des migrants','Migrant share',{ar:'نسبة المهاجرين'})} · 2024</span>
+    </div>
+  </div>;
+}
+
+function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
   const [layer, setLayer] = useState('accueil');
   const visa = layer === 'ouvre';
   const [selected, choose] = useState('504');
@@ -6136,7 +6165,9 @@ function AtlasPreview({ lang, allerAtlas, openCountry }) {
   const score = id => indicator.get(countryById[id]);
   const shade = id => shadeFor(score(id), cuts);
   const format = v => visa ? formatNumber(v,lang) : pourCent(v,lang);
-  return (
+  const pick = id => { preview(null); choose(id); };
+  return <>
+    {intro}
     <figure className="visa-preview print:hidden">
       <figcaption>
         <div className="atlas-layers">
@@ -6145,15 +6176,18 @@ function AtlasPreview({ lang, allerAtlas, openCountry }) {
         </div>
         <span>{title} · 2024</span>
       </figcaption>
-      <svg viewBox={AFRICA_VIEWBOX} aria-hidden="true" focusable="false"
+      <div className="orbit-stage">
+        <div className="orbit-frame" aria-hidden="true"><i /></div>
+        <svg viewBox={AFRICA_VIEWBOX} aria-hidden="true" focusable="false"
         onPointerLeave={() => preview(null)} onPointerCancel={() => preview(null)}>
         {ids.map(id => (
           <path key={id} d={africaCountryPaths[id]} fill={shade(id)}
             onPointerEnter={e => { if (e.pointerType === 'mouse') preview(id); }}
-            onClick={() => { choose(id); preview(null); }} />
+          onClick={() => pick(id)} />
         ))}
-        <path d={africaCountryPaths[active]} fill="none" pointerEvents="none" />
-      </svg>
+        <path key={'cursor-'+active} className="map-cursor" d={africaCountryPaths[active]} fill="none" pointerEvents="none" />
+        </svg>
+      </div>
       <div className="atlas-key" dir="ltr">
         {CHORO_RAMP.map((color,i) => <span key={color} title={scaleLabel(cuts,i,format)}>
           <i style={{background:color}} />{i < 4 ? '≤ ' : '> '}{format(cuts[Math.min(i,3)])}
@@ -6161,7 +6195,7 @@ function AtlasPreview({ lang, allerAtlas, openCountry }) {
       </div>
       <div className="visa-picker">
         <select aria-label={L('Pays', 'Country', { ar: 'البلد' })} value={active}
-          onFocus={() => preview(null)} onChange={e => choose(e.target.value)}>
+          onFocus={() => preview(null)} onChange={e => pick(e.target.value)}>
           {ids.map(id => <option key={id} value={id}>{name(id)}</option>)}
         </select>
         <ChevronDown aria-hidden="true" size={16} />
@@ -6173,7 +6207,8 @@ function AtlasPreview({ lang, allerAtlas, openCountry }) {
         <button type="button" onClick={() => allerAtlas(layer)}>{L('Atlas','Atlas',{ar:'الأطلس'})}</button>
       </div>
     </figure>
-  );
+    <CountryDistribution {...{ids, score, active, name, format, lang, visa, shade}} choose={pick} />
+  </>;
 }
 
 const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry }) => {
@@ -6207,7 +6242,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry 
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
         badge={text.headers.home.badge}
-        preview={<AtlasPreview lang={lang} allerAtlas={allerAtlas} openCountry={openCountry} />}
+        preview={{ allerAtlas, openCountry }}
         plate={"Pl. II"}
         lang={lang}
         title={text.headers.home.title}
@@ -12564,89 +12599,39 @@ const mediaKindStyle = {
 // une phrase. Et la composante s’allume sur la figure entiere plutot que d’etre
 // decrite a cote : le lecteur voit ce dont on parle sans avoir a le chercher.
 const MARQUE_SENS = [
-  { cle: 'afrique',
-    fr: ['Le continent d’un seul tenant',
-         'Les cinquante-quatre tracés forment une seule masse : le pluribus et l’unum tiennent dans la même image. Les frontières sont dessinées puis refermées : l’unité africaine se construit entre des États qui demeurent souverains.'],
-    en: ['The continent as one body',
-         'The fifty-four outlines form a single mass: pluribus and unum hold within the same image. The borders are not erased, they are drawn and then closed — because African unity is built between states that remain sovereign, not by dissolving them.'] },
-  { cle: 'anneau',
-    fr: ['L’anneau ouvert',
-         'Un cercle qui ne se referme pas. La frontière existe et se trace, mais elle n’enferme pas : ce qu’elle borde reste traversable. C’est la brèche qui distingue une trajectoire d’un périmètre.'],
-    en: ['The open ring',
-         'A circle that does not close. The border exists and is drawn, but it does not enclose: what it bounds stays crossable. The gap is what tells a trajectory from a perimeter.'] },
-  { cle: 'pointes',
-    fr: ['Les deux pointes',
-         'Aux deux extrémités de l’anneau, jamais à une seule. La mobilité africaine est d’abord intra-africaine et elle va dans les deux sens : on part, on revient, on circule. Le départ sans retour est l’exception, pas la règle.'],
-    en: ['The two arrowheads',
-         'At both ends of the ring, never at one. African mobility is first of all intra-African and it runs both ways: people leave, return, circulate. Departure without return is the exception, not the rule.'] },
-  { cle: 'point',
-    fr: ['Le point — l’unum',
-         'Ce vers quoi le mouvement converge sans jamais le toucher. C’est ce que les cinquante-quatre font ensemble et qui n’appartient à aucun d’eux séparément : la destination reste distincte du chemin qui y mène.'],
-    en: ['The dot — the unum',
-         'What the movement converges on without ever touching it. It is what the fifty-four make together and what belongs to none of them alone: the destination stays distinct from the path that leads to it.'] },
-  { cle: 'fond',
-    fr: ['Le fond échancré',
-         'L’ouverture de l’Afrique au monde, et son agentivité : apte à se penser, à se décider, à se faire. L’échancrure est aussi la projection des cinquante-quatre souverainetés vers l’unum — le fond s’ouvre dans la même direction que l’anneau, si bien que le mouvement traverse la marque jusqu’à son socle.'],
-    en: ['The notched ground',
-         'Africa’s openness to the world, and its agency: able to think itself, decide itself, make itself. The notch is also the projection of the fifty-four sovereignties towards the unum — the ground opens in the same direction as the ring, so the movement runs through the mark down to its base.'] },
+  ['afrique', ['Le continent','The continent','القارة'],
+    ['Les contours des 54 pays dessinent une seule silhouette.','The outlines of 54 countries form one silhouette.','ترسم حدود 54 دولة صورة واحدة للقارة.']],
+  ['anneau', ['L’anneau ouvert','The open ring','الحلقة المفتوحة'],
+    ['Le tracé délimite un espace tout en laissant un passage.','The ring marks a boundary and leaves a passage open.','ترسم الحلقة حدودًا وتترك معبرًا مفتوحًا.']],
+  ['pointes', ['Les deux flèches','The two arrows','السهمان'],
+    ['Les flèches évoquent les départs, les retours et les circulations.','The arrows evoke departures, returns and movement in both directions.','يرمز السهمان إلى المغادرة والعودة والتنقل في الاتجاهين.']],
+  ['point', ['Le point de convergence','The meeting point','نقطة الالتقاء'],
+    ['Le point représente ce que les États africains construisent ensemble.','The dot represents what African states build together.','ترمز النقطة إلى ما تبنيه الدول الأفريقية معًا.']],
+  ['fond', ['L’ouverture','The opening','الانفتاح'],
+    ['L’ouverture du disque évoque les liens de l’Afrique avec le reste du monde.','The opening evokes Africa’s connections with the rest of the world.','تعبّر الفتحة عن روابط أفريقيا ببقية العالم.']],
 ];
 
-const MarqueExpliquee = ({ lang = 'fr' }) => {
+function MarqueExpliquee({lang = 'fr'}) {
+  const [part, select] = useState(null);
   const L = faireL(lang);
-  return (
-    // marque-emeraude : l’emblème se montre dans sa couleur propre, jamais dans
-    // celle de la section qui l’héberge. Il prenait le graphite d’À propos, et
-    // l’on expliquait donc une marque grise.
-    <section className="bg-white rounded-xl border border-slate-200 p-8 md:p-10 marque-emeraude"
-             aria-labelledby="marque-sens-titre">
-      <h2 id="marque-sens-titre" className="text-xl font-serif font-bold text-slate-900 mb-2">
-        {L('L’emblème et sa signification', 'The emblem and its meaning', { ar: 'الشعار ومعناه' })}
-      </h2>
-      {/* Le mot latin porte tout l’embleme : il faut donc le traduire avant de
-          s’en servir. Un lecteur qui ne le connait pas ne doit pas avoir a le
-          chercher ailleurs pour comprendre la figure. */}
-      <Prose className="text-sm text-slate-600 leading-relaxed mb-3 max-w-2xl" lang={lang}>{L(
-        "L’emblème repose sur une formule latine, e pluribus unum — « de plusieurs, un ». Elle dit comment une pluralité forme un ensemble sans cesser d’être plurielle : cinquante-quatre États souverains, un continent. Chacune des cinq composantes en décline un aspect.",
-        'The emblem rests on a Latin phrase, e pluribus unum — “out of many, one”. It states how a plurality forms a whole without ceasing to be plural: fifty-four sovereign states, one continent. Each of the five components works out one aspect of it.',
-        { ar: 'يقوم الشعار على عبارة لاتينية، e pluribus unum — «من الكثرة، واحد»: أربع وخمسون دولة ذات سيادة، قارة واحدة.' }
-      )}</Prose>
-      <Prose className="text-sm text-slate-600 leading-relaxed mb-8 max-w-2xl" lang={lang}>{L(
-        "Sous la marque, les trois mots du nom tombent à la même largeur — une largeur mesurée, non estimée : chaque mot est pesé une fois les polices chargées, puis son interlettrage ajusté à l’écart qui reste.",
-        'Beneath the mark, the three words of the name share one width — a measured width, not an estimated one: each word is weighed once the fonts have loaded, then its letter-spacing set to whatever gap remains.',
-        { ar: 'تحت العلامة، تتساوى الكلمات الثلاث في العرض.' }
-      )}</Prose>
-
-      <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 items-start">
-        <div className="shrink-0 mx-auto lg:mx-0 flex flex-col items-center gap-5">
-          <BrandMark tone="paper" style={{ width: '188px', height: '188px' }} />
-          <BrandLockup corps={17} tone="paper" />
-        </div>
-
-        <ol className="flex-1 m-0 p-0 list-none w-full">
-          {MARQUE_SENS.map((e, i) => {
-            const [titre, dit] = lang === 'en' ? e.en : e.fr;
-            return (
-              <li key={e.cle}
-                  className="flex items-center gap-4 py-4 border-t border-slate-200 first:border-t-0 first:pt-0">
-                {/* la composante s’allume, le reste s’efface : on montre, on ne pointe pas */}
-                <BrandMark tone="paper" isoler={e.cle} style={{ width: '54px', height: '54px' }} />
-                <div className="min-w-0">
-                  <span className="flex items-baseline gap-2">
-                    <span className="font-mono text-[10px] text-slate-400 tabular-nums">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-semibold text-[14px] text-slate-900">{titre}</span>
-                  </span>
-                  <p className="m-0 mt-1 text-[13px] leading-relaxed text-slate-600">{dit}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+  const col = lang === 'ar' ? 2 : lang === 'en' ? 1 : 0;
+  const entry = MARQUE_SENS.find(([key]) => part === key);
+  return <section className="brand-study" aria-labelledby="marque-sens-titre">
+    <div className="brand-canvas">
+      <BrandMark tone="dark" className="study-symbol" isoler={part} />
+    </div>
+    <div>
+      <h2 id="marque-sens-titre"><i lang="la">E pluribus unum</i></h2>
+      <p>{L('De plusieurs, un. Découvrez les cinq éléments de l’emblème.', 'Out of many, one. Explore the five parts of the emblem.',{ar:'من الكثرة، واحد. استكشف العناصر الخمسة للشعار.'})}</p>
+      <div className="study-controls">
+        {[[null,['Ensemble','All','الكل']], ...MARQUE_SENS].map(([key,labels]) =>
+          <button type="button" key={key || 'all'} aria-pressed={part === key} onClick={() => select(key)}>{labels[col]}</button>)}
       </div>
-    </section>
-  );
-};
+      <p aria-live="polite">{entry ? entry[2][col] : L('L’emblème réunit les 54 pays en une seule Afrique.', 'The emblem brings 54 countries together in one Africa.',{ar:'يجمع الشعار 54 دولة في أفريقيا واحدة.'})}</p>
+    </div>
+  </section>;
+}
+
 
 const TabAbout = ({ text, lang, children }) => {
   const [isCopied, setIsCopied] = useState(false);
@@ -14035,7 +14020,7 @@ export default function App() {
                 {MOUVEMENTS_FICHE.map(m => <option value={m.cle} key={m.cle}>{tr(m.title,lang)}</option>)}
               </select>
             </nav>
-            <div key={display.id || 'region'} ref={corpsFiche} className="fiche-corps overflow-y-auto print:overflow-visible">
+            <div key={display.id || 'region'} data-reading={mouvementLu} ref={corpsFiche} className="fiche-corps overflow-y-auto print:overflow-visible">
 
               {/* 01 — CE QUI BOUGE ------------------------------------------ */}
               <section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
