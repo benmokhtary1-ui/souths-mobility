@@ -9180,10 +9180,21 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
   // ========================================================================
   // 2. LES CADRES ET TEXTES FONDAMENTAUX DE L’UNION AFRICAINE
   // ========================================================================
+  const depositsFor = (key, effectiveDate) => {
+    const list = treatyLists[key];
+    const countries = Object.values(countryData).flat();
+    return [{
+      value: countries.filter(c => c.au_treaties[key]).length,
+      total: countries.length,
+      effectiveDate,
+      source: list.url,
+      label: { fr: 'pays · liste UA du '+list.asOf, en: 'countries · AU list dated '+list.asOf }
+    }];
+  };
   const auFrameworks = [
     {
       title: { fr: "L’Agenda 2063 & STYIP (2024-2033)", en: "Agenda 2063 & STYIP (2024-2033)" },
-      tag: { fr: "Vision Téléologique", en: "Teleological Vision" },
+      tag: {fr:'Planification continentale',en:'Continental planning'},
       desc: {
         fr: "Adopté en 2015, c’est le grand parapluie stratégique de l’Union. Son second plan décennal de mise en œuvre (STYIP) fait de la libre circulation un levier de développement.",
         en: "Adopted in 2015, it is the Union’s overarching strategic umbrella. Its Second Ten-Year Implementation Plan (STYIP) makes free movement a lever of development."
@@ -9196,11 +9207,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
     },
     {
       title: { fr: "Le Traité d’Abuja (1991)", en: "The Abuja Treaty (1991)" },
-      tag: { fr: "Acte Fondateur", en: "Foundational Act" },
+      tag: {fr:'Intégration économique',en:'Economic integration'},
       badge: { fr: "En vigueur depuis le 12 mai 1994", en: "In force since 12 May 1994" },
       desc: {
-        fr: "L’acte fondateur de la Communauté économique africaine (CEA). Il ancre juridiquement la libre circulation comme condition sine qua non de l’intégration des marchés.",
-        en: "The founding act of the African Economic Community (AEC). It legally anchors free movement as a sine qua non condition for market integration."
+        fr: "Le traité crée la Communauté économique africaine. Son article 43 prévoit des mesures nationales, bilatérales et régionales pour instaurer progressivement la libre circulation, le droit de résidence et le droit d’établissement.",
+        en: "The treaty establishes the African Economic Community. Article 43 provides for national, bilateral and regional measures to progressively implement free movement, residence and establishment."
       },
       article: {
         ref: { fr: "Article 43 — Chapitre VI", en: "Article 43 — Chapter VI" },
@@ -9209,40 +9220,40 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
       }
     },
     {
-      title: { fr: "Le Protocole de Kigali (2018)", en: "The Kigali Protocol (2018)" },
-      tag: { fr: "Le Droit Entravé", en: "Hindered Law" },
-      stats: [{ value: 4, total: 54, threshold: 15, label: { fr: "États ayant ratifié (seuil : 15)", en: "States having ratified (threshold: 15)" } }],
+      title: {fr:'Protocole sur la libre circulation des personnes (2018)',en:'Free Movement of Persons Protocol (2018)'},
+      tag: {fr:'Mobilité régionale',en:'Regional mobility'},
+      stats: depositsFor('free_movement', null),
       desc: {
-        fr: "Le Protocole sur la libre circulation vise à opérationnaliser l’Art. 43 d’Abuja. Paradoxe : ratifié par 4 pays seulement (Rwanda, Sao Tomé, Mali, Niger - ces deux derniers ayant pourtant quitté la CEDEAO pour l’AES).",
-        en: "The Protocol on Free Movement aims to operationalize Art. 43 of Abuja. Paradox: ratified by only 4 countries (Rwanda, Sao Tome, Mali, Niger - the latter two having nevertheless left ECOWAS for the AES)."
+        fr: "Le Mali, le Niger, le Rwanda et Sao Tomé-et-Principe ont déposé leur instrument. Le protocole prévoit un délai de trente jours après le quinzième dépôt pour son entrée en vigueur.",
+        en: "Mali, Niger, Rwanda and São Tomé and Príncipe deposited their instruments. The protocol provides for entry into force thirty days after the fifteenth deposit."
       },
       article: {
-        ref: { fr: "Article 4 — Réalisation progressive", en: "Article 4 — Progressive Realization" },
-        textFr: "« La libre circulation des personnes, le droit de résidence et le droit d’établissement sont réalisés en trois (3) phases : Première phase - Droit d’entrée; Deuxième phase - Droit de résidence; Troisième phase - Droit d’établissement. »",
-        textEn: "« The free movement of persons, right of residence and right of establishment shall be achieved in three (3) phases: Phase One - Right of Entry; Phase Two - Right of Residence; Phase Three - Right of Establishment. »"
+        ref: {fr:'Article 5 · Synthèse des trois phases',en:'Article 5 · Summary of the three phases'},
+        textFr: "La première phase concerne le droit d’entrée et la suppression des visas. Les deux suivantes portent sur la résidence, puis sur l’établissement.",
+        textEn: "Phase one covers entry and the abolition of visa requirements. Residence follows in phase two and establishment in phase three."
       }
     },
     {
-      title: { fr: "La ZLECAf & Le 'Mode 4' (2018)", en: "AfCFTA & 'Mode 4' (2018)" },
-      tag: { fr: "Le cheval de Troie économique", en: "Economic Trojan Horse" },
-      stats: [{ value: 50, total: 54, threshold: 15, label: { fr: "États ayant ratifié (oct. 2025)", en: "States having ratified (Oct. 2025)" } }],
+      title: {fr:'ZLECAf et commerce des services (2018)', en:'AfCFTA and trade in services (2018)'},
+      tag: {fr:'Fourniture de services',en:'Supply of services'},
+      stats: depositsFor('zlecaf','2019-05-30'),
       desc: {
-        fr: "Face au blocage politique du Protocole de Kigali, l’Accord sur la zone de libre-échange force la mobilité par le prisme économique (les services), obligeant les États à laisser circuler les travailleurs qualifiés liés au commerce.",
-        en: "Facing the political blockage of the Kigali Protocol, the Free Trade Area Agreement forces mobility through the economic prism (services), compelling States to allow trade-related skilled workers to circulate."
+        fr: "Le mode 4 concerne la présence de personnes physiques pour fournir un service sur le territoire d’un autre État partie. Les conditions d’accès dépendent des engagements pris dans chaque secteur.",
+        en: "Mode 4 covers the presence of individuals supplying a service in another state party’s territory. Market access depends on sector-specific commitments."
       },
       article: {
-        ref: { fr: "Protocole sur le commerce des services — Art. 1(p)", en: "Protocol on Trade in Services — Art. 1(p)" },
-        textFr: "« Fourniture d’un service par la présence de personnes physiques (Mode 4) d’un État partie sur le territoire d’un autre État partie. (…) Les États parties négocient des engagements spécifiques applicables au mouvement des personnes physiques. »",
-        textEn: "« Supply of a service by the presence of natural persons (Mode 4) of a State Party in the territory of any other State Party. (…) State Parties shall negotiate specific commitments applying to the movement of natural persons. »"
+        ref: {fr:'Protocole sur le commerce des services · Synthèse de l’article 1 (p) (iv)',en:'Protocol on Trade in Services · Article 1(p)(iv) summary'},
+        textFr: "Le critère retenu est la présence du prestataire dans le pays où le service est fourni. Cette disposition ne crée pas de droit général à l’emploi ou à la résidence.",
+        textEn: "The supplier is physically present in the country where the service is provided. This provision does not confer a general right to employment or residence."
       }
     },
     {
       title: { fr: "La Convention de l’OUA sur les Réfugiés (1969)", en: "The OAU Refugee Convention (1969)" },
       tag: { fr: "Asile Élargi", en: "Broadened Asylum" },
-      stats: [{ value: 46, total: 54, threshold: 15, label: { fr: "États parties", en: "States parties" } }],
+      stats: depositsFor('refugees_1969','1974-06-20'),
       desc: {
-        fr: "L’Afrique a inventé une définition du réfugié plus inclusive que celle des Nations Unies (Convention de Genève, 1951), en l’étendant aux victimes de violences généralisées et non plus à la seule persécution individuelle ciblée.",
-        en: "Africa pioneered a more inclusive refugee definition than the United Nations' (1951 Geneva Convention), extending it to victims of generalized violence rather than targeted individual persecution alone."
+        fr: "La Convention de l’OUA reprend les critères de la Convention de 1951 et étend la protection à certaines personnes contraintes de quitter leur pays en raison d’événements qui troublent gravement l’ordre public, y compris dans une partie du territoire.",
+        en: "The OAU Convention incorporates the 1951 Convention criteria and extends protection to people forced to leave their country by events seriously disturbing public order, including in part of its territory."
       },
       article: {
         ref: { fr: "Article 1.2 — Convention OUA 1969", en: "Article 1.2 - 1969 OAU Convention" },
@@ -9253,10 +9264,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
     {
       title: { fr: "La Convention de Kampala (2009)", en: "The Kampala Convention (2009)" },
       tag: { fr: "Protection des PDI", en: "IDP Protection" },
-      stats: [{ value: 33, total: 54, threshold: 15, label: { fr: "États parties (fin 2021)", en: "States parties (end 2021)" } }],
+      stats: depositsFor('kampala','2012-12-06'),
       desc: {
-        fr: "L’Afrique est le seul continent doté d’un traité contraignant protégeant spécifiquement les personnes déplacées internes (PDI). Entrée en vigueur le 6 décembre 2012, elle couvre les déplacements liés aux conflits, aux violences généralisées, aux violations des droits humains et aux catastrophes.",
-        en: "Africa is the only continent with a binding treaty specifically protecting internally displaced persons (IDPs). It entered into force on 6 December 2012 and covers displacement linked to conflict, generalized violence, human rights violations, and disasters."
+        fr: "La Convention de Kampala définit les obligations des États parties en matière de prévention des déplacements internes, de protection et d’assistance. Elle couvre notamment les conflits, les violences et les catastrophes.",
+        en: "The Kampala Convention sets out state parties’ duties to prevent internal displacement and provide protection and assistance. It covers conflict, violence and disasters, among other causes."
       },
       article: {
         ref: { fr: "Article 1 — Convention de Kampala", en: "Article 1 — Kampala Convention" },
@@ -10341,7 +10352,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                         <h4 className="font-bold text-slate-900 text-lg mb-2 leading-tight">{tr(fw.title, lang)}</h4>
                         <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(fw.desc, lang)}</Prose>
                         {fw.stats && fw.stats.map((stat, sIdx) => {
-                          const inForce = stat.value >= (stat.threshold || 15);
+                            const inForce = Boolean(stat.effectiveDate);
                           const barColor = inForce ? 'bg-emerald-600' : 'bg-rose-600';
                           const textColor = inForce ? 'text-emerald-700' : 'text-rose-700';
                           return (
@@ -10349,10 +10360,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                               <div className="flex items-baseline justify-between gap-2 mb-1.5 flex-wrap">
                                 <div className="flex items-baseline gap-2">
                                   <span className={`text-2xl font-serif font-bold ${textColor}`}>{stat.value}</span>
-                                  <span className="text-xs font-bold text-slate-500">/ {stat.total} {tr(stat.label, lang)}</span>
+                                  <a className="text-xs font-bold text-slate-500" href={stat.source} target="_blank" rel="noopener noreferrer">/ {stat.total} {tr(stat.label,lang)} ↗</a>
                                 </div>
                                 <span className={`text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-sm border shrink-0 ${inForce ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700'}`}>
-                                  {inForce ? (tr({ fr: 'En vigueur', en: 'In force' }, lang)) : (tr({ fr: 'Pas encore en vigueur', en: 'Not yet in force' }, lang))}
+                                  {inForce ? tr({fr:'En vigueur depuis le ',en:'In force since '},lang)+stat.effectiveDate : tr({fr:'Seuil de 15 dépôts non atteint',en:'15-deposit threshold not reached'},lang)}
                                 </span>
                               </div>
                               <div className="flex gap-1">
@@ -10372,7 +10383,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                         )}
                       </div>
                       <div className="md:w-2/3 bg-white p-5 rounded-lg border border-slate-200 flex flex-col justify-center relative shadow-sm">
-                        <Quote className="absolute top-4 start-4 w-6 h-6 text-slate-100" />
+                        {fw.article.textFr.startsWith('«') && <Quote className="absolute top-4 start-4 w-6 h-6 text-slate-100" />}
                         <span className="surtitre ms-6">{tr(fw.article.ref, lang)}</span>
                         <Prose className="text-sm font-serif italic text-slate-800 leading-relaxed ms-6 relative z-10" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
                       </div>
