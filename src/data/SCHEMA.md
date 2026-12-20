@@ -58,8 +58,11 @@ Chaque terme porte `term`, `en_term`, `fr`, `en` et une `source`.
 
 ## `library.js` — la bibliothèque
 
-4 sections, 76 sources, chacune avec son lien d'origine.
-**Toute source citée ailleurs sur la plateforme doit y figurer.**
+4 sections, 76 références. Une URL absente signale qu’aucun lien public stable n’a été identifié. Les sources propres aux fiches sont également conservées dans leurs modules respectifs.
+
+## `stayNotes.js` et `recMembers.js`
+
+Les 54 notices sont jointes par code ISO à la base pays. Chaque exemple indique son champ national ou régional, sa source, la démarche concernée et la règle décrite. Les valeurs ne constituent pas une série uniforme de durées. Le CSV de la matrice reprend la sélection et remplace les anciens champs de seuil par reference_fr, reference_en et les colonnes de contexte. Le périmètre des huit communautés suit le rapport AVOI 2026. Vérification avec `node scripts/verifier-sejours.mjs`.
 
 ---
 

@@ -414,7 +414,7 @@ export const stayNotes = {
       "fr": "La validité du visa ordinaire peut atteindre 90 jours. Les visas à entrées multiples ont leurs propres limites par visite.",
       "en": "The ordinary visa may be valid for up to 90 days. Multiple-entry visas have their own limits per visit."
     },
-    "url": "https://visa.immigration.go.tz/guidelines"
+    "url": "https://www.immigration.go.tz/websiteportal/uploads/information_links/info_link_20260221_232247_06a8ab30df.pdf#page=6"
   },
   "ug": {
     "scope": "national",

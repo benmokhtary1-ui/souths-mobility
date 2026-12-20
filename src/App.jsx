@@ -3296,10 +3296,10 @@ const t = {
         },
         library: {
           badge: "Centre Documentaire",
-          title: "Les sources mobilisées par la plateforme,",
-          highlight: "et le lien vers chacune.",
-          desc: "{references} références — rapports institutionnels, bases de données, thèses, textes juridiques. Chaque chiffre du site remonte à l’une d’elles, et chaque entrée porte son lien vers la source.",
-          plain: "Tous les rapports, articles et bases de données utilisés sur cette plateforme, avec le lien direct pour les consulter. Et un lexique qui explique chaque terme technique."
+          title: "Bibliothèque",
+          highlight: "et lexique",
+          desc: "{references} références pour retrouver les données, consulter les textes juridiques et approfondir les recherches sur les mobilités africaines.",
+          plain: "Recherchez un rapport, une base de données ou un ouvrage. Le lexique précise les définitions utilisées sur la plateforme."
         },
         labour: {
           badge: "Travail & compétences",
@@ -3622,10 +3622,10 @@ const t = {
         },
         library: {
           badge: "Documentary Center",
-          title: "The sources this platform draws on,",
-          highlight: "and the link to each one.",
-          desc: "{references} references — institutional reports, databases, theses, legal instruments. Every figure on the site traces back to one of them, and every entry carries its link to the source.",
-          plain: "Every report, article and dataset used on this platform, with a direct link to each. Plus a lexicon explaining every technical term."
+          title: "Library",
+          highlight: "and glossary",
+          desc: "{references} references covering datasets, legal instruments and research on African mobility.",
+          plain: "Find reports, datasets and books. The glossary explains how the platform defines key terms."
         },
         labour: {
           badge: "Labour & skills",
@@ -10352,6 +10352,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
           {item.url ? <>{tr({ fr: 'Consulter', en: 'View source' }, lang)} <ExternalLink className="w-3 h-3" /></> : (tr({ fr: `Année ${item.year}`, en: `Year ${item.year}` }, lang))}
         </span>
       )}
+      {!item.url && <small className="text-xs">{tr({fr:'Lien public non identifié',en:'No public link identified'},lang)}</small>}
     </CardTag>
   );
 };
@@ -10442,14 +10443,14 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
         titre={{ fr: `${totalDocs} références, ${libraryData.length === 4 ? 'quatre' : libraryData.length} familles`,
                  en: `${totalDocs} references, ${libraryData.length === 4 ? 'four' : libraryData.length} families` }}
         chapeau={{
-          fr: "La bibliothèque ne cherche pas l’exhaustivité : elle réunit ce sur quoi la plateforme s’appuie réellement. Toute source citée ailleurs sur le site doit s’y retrouver, et chaque entrée porte son année, son type et, lorsqu’elle est accessible en ligne, son lien d’origine.",
-          en: 'The library does not aim at exhaustiveness: it gathers what the platform actually rests on. Any source cited elsewhere on the site must appear here, and each entry carries its year, its type and, where it is available online, its original link.'
+          fr: "Cette sélection réunit des références de portée générale. Les fiches pays renvoient aussi aux sources nationales et régionales qui documentent chaque exemple de séjour.",
+          en: "This selection brings together general references. Country profiles also link to the national and regional sources behind each example of a stay."
         }}
         notions={[
           { mot: { fr: `Rapports institutionnels & données — ${libraryData[0].items.length}`, en: `Institutional reports & data — ${libraryData[0].items.length}` },
             sens: { fr: "Les producteurs de chiffres : UN DESA, OIM, HCR, Banque mondiale, Afrobarometer.", en: 'The figure producers: UN DESA, IOM, UNHCR, World Bank, Afrobarometer.' } },
           { mot: { fr: `Union africaine, agences et CER — ${libraryData[1].items.length}`, en: `African Union, agencies and RECs — ${libraryData[1].items.length}` },
-            sens: { fr: "Les sources continentales, qui priment ici sur leurs équivalents onusiens.", en: 'The continental sources, which here take precedence over their UN equivalents.' } },
+            sens: {fr:"Traités, programmes et données publiés par les organisations africaines.",en:"Treaties, programmes and data published by African organisations."} },
           { mot: { fr: `Cadres juridiques & instruments — ${libraryData[2].items.length}`, en: `Legal frameworks & instruments — ${libraryData[2].items.length}` },
             sens: { fr: "Les textes eux-mêmes : Kampala, protocoles de libre circulation, Agenda 2063.", en: 'The texts themselves: Kampala, free movement protocols, Agenda 2063.' } },
           { mot: { fr: `Recherche académique — ${libraryData[3].items.length}`, en: `Academic research — ${libraryData[3].items.length}` },
@@ -10581,7 +10582,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
         )}
 
         <div className="aparte aparte--reserve text-xs leading-relaxed">
-          {tr({ fr: `Cette bibliothèque rassemble ${totalDocs} sources institutionnelles, juridiques et académiques vérifiées — dont une sélection tirée du corpus bibliographique de la thèse à l’origine de cette plateforme. Chaque référence pointe vers son texte ou portail officiel lorsqu’un lien stable existe.`, en: `This library gathers ${totalDocs} verified institutional, legal, and academic sources — including a selection drawn from the bibliographic corpus of the thesis behind this platform. Each reference links to its official text or portal where a stable link exists.` }, lang)}
+          {tr({fr:`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,en:`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`},lang)}
         </div>
       </div>
     </div>
