@@ -23,6 +23,7 @@ import { censusByCountry, censusRoundMeta, census2020Status } from './censusData
 import { unhcrByCountry, unhcrTotals, UNHCR_SOURCE } from './unhcrData';
 import { iiagRank, IIAG_SOURCE } from './iiagData';
 import { countryData } from './data/countries';
+import { visa2026, visaSource } from './data/visa2026.js';
 import { genericDesc } from './data/genericDesc';
 import { glossaryData } from './data/glossary';
 import { libraryData } from './data/library';
@@ -1865,7 +1866,7 @@ const CarteFeuillet = ({ objet: fiche, index, x, pas, carte, centre, actif, lang
 // La moyenne continentale de l’indice AVOI, telle que publiee par la BAD et
 // la Commission de l’UA. Elle sert de repere sur chaque carte et dans le
 // comparatif : ecrite deux fois, elle finirait par diverger.
-const AVOI_MOYENNE = 0.501;   // moyenne des HUIT CER (AVOI 2024), pas celle des 54 pays, qui vaut 0,479
+const AVOI_MOYENNE = 0.447; // AfDB & AUC, 2026, eight RECs.
 
 // La carte d'une Communauté régionale, pour le rail. Second rendu du même
 // carrousel que l'Observatoire des narratifs : la mécanique — glissement,
@@ -2658,7 +2659,7 @@ function ProfileSummary({display, lang, go}) {
   const rows = [
     [L('Migrants internationaux','International migrants',{ar:'المهاجرون الدوليون'}), display.stock == null ? '—' : formatNumber(display.stock,lang),'m1','UN DESA (2024)'],
     [L('Part dans la population','Share of population',{ar:'النسبة من السكان'}), display.evolution == null ? '—' : pourCent(display.evolution,lang),'m2','UN DESA (2024)'],
-    [L('Ouverture des visas','Visa openness',{ar:'الانفتاح في منح التأشيرات'}),display.avoi == null ? '—' : formatNumber(display.avoi,lang) + ' / 100','m4','AVOI (2024)'],
+    [L('Ouverture des visas','Visa openness',{ar:'الانفتاح في منح التأشيرات'}),display.avoi == null ? '—' : formatNumber(display.avoi,lang) + ' / 100','m4','AVOI (2026)'],
   ];
   return <div className="profile-summary">
     {rows.map(([label,value,key,src]) => <button key={key} type="button" onClick={() => go(key)}>
@@ -3214,7 +3215,7 @@ const t = {
         evo_title: "Évolution de la population migrante", parity: "Part des femmes parmi les migrants", retention_title: "Maintien en Afrique",
         orig_dest_title: "Origines et destinations", econ_title: "Transferts personnels reçus",
         causal_chain: "Contexte", trigger: "Facteur", response: "Mobilités", impact: "Conséquences",
-        data_source: "UN DESA (2024) · IDMC (2026) · HCR (2024) · BAD et CUA (2024) · OIT, NORMLEX (2025)", export_csv: "Exporter (CSV)", export_pdf: "Rapport (PDF)",
+        data_source: "UN DESA (2024) · IDMC (2026) · HCR (2024) · BAD et CUA (2026) · OIT, NORMLEX (2025)", export_csv: "Exporter (CSV)", export_pdf: "Rapport (PDF)",
         raw_data_title: "Fiche de données", infographic_title: "Répartition des mobilités",
         idp_title: "Protection et déplacements forcés", idp_desc: "Les personnes déplacées internes restent dans leur pays. Les réfugiés sont comptés dans le pays d’asile.",
         idp_conflict: "Déplacés internes liés aux conflits", idp_disaster: "Déplacés internes liés aux catastrophes",
@@ -3341,7 +3342,7 @@ const t = {
           { text: "Achiume, E. T. (2019). Migration as Decolonization. Stanford Law Review.", url: "https://ssrn.com/abstract=3330353" },
           { text: "Bakewell, O. (2008). 'Keeping Them in Their Place'. Third World Quarterly.", url: "https://doi.org/10.1080/01436590802386492" },
           { text: "IDMC. Global Report on Internal Displacement (GRID).", url: "https://www.internal-displacement.org/global-report/" },
-          { text: "BAD & CUA. Africa Visa Openness Report (2024).", url: "https://www.visaopenness.org/" },
+          { text: "BAD & CUA. Africa Visa Openness Report (2026).", url: "https://www.visaopenness.org/fileadmin/uploads/afdb/Documents/2026AVOI-final_R16dec26.pdf" },
         ]
       },
       global_stats: {
@@ -3540,7 +3541,7 @@ const t = {
         close: "Close", tabs: { demo: "Demography", geo: "Geography & Flows", econ: "Economy", rights: "Rights & commitments" }, 
         south_view:"Regional overview", evo_title:"Migrant population over time", parity:"Women among international migrants", retention_title:"Staying in Africa", orig_dest_title:"Origins and destinations", econ_title:"Remittances and aid",
         causal_chain:"Context", trigger:"Driver", response:"Mobility", impact:"Effects",
-        data_source:"UN DESA (2024) · IDMC (2026) · UNHCR (2024) · AfDB and AUC (2024) · ILO, NORMLEX (2025)", export_csv:"Export (CSV)", export_pdf:"Report (PDF)",
+        data_source:"UN DESA (2024) · IDMC (2026) · UNHCR (2024) · AfDB and AUC (2026) · ILO, NORMLEX (2025)", export_csv:"Export (CSV)", export_pdf:"Report (PDF)",
         raw_data_title:"Data profile", infographic_title:"Mobility patterns",
         idp_title:"Protection and forced displacement", idp_desc:"Internally displaced people remain in their own country. Refugees are counted in their country of asylum.",
         idp_conflict:"People internally displaced by conflict", idp_disaster:"People internally displaced by disasters",
@@ -3667,7 +3668,7 @@ const t = {
           { text: "Achiume, E. T. (2019). Migration as Decolonization. Stanford Law Review.", url: "https://ssrn.com/abstract=3330353" },
           { text: "Bakewell, O. (2008). 'Keeping Them in Their Place'. Third World Quarterly.", url: "https://doi.org/10.1080/01436590802386492" },
           { text: "IDMC. Global Report on Internal Displacement (GRID).", url: "https://www.internal-displacement.org/global-report/" },
-          { text: "AfDB & AUC. Africa Visa Openness Report (2024).", url: "https://www.visaopenness.org/" },
+          { text: "AfDB & AUC. Africa Visa Openness Report (2026).", url: "https://www.visaopenness.org/fileadmin/uploads/afdb/Documents/2026AVOI-final_R16dec26.pdf" },
         ]
       },
       global_stats: {
@@ -3971,7 +3972,7 @@ const visaOpenToAllAfrica = {
 
 const visaOpenTiers = {
   full: {
-    label: { fr: "Ouvert à toute l’Afrique", en: "Open to all of Africa" },
+    label:{fr:"Exemption de visa · AVOI 2026",en:"Visa-free entry · AVOI 2026"},
     style: "bg-emerald-50 text-emerald-800 border-emerald-300",
     dot: "text-emerald-500 fill-emerald-400",
   },
@@ -4064,7 +4065,7 @@ const mapIndicators = [
   {
     key: 'avoi', label: { fr: "Ouverture des visas (AVOI)", en: "Visa openness (AVOI)" },
     unit: '/100', get: c => toNumber(c.avoi),
-    hint: { fr: "Indice d’ouverture des visas aux ressortissants africains (BAD/CUA, 2024).", en: "Visa openness index toward African nationals (AfDB/AUC, 2024)." },
+    hint: { fr: "Indice d’ouverture des visas aux ressortissants africains (BAD/CUA, 2026).", en: "Visa openness index toward African nationals (AfDB/AUC, 2026)." },
     plain: { fr: "Une teinte plus foncée indique un indice d’ouverture plus élevé pour les ressortissants africains.", en: "Darker shades indicate greater visa openness for African nationals.", ar: "يشير اللون الأغمق إلى ارتفاع مؤشر الانفتاح على مواطني الدول الأفريقية." },
     term: 'avoi'
   },
@@ -4329,7 +4330,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         rang: rangDe(id), surTotal: rangs?.total },
       { l: L('Migrants internationaux', 'International migrants'), v: formatNumber(c.stock, lang),
         brut: parseFloat(String(c.stock).replace(/[^0-9.]/g, '')) },
-      { l: L('Ouverture des visas', 'Visa openness'), v: c.avoi == null ? '—' : `${c.avoi}/100`, brut: c.avoi },
+      { l: L('Ouverture des visas', 'Visa openness'), v: c.avoi == null ? '—' : `${formatNumber(c.avoi,lang)}/100`, brut: c.avoi },
       { l: L('Femmes parmi les migrants','Women among migrants'), v: pourCent(c.female,lang), brut:toNumber(c.female) },
     ].filter((_,i)=>!i || ['','stock','avoi','female'][i]!==indicator.key);
   };
@@ -5834,8 +5835,8 @@ Object.entries(countryData).forEach(([regionKey, countries]) => {
 });
 
 const continentalAvoiAvg = (() => {
-  const scores = Object.values(countryData).flat().map(c => c.avoi).filter(v => v !== null && v !== undefined);
-  return scores.length ? Math.round(scores.reduce((s, v) => s + v, 0) / scores.length) : null;
+  const scores = Object.values(visa2026).map(v=>v.score*100);
+  return Number((scores.reduce((s,v)=>s+v,0)/scores.length).toFixed(1));
 })();
 
 // Les séries continentales, calculées une fois : le rang d’un pays se lit contre
@@ -6166,7 +6167,7 @@ function CountryDistribution({ ids, score, active, choose, name, format, lang, v
         <button type="button" aria-label={L('Pays suivant','Next country',{ar:'الدولة التالية'})}
           disabled={at >= n-1} onClick={() => choose(sorted[at+1])}><ChevronRight size={18} aria-hidden="true" /></button>
       </div>
-      <span>{visa ? L('Indice d’ouverture des visas','Visa openness index',{ar:'مؤشر الانفتاح في منح التأشيرات'}) : L('Part des migrants','Migrant share',{ar:'نسبة المهاجرين'})} · 2024</span>
+      <span>{visa ? L('Indice d’ouverture des visas','Visa openness index',{ar:'مؤشر الانفتاح في منح التأشيرات'}) : L('Part des migrants','Migrant share',{ar:'نسبة المهاجرين'})} · {visa ? 2026 : 2024}</span>
     </div>
   </div>;
 }
@@ -6197,7 +6198,7 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
           <button type="button" aria-pressed={!visa} onClick={() => setLayer('accueil')}>{L('Population','Population',{ar:'السكان'})}</button>
           <button type="button" aria-pressed={visa} onClick={() => setLayer('ouvre')}>{L('Visas','Visas',{ar:'التأشيرات'})}</button>
         </div>
-        <span>{title} · 2024</span>
+        <span>{title} · {visa ? 2026 : 2024}</span>
       </figcaption>
       <div className="orbit-stage">
         <div className="orbit-frame" aria-hidden="true"><i /></div>
@@ -6225,7 +6226,7 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
         <bdi dir="ltr" aria-live="polite">{!Number.isFinite(score(active)) ? '—' : visa ? formatNumber(score(active), lang) + ' / 100' : pourCent(score(active), lang)}</bdi>
       </div>
       <div className="visa-credit">
-        <small>{visa ? L('BAD et CUA (2024) · AVOI', 'AfDB and AUC (2024) · AVOI', {ar:'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي (2024)'}) : 'UN DESA (2024)'}</small>
+        <small>{visa ? L('BAD et CUA (2026) · AVOI', 'AfDB and AUC (2026) · AVOI', {ar:'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي (2026)'}) : 'UN DESA (2024)'}</small>
         <button type="button" onClick={() => openCountry(selected,layer)}>{L('Fiche pays','Country profile',{ar:'بطاقة البلد'})}</button>
         <button type="button" onClick={() => allerAtlas(layer)}>{L('Atlas','Atlas',{ar:'الأطلس'})}</button>
       </div>
@@ -7618,10 +7619,10 @@ const TabForced = ({ text, lang, children }) => {
       deplaces_conflit: Number(c.idp_conflict) || 0,
       deplaces_catastrophes: Number(c.idp_disaster) || 0,
       refugies_accueillis: c.refugees_hosted === null || c.refugees_hosted === undefined ? '' : Number(c.refugees_hosted),
-      hcr_refugies_2024: Number(unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.refugees || 0),
-      hcr_demandeurs_asile_2024: Number(unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.asylum || 0),
-      hcr_apatrides_2024: Number(unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.stateless || 0),
-      hcr_deplaces_internes_2024: Number(unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.idps || 0),
+      hcr_refugies_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.refugees ?? '',
+      hcr_demandeurs_asile_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.asylum ?? '',
+      hcr_apatrides_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.stateless ?? '',
+      hcr_deplaces_internes_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.idps ?? '',
       convention_oua_1969: c.au_treaties?.refugees_1969 ? 1 : 0,
       convention_kampala_2009: c.au_treaties?.kampala ? 1 : 0,
     }))));
@@ -7666,6 +7667,11 @@ const TabForced = ({ text, lang, children }) => {
 
       <BarreSection lang={lang} />
       {children}
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Déplacement forcé dans le monde","en":"Forced displacement worldwide"},lang)}</h2>
+        <Prose lang={lang}>{tr({"fr":"Fin juin 2026, le HCR estimait à 118,2 millions le nombre de personnes déplacées de force dans le monde. Cet ensemble inclut les déplacés internes. Les tableaux par pays ci-dessous décrivent notamment les réfugiés accueillis en 2024 et permettent une comparaison avec 2014.","en":"UNHCR estimated that 118.2 million people worldwide were forcibly displaced at the end of June 2026. This includes internally displaced people. The country tables below include refugees hosted in 2024 and provide a comparison with 2014."},lang)}</Prose>
+        <Sources lang={lang} items={[{"label":"UNHCR — Mid-Year Trends 2026","url":"https://www.unhcr.org/media/mid-year-trends-2026"},{"label":"UNHCR — Global Trends 2025","url":"https://www.unhcr.org/media/global-trends-report-2025"}]} />
+      </section>
 
       <div className="flex justify-end print:hidden">
         <CsvButton onClick={exportCSV} label={L('Mobilités contraintes (CSV)', 'Forced mobility (CSV)')} />
@@ -8621,6 +8627,11 @@ const TabCorridors = ({ text, lang, children }) => {
                    label={L('Corridors documentés (CSV)', 'Documented corridors (CSV)', { ar: 'الممرات الموثقة (CSV)' })} />
       </BarreSection>
       {children}
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h2>
+        <Prose lang={lang}>{tr({"fr":"En 2025, les pays de l’UE ont délivré 3,9 millions de premiers titres de séjour à des ressortissants de pays tiers, dont 202 100 à des ressortissants marocains. Eurostat recense séparément 669 710 premières demandes d’asile, toutes nationalités confondues. Ces séries décrivent des démarches administratives différentes et ne s’additionnent pas.","en":"In 2025, EU countries issued 3.9 million first residence permits to non-EU citizens, including 202,100 to Moroccan citizens. Eurostat separately recorded 669,710 first-time asylum applications across all nationalities. These are different administrative series and cannot be added together."},lang)}</Prose>
+        <Sources lang={lang} items={[{"label":"Eurostat — First residence permits in the EU, 2025","url":"https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260911-2"},{"label":"Eurostat — Asylum and temporary protection trends, 2014–2025","url":"https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260619-1"}]} />
+      </section>
 
       <Reperes
         lang={lang}
@@ -8930,7 +8941,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
   const recsList = [
     {
       id: 'cedeao',
-      avoi: 0.629,
+      avoi: 0.681,
       founded: 1975,
       hq: { fr: 'Abuja, Nigeria', en: 'Abuja, Nigeria' },
       name: { fr: 'CEDEAO / ECOWAS (Afrique de l’Ouest)', en: 'ECOWAS (West Africa)' },
@@ -8944,18 +8955,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "1979 Protocol and 2014 Additional Acts (removal of the 90-day limit). Consultative process: MIDWA (Migration Dialogue for West Africa)."
       },
       dynamics: {
-        fr: "La région affiche l’indice AVOI le plus élevé des huit CER (0,629 en 2024, moyenne publiée des huit CER : 0,501), portée par le Protocole de 1979. Le retrait effectif du Mali, du Burkina Faso et du Niger, le 29 janvier 2025, ramène la Communauté à douze membres. La CEDEAO a pourtant demandé aux États restants de continuer à reconnaître les passeports et cartes d’identité des trois pays, et de laisser circuler leurs ressortissants sans visa. La sortie politique se trouve ainsi découplée du régime de mobilité.",
-        en: "The region shows the highest AVOI index of the eight RECs (0.629 in 2024, published average of the eight RECs: 0.501), driven by the 1979 Protocol. The effective withdrawal of Mali, Burkina Faso and Niger on 29 January 2025 brings the Community down to twelve members. ECOWAS nonetheless asked its remaining states to keep recognising the three countries' passports and ID cards, and to maintain visa-free movement for their nationals. The political exit is thereby decoupled from the mobility regime."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,681 (rang 1 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.681 (rank 1 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "CEDEAO — Retrait du Burkina Faso, du Mali et du Niger (2025)", url: "https://www.ecowas.int/burkina-faso-mali-and-nigers-withdrawal-from-ecowas-is-now-a-reality/" },
-        { label: "BAD / CUA — Africa Visa Openness Index", url: "https://www.visaopenness.org/" },
+
         { label: "Union africaine — Fiche CER : CEDEAO", url: "https://au.int/en/recs/ecowas" },
       ]
     },
     {
       id: 'cae',
-      avoi: 0.504,
+      avoi: 0.541,
       founded: 2000,
       hq: { fr: 'Arusha, Tanzanie', en: 'Arusha, Tanzania' },
       name: { fr: 'CAE / EAC (Communauté d’Afrique de l’Est)', en: 'EAC (East African Community)' },
@@ -8969,18 +8981,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "Common Market Protocol (2010), labor migration policy (2025-2030), and strong customs proceduralization via One-Stop Border Posts (OSBP)."
       },
       dynamics: {
-        fr: "Un score AVOI de 0,504 en 2024 (au-dessus de la moyenne publiée des huit CER, 0,501), porté par le Rwanda et le Kenya. La Communauté est passée de six à huit partenaires en moins de deux ans : la RDC le 11 juillet 2022, puis la Somalie, membre de plein droit le 4 mars 2024. Cet élargissement rapide étend le marché commun à des espaces sécuritairement complexes, dont les feuilles de route d’intégration restent en négociation.",
-        en: "An AVOI score of 0.504 in 2024 (above the 0.501 published average of the eight RECs), driven by Rwanda and Kenya. The Community moved from six to eight partner states in under two years: the DRC on 11 July 2022, then Somalia as a full member on 4 March 2024. This rapid enlargement extends the common market into security-complex areas, and the integration roadmaps are still under negotiation."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,541 (rang 2 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.541 (rank 2 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "CAE — Vue d’ensemble et États partenaires", url: "https://www.eac.int/overview-of-eac" },
         { label: "CAE — Adhésion de la Somalie comme 8e État partenaire", url: "https://www.eac.int/press-releases/3049-somalia-finally-joins-eac-as-the-bloc-s-8th-partner-state" },
-        { label: "BAD / CUA — Africa Visa Openness Index", url: "https://www.visaopenness.org/" },
+
       ]
     },
     {
       id: 'sadc',
-      avoi: 0.547,
+      avoi: 0.496,
       founded: 1992,
       hq: { fr: 'Gaborone, Botswana', en: 'Gaborone, Botswana' },
       name: { fr: 'SADC (Communauté de Développement de l’Afrique australe)', en: 'SADC (Southern African Development Community)' },
@@ -8994,18 +9007,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "2005 Protocol, Labour migration plan (2020-2025). Consultative process: MIDSA (Migration Dialogue for Southern Africa)."
       },
       dynamics: {
-        fr: "Deuxième CER la plus ouverte du continent, avec un score AVOI de 0,547 en 2024 et en progression continue. L’Angola y contribue fortement : le pays a près de doublé le nombre de nationalités bénéficiant d’un accès sans visa fin 2023. L’espace reste néanmoins polarisé par Pretoria (réforme BMA et White Paper de 2024) ; l’innovation passe aussi par des accords bilatéraux (ex : carte d’identité commune Botswana-Namibie).",
-        en: "The second-most open REC on the continent, with an AVOI score of 0.547 in 2024 and a continuing upward trend. Angola contributes strongly: it nearly doubled the number of nationalities granted visa-free access in late 2023. The space remains polarized by Pretoria (BMA reform and 2024 White Paper); innovation also comes through bilateral agreements (e.g. the joint Botswana-Namibia ID card)."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,496 (rang 3 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.496 (rank 3 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "SADC — États membres", url: "https://www.sadc.int/member-states" },
         { label: "SADC — Histoire et Traité", url: "https://www.sadc.int/pages/history-and-treaty" },
-        { label: "BAD / CUA — Africa Visa Openness Index", url: "https://www.visaopenness.org/" },
+
       ]
     },
     {
       id: 'comesa',
-      avoi: 0.463,
+      avoi: 0.474,
       founded: 1994,
       hq: { fr: 'Lusaka, Zambie', en: 'Lusaka, Zambia' },
       name: { fr: 'COMESA (Marché Commun de l’Afrique Orientale et Australe)', en: 'COMESA (Common Market for Eastern and Southern Africa)' },
@@ -9019,18 +9033,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "1984 and 1998 Protocols, unevenly applied. Consultative process: MIDCOM, which produces most of the bloc’s technical capacity-building tools."
       },
       dynamics: {
-        fr: "Score AVOI de 0,463 en 2024, légèrement au-dessous de la moyenne publiée des huit CER (0,501). L’obligation juridique de libre circulation pure y est supplantée par une rationalisation pragmatique liée à la facilitation commerciale et à la complémentarité avec la ZLECAf.",
-        en: "AVOI score of 0.463 in 2024, slightly below the published average of the eight RECs (0.501). The pure legal obligation of free movement is supplanted by pragmatic rationalization linked to trade facilitation and complementarity with the AfCFTA."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,474 (rang 5 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.474 (rank 5 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "COMESA — États membres", url: "https://www.comesa.int/comesa-members-states/" },
         { label: "Union africaine — Fiche CER : COMESA", url: "https://au.int/en/recs/comesa" },
-        { label: "BAD / CUA — Africa Visa Openness Index", url: "https://www.visaopenness.org/" },
+
       ]
     },
     {
       id: 'igad',
-      avoi: 0.376,
+      avoi: 0.460,
       founded: 1996,
       hq: { fr: 'Djibouti, Djibouti', en: 'Djibouti City, Djibouti' },
       name: { fr: 'IGAD (Autorité intergouvernementale pour le développement)', en: 'IGAD (Intergovernmental Authority on Development)' },
@@ -9044,10 +9059,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "Two pioneering protocols in 2020: Free movement of persons AND Cross-border pastoral transhumance. Consultative process: MIDIGAD."
       },
       dynamics: {
-        fr: "Un score AVOI de 0,376 en 2024, nettement sous la moyenne publiée des huit CER, 0,501, et parmi les plus bas du continent. L’homogénéisation de l’ouverture reste suspendue à l’instabilité géopolitique chronique de la sous-région, guerre au Soudan comprise. L’Érythrée a notifié son retrait formel en décembre 2025, deux ans seulement après son retour dans l’organisation en juin 2023. L’Autorité revient ainsi à sept membres, ce qui dit la fragilité du multilatéralisme régional dans la Corne.",
-        en: "An AVOI score of 0.376 in 2024, well below the published average of the eight RECs (0.501) and among the lowest on the continent: homogenizing openness remains suspended on the chronic geopolitical instability of the sub-region (war in Sudan). Eritrea’s formal withdrawal, notified in December 2025 — barely two years after it rejoined in June 2023 — brings the Authority down to seven members and illustrates the fragility of regional multilateralism in the Horn."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,460 (rang 6 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.460 (rank 6 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "IGAD — Communiqué sur le retrait de l’Érythrée (2025)", url: "https://igad.int/igad-regrets-eritreas-decision-to-withdraw-from-the-organisation/" },
         { label: "IGAD — Présentation et structure", url: "https://igad.int/about/" },
         { label: "Union africaine — Fiche CER : IGAD", url: "https://au.int/en/recs/igad" },
@@ -9055,7 +9071,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
     },
     {
       id: 'ceeac',
-      avoi: 0.320,
+      avoi: 0.265,
       founded: 1983,
       hq: { fr: 'Libreville, Gabon', en: 'Libreville, Gabon' },
       name: { fr: 'CEEAC & CEMAC (Afrique centrale)', en: 'ECCAS & CEMAC (Central Africa)' },
@@ -9069,18 +9085,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "Revised ECCAS Treaty (2019). CEMAC Additional Acts (2013, 2017) establishing visa abolition for 90 days and the community biometric passport."
       },
       dynamics: {
-        fr: "Score AVOI le plus bas du continent avec l’UMA (0,320 en 2024, moyenne publiée des huit CER : 0,501), même si la CEEAC affiche la plus forte progression annuelle de tous les CER cette année-là.\n\nLe défi reste la conversion de l’acquis CEMAC vers les piliers de résidence, et son extension au périmètre CEEAC face à des États très sourcilleux sur leur souveraineté sécuritaire (Gabon, Guinée Équatoriale).\n\nLe retrait du Rwanda, annoncé en juin 2025 à la suite d’un différend sur la présidence tournante au sommet de Malabo, ajoute une fracture institutionnelle à une intégration déjà contrainte.",
-        en: "The lowest AVOI score on the continent alongside the AMU (0.320 in 2024, published average of the eight RECs: 0.501), even though ECCAS recorded the largest year-on-year increase of any REC that year.\n\nThe challenge remains converting the CEMAC acquis towards residence pillars, and its extension to the ECCAS perimeter facing States highly sensitive about their security sovereignty (Gabon, Equatorial Guinea).\n\nRwanda’s announced withdrawal in June 2025 — following a dispute over the rotating chairmanship at the Malabo summit — adds an institutional fracture to an already constrained integration."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,265 (rang 7 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.265 (rank 7 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "CEEAC — Présentation de la Communauté", url: "https://www.ceeac-eccas.org/2023/05/28/eccas-in-brief/" },
         { label: "Union africaine — Fiche CER : CEEAC", url: "https://au.int/en/recs/eccas" },
-        { label: "BAD / CUA — Africa Visa Openness Index", url: "https://www.visaopenness.org/" },
+
       ]
     },
     {
       id: 'uma',
-      avoi: 0.306,
+      avoi: 0.181,
       founded: 1989,
       hq: { fr: 'Rabat, Maroc (Secrétariat)', en: 'Rabat, Morocco (Secretariat)' },
       name: { fr: 'UMA (Union du Maghreb arabe)', en: 'AMU (Arab Maghreb Union)' },
@@ -9094,18 +9111,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "Marrakech Treaty (1989) as a pure normative horizon."
       },
       dynamics: {
-        fr: "Le bloc affiche la moyenne d’ouverture la plus basse du continent (0,306 en 2024, moyenne publiée des huit CER : 0,501). L’Algérie a notamment imposé des visas aux ressortissants marocains fin 2024, illustrant le recul de l’intégration sous-régionale. Le Secrétariat permanent siège à Rabat depuis 1992, mais aucun sommet des chefs d’État ne s’est tenu depuis des décennies : l’UMA subsiste comme coquille juridique plus que comme institution opérante.",
-        en: "The bloc shows the lowest openness average on the continent (0.306 in 2024, published average of the eight RECs: 0.501). Algeria notably imposed visas on Moroccan nationals in late 2024, illustrating the regression of sub-regional integration. The permanent Secretariat has been based in Rabat since 1992, but no Heads of State summit has been held for decades: the AMU survives as a legal shell rather than an operating institution."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,181 (rang 8 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.181 (rank 8 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "UMA — Historique et institutions", url: "https://maghrebarabe.org/en/historical/" },
         { label: "Union africaine — Fiche CER : UMA", url: "https://au.int/en/recs/uma" },
-        { label: "BAD / CUA — Africa Visa Openness Index", url: "https://www.visaopenness.org/" },
+
       ]
     },
     {
       id: 'censad',
-      avoi: 0.519,
+      avoi: 0.479,
       founded: 1998,
       hq: { fr: 'Tripoli, Libye', en: 'Tripoli, Libya' },
       name: { fr: 'CEN-SAD (Communauté des États sahélo-sahariens)', en: 'CEN-SAD (Community of Sahel-Saharan States)' },
@@ -9119,10 +9137,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         en: "1998 Treaty (revised 2013). Free movement of persons is listed among the founding objectives, without a dedicated protocol equivalent to those of ECOWAS or IGAD."
       },
       dynamics: {
-        fr: "Score AVOI de 0,519 en 2024, au-dessus de la moyenne publiée des huit CER (0,501), mais en léger recul par rapport à 2023 où elle occupait la deuxième place ex æquo avec la SADC. Le chevauchement géographique avec la CEDEAO explique une part de cette ouverture. Plusieurs membres de la CEN-SAD ont assoupli leur circulation régionale sous l’effet d’engagements pris ailleurs, plus que par une dynamique propre.\n\nLa Communauté était institutionnellement en sommeil depuis le conflit libyen de 2011, son secrétariat replié à N’Djamena. Elle a rouvert son siège de Tripoli en avril 2026, devant onze ministres des Affaires étrangères des États membres. Les effets opérationnels de cette réactivation restent à observer.",
-        en: "AVOI score of 0.519 in 2024, above the published average of the eight RECs (0.501), though slightly down from 2023 when it held joint second place with SADC. The significant geographic overlap with ECOWAS explains part of this openness: several CEN-SAD members eased regional movement due to commitments made elsewhere, more than through a dynamic specific to CEN-SAD itself.\n\nThe Community lay institutionally dormant after the 2011 Libyan conflict, its secretariat having relocated to N’Djamena. It reopened its Tripoli headquarters in April 2026, in the presence of eleven member-state foreign ministers. The operational effects of that reactivation remain to be seen."
+        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,479 (rang 4 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
+        en:"In the 2026 edition, the community averages 0.479 (rank 4 of 8). Entry requirements can differ across member states."
       },
       sources: [
+        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         { label: "CEN-SAD — États membres et Secrétariat exécutif", url: "https://censad.int/en/who-are-we/member-states/" },
         { label: "Union africaine — Fiche CER : CEN-SAD", url: "https://au.int/en/recs/censad" },
         { label: "Xinhua — Réouverture du siège de la CEN-SAD à Tripoli (2026)", url: "https://english.news.cn/20260412/160868c2d62b40ff917e3c2b511748a0/c.html" },
@@ -9853,6 +9872,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         <CsvButton onClick={exportRecsCSV} label={tr({ fr: "CER (CSV)", en: "RECs (CSV)" }, lang)} />
         <CsvButton onClick={exportLegalMatrixCSV} label={tr({ fr: "Matrice juridique (CSV)", en: "Legal matrix (CSV)" }, lang)} />
       </BarreSection>
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Visas en Afrique · édition 2026","en":"Visa openness in Africa · 2026"},lang)}</h2>
+        <Prose lang={lang}>{tr({"fr":"En 2026, 30,5 % des combinaisons entre nationalité et destination africaines permettent un voyage sans visa, contre 28,2 % en 2025. Le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités. Chaque combinaison compte une fois, quel que soit le nombre de voyageurs.","en":"In 2026, 30.5% of African nationality–destination pairs allowed visa-free travel, up from 28.2% in 2025. Benin, The Gambia, Rwanda and Togo granted visa-free entry to all 53 other nationalities. Each pair counts once regardless of how many people travel."},lang)}</Prose>
+        <Sources lang={lang} items={[{"label":"AfDB & AUC — Africa Visa Openness Report 2026","url":"https://www.visaopenness.org/fileadmin/uploads/afdb/Documents/2026AVOI-final_R16dec26.pdf"}]} />
+      </section>
 
       <Reperes
         lang={lang}
@@ -10573,9 +10597,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
 
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
               <h3 className="text-sm font-bold text-slate-800 mb-1">
-                {tr({ fr: "Classement de l’ouverture visa (indice AVOI, 2024)", en: "Visa openness ranking (AVOI index, 2024)" }, lang)}
+                {tr({ fr: "Classement de l’ouverture visa (indice AVOI, 2026)", en: "Visa openness ranking (AVOI index, 2026)" }, lang)}
               </h3>
-              <Prose className="text-xs text-slate-500 mb-5" lang={lang}>{tr({ fr: "Score par CER, tel que publié par la BAD et la Commission de l’UA. Le score d’une CER mesure l’ouverture de ses membres entre eux : il ne s’obtient donc pas en moyennant les scores AVOI de ses pays, que la plateforme affiche par ailleurs. La moyenne de tous les pays, elle, s’établit à 0,479 en 2024, en recul sur les 0,485 de l’année précédente : l’ouverture mesurée du continent a légèrement reculé.\n\nUne réserve sur la moyenne des CER. Le rapport avance 0,501 ; la moyenne arithmétique des huit scores qu’il publie, et que reprend le graphique ci-dessous, vaut 0,458. L’écart tient vraisemblablement à ce que la moyenne publiée est pondérée par les pays membres et non calculée sur les huit scores — le rapport ne le dit pas explicitement. La plateforme trace donc le chiffre publié, qui est la référence sourcée, et énonce l’écart au lieu de le corriger d’elle-même.", en: "REC score, as published by the AfDB and the AU Commission. A REC score measures how open its members are to one another: it is therefore not obtained by averaging the AVOI scores of its countries, which the platform shows elsewhere. The all-country average, for its part, stands at 0.479 in 2024, down from 0.485 the year before: measured openness across the continent has slipped.\n\nA caveat on the REC average. The report gives 0.501; the arithmetic mean of the eight scores it publishes, and which the chart below reproduces, is 0.458. The gap most likely arises because the published average is weighted by member countries rather than computed across the eight scores — the report does not say so explicitly. The platform therefore draws the published figure, which is the sourced reference, and states the gap instead of correcting it on its own authority." }, lang)}</Prose>
+              <Prose className="text-xs text-slate-500 mb-5" lang={lang}>{tr({fr:"Pour chaque communauté, la BAD et la CUA calculent la moyenne des scores de ses membres envers l’ensemble des autres pays africains. La réciprocité au sein de la communauté est un indicateur distinct.",en:"For each community, the AfDB and AUC average its members’ scores towards all other African countries. Reciprocity within the community is a separate measure."},lang)}</Prose>
               {/* UN TRAIT SANS LÉGENDE, POSÉ OÙ LES BARRES NE LE METTENT PAS.
                   Ce repère était écrit en dur à 50,1 % — la moyenne publiée des huit CER
                   telle que la publient la BAD et la Commission de l’UA. Or les
@@ -10850,7 +10874,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                       </span>
                     ))}
                   </div>
-                  <Prose className="note-source" lang={lang}>{tr({ fr: "Sources : annonces officielles nationales et Africa Visa Openness Index (BAD/CUA, 2024). Même symbolique que dans l’Explorateur.", en: "Sources: official national announcements and the Africa Visa Openness Index (AfDB/AUC, 2024). Same symbols as in the Explorer." }, lang)}</Prose>
+                  <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026, Annex 2',url:visaSource}]} />
                 </div>
               </div>
             )}
@@ -11552,6 +11576,11 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
       />
 
       <BarreSection lang={lang} />
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Comment lire le rapport 2026 de l’OIM ?","en":"Reading the World Migration Report 2026"},lang)}</h2>
+        <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
+        <Sources lang={lang} items={[{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
+      </section>
 
       {/* Le b.a.-ba, avant les chiffres. Cette section s’ouvrait sur « 47 Etats
           sur 54 ont recense » : un lecteur qui ignore ce que compte un
@@ -13602,7 +13631,7 @@ export default function App() {
         ['Refugees hosted',display.refugees_hosted,2024,'UNHCR'],
         ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026'],
         ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026'],
-        ['Visa openness (/100)',display.avoi,2024,'AfDB, AUC'],
+        ['Visa openness (/100)',display.avoi,2026,'AfDB / AUC, AVOI 2026, Annex 2'],
         ...Object.entries(display.au_treaties || {}).map(([k,v]) => ['Treaty: '+k,v,null,'AU status lists · snapshot, not year of ratification']),
       ] : []),
 
@@ -13619,7 +13648,7 @@ export default function App() {
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
       idp_reference_year:2025, refugees_reference_year:2024,
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
-      avoi_0_100:c.avoi, avoi_year:2024,
+      avoi_0_100:c.avoi, avoi_year:2026, avoi_2024_rounded:c.avoi_2024, visa_free:visa2026[c.iso2].free, visa_on_arrival:visa2026[c.iso2].arrival, visa_prior:visa2026[c.iso2].before,
       recs: (countryRecAffiliations[c.iso2] || []).join(' | '),
       visa_open_to_all_africa: visaOpenToAllAfrica[c.iso2]?.tier || '',
       ilo_conventions_total: c.normlex?.total,
@@ -14303,7 +14332,13 @@ export default function App() {
                         </span>
                       )}
                     </p>
-                  <Sources lang={lang} items={[tr({fr:'BAD et CUA (2024) · Africa Visa Openness Report',en:'AfDB and AUC (2024) · Africa Visa Openness Report'},lang)]} />
+                  <p className="fiche-note">{tr({fr:'Sur 53 nationalités africaines',en:'Of 53 African nationalities',ar:'من بين 53 جنسية أفريقية'},lang)} · {[
+                    ['free',{fr:'sans visa',en:'visa-free',ar:'دون تأشيرة'}],
+                    ['arrival',{fr:'visa à l’arrivée',en:'visa on arrival',ar:'تأشيرة عند الوصول'}],
+                    ['before',{fr:'formalité préalable',en:'prior clearance',ar:'إجراء مسبق'}]
+                  ].map(([key,label])=>tr(label,lang)+' '+formatNumber(visa2026[display.iso2][key],lang)).join(' · ')}</p>
+                  {display.iso2==='sc' && <p className="fiche-note">{tr({fr:"Les Seychelles exigent une autorisation électronique. L’indice la classe parmi les formalités préalables. Le score nul ne signifie pas que l’entrée est interdite.",en:"The index treats Seychelles’ electronic travel authorisation as prior clearance. A zero score does not mean an entry ban."},lang)}</p>}
+                  <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026, Annex 2, p. 53',url:visaSource}]} />
                   </div>
                 )}
 

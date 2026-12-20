@@ -17,7 +17,7 @@ node --input-type=module -e "import {countryData} from './src/data/countries.js'
 
 54 États, regroupés en cinq régions. **Le découpage est celui de l'Union
 africaine**, pas la nomenclature M49 des Nations unies. La Mauritanie est donc au
-Nord ; le Burundi et le Rwanda au Centre ; le Malawi, le Mozambique, la Zambie et
+Nord ; le Burundi au Centre, le Rwanda à l’Est, l’Angola, le Malawi, le Mozambique, la Zambie et
 le Zimbabwe au Sud.
 
 | Champ | Contenu | Source | Réserve |
@@ -28,15 +28,14 @@ le Zimbabwe au Sud.
 | `stock` | personnes nées à l'étranger résidant dans le pays | UN DESA, *International Migrant Stock* 2024 | une photo, pas un flux |
 | `female` | part des femmes parmi ces personnes, en % | UN DESA 2024 | |
 | `evolution` | part des migrants dans la population nationale, en % | UN DESA 2024 | |
-| `retention` | part des partants restés en Afrique, en % | UA / OIT / OIM / CEA (2021) | agrégat régional appliqué au pays |
-| `avoi` | ouverture des visas, note sur 100 | BAD & CUA, *Africa Visa Openness Report* 2024 | indice composite |
+| `avoi` | ouverture des visas, note sur 100 | BAD & CUA, *Africa Visa Openness Report* 2026 | `visa2026.js`, annexe 2, score × 100. `avoi_2024` conserve la valeur historique arrondie. |
 | `remittances` | transferts de la diaspora, en % du PIB | Banque mondiale, *Remittances Data* 2024 | |
-| `idp_conflict` | déplacés internes par conflit | IDMC, *GRID* 2025 | ne franchissent aucune frontière |
-| `idp_disaster` | déplacés internes par catastrophe | IDMC, *GRID* 2025 | |
+| `idp_conflict` | déplacés internes par conflit | IDMC, *GRID* 2026, fin 2025 | ne franchissent aucune frontière |
+| `idp_disaster` | déplacés internes par catastrophe | IDMC, *GRID* 2026, fin 2025 | |
 | `refugees_hosted` | réfugiés accueillis | HCR, *Refugee Data Finder* 2024 | |
 | `normlex` | conventions OIT ratifiées, par catégorie | OIT, base NORMLEX | `total` inclut les conventions techniques |
 | `au_treaties` | six instruments de l'UA, ratifié ou non | listes officielles de statut de l'UA | base du score d'ancrage |
-| `history` | série `{ year, value }` | UN DESA | valeurs en % de la population |
+| `history` | série `{ year, value }` | UN DESA | effectifs |
 
 **Score d'ancrage.** Il n'est pas stocké : il se calcule en comptant les six
 booléens de `au_treaties`. C'est une mesure construite pour cette plateforme, pas
@@ -46,7 +45,7 @@ un indicateur publié ailleurs.
 
 ## `glossary.js` — le lexique
 
-7 catégories, 79 termes. **Règle de définition : l'instrument africain fait
+7 catégories, 82 termes. **Règle de définition : l'instrument africain fait
 référence** pour les notions juridiques — Convention de l'OUA de 1969 pour le
 réfugié, Convention de Kampala de 2009 pour le déplacé interne. La définition
 opératoire d'UN DESA n'intervient que pour les agrégats statistiques.
@@ -57,7 +56,7 @@ Chaque terme porte `term`, `en_term`, `fr`, `en` et une `source`.
 
 ## `library.js` — la bibliothèque
 
-4 sections, 64 sources, chacune avec son lien d'origine.
+4 sections, 76 sources, chacune avec son lien d'origine.
 **Toute source citée ailleurs sur la plateforme doit y figurer.**
 
 ---
@@ -84,7 +83,7 @@ privé — et **le défaut ne se voit qu'à l'exécution, jamais au build**.
 | `../censusData.js` | recensements 1970-2030, 54 pays | compilation de l'auteur d'après UNSD et UN DESA, statuts vérifiés en août 2026 sur les instituts nationaux |
 | `../unhcrData.js` | réfugiés, demandeurs, déplacés, apatrides — 52 pays, 2014 et 2024 | HCR, *Refugee Data Finder* |
 | `../iiagData.js` | rang de gouvernance 2023, 54 pays | Mo Ibrahim Foundation, IIAG |
-| `../narrativesData.js` | 75 affirmations évaluées | rédigées par l'auteur, sources vérifiées une par une |
+| `../narrativesData.js` | 79 affirmations évaluées | synthèses éditoriales avec références et limites |
 | `../africaMapPaths.js` | tracés SVG des 54 pays | — |
 
 ---

@@ -22,8 +22,8 @@ export const methodConventions = [
     label: { fr: "Échelles de l’indice AVOI", en: "AVOI index scales" },
     value: { fr: "0-100 / 0-1", en: "0-100 / 0-1" },
     detail: {
-      fr: "Les scores nationaux de l’édition 2024 sont multipliés par 100 et arrondis à l’entier. Les scores des communautés régionales restent sur l’échelle de 0 à 1. L’indice porte sur les formalités de visa entre pays africains.",
-      en: "National 2024 scores are multiplied by 100 and rounded to whole numbers. Regional community scores retain the 0–1 scale. The index measures visa requirements between African countries."
+      fr: "Les scores nationaux de 2026 sont multipliés par 100 et affichés avec une décimale au plus. Les scores des communautés régionales restent sur l’échelle de 0 à 1. L’indice porte sur les formalités de visa entre pays africains.",
+      en: "National 2026 scores are multiplied by 100 and shown with up to one decimal place. Regional community scores retain the 0–1 scale. The index measures visa requirements between African countries."
     }
   },
   {
