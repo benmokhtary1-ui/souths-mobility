@@ -1,3 +1,4 @@
+import {SectionMark, followLight, resetLight, useMapCamera, DeckControls, CompareBars} from './SceneMotion.jsx';
 import {useAtlasTour, TourControls} from './AtlasTour.jsx';
 import { countryRecAffiliations } from './data/recMembers.js';
 import { stayNotes, makeStayMatrix } from './data/stayNotes.js';
@@ -1243,44 +1244,6 @@ const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) =>
 };
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ---------- LE RANG CONTINENTAL -------------------------------------------
 //
 // La fiche disait tout du pays et rien de sa place. Or c’est la première
@@ -2003,6 +1966,8 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
   const x = useMotionValue(0);
   const [mesure, setMesure] = useState({ pas: 1, carte: 1, centre: 0 });
   const [pos, setPos] = useState(0);
+  const [playing,setPlaying] = useState(false);
+  useEffect(()=>setPlaying(false),[items.length]);
   const reduit = prefersReducedMotion();
   const total = items.length;
 
@@ -2052,7 +2017,7 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
   useEffect(() => {
     const i = items.findIndex((f) => f.id === choisie);
     if (i >= 0 && i !== pos) aller(i);
-    else if (i >= 0) x.set(cible(i));
+    else if (i >= 0 && !x.isAnimating()) x.set(cible(i));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [choisie, mesure, items]);
 
@@ -2069,9 +2034,21 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
   // dériver librement pendant le glissement ; chaque relâchement le ramène sur
   // `cible(j)`, qui vit dans l'intervalle de la liste — il ne s'éloigne donc
   // jamais durablement, et la distance cyclique fait le reste.
-
+  const select = i => { if (total) onChoisir(items[aller(i)].id); };
+  const stop = () => setPlaying(false);
   return (
-    <section className={'carrousel ' + className} aria-roledescription="carousel" aria-label={aria || etiquette}>
+    <section onPointerDownCapture={e=>{ if (!e.target.closest('.deck-play')) stop(); }}
+      onFocusCapture={e=>{ if (!e.target.closest('.deck-play')) stop(); }}
+      onKeyDown={e=>{
+        if (e.key === 'Escape') { stop(); return; }
+        if (!e.target.closest('.feuillet-carte')) return;
+        const to = {ArrowLeft:pos-1,ArrowRight:pos+1,Home:0,End:total-1}[e.key];
+        if (to == null || !total) return;
+        e.preventDefault(); stop();
+        const j=(to+total)%total;
+        fenetreRef.current.querySelectorAll('.feuillet-carte')[j]?.focus({preventScroll:true});
+        select(j);
+      }} className={'carrousel ' + className} aria-roledescription="carousel" aria-label={aria || etiquette}>
       {etiquette && (
         <div className="carrousel-tete">
           <span className="surtitre" style={{ color: 'var(--label)' }}>{etiquette}</span>
@@ -2080,7 +2057,7 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
 
       <div className="carrousel-fenetre" ref={fenetreRef}>
         <motion.div
-          className="carrousel-piste"
+          dir="ltr" className="carrousel-piste"
           style={{ x }}
           drag="x"
           dragElastic={0.14}
@@ -2089,28 +2066,29 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
           whileTap={{ cursor: 'grabbing' }}
         >
           {items.map((o, i) => (
-            <div key={o.id} ref={i === 0 ? carteRef : null} className="feuillet-place">
+            <div dir={lang==='ar'?'rtl':'ltr'} key={o.id} ref={i === 0 ? carteRef : null} className="feuillet-place">
               <Carte
                 objet={o} index={i} x={x} pas={mesure.pas} carte={mesure.carte} centre={mesure.centre} total={total}
                 actif={o.id === choisie} lang={lang} reduit={reduit}
-                onCentrer={(j) => aller(j)}
+                onCentrer={(j) => { if (j!==pos) aller(j); }}
                 onOuvrir={(j) => { aller(j); onChoisir(items[j].id); }}
               />
             </div>
           ))}
         </motion.div>
       </div>
-      <div className="carrousel-commandes carrousel-commandes--pied">
+      <div dir="ltr" className="carrousel-commandes carrousel-commandes--pied">
+        {total>1 && <DeckControls {...{lang,total,pos,select,playing,setPlaying}} stage={fenetreRef}/>} 
         <span className="carrousel-compte tabular-nums" aria-live="polite">
           {Math.min(pos + 1, total)} / {total}
         </span>
         <button type="button" className="rail-fleche"
-                onClick={() => { const j = aller(pos - 1); onChoisir(items[j].id); }}
+                disabled={total<2} onClick={() => { stop(); const j = aller(pos - 1); onChoisir(items[j].id); }}
                 aria-label={L('Carte précédente', 'Previous card', { ar: 'البطاقة السابقة' })}>
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
         </button>
         <button type="button" className="rail-fleche"
-                onClick={() => { const j = aller(pos + 1); onChoisir(items[j].id); }}
+                disabled={total<2} onClick={() => { stop(); const j = aller(pos + 1); onChoisir(items[j].id); }}
                 aria-label={L('Carte suivante', 'Next card', { ar: 'البطاقة التالية' })}>
           <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -2698,7 +2676,7 @@ const poserLesChiffres = (t) => (typeof t === "string"
 function SceneHeading({view,lang}) {
   const intro = sectionIntro(view,lang);
   return <>
-    <span className="hub-kicker">{intro.badge}</span>
+    <span className="hub-kicker"><SectionMark icon={view==='atlas' ? MapIcon : GitMerge}/>{intro.badge}</span>
     <h1 className="font-serif font-bold" style={{color:'var(--reserve)'}}>{intro.title}{' '}<span className="titre-reprise">{intro.highlight}</span></h1>
     <p className="mt-3">{intro.desc}</p>
   </>;
@@ -2716,7 +2694,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
       {/* La marque ouvre la planche a la place du folio, et sur la MEME
           ligne que l’etiquette : le bandeau perd une rangee entiere.
           Elle prend la teinte de la section comme tout le reste. */}
-      <span className="hub-kicker">{badge}</span>
+      <span className="hub-kicker">{!preview && <SectionMark icon={Icon}/>}{badge}</span>
 
       <h1
         className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]"
@@ -2752,7 +2730,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
        bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
        là que la couleur de section doit se voir. */
     className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${preview ? " hub-front" : ""}`}
-  >
+      onPointerMove={preview ? undefined : followLight} onPointerLeave={resetLight}>
     {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
     <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
       {/* Le dégradé vient de la section, plus d’un indigo écrit en dur ici :
@@ -4069,10 +4047,6 @@ const mapIndicators = [
   },
 
 
-
-
-
-
   {
     key: 'avoi', label: { fr: "Ouverture des visas (AVOI)", en: "Visa openness (AVOI)" },
     unit: '/100', get: c => toNumber(c.avoi),
@@ -4190,7 +4164,7 @@ const hauteurDuCadre = (region) => {
 
 const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = false, region = null }) => {
   const categoriel = Array.isArray(indicator.categories);
-
+  const camera = useMapCamera((region && CADRES_REGIONS[region]) ? CADRES_REGIONS[region].join(' ') : AFRICA_VIEWBOX);
   const { buckets, valueOf } = useMemo(() => {
     if (categoriel) return { buckets: [], valueOf: (id) => (countryById[id] ? indicator.get(countryById[id]) : null) };
     return {
@@ -4352,7 +4326,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
     <div className="carte-continent grid lg:grid-cols-[1fr_15rem] gap-4 items-start"
          ref={cadre}
          data-brossage={classeActive !== null ? 'true' : 'false'}>
-      <svg viewBox={(region && CADRES_REGIONS[region]) ? CADRES_REGIONS[region].join(' ') : AFRICA_VIEWBOX}
+      <svg {...camera} data-quantitative={!categoriel}
            className="w-full h-auto block"
            data-cadre={region ? 'region' : 'continent'}
            style={region ? { '--carte-h': `${hauteurDuCadre(region)}px` } : undefined}
@@ -4464,7 +4438,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
       )}
 
       {/* Relevé : ce que la carte sait du pays pointé, sans attendre ni cliquer. */}
-      <aside className="border p-4" style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--paper-raised)' }}
+      <aside data-compare={enDuo} className="border p-4" style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--paper-raised)' }}
              aria-live="polite">
         {/* LA COMPARAISON. Deux colonnes, les mêmes quatre lignes, et l'écart —
             qui est ce qu'on vient chercher. Elle prend la place du relevé simple
@@ -4982,7 +4956,7 @@ const SceneFlux = ({ lang, children }) => {
   // refuse — les corridors, eux, restent visibles, traces d’un coup.
   const reduit = useMemo(prefersReducedMotion, []);
   return (
-    <section className="scene-flux">
+    <section className="scene-flux" onPointerMove={followLight} onPointerLeave={resetLight}>
       {/* Le filet d ouverture, que les six autres sections portent et que
           celle-ci n avait pas. Il se trace a l arrivee et prend la teinte de la
           section : c est le seul endroit ou la couleur de l Atlas paraissait
@@ -7636,29 +7610,7 @@ const TabForced = ({ text, lang, children }) => {
   };
 
   // Barres de classement, echelle commune, teinte unique par jeu.
-  const Ranking = ({ rows, color, unitTotal, note }) => {
-    const max = rows[0]?.v || 1;
-    return (
-      <div className="space-y-2">
-        {rows.map((r, i) => (
-          <div key={r.n} className="flex items-center gap-3 figure-row px-1 py-0.5">
-            <span className="text-[11px] font-medium w-36 shrink-0 truncate text-slate-700">{r.n}</span>
-            <div className="flex-1 h-4 overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-              <div className={`h-full bar-fill bar-fill--d${Math.min(5, i + 1)}`}
-                   style={{ width: `${(r.v / max) * 100}%`, backgroundColor: color }} />
-            </div>
-            <span className="text-xs font-bold w-16 sm:w-24 text-end shrink-0 tabular-nums text-slate-800">{fmt(r.v)}</span>
-            {unitTotal ? (
-              <span className="text-[10px] w-10 sm:w-12 text-end shrink-0 tabular-nums" style={{ color: 'var(--label)' }}>
-                {Math.round((r.v / unitTotal) * 100)} %
-              </span>
-            ) : null}
-          </div>
-        ))}
-        {note && <p className="text-[10px] italic mt-2" style={{ color: 'var(--label)' }}>{note}</p>}
-      </div>
-    );
-  };
+
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -7747,19 +7699,17 @@ const TabForced = ({ text, lang, children }) => {
         <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
           {L('Déplacés internes par un conflit', 'Internally displaced by conflict')}
         </p>
-        <Ranking rows={data.conflict.slice(0, 10)} color="var(--warn-ink)" unitTotal={data.totalConflict} />
+        <CompareBars lang={lang} format={fmt} rows={data.conflict.slice(0, 10).map(r=>({name:r.n,value:r.v,color:'var(--warn-ink)'}))} unitTotal={data.totalConflict} />
 
         <p className="surtitre mt-8" style={{ color: 'var(--accent-2)' }}>
           {L('Déplacés internes par une catastrophe', 'Internally displaced by disaster')}
         </p>
-        <Ranking rows={data.disaster.slice(0, 8)} color="var(--accent-2)" unitTotal={data.totalDisaster} />
+        <CompareBars lang={lang} format={fmt} rows={data.disaster.slice(0, 8).map(r=>({name:r.n,value:r.v,color:'var(--accent-2)'}))} unitTotal={data.totalDisaster} />
 
         <p className="surtitre mt-8" style={{ color: 'var(--ok)' }}>
           {L('Réfugiés accueillis (HCR, 2024)', 'Refugees hosted (UNHCR, 2024)')}
         </p>
-        <Ranking
-          rows={data.refugees.slice(0, 10)}
-          color="var(--ok)"
+        <CompareBars lang={lang} format={fmt} rows={data.refugees.slice(0, 10).map(r=>({name:r.n,value:r.v,color:'var(--ok)'}))}
           unitTotal={data.totalRefugees}
           note={L(
             `Couverture complète du HCR : ${data.refugees.length} pays du périmètre accueillent des réfugiés sous mandat, pour un total de ${fmt(data.totalRefugees)} personnes.`,
@@ -7770,9 +7720,7 @@ const TabForced = ({ text, lang, children }) => {
         <p className="surtitre mt-8" style={{ color: 'var(--bad)' }}>
           {L('Apatrides recensés (HCR, 2024)', 'Recorded stateless persons (UNHCR, 2024)')}
         </p>
-        <Ranking
-          rows={data.stateless}
-          color="var(--bad)"
+        <CompareBars lang={lang} format={fmt} rows={data.stateless.map(r=>({name:r.n,value:r.v,color:'var(--bad)'}))}
           unitTotal={data.totalStateless}
           note={L(
             "L’apatridie recensée sur le continent est écrasée par un seul pays. Ce chiffre a une histoire : la Côte d’Ivoire concentre l’héritage des migrations de main-d’œuvre coloniales et post-coloniales dont les descendants n’ont jamais obtenu de nationalité. Ailleurs, l’apatridie est probablement sous-recensée plutôt qu’absente — elle ne se compte que là où un État accepte de la mesurer.",
@@ -8105,7 +8053,7 @@ const TabLabour = ({ text, lang, children }) => {
   };
 
   const fmt = (v) => (tr({ fr: String(v).replace('.', ','), en: String(v) }, lang));
-  const maxFund = Math.max(...ilo.buckets.map(b => b.v));
+
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -8279,23 +8227,11 @@ const TabLabour = ({ text, lang, children }) => {
                 <p className="surtitre">
                   {L('Combien des 11 instruments fondamentaux, et combien de pays', 'How many of the 11 fundamental instruments, and how many countries')}
                 </p>
-                <div className="space-y-2">
-                  {ilo.buckets.map((b, i) => (
-                    <div key={b.k} className="flex items-center gap-3 figure-row px-1 py-0.5">
-                      <span className="text-[11px] font-semibold w-28 shrink-0 tabular-nums text-slate-700">
-                        {b.k}/11
-                      </span>
-                      <div className="flex-1 h-4 overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-                        <div className={`h-full bar-fill bar-fill--d${Math.min(5, i + 1)}`}
-                             style={{ width: `${(b.v / maxFund) * 100}%`,
-                                      backgroundColor: b.k >= 11 ? 'var(--ok)' : b.k >= 9 ? 'var(--warn-ink)' : 'var(--bad)' }} />
-                      </div>
-                      <span className="text-xs font-bold w-16 sm:w-24 text-end shrink-0 tabular-nums text-slate-800">
-                        {b.v} {L(b.v > 1 ? 'pays' : 'pays', b.v > 1 ? 'countries' : 'country')}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+          <CompareBars lang={lang} format={fmt} unit={L('pays','countries',{ar:'دولة'})}
+            rows={ilo.buckets.map(b=>({name:b.k+'/11',value:b.v,
+              color:b.k>=11?'var(--ok)':b.k>=9?'var(--warn-ink)':'var(--bad)'}))} />
+
+
                 <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }}>
                   <span className="surtitre">{L('Socle complet :', 'Full floor:')}</span>{' '}
                   {ilo.complet.map(r => r.n).join(', ')}.
@@ -8606,7 +8542,7 @@ const TabCorridors = ({ text, lang, children }) => {
     () => CORRIDORS.filter(c => c.intra && c.poids).sort((a, b) => b.poids - a.poids),
     []
   );
-  const maxPoids = rangs[0]?.poids || 1;
+
 
   const exporterCorridors = () => {
     downloadCSV('african_mobility_corridors_intra_africains.csv', toCSV(rangs.map(c => ({
@@ -8705,22 +8641,11 @@ const TabCorridors = ({ text, lang, children }) => {
           )}</Prose>
         </div>
 
-        <ul className="px-6 md:px-8 pb-6 space-y-3">
-          {rangs.map((c, i) => (
-            <li key={i} className="figure-row">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-                <span className="text-[13px] font-semibold text-slate-900">{tr(c.note, lang)}</span>
-                <span className="text-[13px] tabular-nums" style={{ color: 'var(--ink-soft)' }}>
-                  <Num value={c.poids} lang={lang} />
-                </span>
-              </div>
-              <div className="h-2.5 w-full overflow-hidden" style={{ backgroundColor: 'var(--rule)', borderRadius: 999 }}>
-                <div style={{ width: `${(c.poids / maxPoids) * 100}%`, height: '100%',
-                              backgroundColor: 'var(--accent)', borderRadius: 999 }} />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="px-6 md:px-8 pb-6">
+          <CompareBars lang={lang} format={v=>formatNumber(v,lang)}
+            rows={rangs.map(c=>({name:tr(c.note,lang),value:c.poids,color:'var(--accent)'}))}/>
+        </div>
+
 
         <div className="px-6 md:px-8 py-4 border-t border-slate-100" style={{ backgroundColor: 'var(--paper-sunk)' }}>
           <Prose className="text-[12px] leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L(
@@ -10337,7 +10262,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
   const CardTag = item.url ? 'a' : 'div';
   const cardProps = item.url ? { href: item.url, target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <CardTag
+    <CardTag data-reference=""
       {...cardProps}
       className={essential
         ? `p-5 rounded-lg border border-amber-200 bg-amber-50 flex flex-col gap-2 transition-colors duration-200 ${item.url ? 'hover:border-amber-500 group cursor-pointer' : ''}`
@@ -10565,7 +10490,11 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
 
           {/* Le compte se dit : sans lui, on ne sait pas si un filtre a mordu. */}
           <p className="text-xs pt-3 border-t border-slate-100" style={{ color: 'var(--muted)' }} aria-live="polite">
-            {nbResultats === totalDocs
+            {(query || activeFilter!=='all' || filtreType!=='tous' || filtrePeriode!=='toutes' || seulementEssentielles) &&
+          <button type="button" className="filter-clear print:hidden" onClick={()=>{
+            setSearchTerm(''); setActiveFilter('all'); setFiltreType('tous'); setFiltrePeriode('toutes'); setSeulementEssentielles(false);
+          }}><X size={14} aria-hidden="true"/>{faireL(lang)('Effacer les filtres','Clear filters',{ar:'إلغاء عوامل التصفية'})}</button>}
+        {nbResultats === totalDocs
               ? tr({ fr: `${totalDocs} références`, en: `${totalDocs} references` }, lang)
               : tr({ fr: `${nbResultats} référence${nbResultats > 1 ? 's' : ''} sur ${totalDocs}`,
                      en: `${nbResultats} of ${totalDocs} references` }, lang)}
@@ -10586,7 +10515,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
                 <span data-hors-ancre className="ms-2.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{section.items.length}</span>
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                {section.items.map((item, iIdx) => <LibraryCard key={iIdx} item={item} lang={lang} />)}
+                {section.items.map((item, iIdx) => <LibraryCard key={item.title+iIdx} item={item} lang={lang} />)}
               </div>
             </div>
           ))
@@ -11409,7 +11338,8 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
 const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const query = searchTerm.trim().toLowerCase();
-
+  const [expanded,setExpanded] = useState(false);
+  const L = faireL(lang);
   const filteredCategories = glossaryData
     .map(cat => ({
       ...cat,
@@ -11468,7 +11398,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
         <div className="relative">
           <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" aria-hidden="true" />
           <input
-            type="text"
+            type="search" aria-label={L('Rechercher un terme','Search terms',{ar:'البحث عن مصطلح'})}
             placeholder={tr({ fr: "Rechercher un terme…", en: "Search a term…" }, lang)}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -11476,7 +11406,9 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
           />
         </div>
       </div>
-
+      {!query && <button type="button" className="gloss-toggle print:hidden" onClick={()=>setExpanded(v=>!v)}>
+        {expanded ? L('Replier les définitions','Collapse definitions',{ar:'طي التعريفات'}) : L('Afficher toutes les définitions','Show all definitions',{ar:'عرض جميع التعريفات'})}
+      </button>}
       {/* LE SOMMAIRE.
           Il ne parait qu en pleine liste : des qu une recherche restreint le
           corpus, la page se lit d un coup et un sommaire de sept entrees pour
@@ -11509,9 +11441,9 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
               <span data-hors-ancre className="ms-2.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{cat.terms.length}</span>
             </h3>
             <div className="space-y-4">
-              {cat.terms.map((t, tIdx) => (
-                <div key={tIdx} className="p-4 border border-slate-200 bg-slate-50">
-                  <h4 className="font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h4>
+              {cat.terms.map((t) => (
+              <details key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query}>
+                  <summary><h4 className="font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h4></summary>
                   <Prose className="text-xs text-slate-600 leading-relaxed text-justify" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
 
                   {/* Ce que le choix du mot produit : la definition n’est pas descriptive,
@@ -11540,7 +11472,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
                       )}
                     </div>
                   )}
-                </div>
+              </details>
               ))}
             </div>
           </div>
