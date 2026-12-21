@@ -766,3 +766,40 @@
   #contenu .classement-ligne:is(:hover,:focus-visible) { translate:3px 0 }
   [dir=rtl] #contenu .classement-ligne:is(:hover,:focus-visible) { translate:-3px 0 }
 }
+
+@media screen {
+  :is(#contenu,.reader) .evidence-panel { min-width:0; padding:clamp(1rem,3vw,2rem); margin-block:1.15rem; background:var(--paper-raised); color:var(--ink); border-radius:1.1rem; border:1px solid var(--rule); border-block-start:3px solid var(--accent); display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; line-height:1.55; text-align:start }
+  .reader .evidence-panel { padding:1rem }
+  :is(#contenu,.reader) .evidence-panel :is(h2,h3) { font:650 clamp(1.3rem,2.2vw,1.7rem)/1.24 var(--serif); margin:0; text-align:start }
+  :is(#contenu,.reader) .evidence-panel :is(p,small,summary,select,th,td,dt) { font:normal calc(.95rem * var(--corps))/1.55 var(--sans); margin:0; text-align:start; overflow-wrap:anywhere }
+  :is(#contenu,.reader) .evidence-panel small { font-size:.88rem; color:var(--ink-soft) }
+  .evidence-panel summary { cursor:pointer }
+  .evidence-links { display:flex; flex-wrap:wrap; gap:.65rem 1.1rem; align-items:center; min-width:0 }
+  .evidence-panel a { color:var(--accent-deep); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere }
+  .evidence-panel select { min-width:0; width:fit-content; max-width:100%; min-height:44px; padding:.5rem .85rem; color:var(--ink); background:var(--paper); border:1px solid var(--rule-strong); border-radius:.6rem }
+  .evidence-panel dl > div { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-block:.65rem; border-bottom:1px solid var(--rule) }
+  .evidence-panel dd { font:650 1.16rem var(--sans); color:var(--accent-deep); font-variant-numeric:tabular-nums; flex:none }
+  .evidence-panel :is(.evidence-links button,.evidence-export) { justify-self:start; padding:.65rem 1.1rem; min-height:44px; border-radius:2rem; color:white; background:linear-gradient(110deg,#10273a,#116449) }
+  .evidence-panel table { width:100%; table-layout:fixed; margin-block:1rem }
+  .evidence-panel :is(th,td) { padding:.35rem; border-bottom:1px solid var(--rule) }
+  .evidence-plot { position:relative; margin:.8rem; height:clamp(13rem,28vw,20rem); direction:ltr; background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px); background-size:20% 20%; border-left:1px solid var(--ink); border-bottom:1px solid var(--ink) }
+  .evidence-plot i { position:absolute; background:var(--accent); width:12px; height:12px; border-radius:50%; translate:-50% 50%; border:1px solid var(--paper); cursor:pointer }
+  .evidence-plot i[data-hit=true] { background:#ed9947; box-shadow:0 0 0 4px #ed994749; z-index:2; outline:2px solid var(--ink) }
+  .evidence-plot::before,.evidence-plot::after { position:absolute; font-size:.78rem; color:var(--ink-soft) }
+  .evidence-plot::before { content:"Y"; left:-1rem; top:0 }
+  .evidence-plot::after { content:"X"; right:0; bottom:-1.5rem }
+  .labour-strip { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:clamp(2px,.6vw,10px); height:9rem }
+  .labour-strip button { min-width:0; display:flex; flex-direction:column; justify-content:end; align-items:center; gap:.3rem; color:var(--ink); font:600 .76rem var(--sans); padding:0 }
+  .labour-strip i { display:block; width:100%; background:var(--accent); border-radius:.35rem .35rem 0 0 }
+  .labour-strip button[aria-pressed=true] i { background:#e89b55; outline:2px solid var(--ink) }
+  .labour-strip button:hover i { opacity:.8 }
+}
+@media print { .evidence-panel button,.evidence-plot,.labour-strip {display:none} }
+@media screen {
+  #contenu .pair-chart {padding:0; border:0; color:var(--ink-soft); font:500 .9rem var(--sans); text-align:center}
+  #contenu .pair-chart .evidence-plot {margin:1.7rem 2.1rem 2.35rem 4.2rem}
+  .pair-chart .evidence-plot::before,.pair-chart .evidence-plot::after {content:none}
+  .pair-chart .pair-y,.pair-chart .pair-x {position:absolute; font-size:.78rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .pair-chart .pair-y {right:calc(100% + .65rem);translate:0 50%}
+  .pair-chart .pair-x {top:calc(100% + .65rem);translate:-50% 0}
+}

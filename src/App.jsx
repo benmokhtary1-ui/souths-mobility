@@ -1,3 +1,5 @@
+import {ContributionKit, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
+import {surveyCSV, voicesURL, median as sampleMedian, spearman} from './data/africanEvidence.js';
 import {SectionMark, followLight, resetLight, useMapCamera, DeckControls, CompareBars} from './SceneMotion.jsx';
 import {useAtlasTour, TourControls} from './AtlasTour.jsx';
 import { countryRecAffiliations } from './data/recMembers.js';
@@ -38,7 +40,7 @@ import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
 import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
          AFRICA_CADRES_REGIONS, AFRICA_CADRES_PLANCHES, AFRICA_PETITS_ETATS } from './africaMapPaths';
 import { censusByCountry, censusRoundMeta, census2020Status } from './censusData';
-import { unhcrByCountry, unhcrTotals, UNHCR_SOURCE } from './unhcrData';
+import { unhcrByCountry, UNHCR_SOURCE } from './unhcrData';
 import { iiagRank, IIAG_SOURCE } from './iiagData';
 import { countryData } from './data/countries';
 import { visa2026, visaSource } from './data/visa2026.js';
@@ -84,6 +86,7 @@ const downloadCSV = (filename, csvBody) => {
   link.click();
   URL.revokeObjectURL(url);
 };
+const exportRows=(name,rows)=>downloadCSV(name,toCSV(rows));
 
 // Separateur decimal localise : la virgule en francais, le point en anglais.
 // Les valeurs brutes sont des nombres JS, elles arrivent donc avec un point.
@@ -235,8 +238,8 @@ const PLAIN_TERMS = {
   },
   spearman: {
     label: { fr: 'corrélation de rang', en: 'rank correlation' },
-    fr: "Une mesure qui dit si deux classements se ressemblent. 0 : aucun lien. 1 : les deux classements sont identiques. Un résultat proche de 0 signifie que les deux choses n’ont rien à voir.",
-    en: 'A measure of whether two rankings resemble each other. 0: no link. 1: the two rankings are identical. A result near 0 means the two things are unrelated.',
+    fr: "Le coefficient de Spearman compare les rangs. Une valeur proche de +1 indique un ordre semblable, −1 un ordre inverse. Une valeur proche de zéro peut masquer une relation non monotone.",
+    en: "Spearman’s coefficient compares ranks. Values near +1 indicate a similar order and −1 an inverse order. Values near zero can conceal a non-monotonic relationship.",
   },
   cycle: {
     label: { fr: 'cycle de recensement', en: 'census round' },
@@ -2100,120 +2103,7 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
 // Comparaison de proportions : la these du site en une image. Toutes les
 // valeurs sont celles du paragraphe voisin, deja sourcees — rien n’est
 // introduit ici. Teinte unique, etiquettes directes, pas de legende.
-// Afrobarometer : le versant « aspiration » du cadre que la plateforme mobilise.
-// Toutes les valeurs proviennent de l’enquete 2024 (24 pays) publiee par
-// Afrobarometer ; aucune n’est derivee ni recalculee ici.
-const AspirationGap = ({ lang }) => {
-  const L = faireL(lang);
-  const dest = [
-    { l: L('Amérique du Nord', 'North America'), v: 31 },
-    { l: L('Europe', 'Europe'), v: 29 },
-    { l: L("Ailleurs dans la région ou sur le continent", 'Elsewhere in the region or on the continent'), v: 22 },
-  ];
-  const why = [
-    { l: L('Trouver un travail', 'Finding work'), v: 49 },
-    { l: L('Échapper à la pauvreté ou aux difficultés économiques', 'Escaping poverty or economic hardship'), v: 29 },
-  ];
-  const pays = [
-    { l: L('Liberia', 'Liberia'), v: 78 },
-    { l: L('Gambie', 'The Gambia'), v: 68 },
-    { l: L('Cabo Verde', 'Cabo Verde'), v: 64 },
-    { l: L('Ghana', 'Ghana'), v: 61 },
-    { l: L('Tanzanie', 'Tanzania'), v: 9 },
-  ];
 
-  const Row = ({ l, v, color, i }) => (
-    <div className="flex items-center gap-3 figure-row px-1 py-0.5">
-      <span className="text-[11px] w-56 shrink-0 leading-snug text-slate-700">{l}</span>
-      <div className="flex-1 h-4 overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-        <div className={`h-full bar-fill bar-fill--d${Math.min(5, i + 1)}`} style={{ width: `${v}%`, backgroundColor: color }} />
-      </div>
-      <span className="text-xs font-bold w-10 text-end shrink-0 tabular-nums text-slate-800">{v} %</span>
-    </div>
-  );
-
-  return (
-    <section className="bg-white my-7" style={{ borderStyle: 'solid', borderColor: 'var(--rule)', borderWidth: 1, borderTopWidth: 2, borderTopColor: 'var(--accent-2)' }}>
-      <div className="px-6 md:px-8 pt-6 pb-5 border-b border-slate-200">
-        <span className="surtitre surtitre--accent">
-          {L("Entre vouloir partir et partir", 'Between wanting to leave and leaving')}
-        </span>
-        <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-          {L("47 % des Africains ont envisagé de partir. 54,4 % de ceux qui partent restent en Afrique.",
-             '47% of Africans have considered leaving. 54.4% of those who do leave stay in Africa.')}
-        </h3>
-        {/* Les deux chiffres du titre ne se lisent pas séparément : c’est leur
-            écart qui porte le cadre des capabilités, et rien ne le disait. */}
-        <Prose className="mt-3 text-[13px] leading-relaxed" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
-          "L’aspiration est large, le départ est rare, et quand il a lieu il reste le plus souvent sur le continent. C’est cet écart — entre ce qu’on souhaite et ce qu’on peut effectivement faire — que mesure le cadre des capabilités, et non le seul nombre de départs.",
-          "Aspiration is broad, departure is rare, and when it happens it usually stays on the continent. It is this gap — between what one wishes and what one can actually do — that the capabilities framework measures, not the number of departures alone."
-        )}</Prose>
-      </div>
-
-      <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
-        <Prose className="text-justify" lang={lang}>{L(
-            "De l’aspiration, on ne savait rien de chiffré. Les stocks, les ratifications et les recensements disent ce que les gens font ; aucun ne dit ce qu’ils voudraient faire, et le premier terme du cadre restait donc une hypothèse. Afrobarometer, la plus étendue et la plus ancienne des enquêtes menées à l’échelle du continent auprès des citoyens eux-mêmes, le rend mesurable — pour les pays et les vagues qu’elle couvre.",
-            'Of aspiration, nothing was counted. Stocks, ratifications and censuses say what people do; none says what they would like to do, so the first term of the framework remained a hypothesis. Afrobarometer, the broadest and longest-running of the continent-wide surveys of citizens themselves, makes it measurable — for the countries and rounds it covers.'
-          )}</Prose>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
-          {[
-            { v: '47 %', l: L("ont envisagé de partir", 'have considered leaving'), s: L('24 pays, enquête 2024', '24 countries, 2024 survey'), tone: 'figure-inkblue' },
-            { v: '27 %', l: L("y ont pensé « beaucoup »", 'have thought about it "a lot"'), s: L("l’intention, pas le rêve", 'intent, not daydream'), tone: 'figure-terra' },
-            { v: '+9', l: L('points depuis 2016-2018', 'points since 2016-2018'), s: L('sur 22 pays comparables', 'across 22 comparable countries'), tone: 'figure-warn' },
-          ].map((k, i) => (
-            <div key={i} className="border border-slate-200 rounded p-4 lift">
-              <div className={`text-2xl font-serif font-bold tabular-nums leading-none ${k.tone}`}>{k.v}</div>
-              <span className="surtitre mt-2" style={{ color: 'var(--label)' }}>{k.l}</span>
-              <span className="block text-[11px] mt-1" style={{ color: 'var(--label)' }}>{k.s}</span>
-            </div>
-          ))}
-        </div>
-
-        <div>
-          <p className="surtitre">
-            {L('Où ceux qui envisagent de partir voudraient aller', 'Where those considering leaving would go')}
-          </p>
-          {dest.map((d, i) => <Row key={d.l} {...d} color="var(--accent-2)" i={i} />)}
-        </div>
-
-        <div>
-          <p className="surtitre">
-            {L('Pourquoi', 'Why')}
-          </p>
-          {why.map((d, i) => <Row key={d.l} {...d} color="var(--accent)" i={i} />)}
-        </div>
-
-        <div>
-          <p className="surtitre">
-            {L("L’écart entre pays est considérable", 'The gap between countries is considerable')}
-          </p>
-          {pays.map((d, i) => <Row key={d.l} {...d} color="var(--ok)" i={i} />)}
-        </div>
-
-        <div className="aparte">
-          <p className="surtitre">
-            {L("Ce que l’écart démontre", 'What the gap demonstrates')}
-          </p>
-          <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-          "Les intentions recueillies par enquête peuvent évoluer. Pour mesurer la réalisation des projets, il faudrait suivre les mêmes personnes dans le temps.",
-          "Survey responses can change. Measuring how often plans turn into moves would require following the same people over time."
-            )}</Prose>
-        </div>
-      </div>
-
-      <div className="px-6 md:px-8 pb-5">
-        <Sources lang={lang} items={[{
-          label: L('Afrobarometer — enquête 2024, 24 pays africains',
-                   'Afrobarometer — 2024 survey, 24 African countries'),
-          url: 'https://www.afrobarometer.org/articles/international-migrants-day-almost-half-of-africans-have-considered-emigrating-afrobarometer-survey-shows/',
-        }]}
-          note={L("Comparaison à 2016-2018 sur 22 pays. Les parts de destination et de motif portent sur les seuls répondants ayant envisagé de partir.",
-                  'Comparison to 2016-2018 across 22 countries. Destination and reason shares cover only respondents who had considered leaving.')} />
-      </div>
-    </section>
-  );
-};
 
 const ProportionGap = ({ lang }) => {
   const L = faireL(lang);
@@ -4032,13 +3922,13 @@ const mapIndicators = [
     key: 'evolution', label: { fr: "Part de la population", en: "Share of population" },
     unit: '%', get: c => parseFloat(c.evolution),
     hint: { fr: "Migrants internationaux en % de la population nationale (UN DESA, 2024).", en: "International migrants as % of national population (UN DESA, 2024)." },
-    plain: { fr: "Sur 100 habitants du pays, combien sont nés à l’étranger. Plus la teinte est dense, plus la part est élevée.", en: "Out of every 100 people living in the country, how many were born abroad. The denser the shade, the higher the share." }
+    plain:{fr:"Part estimée de migrants internationaux dans la population résidente à mi-2024. La définition repose généralement sur le pays de naissance, parfois sur la nationalité selon les sources disponibles.",en:"Estimated international migrant share of residents in mid-2024. Sources usually use country of birth and sometimes citizenship."},
   },
   {
     key: 'female', label: { fr: "Part des femmes", en: "Female share" },
     unit: '%', get: c => parseFloat(c.female),
     hint: { fr: "Part des femmes parmi les migrants internationaux présents (UN DESA, 2024).", en: "Share of women among resident international migrants (UN DESA, 2024)." },
-    plain: { fr: "Sur 100 personnes venues de l’étranger et vivant dans le pays, combien sont des femmes. Autour de 50, les départs concernent autant les femmes que les hommes.", en: "Out of every 100 foreign-born people living in the country, how many are women. Around 50 means departures involve women as much as men." }
+    plain:{fr:"Part des femmes parmi les migrants internationaux résidents. Une part proche de 50 % décrit la composition du stock. Elle ne mesure ni les départs de l’année ni l’égalité des conditions de mobilité.",en:"Women as a share of resident international migrants. A figure near 50% describes the stock’s composition. It cannot establish annual departures or equal access to mobility."},
   },
   { key:'stock', label:{fr:'Migrants internationaux',en:'International migrants',ar:'المهاجرون الدوليون'},
     unit:'', get:c=>toNumber(c.stock),
@@ -4056,9 +3946,9 @@ const mapIndicators = [
   },
   {
     key: 'remittances', label: { fr: "Transferts de fonds (% PIB)", en: "Remittances (% GDP)" },
-    unit: '%', get: c => (c.remittances === null || c.remittances === undefined ? NaN : Number(c.remittances)),
-    hint: { fr: "Transferts des diasporas rapportés au PIB (Banque mondiale, 2024).", en: "Diaspora remittances as a share of GDP (World Bank, 2024)." },
-    plain:{fr:'Les transferts personnels reçus sont rapportés au PIB du pays bénéficiaire. Les années disponibles peuvent varier.',en:'Personal remittances received are shown relative to the recipient country’s GDP. Reference years may differ.'},
+    unit:'%',get:c=>c.remittances_year===2024 && c.remittances!=null ? Number(c.remittances):NaN,
+    hint:{fr:"Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · années disponibles de 2015 à 2025. La carte et le classement retiennent 2024 pour rendre les pays comparables.",en:"World Bank · BX.TRF.PWKR.DT.GD.ZS · available years from 2015 to 2025. Map and ranking use 2024 for comparability."},
+    plain:{fr:"Transferts personnels reçus en pourcentage du PIB en 2024. Les fiches conservent le dernier millésime disponible pour chaque pays. Une hausse du ratio peut aussi résulter d’une baisse du PIB.",en:"Personal remittances received as a share of GDP in 2024. Profiles keep the latest available year for each country. A fall in GDP can also raise the ratio."},
   },
   {
     key: 'idp_conflict', label: { fr: "Déplacés internes (conflit)", en: "IDPs (conflict)" },
@@ -4084,7 +3974,7 @@ const mapIndicators = [
     // l echelle, avec ceux qui n accueillent vraiment personne.
     unit: '', get: c => (c.refugees_hosted === null || c.refugees_hosted === undefined ? null : Number(c.refugees_hosted)),
     hint: { fr: "Réfugiés sous mandat du HCR présents dans le pays (HCR, 2024).", en: "Refugees under UNHCR mandate present in the country (UNHCR, 2024)." },
-    plain: { fr: "Le nombre de réfugiés qu’un pays héberge. Les plus gros pays d’accueil du continent sont voisins des pays d’où l’on fuit.", en: "How many refugees a country hosts. The continent’s largest hosts neighbour the countries people flee." }
+    plain:{fr:"Effectif recensé par pays d’asile. Les Seychelles et São Tomé-et-Príncipe ne figurent pas dans cet extrait. Cabo Verde et la Sierra Leone ont une valeur publiée de zéro.",en:"Counts by country of asylum. Seychelles and São Tomé and Príncipe are absent from this extract. Cabo Verde and Sierra Leone have reported zeroes."},
   },
 ];
 
@@ -4812,7 +4702,7 @@ const COUCHES_ATLAS = [
   { cle:'effectif', ind:() => mapIndicators.find(i=>i.key==='stock'), question:{fr:'Combien de migrants résident dans chaque pays ?',en:'How many migrants live in each country?',ar:'كم مهاجراً يقيم في كل بلد؟'} },
 
   { cle: 'ouvre', ind: () => mapIndicators.find(i => i.key === 'avoi'), mene: 'governance', sousOnglet: 'recs',
-    question: { fr: 'Qui ouvre ses frontières aux Africains ?', en: 'Who opens its borders to Africans?', ar: 'مَن يفتح حدوده أمام الأفارقة؟' } },
+    question: { fr: 'Où les formalités de visa sont-elles les plus souples ?', en: 'Where are visa requirements least restrictive?', ar: 'مَن يفتح حدوده أمام الأفارقة؟' } },
   { cle: 'deplace', ind: () => mapIndicators.find(i => i.key === 'idp_conflict'), mene: 'mobilites', volet: 'contraintes',
     question: { fr: 'Qui fuit sans franchir de frontière ?', en: 'Who flees without crossing a border?', ar: 'مَن يفرّ دون عبور حدود؟' } },
   // La mobilite climatique, deja mesuree : elle manquait a la carte alors que
@@ -4837,6 +4727,7 @@ const COUCHES_ATLAS = [
     plain: { fr: "Où en est chaque pays de son recensement. Une date annoncée puis reportée ne compte pas comme un recensement réalisé.",
              en: 'Where each country stands on its census. A date announced then postponed does not count as a census held.' },
     hint: { fr: 'Compilation de l’auteur d’après UNSD et UN DESA, statuts vérifiés en 2026 sur les instituts nationaux.', en: 'Compiled by the author from UNSD and UN DESA, statuses verified in 2026 against national institutes.' } },
+  ...opinionLayers,
 ];
 
 // Les corridors qui vivent dans le bandeau d’ouverture. Ce ne sont pas des
@@ -5627,6 +5518,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             — cela se met en note, pas en texte courant. */}
           <div className="map-reading"><Prose lang={lang}>{tr(plain,lang)}</Prose>
             {hint && <Sources lang={lang} items={[tr(hint,lang)]} />}
+            {opinionLayers.some(o=>o.cle===coucheCle) && <a className="underline" href={voicesURL+'#page=15'} target="_blank" rel="noopener noreferrer">Afrobarometer · 38 / 54 · fig. 7–9 ↗</a>}
           </div>
         {/* Une couche sans destination repond ici meme : le bouton ne s’affiche
             que s’il mene reellement quelque part. */}
@@ -6370,7 +6262,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry 
 
         <div className="">
           <ProportionGap lang={lang} />
-          <AspirationGap lang={lang} />
+          <SurveyPanel lang={lang} exportRows={exportRows} />
         </div>
 
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed text-justify">
@@ -6947,29 +6839,9 @@ const GovernanceCross = ({ lang }) => {
       return { n: nm(c), iso2: c.iso2, rank, gov: 55 - rank, avoi: Number(c.avoi), anchor };
     }).filter(Boolean);
 
-    // Spearman avec traitement des ex aequo
-    const rankOf = (v) => {
-      const order = [...v.keys()].sort((a, b) => v[a] - v[b]);
-      const rk = new Array(v.length);
-      let i = 0;
-      while (i < order.length) {
-        let j = i;
-        while (j + 1 < order.length && v[order[j + 1]] === v[order[i]]) j++;
-        const avg = (i + j) / 2 + 1;
-        for (let k = i; k <= j; k++) rk[order[k]] = avg;
-        i = j + 1;
-      }
-      return rk;
-    };
-    const rho = (xs, ys) => {
-      const rx = rankOf(xs), ry = rankOf(ys), n = xs.length;
-      const mx = rx.reduce((a, b) => a + b, 0) / n, my = ry.reduce((a, b) => a + b, 0) / n;
-      let num = 0, dx = 0, dy = 0;
-      for (let i = 0; i < n; i++) { num += (rx[i] - mx) * (ry[i] - my); dx += (rx[i] - mx) ** 2; dy += (ry[i] - my) ** 2; }
-      return dx && dy ? num / Math.sqrt(dx * dy) : 0;
-    };
+    const rho = spearman;
     const gov = pts.map(p => p.gov), avoi = pts.map(p => p.avoi), anc = pts.map(p => p.anchor);
-    const med = (v) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
+    const med = sampleMedian;
 
     return {
       pts,
@@ -6982,6 +6854,7 @@ const GovernanceCross = ({ lang }) => {
   }, [lang]);
 
   const fmt = (v) => {
+    if (!Number.isFinite(v)) return '—';
     const t = (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2);
     return tr({ fr: t.replace('.', ','), en: t }, lang);
   };
@@ -6995,28 +6868,28 @@ const GovernanceCross = ({ lang }) => {
       <section className="bg-white" style={{ borderStyle: 'solid', borderColor: 'var(--rule)', borderWidth: 1, borderTopWidth: 2, borderTopColor: 'var(--accent-2)' }}>
         <div className="px-6 md:px-8 pt-6 pb-5 border-b border-slate-200">
           <span className="surtitre surtitre--accent">
-            {L('Croisement calculé sur les 54 pays', 'Cross-analysis computed over all 54 countries')}
+            {L('Pays comparables','Comparable countries')} · {d.pts.length} / 54
           </span>
           <h4 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L("Ratifier et ouvrir n’ont aucun rapport", 'Ratifying and opening bear no relation to each other')}
+            {L('Gouvernance, dépôts de traités et visas évoluent-ils dans le même ordre ?', 'Do governance, treaty deposits and visa openness rank countries in the same order?')}
           </h4>
         </div>
   
         <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
           <Prose className="text-justify" lang={lang}>{L(
-              "La comparaison porte sur le classement de gouvernance, les formalités de visa et la participation à six traités. Seuls les pays renseignés pour les variables comparées entrent dans le calcul.",
-              "The comparison covers governance ranks, visa requirements and participation in six treaties. Each calculation uses countries with data for the variables compared."
+            "Le classement IIAG de 2023 est inversé pour orienter les trois échelles dans le même sens. On le rapproche des règles de visa de 2026 et des dépôts consignés pour six instruments aux dates de leurs listes respectives. Ces observations ne décrivent pas une évolution commune.",
+            "The 2023 IIAG ranking is reversed to align the three scales. It is compared with 2026 visa rules and deposits for six instruments at the dates of their respective lists. These observations do not trace a shared trend."
 
             )}</Prose>
   
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
             {[
               { v: fmt(d.rhoGovAvoi), l: L('Gouvernance × ouverture visa', 'Governance × visa openness'),
-                s: L('lien modéré, réel', 'moderate, real relationship'), tone: 'figure-ok' },
+                s: 'ρ · Spearman · n = '+d.pts.length, tone: 'figure-ok' },
               { v: fmt(d.rhoGovAnchor), l: L('Gouvernance × ancrage', 'Governance × anchoring'),
-                s: L('aucun lien', 'no relationship'), tone: 'figure-warn' },
+                s: 'ρ · Spearman · n = '+d.pts.length, tone: 'figure-ok' },
               { v: fmt(d.rhoAvoiAnchor), l: L('Ouverture visa × ancrage', 'Visa openness × anchoring'),
-                s: L('aucun lien', 'no relationship'), tone: 'figure-terra' },
+                s: 'ρ · Spearman · n = '+d.pts.length, tone: 'figure-ok' },
             ].map((k, i) => (
               <div key={i} className="border border-slate-200 rounded p-4 lift">
                 <div className={`text-2xl font-serif font-bold tabular-nums leading-none ${k.tone}`}>{k.v}</div>
@@ -7026,8 +6899,8 @@ const GovernanceCross = ({ lang }) => {
             ))}
           </div>
           <Prose className="text-[11px]" style={{ color: 'var(--label)' }} lang={lang}>{L(
-              "Corrélations de rang de Spearman, ex aequo traités par rang moyen. Un coefficient proche de zéro signifie que connaître l’une des deux mesures n’apprend rien sur l’autre.",
-              'Spearman rank correlations, ties handled by average rank. A coefficient close to zero means that knowing one measure tells you nothing about the other.'
+                  "Les ex æquo reçoivent le rang moyen. Un coefficient proche de zéro indique peu de concordance monotone. Il peut masquer des effets de seuil ou des relations différentes selon les régions.",
+                  'Ties use average ranks. A coefficient close to zero indicates little monotonic agreement. It may conceal thresholds or different regional patterns.'
             )}</Prose>
   
           {/* Nuage de points : gouvernance en abscisse, ouverture en ordonnee,
@@ -7095,8 +6968,8 @@ const GovernanceCross = ({ lang }) => {
               <div className="overflow-x-auto border border-slate-200 mt-2">
                 <table className="w-full text-[12px]">
                   <caption className="table-titre">
-                    {L("Les États du bloc, par rang de gouvernance : classement IIAG sur 54, ouverture des visas et score d’ancrage continental.",
-                       "The bloc’s member states, ranked by governance: IIAG rank out of 54, visa openness and continental anchoring score.")}
+                    {L("Les 54 pays selon le rang IIAG 2023, l’AVOI 2026 et le nombre de dépôts enregistrés.",
+                       "The 54 countries by 2023 IIAG rank, 2026 AVOI and recorded treaty deposits.")}
                   </caption>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -7130,8 +7003,8 @@ const GovernanceCross = ({ lang }) => {
           "The coefficients describe associations between three different measures. Visa requirements, ratifications and governance indicators cover different domains and sometimes different years. A correlation cannot establish the direction of causation."
               )}</Prose>
             <Prose className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L(
-                "Une corrélation de rang ne dit rien d’une causalité, et l’IIAG comme l’AVOI sont des indices composites dont la construction porte ses propres choix. Le résultat qui compte ici est négatif — l’absence de lien — et c’est le type de résultat le plus robuste à ces réserves.",
-                'A rank correlation says nothing about causation, and both the IIAG and the AVOI are composite indices whose construction carries its own choices. The result that matters here is a negative one — the absence of a relationship — and that is the kind of result most robust to those caveats.'
+              "Le décompte donne le même poids à chaque dépôt. Un texte de portée générale et une convention sur la protection n’ont pourtant pas le même objet. Pour étudier l’application, il faudrait vérifier la transposition nationale, les procédures et les pratiques frontalières.",
+              'Each deposit receives equal weight despite differences in scope. Assessing implementation requires domestic law, administrative procedures and border practices.'
               )}</Prose>
           </div>
         </div>
@@ -7589,7 +7462,7 @@ const TabForced = ({ text, lang, children }) => {
       .map(c => ({ n: nm(c), v: Number(c.idp_disaster) })).sort((a, b) => b.v - a.v);
     // Base HCR : couverture complete, la ou le champ interne n’etait renseigne
     // que pour une poignee de pays d’accueil.
-    const un = (iso2, year, key) => Number(unhcrByCountry[(iso2 || '').toLowerCase()]?.[year]?.[key] || 0);
+    const un = (iso2, year, key) => unhcrByCountry[iso2]?.[year]?.[key] ?? null;
     const refugees = all.map(c => ({ n: nm(c), v: un(c.iso2, '2024', 'refugees') }))
       .filter(x => x.v > 0).sort((a, b) => b.v - a.v);
     const stateless = all.map(c => ({ n: nm(c), v: un(c.iso2, '2024', 'stateless') }))
@@ -7732,8 +7605,8 @@ const TabForced = ({ text, lang, children }) => {
         <CompareBars lang={lang} format={fmt} rows={data.refugees.slice(0, 10).map(r=>({name:r.n,value:r.v,color:'var(--ok)'}))}
           unitTotal={data.totalRefugees}
           note={L(
-            `Couverture complète du HCR : ${data.refugees.length} pays du périmètre accueillent des réfugiés sous mandat, pour un total de ${fmt(data.totalRefugees)} personnes.`,
-            `Full UNHCR coverage: ${data.refugees.length} countries in the perimeter host refugees under mandate, totalling ${fmt(data.totalRefugees)} people.`
+          `Sur 54 pays, 52 sont renseignés en 2024, dont ${data.refugees.length} avec un effectif positif. Le total des observations disponibles est de ${fmt(data.totalRefugees)} personnes. Les Seychelles et São Tomé-et-Príncipe sont absents de cet extrait.`,
+          `Of 54 countries, 52 reported in 2024, including ${data.refugees.length} positive counts. Available observations sum to ${fmt(data.totalRefugees)} people. Seychelles and São Tomé and Príncipe are missing from this extract.`
           )}
         />
 
@@ -7753,7 +7626,7 @@ const TabForced = ({ text, lang, children }) => {
           <p className="surtitre">
             {L('Une décennie de bascule (HCR, 2014 → 2024)', 'A decade of shift (UNHCR, 2014 → 2024)')}
           </p>
-          <Prose className="text-xs text-slate-500 mb-4" lang={lang}>{L('Périmètre : les pays africains couverts par la base du HCR.', 'Perimeter: the African countries covered by the UNHCR base.')}</Prose>
+          <Prose className="text-xs text-slate-500 mb-4" lang={lang}>{L('HCR · 49 pays communs aux deux années. Les autres restent consultables dans le tableau PDF.','UNHCR · 49 countries observed in both years. The PDF table retains the other countries.')}</Prose>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 stagger">
             {[
               { k: 'idps', l: L('Déplacés internes suivis', 'IDPs monitored'), tone: 'figure-warn' },
@@ -7761,7 +7634,8 @@ const TabForced = ({ text, lang, children }) => {
               { k: 'asylum', l: L("Demandeurs d’asile", 'Asylum seekers'), tone: 'figure-inkblue' },
               { k: 'stateless', l: L('Apatrides recensés', 'Recorded stateless'), tone: 'figure-terra' },
             ].map(x => {
-              const a = unhcrTotals['2014'][x.k], b = unhcrTotals['2024'][x.k];
+              const common=Object.values(unhcrByCountry).filter(r=>[2014,2024].every(y=>Number.isFinite(r[y]?.[x.k])));
+              const [a,b]=[2014,2024].map(year=>common.reduce((s,r)=>s+r[year][x.k],0));
               const mult = a ? b / a : 0;
               return (
                 <div key={x.k} className="border border-slate-200 rounded p-4 lift">
@@ -7778,8 +7652,8 @@ const TabForced = ({ text, lang, children }) => {
             })}
           </div>
           <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify mt-4" lang={lang}>{L(
-              "En dix ans, le nombre de personnes déplacées à l’intérieur de leur propre pays et suivies par le HCR a plus que triplé sur le continent, tandis que celui des réfugiés, qui franchissent une frontière, a un peu plus que doublé. La mobilité forcée africaine ne s’internationalise donc pas : elle s’intensifie à l’intérieur des frontières nationales. Or c’est précisément cette population que les statistiques migratoires n’enregistrent pas, faute de franchissement à comptabiliser, et que le seul traité conçu pour la protéger n’atteint qu’à proportion des ratifications obtenues.",
-              "Over ten years the number of people displaced inside their own country and monitored by UNHCR has more than tripled on the continent, while the number of refugees, who cross a border, has slightly more than doubled. African forced mobility is therefore not internationalising: it is intensifying within national borders. Yet this is precisely the population that migration statistics do not record, there being no crossing to count, and that the only treaty designed to protect it reaches only in proportion to the ratifications secured."
+            "Ces écarts portent sur des personnes recensées à deux dates. Un changement de l’enregistrement, du mandat de suivi ou de l’accès aux populations peut modifier les chiffres. Les déplacés internes suivis par le HCR peuvent aussi figurer dans les séries de l’IDMC.",
+            "These counts refer to two dates. Registration, monitoring mandates and access to populations can affect the figures. People monitored by UNHCR may also appear in IDMC data."
             )}</Prose>
         </div>
 
@@ -8111,6 +7985,7 @@ const TabLabour = ({ text, lang, children }) => {
             source: { fr: 'contre 52,4 % dans le monde — OIT', en: 'against 52.4% worldwide — ILO' } },
         ]} />
       </Reveal>
+      <LabourTrend lang={lang} exportRows={exportRows} />
 
       {/* Migration de travail : exploitation directe des deux dernieres editions. */}
       <Reveal delay={25}>
@@ -8129,7 +8004,7 @@ const TabLabour = ({ text, lang, children }) => {
             { label: L(
                 "Commission de l’Union africaine, OIT et OIM (programme JLMP, appui technique de Statistics Sweden) — « Report on Labour Migration Statistics in Africa », 4e édition (données 2022), lancée le 31 juillet 2026 au Comité technique spécialisé développement social, travail et emploi, à Windhoek.",
                 "African Union Commission, ILO and IOM (JLMP programme, technical support from Statistics Sweden) — Report on Labour Migration Statistics in Africa, 4th edition (2022 data), launched on 31 July 2026 at the Specialised Technical Committee on Social Development, Labour and Employment, in Windhoek."
-              ), url: "https://au.int/sites/default/files/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
+              ), url: "https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
           ]}
         >
           <Prose className="text-justify" lang={lang}>{L(
@@ -8424,6 +8299,7 @@ const TabClimat = ({ text, lang, children }) => {
       <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:filtre}}>
         <CsvButton onClick={exporter} label={L('Mobilité climatique (CSV)', 'Climate mobility (CSV)')} />
       </BarreSection>
+      <FieldNotes lang={lang} topic="climate"/>
 
       {/* Les trois chiffres qui cadrent le volet. */}
       <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
@@ -8590,6 +8466,7 @@ const TabCorridors = ({ text, lang, children }) => {
                    label={L('Corridors documentés (CSV)', 'Documented corridors (CSV)', { ar: 'الممرات الموثقة (CSV)' })} />
       </BarreSection>
       {children}
+      <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"En 2025, les pays de l’UE ont délivré 3,9 millions de premiers titres de séjour à des ressortissants de pays tiers, dont 202 100 à des ressortissants marocains. Eurostat recense séparément 669 710 premières demandes d’asile, toutes nationalités confondues. Ces séries décrivent des démarches administratives différentes et ne s’additionnent pas.","en":"In 2025, EU countries issued 3.9 million first residence permits to non-EU citizens, including 202,100 to Moroccan citizens. Eurostat separately recorded 669,710 first-time asylum applications across all nationalities. These are different administrative series and cannot be added together."},lang)}</Prose>
@@ -10895,6 +10772,9 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
       />
 
       <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
+      <EvidenceLab lang={lang} text={text} exportRows={exportRows}/>
+      <SurveyPanel lang={lang} exportRows={exportRows}/>
+      <FieldNotes lang={lang} topic="internal"/>
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Comment lire le rapport 2026 de l’OIM ?","en":"Reading the World Migration Report 2026"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
@@ -11679,6 +11559,7 @@ const TabMethodology = ({ text, lang, children }) => (
     />
 
     <BarreSection lang={lang} report={{id:'method'}} />
+      <ContributionKit lang={lang} exportRows={exportRows}/>
 
     <Reperes
       lang={lang}
@@ -12954,6 +12835,7 @@ export default function App() {
         ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026'],
         ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026'],
         ['Visa openness (/100)',display.avoi,2026,'AfDB / AUC, AVOI 2026, Annex 2'],
+      ...Object.entries(surveyCSV(display.iso2)).map(([key,value])=>[key,value,'2024-2025',voicesURL]),
         ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url]),
       ] : []),
 
@@ -12968,6 +12850,7 @@ export default function App() {
       id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region: region,
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
+      ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:c.remittances_year===2024?c.remittances:null,
       idp_reference_year:2025, refugees_reference_year:2024,
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
       avoi_0_100:c.avoi, avoi_year:2026, avoi_2024_rounded:c.avoi_2024, visa_free:visa2026[c.iso2].free, visa_on_arrival:visa2026[c.iso2].arrival, visa_prior:visa2026[c.iso2].before,
@@ -13477,7 +13360,9 @@ export default function App() {
                       <li><span className="fiche-chaine-quoi">{text.modal.impact}</span><Prose className="fiche-etroit" lang={lang}>{display.impact}</Prose></li>
                     </ol>
                   </div>
+
                 )}
+                {!display.isRegion && <SurveyPanel lang={lang} iso={display.iso2} />}
               </section>
 
               {/* 02 — QUI SE DÉPLACE ---------------------------------------- */}

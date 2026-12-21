@@ -1,3 +1,4 @@
+import {voices, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
 import {atlasMap} from './atlasMap.js';
 import { renderReport } from './renderReport.js';
 import { countryData } from '../data/countries.js';
@@ -19,6 +20,9 @@ const registry='https://au.int/en/treaties';
 const site='https://souths-mobility.vercel.app/';
 const linkName=url=>url?.split('/')[2]?.replace(/^www\./,'') || '';
 const sources={
+  survey:['Afrobarometer · African Insights 2026 · fig. 7–9',voicesURL],
+  jlmp:['AU · JLMP · 4th edition · fig. 3.6',labourURL],
+  uganda:['UBOS · PISCES · Table 6.3',ugandaURL],
   stock:['UN DESA · International Migrant Stock 2024',SOURCE_MONDE.url],
   visa:['AfDB / AUC · Africa Visa Openness Report 2026 · Annex 2, p. 53',visaSource],
   hcr:['UNHCR · Refugee Data Finder · 2014 / 2024',UNHCR_SOURCE.url],
@@ -37,7 +41,7 @@ export function buildReport(input,language) {
   const country=l('Pays','Country');
   const name=c=>t(c.name);
   const title=l('Mobilités africaines','African mobility');
-  const doc={compact:['gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
+  const doc={compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
@@ -83,26 +87,35 @@ export function buildReport(input,language) {
   } else if(id==='atlas'){
     const {layer}=input;
     const [key,label,unit,year,src]=({
+      opinion:['support',l('Soutien à la libre circulation régionale','Support for regional free movement'),'%', '2024–2025','survey'],
+      frontieres:['difficult',l('Difficulté perçue aux frontières','Perceived difficulty crossing borders'),'%', '2024–2025','survey'],
+      aspirations:['lot',l('Émigration très envisagée','Gave emigration a lot of thought'),'%', '2024–2025','survey'],
       accueil:['evolution',l('Migrants dans la population','Migrants in the population'),'%',2024,'stock'],
       effectif:['stock',l('Migrants internationaux','International migrants'),l('Personnes','People'),2024,'stock'],
       ouvre:['avoi',l('Ouverture des visas','Visa openness'),'/ 100',2026,'visa'],
       deplace:['idp_conflict',l('Déplacement interne lié aux conflits','Conflict displacement'),l('Personnes','People'),l('Fin 2025','End 2025'),'idp'],
       climat:['idp_disaster',l('Déplacement interne lié aux catastrophes','Disaster displacement'),l('Personnes','People'),l('Fin 2025','End 2025'),'idp'],
       refugies:['refugees_hosted',l('Réfugiés accueillis','Refugees hosted'),l('Personnes','People'),2024,'hcr'],
-      argent:['remittances',l('Transferts de fonds reçus','Remittances received'),l('% du PIB','% of GDP'),l('Année par pays','Year by country'),'cash'],
+      argent:['remittances',l('Transferts de fonds reçus','Remittances received'),l('% du PIB','% of GDP'),2024,'cash'],
       femmes:['female',l('Femmes parmi les migrants internationaux','Women among international migrants'),'%',2024,'stock'],
       ratifie:['treaties',l('Dépôts de traités','Treaty deposits'),'/ 6',l('Six instruments','Six instruments'),'au'],
       compte:['census',l('Recensements de population','Population censuses'),'',l('Cycle 2020','2020 round'),'census']
     })[layer];
     header(label,'Atlas   /   '+year+'   /   '+size(items.length,'pays','countries'));
-    doc.map=atlasMap(all,items,key,lang,unit);
+    const adapt=c=>src==='survey'?{...c,[key]:voices[c.iso2]?.[key]??null}:
+      key==='remittances' && c.remittances_year!==2024 ? {...c,remittances:null} : c;
+    const selected=items.map(adapt);
+    doc.map=atlasMap(all.map(adapt),selected,key,lang,unit);
     doc.map.unit=key==='avoi'?l('Score sur 100','Score out of 100'):key==='treaties'?l('Dépôts sur 6','Deposits out of 6'):unit;
     const explanations={
+      support:l('Part des adultes favorables à la liberté de vivre et travailler dans un autre pays de leur région. Enquête dans 38 pays.','Adults favouring freedom to live and work in another country in their region. Survey in 38 countries.'),
+      difficult:l('Part des adultes jugeant difficile ou très difficile de franchir une frontière pour travailler ou commercer. Pays de l’enquête, sans destination précisée.','Adults describing border crossings for work or trade as difficult or very difficult. Survey country, with no specific destination.'),
+      lot:l('Part des adultes ayant beaucoup envisagé de vivre à l’étranger. Une aspiration peut rester sans suite. Les petits écarts peuvent tenir à l’échantillonnage.','Adults who gave a lot of thought to living abroad. Plans may never materialise. Small differences may reflect sampling uncertainty.'),
       avoi:l('Le score résume les formalités imposées aux ressortissants des 53 autres pays. Il varie de 0 à 100. Une autorisation électronique préalable peut faire baisser le score même en l’absence de visa classique.','The score summarises entry requirements for nationals of the other 53 countries. It ranges from 0 to 100. Prior electronic authorisation can lower the score even without a conventional visa.'),
       stock:l('Nombre de migrants internationaux résidant dans le pays à mi-année, toutes origines confondues.','International migrants residing in the country at mid-year, across all origins.'),
       evolution:l('Part des migrants internationaux dans la population du pays de résidence à mi-année.','International migrants as a share of the resident population at mid-year.'),
       female:l('Part des femmes parmi les migrants internationaux résidant dans chaque pays.','Women as a share of the international migrant population living in each country.'),
-      remittances:l('Les transferts personnels reçus sont rapportés au PIB. Le tableau indique la dernière année disponible pour chaque pays.','Personal remittances received as a share of GDP. The table gives the latest available year for each country.'),
+      remittances:l('Transferts personnels reçus en proportion du PIB en 2024. Les fiches pays conservent le dernier millésime disponible.','Personal remittances received as a share of GDP in 2024. Country profiles retain the latest available year.'),
       idp_disaster:l('Personnes encore déplacées dans leur pays à la suite de catastrophes, y compris celles d’origine géophysique.','People still displaced within their own country by disasters, including geophysical hazards.'),
       idp_conflict:l('Personnes encore déplacées dans leur pays du fait de conflits et de violences à la fin de 2025.','People still displaced within their country by conflict and violence at the end of 2025.'),
       refugees_hosted:l('Nombre de réfugiés par pays d’accueil, selon le HCR. Les demandes d’asile en cours sont comptées séparément.','Refugees by host country as reported by UNHCR. Pending asylum claims are counted separately.'),
@@ -112,9 +125,10 @@ export function buildReport(input,language) {
     doc.lead=explanations[key];
     doc.mapNote=key==='census'?l('Le cycle 2020 couvre les années 2015 à 2024. Les dates prévues et les opérations réalisées sont distinguées.','The 2020 round covers 2015 to 2024. Scheduled and completed operations are distinguished.'):l('Les seuils sont calculés sur les valeurs disponibles pour les 54 pays. Chaque classe regroupe les valeurs supérieures à la borne basse et inférieures ou égales à la borne haute. Les classes vides sont omises.','Thresholds use available values across the 54 countries. Intervals exclude the lower bound and include the upper bound. Empty intervals are omitted.');
     doc.mapNote+=' '+l('Les points indiquent les petits territoires. Un tiret dans le tableau indique une valeur indisponible.','Dots mark small territories. A dash in the table denotes missing data.');
+    if(src==='survey'||key==='remittances'||key==='refugees_hosted')doc.mapNote=l('Valeurs disponibles','Available values')+' · '+selected.filter(c=>valid(c[key])).length+' / '+selected.length+'. '+l('Les seuils utilisent les observations disponibles sur le continent. Un tiret signifie que le pays est absent de la série ou de la période.','Thresholds use available observations across Africa. A dash marks a country outside the series or reference period.');
     if(key==='census')table(label,[[country,174],[l('Statut','Status'),180],[l('Date de la série','Series date'),163]],ordered(items).map(c=>[name(c),status(c),census(c)?.r2020||missing]));
     else {
-      const sorted=items.map(c=>[name(c)+(key==='remittances'&&c.remittances_year?'  ·  '+c.remittances_year:''),key==='treaties'?deposits(c):c[key]])
+      const sorted=selected.map(c=>[name(c),key==='treaties'?deposits(c):c[key]])
         .sort((a,b)=>(valid(b[1])?Number(b[1]):-1)-(valid(a[1])?Number(a[1]):-1));
       chart(country,sorted,unit,l('Comparaison par pays','Country comparison'),key==='avoi'?100:key==='treaties'?6:null);
     }
@@ -136,10 +150,13 @@ export function buildReport(input,language) {
     header(l('Travail et migrations','Labour and migration'),count+'   /   NORMLEX 2025',
       l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne suffit pas à mesurer l’accès effectif aux droits.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts alone cannot measure effective access to rights.'));
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
+    table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
   } else if(id==='corridors'){
     header(l('Corridors intra-africains','Intra-African corridors'),choices+'   /   UN DESA · IOM',l('Exemples de stocks bilatéraux présentés dans la section. Chaque ligne associe une origine à un pays de résidence. Les effectifs ne représentent pas des départs annuels.','Selected bilateral stocks shown in this section. Each row pairs an origin with a country of residence. Counts do not represent annual departures.'));
     chart(l('Origine > résidence','Origin > residence'),items.map(c=>[t(c.note),c.poids]),l('Personnes','People'),l('Corridors documentés','Documented corridors'));
     doc.sources.push(['UN DESA · International Migrant Stock',SOURCE_MONDE.url],['IOM · World Migration Report','https://worldmigrationreport.iom.int/']);
+    table(l('Ouganda · passages enregistrés en 2024, milliers','Uganda · recorded crossings in 2024, thousands'),[[l('Point de passage','Crossing point'),217],[l('Entrées','Arrivals'),150],[l('Sorties','Departures'),150]],ugandaBorders.map(r=>[r.post==='Others'?l('Autres','Others'):r.post,num(r.arrivals),num(r.departures)]));
+    cards(l('Unité de compte','Counting unit'),[{title:'PISCES · 2024',body:l('Une personne peut traverser plusieurs fois. Les sommes peuvent différer par arrondi.','A person can cross multiple times. Published totals can differ due to rounding.')}]);cite('uganda');
   } else if(id==='evidence'){
     header(l('Vérification des affirmations','Evidence check'),size(items.length,'affirmations','claims'),l('Chaque notice distingue l’affirmation examinée, le résultat de la vérification et les limites des données.','Each entry separates the claim, the assessment and the limits of the evidence.'));
     cards(l('Résultats et références','Results and references'),items.map((f,i)=>({
@@ -185,7 +202,7 @@ export function buildReport(input,language) {
     header(title,l('Gouvernance internationale','International governance'),lead);
     cards(id==='sdgs'?l('Cibles retenues','Selected targets'):l('Objectifs','Objectives'),rows.map(o=>({title:[o.num,o.title].filter(Boolean).join('   /   '),body:o.desc})));
     doc.sources.push([title+'   /   '+linkName(url),url]);
-  } else if(id==='data'){
+    } else if(id==='data'){
     header(l('Recensements et indicateurs','Censuses and indicators'),count+'   /   '+l('Cycles 1970 à 2020','1970 to 2020 rounds'),
       l('Les en-têtes indiquent les cycles internationaux. Une date prévue ne confirme pas la réalisation du recensement. Le statut précise la situation du cycle 2020.','Columns indicate international rounds. A planned date does not confirm a census was held. The status refers to the 2020 round.'));
     table(l('Années de référence par cycle','Reference years by round'),[[country,127],...[1970,1980,1990,2000,2010,2020].map(y=>[String(y),46]),[l('Statut','Status'),114]],ordered(all).map(c=>[name(c),...[1970,1980,1990,2000,2010,2020].map(y=>String(census(c)?.['r'+y]||'').match(/(?:19|20)\d{2}/)?.[0]||missing),status(c)]));
@@ -229,6 +246,14 @@ export function buildReport(input,language) {
       title:l('Sources du dépositaire','Depositary records'),
       body:l('Chaque titre ouvre la liste officielle de l’Union africaine. La première date correspond au dépôt et la seconde à la liste consultée. Les actes postérieurs peuvent manquer.','Each heading opens the African Union status list. The first date identifies the deposit and the second dates the list. Later actions may be missing.'),url:registry
     }]);
+    if(voices[c.iso2]){
+      const s=voices[c.iso2];
+      cards('Afrobarometer · 2024–2025',[{title:l('Adultes interrogés','Surveyed adults'),body:
+        l('Soutien à la libre circulation régionale','Support for regional free movement')+' · '+s.support+' %   /   '+
+        l('Passage jugé difficile pour travailler ou commercer','Crossing seen as difficult for work or trade')+' · '+s.difficult+' %   /   '+
+        l('Ont beaucoup envisagé d’émigrer','Gave emigration a lot of thought')+' · '+s.lot+' %',url:voicesURL}]);
+      cite('survey');
+    }
     cite('stock','hcr','idp','cash','ilo','visa');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
