@@ -2781,33 +2781,43 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
 };
 
 
-// Barre d’outils de section : sous le bandeau, alignee a droite, la meme
-// partout.
-//
-// L’export PDF n’existait que dans Gouvernance. Une fonction offerte dans une
-// seule section sur douze n’est pas une fonction : personne ne va la chercher
-// ailleurs, et celui qui la trouve croit qu’elle vaut pour tout le site. Elle
-// est donc au meme endroit dans chaque section — l’impression emporte deja le
-// pied de citation, rendu pour toutes les sections.
-//
-// Les exports CSV, eux, restent contre le tableau qu’ils exportent : un bouton
-// « Recensements (CSV) » en haut de page ne dirait pas ce qu’il telecharge.
-// Ceux qui portent sur la section entiere peuvent etre passes en enfants.
-const BarreSection = ({ lang, children = null }) => (
-  // La barre porte son nom pour que la mise en page puisse la placer. Elle est
-  // appelee en tete de section dans treize composants ; plutot que de deplacer
-  // treize appels, la feuille de style la renvoie en pied. Le resultat est le
-  // meme partout, et il ne peut pas deriver d’une section a l’autre.
+// Generate the report on demand. Browser printing remains a separate action.
+const ReportButton = ({ lang, report, compact = false }) => {
+  const [state, setState] = useState('ready');
+  const busy = state === 'busy';
+  const empty = report.items?.length === 0;
+  const label = compact ? (lang === 'ar' ? 'PDF · FR' : 'PDF') :
+    tr({fr:'Télécharger le dossier PDF',en:'Download PDF report',ar:'تنزيل التقرير بالفرنسية (PDF)'},lang);
+  const start = async () => {
+    if (busy || empty) return;
+    setState('busy');
+    try {
+      const { downloadReport } = await import('./pdf/reports.js');
+      downloadReport(report,lang);
+      setState('ready');
+    } catch (error) {
+      console.error('Report generation failed',error);
+      setState('error');
+    }
+  };
+  return <>
+    <button type="button" disabled={busy || empty} onClick={start} aria-busy={busy}
+      className={compact ? 'inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-sm text-xs font-bold' :
+        'barre-section-pdf inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
+      <Download className="w-3.5 h-3.5" aria-hidden="true"/>
+      <span>{empty ? tr({fr:'Aucun résultat',en:'No results',ar:'لا نتائج'},lang) : busy ?
+        tr({fr:'Préparation du PDF…',en:'Building PDF…',ar:'جارٍ إعداد الملف…'},lang) : label}</span>
+    </button>
+    {state === 'error' && <span className="text-xs" role="alert">
+      {tr({fr:'Le PDF n’a pas pu être généré. Réessayer.',en:'PDF generation failed. Try again.',ar:'تعذر إنشاء الملف. أعد المحاولة.'},lang)}
+    </span>}
+  </>;
+};
+
+const BarreSection = ({ lang, report, children = null }) => (
   <div className="barre-section flex flex-wrap items-center justify-end gap-2 print:hidden">
     {children}
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="barre-section-pdf inline-flex items-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold"
-    >
-      <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-      <span>{tr({ fr: "Exporter cette section (PDF)", en: "Export this section (PDF)" }, lang)}</span>
-    </button>
+    <ReportButton lang={lang} report={report}/>
   </div>
 );
 
@@ -3965,18 +3975,13 @@ const weightedAverage = (countries, getter) => {
   return weightSum > 0 ? valSum / weightSum : null;
 };
 
-// Pays africains ouvrant leur territoire à l’ensemble des ressortissants africains.
-// Vérifié août 2026 ; distingue l’exemption de visa réelle du simple gratuité de visa.
-// Sources : annonces officielles nationales et Africa Visa Openness Index (BAD/CUA).
-const visaOpenToAllAfrica = {
-  bj: { tier: 'full', since: 2017, note: { fr: "Exemption de visa pour tous les ressortissants africains depuis 2017.", en: "Visa-free entry for all African nationals since 2017." } },
-  gm: { tier: 'full', since: 2019, note: { fr: "Exemption de visa pour tous les ressortissants africains depuis 2019.", en: "Visa-free entry for all African nationals since 2019." } },
-  rw: { tier: 'full', since: 2023, note: { fr: "Exemption de visa pour tous les ressortissants africains, annoncée en novembre 2023.", en: "Visa-free entry for all African nationals, announced November 2023." } },
-  sc: { tier: 'full', since: null, note: { fr: "Pionnier continental : aucune obligation de visa préalable, pour toutes les nationalités.", en: "Continental pioneer: no prior visa requirement, for all nationalities." } },
-  ke: { tier: 'partial', since: 2025, note: { fr: "Exemption d’autorisation électronique (eTA) étendue à tous les États africains sauf la Somalie et la Libye (Conseil des ministres, janvier 2025 ; mise en œuvre 2025). Séjour de 2 mois ; 6 mois pour les ressortissants de la CAE.", en: "Electronic travel authorisation (eTA) exemption extended to all African states except Somalia and Libya (Cabinet, January 2025; implemented 2025). Two-month stay; six months for EAC nationals." } },
-  gh: { tier: 'announced', since: 2026, note: { fr: "Visa gratuit — et non supprimé — pour tous les passeports africains à compter du 25 mai 2026 : la demande en ligne reste requise, seuls les frais sont levés.", en: "Free visa — not abolished — for all African passports from 25 May 2026: an online application is still required, only the fee is waived." } },
-  cg: { tier: 'announced', since: 2027, note: { fr: "Exemption de visa pour tous les ressortissants africains annoncée à compter de 2027 (non encore en vigueur).", en: "Visa-free entry for all African nationals announced from 2027 (not yet in force)." } },
-};
+// The four markers use the same 53 bilateral cases as the table and exports.
+const visaOpenToAllAfrica = Object.fromEntries(Object.entries(visa2026)
+  .filter(([, row]) => row.free === 53)
+  .map(([iso]) => [iso, {tier:'full', note:{
+    fr:'Les 53 autres nationalités sont classées sans visa dans l’édition 2026. D’autres formalités peuvent s’appliquer.',
+    en:'The 2026 edition classifies all 53 other nationalities as visa-free. Other formalities may apply.'
+  }}]));
 
 const visaOpenTiers = {
   full: {
@@ -3984,16 +3989,7 @@ const visaOpenTiers = {
     style: "bg-emerald-50 text-emerald-800 border-emerald-300",
     dot: "text-emerald-500 fill-emerald-400",
   },
-  partial: {
-    label: { fr: "Ouvert avec exceptions", en: "Open with exceptions" },
-    style: "bg-lime-50 text-lime-800 border-lime-300",
-    dot: "text-lime-500 fill-lime-400",
-  },
-  announced: {
-    label: { fr: "Annoncé, pas encore effectif", en: "Announced, not yet in force" },
-    style: "bg-amber-50 text-amber-800 border-amber-300",
-    dot: "text-amber-500 fill-amber-400",
-  },
+
 };
 
 // Carte d’appartenance : identifiant numérique (M49) -> { iso2, nom } pour les 54 pays.
@@ -5465,7 +5461,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         </div>
       </SceneFlux>
 
-      <BarreSection lang={lang}>
+      <BarreSection lang={lang} report={{id:'atlas',layer:couche.cle,items:filteredCountries}}>
         <CsvButton onClick={exportCountriesCSV}
                    label={L('54 pays — tous indicateurs (CSV)', '54 countries — all indicators (CSV)', { ar: '54 بلداً — كل المؤشرات (CSV)' })} />
       </BarreSection>
@@ -6282,7 +6278,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry 
         icon={Globe}
       />
 
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'home'}} />
 
       {/* Releve de chiffres : une seule feuille divisee par des filets, plutot que
           quatre vignettes posees cote a cote. */}
@@ -6660,7 +6656,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
           {L('Rechercher une affirmation', 'Find a claim', {ar:'البحث عن ادعاء'})}
         </button>
       </div>
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'evidence',items:results}} />
 
       <Reperes
         lang={lang}
@@ -7661,7 +7657,7 @@ const TabForced = ({ text, lang, children }) => {
         icon={ShieldAlert}
       />
 
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'forced'}} />
       {children}
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Déplacement forcé dans le monde","en":"Forced displacement worldwide"},lang)}</h2>
@@ -8108,7 +8104,7 @@ const TabLabour = ({ text, lang, children }) => {
         icon={Briefcase}
       />
 
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'labour'}} />
       {children}
 
       <div className="flex justify-end print:hidden">
@@ -8454,7 +8450,7 @@ const TabClimat = ({ text, lang, children }) => {
         icon={Leaf}
       />
       {children}
-      <BarreSection lang={lang}>
+      <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:filtre}}>
         <CsvButton onClick={exporter} label={L('Mobilité climatique (CSV)', 'Climate mobility (CSV)')} />
       </BarreSection>
 
@@ -8618,7 +8614,7 @@ const TabCorridors = ({ text, lang, children }) => {
         </div>
       </SceneFlux>
 
-      <BarreSection lang={lang}>
+      <BarreSection lang={lang} report={{id:'corridors',items:rangs}}>
         <CsvButton onClick={exporterCorridors}
                    label={L('Corridors documentés (CSV)', 'Documented corridors (CSV)', { ar: 'الممرات الموثقة (CSV)' })} />
       </BarreSection>
@@ -9317,7 +9313,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         icon={Landmark}
       />
 
-      <BarreSection lang={lang}>
+      <BarreSection lang={lang} report={{id:activeSdgzTab,pacts:t[lang === 'en'?'en':'fr'].sdg_section,items:activeSdgzTab==='matrix'?legalMatrixData:activeSdgzTab==='recs'?recsClasses:auFrameworks}}>
         <CsvButton onClick={exportRecsCSV} label={tr({ fr: "CER (CSV)", en: "RECs (CSV)" }, lang)} />
         <CsvButton onClick={exportLegalMatrixCSV} label={tr({ fr: "Séjours · sélection (CSV)", en: "Stays · selection (CSV)" }, lang)} />
       </BarreSection>
@@ -10424,7 +10420,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
         icon={BookOpen}
       />
 
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'library',items:filteredSections}} />
 
       {/* QUATRE COMPTES ÉCRITS À LA MAIN, DONT TROIS AVAIENT DÉRIVÉ.
             Ce panneau annonçait « Soixante-sept références » quand le bandeau,
@@ -10934,7 +10930,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         icon={Database}
       />
 
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Comment lire le rapport 2026 de l’OIM ?","en":"Reading the World Migration Report 2026"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
@@ -11423,7 +11419,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
         icon={Brain}
       />
 
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'glossary',items:filteredCategories}} />
 
       <Reperes
         lang={lang}
@@ -11580,8 +11576,8 @@ const methodPipeline = [
     icon: Download,
     title: { fr: "5. Restitution traçable", en: "5. Traceable output" },
     body: {
-      fr: "Chaque jeu de données affiché est exportable (CSV) et chaque export PDF embarque la source, l’adresse de la plateforme et la référence de citation, afin qu’un document sorti de son contexte reste attribuable.",
-      en: "Every displayed dataset is exportable (CSV) and every PDF export embeds the source, the platform address, and the citation reference, so a document taken out of context remains attributable."
+      fr: "Les exports CSV reprennent les données des tableaux concernés. Les dossiers PDF indiquent les sources, le périmètre et la date de génération.",
+      en: "CSV exports contain the relevant table data. PDF reports identify their sources, scope and generation date."
     }
   },
 ];
@@ -11715,7 +11711,7 @@ const TabMethodology = ({ text, lang, children }) => (
       icon={Database}
     />
 
-    <BarreSection lang={lang} />
+    <BarreSection lang={lang} report={{id:'method'}} />
 
     <Reperes
       lang={lang}
@@ -12097,24 +12093,24 @@ const TabAbout = ({ text, lang, children }) => {
           la seule section du site sans son bouton d export : la page qui dit
           d ou vient la plateforme et ce qu elle ne pretend pas etre ne pouvait
           pas s imprimer, quand tout le reste le pouvait. */}
-      <BarreSection lang={lang} />
+      <BarreSection lang={lang} report={{id:'about'}} />
 
 
       <Reperes
         lang={lang}
         chapo={{ fr: 'Comment lire cette section', en: 'How to read this section' }}
-        titre={{ fr: "Ce que la plateforme est, et ce qu’elle ne prétend pas être", en: 'What the platform is, and what it does not claim to be' }}
+        titre={{fr:'Origine et périmètre du projet',en:'Project background and scope'}}
         chapeau={{
-          fr: "Une plateforme indépendante, adossée à une recherche doctorale en cours, sur les mobilités humaines africaines. Elle rassemble des données publiques et les met en forme, sans en produire aucune, hormis les rares séries qu’elle signale explicitement comme des compilations de l’auteur.",
-          en: 'An independent platform, backed by ongoing doctoral research, on African human mobility. It gathers public data and puts it into shape, producing none itself, apart from the few series it explicitly flags as the author’s own compilations.'
+          fr: "African Mobility Hub rassemble des données publiques, des textes juridiques et des travaux de recherche sur les mobilités africaines. Les calculs réalisés pour la plateforme sont identifiés dans les notices.",
+          en: "African Mobility Hub brings together public data, legal instruments and research on African mobility. Notes identify calculations made for the platform."
         }}
         notions={[
           { mot: { fr: 'Indépendante', en: 'Independent' },
             sens: { fr: "Le projet ne répond à aucune commande et ne reçoit aucun financement institutionnel, de sorte que le périmètre retenu, les définitions employées et les sources écartées n’engagent que leur auteur.", en: 'The project answers to no commission and receives no institutional funding, so that the perimeter adopted, the definitions used and the sources set aside commit no one but their author.' } },
-          { mot: { fr: 'Adossée, pas confondue', en: 'Backed by, not merged with' },
-            sens: { fr: "Le cadre conceptuel provient d’une thèse en cours, mais la plateforme n’en est ni le résumé ni la publication : elle n’expose que des données déjà publiques et les notions qui servent à les lire.", en: 'The conceptual frame comes from an ongoing thesis, but the platform is neither its summary nor its publication: it presents only data that is already public, and the concepts used to read it.' } },
-          { mot: { fr: 'Ce qu’elle n’est pas', en: 'What it is not' },
-            sens: { fr: "Elle n’est ni un observatoire officiel, ni une source primaire, ni un service de veille en temps réel : elle ne mesure rien elle-même et ne se prévaut d’aucun mandat institutionnel.", en: 'It is neither an official observatory, nor a primary source, nor a real-time monitoring service: it measures nothing itself and claims no institutional mandate.' } },
+          {mot:{fr:'Origine du projet',en:'Research background'},
+           sens:{fr:'Le projet prolonge les recherches doctorales de Yassine Ben Mokhtar à l’Université internationale de Rabat sur la gouvernance migratoire africaine.',en:'The project builds on Yassine Ben Mokhtar’s doctoral research at the International University of Rabat on African migration governance.'}},
+          {mot:{fr:'Actualisation',en:'Updates'},
+           sens:{fr:'Chaque série conserve son millésime. Pour une démarche administrative, consulter la dernière publication de l’autorité compétente.',en:'Each series retains its own reference period. For administrative procedures, consult the latest guidance from the relevant authority.'}},
           { mot: { fr: 'En développement', en: 'In development' },
             sens: { fr: "Les contenus s’enrichissent au fil des vérifications, et une donnée manquante y est signalée comme telle plutôt que remplacée par une estimation.", en: 'Content grows as verification proceeds, and a missing figure is flagged as missing rather than replaced by an estimate.' } },
         ]}
@@ -13780,7 +13776,12 @@ export default function App() {
               <span className="hidden md:block">{tr({fr:'Télécharger la fiche',en:'Download profile',ar:'تنزيل البطاقة'},lang)}</span>
               <div className="flex items-center space-x-2 rtl:space-x-reverse w-full sm:w-auto justify-end">
                 <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />
-                <button onClick={() => window.print()} className="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 rtl:space-x-reverse bg-slate-900 text-white hover:bg-slate-800 px-4 py-2 rounded-sm text-[11px] font-bold transition-colors shadow-sm"><Printer className="w-3.5 h-3.5" /> <span>{text.modal.export_pdf}</span></button>
+                {display.iso2 && <ReportButton lang={lang} compact report={{id:'country',iso:display.iso2}}/>}
+                <button type="button" onClick={() => window.print()} aria-label={tr({fr:'Imprimer la fiche',en:'Print profile',ar:'طباعة البطاقة'},lang)}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold">
+                  <Printer className="w-4 h-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">{tr({fr:'Imprimer',en:'Print',ar:'طباعة'},lang)}</span>
+                </button>
               </div>
             </div>
           </div>

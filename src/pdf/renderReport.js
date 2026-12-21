@@ -1,0 +1,202 @@
+// A4 vector pages. Only the three built-in Latin fonts and HTTPS links are used.
+// Object offsets and stream lengths are byte counts: all PDF syntax stays ASCII.
+const WIN = '€_‚ƒ„…†‡ˆ‰Š‹Œ_Ž__‘’“”•–—˜™š›œ_žŸ';
+const clean = value => String(value ?? '').normalize('NFC')
+  .replace(/[\u00a0\u202f\s]+/gu,' ').replace(/→/g,' > ').replace(/←/g,' < ')
+  .replace(/[−‑]/g,'-').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/≈/g,'~')
+  .replace(/[^\x20-\x7e\xa0-\xff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/gu,c => {
+    const letter=c.normalize('NFD')[0];
+    return /[A-Za-z]/.test(letter) ? letter : ' ';
+  }).trim();
+
+function literal(s) {
+  return '(' + clean(s).replace(/[()\\]|[^\x20-\x7e]/g,c => {
+    const n=c.charCodeAt(0);
+    return n<128 ? '\\'+c : '\\'+(n<=255?n:128+WIN.indexOf(c)).toString(8);
+  }) + ')';
+}
+const rgb = hex => hex.match(/../g).map(n=>(parseInt(n,16)/255).toFixed(3)).join(' ');
+const W=595, H=842, X=39, width=W-X*2, bottom=773;
+const ink='112F3E', teal='086C67', gold='C48B40', soft='ECF4F2', muted='44616B', line='CADBD9', white='FFFFFF';
+const base='https://souths-mobility.vercel.app/';
+const fonts=['Helvetica','Helvetica-Bold','Times-Bold'];
+
+function encode(pages,title) {
+  const objects=['','<< /Type /Catalog /Pages 2 0 R >>',''];
+  const add=s=>objects.push(s)-1;
+  fonts.forEach(f=>add('<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>'));
+  const info=add('<< /Title '+literal(title)+' /Author (African Mobility Hub) /Creator (African Mobility Hub) >>');
+  const kids=pages.map(page=>{
+    const content=page.ops.join('\n')+'\n';
+    const stream=add('<< /Length '+content.length+' >>\nstream\n'+content+'endstream');
+    const links=page.links.map(({x,y,w,h,url})=>{
+      const id=add('<< /Type /Annot /Subtype /Link /Rect ['+[x,H-y-h,x+w,H-y].join(' ')+'] /Border [0 0 0] /A << /S /URI /URI '+literal(url)+' >> >>');
+      return id+' 0 R';
+    });
+    return add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+stream+' 0 R /Annots ['+links.join(' ')+'] >>')+' 0 R';
+  });
+  objects[2]='<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>';
+  let pdf='%PDF-1.4\n', refs='0000000000 65535 f \n';
+  for(let i=1;i<objects.length;i++){
+    refs+=String(pdf.length).padStart(10,'0')+' 00000 n \n';
+    pdf+=i+' 0 obj\n'+objects[i]+'\nendobj\n';
+  }
+  const offset=pdf.length;
+  pdf+='xref\n0 '+objects.length+'\n'+refs+'trailer\n<< /Size '+objects.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+offset+'\n%%EOF\n';
+  if(/[^\x00-\x7f]/.test(pdf)) throw new Error('Invalid PDF encoding');
+  return new Blob([pdf],{type:'application/pdf'});
+}
+
+export function renderReport(doc) {
+  // Standard Type 1 advance widths, in thousandths of an em, WinAnsi 32..255.
+  // Independent of installed browser fonts and screen size.
+  const widths=[
+    [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,0,556,1000,222,556,333,1000,556,556,333,1000,667,333,1000,1000,611,1000,1000,222,222,333,333,350,556,1000,333,1000,500,333,944,1000,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],
+    [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,0,556,1000,278,556,500,1000,556,556,333,1000,667,333,1000,1000,611,1000,1000,278,278,500,500,350,556,1000,333,1000,556,333,944,1000,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],
+    [250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520,0,500,1000,333,500,500,1000,500,500,333,1000,556,333,1000,1000,667,1000,1000,333,333,500,500,350,500,1000,333,1000,389,333,722,1000,444,722,250,333,500,500,500,500,220,500,333,747,300,500,570,333,747,333,400,570,300,300,333,556,540,250,333,300,330,500,750,750,750,500,722,722,722,722,722,722,1000,722,667,667,667,667,389,389,389,389,722,722,778,778,778,778,778,570,778,722,722,722,722,722,611,556,500,500,500,500,500,500,722,444,444,444,444,444,278,278,278,278,500,556,500,500,500,500,500,570,500,556,556,556,556,500,556,500]
+  ];
+  const measure=(s,size,font=1)=>{
+    let sum=0;
+    for(const ch of clean(s)){
+      const code=ch.charCodeAt(0);
+      const idx=(code<=255 ? code : 128+WIN.indexOf(ch))-32;
+      sum+=widths[font-1][idx]||1000;
+    }
+    return sum*size/1000;
+  };
+  const wrap=(s,size,font,limit)=>{
+    const out=[]; let row='';
+    for(let word of clean(s).split(' ')){
+      if(row && measure(row+' '+word,size,font)>limit*.968){out.push(row);row='';}
+      while(measure(word,size,font)>limit*.968){
+        let i=1;
+        while(i<word.length && measure(word.slice(0,i+1),size,font)<limit*.968)i++;
+        out.push(word.slice(0,i));word=word.slice(i);
+      }
+      row+=(row?' ':'')+word;
+    }
+    if(row)out.push(row);
+    return out;
+  };
+  const pages=[];
+  let page,y;
+  const rect=(x,t,w,h,c)=>page.ops.push(rgb(c)+' rg '+[x,H-t-h,w,h].join(' ')+' re f');
+  const text=(s,x,t,size=10,font=1,c=ink,max=width)=>{
+    const str=clean(s);
+    const scale=Math.min(100,Math.floor(98*max/Math.max(1,measure(str,size,font))));
+    page.ops.push('BT /F'+font+' '+size+' Tf '+scale+' Tz '+rgb(c)+' rg '+x+' '+(H-t)+' Td '+literal(str)+' Tj ET');
+  };
+  function link(url,x,t,w,h){
+    if(!url)return;
+    try {
+      const target=new URL(url);
+      if(['https:','http:'].includes(target.protocol))page.links.push({x,y:t,w,h,url:target.href});
+    } catch { /* Bibliographic entries without a usable address remain plain text. */ }
+  }
+  const start=()=>{
+    page={ops:[],links:[]};pages.push(page);
+    const first=pages.length===1;
+    rect(0,0,W,first?114:62,ink);
+    rect(0,0,6,first?114:62,gold);
+    for(let i=0;i<5;i++){
+      const pts=[];
+      for(const [r,a,b] of [[13,0,10],[8,10,0]]){
+        for(let j=a;;j+=a>b?-1:1){
+          const theta=-1.57+1.25664*i+j*.11;
+          pts.push((52+r*Math.cos(theta)).toFixed(2)+' '+(H-31-r*Math.sin(theta)).toFixed(2)+(pts.length?' l':' m'));
+          if(j===b)break;
+        }
+      }
+      page.ops.push(rgb(['D9AC69','6DCCC1','EDFAF6','6DCCC1','D9AC69'][i])+' rg '+pts.join(' ')+' h f');
+    }
+    text('African Mobility Hub',74,36,15,3,white,171);
+    text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'AFE0D8',289);
+    if(first){
+      text(doc.title,X,82,28,3,white);
+      text(doc.subtitle,X,101,10,1,'C6DFE2');
+    }
+    y=first?139:87;
+  };
+  const room=h=>{if(y+h>bottom)start();};
+  start();
+  const lines=(rows,sz,font,color,step,x=X,max=width)=>{
+    for(const s of rows){room(step);text(s,x,y+sz,sz,font,color,max);y+=step;}
+  };
+  if(doc.lead){lines(wrap(doc.lead,11,1,width),11,1,ink,15);y+=13;}
+  if(doc.metrics?.length){
+    const w=width/doc.metrics.length;
+    doc.metrics.forEach(([v,k],i)=>{
+      const x=X+i*w;
+      rect(x,y,w-3,56,soft);rect(x,y,2,56,i===0?gold:teal);
+      text(v,x+10,y+24,19,3,teal,w-22);
+      text(k,x+10,y+43,9,2,ink,w-21);
+    });y+=73;
+  }
+  function heading(title,space){
+    room(30+space);rect(X,y+4,3,14,gold);
+    text(title,X+11,y+16,15,3,ink,width-11);y+=28;
+  }
+  for(const block of doc.blocks){
+    if(block.rows?.length){
+      const {cols,rows}=block;
+      const head=()=>{
+        heading(block.title,22+Math.min(3,rows.length)*20);
+        rect(X,y,width,21,ink);
+        let x=X;for(const [label,w] of cols){text(label,x+6,y+14,8.6,2,white,w-12);x+=w;}y+=21;
+      };
+      head();
+      rows.forEach((row,i)=>{
+        if(y+20>bottom)head();
+        if(i%2===0)rect(X,y,width,20,'F1F6F5');
+        let x=X;
+        cols.forEach(([,w],j)=>{
+          const value=row[j];
+          if(typeof value==='object' && value){
+            const bar=Math.max(0,Math.min(1,value.bar));
+            rect(x+6,y+8,w-12,5,'D7E5E3');
+            if(bar>0)rect(x+6,y+8,(w-12)*bar,5,teal);
+          }else text(value??'–',x+6,y+13.5,9.2,j===0?2:1,j===0?ink:muted,w-12);
+          x+=w;
+        });y+=20;
+      });
+      y+=15;
+    }
+    if(block.cards?.length){
+      let fresh=true;
+      for(const card of block.cards){
+        const t=wrap(card.title,12,2,width-12);
+        const b=wrap(card.body,10.5,1,width-12);
+        const f=wrap(card.note,9,1,width-12);
+        const h=t.length*15+b.length*14+f.length*12+28;
+        if(fresh || y+h>bottom)heading(block.title,Math.min(h,630));
+        fresh=false;
+        rect(X,y,width,.7,line);y+=8;
+        const top=y;
+        lines(t,12,2,teal,15,X,width-12);
+        if(card.url){link(card.url,X,top,width,y-top+3);text('>',W-X-9,top+11,10,2,gold,10);}
+        y+=3;lines(b,10.5,1,ink,14,X,width-12);
+        if(f.length){y+=3;lines(f,9,1,muted,12,X,width-12);}
+        y+=14;
+      }
+    }
+  }
+  if(doc.sources?.length){
+    heading(doc.en?'Sources and scope':'Sources et périmètre',Math.min(160,doc.sources.length*26));
+    for(const [label,url] of doc.sources){
+      const rows=wrap(label,9.5,1,width-15);
+      room(14*rows.length+5);const top=y;
+      text(url?'>':'–',X,y+10,10,2,gold);
+      lines(rows,9.5,1,url?teal:muted,14,X+14,width-15);
+      link(url,X,top,width,y-top);y+=5;
+    }
+  }
+  const date=new Date().toISOString().slice(0,10);
+  pages.forEach((p,i)=>{
+    page=p;rect(X,787,width,.8,line);
+    text('Ben Mokhtar, Y. (2026). African Mobility Hub. '+doc.title+'.',X,802,9,2,ink,433);
+    text('souths-mobility.vercel.app   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
+    link(base,X,805,143,16);
+    text(String(i+1).padStart(2,'0')+'   /   '+pages.length,506,812,10,2,ink,51);
+  });
+  return encode(pages,doc.title);
+}
