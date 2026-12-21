@@ -12422,13 +12422,13 @@ const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => 
   const q = new URLSearchParams();
   if (couche && couche !== 'accueil') q.set('couche', couche);
   if (region && region !== 'all') q.set('region', region);
-  if (tab==='data' && remplacer) {
+  if (tab==='data') {
     const incoming=new URLSearchParams(window.location.search);
     for(const key of ['comparaison','zone','pays']) if(incoming.has(key))q.set(key,incoming.get(key));
   }
   const suite = q.toString() ? `?${q}` : '';
-  const cible = chemin + suite + (tab==="data" && remplacer && location.hash==="#comparateur" ? "#comparateur" : "");
-  if (cible === window.location.pathname + window.location.search) return;
+  const cible = chemin + suite + (tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
+  if (cible === window.location.pathname + window.location.search + (tab==='data' && location.hash==='#comparateur' ? '#comparateur' : '')) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);
 };
 
