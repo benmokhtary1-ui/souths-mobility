@@ -93,10 +93,10 @@ export const glossaryData = [
       {
         term: "Mobilité induite par l’environnement et le climat",
         en_term: "Environmental and Climate-Induced Mobility (ECIM)",
-        fr: "Ensemble des déplacements humains déclenchés par des changements environnementaux qui affectent les moyens de subsistance, les conditions de vie ou la sécurité. La notion couvre les deux bouts de trois échelles à la fois : du volontaire au contraint, du choc soudain (inondation, séisme) à la dégradation lente (désertification, salinisation), et du déplacement interne au franchissement de frontière. Le mot « induite » porte l’essentiel : le facteur environnemental est déterminant sans être seul, et s’exerce à travers des conditions économiques, sociales et politiques.",
-        en: "The range of human movements triggered by environmental changes that affect livelihoods, living conditions or safety. The notion spans both ends of three scales at once: voluntary to forced, sudden shock (flood, earthquake) to slow-onset degradation (desertification, salinisation), and internal displacement to border crossing. The word \"induced\" carries the weight: the environmental factor is decisive without being sole, and works through economic, social and political conditions."
+        fr: "La mobilité environnementale englobe les déplacements, les migrations et les relocalisations associés à des modifications du milieu. Les ressources, les liens sociaux et les politiques publiques influencent la possibilité de rester ou de partir.",
+        en: "Environmental mobility includes displacement, migration and relocation associated with environmental change. Resources, social ties and public policy shape the ability to move or stay."
       ,
-        source: { fr: "Ben Mokhtar, Y. (2024), Charting New COURSES in the Southern Mediterranean — projet Go Green", en: "Ben Mokhtar, Y. (2024), Charting New COURSES in the Southern Mediterranean — Go Green project" }
+        source: {"fr":"IPCC (2022). Climate Change 2022: Impacts, Adaptation and Vulnerability, ch. 9, Africa.","en":"IPCC (2022). Climate Change 2022: Impacts, Adaptation and Vulnerability, ch. 9, Africa."}
       },
       {
         term: "Climat et environnement",
@@ -104,7 +104,7 @@ export const glossaryData = [
         fr: "Deux termes que les politiques publiques emploient l’un pour l’autre, et qui désignent des objets distincts. Le climat est l’état atmosphérique moyen d’une région sur le long terme — températures, précipitations, humidité. L’environnement est plus large : écosystèmes, sols, eau, qualité de l’air, l’ensemble des facteurs qui agissent sur le vivant. Une sécheresse pluriannuelle relève du climat ; l’épuisement d’une nappe par surexploitation relève de l’environnement. La distinction commande la réponse publique, puisqu’elle départage ce qui se corrige localement de ce qui se négocie mondialement.",
         en: "Two terms public policy uses interchangeably for distinct things. Climate is a region’s long-run average atmospheric state — temperature, rainfall, humidity. Environment is broader: ecosystems, soil, water, air quality, everything acting on living systems. A multi-year drought is climate; a water table drained by over-extraction is environment. The distinction drives the policy response, since it separates what can be corrected locally from what must be negotiated globally."
       ,
-        source: { fr: "Black et al. (2011) ; Ben Mokhtar, Y. (2024)", en: "Black et al. (2011); Ben Mokhtar, Y. (2024)" }
+        source: {"fr":"Black et al. (2011). The effect of environmental change on human migration. Global Environmental Change, 21, S3–S11.","en":"Black et al. (2011). The effect of environmental change on human migration. Global Environmental Change, 21, S3–S11."}
       },
       {
         term: "Populations immobilisées",
@@ -112,7 +112,7 @@ export const glossaryData = [
         fr: "Populations exposées à une dégradation environnementale et qui ne peuvent pas partir, faute des ressources que le départ exige. Partir coûte : transport, logement d’arrivée, réseau à destination, mois sans revenu. Les plus pauvres restent donc là où le risque est le plus fort. L’immobilité contrainte est l’angle mort des statistiques de mobilité, qui comptent les personnes qui bougent et n’ont aucun instrument pour celles que la pauvreté cloue sur place.",
         en: "Populations exposed to environmental degradation who cannot leave, lacking the resources departure demands. Leaving costs: transport, housing on arrival, a network at destination, months without income. The poorest therefore stay where the risk is greatest. Constrained immobility is the blind spot of mobility statistics, which count people who move and have no instrument for those poverty pins in place."
       ,
-        source: { fr: "Foresight (2011) ; Black et al. (2011) ; Ben Mokhtar, Y. (2024)", en: "Foresight (2011); Black et al. (2011); Ben Mokhtar, Y. (2024)" }
+        source: {"fr":"Foresight (2011). Migration and Global Environmental Change. UK Government Office for Science.","en":"Foresight (2011). Migration and Global Environmental Change. UK Government Office for Science."}
       },
     ]
   },
@@ -220,7 +220,7 @@ export const glossaryData = [
         fr: "Ensemble des dispositifs par lesquels un État reporte le contrôle de ses frontières au-delà de son territoire. Financement et équipement de forces de sécurité tierces, agents de liaison, campagnes de dissuasion, conditionnement de l’aide à la coopération migratoire. Le contrôle s’exerce ainsi loin du lieu où le droit d’asile pourrait être invoqué.",
         en: "The set of arrangements by which a state pushes control of its borders beyond its own territory: funding and equipping third-country security forces, liaison officers, deterrence campaigns, tying aid to migration cooperation. Control is thereby exercised far from where a right to asylum could be invoked.",
         source: { fr: "Notion analytique consolidée dans la littérature sur les régimes de mobilité ; voir Achiume (2019) et Bakewell (2008) en Bibliothèque", en: "Analytical notion consolidated in the mobility-regimes literature; see Achiume (2019) and Bakewell (2008) in the Library" },
-        stakes: { fr: "Le déplacement du contrôle déplace aussi la responsabilité juridique : une personne interceptée avant d’atteindre un territoire ne peut y demander l’asile, et l’État qui a financé l’interception n’est pas celui qui la refuse. La responsabilité se dilue exactement là où elle serait exigible (Ben Mokhtar, 2026).", en: "Displacing control also displaces legal responsibility: a person intercepted before reaching a territory cannot claim asylum there, and the state that funded the interception is not the one refusing it. Accountability dissolves precisely where it would be enforceable (Ben Mokhtar, 2026)." }
+        stakes:{fr:"La responsabilité juridique dépend notamment du contrôle exercé et des obligations applicables à chaque acteur. Le lieu de l’interception ne suffit pas à la déterminer.",en:"Legal responsibility depends in part on control and each actor’s obligations. The location of interception alone cannot determine it."}
       },
       {
         term: "Accord de réadmission",
@@ -442,9 +442,9 @@ export const glossaryData = [
       {
         term: "Régime (de gouvernance migratoire)",
         en_term: "Regime (of migration governance)",
-        fr: "Ensemble de principes, normes, règles et procédures de décision autour desquels les attentes des acteurs convergent dans un domaine donné. Appliquée au cas africain, la notion permet de tenir ensemble ce qu’une lecture par les seuls traités sépare : les textes adoptés, les bureaucraties qui les portent, les pratiques effectives aux postes-frontières (Ben Mokhtar, 2026).",
-        en: "A set of principles, norms, rules and decision-making procedures around which actors' expectations converge in a given area. Applied to the African case, the notion holds together what a treaty-only reading separates: the texts adopted, the bureaucracies that carry them, and the actual practices of border posts (Ben Mokhtar, 2026).",
-        source: { fr: "Cadre de la théorie des régimes internationaux, appliqué au cas africain par Ben Mokhtar (2026)", en: "International regime theory framework, applied to the African case by Ben Mokhtar (2026)" }
+        fr: "En relations internationales, un régime désigne un ensemble de principes, de normes, de règles et de procédures de décision autour desquels convergent les attentes des acteurs dans un domaine donné.",
+        en: "In international relations, a regime consists of principles, norms, rules and decision-making procedures around which actors’ expectations converge in a given area.",
+        source: {"fr":"Krasner, S. D. (1982). Structural causes and regime consequences. International Organization, 36(2), 185–205.","en":"Krasner, S. D. (1982). Structural causes and regime consequences. International Organization, 36(2), 185–205."}
       },
       {
         term: "Extraversion",
@@ -458,7 +458,7 @@ export const glossaryData = [
         en_term: "Governmentality",
         fr: "Manière dont un pouvoir gouverne des populations non par la contrainte directe mais par des dispositifs de savoir : catégories, recensements, indicateurs, procédures. Dans le champ migratoire, la notion invite à examiner les instruments de mesure eux-mêmes — compter, classer, nommer — comme des actes de gouvernement plutôt que comme des descriptions neutres.",
         en: "The way a power governs populations not through direct coercion but through knowledge devices: categories, censuses, indicators, procedures. In the migration field, the notion invites examining measurement instruments themselves — counting, classifying, naming — as acts of government rather than neutral descriptions.",
-        source: { fr: "Cadre foucaldien, mobilisé dans l’analyse du régime africain (Ben Mokhtar, 2026)", en: "Foucauldian framework, mobilised in the analysis of the African regime (Ben Mokhtar, 2026)" }
+        source: {"fr":"Foucault, M. (2004). Sécurité, territoire, population. Cours au Collège de France, 1977–1978. Gallimard / Seuil.","en":"Foucault, M. (2004). Sécurité, territoire, population. Cours au Collège de France, 1977–1978. Gallimard / Seuil."}
       },
       {
         term: "Lecture décoloniale",
@@ -470,9 +470,9 @@ export const glossaryData = [
       {
         term: "Communs migratoires vernaculaires",
         en_term: "Vernacular migration commons",
-        fr: "Arrangements collectifs non étatiques qui organisent concrètement la circulation — réseaux d’hébergement, caisses d’entraide, savoirs de route, régulations de corridor — et qui préexistent souvent aux dispositifs publics ou en comblent les vides. Les penser comme des communs, plutôt que comme du désordre, déplace la question vers celle de leur reconnaissance (Ben Mokhtar, 2026).",
-        en: "Non-state collective arrangements that concretely organise movement — accommodation networks, mutual-aid funds, route knowledge, corridor regulation — which often predate public schemes or fill their gaps. Thinking of them as commons rather than as disorder changes the question: not how to suppress them, but how to recognise them (Ben Mokhtar, 2026).",
-        source: { fr: "Cadre des communs (Ostrom), appliqué aux corridors africains (Ben Mokhtar, 2026)", en: "Commons framework (Ostrom), applied to African corridors (Ben Mokhtar, 2026)" }
+        fr: "Expression analytique appliquée aux ressources partagées qui facilitent des parcours migratoires, par exemple les réseaux d’hébergement et les caisses d’entraide.",
+        en: "An analytical term for shared resources that facilitate mobility, such as accommodation networks and mutual aid funds.",
+        source: {"fr":"Ben Mokhtar, Y. (2026), UIR · Ostrom, E. (1990). Governing the Commons.","en":"Ben Mokhtar, Y. (2026), UIR · Ostrom, E. (1990). Governing the Commons."}
       },
       {
         term: "Souveraineté épistémique",
@@ -491,9 +491,9 @@ export const glossaryData = [
       {
         term: "Entre-deux national",
         en_term: "National In-Between",
-        fr: "L’espace de traduction, de filtrage et de mise en procédure où les engagements normatifs continentaux (UA, CER) sont retravaillés, ralentis ou réinterprétés par les bureaucraties nationales. Concept central de la thèse à l’origine de cette plateforme (Ben Mokhtar, 2026).",
-        en: "The space of translation, filtering, and procedural conversion where continental normative commitments (AU, RECs) are reworked, slowed, or reinterpreted by national bureaucracies. A central concept of the thesis behind this platform (Ben Mokhtar, 2026).",
-        source: { fr: "Ben Mokhtar (2026) — concept central de la thèse à l’origine de la plateforme", en: "Ben Mokhtar (2026) — core concept of the doctoral thesis behind this platform" }
+        fr: "Concept proposé par Yassine Ben Mokhtar pour analyser la manière dont les administrations nationales interprètent et mettent en œuvre des engagements continentaux ou régionaux.",
+        en: "A concept proposed by Yassine Ben Mokhtar to study how national administrations interpret and implement continental or regional commitments.",
+        source: {"fr":"Ben Mokhtar, Y. (2026). E pluribus unum. Université internationale de Rabat.","en":"Ben Mokhtar, Y. (2026). E pluribus unum. Université internationale de Rabat."}
       },
       {
         term: "Capabilités de mouvement",

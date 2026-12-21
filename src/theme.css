@@ -2305,7 +2305,7 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
   width: auto;
   z-index: 0;
 }
-:root[dir='rtl'] .scene-flux-carte { inset-inline-end: -5%; transform: translateY(-50%) scaleX(-1); }
+:root[dir='rtl'] .scene-flux-carte { inset-inline-end: -5%; transform: translateY(-50%); }
 
 /* Le trait du continent : present, jamais bavard. */
 .flux-continent path {
@@ -6495,3 +6495,4 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
 :is(main, .reader) :is(p, li, dd, dt)[class*="text-[1"] {
   line-height: 1.5;
 }
+

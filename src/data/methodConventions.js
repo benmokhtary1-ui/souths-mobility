@@ -6,8 +6,8 @@ export const methodConventions = [
     label: { fr: "Périmètre et découpage", en: "Perimeter and breakdown" },
     value: { fr: "54 pays, 5 régions", en: "54 countries, 5 regions" },
     detail: {
-      fr: "La plateforme suit le découpage officiel de l’Union africaine, et non la nomenclature M49 des Nations unies. La Mauritanie est donc rattachée au Nord ; le Burundi et le Rwanda au Centre ; le Malawi, le Mozambique, la Zambie et le Zimbabwe au Sud.",
-      en: "The platform follows the African Union’s official breakdown rather than the UN M49 nomenclature: Mauritania is attached to the North, Burundi and Rwanda to Central, and Malawi, Mozambique, Zambia, and Zimbabwe to the South."
+      fr: "Les 54 pays sont regroupés selon les régions de l’Union africaine. Le Burundi relève de l’Afrique centrale, le Rwanda de l’Est et l’Angola de l’Afrique australe.",
+      en: "The 54 countries follow African Union regional groupings. Burundi is in Central Africa, Rwanda in Eastern Africa and Angola in Southern Africa."
     }
   },
   {
@@ -22,24 +22,24 @@ export const methodConventions = [
     label: { fr: "Échelles de l’indice AVOI", en: "AVOI index scales" },
     value: { fr: "0-100 / 0-1", en: "0-100 / 0-1" },
     detail: {
-      fr: "Il s’agit du même indice d’ouverture des visas (BAD/CUA), stocké à l’échelle 0-100 au niveau des pays et 0-1 au niveau des CER. Les deux échelles ne sont jamais comparées directement dans un même graphique.",
-      en: "This is the same visa openness index (AfDB/AUC), stored on a 0-100 scale at country level and 0-1 at REC level. The two scales are never compared directly within a single chart."
+      fr: "Les scores nationaux de 2026 sont multipliés par 100 et affichés avec une décimale au plus. Les scores des communautés régionales restent sur l’échelle de 0 à 1. L’indice porte sur les formalités de visa entre pays africains.",
+      en: "National 2026 scores are multiplied by 100 and shown with up to one decimal place. Regional community scores retain the 0–1 scale. The index measures visa requirements between African countries."
     }
   },
   {
     label: { fr: "Priorité définitionnelle", en: "Definitional priority" },
-    value: { fr: "Instrument africain", en: "African instrument" },
+    value:{fr:"Selon le contexte",en:"Context-specific"},
     detail: {
-      fr: "Pour toute notion juridique disposant à la fois d’une définition onusienne et d’une définition africaine, c’est la seconde qui fait référence. Réfugié selon la Convention de l’OUA (1969) ; personne déplacée interne selon la Convention de Kampala (2009). La définition onusienne n’est citée qu’en comparaison. Les agrégats purement statistiques suivent en revanche UN DESA, condition de comparabilité internationale.",
-      en: "For any legal concept holding both a UN and an African definition, the latter is the reference: refugee under the OAU Convention (1969), internally displaced person under the Kampala Convention (2009). The UN definition is cited only for comparison. Purely statistical aggregates, by contrast, follow UN DESA — a precondition for international comparability."
+      fr: "Le glossaire distingue la définition juridique applicable, le sens statistique et les concepts de recherche. La définition retenue pour un chiffre reste celle de son producteur.",
+      en: "The glossary distinguishes legal definitions, statistical usage and research concepts. Each measure retains its producer’s definition."
     }
   },
   {
     label: { fr: "Millésimes", en: "Vintages" },
     value: { fr: "Datés, non alignés", en: "Dated, not aligned" },
     detail: {
-      fr: "Les séries ne partagent pas toutes la même année de référence. Chaque champ concerné porte son année d’observation (transferts de fonds, activité des migrants, ratifications). Aucune interpolation n’est pratiquée pour produire une homogénéité de façade.",
-      en: "Series do not all share a reference year. Each affected field carries its own observation year (remittances, migrant activity, ratifications). No interpolation is applied to manufacture surface-level homogeneity."
+      fr: "Les séries ne partagent pas toutes la même année de référence. Les transferts portent leur année d’observation. Chaque liste de traités indique sa date de publication ou de mise à jour.",
+      en: "Series do not all share a reference year. Remittances carry their observation year. Each treaty list has its own publication or revision date."
     }
   },
   {
@@ -52,10 +52,10 @@ export const methodConventions = [
   },
   {
     label: { fr: "Seuil d’entrée en vigueur", en: "Entry-into-force threshold" },
-    value: { fr: "15 ratifications", en: "15 ratifications" },
+    value:{fr:"Selon le traité",en:"Treaty-specific"},
     detail: {
-      fr: "Les instruments de l’UA soumis à ratification sont affichés en rouge tant qu’ils n’atteignent pas 15 États parties — seuil standard d’entrée en vigueur pour cette catégorie de protocoles — et en vert au-delà. Le seuil est stocké par instrument, non codé en dur.",
-      en: "AU instruments subject to ratification display in red below 15 states parties — the standard entry-into-force threshold for this class of protocol — and green above it. The threshold is stored per instrument, not hard-coded."
+      fr: "Le protocole de 2018 sur la libre circulation prévoit un seuil de quinze dépôts. Chaque autre traité possède ses propres conditions et délais.",
+      en: "The 2018 Free Movement Protocol requires fifteen deposits. Other treaties have their own conditions and timelines."
     }
   },
   {

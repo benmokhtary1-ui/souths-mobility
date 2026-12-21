@@ -156,7 +156,7 @@ export const PREMIERES_DESTINATIONS = [
 // subsaharienne », elle retrouve les 64 % publiés (63,8 %, soit 0,19 point
 // d'arrondi). Relancer le script après toute mise à jour de la matrice.
 export const INTRA_AFRICAIN_UA = {
-  perimetre: { fr: 'les 54 États de l’Union africaine', en: 'the 54 African Union member states' },
+  perimetre: { fr: 'les 54 pays africains étudiés', en: 'the 54 African countries covered' },
   annee: 2024,
   partants: 45_740_765,          // nés dans un État de l'UA, vivant hors de leur pays
   dansUnAutreEtatUA: 24_895_606,
@@ -168,7 +168,7 @@ export const INTRA_AFRICAIN_UA = {
   calculePar: 'scripts/calculer-l-intra-africain.mjs',
   // La même mesure aux trois derniers millésimes. Elle établit une chose que le
   // site ne disait pas : la part intra-africaine MONTE. Le mouvement est lent
-  // et régulier, un point et demi en neuf ans, et il va dans le sens inverse du
+  // et régulier, 2,5 points en neuf ans, et il va dans le sens inverse du
   // récit d'un continent qui se viderait vers le Nord.
   serie: [
     { annee: 2015, partants: 34_650_195, intra: 17_984_139, part: 51.9 },
