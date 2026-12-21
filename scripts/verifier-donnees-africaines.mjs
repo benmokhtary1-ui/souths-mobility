@@ -36,3 +36,25 @@ for(const [layer,count] of Object.entries({opinion:38,aspirations:38,frontieres:
   assert.ok(report.mapNote.includes(count+' / 54'),layer);
 }
 console.log('54 pays, 38 enquêtes, 13 années JLMP, données HCR, rangs et couverture des cartes vérifiés.');
+
+import {base2010,strict2010,censusQuestionDepth,ghanaSeries} from '../src/data/measurement.js';
+import {renderReport} from '../src/pdf/renderReport.js';
+assert.equal(base2010,47);
+assert.equal(strict2010,45);
+assert.deepEqual(censusQuestionDepth.map(q=>q.pctRound),[97.9,89.4,85.1,48.9,14.9,12.8]);
+assert.deepEqual(censusQuestionDepth.map(q=>q.pct54),[85.2,77.8,74.1,42.6,13,11.1]);
+assert.deepEqual(ghanaSeries.map(g=>g.rows.length),[5,6]);
+for(const group of ghanaSeries)assert.ok(Math.abs(group.rows.reduce((sum,row)=>sum+row[3],0)-100)<.2);
+assert.equal(labourSeries.find(r=>r.year===2019).total,12.9);
+for(const lang of ['fr','en']){
+  for(const id of ['data','corridors']){
+    const report=buildReport({id,items:[]},lang);
+    const tables=report.blocks.filter(b=>b.rows);
+    if(id==='data'){
+      assert.equal(tables.at(-1).rows.length,6);
+      assert.equal(tables.at(-1).rows.at(-1)[2],lang==='fr'?'12,8':'12.8');
+    }else assert.equal(tables.filter(b=>b.title.includes('Ghana')).length,2);
+    assert.doesNotMatch(await renderReport(report).text(),/\b(?:undefined|NaN)\b|\[object Object\]/);
+  }
+}
+console.log('Census denominators, Ghana tables, labour series and bilingual data exports verified.');
