@@ -1,3 +1,4 @@
+import MenuSheet from './MenuSheet.jsx';
 import {HomeNote, OpeningArt} from './HomeOpening.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
 import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
@@ -987,7 +988,7 @@ const useAncresDeCitation = (lang, tab) => {
   // section finir son rendu — la cible n'existe pas encore à l'instant du montage.
   useEffect(() => {
     const aller = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
+      const id = decodeRoute(location.hash.slice(1));
       if (!id) return;
       const cible = document.getElementById(id);
       if (!cible) return;
@@ -4392,7 +4393,7 @@ const construireIndex = (lang) => {
     contexte: [L(REGIONS[region]), c.stock ? `${formatNumber(c.stock, lang)} ${tr({ fr: 'migrants', en: 'migrants' }, lang)}` : null]
       .filter(Boolean).join(' · '),
     aller: { tab: 'atlas', id: c.id },
-    mots: `${D(c.name)} ${c.iso2 || ''} ${D(REGIONS[region])}`,
+    mots: `${D(c.name)} ${c.name?.ar || ''} ${c.iso2 || ''} ${D(REGIONS[region])}`,
   })));
 
   (evidenceCheckData || []).forEach(e => fiches.push({
@@ -4407,7 +4408,7 @@ const construireIndex = (lang) => {
     type: 'terme',
     titre: tr({ fr: t.term, en: (t.en_term || t.term) }, lang),
     contexte: L(g.category),
-    aller: { tab: 'about' },
+    aller: { tab: 'about', view:'glossary', id:t.term },
     mots: `${t.term} ${t.en_term || ''} ${t.fr || ''} ${t.en || ''} ${D(g.category)}`,
   })));
 
@@ -4415,7 +4416,7 @@ const construireIndex = (lang) => {
     type: 'source',
     titre: it.title,
     contexte: `${L(s.section)}${it.year ? ` · ${it.year}` : ''}`,
-    aller: { tab: 'about' },
+    aller: { tab: 'about', view:'library', id:it.title },
     lien: it.url,
     mots: `${it.title} ${D(it.desc)} ${D(s.section)}`,
   })));
@@ -4435,6 +4436,7 @@ const RechercheGlobale = ({ lang, aller }) => {
   const [q, setQ] = useState('');
   const [ouvert, setOuvert] = useState(false);
   const [filtre, setFiltre] = useState(null);
+  const [limit, setLimit] = useState(20);
   const ref = useRef(null);
   const champRef = useRef(null);
 
@@ -4449,8 +4451,7 @@ const RechercheGlobale = ({ lang, aller }) => {
       // Un titre qui commence par la recherche passe devant : c’est presque
       // toujours ce qu’on cherchait.
       .map(f => ({ ...f, rang: sansAccents(f.titre).startsWith(mots[0]) ? 0 : 1 }))
-      .sort((a, b) => a.rang - b.rang || a.titre.length - b.titre.length)
-      .slice(0, 40);
+      .sort((a, b) => a.rang - b.rang || a.titre.length - b.titre.length);
   }, [q, index]);
 
   const parType = useMemo(() => {
@@ -4466,7 +4467,7 @@ const RechercheGlobale = ({ lang, aller }) => {
     const clavier = (e) => {
       if (e.key === 'Escape') setOuvert(false);
       // Barre oblique : le raccourci de recherche le plus repandu.
-      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
+      if (e.key === '/' && !document.querySelector('dialog[open],.reader[aria-modal=true]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
         e.preventDefault(); setOuvert(true); setTimeout(() => champRef.current?.focus(), 20);
       }
     };
@@ -4491,7 +4492,7 @@ const RechercheGlobale = ({ lang, aller }) => {
             ref={champRef}
             type="search"
             value={q}
-            onChange={(e) => { setQ(e.target.value); setFiltre(null); }}
+            onChange={(e) => { setQ(e.target.value); setFiltre(null); setLimit(20); }}
             aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform')}
             placeholder={L('Un pays, une affirmation, un mot, une source…', 'A country, a claim, a word, a source…')}
             className="recherche-champ"
@@ -4504,7 +4505,7 @@ const RechercheGlobale = ({ lang, aller }) => {
                   {L('Tout', 'All')} <span className="num">{resultats.length}</span>
                 </button>
                 {Object.entries(TYPES).filter(([k]) => parType[k]).map(([k, lib]) => (
-                  <button key={k} type="button" aria-pressed={filtre === k} onClick={() => setFiltre(k)}>
+                  <button key={k} type="button" aria-pressed={filtre === k} onClick={() => { setFiltre(k); setLimit(20); }}>
                     {tr(lib, lang)} <span className="num">{parType[k]}</span>
                   </button>
                 ))}
@@ -4515,15 +4516,18 @@ const RechercheGlobale = ({ lang, aller }) => {
                      'Nothing matches. Try a shorter word, or a country name.')}</Prose>
               ) : (
                 <ul className="recherche-liste">
-                  {vus.map((r, i) => (
+                  {vus.slice(0,limit).map((r, i) => (
                     <li key={i}>
-                      <button type="button" onClick={() => { setOuvert(false); setQ(''); aller(r); }}>
+                      <button type="button" onClick={() => { setOuvert(false); setQ(''); setFiltre(null); setLimit(20); aller(r); }}>
                         <span className="recherche-type">{tr(TYPES[r.type], lang)}</span>
                         <span className="recherche-titre">{r.titre}</span>
                         <span className="recherche-ctx">{r.contexte}</span>
                       </button>
                     </li>
                   ))}
+                  {vus.length>limit && <li><button type="button" onClick={()=>setLimit(n=>n+20)}>
+                    {L('Voir plus de résultats','More results',{ar:'نتائج إضافية'})} · {limit} / {vus.length}
+                  </button></li>}
                 </ul>
               )}
             </>
@@ -4754,7 +4758,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
   // focus a l’ouverture, et Echap le referme comme n’importe quel tiroir.
   useEffect(() => {
     if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
-    const surTouche = (e) => { if (e.key === 'Escape' && !document.querySelector('[role="dialog"]')) onFermer(); };
+    const surTouche = (e) => { if (e.key === 'Escape' && !document.querySelector('[role="dialog"],dialog[open]')) onFermer(); };
     window.addEventListener('keydown', surTouche);
     return () => window.removeEventListener('keydown', surTouche);
   }, [onFermer]);
@@ -5017,17 +5021,28 @@ const atlasGroups=[
 ];
 function AtlasControl({lang,value,onChange}){
   const L=faireL(lang);
-  return <label className="atlas-control">
-    <span><MapIcon size={18} aria-hidden="true"/>{L('Vue de la carte','Map view',{ar:'عرض الخريطة'})}</span>
-    <select value={value} onChange={e=>onChange(e.target.value)}>
-      {atlasGroups.map(([title,keys])=><optgroup label={tr(title,lang)} key={title.en}>
-        {keys.map(k=>{
-          const layer=atlasLayers.find(x=>x.cle===k);
-          return <option key={k} value={k}>{layer.rec?tr(recNames[layer.rec],lang)+' · ':''}{tr(layer.question,lang)}</option>
-        })}
-      </optgroup>)}
-    </select>
-  </label>
+  const title=L('Vue de la carte','Map view',{ar:'عرض الخريطة'});
+  const groups=atlasGroups.map(([name,keys])=>({
+    title:tr(name,lang),
+    options:keys.map(key=>{
+      const layer=atlasLayers.find(x=>x.cle===key);
+      return {key,group:tr(name,lang),label:(layer.rec?tr(recNames[layer.rec],lang)+' · ':'')+tr(layer.question,lang)};
+    })
+  }));
+  const options=groups.flatMap(g=>g.options);
+  return <>
+    <label className="atlas-control">
+      <span><MapIcon size={18} aria-hidden="true"/>{title}</span>
+      <select value={value} onChange={e=>onChange(e.target.value)}>
+        {groups.map(g=><optgroup label={g.title} key={g.title}>
+          {g.options.map(o=><option key={o.key} value={o.key}>{o.label}</option>)}
+        </optgroup>)}
+      </select>
+    </label>
+    <MenuSheet kind="browse-atlas" lang={lang} title={title} subtitle={L('Atlas','Atlas',{ar:'الأطلس'})}
+      label={options.find(o=>o.key===value)?.label || title} icon={MapIcon} items={options}
+      current={value} onChoose={onChange}/>
+  </>;
 }
 function AtlasRoutes({lang,go}){
   const L=faireL(lang);
@@ -6047,12 +6062,12 @@ const DataSwitch = ({lang,mode,go}) => (
       aria-pressed={mode===k} onClick={()=>go(k)}>{tr(label,lang)}</button>)}
   </nav>
 );
-const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go }) => {
+const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeTier, setActiveTier] = useState('All');
   const [sortMode, setSortMode] = useState('robustness');   // 'robustness' | 'theme'
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(entry?.id || null);
   // Les 70 dossiers de la version imprimee ne sont montes que le temps de
   // l’impression : les garder en permanence coutait ~5 900 noeuds pour un
   // onglet qui n’en affiche qu’un. flushSync garantit que le DOM est a jour
@@ -6290,7 +6305,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go }) => {
             moins. */}
         <div className="print:hidden">
           {selected ? (
-            <div key={selected.id} className="fiche-entree">
+            <div key={selected.id} data-result={selected.id} className="fiche-entree">
               <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} />
             </div>
           ) : (
@@ -7213,6 +7228,15 @@ const TabForced = ({ text, lang, children }) => {
 // sont les memes composants, sous une entree commune.
 // Les libellés des volets vivent hors du composant : la bascule les affiche,
 // le pied de citation les imprime, et les deux doivent dire la même chose.
+const governanceViews = [
+          ['au','Union africaine','African Union','الاتحاد الأفريقي'],['recs','Communautés régionales','Regional communities','المجموعات الإقليمية'],
+          ['matrix','Entrée et séjour','Entry and stay','الدخول والإقامة'],['sdgs','ODD','SDGs','أهداف التنمية'],
+          ['gcm','Pacte sur les migrations','Migration compact','ميثاق الهجرة'],['gcr','Pacte sur les réfugiés','Refugee compact','ميثاق اللاجئين']
+        ];
+const governanceTitle=(id,lang)=>{
+  const [,fr,en,ar]=governanceViews.find(row=>row[0]===id)||governanceViews[0];
+  return tr({fr,en,ar},lang);
+};
 const VOLETS_MOBILITES = {
   contraintes: { fr: 'Mobilités contraintes', en: 'Forced mobility', ar: 'التنقلات القسرية' },
   travail:     { fr: 'Migration de travail', en: 'Labour migration', ar: 'هجرة العمل' },
@@ -8339,11 +8363,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         {activeSdgzTab === 'matrix' && <CsvButton onClick={exportLegalMatrixCSV} label={tr({ fr: "Séjours · sélection (CSV)", en: "Stays · selection (CSV)" }, lang)} />}
       </BarreSection>
       <nav aria-label={tr({fr:"Gouvernance",en:"Governance",ar:"الحوكمة"},lang)} className="bascule-groupe section-switch">
-        {[
-          ['au','Union africaine','African Union','الاتحاد الأفريقي'],['recs','Communautés régionales','Regional communities','المجموعات الإقليمية'],
-          ['matrix','Entrée et séjour','Entry and stay','الدخول والإقامة'],['sdgs','ODD','SDGs','أهداف التنمية'],
-          ['gcm','Pacte sur les migrations','Migration compact','ميثاق الهجرة'],['gcr','Pacte sur les réfugiés','Refugee compact','ميثاق اللاجئين']
-        ].map(([id,fr,en,ar])=><button key={id} type="button" className="couche-btn" data-actif={id===activeSdgzTab} aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en,ar},lang)}</button>)}
+        {governanceViews.map(([id,fr,en,ar])=><button key={id} type="button" className="couche-btn" data-actif={id===activeSdgzTab} aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en,ar},lang)}</button>)}
       </nav>
         {activeSdgzTab === 'matrix' && <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Visas en Afrique · édition 2026","en":"Visa openness in Africa · 2026"},lang)}</h2>
@@ -9229,7 +9249,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
   const CardTag = item.url ? 'a' : 'div';
   const cardProps = item.url ? { href: item.url, target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <CardTag data-reference=""
+    <CardTag data-reference="" data-result={item.title}
       {...cardProps}
       className={essential
         ? `p-5 rounded-lg border border-amber-200 bg-amber-50 flex flex-col gap-2 transition-colors duration-200 ${item.url ? 'hover:border-amber-500 group cursor-pointer' : ''}`
@@ -10303,7 +10323,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
             </h3>
             <div className="space-y-4">
               {cat.terms.map((t) => (
-              <details key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query}>
+              <details data-result={t.term} key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query}>
                   <summary><h4 className="font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h4></summary>
                   <Prose className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
 
@@ -11143,6 +11163,7 @@ const slugPays = (nom) => String(nom || '')
 
 // URL -> etat. Tolerante : un segment inconnu ramene a l’accueil plutot que
 // d’afficher une page vide.
+const decodeRoute = raw => { try {return decodeURIComponent(raw)} catch {return ''} };
 const lireURL = () => {
   const bouts = window.location.pathname.split('/').filter(Boolean);
   // Toute langue servie est reconnue dans l’adresse, pas seulement les deux
@@ -11164,9 +11185,9 @@ const lireURL = () => {
   const q = new URLSearchParams(window.location.search);
   return {
     lang, tab:tab==='data' && (bouts[2]==='sources'||(!bouts[2] && location.hash==='#data'))?'sources':tab,
-    detail: tab==='data' ? null : bouts[2] ? decodeURIComponent(bouts[2]) : null,
-    couche: q.get('couche') || null,
-    region: q.get('region') || null,
+    detail: tab==='data' ? null : bouts[2] ? decodeRoute(bouts[2]) : null,
+    couche: atlasLayers.some(l=>l.cle===q.get('couche')) ? q.get('couche') : null,
+    region: Object.hasOwn(countryData,q.get('region')) ? q.get('region') : null,
   };
 };
 
@@ -11192,6 +11213,8 @@ export default function App() {
   const depart = useRef(lireURL()).current;
   const [lang, setLang] = useState(depart.lang);
   const [activeTab, setActiveTab] = useState(depart.tab);
+  const [lookup,setLookup]=useState(null);
+  const lookupNumber=useRef(0);
 
   // Chaque analyse devient citable : un identifiant tiré de son titre, et un
   // pied-de-mouche qui copie le lien. Voir useAncresDeCitation.
@@ -11315,7 +11338,7 @@ export default function App() {
   const [coucheAtlas, setCoucheAtlas] = useState(depart.couche || 'accueil');
 
   const allerVers = useCallback((tab) => {
-    const appliquer = () => setActiveTab(tab);
+    const appliquer = () => { if(tab!=='atlas')setShowModal(false); setActiveTab(tab); };
     if (typeof document === 'undefined' || !document.startViewTransition || prefersReducedMotion()) {
       appliquer();
       return;
@@ -11417,6 +11440,25 @@ export default function App() {
   }, []);
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [activeTab]);
+  // A global result must take the reader to the selected entry, including
+  // repeated searches from within the current section with filters applied.
+  useEffect(()=>{
+    if(!lookup)return;
+    if(lookup.tab!==activeTab || (lookup.view && lookup.view!==activeResourceTab)) {
+      setLookup(null); return;
+    }
+    const frame=requestAnimationFrame(()=>{
+      const target=Array.from(document.querySelectorAll('#contenu [data-result]'))
+        .find(el=>el.dataset.result===String(lookup.id) && el.getClientRects().length);
+      if(!target)return;
+      if(target.tagName==='DETAILS')target.open=true;
+      const focus=target.querySelector('summary')||target;
+      if(!focus.hasAttribute('tabindex'))focus.tabIndex=-1;
+      focus.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[lookup,activeTab,activeResourceTab]);
 
   useEffect(() => {
     if (!showModal) return;
@@ -11425,6 +11467,7 @@ export default function App() {
     const origin = document.activeElement;
     modal.querySelector('.profile-close')?.focus({preventScroll:true});
     const handle = e => {
+      if (document.querySelector('dialog[open]')) return;
       if (e.key === 'Escape') { e.stopPropagation(); setShowModal(false); return; }
       if (e.key !== 'Tab') return;
       const elements = [...modal.querySelectorAll('a[href], button:not([disabled]), select, summary, [tabindex="0"]')].filter(el => el.getClientRects().length);
@@ -11546,18 +11589,20 @@ export default function App() {
       : tr(NOMS[activeTab], lang);
     const partie = activeTab === 'atlas' && showModal && activeSubTab !== 'perspective'
       ? display.name
+      : activeTab==='mobilites' ? tr(VOLETS_MOBILITES[voletMobilites],lang)
+      : activeTab==='governance' ? governanceTitle(activeSdgzTab,lang)
       : nomSection;
     document.title = partie ? `${partie} | African Mobility Hub` : 'African Mobility Hub';
     appliquerLangue(lang);
 
     const desc = activeTab === 'atlas' && showModal && activeSubTab !== 'perspective'
       ? (tr({ fr: `${display.name} : migrants présents, départs, ouverture des visas et traités ratifiés. Données vérifiées et sourcées.`, en: `${display.name}: resident migrants, departures, visa openness and ratified treaties. Verified, sourced data.` }, lang))
-      : (text.headers[activeTab]?.plain
+      : (text.headers[activeTab]?.desc || text.headers[activeTab]?.plain
          || (tr({ fr: "Données vérifiées et en accès libre sur les mobilités africaines.", en: 'Verified, openly accessible data on African mobility.' }, lang)));
     let m = document.querySelector('meta[name="description"]');
     if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
     m.content = String(desc).slice(0, 300);
-  }, [display, lang, activeTab, activeSubTab, activeResourceTab, showModal, text]);
+  }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text]);
 
   const exportIndicatorsCSV = () => {
     let csvContent = "ID,Theme(FR),Theme(EN),Indicator(FR),Indicator(EN),Description(FR),Description(EN)\n";
@@ -11821,8 +11866,14 @@ export default function App() {
                 lang={lang}
                 aller={(r) => {
                   if (r.lien) { window.open(r.lien, '_blank', 'noopener'); return; }
-                  allerVers(r.aller.tab);
-                  if (r.aller.tab === 'atlas' && r.aller.id) { setActiveSubTab(r.aller.id); setShowModal(true); }
+                  const {tab,id,view}=r.aller;
+                  setActiveTab(tab);
+                  if(tab==='atlas') {
+                    setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setShowModal(true);
+                  } else {
+                    if(view) setActiveResourceTab(view);
+                    setLookup({id,view,tab,serial:++lookupNumber.current});
+                  }
                 }}
               />
               <PrefsLecture lang={lang} />
@@ -11831,10 +11882,13 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={allerVers} lang={lang} />
+        <SectionNav items={navigation} page={activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={allerVers} lang={lang}>
+          {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
+            section={tr(navigation.find(row=>row.id===activeTab)?.label || navigation.find(row=>row.id==='data').label,lang)}
+            lang={lang} />}
+        </SectionNav>
         <ScrollProgress />
       </nav>
-      {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')} lang={lang} />}
       {/* Ce que la langue choisie couvre reellement.
 
           Bascule en arabe, le lecteur obtient une navigation arabe et des
@@ -11884,7 +11938,7 @@ export default function App() {
             openCountry={(id,layer) => { setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setCoucheAtlas(layer); setActiveTab('atlas'); setShowModal(true); }} />
         )}
         {activeTab === 'evidence' && (
-          <TabEvidenceCheck go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
+          <TabEvidenceCheck key={lookup?.serial} entry={lookup} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
         )}
         {activeTab === 'mobilites' && (
           <TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} />
@@ -11907,8 +11961,8 @@ export default function App() {
               if (activeResourceTab === 'methodology')
                 return <TabMethodology text={text} lang={lang}>{resourceSwitch}</TabMethodology>;
               return activeResourceTab === 'library'
-                ? <TabLibrary text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</TabLibrary>
-                : <TabGlossary lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</TabGlossary>;
+                ? <TabLibrary key={lookup?.serial} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</TabLibrary>
+                : <TabGlossary key={lookup?.serial} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</TabGlossary>;
             })()}
           </div>
         )}
@@ -11927,6 +11981,7 @@ export default function App() {
           lang={lang} tab={activeTab} detail={paysSlug}
           sectionLabel={(() => {
             const section = activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods'},lang):tr(navigation.find(i => i.id === activeTab)?.label, lang);
+            if (activeTab==='governance') return governanceTitle(activeSdgzTab,lang);
             const volet = activeTab === 'mobilites' ? tr(VOLETS_MOBILITES[voletMobilites], lang) : null;
             // « Mobilités — Mobilités contraintes » bégaie : quand le volet porte
             // déjà le nom de la section, il se suffit.
@@ -12011,10 +12066,12 @@ export default function App() {
               {MOUVEMENTS_FICHE.map(m => <button key={m.cle} type="button" aria-controls={'fiche-'+m.cle}
                 aria-current={mouvementLu === m.cle ? 'location' : undefined}
                 onClick={() => allerAuMouvement(m.cle)}>{tr(m.court, lang)}</button>)}
-              <select value={mouvementLu} onChange={e => allerAuMouvement(e.target.value)}
-                aria-label={tr({fr:'Aller à une rubrique',en:'Jump to section',ar:'انتقل إلى قسم'},lang)}>
-                {MOUVEMENTS_FICHE.map(m => <option value={m.cle} key={m.cle}>{tr(m.title,lang)}</option>)}
-              </select>
+              <MenuSheet kind="browse-profile" lang={lang} subtitle={display.name}
+                title={tr({fr:'Sommaire de la fiche',en:'Profile contents',ar:'محتويات البطاقة'},lang)}
+                label={tr(MOUVEMENTS_FICHE.find(m=>m.cle===mouvementLu)?.court,lang)}
+                current={mouvementLu} icon={BookOpen} numbered onChoose={allerAuMouvement}
+                items={MOUVEMENTS_FICHE.map(m=>({key:m.cle,label:tr(m.title,lang)}))}
+                counter={(MOUVEMENTS_FICHE.findIndex(m=>m.cle===mouvementLu)+1)+' / '+MOUVEMENTS_FICHE.length}/>
             </nav>
             <div key={display.id || 'region'} data-reading={mouvementLu} ref={corpsFiche} className="fiche-corps overflow-y-auto print:overflow-visible">
 
