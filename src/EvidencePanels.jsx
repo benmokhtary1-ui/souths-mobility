@@ -177,6 +177,7 @@ export function EvidenceLab({lang,text,exportRows}){
         {Object.keys(countryData).map(k=><option key={k} value={k}>{tr(text.regions[k],lang)}</option>)}
       </select>
     </div>
+    {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.',{ar:'لا توجد بيانات مزدوجة لهذه الفترات في المنطقة.'})}</p>}
     {hit && <>
       <div className="lab-scene">
       <figure className="pair-chart" aria-label={label(x)+' × '+label(y)}>
@@ -206,9 +207,10 @@ export function EvidenceLab({lang,text,exportRows}){
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values',{ar:'بلدان تتوفر فيها القيمتان'})}</dt><dd>{valid.length} / {rows.length}</dd></div>
       <div><dt>{L('Corrélation de rang','Rank correlation',{ar:'ارتباط الرتب'})} · Spearman</dt><dd dir="ltr">{valid.length>=8?f(rho):'—'}</dd></div>
-      <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time',{ar:'بحذف بلد واحد في كل مرة'})}</dt><dd dir="ltr">{valid.length>=8&&range?range.map(f).join(' … '):'—'}</dd></div>
+      <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time',{ar:'بحذف بلد واحد في كل مرة'})}</dt><dd dir="ltr">{valid.length>=9&&range?range.map(f).join(' … '):'—'}</dd></div>
     </dl>
-    {valid.length>=8 && range && range[0]<0 && range[1]>0 && <p><strong>{L('Le signe change selon le pays retiré.','The sign changes depending on which country is omitted.',{ar:'تتغير الإشارة بحسب البلد المحذوف.'})}</strong></p>}
+    {valid.length<9 && <small>{L('Le seuil de huit pays s’applique aussi après retrait. Il faut donc neuf observations pour afficher la plage de sensibilité.','The eight-country threshold also applies after removal. The sensitivity range requires nine observations.',{ar:'يشترط وجود ثمانية بلدان بعد الاستبعاد، أي تسعة قبل حساب نطاق الحساسية.'})}</small>}
+    {valid.length>=9 && range && range[0]<0 && range[1]>0 && <p><strong>{L('Le signe change selon le pays retiré.','The sign changes depending on which country is omitted.',{ar:'تتغير الإشارة بحسب البلد المحذوف.'})}</strong></p>}
     <details><summary>{L('Comment lire la corrélation ?','How to read the correlation',{ar:'كيف نقرأ الارتباط؟'})}</summary><small>{L('Chaque pays pèse autant. Les ex æquo reçoivent le rang moyen. Par prudence, le site masque le coefficient sous huit paires ou si une série est constante. La plage mesure la sensibilité à un pays. Elle ne mesure pas l’incertitude statistique. Un coefficient proche de zéro reste compatible avec une relation non linéaire.','Countries have equal weight. Ties use average ranks. We suppress estimates below eight pairs or with a constant series. The range measures single-country sensitivity, not statistical uncertainty. A near-zero value can coexist with a nonlinear relationship.',{ar:'لكل بلد الوزن نفسه. تُستخدم رتبة متوسطة للقيم المتساوية. يُحجب المعامل لأقل من ثمانية أزواج أو عند ثبات القيم. يقيس النطاق الحساسية لحذف بلد ولا يمثل فاصل ثقة. قد توجد علاقة غير خطية حتى عند اقتراب المعامل من الصفر.'})}</small></details>
     <details><summary>{L('Valeurs et pays exclus','Values and excluded countries',{ar:'القيم والبلدان المستبعدة'})} · {excluded.length}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.',{ar:'الشرطة تعني قيمة مفقودة أو خارج الفترة.'})}</p>
@@ -220,7 +222,7 @@ export function EvidenceLab({lang,text,exportRows}){
     <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison',{ar:'رابط هذه المقارنة'})} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>
     <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
       iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:measures[x][4],y:label(y),y_value:r.y,y_source:measures[y][4],
-      comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=8?tests.find(t=>t.iso===r.iso)?.value:null
+      comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=9?tests.find(t=>t.iso===r.iso)?.value:null
     })))}>{L('Données et calculs · CSV','Data and calculations · CSV',{ar:'البيانات والحسابات · CSV'})}</button></div>
   </section>;
 }
@@ -302,7 +304,7 @@ export function Ghana({lang,exportRows}){
 export function Coverage({lang,exportRows}){
   const L=faireL(lang);
   const series=Object.entries(measures).map(([key,[fr,en,ar,get,url,period]])=>{
-    const values=countries.map(c=>({iso2:c.iso2,country:name(c,lang),indicator:key,definition:en,period,raw:get(c),source:url}));
+    const values=countries.map(c=>({iso2:c.iso2,country:name(c,lang),indicator:key,definition:en,definition_fr:fr,period,raw:get(c),source:url}));
     const missing=values.filter(d=>!Number.isFinite(d.raw));
     return {key,label:L(fr,en,{ar}),period,url,values,missing};
   });
