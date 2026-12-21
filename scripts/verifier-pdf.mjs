@@ -13,7 +13,7 @@ const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
 assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,13);
 const samples=[
   ...['home','about','method','labour','forced','climate'].map(id=>({id})),
-  ...['accueil','effectif','ouvre','deplace','climat','refugies','argent','femmes','ratifie','compte']
+  ...['accueil','effectif','ouvre','deplace','climat','refugies','argent','femmes','ratifie','compte','opinion','frontieres','aspirations']
     .map(layer=>({id:'atlas',layer,items:countries})),
   ...countries.map(c=>({id:'country',iso:c.iso2})),
   {id:'glossary',items:glossaryData}, {id:'library',items:libraryData},
