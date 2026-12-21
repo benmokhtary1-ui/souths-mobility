@@ -1,3 +1,4 @@
+import {ghanaSeries,ghanaURL} from "./data/measurement.js";
 import {ArrowUpRight} from 'lucide-react';
 import React, {useState} from 'react';
 import {faireL,tr} from './i18n/tr';
@@ -271,4 +272,50 @@ export function ContributionKit({lang,exportRows}){
       iso2:'',territory:'',boundary_level:'',producer:'',local_partner:'',source_url:'',source_table:'',access_date:'',licence:'',start:'',end:'',indicator:'',definition:'',unit:'',population:'',numerator:'',denominator:'',original_value:'',harmonised_value:'',missing_reason:'',coverage_bias:'',uncertainty:'',second_source:'',independence_check:'',local_review:'',revision_date:''
     }])}>{L('Grille de collecte · CSV','Data collection template · CSV',{ar:'نموذج جمع البيانات · CSV'})}</button>
   </section>;
+}
+
+export function Ghana({lang,exportRows}){
+  const L=faireL(lang);
+  const [index,setIndex]=useState(0);
+  const current=ghanaSeries[index];
+  return <section className="evidence-panel">
+    <h2>{L('Ghana · Pourquoi partir et où vivre ?','Ghana · Why leave and where to live?',{ar:'غانا · لماذا يهاجر الناس وأين يقيمون؟'})}</h2>
+    <p>{L('Le recensement de 2021 distingue les motifs déclarés des émigrés de 15 ans ou plus et les destinations de l’ensemble des émigrés recensés.','The 2021 census reports reasons for emigrants aged 15 or older and destinations for all recorded emigrants.',{ar:'يعرض تعداد 2021 أسباب هجرة من بلغوا 15 عامًا فأكثر ووجهات جميع المهاجرين المسجلين.'})}</p>
+    <div className="bascule-groupe flex flex-wrap gap-2">
+      {ghanaSeries.map((s,i)=><button type="button" key={s.key} className="couche-btn" aria-pressed={i===index} data-actif={i===index?'true':'false'} onClick={()=>setIndex(i)}>{tr(s,lang)}</button>)}
+    </div>
+    <dl className="voice-bars" aria-live="polite">
+      {current.rows.map(([fr,en,ar,v])=><div key={en}><dt>{L(fr,en,{ar})}</dt><dd><bdi>{v.toLocaleString(lang)} %</bdi></dd>
+        <dd className="voice-meter" aria-hidden="true"><span style={{width:v+'%'}}/></dd>
+      </div>)}
+    </dl>
+    <small>{L('Ces tableaux ne disent pas combien de personnes sont parties étudier dans un autre pays de la CEDEAO. Il faudrait croiser motif et destination à âge identique. Les arrondis peuvent porter le total au-delà de 100 %.','These tables cannot tell us how many people left to study in another ECOWAS country. That requires a joint breakdown of reason and destination for the same ages. Rounding can raise the total above 100%.',{ar:'لا تحدد هذه الجداول عدد من انتقلوا للدراسة داخل إيكواس. يتطلب ذلك ربط السبب بالوجهة لنفس الفئة العمرية. قد يتجاوز المجموع 100٪ بسبب التقريب.'})}</small>
+    <div className="evidence-links">{link(ghanaURL,'Ghana Statistical Service · Ghana in Numbers · 2021 PHC')}
+      <button type="button" onClick={()=>exportRows('GSS_Ghana_2021.csv',ghanaSeries.flatMap(s=>s.rows.map(([fr,en,,pct])=>({
+        origin:'GH',year:2021,series:s.key,population:'census-recorded emigrants',ages:s.key==='reason'?'15+':'all',
+        category_fr:fr,category_en:en,pct,source:ghanaURL
+      }))))}>{L('Les deux tableaux · CSV','Both tables · CSV',{ar:'الجدولان · CSV'})}</button>
+    </div>
+  </section>;
+}
+
+export function Coverage({lang,exportRows}){
+  const L=faireL(lang);
+  const series=Object.entries(measures).map(([key,[fr,en,ar,get,url,period]])=>{
+    const values=countries.map(c=>({iso2:c.iso2,country:name(c,lang),indicator:key,definition:en,period,raw:get(c),source:url}));
+    const missing=values.filter(d=>!Number.isFinite(d.raw));
+    return {key,label:L(fr,en,{ar}),period,url,values,missing};
+  });
+  return <details className="evidence-panel" style={{display:"block"}}>
+    <summary>{L('Couverture et téléchargement des indicateurs','Indicator coverage and downloads',{ar:'تغطية المؤشرات وتنزيلها'})} · {series.length}</summary>
+    <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.',{ar:'يشمل الملف 54 بلدًا قبل التصفية. الخانة الفارغة تعني غياب قيمة للفترة المحددة. تظل الأصفار مسجلة. إعادة نشر المسح نفسه لا توفر رصدًا مستقلًا.'})}</p>
+    <dl>{series.map(s=><div key={s.key} style={{flexWrap:'wrap'}}>
+      <dt>{link(s.url,s.label)} · {s.period}</dt><dd>{s.values.length-s.missing.length} / {s.values.length}</dd>
+      {s.missing.length>0 && <dd style={{width:'100%',margin:0}}><details>
+        <summary>{L('Pays sans valeur comparable','Countries without a comparable value',{ar:'دول دون قيمة قابلة للمقارنة'})} · {s.missing.length}</summary>
+        <small>{s.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small>
+      </details></dd>}
+    </div>)}</dl>
+    <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV',{ar:'كل مؤشرات المقارنة · CSV'})}</button>
+  </details>;
 }
