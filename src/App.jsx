@@ -6694,7 +6694,7 @@ const pafomSessions = [
 // mandat, puis la source qui l’atteste.
 const AuAgencyCard = ({ acronym, fullName, seat, founded, children, source, lang }) => (
   <article className="bg-white border border-slate-200 p-5 flex flex-col h-full lift">
-    <div className="flex items-baseline justify-between gap-3 mb-1">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 mb-1">
       <h4 className="font-serif font-bold text-slate-900 text-base">{acronym}</h4>
       <span className="text-[10px] font-bold tabular-nums shrink-0" style={{ color: 'var(--accent-deep)' }}>{founded}</span>
     </div>
@@ -9265,7 +9265,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
               ]} />
             </AfricanCounterpoint>
 
-            <div className="collection-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[583px] overflow-y-auto pe-2 custom-scrollbar">
+            <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-h-[583px] overflow-y-auto pe-2 custom-scrollbar">
               {text.sdg_section.gcm_objectives_list.map((obj, idx) => (
                 <div key={idx} className="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest border border-slate-100 px-1.5 py-0.5 rounded-sm inline-block mb-1.5">{obj.num}</span>
@@ -9637,7 +9637,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                   <Database className="w-5 h-5 me-2 text-indigo-700" />
                   {tr({fr:"Institutions africaines chargées des migrations et des statistiques",en:"African institutions working on migration and statistics"},lang)}
                 </h3>
-                <div className="collection-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
+                <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 stagger">
                   <AuAgencyCard
                     lang={lang}
                     acronym={tr({ fr: "OAM", en: "AMO" }, lang)}
@@ -9646,7 +9646,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                     founded={tr({ fr: "créé 2018 — lancé 2020", en: "created 2018 — launched 2020" }, lang)}
                     source={{ url: "https://amo.au.int/en", label: tr({ fr: "Site de l’OAM", en: "AMO website" }, lang)}}
                   >
-                    {tr({ fr: "Bureau technique spécialisé de l’UA, institué dans le sillage de la Déclaration de New York (2016) et de l’Objectif 1 du Pacte mondial (données factuelles), lancé le 18 décembre 2020. Il doit doter le continent de données migratoires centralisées, harmonisées et opportunes, condition pour que l’Afrique produise ses propres diagnostics au lieu de les recevoir. Son financement demeure toutefois largement extrabudgétaire, ce qui fait dépendre la continuité de ses travaux de contributions reconduites d’exercice en exercice.", en: "AU specialised technical office, established in the wake of the New York Declaration (2016) and Objective 1 of the Global Compact (evidence base), launched on 18 December 2020. Its remit is to give the continent centralised, harmonised and timely migration data, the condition for Africa to produce its own diagnoses rather than receive them. Its funding nonetheless remains largely extrabudgetary, which makes the continuity of its work dependent on contributions renewed from one financial year to the next." }, lang)}
+                    {tr({"fr": "L’Observatoire rassemble les données migratoires des États africains et travaille avec les organismes nationaux pour rendre leurs statistiques comparables.", "en": "The Observatory brings together migration data from African states and works with national agencies to make their statistics comparable."},lang)}
                   </AuAgencyCard>
 
                   <AuAgencyCard
@@ -9657,7 +9657,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                     founded={tr({ fr: "décidé 2020 — lancé 2021", en: "decided 2020 — launched 2021" }, lang)}
                     source={{ url: "https://au.int/", label: tr({ fr: "Union africaine", en: "African Union" }, lang)}}
                   >
-                    {tr({ fr: "Bureau technique spécialisé de la Commission de l’UA, établi par décision de la 33e Conférence (février 2020) et officiellement lancé le 19 mars 2021. Mandat continental : produire de la connaissance sur les migrations africaines, à travers les « African Migration Policy Briefs ». Suivre la mise en œuvre des cadres de politique migratoire et renforcer les capacités des États et des CER.", en: "Specialized technical office of the AU Commission, established by decision of the 33rd Assembly (February 2020) and officially launched on 19 March 2021. Continental mandate: producing knowledge on African migration (\"African Migration Policy Briefs\"), monitoring implementation of migration policy frameworks, and building the capacity of States and RECs." }, lang)}
+                    {tr({"fr": "Le Centre publie les African Migration Policy Briefs et accompagne les États et les communautés régionales dans le suivi des politiques migratoires.", "en": "The Centre publishes African Migration Policy Briefs and helps states and regional communities monitor migration policies."},lang)}
                   </AuAgencyCard>
 
                   <AuAgencyCard
@@ -9668,7 +9668,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                     founded={tr({ fr: "statut propre", en: "own statute" }, lang)}
                     source={{ url: "https://au.int/", label: tr({ fr: "Union africaine", en: "African Union" }, lang)}}
                   >
-                    {tr({ fr: "Bureau technique spécialisé doté de son propre statut (Conseil de gestion, Secrétariat), dédié à la lutte contre la migration irrégulière, la traite des personnes et le trafic de migrants. Plateforme de coopération policière continentale, aujourd’hui fragilisée par le conflit au Soudan.", en: "Specialized technical office with its own statute (Management Board, Secretariat), dedicated to countering irregular migration, trafficking in persons and migrant smuggling. A continental law-enforcement cooperation platform, today weakened by the conflict in Sudan." }, lang)}
+                    {tr({"fr": "Le Centre a pour mandat de faciliter la coopération policière entre États africains contre la traite des personnes et le trafic illicite de migrants.", "en": "The Centre’s mandate is to facilitate police cooperation among African states against human trafficking and migrant smuggling."},lang)}
                   </AuAgencyCard>
 
                   <AuAgencyCard
@@ -9679,7 +9679,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                     founded="2014"
                     source={{ url: "https://au.int/en/sa/air", label: tr({ fr: "Fiche AIR (UA)", en: "AIR page (AU)" }, lang)}}
                   >
-                    {tr({ fr: "Le Conseil exécutif ayant accepté l’offre d’accueil du Kenya (décision EX.CL/Dec.808(XXIV)), l’accord de siège est signé et l’Institut lancé le 28 novembre 2014 ; il est hébergé par la Kenya School of Monetary Studies. Son mandat tient en trois objectifs enchaînés : abaisser le coût d’envoi d’argent vers l’Afrique et à l’intérieur du continent, améliorer la mesure et la déclaration de ces transferts dans les États membres, et convertir les flux ainsi mieux connus en effet économique et social. L’AIR relève donc autant du droit bancaire que de la statistique migratoire, ce qui explique qu’il siège auprès d’une école de banque centrale plutôt qu’auprès d’un institut de statistique.", en: "After the Executive Council accepted Kenya’s offer to host it (decision EX.CL/Dec.808(XXIV)), the headquarters agreement was signed and the Institute launched on 28 November 2014; it is hosted by the Kenya School of Monetary Studies. Its mandate rests on three linked objectives: lowering the cost of sending money to and within Africa, improving the measurement and reporting of those transfers in member states, and converting the flows thus better known into economic and social effect. The AIR therefore belongs as much to banking law as to migration statistics, which is why it sits with a central-bank school rather than with a statistical institute." }, lang)}
+                    {tr({"fr": "L’Institut aide les États à mieux mesurer les transferts de fonds et à réduire les frais d’envoi vers l’Afrique et entre pays africains.", "en": "The Institute helps states measure remittances and reduce the cost of sending money to Africa and between African countries."},lang)}
                   </AuAgencyCard>
 
                   <AuAgencyCard
@@ -9690,7 +9690,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                     founded={tr({ fr: "créé 2013 — activités 2019", en: "created 2013 — activities 2019" }, lang)}
                     source={{ url: "https://statafric.au.int/en/mandate", label: tr({ fr: "Mandat de STATAFRIC", en: "STATAFRIC mandate" }, lang)}}
                   >
-                    {tr({ fr: "Créé en janvier 2013 par la Conférence de l’UA à Addis-Abeba, il est installé à Tunis. Ses activités ont été lancées en novembre 2019, en marge de la 13e session des directeurs généraux des instituts nationaux de statistique. Son mandat : conduire la production et la promotion d’une information statistique harmonisée et de qualité à l’appui de l’agenda africain d’intégration, en collectant et en agrégeant ce que publient les instituts nationaux. C’est l’infrastructure sur laquelle repose toute comparabilité continentale — y compris migratoire.", en: "Created in January 2013 by the AU Assembly in Addis Ababa, it is seated in Tunis. Its activities were launched in November 2019, alongside the 13th session of the Committee of Directors General of national statistics offices. Its mandate: to lead the provision and promotion of harmonised, quality statistical information in support of the African integration agenda, by collecting and aggregating what national statistics institutes publish. It is the infrastructure on which all continental comparability rests — migration included." }, lang)}
+                    {tr({"fr": "L’Institut coordonne les travaux des organismes nationaux de statistique pour harmoniser leurs méthodes et produire des séries comparables à l’échelle africaine.", "en": "The Institute coordinates national statistical agencies’ work to harmonise methods and produce comparable data across Africa."},lang)}
                   </AuAgencyCard>
                 </div>
 
@@ -10218,7 +10218,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
                 {tr(section.section, lang)}
                 <span data-hors-ancre className="ms-2.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{section.items.length}</span>
               </h3>
-              <div className="collection-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 {section.items.map((item, iIdx) => <LibraryCard key={item.title+iIdx} item={item} lang={lang} />)}
               </div>
             </div>
@@ -11323,7 +11323,7 @@ const TabMethodology = ({ text, lang, children }) => (
         {tr({ fr: "De la source à la page", en: "From source to page" }, lang)}
       </h2>
 
-      <ol className="collection-grid steps grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <ol style={{gap:"var(--gutter, 1rem)"}} className="collection-grid steps grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5">
         {methodPipeline.map((step, i) => {
           const Icon = step.icon;
           return (
@@ -11630,7 +11630,7 @@ const TabAbout = ({ text, lang, children }) => {
             {/* Le bloc occupant toute la largeur, la liste des sources tient
                 désormais quatre colonnes : elle faisait une quinzaine de lignes
                 dans une demi-page, elle en fait quatre. */}
-            <div className="collection-grid directory grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 my-6">
+            <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid directory grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 my-6">
               {text.about.data_list.map((item, idx) => {
                 // Sans emblème disponible, on retombe sur l’icône générique : le repli
                 // textuel de InstitutionLogo doublonnerait le nom affiché juste à côté.
