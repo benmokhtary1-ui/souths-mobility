@@ -12,7 +12,7 @@ import {SOURCE_MONDE} from './data/mondeData.js';
 const countries=Object.entries(countryData).flatMap(([region,list])=>list.map(c=>({...c,region})));
 const name=(c,lang)=>tr(c.name,lang)||c.name.fr;
 const link=(url,label)=><a href={url} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>;
-const source=()=>link(voicesURL+'#page=15','Afrobarometer · African Insights 2026 · fig. 7–11');
+import Sources from './Sources.jsx';
 const topics=[
   ['support','Soutien à la libre circulation régionale','Support for regional free movement','تأييد حرية التنقل الإقليمي'],
   ['difficult','Frontières difficiles à franchir pour travailler ou commercer','Crossing borders for work or trade seen as difficult','صعوبة عبور الحدود للعمل أو التجارة'],
@@ -62,7 +62,8 @@ export function SurveyPanel({lang,iso,exportRows}) {
       <p>{L('Ce pays ne figure pas dans les 38 enquêtes de cette série.','This country is outside this series of 38 surveys.',{ar:'هذا البلد غير مشمول في هذه السلسلة من المسوح.'})}</p>}
     {row && <small>{L('Adultes interrogés en 2024–2025. Les petites différences peuvent relever de l’incertitude d’échantillonnage. Ces réponses ne permettent pas de compter les départs.','Adults surveyed in 2024–2025. Small gaps may reflect sampling uncertainty. Responses cannot be used to count departures.',{ar:'آراء البالغين في 2024–2025. قد تعكس الفروق الصغيرة عدم يقين المعاينة. لا تقيس الإجابات المغادرة الفعلية.'})}</small>}
     {iso && fieldSources.filter(s=>s[0]===iso).map(s=><p key={iso}>{link(s[3],s[1])} · {lang==="en"?s[5]:s[4]}</p>)}
-    <div className="evidence-links">{source()}
+    <Sources lang={lang} items={[{url:voicesURL+'#page=15',label:'Afrobarometer · African Insights 2026 · fig. 7–11'}]}/>
+    <div className="evidence-links">
     {exportRows && <button type="button" onClick={()=>exportRows('Afrobarometer_R10.csv',countries.map(c=>({iso2:c.iso2,country:name(c,lang),surveyed:!!voices[c.iso2],period:'2024-2025',...surveyCSV(c.iso2),source:voicesURL})))}>
       {L('Enquête · CSV','Survey · CSV',{ar:'المسح · CSV'})}</button>}</div>
     {!iso && <details><summary>{L('Que mesurent les sept colonnes ?','What do the seven columns measure?',{ar:'ماذا تقيس الأعمدة السبعة؟'})}</summary>
@@ -108,7 +109,8 @@ export function LabourTrend({lang,exportRows}){
         aria-label={L('Année observée','Observation year',{ar:'سنة الرصد'})}/>
     </div>
     <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme. Une personne peut relever de plusieurs communautés régionales. Additionner leurs effectifs la compterait plusieurs fois.','Revised fourth-edition series, in millions. Rounding can affect sums. Memberships overlap, so adding regional community totals can count people more than once.',{ar:'بيانات الطبعة الرابعة بالملايين. قد تختلف المجاميع بسبب التقريب وتداخل عضوية المجموعات الإقليمية.'})}</small>
-    <div className="evidence-links">{link(labourURL+'#page=47','UA · JLMP · 2022 · fig. 3.6–3.7')}
+    <Sources lang={lang} items={[{url:labourURL+'#page=47',label:'UA · JLMP · 2022 · fig. 3.6–3.7'}]}/>
+    <div className="evidence-links">
       <button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button>
     </div>
   </section>;
@@ -218,6 +220,7 @@ export function EvidenceLab({lang,text,exportRows}){
         <tbody>{rows.map(r=><tr key={r.iso}><th>{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}</td><td>{f(r.y)}</td></tr>)}</tbody>
       </table>
     </details>
+    <Sources lang={lang} items={[x,y].map(k=>({label:label(k)+" · "+measures[k][5],url:measures[k][4]}))}/>
     <div className="evidence-links">
     <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison',{ar:'رابط هذه المقارنة'})} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>
     <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
@@ -243,7 +246,8 @@ export function FieldNotes({lang,topic,exportRows}){
       <div><dt>{L('Sorties','Departures',{ar:'الخروج'})}</dt><dd>{(row.departures*1000).toLocaleString(lang)}</dd></div>
     </dl>
     <small>{L('Le fichier détaille les passages par sexe, en milliers. Les totaux publiés sont arrondis séparément. La valeur des exportations informelles, estimée à 610,1 millions de dollars en 2024, ne renseigne pas sur le nombre de commerçantes et commerçants.','The file breaks down crossings by sex in thousands. Totals are independently rounded. Informal exports worth an estimated USD 610.1 million in 2024 do not tell us how many traders crossed.',{ar:'يفصل الملف العبور حسب الجنس بالآلاف، مع تقريب مستقل للمجاميع. ولا تحدد قيمة الصادرات غير الرسمية عدد التجار.'})}</small>
-    <div className="evidence-links">{link(ugandaURL+'#page=100','UBOS · PISCES · 6.3')}{link(ugandaURL+'#page=122','UBOS · 8.2')}
+    <Sources lang={lang} items={[{url:ugandaURL+'#page=100',label:'UBOS · PISCES · 6.3'},{url:ugandaURL+'#page=122',label:'UBOS · 8.2'}]}/>
+    <div className="evidence-links">
       <button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button>
     </div>
   </section>;
@@ -251,16 +255,16 @@ export function FieldNotes({lang,topic,exportRows}){
     <h2>{L('Quand se déplacer fait partie du métier','When movement is part of a livelihood',{ar:'حين يكون التنقل جزءًا من سبل العيش'})}</h2>
     <p>{L('Dans la Corne de l’Afrique, les accords de transhumance traitent aussi des itinéraires, des pâturages et des mesures sanitaires. Un trajet pastoral saisonnier ne suffit pas à établir un déplacement forcé. Après une sécheresse, comparer le calendrier habituel, la durée de l’absence et la possibilité de revenir.','In the Horn of Africa, transhumance agreements also cover routes, pasture and animal health. A seasonal journey alone does not establish displacement. After drought, compare usual timing, duration away and the ability to return.',{ar:'في القرن الأفريقي ترتبط حركة الرعاة بالمسارات والمراعي وصحة الحيوان. لا تكفي رحلة موسمية لإثبات النزوح. ينبغي مقارنة توقيتها ومدتها وإمكان العودة بعد الجفاف.'})}</p>
     <small>{L('Un suivi de troupeaux mesure des animaux. Pour identifier les personnes immobilisées, il faut aussi enquêter auprès des ménages restés sur place.','Herd monitoring counts animals. Identifying involuntary immobility also requires interviewing households that stayed behind.',{ar:'إحصاء القطعان لا يحصي الأشخاص. يتطلب فهم تعذر التنقل سؤال الأسر التي بقيت.'})}</small>
-    {link(igadURL,'IGAD · ICPALD · 2025')}
+    <Sources lang={lang} items={[{url:igadURL,label:'IGAD · ICPALD · 2025'}]}/>
   </section>;
   return <section className="evidence-panel">
     <h2>{L('Afrique du Sud · Changer de province','South Africa · Moving between provinces',{ar:'جنوب أفريقيا · الانتقال بين المقاطعات'})}</h2>
     <p>{L('Statistics South Africa estime que 9,1 millions de personnes avaient changé de province au cours de leur vie. Pour la période de novembre 2017 à novembre 2022, l’enquête recense au moins 1,53 million de migrants internes. Les périodes se recoupent. Les additionner compterait deux fois une partie des personnes.','Statistics South Africa estimates that 9.1 million people had moved between provinces in their lifetimes. At least 1.53 million moved between November 2017 and November 2022. Adding the estimates would double-count some people.',{ar:'تقدر هيئة الإحصاء أن 9.1 ملايين شخص انتقلوا بين المقاطعات خلال حياتهم. بلغ العدد 1.53 مليونًا على الأقل بين نوفمبر 2017 ونوفمبر 2022. قد يتكرر احتساب الأفراد عند جمع التقديرين.'})}</p>
     <small>{L('Pour planifier les transports ou les services urbains, compléter les stocks internationaux par les changements de résidence internes. Les navettes quotidiennes demandent encore une autre enquête.','For transport or urban planning, combine international stock analysis with internal changes of residence. Daily commuting requires a separate survey.',{ar:'يتطلب التخطيط الحضري رصد الانتقال الداخلي إلى جانب الهجرة الدولية. أما التنقل اليومي فيحتاج مسحًا مختلفًا.'})}</small>
-    {link(statsSA,'Stats SA · IES 2022/23')}
+    <Sources lang={lang} items={[{url:statsSA,label:'Stats SA · IES 2022/23'}]}/>
     <h3>{L('Maroc et Ghana · Quelle limite a-t-on franchie ?','Morocco and Ghana · Which boundary was crossed?',{ar:'المغرب وغانا · أي حدود تم عبورها؟'})}</h3>
     <p>{L('Au Maroc, le RGPH 2024 retient le changement de commune et une condition de durée de résidence. Une personne qui déménage dans la même province peut donc entrer dans le décompte marocain et échapper à une mesure interprovinciale. Au Ghana, le recensement de 2021 permet aussi de croiser la mobilité et les conditions de vie.','Morocco’s 2024 census combines a change of municipality with a residence-duration criterion. A move within a province may count in Morocco but disappear from an interprovincial measure. Ghana’s 2021 census also relates mobility to living conditions.',{ar:'يعتمد المغرب تغيير الجماعة ومدة الإقامة. قد يُحتسب انتقال داخل الإقليم ولا يظهر في مقياس الانتقال بين الأقاليم. ويتيح تعداد غانا دراسة ظروف العيش.'})}</p>
-    <div className="evidence-links">{fieldSources.slice(0,2).map(s=><span key={s[0]}>{link(s[3],s[1])}</span>)}</div>
+    <Sources lang={lang} items={fieldSources.slice(0,2).map(s=>({label:s[1],url:s[3]}))}/>
   </section>;
 }
 
@@ -292,7 +296,8 @@ export function Ghana({lang,exportRows}){
       </div>)}
     </dl>
     <small>{L('Ces tableaux ne disent pas combien de personnes sont parties étudier dans un autre pays de la CEDEAO. Il faudrait croiser motif et destination à âge identique. Les arrondis peuvent porter le total au-delà de 100 %.','These tables cannot tell us how many people left to study in another ECOWAS country. That requires a joint breakdown of reason and destination for the same ages. Rounding can raise the total above 100%.',{ar:'لا تحدد هذه الجداول عدد من انتقلوا للدراسة داخل إيكواس. يتطلب ذلك ربط السبب بالوجهة لنفس الفئة العمرية. قد يتجاوز المجموع 100٪ بسبب التقريب.'})}</small>
-    <div className="evidence-links">{link(ghanaURL,'Ghana Statistical Service · Ghana in Numbers · 2021 PHC')}
+    <Sources lang={lang} items={[{url:ghanaURL,label:'Ghana Statistical Service · Ghana in Numbers · 2021 PHC'}]}/>
+    <div className="evidence-links">
       <button type="button" onClick={()=>exportRows('GSS_Ghana_2021.csv',ghanaSeries.flatMap(s=>s.rows.map(([fr,en,,pct])=>({
         origin:'GH',year:2021,series:s.key,population:'census-recorded emigrants',ages:s.key==='reason'?'15+':'all',
         category_fr:fr,category_en:en,pct,source:ghanaURL
