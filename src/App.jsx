@@ -1,3 +1,4 @@
+import {useAtlasTour, TourControls} from './AtlasTour.jsx';
 import { countryRecAffiliations } from './data/recMembers.js';
 import { stayNotes, makeStayMatrix } from './data/stayNotes.js';
 import { treatyLists } from './data/treatyLists.js';
@@ -6164,7 +6165,8 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
   const visa = layer === 'ouvre';
   const [selected, choose] = useState('504');
   const [hover, preview] = useState(null);
-  const active = hover ?? selected;
+  const tour = useAtlasTour();
+  const active = tour.stop?.[0] ?? hover ?? selected;
   const L = faireL(lang);
   const title = visa ? L('Indice d’ouverture des visas', 'Visa openness index', {ar:'مؤشر الانفتاح في منح التأشيرات'})
     : L('Part des migrants internationaux dans la population', 'International migrants as a share of the population', {ar:'نسبة المهاجرين الدوليين من السكان'});
@@ -6176,29 +6178,36 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
   const score = id => indicator.get(countryById[id]);
   const shade = id => shadeFor(score(id), cuts);
   const format = v => visa ? formatNumber(v,lang) : pourCent(v,lang);
-  const pick = id => { preview(null); choose(id); };
+  const pick = id => { tour.exit(); preview(null); choose(id); };
   return <>
     {intro}
     <figure className="visa-preview print:hidden">
       <figcaption>
         <div className="atlas-layers">
-          <button type="button" aria-pressed={!visa} onClick={() => setLayer('accueil')}>{L('Population','Population',{ar:'السكان'})}</button>
-          <button type="button" aria-pressed={visa} onClick={() => setLayer('ouvre')}>{L('Visas','Visas',{ar:'التأشيرات'})}</button>
+          <button type="button" aria-pressed={!visa} onClick={() => { pick(active); setLayer('accueil'); }}>{L('Population','Population',{ar:'السكان'})}</button>
+          <button type="button" aria-pressed={visa} onClick={() => { pick(active); setLayer('ouvre'); }}>{L('Visas','Visas',{ar:'التأشيرات'})}</button>
         </div>
         <span>{title} · {visa ? 2026 : 2024}</span>
       </figcaption>
-      <div className="orbit-stage">
+      <div ref={tour.stage} className="orbit-stage" data-touring={!!tour.stop}>
         <div className="orbit-frame" aria-hidden="true"><i /></div>
         <svg viewBox={AFRICA_VIEWBOX} aria-hidden="true" focusable="false"
         onPointerLeave={() => preview(null)} onPointerCancel={() => preview(null)}>
-        {ids.map(id => (
+        <g className="atlas-camera" style={tour.camera}>
+          {ids.map(id => (
           <path key={id} d={africaCountryPaths[id]} fill={shade(id)}
-            onPointerEnter={e => { if (e.pointerType === 'mouse') preview(id); }}
+            onPointerEnter={e => { if (!tour.stop && e.pointerType === 'mouse') preview(id); }}
           onClick={() => pick(id)} />
         ))}
         <path key={'cursor-'+active} className="map-cursor" d={africaCountryPaths[active]} fill="none" pointerEvents="none" />
+        </g>
+          {tour.stop && <g className="tour-target" style={{'--pin-x':tour.stop[1]+'px','--pin-y':tour.stop[2]+'px'}} transform="translate(503 689)" pointerEvents="none">
+            <circle className="tour-pulse" key={active} r="48" fill="none" stroke="#ffcd91" strokeWidth="5"/>
+            <circle r="16" fill="#ffbc76" stroke="#071d2d" strokeWidth="7"/>
+          </g>}
         </svg>
       </div>
+      <TourControls tour={tour} name={name} L={L} />
       <div className="atlas-key" dir="ltr">
         {CHORO_RAMP.map((color,i) => <span key={color} title={scaleLabel(cuts,i,format)}>
           <i style={{background:color}} />{i < 4 ? '≤ ' : '> '}{format(cuts[Math.min(i,3)])}
@@ -6206,7 +6215,7 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
       </div>
       <div className="visa-picker">
         <select aria-label={L('Pays', 'Country', { ar: 'البلد' })} value={active}
-          onFocus={() => preview(null)} onChange={e => pick(e.target.value)}>
+          onFocus={() => { if (tour.stop) pick(active); else preview(null); }} onChange={e => pick(e.target.value)}>
           {ids.map(id => <option key={id} value={id}>{name(id)}</option>)}
         </select>
         <ChevronDown aria-hidden="true" size={16} />
@@ -6214,7 +6223,7 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
       </div>
       <div className="visa-credit">
         <small>{visa ? L('BAD et CUA (2026) · AVOI', 'AfDB and AUC (2026) · AVOI', {ar:'البنك الأفريقي للتنمية ومفوضية الاتحاد الأفريقي (2026)'}) : 'UN DESA (2024)'}</small>
-        <button type="button" onClick={() => openCountry(selected,layer)}>{L('Fiche pays','Country profile',{ar:'بطاقة البلد'})}</button>
+        <button type="button" onClick={() => openCountry(tour.stop?.[0] ?? selected,layer)}>{L('Fiche pays','Country profile',{ar:'بطاقة البلد'})}</button>
         <button type="button" onClick={() => allerAtlas(layer)}>{L('Atlas','Atlas',{ar:'الأطلس'})}</button>
       </div>
     </figure>

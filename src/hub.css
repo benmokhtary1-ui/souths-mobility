@@ -554,3 +554,58 @@
   #contenu #section-exports button:enabled:hover { transform:translateY(-1px) }
   #contenu #section-exports button:enabled:active { transform:translateY(1px) }
 }
+
+/* Guided atlas. One locator, no implied migration flows. */
+@media screen {
+  .hub-front .orbit-stage { overflow:hidden; overflow:clip; border-radius:1rem; margin:.6rem auto }
+  .orbit-stage > svg { overflow:hidden }
+  .atlas-camera { transform-origin:8px 8px; transform-box:view-box }
+  .orbit-stage[data-touring=true] > svg { mask-image:radial-gradient(ellipse closest-side,#000 58%,transparent 100%) }
+  .orbit-stage[data-touring=true] .orbit-frame { border-color:#96f6db88 }
+  .tour-controls,.tour-steps,.tour-controls button { display:flex; align-items:center; justify-content:center }
+  .tour-controls { gap:.5rem; flex-wrap:wrap }
+  .tour-steps { flex:1; min-width:8rem }
+  #contenu .tour-controls button { color:#e7fff9; min-height:2.5rem; min-width:2.5rem; padding:0; border:0; background:transparent; border-radius:2rem; cursor:pointer }
+  #contenu .tour-controls .tour-play { gap:.45rem; font-size:.84rem; font-weight:650; padding:0 .9rem; color:#a8f9e4; border:1px solid #92f6e155; background:#072533aa }
+  #contenu .tour-controls button:hover { color:white; background:#ffffff16 }
+  #contenu .tour-steps button { flex:1; min-width:1.5rem; padding-inline:3px }
+  .tour-steps span { width:100%; height:4px; border-radius:4px; background:#c6fdf740; overflow:hidden }
+  .tour-steps button:is(:hover,[data-past=true]) span { background:#84e6d2 }
+  .tour-steps button[aria-current] span { background:#ffbc76 }
+  .tour-caption { text-align:center; font-size:.81rem; color:#d4e8ee; padding:.3rem 0 .65rem; line-height:1.45 }
+  .tour-caption span { display:inline-block }
+  .tour-caption bdi { color:#ffcd96; font-variant-numeric:tabular-nums }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes tour-settle { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:none } }
+  @keyframes tour-locate { 0%,45% { opacity:0; transform:scale(2.7) } 85% {opacity:1} 100% {transform:scale(1)} }
+  @keyframes tour-meter { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  @keyframes hub-sweep { from {transform:rotate(-135deg)} to {transform:rotate(-495deg)} }
+  .atlas-camera { transition:transform 1.15s cubic-bezier(.22,.72,.16,1) }
+  .tour-pulse { animation:tour-locate 1.35s ease-out both }
+  .tour-caption span { animation:tour-settle .4s ease-out both }
+  .orbit-stage[data-touring=true] .orbit-frame::after { animation:hub-sweep 4s ease-out both }
+  .tour-steps button[data-running=true] span { background:#c6fdf740 }
+  .tour-steps button[data-running=true] span::after { content:""; display:block; height:100%; background:#ffbc76; transform-origin:left; animation:tour-meter var(--interval) linear both }
+  [dir=rtl] .tour-steps button[data-running=true] span::after { transform-origin:right }
+  .tour-controls button,.tour-steps span { transition:background .22s, color .22s, box-shadow .22s }
+  .tour-play:hover { box-shadow:0 0 24px #83fbe126 }
+  .marque-accueil:is(:hover,:focus-visible) .emblem-dot { fill:#ffbc76; filter:drop-shadow(0 0 5px #ffc27e) }
+  @supports (animation-timeline:scroll()) {
+    #contenu::before,.reader .fiche-corps::before {
+      content:""; display:block; pointer-events:none; height:3px; z-index:99;
+      background:linear-gradient(90deg,#208e87,#62dfc8 80%,#ffbc76); transform-origin:left;
+      animation:tour-meter linear both; animation-timeline:scroll(root block);
+      position:fixed; inset:0 0 auto;
+    }
+    .reader .fiche-corps::before { position:sticky; top:0; animation-timeline:scroll(nearest block); margin-bottom:-3px }
+    [dir=rtl] :is(#contenu,.reader .fiche-corps)::before { transform-origin:right }
+    @keyframes hub-depth { from {translate:0 0} to {translate:0 12%; opacity:.35} }
+    .hub-front .orbit-frame { animation:hub-orbit 1.4s ease-out both,hub-depth linear both; animation-timeline:auto,view(); animation-range:normal,exit 0% exit 100% }
+  }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  .atlas-camera { transform:none!important }
+  .tour-target { transform:translate(var(--pin-x),var(--pin-y)) }
+  .orbit-stage[data-touring=true] > svg { mask-image:none }
+}
