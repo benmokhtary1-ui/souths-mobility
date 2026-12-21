@@ -803,3 +803,48 @@
   .pair-chart .pair-y {right:calc(100% + .65rem);translate:0 50%}
   .pair-chart .pair-x {top:calc(100% + .65rem);translate:-50% 0}
 }
+
+/* Keep full rows and centre partial rows at the same card width. */
+@media screen {
+  #contenu .collection-grid {
+    --columns:1;
+    --gutter:.875rem;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:stretch;
+    gap:var(--gutter);
+  }
+  #contenu .collection-grid > * {
+    flex:0 0 calc((100% + var(--gutter)) / var(--columns) - var(--gutter));
+    min-width:0;
+    height:auto;
+    overflow-wrap:anywhere;
+  }
+  #contenu .collection-grid > article { padding:1rem }
+  #contenu .collection-grid > article > a { margin-top:.75rem; padding-top:.6rem }
+  #contenu .space-y-8.animate-in > * + * { margin-block-start:clamp(1rem,2vw,1.65rem) }
+  #contenu .space-y-8.animate-in > :is(nav,.hub-tools,.note-cadrage),
+  #contenu .space-y-8.animate-in > :is(nav,.page-bandeau,.hub-tools) + * { margin-block-start:.8rem }
+  #contenu .space-y-8.animate-in > section:has(> h2) { margin-block-start:clamp(1.6rem,3vw,2.7rem) }
+  #contenu :is(.suite-alineas,.text-justify) > p + p { margin-block-start:.72em }
+  #contenu .text-justify { text-align:start }
+  #contenu :is(.grid,.collection-grid,.note-cadrage,.evidence-panel,.carte-constat,.hub-card) p:is(.text-xs,.text-sm,.leading-relaxed),
+  #contenu .note-cadrage-corps > p { line-height:1.47; text-align:start }
+  #contenu :is(.grid,.collection-grid) :is(h3,h4) { line-height:1.24 }
+  #contenu table :is(td,th) { line-height:1.35; padding-block:.65rem }
+  #contenu .note-source, .reader .fiche-mvt .fiche-note { line-height:1.4 }
+  .reader .fiche-mvt .fiche-releve-ligne { padding-block:.48rem }
+  .reader .fiche-mvt .fiche-sous { padding-block:.95rem }
+  :root[dir=rtl] #contenu :is(.collection-grid,.grid,table,.note-cadrage) :is(p,td,th,h3,h4) { line-height:1.65 }
+}
+@media screen and (min-width:768px) {
+  #contenu .collection-grid { --columns:2 }
+}
+@media screen and (min-width:1024px) {
+  #contenu .collection-grid { --columns:3 }
+  #contenu .collection-grid.steps { --columns:5 }
+}
+@media screen and (min-width:1280px) {
+  #contenu .collection-grid.directory { --columns:4 }
+}

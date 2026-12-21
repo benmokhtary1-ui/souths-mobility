@@ -12,7 +12,7 @@ export const methodConventions = [
   },
   {
     label: { fr: "Appartenance aux CER", en: "REC membership" },
-    value: { fr: "Multiple assumée", en: "Multiple by design" },
+    value: {fr:"Adhésions multiples",en:"Overlapping memberships"},
     detail: {
       fr: "L’appartenance simultanée à plusieurs CER est la règle et non l’exception : elle est représentée telle quelle. Les retraits récents ou en cours sont signalés et datés plutôt que silencieusement appliqués.",
       en: "Simultaneous membership in several RECs is the rule, not the exception: it is represented as such. Recent or ongoing withdrawals are flagged and dated rather than silently applied."
@@ -27,7 +27,7 @@ export const methodConventions = [
     }
   },
   {
-    label: { fr: "Priorité définitionnelle", en: "Definitional priority" },
+    label: {fr:"Choix des définitions",en:"Choosing definitions"},
     value:{fr:"Selon le contexte",en:"Context-specific"},
     detail: {
       fr: "Le glossaire distingue la définition juridique applicable, le sens statistique et les concepts de recherche. La définition retenue pour un chiffre reste celle de son producteur.",
@@ -36,7 +36,7 @@ export const methodConventions = [
   },
   {
     label: { fr: "Millésimes", en: "Vintages" },
-    value: { fr: "Datés, non alignés", en: "Dated, not aligned" },
+    value: {fr:"Année propre à chaque série",en:"Series-specific years"},
     detail: {
       fr: "Les séries ne partagent pas toutes la même année de référence. Les transferts portent leur année d’observation. Chaque liste de traités indique sa date de publication ou de mise à jour.",
       en: "Series do not all share a reference year. Remittances carry their observation year. Each treaty list has its own publication or revision date."
@@ -44,7 +44,7 @@ export const methodConventions = [
   },
   {
     label: { fr: "Chiffres non vérifiables", en: "Unverifiable figures" },
-    value: { fr: "Datés et réservés", en: "Dated and caveated" },
+    value: {fr:"Dernière valeur confirmée",en:"Last confirmed value"},
     detail: {
       fr: "Lorsqu’un décompte exact ne peut être confirmé sur une source officielle, la plateforme affiche la dernière valeur vérifiée avec sa date et une réserve explicite. Jamais une estimation lissée, jamais un chiffre arrondi sans provenance.",
       en: "When an exact count cannot be confirmed against an official source, the platform shows the last verified value with its date and an explicit caveat. Never a smoothed estimate, never a rounded figure without provenance."
@@ -76,10 +76,10 @@ export const methodConventions = [
   },
   {
     label: { fr: "Matrice d’indicateurs", en: "Indicator matrix" },
-    value: { fr: "Proposition, non collecte", en: "Proposal, not collection" },
+    value: {fr:"12 indicateurs proposés",en:"12 proposed indicators"},
     detail: {
-      fr: "Les 12 indicateurs alternatifs présentés plus bas sont une proposition méthodologique issue de la recherche doctorale, adressée aux instituts nationaux de statistique. Ils ne décrivent pas une réalité déjà mesurée à l’échelle continentale.",
-      en: "The 12 alternative indicators presented below are a methodological proposal stemming from doctoral research, addressed to national statistical institutes. They do not describe a reality already measured at continental scale."
+      fr: "Dans Données, la rubrique consacrée aux sources présente douze pistes de mesure issues de la recherche doctorale. Elles décrivent les informations à recueillir pour construire de nouvelles séries.",
+      en: "The sources page under Data presents twelve proposals from doctoral research. They identify the observations needed to build new series.",
     }
   },
 ];
