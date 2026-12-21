@@ -1,4 +1,5 @@
-import {ContributionKit, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
+import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
+import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
 import {surveyCSV, voicesURL, median as sampleMedian, spearman} from './data/africanEvidence.js';
 import {SectionMark, followLight, resetLight, useMapCamera, DeckControls, CompareBars} from './SceneMotion.jsx';
 import {useAtlasTour, TourControls} from './AtlasTour.jsx';
@@ -987,6 +988,7 @@ const useAncresDeCitation = (lang, tab) => {
       if (!id) return;
       const cible = document.getElementById(id);
       if (!cible) return;
+      for(let node=cible.parentElement;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
       const chapitre = cible.closest('.chapitre[data-replie="true"]');
       if (chapitre) chapitre.querySelector('.chapitre-pliure')?.click();
       requestAnimationFrame(() => cible.scrollIntoView({
@@ -5892,14 +5894,14 @@ const homeCards = [
   { id: 'atlas', icon: MapIcon, label: { fr: 'Atlas', en: 'Atlas' },
     desc: { fr: `${COUCHES_ATLAS.length} questions posées au continent, et la réponse pays par pays.`,
             en: `${COUCHES_ATLAS.length} questions put to the continent, answered country by country.` } },
-  { id: 'evidence', icon: Globe, label: { fr: 'Vérification', en: 'Evidence Check' },
-    desc: { fr: `${evidenceCheckData.length} affirmations courantes sur les migrations confrontées aux meilleures données disponibles.`,
-            en: `${evidenceCheckData.length} common migration claims tested against the best available data.` } },
+
+
+
   { id: 'data', icon: BarChart3, label: { fr: 'Données', en: 'Data' },
-    desc:{fr:'Recensements, enquêtes, registres et limites des comparaisons.',en:'Censuses, surveys, registers and limits to comparison.'} },
+    desc:{fr:'Comparer les pays, vérifier '+evidenceCheckData.length+' affirmations et retrouver les sources.',en:'Compare countries, check '+evidenceCheckData.length+' claims and trace the sources.',ar:'قارن البلدان وتحقق من الادعاءات وراجع المصادر.'} },
 
   { id: 'mobilites', icon: ShieldAlert, label: { fr: 'Mobilités', en: 'Mobilities' },
-    desc:{fr:'Travail, déplacements forcés, environnement et corridors migratoires.',en:'Labour, forced displacement, environmental change and migration corridors.'} },
+    desc:{fr:'Déplacements internes et internationaux, travail, études, famille et environnement.',en:'Internal and international movement, work, education, family and environment.'} },
 
   { id: 'governance', icon: Landmark, label: { fr: 'Gouvernance', en: 'Governance' },
     desc: { fr: "L’architecture juridique panafricaine, et ce que les États ont réellement ratifié.",
@@ -5968,15 +5970,15 @@ const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
       },
       {
         v: `${cycle?.conducted ?? 47}/${cycle?.base ?? 54}`,
-        question:L('Combien de pays ont réalisé un recensement entre 2005 et 2014 ?', 'How many countries held a census between 2005 and 2014?'),
-        quoi:L('pays ont réalisé un recensement pendant le cycle 2010. Le contenu des questionnaires varie selon les pays.', 'countries held a census in the 2010 round. Questionnaires vary across countries.'),
+        question:L('Combien de pays figurent dans la série du cycle 2010 ?', 'How many countries are in the 2010 round series?'),
+        quoi:L('pays dans la compilation, dont '+strict2010+' entre 2005 et 2014 et deux en 2015.', 'countries in the compilation, including '+strict2010+' in 2005–2014 and two in 2015.'),
 
 
+        source: L('Compilation du Hub d’après la Division de statistique des Nations unies',
+                  'Hub compilation based on UN Statistics Division data'),
 
-        source: L(`Division de statistique des Nations unies, cycle ${cycle?.span ?? '2005-2014'}`,
-                  `UN Statistics Division, ${cycle?.span ?? '2005-2014'} round`),
         tone: 'figure-warn',
-        ou: () => allerVers('data'),
+        ou: () => allerVers('sources'),
         mot: L('Voir l’appareil statistique', 'See the statistical apparatus'),
       },
     ];
@@ -6216,14 +6218,14 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry 
       <Reveal delay={60}>
         <span className="surtitre">African Mobility Hub</span>
         <h2 className="text-lg font-serif font-bold text-slate-800 mb-6">{L('Explorer les rubriques','Explore the sections',{ar:'استكشف الأقسام'})}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
-          {homeCards.map(card => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 stagger">
+          {homeCards.map((card,i) => {
             const Icon = card.icon;
             return (
               <button
                 key={card.id}
                 onClick={() => setActiveTab(card.id)}
-                className="hub-card lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full relative"
+                className={(i<2?"lg:col-span-3 ":"lg:col-span-2 ")+(i===4?"md:col-span-2 ":"")+ "hub-card lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full relative"}
               >
                 <Icon className="door-symbol" aria-hidden="true" />
                 <h3 className="font-serif font-bold text-lg text-slate-900 mb-2 leading-snug">{tr(card.label, lang)}</h3>
@@ -6256,7 +6258,7 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry 
 
         <div className="">
           <ProportionGap lang={lang} />
-          <SurveyPanel lang={lang} exportRows={exportRows} />
+
         </div>
 
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed text-justify">
@@ -6469,7 +6471,17 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack }) => {
   );
 };
 
-const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
+const DataSwitch = ({lang,mode,go}) => (
+  <nav className="bascule-groupe flex flex-wrap gap-2 print:hidden" aria-label={tr({fr:'Données',en:'Data',ar:'البيانات'},lang)}>
+    {Object.entries({
+      data:{fr:'Comparer',en:'Compare',ar:'مقارنة'},
+      evidence:{fr:'Vérifier une affirmation',en:'Check a claim',ar:'التحقق من ادعاء'},
+      sources:{fr:'Sources et méthodes',en:'Sources and methods',ar:'المصادر والمنهجية'}
+    }).map(([k,label])=><button type="button" key={k} className="couche-btn" data-actif={mode===k?'true':'false'}
+      aria-pressed={mode===k} onClick={()=>go(k)}>{tr(label,lang)}</button>)}
+  </nav>
+);
+const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeTier, setActiveTier] = useState('All');
@@ -6541,6 +6553,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV }) => {
         desc={text.headers.evidence.desc}
         icon={Search}
       />
+      <DataSwitch mode="evidence" lang={lang} go={go}/>
       <div className="claims-jump print:hidden">
         <button type="button" onClick={() => {
             const field = document.getElementById('claim-query');
@@ -7709,8 +7722,8 @@ const TabForced = ({ text, lang, children }) => {
 const VOLETS_MOBILITES = {
   contraintes: { fr: 'Mobilités contraintes', en: 'Forced mobility', ar: 'التنقلات القسرية' },
   travail:     { fr: 'Migration de travail', en: 'Labour migration', ar: 'هجرة العمل' },
-  corridors:   { fr: 'Corridors', en: 'Corridors', ar: 'الممرات' },
-  climat:      { fr: 'Mobilité climatique', en: 'Climate mobility', ar: 'التنقل المناخي' },
+  corridors:   { fr: 'Territoires et corridors', en: 'Places and corridors', ar: 'المجالات والممرات' },
+  climat:      { fr: 'Climat et catastrophes', en: 'Climate and disasters', ar: 'المناخ والكوارث' },
 };
 
 const TabMobilites = ({ text, lang, volet, setVolet }) => {
@@ -7720,12 +7733,12 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
   // au-dessus du titre, elle flottait sans rien a quoi se rattacher.
   const bascule = (
     <div className="mb-2 -mt-2">
-      {/* La these de la section, au-dessus de la bascule. Sans elle les quatre
-          volets se lisent comme un sommaire — quatre sujets qui cohabitent —
-          alors qu'ils demontrent le meme constat sur quatre terrains. */}
+
+
+
       <Prose className="text-sm leading-relaxed max-w-4xl mb-3" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
-          "Ces quatre formes de mobilité ont un constat en commun\u202f: elles sont majoritairement internes aux pays ou intra-africaines. Or ce sont précisément celles que l’appareil statistique saisit le moins bien — un déplacement qui ne franchit aucune frontière ne produit aucune entrée à compter.",
-          "These four forms of mobility share one finding: they are predominantly internal to countries or intra-African. Yet they are precisely the ones statistical systems capture least well — movement that crosses no border produces no entry to count."
+            "Un même parcours peut associer départ forcé, recherche de travail et retour. Pour le décrire, distinguez le lieu de résidence, les passages et les motifs déclarés.",
+            "One journey may involve forced displacement, looking for work and return. Distinguish residence, border crossings and reported reasons."
         )}</Prose>
     <nav className="bascule-groupe flex flex-wrap gap-2" aria-label={L('Volets de la section', 'Section panes', { ar: 'أقسام الصفحة' })}>
         {volets.map(v => (
@@ -8460,7 +8473,13 @@ const TabCorridors = ({ text, lang, children }) => {
                    label={L('Corridors documentés (CSV)', 'Documented corridors (CSV)', { ar: 'الممرات الموثقة (CSV)' })} />
       </BarreSection>
       {children}
-      <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
+      <details className="hub-disclosure"><summary>{L('Mobilités internes · Afrique du Sud, Maroc et Ghana','Internal mobility · South Africa, Morocco and Ghana',{ar:'التنقل الداخلي · جنوب أفريقيا والمغرب وغانا'})}</summary>
+        <FieldNotes lang={lang} topic="internal"/>
+      </details>
+      <Ghana lang={lang} exportRows={exportRows}/>
+      <details className="hub-disclosure"><summary>{L('Passages aux frontières · Ouganda','Border crossings · Uganda',{ar:'عبور الحدود · أوغندا'})}</summary>
+        <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
+      </details>
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"En 2025, les pays de l’UE ont délivré 3,9 millions de premiers titres de séjour à des ressortissants de pays tiers, dont 202 100 à des ressortissants marocains. Eurostat recense séparément 669 710 premières demandes d’asile, toutes nationalités confondues. Ces séries décrivent des démarches administratives différentes et ne s’additionnent pas.","en":"In 2025, EU countries issued 3.9 million first residence permits to non-EU citizens, including 202,100 to Moroccan citizens. Eurostat separately recorded 669,710 first-time asylum applications across all nationalities. These are different administrative series and cannot be added together."},lang)}</Prose>
@@ -10424,14 +10443,14 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
 // Données & statistiques : la production statistique africaine, ses volumes réels
 // et l’endroit exact où se situe le déficit. Compilation de l’auteur d’après l’UNSD.
 // ----------------------------------------------------------------------------
-const censusQuestionDepth = [
-  { key: 'intl', label: { fr: "Migration internationale (au moins une question)", en: "International migration (at least one question)" }, states: 46, pctRound: 98, pct54: 85 },
-  { key: 'citizenship', label: { fr: "Citoyenneté", en: "Citizenship" }, states: 42, pctRound: 91.5, pct54: 78, core: true },
-  { key: 'birth', label: { fr: "Pays de naissance", en: "Country of birth" }, states: 40, pctRound: 87, pct54: 74, core: true },
-  { key: 'emigration', label: { fr: "Émigration d’un membre du ménage", en: "Emigration of a household member" }, states: 23, pctRound: 55, pct54: 42.5 },
-  { key: 'arrival', label: { fr: "Année ou période d’arrivée", en: "Year or period of arrival" }, states: 7, pctRound: 15, pct54: 13, core: true },
-  { key: 'reason', label: { fr: "Motif de la migration", en: "Reason for migration" }, states: 6, pctRound: 13.6, pct54: 11.1 },
-];
+
+
+
+
+
+
+
+
 
 const censusNoRound2010 = ["Comores", "Centrafrique", "RDC", "Érythrée", "Madagascar", "Somalie", "Soudan du Sud"];
 const censusNoRound2010En = ["Comoros", "Central African Republic", "DR Congo", "Eritrea", "Madagascar", "Somalia", "South Sudan"];
@@ -10451,16 +10470,16 @@ const IndicatorsMatrix = ({ text, lang, expandedIndicator, setExpandedIndicator,
           <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-justify mb-6">
             <Prose lang={lang}>{text.indicator_desc}</Prose>
             <Prose lang={lang}>{tr({
-              fr: "Elle avance douze indicateurs répartis en six axes, conçus en contrepoint des cadres statistiques dominants — stocks migratoires, index sécuritaires, cibles ODD. Chacun vise une dimension des mobilités africaines qu’aucune mesure continentale ne couvre : effectivité réelle des protocoles de libre circulation, part investie des transferts, mobilité circulaire comme adaptation climatique, apport migrant aux systèmes de soins, circulation intra-africaine des compétences, portabilité des droits sociaux. Chaque fiche indique, sous « Le déplacement qu’il opère », le cadre de mesure auquel elle répond.",
-              en: 'It advances twelve indicators across six axes, designed as a counterpoint to the dominant statistical frameworks — migrant stocks, security indices, SDG targets. Each addresses a dimension of African mobility that no continental measure covers: the real effectiveness of free movement protocols, the invested share of remittances, circular mobility as climate adaptation, the migrant contribution to health systems, intra-African circulation of skills, portability of social rights. Each entry states, under “The shift it performs”, the measurement framework it answers.',
+              fr: "Ces douze propositions portent sur six domaines, dont la libre circulation, les transferts et la portabilité des droits sociaux. Leur mise en œuvre suppose de définir une population de référence, de tester la collecte puis de documenter les biais.",
+              en: 'These twelve proposals cover six topics including free movement, remittances and portability of social rights. Each requires a defined reference population, pilot collection and documentation of bias.',
             }, lang)}</Prose>
           </div>
   
           <div className="aparte aparte--reserve mb-10 flex items-start gap-3">
             <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <Prose className="text-xs text-amber-900 leading-relaxed text-justify" lang={lang}>{tr({
-              fr: "Les autres sections de cette plateforme consolident des données déjà collectées par les institutions internationales. Cette matrice, elle, est une proposition issue de la recherche doctorale à l’origine du projet (Ben Mokhtar, 2026) : une recommandation méthodologique adressée aux instituts nationaux de statistique et aux chercheurs de terrain, non un jeu de données déjà constitué.",
-              en: 'The other sections of this platform consolidate data already collected by international institutions. This matrix is a proposal stemming from the doctoral research behind the project (Ben Mokhtar, 2026): a methodological recommendation addressed to national statistical institutes and field researchers, not a dataset already assembled.',
+              fr: "Propositions de recherche de Y. Ben Mokhtar (2026). Aucune valeur nationale n’est attribuée à ces indicateurs.",
+              en: 'Research proposals by Y. Ben Mokhtar (2026). No country values are assigned to these indicators.',
             }, lang)}</Prose>
           </div>
   
@@ -10738,19 +10757,21 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
   );
 };
 
-const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => {
+const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => {
   const L = faireL(lang);
   const headline = [
-    { val: "47/54", lbl: L("États ayant recensé (cycle 2010)", "States that censused (2010 round)"), sub: L("soit 87 % du continent, cycle 2005-2014", "i.e. 87% of the continent, 2005-2014 round") },
-    // LES LIBELLÉS ÉTAIENT TRADUITS, PAS LES CHIFFRES.
-    // Cette bande posait ses valeurs en français en dur — « 11,1 »,
-    // « 13,6 % », « 1-5 € » — et les servait telles quelles au lecteur
-    // anglophone, sous des libellés eux correctement traduits. La virgule
-    // décimale et la fine devant le pour-cent sont des marques de langue au
-    // même titre qu’un mot.
-    { val: formatNumber(11.1, lang), lbl: L("Années entre deux recensements", "Years between two censuses"), sub: L("recommandation ONU : 10 ans", "UN recommendation: 10 years") },
-    { val: L("1-5 €", "€1–5"), lbl: L("Coût par habitant recensé", "Cost per inhabitant enumerated"), sub: L("charge logistique majeure", "a major logistical burden") },
-    { val: pourCent(13.6, lang), lbl: L("Recensements interrogeant le motif", "Censuses asking the reason"), sub: L("le déficit est là, pas dans la collecte", "the deficit sits here, not in collection") },
+    {val:base2010+'/54',lbl:L('Pays rattachés au cycle 2010','Countries assigned to the 2010 round'),sub:L('Compilation du Hub','Hub compilation')},
+    {val:strict2010+'/54',lbl:L('Recensements datés de 2005 à 2014','Censuses dated 2005–2014'),sub:L('Fenêtre stricte','Strict window')},
+    ...censusQuestionDepth.filter(q=>['arrival','reason'].includes(q.key)).map(q=>({val:q.states+'/'+base2010,lbl:tr(q.label,lang),sub:pourCent(q.pctRound,lang)})),
+
+
+
+
+
+
+
+
+
   ];
 
   return (
@@ -10759,21 +10780,25 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         badge={text.headers.data.badge}
         plate={"Pl. IV"}
         lang={lang}
-        title={text.headers.data.title}
-        highlight={text.headers.data.highlight}
-        desc={text.headers.data.desc}
+        title={mode==='data'?L('Que peut-on','What can we',{ar:'ما الذي يمكن'}):text.headers.data.title}
+        highlight={mode==='data'?L('comparer ?','compare?',{ar:'مقارنته؟'}):text.headers.data.highlight}
+        desc={mode==='data'?L('Croisez deux indicateurs et retrouvez les pays couverts par chaque source.','Compare two indicators and see which countries each source covers.',{ar:'قارن مؤشرين وتحقق من البلدان التي يغطيها كل مصدر.'}):text.headers.data.desc}
         icon={Database}
       />
 
-      <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
+      <DataSwitch mode={mode} lang={lang} go={go}/>
+      {mode==='data' ? <>
+
       <EvidenceLab lang={lang} text={text} exportRows={exportRows}/>
+      <Coverage lang={lang} exportRows={exportRows}/>
       <SurveyPanel lang={lang} exportRows={exportRows}/>
-      <FieldNotes lang={lang} topic="internal"/>
-      <section className="space-y-2">
+      </> : <>
+      <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
+      <details className="hub-disclosure"><summary>{L("Lire les sources internationales","Reading international sources")}</summary>
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Comment lire le rapport 2026 de l’OIM ?","en":"Reading the World Migration Report 2026"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
-        <Sources lang={lang} items={[{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
-      </section>
+        <Sources lang={lang} items={[{label:"UNSD · Measuring international migration · annexe 3",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"},{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
+      </details>
 
       {/* Le b.a.-ba, avant les chiffres. Cette section s’ouvrait sur « 47 Etats
           sur 54 ont recense » : un lecteur qui ignore ce que compte un
@@ -10789,11 +10814,11 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         }}
         notions={[
           { mot: { fr: 'Stock', en: 'Stock' },
-            sens: { fr: "Le nombre de personnes nées à l’étranger qui résident dans un pays à une date donnée. La mesure est instantanée : elle décrit un état de la population, et non les mouvements qui l’ont produit. La quasi-totalité des chiffres cités dans le débat public sont des stocks.",
-                    en: 'The number of people born abroad who reside in a country on a given date. The measurement is instantaneous: it describes a state of the population, not the movements that produced it. Almost every figure quoted in public debate is a stock.' } },
+            sens: { fr: "Effectif à une date donnée. Les estimations internationales utilisent généralement le pays de naissance et, à défaut, parfois la citoyenneté.",
+                    en: "Count at a reference date. International estimates generally use country of birth, sometimes citizenship if birthplace is unavailable." } },
           { mot: { fr: 'Flux', en: 'Flow' },
-            sens: { fr: "Le nombre de personnes ayant franchi une frontière au cours d’une période. La mesure porte sur des événements et non sur un état, ce qui suppose un enregistrement continu que peu d’appareils statistiques tiennent. C’est pourtant un flux que le mot « arrivées » désigne, alors que le chiffre qui l’accompagne est presque toujours un stock.",
-                    en: 'The number of people who crossed a border over a period. The measurement bears on events rather than on a state, which presupposes continuous recording that few statistical systems maintain. Yet a flow is what the word “arrivals” denotes, while the figure attached to it is almost always a stock.' } },
+            sens: { fr: "Un flux migratoire international compte les changements de pays de résidence sur une période. Les registres de passage peuvent compter plusieurs voyages sans déménagement.",
+                    en: "International migration flows count changes of country of residence during a period. Border records can count repeated trips without relocation." } },
           { mot: { fr: 'Millésime', en: 'Vintage' },
             sens: { fr: "L’année à laquelle la mesure se rapporte, qui n’est pas celle de sa publication : un rapport paru en 2024 peut porter des stocks établis en 2020. Un chiffre cité sans son millésime ne peut donc être ni comparé à un autre, ni rapporté à un événement daté.",
                     en: 'The year the measurement refers to, which is not the year of publication: a report issued in 2024 may carry stocks established in 2020. A figure quoted without its vintage can therefore be neither compared with another nor related to a dated event.' } },
@@ -10808,21 +10833,21 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         ]}
         lignes={[
           { source: { fr: 'Recensement', en: 'Census' },
-            mesure: { fr: "Tous les résidents, pays de naissance compris, à un intervalle d’environ dix ans.", en: 'Every resident, country of birth included, at intervals of about ten years.' },
-            angle: { fr: "Ceux qui sont partis, et tout ce qui se produit entre deux passages.", en: 'Those who have left, and everything that happens between two rounds.' } },
+            mesure: {fr:"Population dénombrée selon les règles de résidence ou de présence du recensement.",en:"Population counted under the census residence or presence rules."},
+            angle: {fr:"Ménages entièrement partis et séjours entre deux dates de référence.",en:"Whole households that left and stays between reference dates."} },
           { source: { fr: 'Registres administratifs', en: 'Administrative registers' },
-            mesure: { fr: "Les personnes titulaires d’un droit au séjour, en continu.", en: 'People holding a residence right, continuously.' },
-            angle: { fr: "Les personnes sans titre de séjour, qui résident sans figurer nulle part.", en: 'People without a residence permit, who live there without appearing anywhere.' } },
+            mesure: {fr:"Titres délivrés ou renouvelés et personnes enregistrées selon le dispositif.",en:"Permits issued or renewed and people registered under the scheme."},
+            angle: {fr:"Personnes hors du dispositif. Un renouvellement peut concerner une personne déjà présente.",en:"People outside the scheme. Renewals can concern existing residents."} },
           { source: { fr: 'Enquêtes auprès des ménages', en: 'Household surveys' },
             mesure: { fr: "Les motifs du départ, les conditions de vie, les sommes envoyées au pays.", en: 'Reasons for leaving, living conditions, sums sent home.' },
-            angle: { fr: "Le détail par pays d’origine : l’échantillon est trop mince pour y descendre.", en: 'Detail by country of origin: the sample is too thin to reach that level.' } },
+            angle: {fr:"Petits sous-groupes, ménages absents de la base de sondage et non-réponse.",en:"Small subgroups, households missing from the sampling frame and non-response."} },
           { source: { fr: 'Registres de frontière', en: 'Border records' },
             mesure: { fr: "Les passages enregistrés à un poste officiel.", en: 'Crossings recorded at an official post.' },
             angle: { fr: "Les passages non enregistrés, et le même voyageur compté à chaque aller-retour.", en: 'Unrecorded crossings, and the same traveller counted at every round trip.' } },
         ]}
         pied={{
-          fr: "Trois conséquences pratiques en découlent. Un chiffre privé de son millésime ne peut être interprété, puisque rien n’indique à quel état de la population il se rapporte. Un pourcentage privé de son dénominateur ne le peut pas davantage : la même proportion ne dit pas la même chose selon qu’elle porte sur les 47 États ayant recensé ou sur les 54 que compte l’Union africaine. Enfin, deux institutions peuvent publier de bonne foi deux valeurs différentes du même phénomène dès lors qu’elles ne dénombrent pas la même population : c’est le cas des personnes déplacées internes, suivies selon des périmètres distincts par l’IDMC et par le HCR. Cette plateforme affiche alors les deux valeurs plutôt que d’en retenir une. Cadre de référence : Nations unies, Recommandations en matière de statistiques des migrations internationales, révision 1.",
-          en: 'Three practical consequences follow. A figure stripped of its vintage cannot be interpreted, since nothing indicates which state of the population it refers to. A percentage stripped of its denominator cannot be either: the same proportion does not say the same thing depending on whether it bears on the 47 states that held a census or on the 54 that make up the African Union. Finally, two institutions may in good faith publish two different values for the same phenomenon whenever they are not counting the same population: this is the case for internally displaced persons, monitored under distinct perimeters by IDMC and by UNHCR. This platform then shows both values rather than settling on one. Reference framework: United Nations, Recommendations on Statistics of International Migration, Revision 1.'
+          fr: "Vérifiez le millésime, la population et le territoire. La part des 47 questionnaires contenant une question diffère de la couverture rapportée aux 54 pays de la plateforme.",
+          en: "Check year, population and territory. The share among 47 questionnaires differs from coverage relative to all 54 countries on the platform."
         }}
       />
 
@@ -10835,31 +10860,31 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         accent="var(--accent-2)"
         kicker={L("Le constat", "The finding")}
         thesis={L(
-          "La collecte primaire tient : quarante-sept États sur cinquante-quatre ont recensé sur le cycle 2010, à un intervalle moyen de 11,1 ans pour une norme onusienne de dix ans.",
-          "Primary collection is not the weak point of African migration statistics: forty-seven states out of fifty-four held a census over the 2010 round, at an average interval of 11.1 years against a UN standard of ten."
+            "La participation au recensement et le contenu du questionnaire répondent à deux questions différentes.",
+            "Census participation and questionnaire content answer different questions."
         )}
       />
 
       <Reveal className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L("Les États africains recensent, et à la fréquence recommandée", 'African states hold censuses, and at the recommended frequency')}
+          {L('Quelles dates retient-on pour le cycle 2010 ?', 'Which dates are included in the 2010 round?')}
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-justify">
           <Prose lang={lang}>{L(
-            "Sur le cycle de recensements de 2010, que les Nations unies bornent à 2005-2014, 47 États africains sur 54 ont conduit un recensement national, soit 87 % du continent. Deux d’entre eux, la Guinée équatoriale et la Sierra Leone, ont dénombré en 2015, au tuilage des deux cycles, et sont rattachés ici au cycle 2010. À l’échelle mondiale, 178 des 193 États membres de l’ONU ont recensé sur la même période : la participation africaine se situe dans la norme internationale.",
-            "Over the 2010 census round, which the United Nations bounds at 2005-2014, 47 of 54 African states conducted a national census, that is 87% of the continent. Two of them, Equatorial Guinea and Sierra Leone, enumerated in 2015, at the overlap of the two rounds, and are attached here to the 2010 round. Globally, 178 of the UN’s 193 member states censused over the same period: African participation sits within the international norm."
+            "La série du Hub rattache 47 pays au cycle 2010. Elle inclut la Guinée équatoriale et la Sierra Leone, recensées en 2015. La fenêtre stricte de 2005 à 2014 conserve 45 pays sur 54. Les fréquences par question utilisent les 47 dossiers de la compilation.",
+            "The Hub assigns 47 countries to the 2010 round, including Equatorial Guinea and Sierra Leone in 2015. A strict 2005–2014 window retains 45 of 54 countries. Question frequencies use all 47 records in the compilation."
           )}</Prose>
           <Prose lang={lang}>{L(
-            "Le rythme observé est de 11,1 ans entre deux recensements, pour une recommandation onusienne de dix ans. Le coût est compris entre 1 et 5 € par habitant dénombré (Gendreau & Dackam-Ngatchou, 2023). Rapportée à la contrainte budgétaire et logistique que représente un recensement exhaustif, cette régularité traduit une priorité politique assumée, non une défaillance.",
-            "The observed rhythm is 11.1 years between two censuses, against a UN recommendation of ten, at a cost of between €1 and €5 per inhabitant enumerated (Gendreau & Dackam-Ngatchou, 2023). Set against the budgetary and logistical constraint an exhaustive census represents, this regularity reflects a deliberate political priority, not a failure."
+            "Un recensement décrit les résidents à une date donnée. Un ménage parti au complet peut échapper aux questions sur les anciens membres. Les retours survenus entre deux recensements peuvent aussi rester invisibles.",
+            "A census describes residents at a reference date. If a whole household leaves, questions about former members can miss it. Return movements between two censuses can also go unrecorded."
           )}</Prose>
         </div>
 
         <div className="mt-6 aparte aparte--reserve flex items-start gap-3 max-w-4xl">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <Prose className="text-xs text-amber-900 leading-relaxed text-justify" lang={lang}>{L(
-              "Un taux de participation ne dit rien de la qualité des dénombrements, qui reste à établir pays par pays. Sept États n’ont pas recensé durant le cycle 2010 — " + censusNoRound2010.join(", ") + ". La RDC, elle, n’a conduit qu’un seul recensement dans son histoire, en 1984. L’Éthiopie a recensé, mais sans question sur la migration internationale.",
-              "Behind the rate, enumeration quality remains to be established. Seven states did not census during the 2010 round — " + censusNoRound2010En.join(", ") + ". DR Congo has conducted only one census in its history, in 1984. Ethiopia censused, but without any question on international migration."
+              "Sept pays sont absents de la série du cycle 2010 — " + censusNoRound2010.join(", ") + ". Cette absence ne renseigne pas sur les enquêtes ou registres disponibles.",
+              "Seven countries are absent from the 2010 series — " + censusNoRound2010En.join(", ") + ". This says nothing about the availability of surveys or registers."
             )}</Prose>
         </div>
       </Reveal>
@@ -11038,7 +11063,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
       <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
           <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900">
-            {L("Le déficit est dans la profondeur des questions", "The deficit is in the depth of the questions")}
+            {L("Quelles questions les recensements posent-ils ?", "What do censuses ask?")}
           </h2>
           <CsvButton onClick={exportCensusCSV} label={L("Profondeur des questions (CSV)", "Question depth (CSV)")} />
         </div>
@@ -11053,7 +11078,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
           </p>
           <div className="space-y-2.5">
             {censusRoundMeta.map((r) => {
-              const pct = r.pct; // pourcentages tels que publies par l’auteur (troncature, non arrondi)
+              const pct = Math.round(1000*r.conducted/r.base)/10;
               // Le cycle 2030 vient de s’ouvrir : sa barre mesure une avancee, pas un manque.
               return (
                 <div key={r.key} className="flex items-center gap-3">
@@ -11069,7 +11094,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
                          style={{ width: `${pct}%`, ...(r.inProgress ? { backgroundColor: 'var(--accent-2)' } : null) }} />
                   </div>
                   <span className="text-xs font-bold text-slate-700 w-16 sm:w-24 text-end shrink-0 tabular-nums">
-                    {r.conducted}/{r.base} · {pct} %
+                    {r.conducted}/{r.base} · {pct.toLocaleString(lang)} %
                   </span>
                 </div>
               );
@@ -11097,7 +11122,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         <div className="space-y-3">
           {censusQuestionDepth.map((q) => (
             <div key={q.key} className="flex items-center gap-3">
-              <span className="text-[11px] font-medium w-56 shrink-0 leading-snug flex items-start gap-1.5"
+              <span className="text-[11px] font-medium w-28 sm:w-28 sm:w-56 shrink-0 leading-snug flex items-start gap-1.5"
                     style={{ color: q.core ? 'var(--accent-2)' : 'var(--ink-soft)' }}>
                 {q.core && <span className="inline-block w-2 h-2 mt-1 shrink-0" style={{ backgroundColor: 'var(--accent-2)' }} />}
                 {tr(q.label, lang)}
@@ -11108,7 +11133,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
                      style={{ width: `${q.pctRound}%`, backgroundColor: 'var(--accent)' }} />
               </div>
               <span className="text-xs font-bold text-slate-700 w-16 sm:w-24 text-end shrink-0 tabular-nums">
-                {q.states}/47 · {String(q.pctRound).replace('.', ',')} %
+                {q.states}/{base2010} · {q.pctRound.toLocaleString(lang)} %
               </span>
             </div>
           ))}
@@ -11119,13 +11144,13 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
             {L("Ce que le croisement avec la norme révèle", "What the overlay with the standard reveals")}
           </p>
           <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-              "La norme onusienne place trois caractéristiques sur le même plan, toutes « thèmes centraux » : pays de naissance, citoyenneté, année d’arrivée. Les deux premières sont presque universelles dans les recensements africains — 87 % et 91,5 %. La troisième tombe à 15 %.\n\nCe n’est ni une question de moyens ni une question de capacité : les trois figurent dans le même questionnaire de référence, et deux sont posées. Ce qui décroche est précisément la question qui permettrait de dater les trajectoires, donc de les analyser. Le motif du départ, lui, est posé par six États — et il ne figure même pas parmi les caractéristiques prévues par la norme (Ben Mokhtar, 2026).",
-              "The UN standard places three characteristics on the same footing, all \"core topics\": country of birth, citizenship, year of arrival. The first two are near-universal in African censuses — 87 and 91.5 per cent. The third falls to 15.\n\nThis is neither a question of means nor of capacity: all three appear in the same model questionnaire, and two are asked. What drops away is precisely the question that would allow trajectories to be dated, and therefore analysed. The reason for leaving is asked by six states — and it does not even figure among the characteristics the standard provides for (Ben Mokhtar, 2026)."
+            "Dans les 47 dossiers, 42 mentionnent la citoyenneté, 40 le pays de naissance et 7 la date d’arrivée. Sans date, on distingue mal une installation récente d’une installation ancienne. La présence d’une question ne suffit pas à établir le taux de réponse, la qualité du codage ou les raisons de son omission ailleurs.",
+            "Among 47 records, 42 cover citizenship, 40 country of birth and 7 the date of arrival. Without a date, recent and long-standing residence are hard to distinguish. Question presence alone cannot establish response rates, coding quality or reasons for omission elsewhere."
             )}</Prose>
         </div>
         <Prose className="note-source" lang={lang}>{L(
-            "Source : Division de statistique des Nations unies (UNSD) — compilation de l’auteur (Ben Mokhtar, 2024). Pourcentages rapportés aux 47 États ayant recensé.",
-            "Source: United Nations Statistics Division (UNSD) — author’s own compilation (Ben Mokhtar, 2024). Percentages relative to the 47 states that censused."
+            "Compilation de Y. Ben Mokhtar (2024) d’après l’UNSD. Pourcentages recalculés sur 47 dossiers et arrondis à une décimale. Plusieurs questions peuvent figurer dans un même questionnaire. Le codage détaillé par questionnaire reste à documenter.",
+            "Y. Ben Mokhtar (2024), compiled from UNSD. Percentages recalculated over 47 records and rounded to one decimal. A questionnaire can cover several topics. Individual questionnaire coding remains undocumented here."
           )}</Prose>
       </Reveal>
 
@@ -11199,25 +11224,25 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         </AfricanCounterpoint>
       </Reveal>
 
-      <Reveal delay={40} className="bg-slate-900 rounded-xl p-8 md:p-10 border border-slate-800 shadow-sm text-white">
-        <h2 className="text-xl md:text-2xl font-serif font-bold mb-3">
-          {L("Produire n’est pas analyser", "Producing is not analysing")}
-        </h2>
-        <div className="space-y-4 text-sm text-slate-300 leading-relaxed max-w-4xl text-justify">
-          <Prose lang={lang}>{L(
-            "Le goulot d’étranglement se situe après la collecte. Une part importante du traitement des données de recensement africaines a longtemps été assurée depuis l’extérieur, le Bureau du recensement des États-Unis (USCB) ayant accompagné pendant des décennies le dépouillement de ces données. Cette dépendance ne porte pas sur la production de la donnée brute, qui existe et que les instituts nationaux collectent eux-mêmes, mais sur ce qui vient après : la mise en forme, l’interprétation, et le choix des catégories dans lesquelles la population est rangée.",
-            "The bottleneck lies after collection. A significant share of the processing of African census data was long carried out from outside, the United States Census Bureau (USCB) having supported the tabulation of that data for decades. This dependence does not bear on the production of raw data, which exists and which national institutes collect themselves, but on what comes afterwards: formatting, interpretation, and the choice of the categories into which a population is sorted."
-          )}</Prose>
-          <Prose lang={lang}>{L(
-            "Or la catégorie n’est jamais neutre. Dénombrer les résidents habituels (population de jure) ou toutes les personnes présentes (de facto) ? Retenir la citoyenneté ou le pays de naissance ? Poser ou non la question du motif ? Chacun de ces choix produit une image différente de la même population. Tant que ces arbitrages sont opérés ailleurs, la souveraineté statistique reste formelle.",
-            "Yet the category is never neutral. Enumerate usual residents (de jure population) or all persons present (de facto)? Retain citizenship or country of birth? Ask the reason for the move, or leave it out? Each of these choices produces a different image of the same population. As long as these trade-offs are made elsewhere, statistical sovereignty remains formal."
-          )}</Prose>
-          <Prose className="text-white font-medium" lang={lang}>{L(
-            "C’est le sens de l’investissement continental dans ses propres instruments : l’Observatoire africain des migrations, STATAFRIC, la Stratégie d’harmonisation des statistiques en Afrique. Tous ont le même objet — reprendre la main sur le cadrage et l’analyse de ce qui est déjà collecté.",
-            "This is the point of the continental investment in its own instruments: the African Migration Observatory, STATAFRIC, the Strategy for the Harmonization of Statistics in Africa. All have the same object — to regain control over the framing and the analysis of what is already collected."
-          )}</Prose>
-        </div>
-      </Reveal>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
       <IndicatorsMatrix
@@ -11225,6 +11250,7 @@ const TabDataStats = ({ text, lang, exportCensusCSV, expandedIndicator, setExpan
         expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}
         exportIndicatorsCSV={exportIndicatorsCSV}
       />
+      </>}
     </div>
   );
 };
@@ -12318,6 +12344,7 @@ const ROUTES = {
   mobilites:  { fr: 'mobilites',    en: 'mobilities' },
   governance: { fr: 'gouvernance',  en: 'governance' },
   data:       { fr: 'donnees',      en: 'data' },
+  sources:    { fr: 'donnees/sources', en: 'data/sources' },
   about:      { fr: 'a-propos',     en: 'about' },
 };
 
@@ -12407,8 +12434,8 @@ const lireURL = () => {
   // fonctionner.
   const q = new URLSearchParams(window.location.search);
   return {
-    lang, tab,
-    detail: bouts[2] ? decodeURIComponent(bouts[2]) : null,
+    lang, tab:tab==='data' && (bouts[2]==='sources'||(!bouts[2] && location.hash==='#data'))?'sources':tab,
+    detail: tab==='data' ? null : bouts[2] ? decodeURIComponent(bouts[2]) : null,
     couche: q.get('couche') || null,
     region: q.get('region') || null,
   };
@@ -12427,8 +12454,8 @@ const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => 
     for(const key of ['comparaison','zone','pays']) if(incoming.has(key))q.set(key,incoming.get(key));
   }
   const suite = q.toString() ? `?${q}` : '';
-  const cible = chemin + suite + (tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
-  if (cible === window.location.pathname + window.location.search + (tab==='data' && location.hash==='#comparateur' ? '#comparateur' : '')) return;
+  const cible = chemin + suite + (tab==="sources" && location.hash==="#data" ? "#data" : tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
+  if (cible === window.location.pathname + window.location.search + location.hash || (chemin===location.pathname && suite===location.search)) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);
 };
 
@@ -12781,6 +12808,7 @@ export default function App() {
       mobilites: { fr: 'Mobilités', en: 'Mobilities' },
       governance: { fr: 'Gouvernance', en: 'Governance' },
       data: { fr: 'Données & statistiques', en: 'Data & Statistics' },
+      sources: {fr:'Sources et méthodes',en:'Sources and methods'},
       about: { fr: 'À propos', en: 'About' },
     };
     // Les quatre volets d « A propos » ont chacun leur adresse : le titre doit
@@ -12875,7 +12903,8 @@ export default function App() {
   const exportCensusCSV = () => {
     const rows = censusQuestionDepth.map(q => ({
       question_fr: q.label.fr, question_en: q.label.en,
-      states_of_47: q.states,
+      states_of_47: q.states, base:base2010, strict_2005_2014_country_count:strict2010,
+      round:2010, included_in_2015:'GQ;SL', source:'Ben Mokhtar 2024 / UNSD',
       pct_of_censusing_states: q.pctRound,
       pct_of_54_african_states: q.pct54,
     }));
@@ -12922,7 +12951,7 @@ export default function App() {
     // on ne debarque pas sur un instrument sans savoir de quoi il parle.
     { id: 'home', icon: Compass, label: { fr: 'Accueil', en: 'Home', ar: 'الرئيسية' } },
     { id: 'atlas', icon: MapIcon, label: { fr: 'Atlas', en: 'Atlas', ar: 'الأطلس' } },
-    { id: 'evidence', icon: Globe, label: { fr: 'Vérification', en: 'Evidence Check', ar: 'فحص الأدلة' } },
+
     { id: 'data', icon: BarChart3, label: { fr: 'Données', en: 'Data', ar: 'البيانات والإحصاءات' } },
     { id: 'mobilites', icon: ShieldAlert, label: { fr: 'Mobilités', en: 'Mobilities', ar: 'التنقلات' } },
     { id: 'governance', icon: Landmark, label: { fr: 'Gouvernance', en: 'Governance', ar: 'الحوكمة' } },
@@ -13085,7 +13114,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} active={activeTab} go={allerVers} lang={lang} />
+        <SectionNav items={navigation} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={allerVers} lang={lang} />
         <ScrollProgress />
       </nav>
       {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')} lang={lang} />}
@@ -13136,7 +13165,7 @@ export default function App() {
             openCountry={(id,layer) => { setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setCoucheAtlas(layer); setActiveTab('atlas'); setShowModal(true); }} />
         )}
         {activeTab === 'evidence' && (
-          <TabEvidenceCheck text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
+          <TabEvidenceCheck go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
         )}
         {activeTab === 'mobilites' && (
           <TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} />
@@ -13195,8 +13224,8 @@ export default function App() {
             })()}
           </div>
         )}
-        {activeTab === 'data' && (
-          <TabDataStats
+        {['data','sources'].includes(activeTab) && (
+          <TabDataStats mode={activeTab} go={allerVers}
             text={text} lang={lang} exportCensusCSV={exportCensusCSV}
             expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}
             exportIndicatorsCSV={exportIndicatorsCSV}
@@ -13208,7 +13237,7 @@ export default function App() {
         <PrintCitationFooter
           lang={lang} tab={activeTab} detail={paysSlug}
           sectionLabel={(() => {
-            const section = tr(navigation.find(i => i.id === activeTab)?.label, lang);
+            const section = activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods'},lang):tr(navigation.find(i => i.id === activeTab)?.label, lang);
             const volet = activeTab === 'mobilites' ? tr(VOLETS_MOBILITES[voletMobilites], lang) : null;
             // « Mobilités — Mobilités contraintes » bégaie : quand le volet porte
             // déjà le nom de la section, il se suffit.
