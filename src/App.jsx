@@ -7497,15 +7497,15 @@ const TabForced = ({ text, lang, children }) => {
     const all = Object.values(countryData).flat();
     downloadCSV('african_mobility_mobilites_contraintes.csv', toCSV(all.map(c => ({
       pays: nm(c), iso2: c.iso2 || '',
-      deplaces_conflit: Number(c.idp_conflict) || 0,
-      deplaces_catastrophes: Number(c.idp_disaster) || 0,
-      refugies_accueillis: c.refugees_hosted === null || c.refugees_hosted === undefined ? '' : Number(c.refugees_hosted),
+      deplaces_conflit:c.idp_conflict??'', idmc_stock_year:2025, idmc_source:'IDMC GRID 2026',
+      deplaces_catastrophes:c.idp_disaster??'', hcr_source:'https://www.unhcr.org/refugee-statistics', 
+
       hcr_refugies_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.refugees ?? '',
       hcr_demandeurs_asile_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.asylum ?? '',
       hcr_apatrides_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.stateless ?? '',
       hcr_deplaces_internes_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.idps ?? '',
-      convention_oua_1969: c.au_treaties?.refugees_1969 ? 1 : 0,
-      convention_kampala_2009: c.au_treaties?.kampala ? 1 : 0,
+      convention_oua_1969:treatyStatus('refugees_1969',c.iso2), oua_as_of:treatyLists.refugees_1969.asOf,
+      convention_kampala_2009:treatyStatus('kampala',c.iso2), kampala_as_of:treatyLists.kampala.asOf,
     }))));
   };
 
@@ -7546,25 +7546,26 @@ const TabForced = ({ text, lang, children }) => {
             quoi: { fr: 'personnes déplacées par une catastrophe, sans quitter leur pays', en: 'people displaced by disaster, without leaving their country' },
             source: L(`IDMC, GRID 2026 · fin 2025 — dans ${data.disaster.length} pays`, `IDMC, GRID 2026 · end of 2025 — across ${data.disaster.length} countries`) },
           { valeur: `${data.kampalaRatified}/${data.total}`,
-            quoi: { fr: 'États ont ratifié la Convention de Kampala', en: 'states have ratified the Kampala Convention' },
-            source:{fr:'Union africaine, Convention de Kampala (2009)',en:'African Union, Kampala Convention (2009)'} },
+            quoi: {fr:'dépôts enregistrés pour la Convention de Kampala',en:'recorded deposits for the Kampala Convention'},
+            source: 'UA · '+treatyLists.kampala.asOf },
           { valeur: `${data.refOnly.length}`,
-            quoi: { fr: 'États protègent le réfugié mais pas le déplacé interne', en: 'states protect the refugee but not the internally displaced' },
-            source: { fr: 'ils ratifient la Convention de 1969 sans Kampala', en: 'they ratify the 1969 Convention without Kampala' } },
+            quoi: {fr:'pays avec dépôt pour la Convention de 1969 seulement, parmi ces deux textes',en:'countries with a deposit for the 1969 Convention alone among the two treaties'},
+            source:L('Listes de l’UA · 2019 et 2024','AU status lists · 2019 and 2024') }
         ]} />
       </Reveal>
 
       {/* Le cadrage */}
       <Reveal delay={20} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L("Ce que la frontière décide",
-             'What the border decides')}
+          {L('Du déplacement à la protection',
+             'From displacement to protection')}
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-justify">
           <Prose className="lede" lang={lang}>{L(
-              "Parler de « migration » pour désigner l’ensemble des mobilités africaines efface la distinction qui compte le plus en droit, celle qui sépare la personne qui choisit de partir de celle qui y est contrainte. Or, parmi les contraintes, le droit distingue encore selon qu’une frontière internationale a été franchie ou non. De ce seul franchissement dépendent le statut de la personne, l’institution compétente pour la protéger, le financement mobilisable et jusqu’à sa visibilité dans les statistiques.",
-              'Using "migration" for the whole of African mobility erases the distinction that matters most in law, the one separating the person who chooses to leave from the person compelled to. And among the compelled, law distinguishes further according to whether an international border has been crossed. On that crossing alone depend the person’s status, the institution competent to protect them, the funding that can be mobilised, and even their visibility in the statistics.'
+            "Un déplacement forcé peut rester interne. Pour une personne qui a quitté son pays, les circonstances du départ et les risques encourus au retour comptent pour apprécier le besoin de protection. Le tableau compare les dépôts enregistrés sur deux listes de l’UA à des dates différentes. Pour apprécier la protection effective, il faut aussi examiner le droit national, les recours et l’accès aux services.",
+            "Forced displacement may remain internal. For people outside their country, circumstances of departure and risks on return matter when assessing protection needs. The figures compare deposits on two AU lists from different dates. Assessing protection in practice also requires national law, remedies and access to services."
             )}</Prose>
+          <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
         </div>
       </Reveal>
 
@@ -7867,11 +7868,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             // une frontière », « Exerce une activité rémunérée ». Ma première
             // reprise commençait par « Une personne chassée de chez elle », et
             // rompait seule la forme des trois autres.
-            sens: { fr: "A été chassé de chez lui sans quitter son pays. L’Afrique est le seul continent à s’être doté d’un traité contraignant sur cette situation — la Convention de Kampala, adoptée en 2009 — et cette antériorité ne se retrouve nulle part dans les comptes : puisqu’aucune frontière n’est franchie, aucun poste d’entrée n’enregistre le déplacement, et il n’apparaît dans aucune statistique migratoire.",
-                    en: 'Has been driven from home without leaving the country. Africa is the only continent to have given itself a binding treaty on this situation — the Kampala Convention, adopted in 2009 — and that precedence is nowhere reflected in the counts: since no border is crossed, no entry post records the movement, and it appears in no migration statistic.' } },
+            sens: { fr: "Personne contrainte de quitter son foyer ou son lieu de résidence habituelle sans franchir de frontière internationalement reconnue. Les causes incluent les conflits et les catastrophes.",
+                    en: "Someone forced to leave home or habitual residence without crossing an internationally recognised border. Causes include conflicts and disasters." } },
           { mot: { fr: 'Réfugié', en: 'Refugee' },
-            sens: { fr: "A franchi une frontière et ne peut rentrer. La Convention de l’OUA (1969) va plus loin que celle de Genève : elle couvre aussi l’agression extérieure, l’occupation, la domination étrangère et les événements troublant gravement l’ordre public.",
-                    en: 'Has crossed a border and cannot return. The OAU Convention (1969) reaches further than the Geneva one: it also covers external aggression, occupation, foreign domination and events seriously disturbing public order.' } },
+            sens: { fr: "L’article I de la Convention de l’OUA de 1969 reprend les critères de persécution et couvre aussi la fuite hors du pays sous la contrainte d’une agression extérieure, d’une occupation, d’une domination étrangère ou de troubles graves à l’ordre public.",
+                    en: "Article I of the 1969 OAU Convention covers persecution grounds and also people compelled to seek refuge outside their country by external aggression, occupation, foreign domination or events seriously disturbing public order." } },
           { mot: { fr: 'Apatride', en: 'Stateless person' },
             // « Convention de 1954, Déclaration d’Abidjan (2015). » était posée
             // seule, sans verbe, entre deux phrases construites : deux titres
@@ -7977,8 +7978,8 @@ const TabLabour = ({ text, lang, children }) => {
 
       <Reveal>
         <BandeChiffres lang={lang} className="stagger" chiffres={[
-          { valeur: '13,1', unite: { fr: 'millions', en: 'million' },
-            quoi: { fr: 'travailleurs migrants en Afrique', en: 'migrant workers in Africa' },
+          { valeur: formatNumber(13.1,lang), unite: { fr: 'millions', en: 'million' },
+            quoi: {fr:'de migrants internationaux actifs en Afrique',en:'international migrants in the African labour force'},
             source: { fr: 'UA/OIT/OIM, 4e édition, données 2022 — contre 9,3 millions en 2010',
                       en: 'AU/ILO/IOM, 4th edition, 2022 data — against 9.3 million in 2010' } },
           { valeur: '64', unite: { fr: '%', en: '%' },
@@ -7987,21 +7988,21 @@ const TabLabour = ({ text, lang, children }) => {
           { valeur: `${ilo.complet.length}/${ilo.total}`,
             quoi: { fr: 'États ont ratifié les onze instruments fondamentaux de l’OIT', en: 'states have ratified all eleven fundamental ILO instruments' },
             source: { fr: 'OIT, base NORMLEX', en: 'ILO, NORMLEX database' } },
-          { valeur: '19,1', unite: { fr: '%', en: '%' },
+          { valeur: formatNumber(19.1,lang), unite: { fr: '%', en: '%' },
             quoi: { fr: 'de la population africaine couverte par une protection sociale', en: 'of the African population covered by social protection' },
             source: { fr: 'contre 52,4 % dans le monde — OIT', en: 'against 52.4% worldwide — ILO' } },
         ]} />
       </Reveal>
       <LabourTrend lang={lang} exportRows={exportRows} />
-
+      <Prose lang={lang}>{L('En 2022, les 15–35 ans représentent 6,1 millions de ces actifs. Pour mesurer leur accès à l’emploi, il faudrait distinguer les personnes occupées des personnes au chômage et rapporter chaque effectif à la population pertinente du même âge.','In 2022, 6.1 million of these labour force participants were aged 15–35. Measuring access to employment requires separating employment from unemployment and identifying the relevant population in that age group.')}</Prose>
       {/* Migration de travail : exploitation directe des deux dernieres editions. */}
       <Reveal delay={25}>
         <AfricanCounterpoint
           lang={lang}
           kicker={L("Le volet travail", "The labour dimension")}
           title={L(
-            "Deux éditions du même rapport s’accordent sur le fond et divergent sur les chiffres",
-            "Two editions of the same report agree in substance and diverge on the figures"
+            "Pourquoi deux éditions donnent-elles des chiffres différents ?",
+            "Why do editions give different figures?"
           )}
           sources={[
             { label: L(
@@ -8015,8 +8016,8 @@ const TabLabour = ({ text, lang, children }) => {
           ]}
         >
           <Prose className="text-justify" lang={lang}>{L(
-              "Le rapport continental sur les statistiques de migration de travail en est à sa quatrième édition. Lues ensemble, les deux dernières s’accordent sur le fond — la mobilité intra-africaine est d’abord une mobilité de travail — et divergent sur les chiffres. Cette divergence n’affaiblit pas le constat : elle montre qu’une série statistique se révise à mesure que les États déclarants s’ajoutent, et elle permet d’observer directement l’effet de l’harmonisation sur ce que le continent sait de lui-même.",
-              "The continental report on labour migration statistics is now in its fourth edition. Read together, the last two agree in substance — intra-African mobility is above all labour mobility — and diverge on the figures. That divergence does not weaken the finding: it shows that a statistical series is revised as reporting states are added, and it makes the effect of harmonisation on what the continent knows about itself directly observable."
+            "La troisième édition estimait à 14,5 millions le nombre de migrants internationaux actifs en 2019. La quatrième révise cette même année à 12,9 millions. Dans cette série révisée, l’effectif atteint 13,1 millions en 2022. Comparer directement 14,5 et 13,1 millions confondrait évolution et révision.",
+            "The third edition estimated 14.5 million international migrants in the labour force in 2019. The fourth revised that same year to 12.9 million. This revised series reaches 13.1 million in 2022. Comparing 14.5 and 13.1 million directly would mix change over time with revision."
             )}</Prose>
 
           {/* Releve comparatif : uniquement les points effectivement publies. */}
@@ -8059,15 +8060,15 @@ const TabLabour = ({ text, lang, children }) => {
             </table>
           </div>
 
-          <div className="aparte">
-            <p className="surtitre">
-              {L("Ce que la révision de la série nous apprend", "What the revision of the series tells us")}
-            </p>
-            <Prose className="text-[13px] text-slate-600 leading-relaxed text-justify" lang={lang}>{L(
-                "Le point de départ lui-même a bougé : 9,5 millions de travailleurs migrants en 2010 selon la 3e édition, 9,3 millions selon la 4e.\n\nIl s’agit d’une révision : méthodologie affinée, davantage d’États déclarants, séries recalculées. La 4e édition documente d’ailleurs le décrochage de 2020 (croissance tombée à 0,67 %, effet de la pandémie sur la mobilité) que la précédente ne pouvait pas voir.\n\nUne plateforme de données doit montrer ces révisions plutôt que de retenir le chiffre le plus commode : c’est précisément l’objet de l’harmonisation que vise SHaSA.",
-                "The starting point itself moved: 9.5 million migrant workers in 2010 according to the 3rd edition, 9.3 million according to the 4th.\n\nThis is a revision: refined methodology, more reporting states, recomputed series. The 4th edition also documents the 2020 break (growth down to 0.67%, the pandemic’s effect on mobility) that the previous one could not see.\n\nA data platform should show such revisions rather than retain the most convenient figure: that is exactly what SHaSA’s harmonisation is for."
-              )}</Prose>
-          </div>
+
+
+
+
+
+
+
+
+
 
           <div>
             <p className="surtitre">
@@ -8196,37 +8197,37 @@ const TabLabour = ({ text, lang, children }) => {
         </Chapitre>
       </Reveal>
 
-      {/* La jeunesse, que la 4e edition chiffre pour la premiere fois. */}
-      <Reveal delay={45} className="bg-white border border-slate-200 p-8 md:p-10">
-        <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-            {L('Âge et participation au marché du travail en 2022',
-               'Age and labour force participation in 2022')}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger mb-6">
-          {[
-            { v: '6,1 M', l: L('Travailleurs migrants de 15 à 35 ans', 'Migrant workers aged 15 to 35'),
-              s: L('soit près d’un sur deux', 'close to one in two') },
-            { v: '20,4 M', l: L('Migrants en âge de travailler', 'Migrants of working age'),
-              s: L('sur 26 millions de migrants internationaux', 'out of 26 million international migrants') },
-            { v: '64 %', l: L('Part effectivement dans la population active', 'Share actually in the labour force'),
-                s: L('parmi les migrants en âge de travailler', 'among working-age migrants') },
-          ].map((k, i) => (
-            <div key={i} className="border border-slate-200 p-5 lift">
-              <span className="num block font-serif font-bold text-slate-900 text-2xl">{k.v}</span>
-              <span className="block text-xs font-bold text-slate-700 mt-1">{k.l}</span>
-              <span className="block text-[11px] mt-1" style={{ color: 'var(--label)' }}>{k.s}</span>
-            </div>
-          ))}
-        </div>
-        <Prose className="text-sm text-slate-700 leading-relaxed text-justify max-w-4xl" lang={lang}>{L(
-          "La quatrième édition chiffre pour la première fois la jeunesse de cette main-d’œuvre : 6,1 millions de travailleurs migrants ont entre 15 et 35 ans. Le déséquilibre entre les sexes y est le même que dans l’ensemble — environ six hommes pour quatre femmes — et il ne bouge pas d’une classe d’âge à l’autre. Ce n’est donc pas un effet de génération qui se corrigerait tout seul : la composition se reproduit.",
-          "The fourth edition puts a figure on how young this workforce is for the first time: 6.1 million migrant workers are aged 15 to 35. The gender imbalance there matches the whole — roughly six men to four women — and it does not shift from one age band to the next. So this is not a generational effect that would correct itself: the composition reproduces."
-        )}</Prose>
-        <Sources lang={lang} items={[
-          L("Commission de l’Union africaine, OIT et OIM (programme JLMP, appui technique de Statistics Sweden) — « Report on Labour Migration Statistics in Africa », 4e édition (données 2022), lancée le 31 juillet 2026 au Comité technique spécialisé développement social, travail et emploi, à Windhoek.",
-            "African Union Commission, ILO and IOM (JLMP programme, technical support from Statistics Sweden) — Report on Labour Migration Statistics in Africa, 4th edition (2022 data), launched on 31 July 2026 at the Specialised Technical Committee on Social Development, Labour and Employment, in Windhoek."),
-        ]} />
-      </Reveal>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     </div>
   );
@@ -8256,11 +8257,11 @@ const TabClimat = ({ text, lang, children }) => {
   const pays = useMemo(() => Object.values(countryData).flat()
     .filter(c => c.idp_disaster != null)
     .map(c => ({
-      id: c.id,
+      id:c.id,iso2:c.iso2,
       nom: tr(c.name, lang) || c.name?.fr || c.name,
       cata: c.idp_disaster,
-      conflit: c.idp_conflict ?? 0,
-      domine: c.idp_disaster > (c.idp_conflict ?? 0),
+      conflit: c.idp_conflict,
+      domine:Number.isFinite(c.idp_conflict)?c.idp_disaster>c.idp_conflict:null,
     })), [lang]);
 
   const totalCata = useMemo(() => pays.reduce((s, c) => s + c.cata, 0), [pays]);
@@ -8272,7 +8273,7 @@ const TabClimat = ({ text, lang, children }) => {
   const filtres = [
     { cle: 'tous',    lbl: L('Tous les États', 'All states'),                    test: () => true },
     { cle: 'domine',  lbl: L('La catastrophe devance le conflit', 'Disaster ahead of conflict'), test: (c) => c.domine },
-    { cle: 'sansConflit', lbl: L('Aucun déplacement par conflit', 'No conflict displacement'),   test: (c) => c.conflit === 0 },
+    { cle:'sansConflit',lbl:L('Effectif nul enregistré pour les conflits','Zero recorded for conflict'),test:c=>c.conflit===0 },
   ];
   const actif = filtres.find(f => f.cle === filtre) || filtres[0];
   const classement = useMemo(
@@ -8282,11 +8283,11 @@ const TabClimat = ({ text, lang, children }) => {
   const maxCata = classement[0]?.cata || 1;
 
   const exporter = () => {
-    downloadCSV('african_mobility_mobilite_climatique.csv', toCSV(pays.map(c => ({
-      pays: c.nom,
+    downloadCSV('african_mobility_deplacements_2025.csv', toCSV(pays.filter(actif.test).map(c => ({
+      pays:c.nom,iso2:c.iso2,filtre,
       deplaces_catastrophe: c.cata,
       deplaces_conflit: c.conflit,
-      catastrophe_devance_conflit: c.domine ? 'oui' : 'non',
+      catastrophe_devance_conflit:c.domine===null?'':c.domine?'oui':'non',
       source:'IDMC, GRID 2026', annee_stock:2025,
     }))));
   };
@@ -8304,7 +8305,7 @@ const TabClimat = ({ text, lang, children }) => {
       />
       {children}
       <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:filtre}}>
-        <CsvButton onClick={exporter} label={L('Mobilité climatique (CSV)', 'Climate mobility (CSV)')} />
+        <CsvButton onClick={exporter} label={L('Pays du filtre · fin 2025 (CSV)', 'Filtered countries · end 2025 (CSV)')} />
       </BarreSection>
       <FieldNotes lang={lang} topic="climate"/>
 
@@ -8346,15 +8347,15 @@ const TabClimat = ({ text, lang, children }) => {
             </button>
           ))}
           <span className="text-xs self-center ms-1" style={{ color: 'var(--label)' }} aria-live="polite">
-            {classement.length}{' '}{L('États', 'states')}
+            {L('Effectifs positifs','Positive counts')} · {classement.length} / {pays.filter(actif.test).length}
           </span>
         </nav>
 
         <ol className="space-y-1.5">
-          {classement.slice(0, 15).map((c, i) => (
+          {classement.map((c, i) => (
             <li key={c.id} className="flex items-center gap-3">
               <span className="text-[11px] w-6 text-end shrink-0 tabular-nums" style={{ color: 'var(--label)' }}>{i + 1}</span>
-              <span className="text-xs font-bold text-slate-800 w-40 shrink-0 truncate">{c.nom}</span>
+              <span className="text-xs font-bold text-slate-800 w-24 sm:w-40 shrink-0 break-words">{c.nom}</span>
               <span className="flex-1 h-2.5 rounded-sm overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
                 <span className="block h-full bar-fill" style={{ width: (100 * c.cata / maxCata) + '%', backgroundColor: 'var(--accent)' }} />
               </span>
@@ -8615,8 +8616,8 @@ const TabCorridors = ({ text, lang, children }) => {
             url: 'https://www.mideq.org/en/migration-corridors/burkina-faso-cote-divoire/' },
         ]}
         note={L(
-          "Les stocks bilatéraux sont datés de 2023 et 2024 selon le couple de pays : UN DESA publie par vagues, et tous les pays ne remontent pas leurs recensements au même rythme.",
-          'Bilateral stocks are dated 2023 or 2024 depending on the country pair: UN DESA publishes in waves, and not all countries report their censuses at the same rhythm.'
+            "Chaque corridor a son année de référence. Les valeurs de 2023 et de 2024 ne forment pas un relevé simultané. Un stock bilatéral ne permet de reconstituer ni les étapes du voyage ni le nombre de retours.",
+            "Each corridor has a reference year. The 2023 and 2024 figures are not simultaneous. A bilateral stock cannot recover journey stages or the number of returns."
         )}
       />
 
@@ -8638,8 +8639,8 @@ const TabCorridors = ({ text, lang, children }) => {
         <CompareRegions
           lignes={RESTE_DANS_SA_REGION} champ="part" lang={lang}
           repere={MONDE_2024.intraRegional}
-          titre={L("Part des personnes nées dans la région qui y résident encore",
-                   "Share of people born in the region who still reside within it")}
+          titre={L("Parmi les migrants internationaux originaires de la région, part résidant dans un autre pays de cette région",
+                   "Share of international migrants from the region living in another country of that region")}
         />
 
         <Prose className="text-sm text-slate-600 mt-5" lang={lang}>{L(
@@ -11122,7 +11123,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         <div className="space-y-3">
           {censusQuestionDepth.map((q) => (
             <div key={q.key} className="flex items-center gap-3">
-              <span className="text-[11px] font-medium w-28 sm:w-28 sm:w-56 shrink-0 leading-snug flex items-start gap-1.5"
+              <span className="text-[11px] font-medium w-28 sm:w-56 shrink-0 leading-snug flex items-start gap-1.5"
                     style={{ color: q.core ? 'var(--accent-2)' : 'var(--ink-soft)' }}>
                 {q.core && <span className="inline-block w-2 h-2 mt-1 shrink-0" style={{ backgroundColor: 'var(--accent-2)' }} />}
                 {tr(q.label, lang)}
@@ -12455,7 +12456,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => 
   }
   const suite = q.toString() ? `?${q}` : '';
   const cible = chemin + suite + (tab==="sources" && location.hash==="#data" ? "#data" : tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
-  if (cible === window.location.pathname + window.location.search + location.hash || (chemin===location.pathname && suite===location.search)) return;
+  if (chemin===location.pathname && suite===location.search) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);
 };
 
