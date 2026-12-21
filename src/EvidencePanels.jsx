@@ -1,3 +1,4 @@
+import {ArrowUpRight} from 'lucide-react';
 import React, {useState} from 'react';
 import {faireL,tr} from './i18n/tr';
 import {countryData} from './data/countries.js';
@@ -9,7 +10,7 @@ import {SOURCE_MONDE} from './data/mondeData.js';
 
 const countries=Object.entries(countryData).flatMap(([region,list])=>list.map(c=>({...c,region})));
 const name=(c,lang)=>tr(c.name,lang)||c.name.fr;
-const link=(url,label)=><a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>;
+const link=(url,label)=><a href={url} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>;
 const source=()=>link(voicesURL+'#page=15','Afrobarometer · African Insights 2026 · fig. 7–11');
 const topics=[
   ['support','Soutien à la libre circulation régionale','Support for regional free movement','تأييد حرية التنقل الإقليمي'],
@@ -215,7 +216,7 @@ export function EvidenceLab({lang,text,exportRows}){
       </table>
     </details>
     <div className="evidence-links">
-    <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison',{ar:'رابط هذه المقارنة'})} ↗</a>
+    <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison',{ar:'رابط هذه المقارنة'})} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>
     <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
       iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:measures[x][4],y:label(y),y_value:r.y,y_source:measures[y][4],
       comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=8?tests.find(t=>t.iso===r.iso)?.value:null
