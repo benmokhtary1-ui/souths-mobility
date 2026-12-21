@@ -738,3 +738,31 @@
   #contenu .flux-grains { display:none }
   #contenu .flux-escales circle, #contenu .chapter-mark::before { animation:none!important }
 }
+
+@media screen {
+  .atlas-neighbours, .atlas-neighbours > span, .atlas-neighbours button, #contenu .rank-expand {
+    display:flex; align-items:center; justify-content:center; gap:.65rem; font-size:.88rem; font-weight:600 }
+  #contenu .atlas-neighbours { justify-content:space-between; background:linear-gradient(112deg,#102138,#104736);
+    border-radius:.85rem; color:#c4f6db; padding:.5rem; margin-block:.35rem 1rem }
+  #contenu .atlas-neighbours button { background:#ffffff12; color:#fff; border:1px solid #ffffff36;
+    width:2.75rem; height:2.75rem; border-radius:50% }
+  #contenu .atlas-neighbours button:is(:hover,:focus-visible) { background:#bef3d7; color:#0d2c34; outline-color:#ffbc76 }
+  #contenu .atlas-neighbours > span > svg { width:2.5rem; height:2.8rem }
+  .atlas-neighbours bdi { font-variant-numeric:tabular-nums }
+  #contenu .panneau-pays h3 { white-space:normal; overflow-wrap:anywhere }
+  #contenu .rank-expand { background:var(--accent-soft); color:var(--accent-deep); padding:.7rem 1rem;
+    border-radius:2rem; margin:0 1.5rem 1rem; max-width:calc(100% - 3rem) }
+  #contenu .rank-expand[aria-expanded=true] svg { rotate:180deg }
+  #contenu .classement-ligne { border-radius:.65rem; min-height:2.75rem }
+  #contenu .classement-ligne:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+  #contenu .classement-jauge, #contenu .classement-jauge > span { border-radius:1rem }
+  #contenu .classement-jauge > span { background:linear-gradient(90deg,#15865c,#66c493) }
+  #contenu .classement-nom { overflow-wrap:anywhere }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .atlas-neighbours > span > svg { animation:hub-focus .35s ease-out both }
+  #contenu .rank-expand svg { transition:rotate .28s ease }
+  #contenu .classement-ligne { transition:background-color .2s,translate .25s }
+  #contenu .classement-ligne:is(:hover,:focus-visible) { translate:3px 0 }
+  [dir=rtl] #contenu .classement-ligne:is(:hover,:focus-visible) { translate:-3px 0 }
+}

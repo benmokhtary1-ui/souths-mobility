@@ -5141,20 +5141,24 @@ const Chapitre = ({ children, lang = 'fr' }) => {
 // on perdait le continent des yeux, donc le contexte, et il fallait revenir en
 // arriere pour comparer. Le panneau s’ouvre a cote, la carte se resserre, le
 // pays reste eclaire. La fiche complete demeure a un clic, pour qui la veut.
-const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche }) => {
+const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse }) => {
   const L = faireL(lang);
   const ref = useRef(null);
 
   // Le clavier doit pouvoir entrer dans le panneau et en sortir. On y place le
   // focus a l’ouverture, et Echap le referme comme n’importe quel tiroir.
   useEffect(() => {
-    ref.current?.focus();
-    const surTouche = (e) => { if (e.key === 'Escape') onFermer(); };
+    if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
+    const surTouche = (e) => { if (e.key === 'Escape' && !document.querySelector('[role="dialog"]')) onFermer(); };
     window.addEventListener('keydown', surTouche);
     return () => window.removeEventListener('keydown', surTouche);
   }, [onFermer]);
 
   if (!pays) return null;
+  const peers = [...(countryData[countryRegionMap[pays.id]] || [])]
+    .sort((a,b)=>(tr(a.name,lang)||a.name.fr).localeCompare(tr(b.name,lang)||b.name.fr,tagDe(lang)));
+  const cursor = peers.findIndex(c=>c.id===pays.id);
+  const sibling = d => peers[(cursor+d+peers.length)%peers.length];
   const ouverture = visaOpenToAllAfrica[pays.iso2];
   const cer = countryRecAffiliations[pays.iso2] || [];
   const ratifies = pays.au_treaties
@@ -5192,6 +5196,16 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche }) => {
         </button>
       </div>
 
+      {cursor>=0 && peers.length>1 && <div className="atlas-neighbours print:hidden" dir="ltr">
+        <button type="button" aria-label={L('Pays précédent','Previous country',{ar:'البلد السابق'})+' · '+tr(sibling(-1).name,lang)}
+          onClick={()=>onBrowse(String(sibling(-1).id))}><ChevronLeft size={18} aria-hidden="true"/></button>
+        <span aria-live="polite" aria-atomic="true"><span className="sr-only">{tr(pays.name,lang)}</span>
+          <svg key={pays.id} viewBox={cadreDuPays(pays.id)} aria-hidden="true"><path fill="currentColor" d={africaCountryPaths[pays.id]}/></svg>
+          <bdi>{cursor+1} / {peers.length}</bdi>
+        </span>
+        <button type="button" aria-label={L('Pays suivant','Next country',{ar:'البلد التالي'})+' · '+tr(sibling(1).name,lang)}
+          onClick={()=>onBrowse(String(sibling(1).id))}><ChevronRight size={18} aria-hidden="true"/></button>
+      </div>}
       {/* La réponse à la question posée par la couche, mise en avant. */}
       {indicateur && (
         <div className="panneau-vedette">
@@ -5271,7 +5285,9 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
       .sort((a, b) => b.v - a.v);
   }, [indicateur, categoriel, region, lang]);
 
-  if (!rangs || rangs.length < 8) return null;
+  const [complete,setComplete] = useState(false);
+  if (!rangs?.length) return null;
+  const showAll = complete || rangs.length<=8;
 
   const tete = rangs.slice(0, 5);
   const queue = rangs.slice(-3);
@@ -5284,7 +5300,7 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
   // concaténait la valeur brute, ce qui donnait « 17.7% » en français.
   const fmt = (v) => `${formatNumber(v, lang)}${indicateur.unit || ''}`;
 
-  const Ligne = ({ r, i, sourd }) => (
+  const Ligne = ({ r }) => (
     <li>
       <button
         type="button"
@@ -5292,10 +5308,10 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
         aria-current={selection === r.id ? 'true' : undefined}
         className="classement-ligne w-full text-start"
       >
-        <span className="classement-rang tabular-nums">{sourd ? rangs.indexOf(r) + 1 : i + 1}</span>
+        <span className="classement-rang tabular-nums">{rangs.findIndex(x=>x.v===r.v)+1}</span>
         <span className="classement-nom">{r.nom}</span>
         <span className="classement-jauge" aria-hidden="true">
-          <span style={{ width: `${Math.max(2, (r.v / max) * 100)}%` }} />
+          <span style={{ width: `${Math.max(0, (r.v / max) * 100)}%` }} />
         </span>
         <span className="classement-valeur tabular-nums">{fmt(r.v)}</span>
       </button>
@@ -5306,7 +5322,7 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
     <section className="bg-white border border-slate-200 overflow-hidden" aria-label={L('Classement de la couche affichée', 'Ranking for the displayed layer')}>
       <div className="px-6 md:px-8 pt-5 pb-3 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="font-serif font-bold text-lg text-slate-900 leading-snug">
-          {L('Le continent, du premier au dernier', 'The continent, first to last', { ar: 'القارة، من الأول إلى الأخير' })}
+          {region ? L('Classement régional','Regional ranking',{ar:'الترتيب الإقليمي'}) : L('Classement continental','Continental ranking',{ar:'الترتيب القاري'})}
         </h2>
         <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
           {tr(indicateur.label, lang)} · {rangs.length} {L('pays classés', 'countries ranked', { ar: 'بلداً مصنفاً' })}
@@ -5328,17 +5344,17 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
           );
         })()}
       </p>
+      {rangs.length>8 && <button type="button" className="rank-expand print:hidden" aria-expanded={complete} onClick={()=>setComplete(!complete)}>
+        {complete ? L('Vue courte','Short view',{ar:'عرض مختصر'}) : L('Voir tout le classement','View full ranking',{ar:'عرض الترتيب الكامل'})}
+        <ChevronDown aria-hidden="true" size={16}/>
+      </button>}
       <ol className="px-6 md:px-8 pb-3 space-y-1">
-        {tete.map((r, i) => <Ligne key={r.id} r={r} i={i} />)}
+        {(showAll ? rangs : tete).map(r => <Ligne key={r.id} r={r} />)}
       </ol>
-      <div className="px-6 md:px-8 pb-5">
-        <span className="surtitre">
-          {L('En bas du classement', 'At the bottom', { ar: 'في ذيل الترتيب' })}
-        </span>
-        <ol className="space-y-1">
-          {queue.map((r, i) => <Ligne key={r.id} r={r} i={i} sourd />)}
-        </ol>
-      </div>
+      {!showAll && <div className="px-6 md:px-8 pb-5">
+        <span className="surtitre">{L('En bas du classement', 'At the bottom', { ar: 'في ذيل الترتيب' })}</span>
+        <ol className="space-y-1">{queue.map(r => <Ligne key={r.id} r={r}/>)}</ol>
+      </div>}
     </section>
   );
 };
@@ -5371,6 +5387,10 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   // pouvoir l'avoir déjà choisie quand l'Atlas s'ouvre.
   const [coucheCle, setCoucheCle] = [coucheAtlas, setCoucheAtlas];
   const [paysOuvert, setPaysOuvert] = useState(null);
+  const browseCountry = id => {
+    setPaysOuvert(id);
+    if (countryRegionMap[id]) setActiveSubRegion(countryRegionMap[id]);
+  };
   const couche = COUCHES_ATLAS.find(c => c.cle === coucheCle) || COUCHES_ATLAS[0];
   const indicateur = couche.ind();
   const plain = couche.plain || indicateur.plain;
@@ -5523,7 +5543,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
                 <li key={c.id}>
                   <button
                     type="button"
-                    onClick={() => { setPaysOuvert(String(c.id)); setSearchTerm(''); }}
+                    onClick={() => { browseCountry(String(c.id)); setSearchTerm(''); }}
                     className="w-full text-start px-3 py-2 text-[13px] hover:bg-slate-50"
                   >
                     {tr(c.name, lang) || c.name?.fr}
@@ -5585,7 +5605,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             lang={lang}
             text={text}
             indicateur={indicateur}
-            onFermer={() => setPaysOuvert(null)}
+            onBrowse={browseCountry} onFermer={() => setPaysOuvert(null)}
             onFiche={ouvrirPays}
           />
         )}
@@ -5640,7 +5660,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         lang={lang}
         indicateur={indicateur}
         region={cadre}
-        onChoisir={(id) => setPaysOuvert(id)}
+        onChoisir={browseCountry}
         selection={paysOuvert}
       />
 
