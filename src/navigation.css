@@ -1,0 +1,132 @@
+/* The same picker serves the site, the article, the map and the profile. */
+.sheet-launch:not(.browse-floating) {display:none}
+.sheet-launch {min-width:0;align-items:center;text-align:start;justify-content:center;gap:.55rem;min-height:44px}
+.sheet-launch svg,.mobility-sheet svg {flex:none}
+.sheet-launch bdi,.mobility-sheet bdi {white-space:nowrap;font-variant-numeric:tabular-nums}
+html:has(.mobility-sheet[open]) {overflow:hidden}
+dialog.mobility-sheet {
+  position:fixed; inset:0; margin:auto; padding:0; width:min(29rem,95vw); max-width:100%; max-height:none;
+  background:transparent; border:0; border-radius:1.35rem;
+  box-shadow:0 26px 60px #02152466; color:#153039; overflow:hidden;
+  --sheet-paper:#fff; --sheet-rule:#dce9e2; --sheet-mark:#0e6045; --sheet-tint:#e2f6eb; --sheet-sunk:#f4f8f6;
+  font:500 calc(1rem * var(--corps,1))/1.35 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+html[data-theme=nuit] dialog.mobility-sheet {
+  --sheet-paper:#122930; --sheet-rule:#294349; --sheet-mark:#a6f2cd; --sheet-tint:#1c483d; --sheet-sunk:#0d222a;
+  color:#edf8f4;
+}
+dialog.mobility-sheet::backdrop {background:rgba(3,18,27,.55);backdrop-filter:blur(4px)}
+.mobility-sheet .sheet-body {
+  display:flex; flex-direction:column; background:var(--sheet-paper);
+  max-height:82vh; max-height:min(82dvh,42rem); padding-block-end:env(safe-area-inset-bottom,0px);
+}
+.mobility-sheet .sheet-head {
+  display:flex;flex:none;align-items:center;justify-content:space-between;gap:.8rem;
+  color:white;padding:1.1rem 1.25rem;
+  background:repeating-radial-gradient(circle at 90% 60%,#b0fdda14 0 1px,transparent 1px 14px),var(--hub-stage);
+}
+.mobility-sheet .sheet-head span {color:#a6f2cd;font-weight:600;font-size:.9em}
+.mobility-sheet .sheet-head h2 {color:#fff!important; font:700 1.48em/1.15 var(--hub-type)!important; margin:.12rem 0 0!important; letter-spacing:-.02em}
+.mobility-sheet button {display:flex;align-items:center;gap:.75rem;min-height:44px;text-align:start;color:inherit;font:inherit;border-radius:.8rem;cursor:pointer}
+.mobility-sheet button:focus-visible,.sheet-launch:focus-visible {outline:3px solid #48bd92!important;outline-offset:-3px}
+.mobility-sheet .sheet-head button {width:44px;flex:none;justify-content:center;background:#ffffff14;border:1px solid #ffffff55;border-radius:50%}
+.mobility-sheet .sheet-search {display:flex;flex:none;align-items:center;gap:.55rem;margin:.8rem .85rem .2rem;padding-inline:.85rem;border-radius:.8rem;background:var(--sheet-sunk);border:1px solid var(--sheet-rule);color:var(--sheet-mark)}
+.mobility-sheet .sheet-search:focus-within {border-color:var(--sheet-mark)}
+.mobility-sheet .sheet-search input[type=search] {font-size:1rem;min-height:44px;background:transparent;outline:none!important;flex:1;min-width:0;color:inherit;border:0;padding:0}
+.mobility-sheet .sheet-search input::placeholder {color:inherit;opacity:.85}
+.mobility-sheet .sheet-options {
+  position:relative;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:.5rem .7rem .75rem;
+  scrollbar-color:var(--sheet-rule) transparent;scrollbar-width:thin;
+}
+.mobility-sheet .sheet-options button {padding:.75rem .8rem;min-height:52px;width:100%;line-height:1.35}
+.mobility-sheet .sheet-options button span {flex:1;overflow-wrap:anywhere}
+.mobility-sheet .sheet-options bdi {flex:0 0 1.6rem; color:var(--sheet-mark);font-weight:600;font-size:.91em;text-align:center}
+.mobility-sheet .sheet-options svg {color:var(--sheet-mark)}
+.mobility-sheet .sheet-options button:is(:hover,:focus-visible) {background:var(--sheet-sunk)}
+.mobility-sheet .sheet-options button[aria-current] {background:var(--sheet-tint);color:var(--sheet-mark);font-weight:650}
+.mobility-sheet .sheet-group {padding:.65rem .8rem .4rem;font-size:.87em;color:var(--sheet-mark);font-weight:650;border-top:1px solid var(--sheet-rule)}
+.mobility-sheet .sheet-options>div:first-child .sheet-group {border:0}
+.mobility-sheet .sheet-options p {margin:.85rem}
+.mobility-sheet .sheet-actions {display:flex;flex:none;gap:.5rem;justify-content:space-evenly;border-top:1px solid var(--sheet-rule);background:var(--sheet-sunk);padding:.45rem}
+.mobility-sheet .sheet-actions button {color:var(--sheet-mark);font-size:.9em;gap:.36rem;font-weight:600;justify-content:center;min-width:0;overflow-wrap:anywhere}
+@media screen and (prefers-reduced-motion:no-preference) {
+  dialog.mobility-sheet[open] {animation:sheet-open .22s cubic-bezier(.2,.8,.2,1)}
+  dialog.mobility-sheet[open]::backdrop {animation:shade-in .18s ease-out}
+  @keyframes sheet-open {from {opacity:0;transform:translateY(24px)}to {opacity:1;transform:translateY(0)}}
+  @keyframes shade-in {from {opacity:0} to {opacity:1}}
+}
+@media screen and (max-width:72rem), screen and (max-width:80rem) and (orientation:portrait) {
+  html body .hub-index, html body .nav-chrome .hub-tabs {display:none}
+  html body .nav-chrome .hub-sections {display:grid; grid-template-columns:minmax(0,1fr) auto;gap:.55rem;padding:.25rem .75rem .45rem}
+  html body .nav-chrome .hub-sections .sheet-launch {
+    display:flex; color:#eafbf3; font-size:.94rem; line-height:1.22; font-weight:600; padding:.42rem .7rem;
+    border-radius:.8rem; border:1px solid #a6f2cd4d;background:#a6f2cd0d;gap:.45rem;
+  }
+  html body .nav-chrome .hub-sections .browse-sections {background:#a6f2cd1f; color:#adf7d2;justify-content:space-between}
+  .nav-chrome .browse-sections span {flex:1;overflow-wrap:anywhere}
+  .nav-chrome .browse-page bdi {font-size:.8em;color:#a6f2cd}
+  html body #contenu :is(h2,h3,#section-exports,#section-exports button) {scroll-margin-block-start:9rem}
+}
+@media screen and (max-width:850px) {
+  html body #contenu[data-section] .atlas-tools>.atlas-control {display:none!important}
+  html body main#contenu[data-section] .atlas-tools>.atlas-control {display:none!important}
+  html body main#contenu[data-section] .atlas-tools .browse-atlas {
+    display:flex;grid-column:1/-1;width:100%;justify-content:space-between;gap:.6rem;
+    padding:.8rem .9rem;font-size:var(--body-size);line-height:1.35;color:var(--accent-deep);
+    background:var(--accent-lavis);border:1px solid var(--accent-filet);border-radius:.9rem;font-weight:600;
+  }
+  .browse-atlas span {flex:1;overflow-wrap:anywhere}
+  html body .reader .profile-tabs .browse-profile {
+    display:flex; width:100%; gap:.6rem; background:var(--accent-lavis); border-radius:.85rem;
+    color:var(--accent-deep); border:1px solid var(--accent-filet); font-weight:600; text-align:start;
+  }
+  .browse-profile span {flex:1}
+  html body .reader .profile-tabs>button:not(.browse-profile) {display:none}
+  .reader .profile-tabs {padding:.45rem .85rem}
+  html body .reader .fiche-boite .fiche-tete {min-height:0}
+  html body #contenu :is(input[type=search],select),.reader select,.nav-chrome .recherche-champ {font-size:max(1rem,16px)!important}
+  html body #contenu .section-switch>button {overflow-wrap:anywhere;min-height:44px}
+}
+@media screen and (max-width:640px) {
+  dialog.mobility-sheet {margin:auto 0 0;width:100%;border-radius:1.35rem 1.35rem 0 0}
+  .mobility-sheet .sheet-head {padding:1rem 1.1rem}
+  .nav-chrome .barre-outils :is(.prefs-btn,.recherche-btn,.hub-language) {min-height:44px}
+  html body main#contenu[data-section] header.page-bandeau:not(.hub-front) {padding:1.05rem 1rem!important}
+  html body main#contenu[data-section] header.page-bandeau:not(.hub-front) h1 {font-size:calc(1.52rem * var(--corps,1))!important}
+  html body main#contenu[data-section] header.page-bandeau:not(.hub-front) .relative>p {margin-top:.3rem!important}
+  html body main#contenu[data-section] header.page-bandeau:not(.hub-front) .hub-kicker {display:none!important}
+  html body main#contenu[data-section] .atlas-tools {gap:.65rem}
+  html body main#contenu[data-section] .atlas-tools :is(input[type=search],select) {height:2.8rem!important}
+  .reader .profile-close,.reader .fiche-pied button {min-height:44px;min-width:44px}
+  html body .reader .fiche-pied {gap:.45rem}
+  html body .reader .fiche-pied button {padding-inline:.5rem; font-size:.9rem}
+  html body .reader .fiche-boite .fiche-tete {padding-block:.55rem!important}
+  html body .reader .fiche-boite .fiche-tete #country-name {font-size:calc(1.3rem * var(--corps,1))!important;line-height:1.15!important}
+}
+@media screen and (max-width:420px) {
+  html body main#contenu[data-section] .atlas-tools {grid-template-columns:minmax(0,1fr)}
+  html body .nav-chrome .hub-sections .sheet-launch {font-size:.88rem;padding:.42rem .56rem;gap:.38rem}
+  .nav-chrome .browse-page bdi {display:none}
+  .mobility-sheet .sheet-actions button {font-size:.84rem}
+}
+@media screen and (max-width:360px) {
+  .nav-chrome .browse-sections>svg:first-child,.mobility-sheet .sheet-actions svg {display:none}
+  html body .reader .fiche-pied button {font-size:.85rem;padding-inline:.25rem}
+}
+@media screen and (max-height:500px) {
+  .mobility-sheet .sheet-body {max-height:95dvh}
+  .mobility-sheet .sheet-head {padding:.35rem 1rem}
+  .mobility-sheet .sheet-head h2 {font-size:1.15em!important}
+  .mobility-sheet .sheet-head span {display:none}
+  .mobility-sheet .sheet-actions {padding:.1rem}
+  html body nav.nav-chrome {position:relative}
+  html body #contenu :is(h2,h3,#section-exports,#section-exports button) {scroll-margin-block-start:1rem}
+}
+#contenu [data-result] {scroll-margin-block-start:9.75rem}
+#contenu [data-result]:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media screen and (max-width:850px) {
+  .nav-chrome .recherche-panneau .recherche-filtres {display:flex;gap:.35rem;flex-wrap:wrap}
+  .nav-chrome .recherche-panneau .recherche-filtres button {min-height:40px}
+  .nav-chrome .recherche-panneau .recherche-liste button {min-width:0;overflow-wrap:anywhere}
+  .nav-chrome .recherche-panneau .recherche-titre {white-space:normal}
+}
