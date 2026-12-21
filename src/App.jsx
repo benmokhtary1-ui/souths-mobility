@@ -2506,7 +2506,7 @@ const LateRound = ({ lang }) => {
 const MovementOpener = ({ n, sur, kicker, thesis, accent = 'var(--accent-deep)' }) => (
   <div>
     <div className="flex items-baseline gap-4 mb-3">
-      <span className="font-serif font-black text-[2.6rem] leading-none tabular-nums" style={{ color: accent }}>
+      <span className="text-lg font-bold tabular-nums" style={{color:'var(--accent-deep)'}}>
         {n}
         {sur && (
           <span className="text-[1.1rem] font-bold" style={{ color: 'var(--ink-mute)' }}>
@@ -2514,7 +2514,7 @@ const MovementOpener = ({ n, sur, kicker, thesis, accent = 'var(--accent-deep)' 
           </span>
         )}
       </span>
-      <span className="block h-px flex-1" style={{ backgroundColor: accent, opacity: .35 }} />
+      <span className="block h-px flex-1" style={{ backgroundColor: 'var(--accent)', opacity: .35 }} />
       <span className="surtitre">
         {kicker}
       </span>
@@ -4386,7 +4386,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
       {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
           nomment une par une — les confondre ferait passer un statut pour
           une grandeur. */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2 pt-2 border-t border-slate-100 lg:col-span-2">
+      <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="surtitre" style={{ color: 'var(--label)' }}>
           {tr(indicator.label, lang)}
         </span>
@@ -4425,15 +4425,16 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             {classeEpinglee !== null && (
               <button type="button" className="choro-liberer"
                       onClick={() => setClasseEpinglee(null)}>
-                {L('tout rallumer', 'show all')}
+                {L('Afficher tous les pays', 'show all')}
               </button>
             )}
           </span>
         )}
-        <span className="flex items-center gap-1.5">
+        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
           <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
           <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')}</span>
-        </span>
+        </span>}
+        <p className="atlas-definition">{tr(indicator.plain,lang)}</p>
       </div>
     </div>
   );
@@ -4945,7 +4946,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         {ratifies !== null && (
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-[11px]" style={{ color: 'var(--label)' }}>
-              {L("Textes de l’UA ratifiés", 'AU instruments ratified')}
+              {L("Dépôts auprès de l’UA", 'Deposits with the AU')}
             </span>
             <span className="font-serif font-bold tabular-nums text-slate-900">{ratifies}<span className="text-[11px] font-semibold" style={{ color: 'var(--muted)' }}> / 6</span></span>
           </div>
@@ -5091,6 +5092,12 @@ const layerSource = key => {
   return ({refugies:UNHCR_SOURCE.url,ouvre:visaSource,ratifie:'https://au.int/en/treaties',argent:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'})[key];
 };
 
+const atlasReference = (key,lang)=>{
+  const L=faireL(lang);
+  if (['accueil','effectif','femmes'].includes(key)) return 'UN DESA · International Migrant Stock · 2024';
+  if (['deplace','climat'].includes(key)) return L('IDMC · GRID 2026 · fin 2025','IDMC · GRID 2026 · end of 2025');
+  return ({refugies:L('HCR · Refugee Data Finder · 2024','UNHCR · Refugee Data Finder · 2024'),ouvre:L('BAD et CUA · Africa Visa Openness Index · 2026','AfDB and AUC · Africa Visa Openness Index · 2026'),ratifie:L('Union africaine · Statut des six traités','African Union · Status of the six treaties'),argent:L('Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · 2024','World Bank · BX.TRF.PWKR.DT.GD.ZS · 2024')})[key];
+};
 const AtlasNavigation = React.createContext(null);
 const atlasLayers = [
   ...COUCHES_ATLAS,
@@ -5159,7 +5166,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const [paysOuvert, setPaysOuvert] = useState(null);
   const browseCountry = id => {
     setPaysOuvert(id);
-    if (countryRegionMap[id]) setActiveSubRegion(countryRegionMap[id]);
+    if (activeSubRegion!=='all' && countryRegionMap[id]!==activeSubRegion) setActiveSubRegion('all');
   };
   const couche = atlasLayers.find(c => c.cle === coucheCle) || atlasLayers[0];
   const routes = couche.cle==='corridors';
@@ -5187,15 +5194,26 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
-      <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
-      {routes ? <AtlasRoutes lang={lang} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
+      <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}
+        title={L('Atlas des mobilités','Atlas of African',{ar:'أطلس التنقلات'})}
+        highlight={L('africaines','mobility',{ar:'الأفريقية'})}
+        desc={L('Choisissez une vue et sélectionnez un pays pour consulter sa fiche.','Choose a view and select a country to open its profile.',{ar:'اختر عرضًا ثم بلدًا للاطلاع على ملفه.'})}/>
+      <div className="atlas-tools">
+        <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
+        {!routes && <>
+          <label className="atlas-scope">
+            <span>{L('Région','Region',{ar:'المنطقة'})}</span>
+            <select value={activeSubRegion} onChange={e=>{setActiveSubRegion(e.target.value);setPaysOuvert(null);setSearchTerm('')}}>
+              {['all',...regions].map(r=><option key={r} value={r}>{r==='all'?tr(text.all_regions,lang):tr(text.regions[r],lang)}</option>)}
+            </select>
+          </label>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative grow sm:grow-0 sm:w-72">
+        <div className="atlas-search">
+          <label htmlFor="atlas-country">{L('Pays','Country',{ar:'البلد'})}</label>
+          <div className="relative">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none"
                   style={{ color: 'var(--label)' }} aria-hidden="true" />
-          <input
+          <input id="atlas-country"
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -5222,21 +5240,10 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           )}
         </div>
 
-        <nav className="bascule-groupe flex flex-wrap gap-1.5" aria-label={L('Cadrer une sous-région', 'Frame a sub-region', { ar: 'تأطير منطقة فرعية' })}>
-          {['all', ...regions].map(r => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => { setActiveSubRegion(r); setPaysOuvert(null); }}
-              aria-pressed={activeSubRegion === r}
-              className="couche-btn"
-              data-actif={activeSubRegion === r ? 'true' : 'false'}
-            >
-              {r === 'all' ? tr(text.all_regions, lang) : tr(text.regions[r], lang)}
-            </button>
-          ))}
-        </nav>
+        </div>
+        </>}
       </div>
+      {routes ? <AtlasRoutes lang={lang} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
 
       {/* La carte et sa lecture. Choisir un pays ouvre le panneau a cote au
           lieu de quitter l’ecran : le continent reste sous les yeux, le pays
@@ -5249,22 +5256,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             lang={lang}
             region={cadre}
             selectedId={paysOuvert}
-            onSelect={(id) => {
-              // OUVRIR UN PAYS, C'EST AUSSI ENTRER DANS SA RÉGION. La fiche
-              // répond « ce pays » ; la question suivante est toujours « par
-              // rapport à quoi ». En calant le cadre sur la région du pays, la
-              // carte le montre parmi ses voisins et le bloc d'ensemble, en bas
-              // de page, bascule sur la perspective correspondante — cliquer le
-              // Maroc donne la fiche du Maroc ET l'Afrique du Nord.
-              // `countryRegionMap` porte déjà l'association ; elle n'était pas
-              // branchée.
-              const ouvre = id !== paysOuvert;
-              setPaysOuvert(ouvre ? id : null);
-              if (ouvre) {
-                const region = countryRegionMap[id];
-                if (region) setActiveSubRegion(region);
-              }
-            }}
+            onSelect={(id)=>id===paysOuvert ? setPaysOuvert(null) : browseCountry(id)}
+
           />
         </div>
         {paysOuvert && countryById[paysOuvert] && (
@@ -5293,9 +5286,9 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             ailleurs sur le site : un filet fin, un corps de note, la couleur
             d’étiquette. Elles disaient comment lire un aplat et d’où il vient
             — cela se met en note, pas en texte courant. */}
-          <div className="map-reading"><Prose lang={lang}>{tr(plain,lang)}</Prose>
+          <div className="map-reading">
             {community ? <Sources lang={lang} items={community.sources}/> :
-              hint && <Sources lang={lang} items={[{label:tr(hint,lang), url:layerSource(couche.cle)}]}/>}
+              hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:layerSource(couche.cle)}]}/>}
 
           </div>
         {/* Une couche sans destination repond ici meme : le bouton ne s’affiche
@@ -7440,7 +7433,7 @@ const TabForced = ({ text, lang, children }) => {
       {/* Classements */}
       <Reveal delay={30} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Où se concentre le déplacement', 'Where displacement concentrates')}
+                 {tr({"fr": "Où les déplacements internes se concentrent-ils ?", "en": "Where is internal displacement concentrated?"},lang)}
         </h2>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
             "Calculé sur la base pays de la plateforme. Le déplacement interne lié aux conflits est extrêmement concentré : une poignée d’États porte l’essentiel du total continental.",
@@ -7524,7 +7517,7 @@ const TabForced = ({ text, lang, children }) => {
       {/* Solutions durables */}
       <Reveal delay={50} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Sortir du déplacement : trois issues, rarement atteintes', 'Leaving displacement: three exits, rarely reached')}
+                 {tr({"fr": "Quelles solutions durables pour les personnes déplacées ?", "en": "What durable solutions are available to displaced people?"},lang)}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
           {[
@@ -8791,7 +8784,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
             <AfricanCounterpoint
               lang={lang}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
-              title={tr({ fr: "L’Agenda 2063 : l’Afrique s’est dotée de son propre horizon, et il est plus ancien que 2030", en: "Agenda 2063: Africa set its own horizon, and it predates 2030" }, lang)}
+              title={tr({"fr": "Mobilités dans l’Agenda 2063 de l’Union africaine", "en": "Mobility in the African Union’s Agenda 2063"},lang)}
               sources={[
                 { label: tr({ fr: "Union africaine — Projets phares de l’Agenda 2063 (liste officielle des 15 projets)", en: "African Union — Agenda 2063 Flagship Projects (official list of the 15 projects)" }, lang),
                   url: "https://au.int/en/agenda2063/flagship-projects" },
@@ -8836,7 +8829,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
               lang={lang}
               accent="var(--accent-2)"
               kicker={tr({ fr: "Clef de lecture", en: "How to read it" }, lang)}
-              title={tr({ fr: "Ce que le Pacte est, et ce qu’il n’est pas", en: "What the Compact is, and what it is not" }, lang)}
+              title={tr({"fr": "Quelle est la portée juridique du Pacte ?", "en": "What is the legal status of the Compact?"},lang)}
               sources={[
                 { label: tr({ fr: "Pacte mondial pour des migrations sûres, ordonnées et régulières — document final (par. 15 et 49)", en: "Global Compact for Safe, Orderly and Regular Migration — final outcome document (paras. 15 and 49)" }, lang),
                   url: "https://documents.un.org/doc/undoc/gen/n18/451/98/pdf/n1845198.pdf" },
@@ -8858,7 +8851,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
 
               <div>
                 <p className="surtitre">
-                  {tr({ fr: "Les dix principes directeurs, transversaux et interdépendants (par. 15)", en: "The ten cross-cutting and interdependent guiding principles (para. 15)" }, lang)}
+                  {tr({ fr: "Les dix principes directeurs (par. 15)", en: "The ten cross-cutting and interdependent guiding principles (para. 15)" }, lang)}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
                   {(tr({ fr: [
@@ -8919,7 +8912,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
             <AfricanCounterpoint
               lang={lang}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
-              title={tr({ fr: "La Position africaine commune : l’Afrique est arrivée à Marrakech avec un texte à elle", en: "The Common African Position: Africa came to Marrakech with a text of its own" }, lang)}
+              title={tr({"fr": "La position africaine commune sur le Pacte migratoire", "en": "The Common African Position on the Global Compact for Migration"},lang)}
               sources={[
                 { label: tr({ fr: "Union africaine — « Draft Common African Position (CAP) on the Global Compact for Safe, Orderly and Regular Migration », octobre 2017 (document de travail, Addis-Abeba)", en: "African Union — \"Draft Common African Position (CAP) on the Global Compact for Safe, Orderly and Regular Migration\", October 2017 (working document, Addis Ababa)" }, lang),
                   url: "https://au.int/sites/default/files/newsevents/workingdocuments/33023-wd-english_common_african_position_on_gcom.pdf" },
@@ -9023,39 +9016,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         {/* ============================================================== */}
         {activeSdgzTab === 'au' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="surface bg-emerald-900 text-white p-6 md:p-8 rounded-xl shadow-md border border-emerald-800 relative overflow-hidden">
-              <div className="absolute top-0 end-0 -me-10 -mt-10 opacity-10 pointer-events-none">
-                <Landmark className="w-48 h-48" />
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-start gap-4 mb-2">
-                  <span className="shrink-0 w-14 h-14 rounded-lg bg-white/95 border border-emerald-700 flex items-center justify-center p-1.5 shadow-sm">
-                    <img src="/logos/au.png" alt="" className="max-h-full max-w-full object-contain" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="surtitre text-emerald-400">
-                      {tr({ fr: 'Architecture Continentale Endogène', en: 'Endogenous Continental Architecture' }, lang)}
-                    </span>
-                    <span className="text-xs text-emerald-200/80">
-                      {tr({ fr: "Union africaine — Addis-Abeba", en: "African Union — Addis Ababa" }, lang)}
-                    </span>
-                  </div>
-                </div>
-                <h2 className="font-serif font-bold text-2xl md:text-3xl mb-4 leading-tight">
-                  {tr({ fr: "Normer sans ancrer : une architecture dense, et des États qui suivent inégalement", en: "Norming without anchoring: a dense architecture, unevenly followed" }, lang)}
-                </h2>
-                <Prose className="text-emerald-100 text-sm md:text-base leading-relaxed max-w-4xl text-start" lang={lang}>{tr({"fr":"Les règles de mobilité se construisent à plusieurs niveaux. Consultez les textes continentaux, les accords régionaux et les dispositions nationales selon le droit étudié.","en":"Mobility rules operate at several levels. Consult continental instruments, regional agreements and national provisions for the right in question."}, lang)}</Prose>
-                <div className="flex flex-wrap gap-5 mt-6 pt-5 border-t border-emerald-800">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-xs text-emerald-100"><span className="font-bold text-white">2002</span> — {tr({ fr: 'succède à l’OUA (fondée en 1963)', en: 'succeeds the OAU (founded 1963)' }, lang)}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-xs text-emerald-100 font-bold text-white">{tr({ fr: 'Addis-Abeba, Éthiopie', en: 'Addis Ababa, Ethiopia' }, lang)}</span>
-                  </div>
-                </div>
-              </div>
+            <div className="surface">
+              <h2>{tr({"fr": "Traités et politiques de l’Union africaine", "en": "African Union treaties and policies"},lang)}</h2>
+              <Prose lang={lang} className="text-sm">{tr({"fr": "L’Union africaine a succédé à l’Organisation de l’unité africaine en 2002. Pour savoir si un texte lie un État, consultez la date de dépôt et les conditions d’entrée en vigueur. Les programmes de coopération sont présentés séparément.", "en": "The African Union succeeded the Organization of African Unity in 2002. To determine whether an instrument binds a state, check its deposit date and entry into force provisions. Cooperation programmes are listed separately."},lang)}</Prose>
             </div>
 
             <div className="space-y-6">
@@ -9063,7 +9026,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
               <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                 <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <FileText className="w-5 h-5 me-2 text-emerald-700" />
-                  {tr({ fr: "Six textes, et une ambition en avance sur la norme mondiale", en: "Six instruments, and an ambition ahead of the global standard" }, lang)}
+                 {tr({"fr": "Six textes sur l’intégration, la circulation et la protection", "en": "Six instruments on integration, movement and protection"},lang)}
                 </h3>
                 <div className="space-y-4">
                   {auFrameworks.map((fw, idx) => (
@@ -9119,7 +9082,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
               <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                 <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
-                  {tr({ fr: "Qui décide, et devant qui l’on rend compte", en: "Who decides, and to whom account is rendered" }, lang)}
+                 {tr({"fr": "Quels organes suivent les politiques migratoires ?", "en": "Which bodies monitor migration policy?"},lang)}
                 </h3>
                 <div className="space-y-4">
                   <div className="bg-emerald-50/50 rounded-lg border border-emerald-100 overflow-hidden">
@@ -9213,7 +9176,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                   sous « Qui decide », qui ne parle pas d'elles. */}
               <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                 <Briefcase className="w-5 h-5 me-2 text-blue-700" />
-                {tr({ fr: "Quand le droit bloque, la construction se déplace", en: "When law stalls, the building shifts ground" }, lang)}
+                 {tr({"fr": "Coopération sur le travail et les compétences", "en": "Cooperation on labour and skills"},lang)}
               </h3>
 
               {/* JLMP */}
@@ -9222,7 +9185,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                   <Activity className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
                   <div>
                     <h3 className="font-bold text-blue-900">{tr({ fr: "Le Programme conjoint sur la migration de main-d’œuvre (JLMP)", en: "The Joint Labour Migration Programme (JLMP)" }, lang)}</h3>
-                    <Prose className="text-xs text-blue-800 leading-relaxed" lang={lang}>{tr({ fr: "Le blocage du Protocole de Kigali n’a pas arrêté la construction du régime continental : elle s’est déplacée du terrain juridique vers le terrain technique. Porté conjointement par la Commission de l’Union africaine, l’OIT, l’OIM et la CEA, avec le PNUD, le JLMP met en œuvre le cinquième domaine prioritaire de la Déclaration d’Addis-Abeba sur l’emploi (2015). Il porte sur quatre chantiers — la portabilité des compétences, celle des droits à la sécurité sociale, le recrutement équitable et la protection des travailleurs migrants — qui produisent des effets sans requérir la ratification d’un texte contraignant.", en: "The deadlock on the Kigali Protocol did not halt the building of the continental regime: it shifted it from legal ground to technical ground. Jointly led by the African Union Commission, the ILO, IOM and ECA, with UNDP, the JLMP implements the fifth priority area of the 2015 Addis Ababa Declaration on Employment. It works on four fronts — portability of skills, portability of social security entitlements, fair recruitment and protection of migrant workers — which produce effects without requiring any binding instrument to be ratified." }, lang)}</Prose>
+              <Prose className="text-sm" lang={lang}>{tr({"fr": "La Commission de l’Union africaine, l’OIT, l’OIM et la CEA travaillent ensemble sur la reconnaissance des compétences, la portabilité des droits à la sécurité sociale, le recrutement équitable et la protection des travailleurs migrants.", "en": "The African Union Commission, ILO, IOM and ECA work together on skills recognition, portability of social security rights, fair recruitment and the protection of migrant workers."},lang)}</Prose>
                   </div>
                 </div>
                 <div className="bg-white/70 p-4 rounded-lg border border-blue-100">
@@ -9334,13 +9297,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
         {activeSdgzTab === 'recs' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="surface bg-emerald-900 text-white p-6 md:p-8 rounded-xl shadow-md border border-emerald-800">
-              <span className="surtitre text-emerald-400">
-                {tr({ fr: 'Les Blocs Régionalisés du Régime Continental', en: 'Regionalized Blocs of the Continental Regime' }, lang)}
-              </span>
+
               <h2 className="font-serif font-bold text-2xl mb-3">
-                {tr({ fr: "Huit communautés, et non un régime unique appliqué à des degrés divers", en: "Eight communities, not one regime applied in varying degrees" }, lang)}
+                 {tr({"fr": "Comment comparer les huit communautés régionales ?", "en": "How can the eight regional communities be compared?"},lang)}
               </h2>
-              <Prose className="text-emerald-100 text-sm leading-relaxed" lang={lang}>{tr({ fr: "L’architecture continentale repose sur les huit Communautés économiques régionales reconnues par l’Union africaine. Comparées entre elles, elles ne dessinent pas un régime unique appliqué à des degrés divers, mais des trajectoires d’ouverture distinctes : l’écart entre la CEDEAO et l’UMA sur l’indice AVOI est du simple au double, et il tient à l’histoire, à l’économie et aux contraintes sécuritaires propres à chaque sous-région bien plus qu’à l’ancienneté des textes.", en: "The continental architecture rests on the eight Regional Economic Communities recognised by the African Union. Compared with one another, they do not describe a single regime applied in varying degrees, but distinct trajectories of openness: the gap between ECOWAS and the AMU on the AVOI index is twofold, and it owes far more to each sub-region’s history, economy and security constraints than to how old its instruments are." }, lang)}</Prose>
+              <Prose className="text-sm" lang={lang}>{tr({"fr": "L’indice AVOI mesure les formalités de visa à l’entrée. Les moyennes régionales regroupent les pays membres, dont certains appartiennent à plusieurs communautés. Consultez les textes de chaque communauté pour connaître les droits de résidence et de travail.", "en": "The AVOI measures visa requirements for entry. Regional averages include member countries, some of which belong to several communities. Consult each community’s legal instruments for residence and employment rights."},lang)}</Prose>
             </div>
 
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
@@ -10326,8 +10287,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           accent="var(--accent-2)"
           kicker={L("La norme de référence", "The reference standard")}
           title={L(
-            "Ce qu’un recensement doit être : la règle que les États africains appliquent déjà",
-            "What a census must be: the rule African states already apply"
+          "Quels critères définissent un recensement ?",
+          "What defines a census?"
           )}
           sources={[
             { label: L(
@@ -10421,10 +10382,10 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         n="02"
         sur="03"
         accent="var(--bad)"
-        kicker={L("Le décrochage", "Where it breaks")}
+        kicker={L("Questionnaires", "Questionnaires")}
         thesis={L(
-          "Reste à savoir où, exactement : dans ce qui remonte des instituts nationaux, dans ce qui est harmonisé entre eux, ou dans la profondeur des questions posées.",
-          "It remains to establish where exactly: in what national institutes report, in what is harmonised between them, or in the depth of the questions asked."
+          "Quelles questions sur la migration figurent dans les recensements ?",
+          "Which migration questions appear in censuses?"
         )}
       />
 
@@ -10526,10 +10487,10 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         n="03"
         sur="03"
         accent="var(--ok)"
-        kicker={L("La réponse", "The response")}
+        kicker={L("Comparabilité", "Comparability")}
         thesis={L(
-          "À ce diagnostic, l’Union africaine a répondu par une stratégie continentale d’harmonisation statistique, dont cette plateforme prolonge l’ambition avec ses propres instruments.",
-          "To this diagnosis the African Union responded with a continental statistical harmonisation strategy, whose ambition this platform extends with instruments of its own."
+          "Comment comparer des statistiques produites dans différents pays ?",
+          "How can statistics from different countries be compared?"
         )}
       />
 
@@ -10540,8 +10501,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           lang={lang}
           kicker={L("La stratégie africaine", "The African strategy")}
           title={L(
-            "SHaSA : l’Afrique s’est donné sa propre stratégie statistique, et elle porte d’abord sur les mots",
-            "SHaSA: Africa gave itself its own statistical strategy, and it is about words first"
+          "Comment la stratégie SHaSA harmonise les statistiques africaines",
+          "How the SHaSA strategy harmonises African statistics"
           )}
           sources={[
             { label: L(
@@ -12419,7 +12380,7 @@ export default function App() {
                     {tr({fr:'Stock de migrants internationaux',en:'International migrant stock',ar:'عدد المهاجرين الدوليين'},lang)}
                     </span>
                   <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
-                    <Sources lang={lang} items={['UN DESA (2024) · International Migrant Stock']} />
+                    <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
                   </div>
 
                   {display.retention != null && <div className="fiche-bloc">
@@ -12487,7 +12448,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <Sources lang={lang} items={['UN DESA (2024) · International Migrant Stock']} />
+                <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
 
               </section>
 
