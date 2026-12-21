@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Languages, List, ChevronsUp } from 'lucide-react';
+import { ChevronDown, Languages, List, ChevronsUp, Download } from 'lucide-react';
 import { ACTIVES, LANGUES } from './i18n/langues';
 import { faireL, tr } from './i18n/tr';
 
@@ -103,6 +103,13 @@ export function ReadingIndex({ lang }) {
       {entries && <div className="hub-index-list">
         <button type="button" onClick={() => jump(document.getElementById('contenu'))}>
           <ChevronsUp size={16} aria-hidden="true" />{top}
+        </button>
+        <button type="button" className="index-exports" onClick={() => {
+          const group = document.getElementById('section-exports');
+          jump(group?.querySelector('button.barre-section-pdf:enabled') || group);
+        }}>
+          <Download size={16} aria-hidden="true" />
+          {L('Téléchargements','Downloads',{ar:'التنزيلات'})}
         </button>
         {entries.map(({el,label}, i) => <button type="button" key={i} onClick={() => jump(el)}>{label}</button>)}
       </div>}

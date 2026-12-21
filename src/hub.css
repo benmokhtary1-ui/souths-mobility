@@ -512,3 +512,45 @@
   .hub-disclosure[open] > :not(summary) { animation:hub-focus .28s ease-out }
 }
 @media print { .hub-spectrum,.study-controls { display:none } .brand-canvas .study-symbol { width:32mm } }
+
+/* A shared export strip, reachable from the reading index on long pages. */
+@media screen {
+  #contenu #section-exports {
+    padding: 1rem;
+    gap: .7rem;
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    background: var(--paper-sunk);
+    scroll-margin-block: 7rem;
+  }
+  #contenu #section-exports button {
+    scroll-margin-block: 8rem;
+    text-wrap: balance;
+    justify-content: center;
+  }
+  #contenu #section-exports .barre-section-pdf {
+    color: #f5fffc !important;
+    background: #113446 !important;
+    border: 1px solid #113446 !important;
+    font-weight: 700;
+  }
+  #contenu #section-exports .barre-section-pdf svg { color: #9cf0dc !important }
+  #contenu #section-exports .barre-section-pdf:hover:not(:disabled),
+  #contenu #section-exports [data-export-state=done] { background: #07695f !important }
+  #contenu #section-exports button:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 4px }
+  #contenu #section-exports button:disabled { cursor: default }
+  #contenu #section-exports [aria-busy=true] {cursor:progress}
+  .hub-index-list .index-exports { color: var(--accent-deep); border-bottom:1px solid var(--rule); font-weight:650 }
+  .reader .fiche-pied button { min-height:44px; min-width:44px }
+  .reader .fiche-pied > div { flex-wrap:wrap; row-gap:.45rem }
+  :root[data-theme="nuit"] #contenu #section-exports .barre-section-pdf { border-color:#88c6bc !important }
+}
+@media screen and (max-width: 580px) {
+  #contenu #section-exports { padding: .75rem; gap: .55rem }
+  #contenu #section-exports button { flex: 1 1 100%; width: 100%; min-height: 46px }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #contenu #section-exports button { transition:background-color .2s ease, transform .2s ease }
+  #contenu #section-exports button:enabled:hover { transform:translateY(-1px) }
+  #contenu #section-exports button:enabled:active { transform:translateY(1px) }
+}

@@ -2785,6 +2785,12 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
 const ReportButton = ({ lang, report, compact = false }) => {
   const [state, setState] = useState('ready');
   const busy = state === 'busy';
+  const done = state === 'done';
+  useEffect(() => {
+    if (!done) return;
+    const timer = setTimeout(() => setState('ready'), 3200);
+    return () => clearTimeout(timer);
+  }, [done]);
   const empty = report.items?.length === 0;
   const label = compact ? (lang === 'ar' ? 'PDF · FR' : 'PDF') :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report',ar:'تنزيل التقرير بالفرنسية (PDF)'},lang);
@@ -2794,18 +2800,18 @@ const ReportButton = ({ lang, report, compact = false }) => {
     try {
       const { downloadReport } = await import('./pdf/reports.js');
       downloadReport(report,lang);
-      setState('ready');
+      setState('done');
     } catch (error) {
       console.error('Report generation failed',error);
       setState('error');
     }
   };
   return <>
-    <button type="button" disabled={busy || empty} onClick={start} aria-busy={busy}
+    <button type="button" disabled={busy || empty} onClick={start} aria-busy={busy} data-export-state={state} aria-live="polite"
       className={compact ? 'inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-sm text-xs font-bold' :
         'barre-section-pdf inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
-      <Download className="w-3.5 h-3.5" aria-hidden="true"/>
-      <span>{empty ? tr({fr:'Aucun résultat',en:'No results',ar:'لا نتائج'},lang) : busy ?
+      {done ? <Check className="w-4 h-4" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
+      <span>{done && !compact ? tr({fr:'PDF généré',en:'PDF ready',ar:'تم إعداد الملف'},lang) : empty ? tr({fr:'Aucun résultat',en:'No results',ar:'لا نتائج'},lang) : busy ?
         tr({fr:'Préparation du PDF…',en:'Building PDF…',ar:'جارٍ إعداد الملف…'},lang) : label}</span>
     </button>
     {state === 'error' && <span className="text-xs" role="alert">
@@ -2815,7 +2821,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
 };
 
 const BarreSection = ({ lang, report, children = null }) => (
-  <div className="barre-section flex flex-wrap items-center justify-end gap-2 print:hidden">
+  <div id="section-exports" role="group" aria-label={tr({fr:'Téléchargements',en:'Downloads',ar:'التنزيلات'},lang)} className="barre-section flex flex-wrap items-center justify-end gap-2 print:hidden">
     {children}
     <ReportButton lang={lang} report={report}/>
   </div>
@@ -4610,7 +4616,7 @@ const CARTE_DEPLACES = {
 };
 
 const CARTE_ANCRAGE = {
-  label: { fr: "Textes de l’Union africaine ratifiés (sur 6)", en: 'African Union instruments ratified (out of 6)' },
+  label: { fr: "Dépôts enregistrés auprès de l’Union africaine (sur 6)", en: 'Deposits recorded by the African Union (out of 6)' },
   unit: '/6',
   get: (c) => {
     const t = c.au_treaties;
@@ -4847,7 +4853,7 @@ const COUCHES_ATLAS = [
   { cle: 'femmes', ind: () => mapIndicators.find(i => i.key === 'female'), mene: 'mobilites', volet: 'travail',
     question:{fr:'Quelle est la part des femmes parmi les migrants ?',en:'What share of migrants are women?',ar:'ما نسبة النساء بين المهاجرين؟'} },
   { cle: 'ratifie', ind: () => CARTE_ANCRAGE, mene: 'governance', sousOnglet: 'au',
-    question:{fr:'Combien de textes chaque pays a-t-il ratifiés ?',en:'How many instruments has each country ratified?',ar:'كم صكًا صادقت عليه كل دولة؟'},
+    question:{fr:'Pour combien de textes chaque pays a-t-il déposé un instrument ?',en:'How many deposits are recorded for each country?',ar:'كم صكًا أودعته كل دولة؟'},
     plain: { fr: "Nombre de dépôts enregistrés pour chaque pays parmi les six textes retenus.",
              en: 'Number of deposits recorded for each country across the six selected instruments.' },
     hint: { fr: "Décompte établi sur les listes officielles de statut de l’Union africaine.", en: 'Counted from the African Union’s official status lists.' } },

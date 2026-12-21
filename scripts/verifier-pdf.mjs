@@ -25,10 +25,16 @@ for(const lang of ['fr','en']){
   assert.throws(()=>buildReport({id:'library',items:[]},lang),/Empty report/);
   for(const input of samples){
     const report=buildReport(input,lang);
+    if(input.id==='atlas') {
+      assert.equal(report.map.bins.reduce((n,b)=>n+b.count,0),54);
+      assert.equal(Object.keys(report.map.colors).length,54);
+    }
     const blob=renderReport(report);
     assert.equal(blob.type,'application/pdf');
     const s=await blob.text();
     assert.ok(s.startsWith('%PDF-1.4'));
+    if(input.id==='country') assert.ok(s.includes('/Type /Pages /Count 2 '));
+    if(input.id==='atlas') assert.equal(s.match(/B\*/g).length,54);
     assert.doesNotMatch(s,/\b(?:undefined|NaN)\b|\[object Object\]/);
     assert.ok(s.includes('/Subtype /Link'));
     const offset=Number(s.match(/startxref\n(\d+)\n%%EOF/)[1]);

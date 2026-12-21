@@ -1,3 +1,4 @@
+import {paintAtlas} from './atlasMap.js';
 // A4 vector pages. Only the three built-in Latin fonts and HTTPS links are used.
 // Object offsets and stream lengths are byte counts: all PDF syntax stays ASCII.
 const WIN = '€_‚ƒ„…†‡ˆ‰Š‹Œ_Ž__‘’“”•–—˜™š›œ_žŸ';
@@ -133,8 +134,38 @@ export function renderReport(doc) {
     });y+=73;
   }
   function heading(title,space){
-    room(30+space);rect(X,y+4,3,14,gold);
+    room(28+space);rect(X,y+4,3,14,gold);
     text(title,X+11,y+16,15,3,ink,width-11);y+=28;
+  }
+  if(doc.map){
+    const m=doc.map;
+    rect(X,y,width,384,'F4F8F8');
+    paintAtlas(page.ops,m.colors,X+9,H-y-15,274,353,rgb);
+    const x=X+294;
+    text(doc.en?'READING THE MAP':'LECTURE DE LA CARTE',x,y+39,9,2,teal,204);
+    text(m.unit|| (doc.en?'Census status':'Statut du recensement'),x,y+66,17,3,ink,205);
+    m.bins.forEach((bin,i)=>{
+      const v=y+92+i*27;
+      rect(x,v,12,12,bin.color);
+      text(bin.label,x+19,v+10,9.5,1,ink,150);
+      text(bin.count,x+179,v+10,10,2,teal,24);
+    });
+    rect(x,y+261,196,.8,line);
+    text((doc.en?'Countries in selection':'Pays sélectionnés')+'   '+m.selected,x,y+283,10,2,ink,202);
+    if(m.median)text((doc.en?'Median':'Médiane')+'   '+m.median,x,y+304,10,2,teal,202);
+    if(m.selected<54)text(doc.en?'Light grey · outside selection':'Gris clair · hors sélection',x,y+331,9,1,muted,206);
+    text('Eckert IV   /   Natural Earth',x,y+357,8.5,1,muted);
+    y+=400;
+    lines(wrap(doc.mapNote,9.5,1,width),9.5,1,muted,13);
+    y+=11;
+    if(m.selected>3){
+      for(const [label,url] of doc.sources){
+        text(label,X,y+12,9.5,2,teal,width);
+        link(url,X,y,width,16);
+        y+=18;
+      }
+      start();
+    }
   }
   for(const block of doc.blocks){
     if(block.rows?.length){
@@ -162,12 +193,13 @@ export function renderReport(doc) {
       y+=15;
     }
     if(block.cards?.length){
+      if(block.newPage)start();
       let fresh=true;
       for(const card of block.cards){
         const t=wrap(card.title,12,2,width-12);
         const b=wrap(card.body,10.5,1,width-12);
         const f=wrap(card.note,9,1,width-12);
-        const h=t.length*15+b.length*14+f.length*12+28;
+        const h=t.length*15+b.length*14+f.length*12+(doc.compact?22:28);
         if(fresh || y+h>bottom)heading(block.title,Math.min(h,630));
         fresh=false;
         rect(X,y,width,.7,line);y+=8;
@@ -176,12 +208,12 @@ export function renderReport(doc) {
         if(card.url){link(card.url,X,top,width,y-top+3);text('>',W-X-9,top+11,10,2,gold,10);}
         y+=3;lines(b,10.5,1,ink,14,X,width-12);
         if(f.length){y+=3;lines(f,9,1,muted,12,X,width-12);}
-        y+=14;
+        y+=doc.compact?8:14;
       }
     }
   }
   if(doc.sources?.length){
-    heading(doc.en?'Sources and scope':'Sources et périmètre',Math.min(160,doc.sources.length*26));
+    heading(doc.en?'Sources and scope':'Sources et périmètre',Math.min(350,doc.sources.reduce((n,[label])=>n+14*wrap(label,9.5,1,width-15).length+5,0)));
     for(const [label,url] of doc.sources){
       const rows=wrap(label,9.5,1,width-15);
       room(14*rows.length+5);const top=y;
@@ -195,7 +227,7 @@ export function renderReport(doc) {
     page=p;rect(X,787,width,.8,line);
     text('Ben Mokhtar, Y. (2026). African Mobility Hub. '+doc.title+'.',X,802,9,2,ink,433);
     text('souths-mobility.vercel.app   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
-    link(base,X,805,143,16);
+    link(doc.url||base,X,805,143,16);
     text(String(i+1).padStart(2,'0')+'   /   '+pages.length,506,812,10,2,ink,51);
   });
   return encode(pages,doc.title);

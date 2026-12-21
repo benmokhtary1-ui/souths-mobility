@@ -1,3 +1,4 @@
+import {atlasMap} from './atlasMap.js';
 import { renderReport } from './renderReport.js';
 import { countryData } from '../data/countries.js';
 import { visa2026, visaSource } from '../data/visa2026.js';
@@ -36,7 +37,7 @@ export function buildReport(input,language) {
   const country=l('Pays','Country');
   const name=c=>t(c.name);
   const title=l('Mobilités africaines','African mobility');
-  const doc={title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
+  const doc={compact:['gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
@@ -61,7 +62,7 @@ export function buildReport(input,language) {
   const chart=(label,values,unit,heading,scale=null)=>{
     const max=scale??Math.max(0,...values.map(x=>Number(x[1])||0));
     table(heading,[[label,195],[unit,108],[l('Échelle','Scale')+'   0 – '+num(max,3),214]],
-      values.map(([label,v])=>[label,num(v,3),bar(v,max)]));
+      values.map(([label,v])=>[label,id==='recs'?v.toLocaleString(lang,{minimumFractionDigits:3,maximumFractionDigits:3}):num(v,3),bar(v,max)]));
   };
   if(id==='home'){
     header(title,count+'   /   '+l('Cinq régions','Five regions')+'   /   1990 – 2026',
@@ -76,7 +77,9 @@ export function buildReport(input,language) {
     cards(l('Repères de lecture','Reading the figures'),[
       {title:l('Origine et destination','Origin and destination'),body:l('Les indicateurs du haut suivent les personnes selon leur pays de naissance. Le tableau compte les migrants qui résident dans chaque région, toutes origines confondues.','The figures above group people by birthplace. The table counts international migrants living in each region, regardless of origin.')},
       {title:l('Formalités d’entrée en 2026','Entry requirements in 2026'),body:l('Les exemptions couvrent 30,5 % des 2 862 combinaisons entre nationalité et destination. Chaque combinaison a le même poids, indépendamment du nombre de voyages.','Visa exemptions cover 30.5% of 2,862 nationality and destination pairs. Each pair has equal weight regardless of travel volume.')}
-    ]);cite('stock','visa');
+    ]);
+    doc.sources.push([l('Calcul du Hub · matrice bilatérale par origine et destination, 54 pays','Hub calculation · bilateral matrix by origin and destination, 54 countries'),SOURCE_MONDE.url]);
+    cite('stock','visa');
   } else if(id==='atlas'){
     const {layer}=input;
     const [key,label,unit,year,src]=({
@@ -91,7 +94,24 @@ export function buildReport(input,language) {
       ratifie:['treaties',l('Dépôts de traités','Treaty deposits'),'/ 6',l('Six instruments','Six instruments'),'au'],
       compte:['census',l('Recensements de population','Population censuses'),'',l('Cycle 2020','2020 round'),'census']
     })[layer];
-    header(label,'Atlas   /   '+year+'   /   '+size(items.length,'pays','countries'),l('Le tiret signale une valeur indisponible. Le chiffre 0 désigne un zéro enregistré.','A dash marks an unavailable value. Recorded zeros are displayed as zero.'));
+    header(label,'Atlas   /   '+year+'   /   '+size(items.length,'pays','countries'));
+    doc.map=atlasMap(all,items,key,lang,unit);
+    doc.map.unit=key==='avoi'?l('Score sur 100','Score out of 100'):key==='treaties'?l('Dépôts sur 6','Deposits out of 6'):unit;
+    const explanations={
+      avoi:l('Le score résume les formalités imposées aux ressortissants des 53 autres pays. Il varie de 0 à 100. Une autorisation électronique préalable peut faire baisser le score même en l’absence de visa classique.','The score summarises entry requirements for nationals of the other 53 countries. It ranges from 0 to 100. Prior electronic authorisation can lower the score even without a conventional visa.'),
+      stock:l('Nombre de migrants internationaux résidant dans le pays à mi-année, toutes origines confondues.','International migrants residing in the country at mid-year, across all origins.'),
+      evolution:l('Part des migrants internationaux dans la population du pays de résidence à mi-année.','International migrants as a share of the resident population at mid-year.'),
+      female:l('Part des femmes parmi les migrants internationaux résidant dans chaque pays.','Women as a share of the international migrant population living in each country.'),
+      remittances:l('Les transferts personnels reçus sont rapportés au PIB. Le tableau indique la dernière année disponible pour chaque pays.','Personal remittances received as a share of GDP. The table gives the latest available year for each country.'),
+      idp_disaster:l('Personnes encore déplacées dans leur pays à la suite de catastrophes, y compris celles d’origine géophysique.','People still displaced within their own country by disasters, including geophysical hazards.'),
+      idp_conflict:l('Personnes encore déplacées dans leur pays du fait de conflits et de violences à la fin de 2025.','People still displaced within their country by conflict and violence at the end of 2025.'),
+      refugees_hosted:l('Nombre de réfugiés par pays d’accueil, selon le HCR. Les demandes d’asile en cours sont comptées séparément.','Refugees by host country as reported by UNHCR. Pending asylum claims are counted separately.'),
+      treaties:l('Pour chacun des six textes suivis, le calcul retient les dépôts consignés dans la liste officielle de l’Union africaine.','The calculation counts deposits recorded on the African Union status lists for six instruments.'),
+      census:l('Situation des recensements nationaux pour le cycle 2020, selon les informations rassemblées par la plateforme.','Status of national censuses for the 2020 round as compiled by the platform.')
+    };
+    doc.lead=explanations[key];
+    doc.mapNote=key==='census'?l('Le cycle 2020 couvre les années 2015 à 2024. Les dates prévues et les opérations réalisées sont distinguées.','The 2020 round covers 2015 to 2024. Scheduled and completed operations are distinguished.'):l('Les seuils sont calculés sur les valeurs disponibles pour les 54 pays. Chaque classe regroupe les valeurs supérieures à la borne basse et inférieures ou égales à la borne haute. Les classes vides sont omises.','Thresholds use available values across the 54 countries. Intervals exclude the lower bound and include the upper bound. Empty intervals are omitted.');
+    doc.mapNote+=' '+l('Les points indiquent les petits territoires. Un tiret dans le tableau indique une valeur indisponible.','Dots mark small territories. A dash in the table denotes missing data.');
     if(key==='census')table(label,[[country,174],[l('Statut','Status'),180],[l('Date de la série','Series date'),163]],ordered(items).map(c=>[name(c),status(c),census(c)?.r2020||missing]));
     else {
       const sorted=items.map(c=>[name(c)+(key==='remittances'&&c.remittances_year?'  ·  '+c.remittances_year:''),key==='treaties'?deposits(c):c[key]])
@@ -195,6 +215,7 @@ export function buildReport(input,language) {
       [l('Transferts reçus (% du PIB)','Remittances (% GDP)'),c.remittances_year||missing,num(c.remittances),'World Bank'],
       [l('Instruments fondamentaux ratifiés','Fundamental instruments ratified'),2025,c.normlex.fundamental+' / 11','ILO']
     ]);
+    chart(l('Année','Year'),c.history.map(h=>[String(h.year),h.value]),l('Personnes','People'),l('Migrants internationaux résidents','Resident international migrants'));
     cards(l('Entrée et séjour','Entry and stay'),[{
       title:l('Formalités pour les 53 autres nationalités','Requirements for the other 53 nationalities'),
       body:v.free+l(' sans visa',' visa free')+'   /   '+v.arrival+l(' à l’arrivée',' on arrival')+'   /   '+v.before+l(' avec formalité préalable',' with prior clearance'),url:visaSource
@@ -202,7 +223,13 @@ export function buildReport(input,language) {
     cards(l('Dépôts enregistrés','Recorded deposits'),Object.entries(treatyNames).map(([k,label])=>{
       const info=treatyLists[k],v=info.records[c.iso2];
       return {title:label,body:(v==='signed'?l('Signature seule','Signature only'):v||l('Aucun acte indiqué','No action listed'))+'   /   '+l('Liste du ','List dated ')+info.asOf,url:info.url};
-    }));cite('stock','hcr','idp','cash','ilo','visa');
+    }));
+    doc.blocks.at(-1).newPage=true;
+    cards(l('Comment lire ces dates','Reading these dates'),[{
+      title:l('Sources du dépositaire','Depositary records'),
+      body:l('Chaque titre ouvre la liste officielle de l’Union africaine. La première date correspond au dépôt et la seconde à la liste consultée. Les actes postérieurs peuvent manquer.','Each heading opens the African Union status list. The first date identifies the deposit and the second dates the list. Later actions may be missing.'),url:registry
+    }]);
+    cite('stock','hcr','idp','cash','ilo','visa');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
   return doc;
@@ -210,6 +237,7 @@ export function buildReport(input,language) {
 
 export function downloadReport(input,language){
   const doc=buildReport(input,language);
+  doc.url=site+window.location.pathname.replace(/^\/+/, '');
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
