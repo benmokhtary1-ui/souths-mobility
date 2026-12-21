@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
 import {faireL,tr} from './i18n/tr';
 import {countryData} from './data/countries.js';
-import {fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,diagnostic,surveyCSV} from './data/africanEvidence.js';
+import './readings.css';
+import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,diagnostic,surveyCSV} from './data/africanEvidence.js';
 import {visaSource} from './data/visa2026.js';
 import {UNHCR_SOURCE} from './unhcrData.js';
 import {SOURCE_MONDE} from './data/mondeData.js';
@@ -45,7 +46,17 @@ export function SurveyPanel({lang,iso,exportRows}) {
         {countries.filter(c=>voices[c.iso2]).sort((a,b)=>name(a,lang).localeCompare(name(b,lang))).map(c=><option key={c.iso2} value={c.iso2}>{name(c,lang)}</option>)}
       </select>
     </>}
-    {row ? <dl aria-live="polite">{topics.map(([k,fr,en,ar])=><div key={k}><dt>{L(fr,en,{ar})}</dt><dd><bdi>{row[k]} %</bdi></dd></div>)}</dl> :
+    {row ? <dl className="voice-bars" aria-live="polite">{topics.map(([k,fr,en,ar])=>{
+      const mid=median(Object.values(voices).map(v=>v[k]));
+      return <div key={k}>
+        <dt>{L(fr,en,{ar})}</dt>
+        <dd><bdi>{row[k]} %</bdi></dd>
+        <dd className="voice-meter" aria-hidden="true">
+          <span style={{width:row[k]+'%'}}/><i style={{insetInlineStart:mid+'%'}}/>
+        </dd>
+        <dd className="voice-key">{L('Médiane des 38 pays','38-country median',{ar:'وسيط 38 بلدًا'})} · <bdi>{mid.toLocaleString(lang)} %</bdi></dd>
+      </div>;
+    })}</dl> :
       <p>{L('Ce pays ne figure pas dans les 38 enquêtes de cette série.','This country is outside this series of 38 surveys.',{ar:'هذا البلد غير مشمول في هذه السلسلة من المسوح.'})}</p>}
     {row && <small>{L('Adultes interrogés en 2024–2025. Les petites différences peuvent relever de l’incertitude d’échantillonnage. Ces réponses ne permettent pas de compter les départs.','Adults surveyed in 2024–2025. Small gaps may reflect sampling uncertainty. Responses cannot be used to count departures.',{ar:'آراء البالغين في 2024–2025. قد تعكس الفروق الصغيرة عدم يقين المعاينة. لا تقيس الإجابات المغادرة الفعلية.'})}</small>}
     {iso && fieldSources.filter(s=>s[0]===iso).map(s=><p key={iso}>{link(s[3],s[1])} · {lang==="en"?s[5]:s[4]}</p>)}
@@ -62,13 +73,38 @@ export function LabourTrend({lang,exportRows}){
   const L=faireL(lang);
   const [year,setYear]=useState(2022);
   const row=labourSeries.find(r=>r.year===year);
+  function readYear(e){
+    const box=e.currentTarget.getBoundingClientRect();
+    setYear(2010+Math.round(12*Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))));
+  }
   const fmt=n=>n.toLocaleString(lang,{minimumFractionDigits:1});
   return <section className="evidence-panel">
     <h2>{L('Qui participe au marché du travail en Afrique ?','Who participates in Africa’s labour market?',{ar:'من يشارك في سوق العمل الأفريقي؟'})}</h2>
     <p>{L('En 2022, sur 20,4 millions de migrants internationaux en âge de travailler, 13,1 millions faisaient partie de la population active. Sont compris les actifs en emploi et au chômage.','In 2022, 13.1 million of the 20.4 million working-age international migrants were in the labour force, including both employed and unemployed people.',{ar:'في عام 2022، شارك 13.1 مليونًا من أصل 20.4 مليون مهاجر دولي في سن العمل في القوى العاملة، بمن فيهم العاملون والعاطلون عن العمل.'})}</p>
-    <div className="labour-strip" dir="ltr">{labourSeries.map(r=><button key={r.year} type="button" aria-label={String(r.year)} aria-pressed={year===r.year} onClick={()=>setYear(r.year)}>
-      <i style={{height:(r.total/14*100)+'%'}}/><span>{String(r.year).slice(2)}</span></button>)}</div>
-    <p aria-live="polite"><b>{year} · {fmt(row.total)} M</b> · {L('Femmes','Women',{ar:'النساء'})} {fmt(row.female)} M · {L('Hommes','Men',{ar:'الرجال'})} {fmt(row.male)} M</p>
+    <div className="trend-stage">
+      <div className="trend-values" aria-live="polite">
+        <strong>{year}</strong>
+        {['total','female','male'].map((k,i)=><span key={k} className={'trace-'+k}>
+          {[L('Total','Total',{ar:'الإجمالي'}),L('Femmes','Women',{ar:'النساء'}),L('Hommes','Men',{ar:'الرجال'})][i]} <bdi>{fmt(row[k])} M</bdi>
+        </span>)}
+      </div>
+      <div className="trend-canvas" dir="ltr" aria-hidden="true">
+        {[0,5,10,15].map(n=><span key={n} style={{bottom:n/15*100+'%'}}>{n}</span>)}
+        <svg viewBox="0 0 120 15" preserveAspectRatio="none" width="100%" height="100%">
+          {['total','female','male'].map(k=><polyline key={k} className={'trace-'+k} vectorEffect="non-scaling-stroke"
+            points={labourSeries.map(r=>[(r.year-2010)*10,15-r[k]].join(',')).join(' ')} />)}
+        </svg>
+        <div className="trend-probe" style={{left:(year-2010)/12*100+'%'}}>
+          {['total','female','male'].map(k=><i key={k} className={'trace-'+k} style={{bottom:row[k]/15*100+'%'}}/>)}
+        </div>
+        <div className="trend-hit" onPointerMove={e=>{
+          if(e.pointerType!=='touch' || e.buttons) readYear(e);
+        }} onPointerDown={readYear}/>
+      </div>
+      <div className="trend-dates" dir="ltr">{[2010,2013,2016,2019,2022].map(t=><span key={t}>{t}</span>)}</div>
+      <input type="range" dir="ltr" min="2010" max="2022" value={year} onChange={e=>setYear(+e.target.value)}
+        aria-label={L('Année observée','Observation year',{ar:'سنة الرصد'})}/>
+    </div>
     <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme. Une personne peut relever de plusieurs communautés régionales. Additionner leurs effectifs la compterait plusieurs fois.','Revised fourth-edition series, in millions. Rounding can affect sums. Memberships overlap, so adding regional community totals can count people more than once.',{ar:'بيانات الطبعة الرابعة بالملايين. قد تختلف المجاميع بسبب التقريب وتداخل عضوية المجموعات الإقليمية.'})}</small>
     <div className="evidence-links">{link(labourURL+'#page=47','UA · JLMP · 2022 · fig. 3.6–3.7')}
       <button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button>
@@ -117,6 +153,16 @@ export function EvidenceLab({lang,text,exportRows}){
   share.hash='comparateur';
   const max=axis=>Math.max(...valid.map(r=>r[axis]))||1;
   const scale=(axis,v)=>100*v/max(axis);
+  function locate(e){
+    const box=e.currentTarget.getBoundingClientRect();
+    let near=null, distance=32;
+    for (const r of valid){
+      const d=Math.hypot(e.clientX-box.left-box.width*scale('x',r.x)/100,
+        box.bottom-e.clientY-box.height*scale('y',r.y)/100);
+      if(d<distance){near=r;distance=d;}
+    }
+    if(near) setSpot(near.iso);
+  }
   const tick=n=>n.toLocaleString(lang,{notation:'compact',maximumFractionDigits:2});
   return <section id="comparateur" className="evidence-panel" style={{scrollMarginTop:"7rem"}}>
     <h2>{L('Comparer deux indicateurs','Compare two indicators',{ar:'مقارنة مؤشرين'})}</h2>
@@ -129,35 +175,39 @@ export function EvidenceLab({lang,text,exportRows}){
         {Object.keys(countryData).map(k=><option key={k} value={k}>{tr(text.regions[k],lang)}</option>)}
       </select>
     </div>
-    <p>{L(fr,en,{ar})}</p>
-    <dl aria-live="polite">
-      <div><dt>{L('Pays avec les deux valeurs','Countries with both values',{ar:'بلدان تتوفر فيها القيمتان'})}</dt><dd>{valid.length} / {rows.length}</dd></div>
-      <div><dt>{L('Corrélation de rang','Rank correlation',{ar:'ارتباط الرتب'})} · Spearman</dt><dd dir="ltr">{valid.length>=8?f(rho):'—'}</dd></div>
-      <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time',{ar:'بحذف بلد واحد في كل مرة'})}</dt><dd dir="ltr">{valid.length>=8&&range?range.map(f).join(' … '):'—'}</dd></div>
-    </dl>
-    {valid.length>=8 && range && range[0]<0 && range[1]>0 && <p><strong>{L('Le signe change selon le pays retiré.','The sign changes depending on which country is omitted.',{ar:'تتغير الإشارة بحسب البلد المحذوف.'})}</strong></p>}
-    <small>{L('Chaque pays pèse autant. Les ex æquo reçoivent le rang moyen. Par prudence, le site masque le coefficient sous huit paires ou si une série est constante. La plage mesure la sensibilité à un pays. Elle ne mesure pas l’incertitude statistique. Un coefficient proche de zéro reste compatible avec une relation non linéaire.','Countries have equal weight. Ties use average ranks. We suppress estimates below eight pairs or with a constant series. The range measures single-country sensitivity, not statistical uncertainty. A near-zero value can coexist with a nonlinear relationship.',{ar:'لكل بلد الوزن نفسه. تُستخدم رتبة متوسطة للقيم المتساوية. يُحجب المعامل لأقل من ثمانية أزواج أو عند ثبات القيم. يقيس النطاق الحساسية لحذف بلد ولا يمثل فاصل ثقة. قد توجد علاقة غير خطية حتى عند اقتراب المعامل من الصفر.'})}</small>
     {hit && <>
-      <figure className="pair-chart">
+      <div className="lab-scene">
+      <figure className="pair-chart" aria-label={label(x)+' × '+label(y)}>
       <figcaption>{label(y)} ↑</figcaption>
-      <div className="evidence-plot" dir="ltr" aria-hidden="true">
+      <div className="evidence-plot" onPointerMove={e=>{if(e.pointerType==="mouse") locate(e);}} onClick={locate} dir="ltr" aria-hidden="true">
         {[0,.5,1].map(p=><React.Fragment key={p}>
           <span className="pair-y" style={{bottom:p*100+'%'}}>{tick(p*max('y'))}</span>
           <span className="pair-x" style={{left:p*100+'%'}}>{tick(p*max('x'))}</span>
         </React.Fragment>)}
-        {valid.map(r=><i key={r.iso} data-hit={r===hit} onPointerEnter={()=>setSpot(r.iso)} onClick={()=>setSpot(r.iso)}
+        {valid.map(r=><i key={r.iso} data-hit={r===hit}
           style={{left:scale('x',r.x)+'%',bottom:scale('y',r.y)+'%'}}/>)}
+        <span className="probe-x" style={{left:scale('x',hit.x)+'%'}}/>
+        <span className="probe-y" style={{bottom:scale('y',hit.y)+'%'}}/>
+        <b className="probe-iso" style={{[scale('x',hit.x)>50?'right':'left']:(scale('x',hit.x)>50?100-scale('x',hit.x):scale('x',hit.x))+'%',bottom:scale('y',hit.y)+'%'}}>{hit.iso.toUpperCase()}</b>
       </div>
       <div>{label(x)} →</div>
       </figure>
-      <div className="evidence-links">
+      <div className="lab-readout">
         <select aria-label={L('Point sélectionné','Selected point',{ar:'النقطة المحددة'})} value={hit.iso} onChange={e=>setSpot(e.target.value)}>
           {valid.map(r=><option key={r.iso} value={r.iso}>{r.name}</option>)}
         </select>
         <span>X · {link(measures[x][4],label(x))} <b>{f(hit.x)}</b></span>
         <span>Y · {link(measures[y][4],label(y))} <b>{f(hit.y)}</b></span>
-      </div>
+      </div></div>
     </>}
+    <p>{L(fr,en,{ar})}</p>
+    <dl className="lab-stats" aria-live="polite">
+      <div><dt>{L('Pays avec les deux valeurs','Countries with both values',{ar:'بلدان تتوفر فيها القيمتان'})}</dt><dd>{valid.length} / {rows.length}</dd></div>
+      <div><dt>{L('Corrélation de rang','Rank correlation',{ar:'ارتباط الرتب'})} · Spearman</dt><dd dir="ltr">{valid.length>=8?f(rho):'—'}</dd></div>
+      <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time',{ar:'بحذف بلد واحد في كل مرة'})}</dt><dd dir="ltr">{valid.length>=8&&range?range.map(f).join(' … '):'—'}</dd></div>
+    </dl>
+    {valid.length>=8 && range && range[0]<0 && range[1]>0 && <p><strong>{L('Le signe change selon le pays retiré.','The sign changes depending on which country is omitted.',{ar:'تتغير الإشارة بحسب البلد المحذوف.'})}</strong></p>}
+    <details><summary>{L('Comment lire la corrélation ?','How to read the correlation',{ar:'كيف نقرأ الارتباط؟'})}</summary><small>{L('Chaque pays pèse autant. Les ex æquo reçoivent le rang moyen. Par prudence, le site masque le coefficient sous huit paires ou si une série est constante. La plage mesure la sensibilité à un pays. Elle ne mesure pas l’incertitude statistique. Un coefficient proche de zéro reste compatible avec une relation non linéaire.','Countries have equal weight. Ties use average ranks. We suppress estimates below eight pairs or with a constant series. The range measures single-country sensitivity, not statistical uncertainty. A near-zero value can coexist with a nonlinear relationship.',{ar:'لكل بلد الوزن نفسه. تُستخدم رتبة متوسطة للقيم المتساوية. يُحجب المعامل لأقل من ثمانية أزواج أو عند ثبات القيم. يقيس النطاق الحساسية لحذف بلد ولا يمثل فاصل ثقة. قد توجد علاقة غير خطية حتى عند اقتراب المعامل من الصفر.'})}</small></details>
     <details><summary>{L('Valeurs et pays exclus','Values and excluded countries',{ar:'القيم والبلدان المستبعدة'})} · {excluded.length}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.',{ar:'الشرطة تعني قيمة مفقودة أو خارج الفترة.'})}</p>
       <table><thead><tr><th>ISO</th><th>{label(x)}</th><th>{label(y)}</th></tr></thead>
