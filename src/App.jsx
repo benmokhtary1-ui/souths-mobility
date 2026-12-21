@@ -5189,7 +5189,9 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
   // qu une phrase les reprend. Les deux branches passent par le meme format.
   // Les deux branches passent par le même format : la branche à unité
   // concaténait la valeur brute, ce qui donnait « 17.7% » en français.
-  const fmt = (v) => `${formatNumber(v, lang)}${indicateur.unit || ''}`;
+  const fmt = v => formatNumber(v,lang)+(indicateur.unit==='%'?' %':indicateur.unit||'');
+  const scope = region ? countryData[region] || [] : Object.values(countryData).flat();
+  const omitted = scope.filter(c=>!Number.isFinite(indicateur.get(c)));
 
   const Ligne = ({ r }) => (
     <li>
@@ -5219,22 +5221,14 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
           {tr(indicateur.label, lang)} · {rangs.length} {L('pays classés', 'countries ranked', { ar: 'بلداً مصنفاً' })}
         </span>
       </div>
-      {/* CE QU’UN CLASSEMENT CACHE : l’ampleur. On voit l’ordre, jamais
-          l’écart — un rapport de 1 à 3 et un rapport de 1 à 60 donnent la
-          même liste. Cette ligne le dit, et se recalcule à chaque couche
-          comme à chaque région. */}
-      <p className="px-6 md:px-8 pb-4 text-[13px] leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
-        {(() => {
-          const haut = rangs[0], bas = rangs[rangs.length - 1];
-          const rapport = bas.v > 0 ? Math.round((haut.v / bas.v) * 10) / 10 : null;
-          return L(
-            `${haut.nom} ouvre le classement avec ${fmt(haut.v)}, ${bas.nom} le ferme avec ${fmt(bas.v)}` +
-              (rapport ? ` — un rapport de 1 à ${formatNumber(rapport, lang)}.` : '.'),
-            `${haut.nom} opens the ranking at ${fmt(haut.v)}, ${bas.nom} closes it at ${fmt(bas.v)}` +
-              (rapport ? ` — a ratio of 1 to ${formatNumber(rapport, lang)}.` : '.')
-          );
-        })()}
-      </p>
+      <div className="px-6 md:px-8 pb-4 text-sm">
+        <p>{L('Couverture','Coverage',{ar:'التغطية'})} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values',{ar:'القيم المرصودة'})} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
+        {omitted.length>0 && <details className="hub-disclosure">
+          <summary>{L('Pays sans observation comparable','Countries without a comparable observation',{ar:'بلدان بلا قيمة قابلة للمقارنة'})} ({omitted.length})</summary>
+          <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
+          <small>{L('Ces pays restent hors classement. Une donnée absente ne vaut pas zéro.','These countries are excluded from the ranking. Missing observations are not zeroes.',{ar:'هذه البلدان خارج الترتيب. القيمة المفقودة لا تساوي صفرًا.'})}</small>
+        </details>}
+      </div>
       {rangs.length>8 && <button type="button" className="rank-expand print:hidden" aria-expanded={complete} onClick={()=>setComplete(!complete)}>
         {complete ? L('Vue courte','Short view',{ar:'عرض مختصر'}) : L('Voir tout le classement','View full ranking',{ar:'عرض الترتيب الكامل'})}
         <ChevronDown aria-hidden="true" size={16}/>
@@ -12428,8 +12422,12 @@ const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => 
   const q = new URLSearchParams();
   if (couche && couche !== 'accueil') q.set('couche', couche);
   if (region && region !== 'all') q.set('region', region);
+  if (tab==='data' && remplacer) {
+    const incoming=new URLSearchParams(window.location.search);
+    for(const key of ['comparaison','zone','pays']) if(incoming.has(key))q.set(key,incoming.get(key));
+  }
   const suite = q.toString() ? `?${q}` : '';
-  const cible = chemin + suite;
+  const cible = chemin + suite + (tab==="data" && remplacer && location.hash==="#comparateur" ? "#comparateur" : "");
   if (cible === window.location.pathname + window.location.search) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);
 };

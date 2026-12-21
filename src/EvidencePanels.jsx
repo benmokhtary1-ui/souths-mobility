@@ -99,9 +99,10 @@ const pairs=[
 ];
 export function EvidenceLab({lang,text,exportRows}){
   const L=faireL(lang);
-  const [pair,setPair]=useState(0);
-  const [region,setRegion]=useState('all');
-  const [spot,setSpot]=useState(null);
+  const params=new URLSearchParams(window.location.search);
+  const [pair,setPair]=useState(()=>Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===params.get('comparaison'))));
+  const [region,setRegion]=useState(()=>Object.keys(countryData).includes(params.get('zone'))?params.get('zone'):'all');
+  const [spot,setSpot]=useState(()=>params.get('pays'));
   const [x,y,fr,en,ar]=pairs[pair];
   const label=k=>L(measures[k][0],measures[k][1],{ar:measures[k][2]})+' · '+measures[k][5];
   const group=countries.filter(c=>region==='all'||c.region===region);
@@ -110,10 +111,14 @@ export function EvidenceLab({lang,text,exportRows}){
   const f=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:2}):'—';
   const excluded=rows.filter(r=>!valid.includes(r));
   const hit=valid.find(r=>r.iso===spot)||valid[0];
+  const share=new URL(window.location.href);
+  share.pathname='/'+lang+'/'+(lang==='en'?'data':'donnees');
+  share.search=new URLSearchParams({comparaison:x+'-'+y,zone:region,...(hit?{pays:hit.iso}:{})}).toString();
+  share.hash='comparateur';
   const max=axis=>Math.max(...valid.map(r=>r[axis]))||1;
   const scale=(axis,v)=>100*v/max(axis);
   const tick=n=>n.toLocaleString(lang,{notation:'compact',maximumFractionDigits:2});
-  return <section className="evidence-panel">
+  return <section id="comparateur" className="evidence-panel" style={{scrollMarginTop:"7rem"}}>
     <h2>{L('Comparer deux indicateurs','Compare two indicators',{ar:'مقارنة مؤشرين'})}</h2>
     <div className="evidence-links">
       <select aria-label={L('Indicateurs','Indicators',{ar:'المؤشرات'})} value={pair} onChange={e=>setPair(+e.target.value)}>
@@ -159,10 +164,12 @@ export function EvidenceLab({lang,text,exportRows}){
         <tbody>{rows.map(r=><tr key={r.iso}><th>{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}</td><td>{f(r.y)}</td></tr>)}</tbody>
       </table>
     </details>
+    <div className="evidence-links">
+    <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison',{ar:'رابط هذه المقارنة'})} ↗</a>
     <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
       iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:measures[x][4],y:label(y),y_value:r.y,y_source:measures[y][4],
-      included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=8?tests.find(t=>t.iso===r.iso)?.value:null
-    })))}>{L('Données et calculs · CSV','Data and calculations · CSV',{ar:'البيانات والحسابات · CSV'})}</button>
+      comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=8?tests.find(t=>t.iso===r.iso)?.value:null
+    })))}>{L('Données et calculs · CSV','Data and calculations · CSV',{ar:'البيانات والحسابات · CSV'})}</button></div>
   </section>;
 }
 
