@@ -19,9 +19,9 @@ export const glossaryData = [
       {
         term: "Migration internationale",
         en_term: "International Migration",
-        fr: "Mouvement d’individus à travers des frontières étatiques internationalement reconnues avec l’intention d’établir une résidence. À des fins statistiques, l’ONU (UNDESA) et l’OIM définissent un migrant international comme une personne qui change de pays de résidence habituelle pour une période d’au moins 12 mois.",
-        en: "Movement of individuals across internationally recognized state borders with the intention of establishing residence. For statistical purposes, the UN (UNDESA) and IOM define an international migrant as a person who moves to a country other than their usual residence for at least 12 months.",
-        source: { fr: "UN DESA — définition opératoire (résidence habituelle, 12 mois)", en: "UN DESA — operational definition (usual residence, 12 months)" }
+        fr: "Changement de pays de résidence habituelle. La durée retenue dépend du dispositif statistique. Un aller-retour quotidien pour travailler à l’étranger ne suffit donc pas.",
+        en: "A change in the country of usual residence. The duration threshold depends on the statistical framework. Daily commuting across a border alone does not qualify.",
+        source: {"fr": "ONU, Mesure des migrations internationales", "en": "UN, Measuring International Migration", "url": "https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"}
       },
       {
         term: "Migration interne",
@@ -53,11 +53,11 @@ export const glossaryData = [
         source: { fr: "Protocole de la CEDEAO sur la libre circulation", en: "ECOWAS Protocol on Free Movement" }
       },
       {
-        term: "Mobilité induite par le climat",
-        en_term: "Climate-Induced Mobility",
-        fr: "Mouvement (interne ou transfrontalier, volontaire ou forcé) déclenché par des changements climatiques soudains (inondations) ou progressifs (sécheresse). Bien que le terme « réfugié climatique » n’ait pas d’existence légale sous la Convention de 1951, ces populations nécessitent une protection (HCR, Déclaration de Kampala 2022).",
-        en: "Movement (internal or cross-border, voluntary or forced) driven by sudden (floods) or progressive (drought) climate changes. While the term 'climate refugee' has no legal standing under the 1951 Convention, these populations require protection (UNHCR, Kampala Declaration 2022).",
-        source: { fr: "HCR ; Déclaration ministérielle de Kampala sur migrations, environnement et changement climatique (2022)", en: "UNHCR; Kampala Ministerial Declaration on Migration, Environment and Climate Change (2022)", url: "https://au.int/" }
+        term: "Mobilité liée au climat",
+        en_term: "Climate-related mobility",
+        fr: "Déplacements, migrations ou réinstallations auxquels contribuent des aléas climatiques. Face à une sécheresse, les ressources du ménage et l’accès à la terre influencent aussi la possibilité de partir ou de rester.",
+        en: "Displacement, migration or relocation shaped in part by climate hazards. During a drought, household resources and access to land also influence whether people can move or stay.",
+        source: {"fr": "GIEC, AR6, groupe II, chap. 9, Afrique", "en": "IPCC, AR6, WGII, Chapter 9, Africa", "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/"}
       },
       {
         term: "Migration régulière",
@@ -77,9 +77,9 @@ export const glossaryData = [
       {
         term: "Dépassement de séjour (Overstaying)",
         en_term: "Overstaying",
-        fr: "Fait de rester dans un pays au-delà de la période autorisée par un visa ou un permis. C’est l’une des formes les plus courantes de migration irrégulière, souvent liée à des lenteurs administratives ou à l’absence de voies de régularisation claires.",
-        en: "Remaining in a country beyond the authorized period granted by a visa or permit. It is one of the most common forms of irregular migration, often linked to administrative delays or lack of clear regularization pathways."
-      ,
+        fr: "Maintien sur le territoire après l’expiration de la durée de séjour autorisée, sans prolongation ni autre droit au séjour.",
+        en: "Remaining in a country after the authorised period of stay ends, without an extension or another right to stay.",
+
         source: "OIM — Glossaire de la migration (2019)"
       },
       { 
@@ -123,16 +123,16 @@ export const glossaryData = [
       {
         term: "Migrant international",
         en_term: "International Migrant",
-        fr: "Toute personne résidant dans un pays autre que son pays de naissance ou de nationalité, indépendamment de son statut légal ou du motif de son déplacement (UN DESA).",
-        en: "Any person residing in a country other than their country of birth or nationality, regardless of their legal status or the reason for their movement (UN DESA).",
-        source: { fr: "UN DESA", en: "UN DESA" }
+        fr: "Dans les estimations de stock d’UN DESA, personne qui réside dans un pays autre que son pays de naissance. À défaut de données sur la naissance, la nationalité étrangère sert généralement de critère de substitution.",
+        en: "In UN DESA stock estimates, a person living outside their country of birth. Where birthplace data are unavailable, foreign citizenship generally serves as a proxy.",
+        source: {"fr": "UN DESA, International Migrant Stock", "en": "UN DESA, International Migrant Stock", "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"}
       },
       {
         term: "Réfugié",
         en_term: "Refugee",
-        fr: "La Convention de l’OUA (1969) définit le réfugié plus largement que celle de Genève (1951). À la crainte de persécution individuelle, elle ajoute l’agression extérieure, l’occupation et les événements troublant gravement l’ordre public.",
-        en: "The OAU Convention (1969) defines a refugee more broadly than the Geneva Convention (1951). It covers anyone compelled to flee by individual persecution, and equally by external aggression, occupation, or events seriously disturbing public order.",
-        source: { fr: "Convention de l’OUA (1969), art. I(2) — définition de référence de la plateforme", en: "OAU Convention (1969), Art. I(2) — the platform’s reference definition", url: "https://au.int/en/treaties/oau-convention-governing-specific-aspects-refugee-problems-africa" }
+        fr: "La Convention de l’OUA de 1969 reprend la définition fondée sur la crainte justifiée de persécution. Elle couvre aussi les personnes contraintes de quitter leur résidence habituelle pour chercher refuge hors de leur pays en raison d’une agression, d’une occupation extérieure, d’une domination étrangère ou de troubles graves à l’ordre public dans tout ou partie du pays.",
+        en: "The 1969 OAU Convention includes the definition based on a well-founded fear of persecution. It also covers people compelled to leave their habitual residence to seek refuge outside their country because of aggression, external occupation, foreign domination or events seriously disturbing public order in part or all of the country.",
+        source: {"fr": "Convention de l’OUA (1969), art. I, § 1 et 2", "en": "OAU Convention (1969), Art. I(1) and I(2)", "url": "https://achpr.au.int/en/node/890"}
       },
       {
         term: "Demandeur d’asile",
@@ -366,9 +366,9 @@ export const glossaryData = [
       {
         term: "Transferts de fonds (Remittances)",
         en_term: "Remittances",
-        fr: "Fonds ou biens transférés par les migrants vers leur pays d’origine. Les remises migratoires constituent souvent la première source de financement externe en Afrique, dépassant l’Aide publique au développement (OIM, 2019).",
-        en: "Money or goods transferred by migrants to their country of origin. Remittances are often the leading source of external financing in Africa, exceeding Official Development Assistance (IOM, 2019).",
-        source: { fr: "OIM (2019) ; Banque mondiale — données sur les transferts", en: "IOM (2019); World Bank — remittances data" }
+        fr: "L’indicateur de la Banque mondiale additionne les transferts personnels entre ménages résidents et non résidents et la rémunération des salariés concernés, notamment les travailleurs frontaliers et saisonniers. La part du PIB rapporte ce montant à la production du pays bénéficiaire.",
+        en: "The World Bank indicator combines personal transfers between resident and non-resident households with compensation of employees, including cross-border and seasonal workers. The GDP share relates this amount to output in the recipient country.",
+        source: {"fr": "Banque mondiale, BX.TRF.PWKR.DT.GD.ZS", "en": "World Bank, BX.TRF.PWKR.DT.GD.ZS", "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BX.TRF.PWKR.DT.GD.ZS"}
       },
       {
         term: "Fuite des cerveaux (Brain Drain)",
