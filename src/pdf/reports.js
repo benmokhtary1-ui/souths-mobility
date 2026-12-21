@@ -1,3 +1,4 @@
+import {ghanaURL,ghanaSeries,censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
 import {voices, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
 import {atlasMap} from './atlasMap.js';
 import { renderReport } from './renderReport.js';
@@ -152,9 +153,12 @@ export function buildReport(input,language) {
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
   } else if(id==='corridors'){
-    header(l('Corridors intra-africains','Intra-African corridors'),choices+'   /   UN DESA · IOM',l('Exemples de stocks bilatéraux présentés dans la section. Chaque ligne associe une origine à un pays de résidence. Les effectifs ne représentent pas des départs annuels.','Selected bilateral stocks shown in this section. Each row pairs an origin with a country of residence. Counts do not represent annual departures.'));
+    header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA · IOM · GSS · UBOS',l('Exemples de stocks bilatéraux présentés dans la section. Chaque ligne associe une origine à un pays de résidence. Les effectifs ne représentent pas des départs annuels.','Selected bilateral stocks shown in this section. Each row pairs an origin with a country of residence. Counts do not represent annual departures.'));
     chart(l('Origine > résidence','Origin > residence'),items.map(c=>[t(c.note),c.poids]),l('Personnes','People'),l('Corridors documentés','Documented corridors'));
     doc.sources.push(['UN DESA · International Migrant Stock',SOURCE_MONDE.url],['IOM · World Migration Report','https://worldmigrationreport.iom.int/']);
+    for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,,v])=>[l(fr,english),num(v,1)]));
+    cards(l('Limites du croisement','Limits to comparison'),[{title:'Ghana · 2021 PHC',body:l('Les motifs concernent les 15 ans ou plus, les destinations tous les âges. Impossible de déduire le motif par destination. Totaux arrondis.','Reasons cover ages 15+, destinations all ages. Reasons by destination cannot be inferred. Figures are rounded.')}]);
+    doc.sources.push(['Ghana Statistical Service · Ghana in Numbers',ghanaURL]);
     table(l('Ouganda · passages enregistrés en 2024, milliers','Uganda · recorded crossings in 2024, thousands'),[[l('Point de passage','Crossing point'),217],[l('Entrées','Arrivals'),150],[l('Sorties','Departures'),150]],ugandaBorders.map(r=>[r.post==='Others'?l('Autres','Others'):r.post,num(r.arrivals),num(r.departures)]));
     cards(l('Unité de compte','Counting unit'),[{title:'PISCES · 2024',body:l('Une personne peut traverser plusieurs fois. Les sommes peuvent différer par arrondi.','A person can cross multiple times. Published totals can differ due to rounding.')}]);cite('uganda');
   } else if(id==='evidence'){
@@ -206,6 +210,8 @@ export function buildReport(input,language) {
     header(l('Recensements et indicateurs','Censuses and indicators'),count+'   /   '+l('Cycles 1970 à 2020','1970 to 2020 rounds'),
       l('Les en-têtes indiquent les cycles internationaux. Une date prévue ne confirme pas la réalisation du recensement. Le statut précise la situation du cycle 2020.','Columns indicate international rounds. A planned date does not confirm a census was held. The status refers to the 2020 round.'));
     table(l('Années de référence par cycle','Reference years by round'),[[country,127],...[1970,1980,1990,2000,2010,2020].map(y=>[String(y),46]),[l('Statut','Status'),114]],ordered(all).map(c=>[name(c),...[1970,1980,1990,2000,2010,2020].map(y=>String(census(c)?.['r'+y]||'').match(/(?:19|20)\d{2}/)?.[0]||missing),status(c)]));
+    table(l('Questions migratoires · cycle 2010','Migration questions · 2010 round'),[[l('Thème','Topic'),309],[l('Pays','Countries'),108],['%',100]],censusQuestionDepth.map(q=>[t(q.label),q.states+'/'+base2010,num(q.pctRound,1)]));
+    cards(l('Périmètre','Scope'),[{title:'2005–2014 · '+strict2010+'/54',body:l('La compilation de Y. Ben Mokhtar (2024) inclut aussi deux opérations de 2015 (Guinée équatoriale et Sierra Leone). La présence des questions est calculée sur les 47 dossiers. Les indicateurs qui suivent sont des propositions de recherche.','The Y. Ben Mokhtar compilation (2024) also includes two 2015 censuses (Equatorial Guinea and Sierra Leone). Questions use all 47 records. The following indicators are research proposals.')}]);
     for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],body:i['desc_'+lang],note:i['method_'+lang]})));
     cite('census');doc.sources.push([l('Indicateurs proposés par African Mobility Hub','Indicators proposed by African Mobility Hub'),site]);
   } else if(id==='method'||id==='about'){
