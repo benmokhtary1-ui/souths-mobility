@@ -1,3 +1,4 @@
+import {HomeNote, OpeningArt} from './HomeOpening.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
 import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
 import {surveyCSV, voicesURL, median as sampleMedian, spearman} from './data/africanEvidence.js';
@@ -2104,80 +2105,6 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
   );
 };
 
-// Comparaison de proportions : la these du site en une image. Toutes les
-// valeurs sont celles du paragraphe voisin, deja sourcees — rien n’est
-// introduit ici. Teinte unique, etiquettes directes, pas de legende.
-
-
-const ProportionGap = ({ lang }) => {
-  const L = faireL(lang);
-  const groups = [
-    {
-      title: L("L’Afrique dans le monde", 'Africa in the world'),
-      rows: [
-        { label: L('Part de la population mondiale', 'Share of world population'), value: 18, note: '~18 %' },
-        { label: L('Part du stock migratoire mondial accueilli', 'Share of the world migrant stock hosted'), value: 9.5, note: '9,5 %' },
-      ],
-    },
-    {
-      title: L('Les migrants dans la population', 'Migrants within the population'),
-      rows: [
-        // 3,7 % est la valeur publiee pour 2024 ; 1,9 % est le rapport calcule
-        // sur la base pays — 28,9 millions de migrants presents pour 1,485
-        // milliard d'habitants. Les deux etaient arrondis a la louche.
-        { label: L('Migrants dans la population mondiale', 'Migrants in the world population'), value: 3.7, note: '3,7 %' },
-        { label: L('Migrants dans la population africaine', 'Migrants in Africa’s population'), value: 1.9, note: '1,9 %' },
-      ],
-    },
-  ];
-  return (
-    <figure className="my-7 border border-slate-200 bg-white">
-      <figcaption className="px-5 py-3 border-b border-slate-200" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-        <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
-          {L('Lecture proportionnelle', 'Reading it proportionally')}
-        </p>
-        <span className="block text-[13px] font-semibold text-slate-800 leading-snug">
-          {L(
-            "Part de l’Afrique dans la population mondiale et dans le stock mondial de migrants internationaux en 2024",
-            "Africa’s shares of world population and international migrant stock in 2024"
-          )}
-        </span>
-      </figcaption>
-
-      <div className="px-5 py-4 space-y-4">
-        {groups.map((g, gi) => (
-          <div key={gi} className={gi > 0 ? 'pt-4' : ''} style={gi > 0 ? { borderTop: '1px solid var(--rule)' } : undefined}>
-            <p className="surtitre">{g.title}</p>
-            <div className="space-y-1.5">
-              {g.rows.map((r, ri) => (
-                <div key={ri}>
-                  <div className="flex items-baseline justify-between gap-3 mb-0.5">
-                    <span className="text-xs text-slate-700 leading-snug">{r.label}</span>
-                    <span className="text-[13px] font-serif font-bold tabular-nums shrink-0" style={{ color: 'var(--accent-deep)' }}>
-                      {r.note}
-                    </span>
-                  </div>
-                  {/* Echelle commune 0-20 % : les quatre barres restent comparables entre elles. */}
-                  <div className="h-4 w-full" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-                    <div className={`h-full bar-fill bar-fill--d${ri + 1}`} style={{ width: `${(r.value / 20) * 100}%`, backgroundColor: 'var(--accent)' }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="px-5 py-3 text-[11px] leading-relaxed text-slate-500" style={{ borderTop: '1px solid var(--rule)' }}>
-        {L(
-          "Échelle commune de 0 à 20 %. Sources : UN DESA (2024) pour les stocks migratoires mondiaux et africains ; UA/OIT/OIM/CEA pour la part des migrants dans la population du continent. Les valeurs sont celles citées dans le texte ci-dessus.",
-          'Common 0–20% scale. Sources: UN DESA (2024) for world and African migrant stocks; AU/ILO/IOM/ECA for the migrant share of the continent’s population. The values are those cited in the text above.'
-        )}
-      </div>
-    </figure>
-  );
-};
-
 // Ouverture de mouvement : la section Donnees est une demonstration en trois
 // temps, pas une succession de blocs. Le numero et la these le disent.
 // Findex : par quel canal l’argent arrive. Calcule en direct sur les pays
@@ -2624,7 +2551,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
        bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
        là que la couleur de section doit se voir. */
     className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${preview ? " hub-front" : ""}`}
-      onPointerMove={preview ? undefined : followLight} onPointerLeave={resetLight}>
+      onPointerMove={followLight} onPointerLeave={resetLight}>
     {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
     <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
       {/* Le dégradé vient de la section, plus d’un indigo écrit en dur ici :
@@ -2632,7 +2559,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
           section à l’autre au lieu de rester bleu partout. */}
       <span className="trait-trace trait-trace--ouverture" />
     </div>
-    <div className="hub-orbits" aria-hidden="true"/>
+    {!preview && <div className="hub-orbits" aria-hidden="true"/>}
     {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
         traverser le titre.
 
@@ -2666,6 +2593,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
   }, [done]);
   const empty = report.items?.length === 0;
   const label = compact ? (lang === 'ar' ? 'PDF · FR' : 'PDF') :
+    report.id==='home' ? tr({fr:'Télécharger la note PDF',en:'Download note as PDF',ar:'تنزيل الكلمة بالفرنسية (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report',ar:'تنزيل التقرير بالفرنسية (PDF)'},lang);
   const start = async () => {
     if (busy || empty) return;
@@ -3226,24 +3154,6 @@ const t = {
           plain: "D’où viennent les chiffres, comment ils ont été vérifiés, et ce que la plateforme ne peut pas dire. Chaque donnée est traçable jusqu’à sa source."
         }
       },
-      home_editorial: {
-        badge: "Guide de lecture",
-        title: "Que mesurent les chiffres des mobilités africaines ?",
-        p1: "En 2024, sur 45,7 millions de migrants internationaux originaires d’Afrique, 24,9 millions résidaient dans un autre pays africain. Cette proportion de 54,4 % est calculée par le Hub à partir de la matrice origine–destination d’UN DESA. Elle décrit les lieux de résidence à une date donnée.",
-        p1b: "Les recensements renseignent sur les personnes qui résident dans un pays. Les enquêtes recueillent aussi des projets de départ. Les relevés aux frontières comptent des passages, parfois plusieurs pour une même personne. Ces trois mesures répondent à des questions différentes.",
-        caveats: "La couverture varie selon les pays et les années. Les déplacements saisonniers, les séjours courts et les mobilités dans les zones de conflit peuvent échapper au dénombrement. Une absence de donnée ne permet pas de conclure à une absence de mobilité.",
-        p2: "Pour comparer deux pays, examinez à la fois le nombre de migrants et leur part dans la population. Un pays très peuplé peut accueillir davantage de personnes tout en affichant une proportion plus faible.",
-        p3: "Pour les déplacements forcés, distinguez le nombre de personnes encore déplacées à la fin de l’année et le nombre de déplacements enregistrés pendant l’année. Une personne peut avoir dû fuir plusieurs fois.",
-        p3b: "En matière de circulation, trois questions se posent. Quels textes le pays a-t-il ratifiés ? Quelles formalités impose-t-il aux voyageurs ? Comment ces règles sont-elles appliquées ? Répondre à la troisième demande des enquêtes et des observations de terrain.",
-        pullquote: "Chaque chiffre se lit avec son unité, son périmètre et son année de référence.",
-        p4: "La bibliothèque rassemble publications statistiques, textes juridiques et travaux de recherche. La rubrique Méthode présente les choix de calcul du Hub.",
-        refs_title: "Pour aller plus loin",
-        refs: [
-          { text: "UN DESA, International Migrant Stock 2024", url: "https://www.un.org/development/desa/pd/content/international-migrant-stock" },
-          { text: "UN DESA, World Population Prospects 2024", url: "https://population.un.org/wpp/" },
-
-        ]
-      },
       global_stats: {
         world: "Total Mondial (2024)", europe: "Europe (2024)", asia: "Asie (2024)", na: "Amérique du Nord (2024)", africa: "Afrique (2024)", latam: "Amérique Latine (2024)", share: "Part mondiale :",
         note: "En 2024, les 54 pays de l’Atlas accueillaient ensemble 28,9 millions de migrants internationaux selon les estimations d’UN DESA."
@@ -3535,24 +3445,6 @@ const t = {
           desc: "Explore the scientific architecture of the platform, the official data harmonization process, and alternative indicators for objective mobility analysis.",
           plain: "Where the figures come from, how they were checked, and what the platform cannot tell you. Every data point is traceable back to its source."
         }
-      },
-      home_editorial: {
-        badge: "Reading guide",
-        title: "What do the figures on African mobility measure?",
-        p1: "In 2024, 24.9 million of the 45.7 million international migrants from Africa lived in another African country. The Hub calculated this 54.4% share from the UN DESA origin–destination matrix. It describes where people lived at a given date.",
-        p1b: "Censuses describe residents. Surveys can record intentions to move. Border records count crossings, sometimes several for the same person. Each measure answers a different question.",
-        caveats: "Coverage varies by place and year. Seasonal movements, short stays and mobility in conflict areas can escape enumeration. Missing data cannot establish that no one moved.",
-        p2: "Compare both the number of migrants and their share of the population. A populous country can host more people while recording a smaller share.",
-        p3: "For forced displacement, distinguish people still displaced at year-end from movements recorded during the year. One person may have fled several times.",
-        p3b: "Three questions help assess mobility rules. Which instruments has the country ratified? What entry requirements apply? How are they enforced? The last question also calls for surveys and field observation.",
-        pullquote: "Read each figure with its unit, coverage and reference year.",
-        p4: "The library brings together statistical reports, legal texts and research. The Method section explains the Hub’s calculations.",
-        refs_title: "Further Reading",
-        refs: [
-          { text: "UN DESA, International Migrant Stock 2024", url: "https://www.un.org/development/desa/pd/content/international-migrant-stock" },
-          { text: "UN DESA, World Population Prospects 2024", url: "https://population.un.org/wpp/" },
-
-        ]
       },
       global_stats: {
         world: "Global Total (2024)", europe: "Europe (2024)", asia: "Asia (2024)", na: "North America (2024)", africa: "Africa (2024)", latam: "Latin America (2024)", share: "Global share:",
@@ -5841,130 +5733,6 @@ const indicatorThemes = [
 // 3. COMPOSANTS DES ONGLETS
 // ============================================================================
 
-// Les trois questions mises en avant sur l accueil. Elles ne dupliquent pas
-// les couches de l Atlas : elles les DESIGNENT par leur cle, si bien qu une
-// question reformulee la-bas se reformule ici sans qu on y touche.
-const ENTREES_ACCUEIL = [
-  {cle:'effectif',quoi:{fr:'Comparez les effectifs résidents puis leur part dans la population de chaque pays.',en:'Compare resident migrant numbers with their share of each country’s population.'}},
-  {cle:'argent',quoi:{fr:'Comparez les transferts personnels reçus en proportion du PIB, en vérifiant le millésime.',en:'Compare personal remittances received as a share of GDP and check the reference year.'}},
-  {cle:'ratifie',quoi:{fr:'Consultez les dépôts recensés pour six instruments de l’Union africaine.',en:'Review recorded deposits for six African Union instruments.'}},
-
-];
-
-const homeCards = [
-  // La carte ouvre le parcours : le chapeau de la grille annonce qu’on entre
-  // par elle, il faut donc qu’elle y soit.
-  // `Map` sans alias resout vers le constructeur natif de JavaScript, pas
-  // vers l icone : le module l importe sous le nom `MapIcon`.
-  { id: 'atlas', icon: MapIcon, label: { fr: 'Atlas', en: 'Atlas' },
-    desc: { fr: `${COUCHES_ATLAS.length} questions posées au continent, et la réponse pays par pays.`,
-            en: `${COUCHES_ATLAS.length} questions put to the continent, answered country by country.` } },
-
-  { id: 'data', icon: BarChart3, label: { fr: 'Données', en: 'Data' },
-    desc:{fr:'Comparer les pays, vérifier '+evidenceCheckData.length+' affirmations et retrouver les sources.',en:'Compare countries, check '+evidenceCheckData.length+' claims and trace the sources.',ar:'قارن البلدان وتحقق من الادعاءات وراجع المصادر.'} },
-
-  { id: 'mobilites', icon: ShieldAlert, label: { fr: 'Mobilités', en: 'Mobilities' },
-    desc:{fr:'Déplacements internes et internationaux, travail, études, famille et environnement.',en:'Internal and international movement, work, education, family and environment.'} },
-
-  { id: 'governance', icon: Landmark, label: { fr: 'Gouvernance', en: 'Governance' },
-    desc: { fr: "L’architecture juridique panafricaine, et ce que les États ont réellement ratifié.",
-            en: "The pan-African legal architecture, and what states have actually ratified." } },
-  // {count} est substitué au rendu (libraryData est déclaré plus bas dans le module).
-  { id: 'about', icon: BookOpen, label: { fr: 'À propos & méthode', en: 'About & method' },
-    desc:{fr:'{count} références, {notions} notions et les méthodes de calcul.',en:'{count} references, {notions} terms and calculation methods.'} },
-
-];
-
-
-// LES TROIS CONSTATS, EN TÊTE DE L'ACCUEIL
-// ===========================================================================
-// L'audit externe le formule ainsi : « une plateforme entièrement ouverte donne
-// l'impression voici les données, trouvez vous-même ce qui est intéressant ».
-// C'est vrai — le site laissait le visiteur produire lui-même ses résultats.
-//
-// Trois constats remontent donc, choisis sur deux critères : chacun est établi
-// par les données de la plateforme, et chacun contredit une attente courante.
-// Ils couvrent les trois registres du site — la mesure, le droit, l'appareil
-// statistique — et chacun ouvre l'endroit qui l'établit.
-//
-// LA FORME EST CELLE DU TRIPTYQUE 47 % / 27 % / +9, retenue comme référence :
-// un chiffre en chasse serif, ce qu'il compte, d'où il vient. Rien de plus.
-// Ce qu'elle ajoute ici est la QUESTION à laquelle chaque chiffre répond, et
-// le chemin vers sa démonstration — ce que l'audit appelle « why it matters »
-// et « explore this finding ».
-//
-// AUCUN NOMBRE N'EST ÉCRIT EN CLAIR. La part intra-africaine vient de la
-// matrice bilatérale recalculée, les ratifications se comptent sur la base des
-// 54 États, les recensements sur le cycle 2010 tel que les Nations unies le
-// bornent. Un changement de données déplace le constat sans qu'on y touche.
-const ConstatsClefs = ({ lang, allerVers, allerAtlas }) => {
-  const L = faireL(lang);
-
-  const constats = useMemo(() => {
-    const pays = Object.values(countryData).flat();
-    const compte = (cle) => pays.filter(c => c.au_treaties?.[cle]).length;
-    const cycle = censusRoundMeta.find(r => r.key === 'r2010');
-    return [
-      {
-        v: pourCent(INTRA_AFRICAIN_UA.part, lang),
-        question:L('Où résident les personnes originaires d’Afrique établies à l’étranger ?', 'Where do international migrants from Africa live?'),
-        quoi:L('résident dans un autre pays africain, parmi les personnes originaires du continent établies hors de leur pays en 2024.', 'live in another African country, among international migrants from Africa in 2024.'),
-        source:L('Calcul du Hub sur la matrice origine–destination d’UN DESA (2024)','Hub calculation from the UN DESA origin–destination matrix (2024)'),
-
-        tone: 'figure-inkblue',
-        ou:()=>allerVers('mobilites'), mot:L('Explorer les mobilités','Explore mobility'),
-
-      },
-      {
-        v: `${compte('free_movement')}/${pays.length}`,
-        question: L('L’Afrique s’engage-t-elle sur la libre circulation ?',
-                    'Is Africa committed to free movement?'),
-        quoi: L('États ont ratifié le Protocole sur la libre circulation des personnes — contre 54 pour l’Acte constitutif de l’Union',
-                'states have ratified the Free Movement Protocol — against 54 for the Union’s Constitutive Act'),
-        source: L('Calculé sur la base de la plateforme, dépôts recensés',
-                  'Computed from the platform database, recorded depositions'),
-        tone: 'figure-terra',
-        ou: () => allerVers('governance'),
-        mot: L('Voir les ratifications', 'See the ratifications'),
-      },
-      {
-        v: `${cycle?.conducted ?? 47}/${cycle?.base ?? 54}`,
-        question:L('Combien de pays figurent dans la série du cycle 2010 ?', 'How many countries are in the 2010 round series?'),
-        quoi:L('pays dans la compilation, dont '+strict2010+' entre 2005 et 2014 et deux en 2015.', 'countries in the compilation, including '+strict2010+' in 2005–2014 and two in 2015.'),
-
-
-        source: L('Compilation du Hub d’après la Division de statistique des Nations unies',
-                  'Hub compilation based on UN Statistics Division data'),
-
-        tone: 'figure-warn',
-        ou: () => allerVers('sources'),
-        mot: L('Voir l’appareil statistique', 'See the statistical apparatus'),
-      },
-    ];
-  }, [lang, allerVers, allerAtlas]);
-
-  return (
-    <Reveal delay={45}>
-      <span className="surtitre">{L('Données','Data',{ar:'البيانات'})}</span>
-      <h2 className="text-lg font-serif font-bold text-slate-800 mb-6">{L('Trois constats à vérifier','Three findings to check',{ar:'ثلاث نتائج للتحقق منها'})}</h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
-        {constats.map((c, i) => (
-          <div key={i} className="carte-constat bg-white border border-slate-200 flex flex-col h-full">
-            <p className="text-[13px] leading-snug mb-4" style={{ color: 'var(--ink-soft)' }}>{c.question}</p>
-            <div className={`text-[26px] font-serif font-bold tabular-nums leading-none ${c.tone}`}>{c.v}</div>
-            <p className="text-[13px] leading-relaxed mt-3 flex-1" style={{ color: 'var(--ink)' }}>{c.quoi}</p>
-            <Sources items={[c.source]} lang={lang} />
-            <button type="button" onClick={c.ou} className="surtitre hub-card-cta flex items-center mt-4 group">
-              {c.mot}
-            </button>
-          </div>
-        ))}
-      </div>
-    </Reveal>
-  );
-};
-
 // Each layer links to the equivalent Atlas question, with its own unit and scale.
 function CountryDistribution({ ids, score, active, choose, name, format, lang, visa, shade }) {
   const L = faireL(lang);
@@ -6001,7 +5769,8 @@ function CountryDistribution({ ids, score, active, choose, name, format, lang, v
   </div>;
 }
 
-function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
+function AtlasPreview({ lang, openCountry, intro }) {
+  const [expanded, expand] = useState(false);
   const [layer, setLayer] = useState('accueil');
   const visa = layer === 'ouvre';
   const [selected, choose] = useState('504');
@@ -6022,7 +5791,15 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
   const pick = id => { tour.exit(); choose(id); };
   return <>
     {intro}
-    <figure className="visa-preview print:hidden">
+    <div className="opening-view print:hidden">
+      {!expanded && <OpeningArt/>}
+      <button type="button" className="opening-switch" aria-expanded={expanded} aria-controls="home-comparison"
+        onClick={() => {tour.exit(); expand(!expanded);}}>
+        {expanded ? <X size={17} aria-hidden="true"/> : <BarChart3 size={17} aria-hidden="true"/>}
+        {expanded ? L('Fermer le comparateur','Close comparison',{ar:'أغلق المقارنة'}) : L('Comparer les pays','Compare countries',{ar:'قارن بين البلدان'})}
+      </button>
+      <div id="home-comparison" hidden={!expanded}>
+      {expanded && <figure className="visa-preview">
       <figcaption>
         <div className="atlas-layers">
           <button type="button" aria-pressed={!visa} onClick={() => { pick(active); setLayer('accueil'); }}>{L('Population','Population',{ar:'السكان'})}</button>
@@ -6047,39 +5824,19 @@ function AtlasPreview({ lang, allerAtlas, openCountry, intro }) {
         <button type="button" onClick={() => openCountry(active,layer)}>{L('Fiche pays','Country profile',{ar:'بطاقة البلد'})}</button>
 
       </div>
-    </figure>
-
+      </figure>}
+      </div>
+    </div>
   </>;
 }
 
-const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry }) => {
+const TabHome = ({ text, lang, allerAtlas, allerVers, openCountry, method }) => {
   const L = faireL(lang);
-  const totalCountries = Object.values(countryData).flat().length;
-  const totalRegions = Object.keys(countryData).length;
-  const totalEvidence = evidenceCheckData.length;
-  const totalLibrary = libraryData.reduce((sum, s) => sum + s.items.length, 0);
-  // Compte du glossaire : il etait ecrit en dur — et faux — dans la carte Ressources.
-  const totalNotions = glossaryData.reduce((sum, g) => sum + g.terms.length, 0);
-  // Le deplacement interne : la donnee la plus massive du continent, calculee
-  // en direct depuis la base pays et arrondie au million.
-  //
-  // Ce total ne compte QUE le conflit. Le libelle doit donc le dire : la
-  // plateforme avance ailleurs 31,75 millions de deplaces internes, catastrophes
-  // comprises. Deux chiffres justes du meme phenomene sous la meme phrase, c’est
-  // exactement ce que la methode s’interdit.
-  const totalDisplaced = Math.round(
-    Object.values(countryData).flat().reduce((n, c) => n + (Number(c.idp_conflict) || 0), 0) / 1e6
-  );
-
-  // Le premier ecran d’un nouveau venu n’affichait que des nombres nus, sous des
-  // libelles de neuf pixels en gris. Chaque tuile dit maintenant ce qu’elle
-  // compte, et ce qui se passe si on clique — ce sont des portes, pas un decor.
-
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
         badge={text.headers.home.badge}
-        preview={{ allerAtlas, openCountry }}
+        preview={{ openCountry }}
         plate={"Pl. II"}
         lang={lang}
         title={text.headers.home.title}
@@ -6096,134 +5853,27 @@ const TabHome = ({ text, lang, setActiveTab, allerAtlas, allerVers, openCountry 
           <button
             type="button"
             onClick={() => {
-              const note = document.querySelector('.note-cadrage');
-              const disclosure = note?.querySelector('details');
-              if (disclosure) disclosure.open = true;
-              note?.querySelector('summary')?.focus({preventScroll:true});
+              const note = document.querySelector('.home-essay');
+              note?.focus({preventScroll:true});
               note?.scrollIntoView({behavior:prefersReducedMotion() ? 'instant' : 'smooth',block:'start'});
             }}
             className="cta cta--creux"
           >
-            <BookOpen size={18} aria-hidden="true" />{L('Comprendre la démarche', 'Understand the approach', {ar:'فهم المنهج'})}
+            <BookOpen size={18} aria-hidden="true" />{L('Lire la note', 'Read the opening note', {ar:'اقرأ الكلمة الافتتاحية'})}
           </button>
         </>}
         icon={Globe}
       />
 
-      <BarreSection lang={lang} report={{id:'home'}} />
-
-      {/* Releve de chiffres : une seule feuille divisee par des filets, plutot que
-          quatre vignettes posees cote a cote. */}
-
-      {/* ------- TROIS QUESTIONS, PAS TROIS FONCTIONNALITÉS -------
-          Un visiteur ne pense pas en « couches de carte », il pense en
-          questions. L'Atlas en pose dix ; trois remontent ici, et le clic
-          l'ouvre AVEC LA RÉPONSE DÉJÀ AFFICHÉE — pas devant un choix de
-          filtres. Les trois retenues couvrent les trois registres du site
-          — la mesure, l'économie, le droit — et chacune contredit une
-          attente courante. */}
-      <Reveal delay={30}>
-        <span className="surtitre">{L('Atlas','Atlas',{ar:'الأطلس'})}</span>
-        <h2 className="text-lg font-serif font-bold text-slate-800 mb-6">{L('Trois questions à explorer','Three questions to explore',{ar:'ثلاثة أسئلة للاستكشاف'})}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
-          {ENTREES_ACCUEIL.map(({ cle, quoi }) => {
-            const couche = COUCHES_ATLAS.find(c => c.cle === cle);
-            if (!couche) return null;
-            return (
-              <button
-                key={cle}
-                onClick={() => allerAtlas(cle)}
-                className="hub-card atlas-door lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full"
-              >
-                {React.createElement(({reste: Globe, argent: TrendingUp, ratifie: Landmark})[cle] || MapIcon, {className:'door-symbol', 'aria-hidden':true})}
-                <h3 className="font-serif font-bold text-lg text-slate-900 mb-2 leading-snug">
-                  {tr(couche.question, lang)}
-                </h3>
-                <Prose className="text-xs text-slate-500 leading-relaxed flex-1" lang={lang} nu>{tr(quoi, lang)}</Prose>
-                <span className="surtitre hub-card-cta flex items-center mt-5">
-                  {L('Ouvrir la carte', 'Open the map')}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
-      <ConstatsClefs lang={lang} allerVers={allerVers} allerAtlas={allerAtlas} />
-
-      <Reveal delay={60}>
-        <span className="surtitre">African Mobility Hub</span>
-        <h2 className="text-lg font-serif font-bold text-slate-800 mb-6">{L('Explorer les rubriques','Explore the sections',{ar:'استكشف الأقسام'})}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 stagger">
-          {homeCards.map((card,i) => {
-            const Icon = card.icon;
-            return (
-              <button
-                key={card.id}
-                onClick={() => setActiveTab(card.id)}
-                className={(i<2?"lg:col-span-3 ":"lg:col-span-2 ")+(i===4?"md:col-span-2 ":"")+ "hub-card lift text-start p-6 bg-white border border-slate-200 group flex flex-col h-full relative"}
-              >
-                <Icon className="door-symbol" aria-hidden="true" />
-                <h3 className="font-serif font-bold text-lg text-slate-900 mb-2 leading-snug">{tr(card.label, lang)}</h3>
-                <Prose className="text-xs text-slate-500 leading-relaxed flex-1" lang={lang} nu>{tr(card.desc, lang).replace('{count}', totalLibrary).replace('{notions}', totalNotions)}</Prose>
-                <span className="surtitre hub-card-cta flex items-center mt-5">
-                  {tr({ fr: "Découvrir", en: "Discover", ar: "استكشف" }, lang)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
-
-      <Reveal delay={40} className="note-cadrage bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-10">
-        <span className="note-cadrage-filet" aria-hidden="true" />
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
-          <span className="inline-block px-2.5 py-1 rounded bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
-            {text.home_editorial.badge}
-          </span>
-
-        </div>
-        <h2 className="text-2xl md:text-4xl font-serif font-bold text-slate-900 mb-6 text-center">{text.home_editorial.title}</h2>
-        <p className="hub-abstract">{L('La plateforme confronte les discours sur les mobilités africaines aux données publiques. Elle précise ce que chaque source permet de mesurer et les situations qui échappent au décompte.', 'The platform tests claims about African mobility against public data. It identifies what each source measures and what it misses.',{ar:'تقارن المنصة الخطاب حول التنقلات الأفريقية بالبيانات العامة وتبيّن ما يقيسه كل مصدر وما يغيب عنه.'})}</p>
-        <details className="hub-disclosure"><summary>{L('Lire la note et ses références','Read the full note and references',{ar:'قراءة المذكرة ومراجعها'})}<ChevronDown size={18} aria-hidden="true" /></summary>
-        <div className="note-cadrage-corps space-y-4 text-sm text-slate-700 leading-relaxed text-start">
-          <Prose className="lede" lang={lang}>{text.home_editorial.p1}</Prose>
-        </div>
-
-        <div className="">
-          <ProportionGap lang={lang} />
-
-        </div>
-
-        <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 my-5 flex items-start gap-3">
-          <AlertTriangle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-          <Prose className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{text.home_editorial.caveats}</Prose>
-        </div>
-
-        <div className="mt-8 pt-6 border-t border-slate-100">
-          <p className="surtitre">{text.home_editorial.refs_title}</p>
-          {/* slate-500 sur blanc donne 4,76:1 — la limite AA, sur du 12 px.
-              Toutes les autres microtypographies du site tiennent slate-600, a
-              7,4:1. Une bibliographie n a aucune raison d etre le seul texte du
-              site qu on lise moins bien. */}
-          <ul className="space-y-1.5">
-            {text.home_editorial.refs.map((ref, idx) => (
-              <li key={idx} className="text-xs text-slate-600 leading-relaxed">
-                {ref.url ? (
-                  <a href={ref.url} target="_blank" rel="noopener noreferrer" className="hover:text-blue-700 hover:underline">{ref.text}</a>
-                ) : ref.text}
-              </li>
-            ))}
-          </ul>
-        </div>
-        </details>
-      </Reveal>
+      <HomeNote lang={lang} atlas={allerAtlas} go={allerVers} method={method}
+        exportsBar={<BarreSection lang={lang} report={{id:'home'}} />} />
 
       <Reveal delay={40} className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 md:p-10">
         <p className="surtitre text-center mb-8">
           {L('Sources institutionnelles','Institutional sources',{ar:'المصادر المؤسسية'})}
         </p>
         <BandeauSources lang={lang} />
-        <Prose className="text-center text-xs text-slate-400 mt-8 max-w-xl mx-auto leading-relaxed" lang={lang}>{tr({ fr: "Ces institutions sont citées comme sources de données publiques ouvertes. Leur présence ne constitue ni un partenariat, ni une validation, ni un endossement de African Mobility Hub.", en: "These institutions are cited as sources of open public data. Their presence constitutes neither a partnership, nor a validation, nor an endorsement of African Mobility Hub." }, lang)}</Prose>
+        <Prose className="text-center text-xs text-slate-400 mt-8 max-w-xl mx-auto leading-relaxed" lang={lang}>{tr({ fr: "Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.", en: "The Hub is independent. Citing these institutions does not imply partnership or endorsement.", ar:"المنصة مستقلة. لا يعني ذكر هذه المؤسسات وجود شراكة معها أو تأييدها للمنصة." }, lang)}</Prose>
       </Reveal>
     </div>
   );
@@ -11199,7 +10849,7 @@ const TabAbout = ({ text, lang, children }) => {
                 );
               })}
             </div>
-            <Prose className="text-xs text-slate-400" lang={lang}>{tr({ fr: "Ces institutions sont citées comme sources de données publiques ouvertes. Leur présence ne constitue ni un partenariat, ni une validation, ni un endossement de African Mobility Hub.", en: "These institutions are cited as sources of open public data. Their presence constitutes neither a partnership, nor a validation, nor an endorsement of African Mobility Hub." }, lang)}</Prose>
+            <Prose className="text-xs text-slate-400" lang={lang}>{tr({ fr: "Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.", en: "The Hub is independent. Citing these institutions does not imply partnership or endorsement.", ar:"المنصة مستقلة. لا يعني ذكر هذه المؤسسات وجود شراكة معها أو تأييدها للمنصة." }, lang)}</Prose>
 
           </div>
 
@@ -12015,9 +11665,7 @@ export default function App() {
   // vu ce que les chiffres dementent, on apprend alors comment ils sont
   // fabriques — et seulement ensuite on lit le continent avec.
   const navigation = [
-    // L accueil ouvre : il porte la these du site, les trois questions et les
-    // trois constats. L Atlas suit, parce qu il est la premiere reponse — mais
-    // on ne debarque pas sur un instrument sans savoir de quoi il parle.
+    // L’accueil présente le projet et renvoie aux sources de chaque exemple.
     { id: 'home', icon: Compass, label: { fr: 'Accueil', en: 'Home', ar: 'الرئيسية' } },
     { id: 'atlas', icon: MapIcon, label: { fr: 'Atlas', en: 'Atlas', ar: 'الأطلس' } },
 
@@ -12231,7 +11879,8 @@ export default function App() {
           />
         )}
         {activeTab === 'home' && (
-          <TabHome text={text} lang={lang} allerAtlas={allerAtlas} allerVers={allerVers} setActiveTab={allerVers}
+          <TabHome text={text} lang={lang} allerAtlas={allerAtlas} allerVers={allerVers}
+            method={() => { setActiveResourceTab('methodology'); allerVers('about'); }}
             openCountry={(id,layer) => { setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setCoucheAtlas(layer); setActiveTab('atlas'); setShowModal(true); }} />
         )}
         {activeTab === 'evidence' && (

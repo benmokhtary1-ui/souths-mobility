@@ -1,0 +1,102 @@
+/* The opening essay and the Atlas preview share system.css tokens. */
+@media screen {
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front {
+    grid-template-columns:minmax(0,1.3fr) minmax(20rem,1fr);
+    gap:clamp(1rem,3.2vw,3rem);
+    padding:clamp(1.35rem,2.4vw,2rem) clamp(1.4rem,4.3vw,4rem)!important;
+    background:radial-gradient(ellipse at var(--light-at,75% 50%),#66efac13,transparent 55%),var(--hub-stage)!important;
+    overflow:hidden; position:relative;
+  }
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {
+    max-width:none; font-size:calc(clamp(2.15rem,4vw,3.65rem) * var(--corps,1))!important;
+    margin-block:.8rem 1rem!important;
+  }
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 .titre-reprise {display:block!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>p {
+    max-width:52ch!important; font-size:calc(1.075rem * var(--corps,1))!important;
+  }
+  html body main#contenu[data-section=home] .hub-front .cta--plein {background:var(--hub-mint)!important}
+  html body main#contenu[data-section=home] .hub-front .cta--plein:hover {background:white!important}
+  #contenu .hub-front .relative {position:relative; z-index:1}
+  #contenu .opening-view {position:relative; display:grid; min-width:0; justify-items:center; gap:.85rem}
+  #contenu .opening-art {width:100%; height:clamp(17rem,24vw,22rem); pointer-events:none; overflow:visible; display:block}
+  #contenu .opening-switch {
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:.55rem 1.1rem;
+    min-height:2.65rem; border-radius:2rem; color:#e5fff3!important;
+    background:#071d2966; border:1px solid #affcd15e; font-size:var(--compact-size); font-weight:600;
+  }
+  #contenu .opening-switch:hover,#contenu .opening-switch:focus-visible {border-color:var(--hub-mint);background:#071d29aa}
+  #contenu #home-comparison {width:100%; min-width:0}
+  #contenu #home-comparison[hidden] {display:none}
+  #contenu .home-essay {scroll-margin-block-start:9rem; color:var(--ink); min-width:0}
+  #contenu .home-essay:focus:not(:focus-visible) {outline:0}
+  html body main#contenu[data-section=home] .home-essay :is(.essay-start,.essay-chapter) {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);
+    gap:clamp(1.5rem,4.5vw,4rem); padding:clamp(1.35rem,2.5vw,2.1rem) clamp(.5rem,2.6vw,2.25rem);
+    text-align:start; align-items:start;
+  }
+  html body main#contenu[data-section=home] .home-essay .essay-start {
+    background:var(--paper-raised); border:1px solid var(--rule); border-radius:var(--hub-radius); align-items:center;
+  }
+  #contenu .essay-kicker {display:flex;gap:.65rem;align-items:center;color:var(--accent-deep);font-weight:600;font-size:var(--compact-size)}
+  #contenu .essay-kicker::before {content:"";width:1.9rem;height:2px;background:var(--accent)}
+  html body main#contenu[data-section=home] article.home-essay :is(.essay-start,.essay-chapter) h2 {
+    font-size:calc(clamp(1.25rem,1.7vw,1.5rem) * var(--corps,1))!important;
+    color:var(--ink)!important; margin:0!important; text-wrap:balance; text-align:start; line-height:1.22!important;
+  }
+  html body main#contenu[data-section=home] article.home-essay .essay-start h2#opening-title {
+    font-size:calc(clamp(1.55rem,2.35vw,2.05rem) * var(--corps,1))!important;
+    line-height:1.12!important; margin:.55rem 0 1.15rem!important; letter-spacing:-.03em!important;
+  }
+  html body main#contenu[data-section=home] article.home-essay #section-exports.barre-section {
+    justify-content:flex-start; background:none!important; border:0!important; margin:0!important; padding:0!important; box-shadow:none!important;
+  }
+  html body main#contenu[data-section=home] article.home-essay p {
+    font-size:calc(1.05rem * var(--corps,1))!important; line-height:1.58!important;
+    margin:0!important; color:var(--ink-soft)!important; text-align:start!important; max-width:70ch; overflow-wrap:anywhere;
+  }
+  html body main#contenu[data-section=home] article.home-essay .essay-start p {
+    font-size:calc(clamp(1.13rem,1.56vw,1.35rem) * var(--corps,1))!important; line-height:1.48!important;
+    font-weight:500; letter-spacing:-.012em; color:var(--ink)!important;
+  }
+  html body main#contenu[data-section=home] article.home-essay p+p { margin-top:.8rem!important }
+  #contenu .essay-chapter+.essay-chapter {border-top:1px solid var(--rule)}
+  #contenu .essay-actions {display:flex;gap:.15rem;flex-wrap:wrap;flex-direction:column;align-items:start;margin-top:.75rem}
+  #contenu .essay-jump {display:inline-flex;align-items:center;gap:.55rem;color:var(--accent-deep);text-align:start;font-weight:600;font-size:var(--compact-size);line-height:1.4;padding:.4rem 0}
+  #contenu .essay-jump:hover {text-decoration:underline;text-underline-offset:.21em}
+  #contenu .essay-jump svg {flex-shrink:0}
+  [dir=rtl] #contenu .essay-jump svg {transform:scaleX(-1)}
+  html body main#contenu[data-section=home] article.home-essay .provenance {border:0; padding:0;margin-top:.9rem}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #contenu .opening-art {transform:translate(var(--scene-x,0),var(--scene-y,0)); transition:transform .45s ease-out;animation:opening-enter 1s ease-out both}
+  .opening-trail {animation:opening-line 4.5s ease-out both}
+  .opening-glow {animation:opening-pulse 2s ease-in-out 2}
+  @keyframes opening-enter {from{opacity:0}to{opacity:1}}
+  @keyframes opening-line {from{stroke-dashoffset:0}to{stroke-dashoffset:-99}}
+  @keyframes opening-pulse {50%{opacity:.4}}
+}
+@media screen and (max-width:850px) {
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front {grid-template-columns:minmax(0,1fr);gap:1.3rem}
+  html body main#contenu[data-section=home] .hub-front .relative {width:100%;justify-self:start}
+  #contenu .opening-art {height:clamp(11rem,46vw,15rem)}
+  #contenu .opening-view {gap:.6rem}
+  html body main#contenu[data-section=home] .home-essay :is(.essay-start,.essay-chapter) {grid-template-columns:minmax(0,1fr);gap:.8rem;padding:1.25rem .4rem}
+  html body main#contenu[data-section=home] .home-essay .essay-start {padding:1.15rem}
+  #contenu .essay-margin,.home-essay .essay-start>div {display:contents}
+  html body main#contenu[data-section=home] article.home-essay .essay-start h2#opening-title {margin:0!important}
+  #contenu .essay-actions,#contenu .essay-start #section-exports {order:1;margin:0;flex-direction:row;gap:.1rem 1.25rem}
+  #contenu .essay-jump {min-height:2.65rem}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>p {font-size:var(--body-size)!important;max-width:60ch!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {font-size:calc(clamp(1.78rem,7.8vw,2.6rem) * var(--corps,1))!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>.mt-8 {margin-top:1.25rem}
+}
+@media screen and (max-width:540px) {
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front {padding:1.25rem 1rem!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .cta {width:auto; flex:1 1 auto; min-height:2.8rem;padding:.55rem .7rem;font-size:.91rem!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>.mt-8 {gap:.55rem}
+}
+@media print {
+  .opening-view,.essay-actions {display:none!important}
+  .home-essay .essay-chapter {break-inside:avoid}
+}

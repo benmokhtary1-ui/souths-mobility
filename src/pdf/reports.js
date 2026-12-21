@@ -8,6 +8,7 @@ import { countryRecAffiliations } from '../data/recMembers.js';
 import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
 import { methodConventions } from '../data/methodConventions.js';
+import {openingNote} from '../data/openingNote.js';
 import { INTRA_AFRICAIN_UA as intra, SOURCE_MONDE } from '../data/mondeData.js';
 import { censusByCountry, census2020Status } from '../censusData.js';
 import { unhcrByCountry, UNHCR_SOURCE } from '../unhcrData.js';
@@ -70,21 +71,28 @@ export function buildReport(input,language) {
       values.map(([label,v])=>[label,id==='recs'?v.toLocaleString(lang,{minimumFractionDigits:3,maximumFractionDigits:3}):num(v,3),bar(v,max)]));
   };
   if(id==='home'){
-    header(title,count+'   /   '+l('Cinq régions','Five regions')+'   /   1990 – 2026',
-      l('En 2024, plus de la moitié des personnes nées dans un des 54 pays et vivant à l’étranger résident dans un autre pays de ce périmètre.','In 2024, more than half of people born in the 54 countries and living abroad resided in another country within this group.'));
-    doc.metrics=[[num(intra.partants),l('Nés en Afrique, à l’étranger','African-born living abroad')],[num(intra.dansUnAutreEtatUA),l('Dans un autre pays africain','In another African country')],[num(intra.part)+' %',l('Part intra-africaine','Intra-African share')]];
+    const note=openingNote(lang);
+    doc.series=note.label;
+    doc.compact=true;
+    header(note.title,count+'   /   African Mobility Hub',note.lead);
+    cards(l('Penser les mobilités depuis l’Afrique','Understanding mobility from Africa'),note.chapters.map(c=>({
+      title:c.title,body:c.paragraphs.join(' '),url:c.refs[0]?.url
+    })));
+    cards(l('Annexe statistique','Statistical appendix'),[{
+      title:l('Deux façons de compter','Two ways to count'),
+      body:l('La note suit les migrants selon leur origine. Le tableau regroupe les migrants internationaux selon leur région de résidence, toutes origines confondues. Les valeurs sont des effectifs à une date donnée.','The note groups migrants by origin. The table groups international migrants by region of residence, for all origins combined. Each figure counts people at a point in time.')
+    }]);
+    doc.blocks.at(-1).newPage=true;
     const labels=l(['Nord','Ouest','Centre','Est','Sud'],['North','West','Central','East','Southern']);
     const groups=['af_med','af_west','af_central','af_east','af_south'].map(k=>countryData[k]);
     const m=Math.max(...groups.map(g=>total(g,'stock')));
     table(l('Migrants internationaux par région de résidence','International migrants by region of residence'),
       [[l('Région','Region'),92],[l('Pays','Countries'),51],['1990',98],['2024',98],[l('Effectif en 2024','2024 stock'),178]],
       groups.map((g,i)=>[labels[i],g.length,num(g.reduce((s,c)=>s+Number(c.history.find(h=>h.year===1990)?.value),0)),num(total(g,'stock')),bar(total(g,'stock'),m)]));
-    cards(l('Repères de lecture','Reading the figures'),[
-      {title:l('Origine et destination','Origin and destination'),body:l('Les indicateurs du haut suivent les personnes selon leur pays de naissance. Le tableau compte les migrants qui résident dans chaque région, toutes origines confondues.','The figures above group people by birthplace. The table counts international migrants living in each region, regardless of origin.')},
-      {title:l('Formalités d’entrée en 2026','Entry requirements in 2026'),body:l('Les exemptions couvrent 30,5 % des 2 862 combinaisons entre nationalité et destination. Chaque combinaison a le même poids, indépendamment du nombre de voyages.','Visa exemptions cover 30.5% of 2,862 nationality and destination pairs. Each pair has equal weight regardless of travel volume.')}
-    ]);
-    doc.sources.push([l('Calcul du Hub · matrice bilatérale par origine et destination, 54 pays','Hub calculation · bilateral matrix by origin and destination, 54 countries'),SOURCE_MONDE.url]);
-    cite('stock','visa');
+    table(l('Part des migrants originaires des 54 pays qui résident dans un autre de ces pays','Share of migrants from the 54 countries living in another of those countries'),
+      [[l('Année','Year'),70],[l('À l’étranger','Abroad'),129],[l('Dont dans les 54 pays','Of whom in the 54 countries'),173],[l('Part intra-africaine','Intra-African share'),145]],
+      intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
+    doc.sources.push(...note.chapters.flatMap(c=>c.refs.map(r=>[r.label,r.url])));
   } else if(id==='atlas'){
     const {layer}=input;
     const [key,label,unit,year,src]=({
