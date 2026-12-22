@@ -200,3 +200,45 @@ html body #contenu #comparateur .lab-readout .browse-point {
   [dir=rtl] #contenu .frise-colonne .frise-part {transform:scaleX(-1)}
   html body #contenu #comparateur details :is(th,td) {padding:.55rem .28rem!important;font-size:.88rem!important}
 }
+
+/* A single ranking also selects a community. The map and national profiles
+   are linked from the corresponding dossier, including on small screens. */
+#contenu .rec-analysis {display:grid;gap:1.15rem;min-width:0}
+#contenu .rec-chart,#contenu .rec-profile {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;min-width:0;
+  background:var(--paper-raised);border:1px solid var(--rule);border-radius:1.1rem;
+  padding:clamp(1rem,3vw,2.1rem);scroll-margin-block-start:9.5rem;
+}
+#contenu .rec-analysis :is(p,h2,h3,h4) {margin-block:0;max-width:78ch;overflow-wrap:anywhere}
+#contenu .rec-analysis h4 {font-size:1.08rem;line-height:1.3;font-weight:650}
+#contenu .rec-analysis .rec-meta,#contenu .rec-analysis .rec-tip {color:var(--ink-soft);font-size:var(--compact-size)}
+#contenu .rec-meta {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+#contenu .rec-bars {display:grid;gap:.16rem}
+#contenu .rec-bars button {
+  display:grid;grid-template-columns:4.7em minmax(2rem,1fr) 3.8em auto;
+  align-items:center;gap:clamp(.25rem,1.4vw,1.2rem);min-height:45px;padding:.45rem .58rem;
+  border:1px solid transparent;border-radius:.7rem;text-align:start;
+  color:var(--ink);font-weight:600;font-size:var(--compact-size);font-variant-numeric:tabular-nums
+}
+#contenu .rec-bars button span:nth-child(3) {text-align:end}
+#contenu .rec-track {display:block;position:relative;background:var(--paper-sunk);height:10px;border-radius:5px}
+#contenu .rec-track i {display:block;background:var(--accent);height:100%;border-radius:inherit}
+#contenu .rec-track b {display:block;position:absolute;top:-4px;height:18px;width:2px;background:var(--ink);box-shadow:0 0 0 1px var(--paper-raised)}
+#contenu .rec-bars button[aria-pressed=true],#contenu .rec-analysis :is(button,a):is(:hover,:focus-visible) {
+  background:var(--accent-lavis);color:var(--accent-deep);border-color:var(--accent)
+}
+html body #contenu .rec-profile .browse-community {
+  display:flex;justify-content:space-between;justify-self:start;max-width:100%;
+  padding:.56rem .9rem;background:var(--accent-lavis);color:var(--accent-deep);border:1px solid var(--rule-strong);
+  font-size:var(--compact-size);font-weight:600;border-radius:.75rem;text-align:start;
+}
+#contenu .rec-profile h3 {font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.16;scroll-margin-block-start:9.5rem}
+#contenu .rec-members {display:flex;flex-wrap:wrap;gap:.48rem}
+#contenu .rec-members a {display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .75rem;
+  min-height:44px;border:1px solid var(--rule);border-radius:.75rem;font-size:var(--compact-size);
+  line-height:1.3;color:var(--accent-deep);font-weight:600;text-decoration:none;max-width:100%}
+#contenu .rec-members a span {min-width:0;overflow-wrap:anywhere}
+[dir=rtl] #contenu :is(.rec-members a,.rec-bars button) svg {transform:scaleX(-1)}
+@media screen and (max-width:360px){
+  #contenu .rec-bars button {padding-inline:.32rem;grid-template-columns:4.4em minmax(0,1fr) 3.32em auto;font-size:.88rem}
+}
