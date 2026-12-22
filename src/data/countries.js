@@ -21,6 +21,21 @@ import { unhcrByCountry } from '../unhcrData.js';
 // pas vivre seule — et le defaut ne se voit qu a l execution, pas au build.
 
 
+// Keep country names searchable in all three interface languages.
+// The URL slugs remain stable when the reader switches to Arabic.
+const arabicNames={
+  dz:'الجزائر',eg:'مصر',ly:'ليبيا',ma:'المغرب',tn:'تونس',mr:'موريتانيا',
+  bj:'بنين',bf:'بوركينا فاسو',cv:'الرأس الأخضر',ci:'كوت ديفوار',gm:'غامبيا',
+  gh:'غانا',gn:'غينيا',gw:'غينيا بيساو',lr:'ليبيريا',ml:'مالي',ne:'النيجر',
+  ng:'نيجيريا',sn:'السنغال',sl:'سيراليون',tg:'توغو',cm:'الكاميرون',cf:'جمهورية أفريقيا الوسطى',
+  td:'تشاد',cg:'جمهورية الكونغو',cd:'جمهورية الكونغو الديمقراطية',gq:'غينيا الاستوائية',
+  ga:'الغابون',st:'سان تومي وبرينسيب',bi:'بوروندي',rw:'رواندا',km:'جزر القمر',
+  dj:'جيبوتي',er:'إريتريا',et:'إثيوبيا',ke:'كينيا',mg:'مدغشقر',mu:'موريشيوس',
+  sc:'سيشل',so:'الصومال',ss:'جنوب السودان',sd:'السودان',tz:'تنزانيا',ug:'أوغندا',
+  ao:'أنغولا',mw:'ملاوي',mz:'موزمبيق',zm:'زامبيا',zw:'زيمبابوي',bw:'بوتسوانا',
+  sz:'إسواتيني',ls:'ليسوتو',na:'ناميبيا',za:'جنوب أفريقيا'
+};
+
 export const countryData = {
   "af_med": [
     { 
@@ -502,6 +517,7 @@ export const countryData = {
 // le Cabo Verde et la Sierra Leone, portent un zéro que le HCR publie vraiment.
 for (const region of Object.values(countryData)) {
   for (const pays of region) {
+    pays.name.ar=arabicNames[pays.iso2];
     const visa = visa2026[pays.iso2];
     pays.avoi = Number((visa.score * 100).toFixed(1));
     const releve = pays.iso2 ? unhcrByCountry[pays.iso2] : null;

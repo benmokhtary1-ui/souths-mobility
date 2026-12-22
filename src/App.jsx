@@ -49,7 +49,7 @@ import { unhcrByCountry, UNHCR_SOURCE } from './unhcrData';
 import { iiagRank, IIAG_SOURCE } from './iiagData';
 import { countryData } from './data/countries';
 import { visa2026, visaSource } from './data/visa2026.js';
-import { genericDesc } from './data/genericDesc';
+import {scopeCountries,regionSummary,countryMatches,regionLabels} from './data/atlasScope.js';
 import { glossaryData } from './data/glossary';
 import { libraryData } from './data/library';
 import { methodConventions } from './data/methodConventions';
@@ -128,7 +128,7 @@ const toNumber = (val) => {
 const GROUP_SEP = /[  ]/g;
 
 const formatNumber = (val, lang = 'fr') => {
-  if (val === undefined || val === null) return '0';
+  if (val === undefined || val === null || val === '') return '—';
   const strVal = String(val);
   if (strVal.includes('M') || strVal.includes('k')) return strVal;   // deja abrege
   const n = toNumber(strVal);
@@ -145,7 +145,7 @@ const formatNumber = (val, lang = 'fr') => {
 // l Atlas et dans les parts regionales de Donnees. Une fonction, et il ne
 // peut plus se reformer.
 const pourCent = (val, lang = 'fr') =>
-  `${formatNumber(val, lang)}${lang === 'en' ? '' : ' '}%`;
+  val == null || val === '' ? '—' : `${formatNumber(val, lang)}${lang === 'en' ? '' : ' '}%`;
 
 // Version JSX : identique, mais chaque separateur de groupe devient un element
 // qu’on peut espacer. C’est ce qui rend la coupure million / millier evidente.
@@ -2600,8 +2600,9 @@ const ReportButton = ({ lang, report, compact = false }) => {
     if (busy || empty) return;
     setState('busy');
     try {
+      const sourcePage=new URL(window.location.href);
       const { downloadReport } = await import('./pdf/reports.js');
-      downloadReport(report,lang);
+      downloadReport(report,lang,sourcePage);
       setState('done');
     } catch (error) {
       console.error('Report generation failed',error);
@@ -2638,13 +2639,12 @@ const PRINT_CITATION = {
 // Dossier PDF « profil pays » : document conçu pour l’impression, indépendant de
 // la mise en page écran. Dense, sur une page si possible, avec identité et référence.
 // ----------------------------------------------------------------------------
-const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
+const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl }) => {
   if (!display) return null;
   const iso = display.iso2;
   const openness = iso ? visaOpenToAllAfrica[iso] : null;
   const recs = iso ? (countryRecAffiliations[iso] || []) : [];
   const date = new Date().toLocaleDateString(tr({ fr: 'fr-FR', en: 'en-GB' }, lang), { day: '2-digit', month: 'long', year: 'numeric' });
-  const siteUrl = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
   const L = faireL(lang);
   // LE RAPPORT EXPORTÉ ÉCRIVAIT « 0.3% » QUAND L’ÉCRAN DIT « 0,3 % ».
   // Ce raccourci posait la valeur brute contre son suffixe : point décimal
@@ -2851,17 +2851,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg }) => {
   );
 };
 
-const PrintCitationFooter = ({ lang, sectionLabel, tab = null, detail = null }) => {
-  // L’adresse imprimee se deduit de la section, pas de la barre du navigateur.
-  // L’URL est ecrite par un effet, donc apres le rendu : la lire pendant le
-  // rendu donnait l’adresse de la section PRECEDENTE — la citation d’un
-  // document imprime renvoyait ailleurs que ce qu’il contient. Les effets d’un
-  // enfant s’executent avant ceux du parent : attendre ne reglait rien.
-  const seg = tab ? tr(ROUTES[tab], lang) : null;
-  const chemin = seg
-    ? `/${lang}/${seg}${detail ? `/${detail}` : ''}`
-    : (typeof window !== 'undefined' ? window.location.pathname : '');
-  const siteUrl = typeof window !== 'undefined' ? `${window.location.origin}${chemin}` : 'African Mobility Hub';
+const PrintCitationFooter = ({lang,sectionLabel,siteUrl}) => {
   const printDate = new Date().toLocaleDateString(tr({ fr: 'fr-FR', en: 'en-US' }, lang), { year: 'numeric', month: 'long', day: 'numeric' });
   return (
     <div className="hidden print:block mt-8 pt-4 border-t-2 border-slate-900 break-inside-avoid">
@@ -3615,40 +3605,6 @@ const t = {
 };
 
 // ----------------------------------------------------------------------------
-// LES AGRÉGATS DES SOUS-RÉGIONS
-// `evolution`, `history` et `distribution` sont des séries publiées (UNDESA / UA-OIT) et sont conservées telles quelles.
-// `stock`, `female`, `retention`, `remittances`, `aid` et `labour_participation` sont recalculés en direct
-// depuis countryData par computeRegionAggregate() : les valeurs ci-dessous ne servent que de filet de sécurité.
-// ----------------------------------------------------------------------------
-const aggregates = {
-  'africa_perspective': {
-    name: { fr: "Afrique (Continentale)", en: "Africa (Continental)" }, flagIcon: Globe, flagColor: "text-blue-700", stock: '28,5 M', female: '47.1', evolution: '1.9', retention: INTRA_AFRICAIN_UA.part, remittances: 6.5, aid: 3.2,
-    history: [{ year: 1990, value: '2.5' }, { year: 2000, value: '2.0' }, { year: 2010, value: '1.8' }, { year: 2024, value: '1.9' }],
-    distribution: [{ label: {fr: 'Intra-Africain', en: 'Intra-African'}, value: INTRA_AFRICAIN_UA.part, color: 'bg-blue-700' }, { label: {fr: 'Extra-Africain', en: 'Extra-African'}, value: INTRA_AFRICAIN_UA.partHorsContinent, color: 'bg-slate-700' }],
-    ...genericDesc
-  },
-  'af_med_perspective': {
-    name: { fr: "Afrique du Nord (Sous-région)", en: "Northern Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-teal-700", stock: '3,4 M', female: '43.7', evolution: '1.8', retention: 65, remittances: 3.9, aid: 1.3,
-    history: [{ year: 1990, value: '1.0' }, { year: 2024, value: '3.4' }], ...genericDesc
-  },
-  'af_west_perspective': {
-    name: { fr: "Afrique de l’Ouest (Sous-région)", en: "West Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-amber-700", stock: '7,6 M', female: '47.6', evolution: '2.1', retention: 84, remittances: 5.1, aid: 4.8,
-    history: [{ year: 1990, value: '3.5' }, { year: 2024, value: '7.6' }], ...genericDesc
-  },
-  'af_central_perspective': {
-    name: { fr: "Afrique centrale (Sous-région)", en: "Central Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-emerald-700", stock: '4,2 M', female: '48.9', evolution: '3.5', retention: 92, remittances: 1.5, aid: 5.9,
-    history: [{ year: 1990, value: '1.5' }, { year: 2024, value: '4.2' }], ...genericDesc
-  },
-  'af_east_perspective': {
-    name: { fr: "Afrique de l’Est (Sous-région)", en: "East Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-indigo-700", stock: '6,8 M', female: '49.1', evolution: '1.6', retention: 88, remittances: 2.8, aid: 5.1,
-    history: [{ year: 1990, value: '4.5' }, { year: 2024, value: '6.8' }], ...genericDesc
-  },
-  'af_south_perspective': {
-    name: { fr: "Afrique australe (Sous-région)", en: "Southern Africa (Sub-region)" }, flagIcon: MapIcon, flagColor: "text-rose-700", stock: '4,5 M', female: '44.8', evolution: '3.2', retention: 95, remittances: 1.9, aid: 2.3,
-    history: [{ year: 1990, value: '2.5' }, { year: 2024, value: '4.5' }], ...genericDesc
-  }
-};
-
 // Affiliation aux communautés économiques régionales (CER), pays par pays.
 // Sources : sites officiels de chaque CER (ECOWAS, ECCAS, EAC, IGAD, COMESA, SADC, CEN-SAD, UMA), consultés août 2026.
 // Ne reflète pas l’AES (Alliance des États du Sahel) : alliance politico-militaire hors des 8 CER reconnues par l’UA.
@@ -3690,27 +3646,6 @@ const countryRecNotes = {
 };
 
 // ----------------------------------------------------------------------------
-// Agrégation en direct depuis countryData (remplace les totaux saisis à la main)
-// ----------------------------------------------------------------------------
-const parseStockNumber = (v) => {
-  const n = parseFloat(String(v).replace(/\s/g, ''));
-  return isNaN(n) ? 0 : n;
-};
-
-const weightedAverage = (countries, getter) => {
-  let weightSum = 0, valSum = 0;
-  countries.forEach(c => {
-    const val = getter(c);
-    if (val === null || val === undefined) return;
-    const num = parseFloat(val);
-    if (isNaN(num)) return;
-    const w = parseStockNumber(c.stock);
-    valSum += num * w;
-    weightSum += w;
-  });
-  return weightSum > 0 ? valSum / weightSum : null;
-};
-
 // The four markers use the same 53 bilateral cases as the table and exports.
 const visaOpenToAllAfrica = Object.fromEntries(Object.entries(visa2026)
   .filter(([, row]) => row.free === 53)
@@ -4377,23 +4312,16 @@ const construireIndex = (lang) => {
   const L = (o) => (typeof o === 'string' ? o : (tr(o, lang) || o?.fr || ''));
   // Les mots-cles sont TOUJOURS bilingues, quelle que soit la langue affichee :
   // on tape volontiers « Tchad » en lisant l’anglais, ou l’inverse.
-  const D = (o) => (typeof o === 'string' ? o : `${o?.fr || ''} ${o?.en || ''}`);
+  const D = (o) => (typeof o === 'string' ? o : `${o?.fr || ''} ${o?.en || ''} ${o?.ar || ''}`);
 
-  // La region n’est pas un champ du pays : c’est la cle qui les regroupe.
-  const REGIONS = {
-    af_med:     { fr: 'Afrique du Nord', en: 'Northern Africa' },
-    af_west:    { fr: "Afrique de l’Ouest",      en: 'West Africa' },
-    af_south:   { fr: 'Afrique australe',        en: 'Southern Africa' },
-    af_east:    { fr: "Afrique de l’Est",        en: 'East Africa' },
-    af_central: { fr: 'Afrique centrale',        en: 'Central Africa' },
-  };
+  const REGIONS=regionLabels;
   Object.entries(countryData).forEach(([region, pays]) => pays.forEach(c => fiches.push({
     type: 'pays',
     titre: L(c.name),
-    contexte: [L(REGIONS[region]), c.stock ? `${formatNumber(c.stock, lang)} ${tr({ fr: 'migrants', en: 'migrants' }, lang)}` : null]
+    contexte: [L(REGIONS[region]), c.stock ? `${formatNumber(c.stock, lang)} ${tr({ fr: 'migrants', en: 'migrants', ar:'مهاجر' }, lang)}` : null]
       .filter(Boolean).join(' · '),
     aller: { tab: 'atlas', id: c.id },
-    mots: `${D(c.name)} ${c.name?.ar || ''} ${c.iso2 || ''} ${D(REGIONS[region])}`,
+    mots: `${D(c.name)} ${c.iso2 || ''} ${D(REGIONS[region])}`,
   })));
 
   (evidenceCheckData || []).forEach(e => fiches.push({
@@ -4425,10 +4353,10 @@ const construireIndex = (lang) => {
 };
 
 const TYPES = {
-  pays:        { fr: 'Pays',         en: 'Country' },
-  affirmation: { fr: 'Affirmation',  en: 'Claim' },
-  terme:       { fr: 'Définition',   en: 'Definition' },
-  source:      { fr: 'Source',       en: 'Source' },
+  pays:        {fr:'Pays',en:'Country',ar:'بلد'},
+  affirmation: {fr:'Affirmation',en:'Claim',ar:'ادعاء'},
+  terme:       {fr:'Définition',en:'Definition',ar:'تعريف'},
+  source:      {fr:'Source',en:'Source',ar:'مصدر'},
 };
 
 const RechercheGlobale = ({ lang, aller }) => {
@@ -4465,7 +4393,7 @@ const RechercheGlobale = ({ lang, aller }) => {
   useEffect(() => {
     const dehors = (e) => { if (!ref.current?.contains(e.target)) setOuvert(false); };
     const clavier = (e) => {
-      if (e.key === 'Escape') setOuvert(false);
+      if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) { setOuvert(false);ref.current.querySelector('.recherche-btn')?.focus(); }
       // Barre oblique : le raccourci de recherche le plus repandu.
       if (e.key === '/' && !document.querySelector('dialog[open],.reader[aria-modal=true]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
         e.preventDefault(); setOuvert(true); setTimeout(() => champRef.current?.focus(), 20);
@@ -4479,30 +4407,34 @@ const RechercheGlobale = ({ lang, aller }) => {
   return (
     <div className="recherche" ref={ref}>
       <button type="button" className="recherche-btn" aria-expanded={ouvert}
-              aria-label={L('Rechercher', 'Search')}
+              aria-label={L('Rechercher','Search',{ar:'بحث'})}
               onClick={() => { setOuvert(o => !o); setTimeout(() => champRef.current?.focus(), 20); }}>
         <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>{L('Rechercher', 'Search')}</span>
+        <span>{L('Rechercher','Search',{ar:'بحث'})}</span>
         <kbd className="recherche-kbd" aria-hidden="true">/</kbd>
       </button>
 
       {ouvert && (
         <div className="recherche-panneau">
+          <div className="search-bar">
           <input
             ref={champRef}
             type="search"
             value={q}
             onChange={(e) => { setQ(e.target.value); setFiltre(null); setLimit(20); }}
-            aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform')}
-            placeholder={L('Un pays, une affirmation, un mot, une source…', 'A country, a claim, a word, a source…')}
+            aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform',{ar:'البحث في المنصة'})}
+            placeholder={L('Un pays, une affirmation, un mot, une source…', 'A country, a claim, a word, a source…',{ar:'بلد، ادعاء، مصطلح، مصدر…'})}
             className="recherche-champ"
           />
+          <button type="button" aria-label={L('Fermer la recherche','Close search',{ar:'إغلاق البحث'})}
+            onClick={()=>{setOuvert(false);ref.current.querySelector('.recherche-btn')?.focus()}}><X size={18}/></button>
+          </div>
 
           {q.trim().length >= 2 && (
             <>
               <div className="recherche-filtres">
                 <button type="button" aria-pressed={!filtre} onClick={() => setFiltre(null)}>
-                  {L('Tout', 'All')} <span className="num">{resultats.length}</span>
+                  {L('Tout','All',{ar:'الكل'})} <span className="num">{resultats.length}</span>
                 </button>
                 {Object.entries(TYPES).filter(([k]) => parType[k]).map(([k, lib]) => (
                   <button key={k} type="button" aria-pressed={filtre === k} onClick={() => { setFiltre(k); setLimit(20); }}>
@@ -5065,12 +4997,15 @@ function AtlasRoutes({lang,go}){
 
 const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtlas, setVoletMobilites, setSousOngletGouvernance,
                     activeSubRegion, setActiveSubRegion, searchTerm, setSearchTerm,
-                    filteredCountries, display, exportCountriesCSV }) => {
+                    scope, display, exportCountriesCSV }) => {
   const L = faireL(lang);
   // La couche est pilotée depuis l'application : une carte d'accueil doit
   // pouvoir l'avoir déjà choisie quand l'Atlas s'ouvre.
   const [coucheCle, setCoucheCle] = [coucheAtlas, setCoucheAtlas];
   const [paysOuvert, setPaysOuvert] = useState(null);
+  useEffect(()=>{
+    if(paysOuvert && !scope.some(c=>c.id===paysOuvert))setPaysOuvert(null);
+  },[scope,paysOuvert]);
   const browseCountry = id => {
     setPaysOuvert(id);
     if (activeSubRegion!=='all' && countryRegionMap[id]!==activeSubRegion) setActiveSubRegion('all');
@@ -5081,23 +5016,22 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const indicateur = (routes ? atlasLayers[0] : couche).ind();
   const corridorRows=CORRIDORS.filter(c=>c.intra && c.poids).sort((a,b)=>b.poids-a.poids);
   const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
-  const atlasReport=routes?{id:'corridors',items:corridorRows}:community?{id:'recs',items:[community]}:{id:'atlas',layer:couche.cle,items:filteredCountries};
+  const atlasReport=routes?{id:'corridors',items:corridorRows}:community?{id:'recs',items:[community]}:{id:'atlas',layer:couche.cle,items:scope};
 
   const plain = couche.plain || indicateur.plain;
   const hint = couche.hint || indicateur.hint;
 
   // Changer de sous-region recadre la planche : on ne regarde plus le continent
   // en entier avec cinq pays eclaires, on regarde la region seule.
-  const regions = Object.keys(text.regions || {});
+  const regions = Object.keys(regionLabels);
   const cadre = activeSubRegion === 'all' ? null : activeSubRegion;
 
   // La recherche ne quitte pas la carte : elle designe un pays, la carte
   // l’ouvre. Une liste de resultats a cote du continent ferait un deuxieme
   // outil pour le meme geste.
-  const suggestions = useMemo(
-    () => (searchTerm.trim().length < 2 ? [] : filteredCountries.slice(0, 6)),
-    [searchTerm, filteredCountries]
-  );
+  const suggestions = useMemo(()=> searchTerm.trim().length<2 ? [] :
+    countryMatches(scope,searchTerm,lang).slice(0,6),[scope,searchTerm,lang]);
+  const pickCountry=c=>{browseCountry(c.id);setSearchTerm('')};
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -5111,7 +5045,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           <label className="atlas-scope">
             <span>{L('Région','Region',{ar:'المنطقة'})}</span>
             <select value={activeSubRegion} onChange={e=>{setActiveSubRegion(e.target.value);setPaysOuvert(null);setSearchTerm('')}}>
-              {['all',...regions].map(r=><option key={r} value={r}>{r==='all'?tr(text.all_regions,lang):tr(text.regions[r],lang)}</option>)}
+              {['all',...regions].map(r=><option key={r} value={r}>{r==='all'?L('Toute l’Afrique','All Africa',{ar:'أفريقيا كلها'}):tr(regionLabels[r],lang)}</option>)}
             </select>
           </label>
 
@@ -5124,11 +5058,19 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            onKeyDown={e=>{
+              if(e.nativeEvent.isComposing)return;
+              if(e.key==='Escape')setSearchTerm('');
+              if(e.key==='Enter' && suggestions.length===1)pickCountry(suggestions[0]);
+            }}
             aria-label={L('Chercher un pays sur la carte', 'Search for a country on the map', { ar: 'ابحث عن بلد على الخريطة' })}
             placeholder={L('Chercher un pays…', 'Search a country…', { ar: '…ابحث عن بلد' })}
             className="w-full text-[13px] ps-9 pe-3 py-2 border"
             style={{ backgroundColor: 'var(--paper-raised)', borderColor: 'var(--rule)', borderRadius: 999 }}
           />
+          {searchTerm.trim().length>=2 && !suggestions.length && <p className="atlas-no-match" role="status">
+            {L('Aucun pays trouvé dans cette zone.','No country found in this area.',{ar:'لا يوجد بلد مطابق في هذه المنطقة.'})}
+          </p>}
           {suggestions.length > 0 && (
             <ul className="absolute z-20 mt-1 w-full overflow-hidden border shadow-sm"
                 style={{ backgroundColor: 'var(--paper-raised)', borderColor: 'var(--rule)', borderRadius: 10 }}>
@@ -5136,7 +5078,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
                 <li key={c.id}>
                   <button
                     type="button"
-                    onClick={() => { browseCountry(String(c.id)); setSearchTerm(''); }}
+                    onClick={() => pickCountry(c)}
                     className="w-full text-start px-3 py-2 text-[13px] hover:bg-slate-50"
                   >
                     {tr(c.name, lang) || c.name?.fr}
@@ -5221,7 +5163,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       </>}
       <BarreSection lang={lang} report={atlasReport}>
         {routes ? <CsvButton label={L('Corridors documentés (CSV)','Documented corridors (CSV)')} onClick={()=>downloadCSV('corridors.csv',toCSV(corridorRows.map(c=>({origin_destination:tr(c.note,lang),stock:c.poids,source:'UN DESA / IOM'}))))}/> :
-        community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(filteredCountries.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',source:visaSource}))))}/> :
+        community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',source:visaSource}))))}/> :
         <CsvButton onClick={exportCountriesCSV} label={L('Données nationales (CSV)','Country data (CSV)',{ar:'بيانات البلدان (CSV)'})}/>}
       </BarreSection>
       {!routes && <>
@@ -5294,51 +5236,53 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{display.name}</h2>
           </div>
           <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
-            {filteredCountries.length}{' '}
-            {filteredCountries.length > 1 ? L('pays', 'countries', { ar: 'بلداً' }) : L('pays', 'country', { ar: 'بلد' })}
+            {display.countryCount}{' '}
+            {L('pays','countries',{ar:'بلدًا'})} · 2024
           </span>
         </div>
 
-        <dl className="grid grid-cols-2 md:grid-cols-3 border-t border-slate-100 divide-x divide-y md:divide-y-0 divide-slate-100">
+        <dl className="atlas-summary grid md:grid-cols-3 border-t border-slate-100">
           {[
-            { v: formatNumber(display.stock,lang), l: L('Migrants internationaux', 'People born elsewhere', { ar: 'أشخاص وُلدوا في مكان آخر' }) },
-            { v: formatNumber(display.countryCount,lang), l:L('Pays couverts','Countries covered',{ar:'البلدان المشمولة'}) },
-            { v: `${pourCent(display.female, lang)}`, l: L('Part de femmes', 'Share who are women', { ar: 'نسبة النساء' }) },
-            // La tuile ne paraît que si la valeur existe : elle est vérifiée pour
-            // le continent, et incalculable pour une sous-région. Une case en
-            // moins vaut mieux qu’un nombre fabriqué.
-            ...(display.retention != null ? [{ v: `${pourCent(display.retention, lang)}`, l: L('Restés sur le continent', 'Stayed on the continent', { ar: 'بقوا في القارة' }) }] : []),
-            { v: display.remittances == null ? '—' : pourCent(display.remittances,lang), l:L('Transferts reçus, médiane des pays (% du PIB)','Remittances, country median (% of GDP)',{ar:'وسيط التحويلات الواردة كنسبة من الناتج المحلي'}) + " · 2024 · n=" + display.remittanceCoverage },
-
+            {v:formatNumber(display.stock,lang),l:L('Migrants internationaux résidents','Resident international migrants',{ar:'المهاجرون الدوليون المقيمون'})},
+            {v:pourCent(display.female,lang),l:L('Part des femmes parmi ces résidents','Women among these migrants',{ar:'نسبة النساء بين هؤلاء المهاجرين'})},
+            {v:pourCent(display.remittances,lang),l:L('Transferts reçus, médiane en % du PIB','Remittances received, median % of GDP',{ar:'وسيط التحويلات الواردة كنسبة من الناتج المحلي الإجمالي'})},
           ].map((k, i) => (
             <div key={i} className="tuile-agregat">
-              <dd className="text-2xl md:text-3xl font-serif font-bold text-slate-900 tabular-nums leading-none">{k.v}</dd>
-              <dt className="block mt-2 text-[11px] leading-snug" style={{ color: 'var(--label)' }}>{k.l}</dt>
+              <dt>{k.l}</dt>
+              <dd className="font-serif font-bold tabular-nums">{k.v}</dd>
             </div>
           ))}
         </dl>
 
         {display.distribution && (
           <div className="px-6 md:px-8 py-4 border-t border-slate-100">
-            <div className="flex justify-between text-[11px] font-bold mb-2">
+            <p className="mb-2">{L('Où vivent les migrants internationaux originaires des 54 pays ?', 'Where do international migrants from the 54 countries live?',{ar:'أين يقيم المهاجرون الدوليون من البلدان الـ54؟'})}</p>
+            <div className="flex flex-wrap justify-between gap-2 text-[11px] font-bold mb-2">
               <span style={{ color: 'var(--accent-deep)' }}>
-                {tr(display.distribution[0].label, lang)} ({formatNumber(display.distribution[0].value, lang)} %)
+                {tr(display.distribution[0].label, lang)} ({pourCent(display.distribution[0].value,lang)})
               </span>
               <span style={{ color: 'var(--label)' }}>
-                {tr(display.distribution[1].label, lang)} ({formatNumber(display.distribution[1].value, lang)} %)
+                {tr(display.distribution[1].label, lang)} ({pourCent(display.distribution[1].value,lang)})
               </span>
             </div>
             <div className="h-2.5 w-full flex overflow-hidden" style={{ backgroundColor: 'var(--rule)', borderRadius: 999 }}>
-              <div style={{ width: `${pourCent(display.distribution[0].value, lang)}`, backgroundColor: 'var(--accent)' }} />
-              <div style={{ width: `${pourCent(display.distribution[1].value, lang)}`, backgroundColor: 'var(--rule-strong)' }} />
+              <div style={{ width: display.distribution[0].value+'%', backgroundColor: 'var(--accent)' }} />
+              <div style={{ width: display.distribution[1].value+'%', backgroundColor: 'var(--rule-strong)' }} />
             </div>
           </div>
         )}
 
         <div className="px-6 md:px-8 py-4 border-t border-slate-100" style={{ backgroundColor: 'var(--paper-sunk)' }}>
           <Prose className="text-[12px] leading-relaxed" style={{ color: 'var(--ink-soft)' }} lang={lang}>
-            {text.comparative_view_desc}
+            {text.comparative_view_desc}{' '}
+            {L(`Seules les fiches dont le dernier relevé date de 2024 entrent dans la médiane (${display.remittanceCoverage} pays sur ${display.countryCount}).`,
+              `Only profiles whose latest observation is from 2024 enter the median (${display.remittanceCoverage} of ${display.countryCount} countries).`,
+              {ar:`يشمل وسيط عام 2024 بيانات ${display.remittanceCoverage} من أصل ${display.countryCount} بلدًا.`})}
           </Prose>
+          <Sources lang={lang} items={[
+            {label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url},
+            {label:L('Banque mondiale · Transferts personnels reçus','World Bank · Personal remittances received',{ar:'البنك الدولي · التحويلات الشخصية الواردة'}),url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}
+          ]}/>
         </div>
       </section></>}
 
@@ -5607,37 +5551,6 @@ const seriesContinentales = (() => {
     labour:       tous.map(c => c.labour_participation),
   };
 })();
-
-const computeRegionAggregate = (countries) => {
-  const totalStock = countries.reduce((sum, c) => sum + parseStockNumber(c.stock), 0);
-  const female = weightedAverage(countries, c => c.female);
-  // PAS DE RÉTENTION PONDÉRÉE. Le poids disponible est `stock`, le nombre de
-  // migrants PRÉSENTS dans le pays ; la rétention est un rapport sur les
-  // PARTANTS. Pondérer l’un par l’autre est une erreur de catégorie, et la
-  // base ne porte pas les stocks d’émigrés qui permettraient de faire
-  // autrement. La grandeur n’est donc pas calculable ici : on ne la calcule
-  // pas. Le continent, lui, a sa valeur vérifiée dans `INTRA_AFRICAIN_UA`.
-  const retention = null;
-  const shares = countries.filter(c=>c.remittances_year===2024).map(c=>toNumber(c.remittances)).filter(Number.isFinite).sort((a,b)=>a-b);
-  const remittances = shares.length ? (shares[Math.floor((shares.length-1)/2)] + shares[Math.floor(shares.length/2)])/2 : null;
-  const history = [1990,2024].map(year => {
-    const counts = countries.map(c=>toNumber(c.history?.find(d=>d.year===year)?.value));
-    return {year, value:counts.every(Number.isFinite) ? counts.reduce((a,b)=>a+b,0) : null};
-  }).filter(d=>d.value!=null);
-
-  const remittancesYearLabel = "2024";
-
-  return {
-    stock: totalStock,
-    female: female !== null ? female.toFixed(1) : null,
-    retention: retention !== null ? Math.round(retention) : null,
-    remittances: remittances !== null ? Math.round(remittances * 100) / 100 : null,
-    remittancesYearLabel,
-    history, remittanceCoverage:shares.length,
-
-    countryCount: countries.length
-  };
-};
 
 const indicatorThemes = [
   {
@@ -8694,14 +8607,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
             <div className="space-y-6">
               {/* Textes Fondateurs */}
               <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-                <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
+                <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <FileText className="w-5 h-5 me-2 text-emerald-700" />
                  {tr({"fr": "Six textes sur l’intégration, la circulation et la protection", "en": "Six instruments on integration, movement and protection"},lang)}
                 </h3>
                 <div className="space-y-4">
                   {auFrameworks.map((fw, idx) => (
                     <div key={idx} className="bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col md:flex-row gap-6">
-                      <div className="md:w-1/3 shrink-0">
+                      <div className="treaty-overview md:w-1/3 shrink-0">
                         <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded border border-emerald-200 uppercase tracking-widest inline-block mb-2">
                           {tr(fw.tag, lang)}
                         </span>
@@ -8722,7 +8635,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                                   {inForce ? tr({fr:'En vigueur depuis le ',en:'In force since '},lang)+stat.effectiveDate : tr({fr:'Seuil de 15 dépôts non atteint',en:'15-deposit threshold not reached'},lang)}
                                 </span>
                               </div>
-                              <div className="flex gap-1">
+                              <div className="treaty-count flex gap-1" aria-hidden="true">
                                 {Array.from({ length: stat.total }).map((_, i) => (
                                   <span key={i} className={`h-2 flex-1 rounded-sm ${i < stat.value ? barColor : 'bg-slate-200'}`}></span>
                                 ))}
@@ -8750,7 +8663,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
 
               {/* Organe de pilotage politique & forum consultatif */}
               <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-                <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
+                <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
                  {tr({"fr": "Quels organes suivent les politiques migratoires ?", "en": "Which bodies monitor migration policy?"},lang)}
                 </h3>
@@ -8844,7 +8757,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
                   JLMP et les partenariats de competences sont les deux cartes
                   d'un meme temps de l'argument. Sans ce titre elles tombaient
                   sous « Qui decide », qui ne parle pas d'elles. */}
-              <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
+              <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                 <Briefcase className="w-5 h-5 me-2 text-blue-700" />
                  {tr({"fr": "Coopération sur le travail et les compétences", "en": "Cooperation on labour and skills"},lang)}
               </h3>
@@ -10469,12 +10382,11 @@ const DispersionMillesimes = ({ lang }) => {
   return (
     <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
       <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-        {L(`Une seule colonne, ${d.rangs.length} millésimes`,
-           `One column, ${d.rangs.length} vintages`)}
+        {L('Transferts reçus par pays et année de référence','Remittances by country and reference year')}
       </h2>
       <Prose className="text-sm text-slate-500 leading-relaxed max-w-3xl mb-8" lang={lang}>{L(
-        `La convention ci-dessus annonce que les séries ne sont pas alignées sur une même année. Voici de combien. La colonne des transferts de fonds, celle qu’on cite le plus volontiers sans sa date, agrège ${d.rangs.length} années de référence réparties sur ${d.recent - d.ancien} ans, et ${d.sans} États n’y déclarent aucune valeur. L’année ${d.domine[0]} couvre ${d.domine[1]} des ${d.total} États : c’est la valeur dominante, ce n’est pas la seule.`,
-        `The convention above states that the series are not aligned on a single year. Here is by how much. The remittances column — the one most readily quoted without its date — aggregates ${d.rangs.length} reference years spread over ${d.recent - d.ancien} years, and ${d.sans} states declare no value at all. The year ${d.domine[0]} covers ${d.domine[1]} of the ${d.total} states: it is the dominant value, not the only one.`
+        `Les fiches indiquent la dernière valeur disponible pour chaque pays. Elle date de ${d.ancien} à ${d.recent} selon le pays. L’année la plus fréquente est ${d.domine[0]} (${d.domine[1]} pays sur ${d.total}). Pour ${d.sans} pays, la base ne contient aucune valeur. Une case vide ne signifie donc pas que les ménages n’ont rien reçu.`,
+        `Country profiles show the most recent value available for each country. These figures range from ${d.ancien} to ${d.recent}. The most common year is ${d.domine[0]} (${d.domine[1]} of ${d.total} countries). The database has no figure for ${d.sans} countries. A blank cell tells us nothing about whether households received money.`
       )}</Prose>
 
       <div className="flex items-baseline justify-between gap-4 mb-3">
@@ -10484,7 +10396,7 @@ const DispersionMillesimes = ({ lang }) => {
 
       <div className="space-y-2.5">
         {lignes.map((r, idx) => (
-          <div key={r.cle} className="flex items-center gap-3">
+          <div key={r.cle} className="vintage-row flex items-center gap-3">
             <span className="text-[13px] font-semibold w-40 shrink-0 leading-snug tabular-nums"
                   style={{ color: r.manque ? 'var(--bad)' : 'var(--ink)' }}>{r.nom}</span>
             <div className="flex-1 h-4 overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -10504,10 +10416,9 @@ const DispersionMillesimes = ({ lang }) => {
         ))}
       </div>
 
-        <Sources lang={lang} items={[L(
-        `Calculé au rendu depuis la base de la plateforme : le champ « année des transferts » des ${d.total} États. Aucune interpolation n’est pratiquée pour aligner ces millésimes — c’est la convention, et c’est aussi la limite.`,
-        `Computed at render from the platform database: the “remittance year” field across the ${d.total} states. No interpolation is applied to align these vintages — that is the convention, and it is also the limit.`
-        )]}/>
+      <Sources lang={lang} items={[{label:L('Banque mondiale · Transferts personnels reçus (% du PIB)','World Bank · Personal remittances received (% of GDP)'),
+        url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}]}
+        note={L('Répartition calculée à partir des années indiquées dans les fiches pays, sans interpolation.','Distribution calculated from the years in the country profiles, without interpolation.')}/>
     </Reveal>
   );
 };
@@ -11177,7 +11088,7 @@ const lireURL = () => {
   if (seg) {
     const trouve = Object.entries(ROUTES).find(([, s]) => s.fr === seg || s.en === seg);
     if (trouve) tab = trouve[0];
-    else if (ROUTES_ANCIENNES[seg]) tab = ROUTES_ANCIENNES[seg];
+    else if (Object.hasOwn(ROUTES_ANCIENNES,seg)) tab = ROUTES_ANCIENNES[seg];
   }
   // Les reglages de vue vivent en parametres : une adresse sans parametre
   // reste exactement celle d avant, et un lien deja partage continue de
@@ -11185,13 +11096,14 @@ const lireURL = () => {
   const q = new URLSearchParams(window.location.search);
   return {
     lang, tab:tab==='data' && (bouts[2]==='sources'||(!bouts[2] && location.hash==='#data'))?'sources':tab,
-    detail: tab==='data' ? null : bouts[2] ? decodeRoute(bouts[2]) : null,
+    detail: tab==='data' ? null : bouts[2] ? decodeRoute(bouts[2]) :
+      ['methodologie','methodology'].includes(seg)?'methode':null,
     couche: atlasLayers.some(l=>l.cle===q.get('couche')) ? q.get('couche') : null,
     region: Object.hasOwn(countryData,q.get('region')) ? q.get('region') : null,
   };
 };
 
-const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => {
+const viewPath = ({ lang, tab, detail, couche, region }) => {
   const seg = tr(ROUTES[tab], lang) || tr(ROUTES.atlas, lang);
   const chemin = `/${lang}/${seg}${detail ? `/${detail}` : ''}`;
   // On ne note que ce qui s ecarte du defaut : ecrire « couche=accueil » sur
@@ -11199,18 +11111,31 @@ const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => 
   const q = new URLSearchParams();
   if (couche && couche !== 'accueil') q.set('couche', couche);
   if (region && region !== 'all') q.set('region', region);
+  return chemin + (q.toString() ? '?'+q : '');
+};
+
+const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => {
+  const url=new URL(viewPath({lang,tab,detail,couche,region}),window.location.origin);
+  const q=url.searchParams;
   if (tab==='data') {
     const incoming=new URLSearchParams(window.location.search);
     for(const key of ['comparaison','zone','pays']) if(incoming.has(key))q.set(key,incoming.get(key));
   }
-  const suite = q.toString() ? `?${q}` : '';
-  const cible = chemin + suite + (tab==="sources" && location.hash==="#data" ? "#data" : tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
-  if (chemin===location.pathname && suite===location.search) return;
+  const cible = url.pathname + url.search + (tab==="sources" && location.hash==="#data" ? "#data" : tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
+  if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);
 };
 
+const paysParSlug = s => s && Object.values(countryById).find(x =>
+  slugPays(x.name.fr)===s || slugPays(x.name.en)===s);
+
 export default function App() {
-  const depart = useRef(lireURL()).current;
+  const [depart] = useState(()=>{
+    const page=lireURL();
+    const country=page.tab==='atlas'?paysParSlug(page.detail):null;
+    const region=page.tab==='atlas' && page.couche!=='corridors' && (!country || countryRegionMap[country.id]===page.region)?page.region:null;
+    return {...page,country,region,view:voletDuSegment(page.tab,page.detail)};
+  });
   const [lang, setLang] = useState(depart.lang);
   const [activeTab, setActiveTab] = useState(depart.tab);
   const [lookup,setLookup]=useState(null);
@@ -11221,10 +11146,10 @@ export default function App() {
   useAncresDeCitation(lang, activeTab);
   
   const [activeSubRegion, setActiveSubRegion] = useState(depart.region || 'all');
-  const [activeSubTab, setActiveSubTab] = useState('perspective');
+  const [activeSubTab, setActiveSubTab] = useState(depart.country?.id || 'perspective');
   const [searchTerm, setSearchTerm] = useState('');
   
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(!!depart.country);
 
   // LA FICHE PAYS SE LIT D UN SEUL TENANT.
   // `modalView` designait l onglet visible, c est-a-dire les trois quarts du
@@ -11298,12 +11223,12 @@ export default function App() {
 
   const [expandedIndicator, setExpandedIndicator] = useState(null);
   // La Gouvernance ouvre sur l’Union africaine, pas sur l’Agenda 2030.
-  const [activeSdgzTab, setActiveSdgzTab] = useState('au');
+  const [activeSdgzTab, setActiveSdgzTab] = useState(depart.tab==='governance' && depart.view || 'au');
   // Le volet d'ouverture est la signature, pas la bibliothèque : on arrive par
   // « qui fait cela », on descend vers l'appareil.
-  const [activeResourceTab, setActiveResourceTab] = useState('about');
+  const [activeResourceTab, setActiveResourceTab] = useState(depart.tab==='about' && depart.view || 'about');
   // Le volet ouvert dans la section Mobilites : contraintes ou travail.
-  const [voletMobilites, setVoletMobilites] = useState('contraintes');
+  const [voletMobilites, setVoletMobilites] = useState(depart.tab==='mobilites' && depart.view || 'contraintes');
 
 
   // La fiche pays laissait le site défiler derrière elle : en la refermant, on
@@ -11335,7 +11260,7 @@ export default function App() {
   // sans rendu supplementaire. La ou elle manque, la bascule reste immediate.
   // La couche affichée par l'Atlas. Elle vit ici, et non dans l'Atlas, pour
   // qu'une question posée sur l'accueil puisse l'avoir déjà réglée.
-  const [coucheAtlas, setCoucheAtlas] = useState(depart.couche || 'accueil');
+  const [coucheAtlas, setCoucheAtlas] = useState(depart.tab==='atlas' && depart.couche || 'accueil');
 
   const allerVers = useCallback((tab) => {
     const appliquer = () => { if(tab!=='atlas')setShowModal(false); setActiveTab(tab); };
@@ -11379,7 +11304,7 @@ export default function App() {
   const paysSlug = useMemo(() => {
     if (activeTab !== 'atlas' || !showModal || activeSubTab === 'perspective') return null;
     const c = Object.values(countryData).flat().find(x => x.id === activeSubTab);
-    return c ? slugPays(tr(c.name, lang) || c.name?.fr || c.name) : null;
+    return c ? slugPays(lang==='en'?c.name.en:c.name.fr) : null;
   }, [activeTab, activeSubTab, showModal, lang]);
 
   // Le troisieme segment : un pays dans l’Atlas, un volet partout ailleurs.
@@ -11391,11 +11316,12 @@ export default function App() {
     return segmentDuVolet(activeTab, cle, lang);
   }, [activeTab, paysSlug, voletMobilites, activeSdgzTab, activeResourceTab, lang]);
 
-  const paysParSlug = (s) => Object.values(countryData).flat().find(x =>
-    slugPays(x.name?.fr || x.name) === s || slugPays(x.name?.en || x.name) === s);
-
+  const citationURL='https://souths-mobility.vercel.app'+viewPath({lang,tab:activeTab,detail:segmentDetail,
+    couche:activeTab==='atlas'?coucheAtlas:null,region:activeTab==='atlas'?activeSubRegion:null});
+  const initialURL=useRef(true);
   useEffect(() => {
-    ecrireURL({ lang, tab: activeTab, detail: segmentDetail, couche: activeTab==="atlas"?coucheAtlas:null, region: activeTab==="atlas"?activeSubRegion:null });
+    ecrireURL({ lang, tab: activeTab, detail: segmentDetail, couche: activeTab==="atlas"?coucheAtlas:null, region: activeTab==="atlas"?activeSubRegion:null },initialURL.current);
+    initialURL.current=false;
   // Les reglages de vue font partie de l adresse : sans eux dans les
   // dependances, l effet ne se rejoue pas quand on change de couche ou de
   // region, et l URL reste sur l etat precedent.
@@ -11409,8 +11335,9 @@ export default function App() {
       setActiveTab(e.tab);
       if (e.tab === 'atlas') {
         setCoucheAtlas(e.couche || 'accueil');
-        setActiveSubRegion(e.region || 'all');
-        const c = e.detail ? paysParSlug(e.detail) : null;
+        const c = paysParSlug(e.detail);
+        setSearchTerm('');
+        setActiveSubRegion(e.couche==='corridors' || (c && countryRegionMap[c.id]!==e.region) ? 'all' : e.region || 'all');
         setActiveSubTab(c ? c.id : 'perspective');
         setShowModal(Boolean(c));
       } else {
@@ -11423,20 +11350,6 @@ export default function App() {
     };
     window.addEventListener('popstate', surRetour);
     return () => window.removeEventListener('popstate', surRetour);
-  }, []);
-
-  // Arrivee par lien profond : on retablit le pays demande.
-  useEffect(() => {
-    if (depart.tab === 'atlas' && depart.detail) {
-      const c = paysParSlug(depart.detail);
-      if (c) { setActiveSubTab(c.id); setShowModal(true); }
-    } else if (depart.detail) {
-      const cle = voletDuSegment(depart.tab, depart.detail);
-      if (depart.tab === 'mobilites' && cle) setVoletMobilites(cle);
-      if (depart.tab === 'governance' && cle) setActiveSdgzTab(cle);
-      if (depart.tab === 'about' && cle) setActiveResourceTab(cle);
-    }
-    ecrireURL({ lang: depart.lang, tab: depart.tab, detail: depart.detail, couche: depart.couche, region: depart.region }, true);
   }, []);
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [activeTab]);
@@ -11491,28 +11404,23 @@ export default function App() {
     const copy = catalogue(t, lang);
     const headers = Object.fromEntries(Object.entries(copy.headers).map(([name, entry]) =>
       [name, {...entry,...sectionIntro(name, lang)}]));
-    return {...copy, headers};
+    const regions=Object.fromEntries(Object.entries(regionLabels).map(([key,label])=>[key,tr(label,lang)]));
+    return {...copy,headers,regions};
   }, [lang]);
 
-  const currentCountries = useMemo(() => {
-    if (activeSubRegion === 'all') return Object.values(countryData).flat();
-    return countryData[activeSubRegion] || [];
-  }, [activeSubRegion]);
+  const currentCountries=scopeCountries(activeSubRegion);
+  const overview=useMemo(()=>{
+    const all=activeSubRegion==='all';
+    return {
+      ...regionSummary(currentCountries,all),
+      name:tr(all?{fr:'Afrique',en:'Africa',ar:'أفريقيا'}:regionLabels[activeSubRegion],lang),
+      isRegion:true,flagIcon:all?Globe:MapIcon,flagColor:'text-emerald-700'
+    };
+  },[activeSubRegion,currentCountries,lang]);
 
-  const filteredCountries = useMemo(() => {
-    return currentCountries.filter(c => {
-      const cName = tr(c.name, lang) || c.name?.fr || 'Unknown';
-      return sansAccents(cName).includes(sansAccents(searchTerm));
-    }).sort((a, b) => (tr(a.name, lang) || a.name.fr).localeCompare(tr(b.name, lang) || b.name.fr));
-  }, [currentCountries, searchTerm, lang]);
-
-  const regionAggregate = useMemo(() => computeRegionAggregate(currentCountries), [currentCountries]);
-
-  const display = useMemo(() => {
-    const country = showModal ? countryById[activeSubTab] : currentCountries.find(c => c.id === activeSubTab);
-    
-    if (country && activeSubTab !== 'perspective') {
-
+  const display=useMemo(()=>{
+    const country=showModal && countryById[activeSubTab];
+    if(country){
       return {
         // `id` est l identifiant M49, celui qui indexe aussi `africaCountryPaths` :
         // la fiche peut donc montrer la silhouette du pays dont elle parle.
@@ -11530,34 +11438,8 @@ export default function App() {
       };
     }
 
-    const fallbackKey = activeSubRegion === 'all' ? 'africa_perspective' : `${activeSubRegion}_perspective`;
-    const fallback = aggregates[fallbackKey] || aggregates['africa_perspective'];
-    const agg = regionAggregate;
-
-    return {
-      name: typeof fallback.name === 'object' ? (tr(fallback.name, lang) || fallback.name?.fr || 'Unknown') : String(fallback.name || 'Unknown'),
-      flag: null,
-      iso2: null,
-      flagIcon: fallback.flagIcon,
-      flagColor: fallback.flagColor,
-      stock:agg.stock,
-      female: agg.female ?? fallback.female,
-      evolution:null,
-      // Vérifiée pour l’Union entière, incalculable pour une sous-région — et
-      // surtout pas « 50 » par défaut, qui n’est pas une valeur mais un nombre
-      // inventé ayant l’air d’une mesure.
-      retention: activeSubRegion === 'all' ? INTRA_AFRICAIN_UA.part : null,
-      remittances: agg.remittances,
-      remittances_year: agg.remittancesYearLabel,
-      labour_participation:null, labour_participation_year:null, aid:null,
-      history:agg.history, remittanceCoverage:agg.remittanceCoverage, distribution:fallback.distribution || null,
-      idp_conflict:null,idp_disaster:null,refugees_hosted:null,avoi:null,normlex:null,au_treaties:null,
-
-      isRegion: true,
-      countryCount: agg.countryCount
-    };
-  }, [activeSubTab, activeSubRegion, lang, currentCountries, regionAggregate, showModal]);
-
+    return overview;
+  },[showModal,activeSubTab,overview,lang]);
 
   // Titre et description suivent l’adresse : c’est ce qui apparait dans un
   // resultat de recherche, un signet ou un partage. Le titre ne nommait le pays
@@ -11566,23 +11448,23 @@ export default function App() {
     // On n’utilise pas `navigation` ici : il est declare plus bas, et la liste
     // de dependances est evaluee au rendu — la reference leverait une erreur.
     const NOMS = {
-      atlas: { fr: 'Atlas', en: 'Atlas' },
-      home: { fr: 'Accueil', en: 'Home' },
-      evidence: { fr: 'Vérification des affirmations', en: 'Evidence Check' },
-      mobilites: { fr: 'Mobilités', en: 'Mobilities' },
-      governance: { fr: 'Gouvernance', en: 'Governance' },
-      data: { fr: 'Données & statistiques', en: 'Data & Statistics' },
-      sources: {fr:'Sources et méthodes',en:'Sources and methods'},
-      about: { fr: 'À propos', en: 'About' },
+      atlas: { fr: 'Atlas', en:'Atlas', ar:'الأطلس'},
+      home: { fr: 'Accueil', en:'Home', ar:'الرئيسية'},
+      evidence: { fr: 'Vérification des affirmations', en:'Evidence Check', ar:'التحقق من الادعاءات'},
+      mobilites: { fr: 'Mobilités', en:'Mobilities', ar:'التنقلات'},
+      governance: { fr: 'Gouvernance', en:'Governance', ar:'الحوكمة'},
+      data: { fr: 'Données & statistiques', en:'Data & Statistics', ar:'البيانات والإحصاءات'},
+      sources: {fr:'Sources et méthodes',en:'Sources and methods', ar:'المصادر والمنهجية'},
+      about: { fr: 'À propos', en:'About', ar:'عن المنصة'},
     };
     // Les quatre volets d « A propos » ont chacun leur adresse : le titre doit
     // dire lequel elle ouvre, sans quoi un lien vers le glossaire s annonce
     // « A propos » dans l onglet, le favori et le partage.
     const VOLETS_APROPOS = {
-      about:       { fr: 'À propos',     en: 'About' },
-      library:     { fr: 'Bibliothèque', en: 'Library' },
-      glossary:    { fr: 'Glossaire',    en: 'Glossary' },
-      methodology: { fr: 'Méthodologie', en: 'Methodology' },
+      about:       { fr: 'À propos',     en:'About', ar:'عن المنصة'},
+      library:     { fr: 'Bibliothèque', en:'Library', ar:'المكتبة'},
+      glossary:    { fr: 'Glossaire',    en:'Glossary', ar:'المصطلحات'},
+      methodology: { fr: 'Méthodologie', en:'Methodology', ar:'المنهجية'},
     };
     const nomSection = activeTab === 'about'
       ? tr(VOLETS_APROPOS[activeResourceTab] || NOMS.about, lang)
@@ -11636,8 +11518,8 @@ export default function App() {
 
   // --- Exports CSV de tous les jeux de données affichés ---------------------
   const exportCountriesCSV = () => {
-    const rows = Object.entries(countryData).flatMap(([region, list]) => list.map(c => ({
-      id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region: region,
+    const rows = currentCountries.map(c => ({
+      id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, country_ar:c.name.ar, au_region:countryRegionMap[c.id],
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
       ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:c.remittances_year===2024?c.remittances:null,
@@ -11647,9 +11529,9 @@ export default function App() {
       recs: (countryRecAffiliations[c.iso2] || []).join(' | '),
       visa_open_to_all_africa: visaOpenToAllAfrica[c.iso2]?.tier || '',
       ilo_conventions_total: c.normlex?.total,
-      au_treaties_ratified: c.au_treaties ? Object.entries(c.au_treaties).filter(([, v]) => v).map(([k]) => k).join(' | ') : '',
-    })));
-    downloadCSV('african_mobility_country_indicators.csv', toCSV(rows));
+      au_treaties_deposited: c.au_treaties ? Object.entries(c.au_treaties).filter(([, v]) => v).map(([k]) => k).join(' | ') : '',
+    }));
+    downloadCSV('african_mobility_country_indicators_'+activeSubRegion+'.csv', toCSV(rows));
   };
 
   const exportEvidenceCSV = () => {
@@ -11869,7 +11751,7 @@ export default function App() {
                   const {tab,id,view}=r.aller;
                   setActiveTab(tab);
                   if(tab==='atlas') {
-                    setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setShowModal(true);
+                    setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); if(coucheAtlas==='corridors')setCoucheAtlas('accueil'); setShowModal(true);
                   } else {
                     if(view) setActiveResourceTab(view);
                     setLookup({id,view,tab,serial:++lookupNumber.current});
@@ -11884,7 +11766,9 @@ export default function App() {
 
         <SectionNav items={navigation} page={activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={allerVers} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
-            section={tr(navigation.find(row=>row.id===activeTab)?.label || navigation.find(row=>row.id==='data').label,lang)}
+            section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check',ar:'التحقق'},lang):
+              activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods',ar:'المصادر والمنهجية'},lang):
+              tr(navigation.find(row=>row.id===activeTab)?.label,lang)}
             lang={lang} />}
         </SectionNav>
         <ScrollProgress />
@@ -11928,7 +11812,7 @@ export default function App() {
             setSousOngletGouvernance={setActiveSdgzTab}
             activeSubRegion={activeSubRegion} setActiveSubRegion={setActiveSubRegion}
             searchTerm={searchTerm} setSearchTerm={setSearchTerm}
-            filteredCountries={filteredCountries} display={display}
+            scope={currentCountries} display={overview}
             exportCountriesCSV={exportCountriesCSV}
           />
         )}
@@ -11978,7 +11862,7 @@ export default function App() {
             section en a un : sans cela, un tirage des « Corridors » se citait
             « Mobilités », et l’on ne retrouvait pas ce qu’on avait imprimé. */}
         <PrintCitationFooter
-          lang={lang} tab={activeTab} detail={paysSlug}
+          lang={lang} siteUrl={citationURL}
           sectionLabel={(() => {
             const section = activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods'},lang):tr(navigation.find(i => i.id === activeTab)?.label, lang);
             if (activeTab==='governance') return governanceTitle(activeSdgzTab,lang);
@@ -11992,7 +11876,7 @@ export default function App() {
       </main>
 
       {/* Dossier PDF dédié : seul élément imprimé quand la fiche pays est ouverte. */}
-      {showModal && <PdfCountryDossier display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} />}
+      {showModal && <PdfCountryDossier siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} />}
 
       {showModal && (
         <div

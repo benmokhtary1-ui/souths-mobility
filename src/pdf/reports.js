@@ -124,7 +124,7 @@ export function buildReport(input,language) {
       stock:l('Nombre de migrants internationaux résidant dans le pays à mi-année, toutes origines confondues.','International migrants residing in the country at mid-year, across all origins.'),
       evolution:l('Part des migrants internationaux dans la population du pays de résidence à mi-année.','International migrants as a share of the resident population at mid-year.'),
       female:l('Part des femmes parmi les migrants internationaux résidant dans chaque pays.','Women as a share of the international migrant population living in each country.'),
-      remittances:l('Transferts personnels reçus en proportion du PIB en 2024. Les fiches pays conservent le dernier millésime disponible.','Personal remittances received as a share of GDP in 2024. Country profiles retain the latest available year.'),
+      remittances:l('Transferts reçus en part du PIB. Seuls les pays dont la fiche indique 2024 comme dernier millésime sont comparés.','Personal remittances as a share of GDP. Only profiles with 2024 as their latest year are compared.'),
       idp_disaster:l('Personnes encore déplacées dans leur pays à la suite de catastrophes, y compris celles d’origine géophysique.','People still displaced within their own country by disasters, including geophysical hazards.'),
       idp_conflict:l('Personnes encore déplacées dans leur pays du fait de conflits et de violences à la fin de 2025.','People still displaced within their country by conflict and violence at the end of 2025.'),
       refugees_hosted:l('Nombre de réfugiés par pays d’accueil, selon le HCR. Les demandes d’asile en cours sont comptées séparément.','Refugees by host country as reported by UNHCR. Pending asylum claims are counted separately.'),
@@ -274,9 +274,23 @@ export function buildReport(input,language) {
   return doc;
 }
 
-export function downloadReport(input,language){
+// The report cites the view at click time. Preserve only Atlas dimensions,
+// never a search string, tracking parameters or an arbitrary external host.
+export function reportURL(page){
+  const target=new URL(site);
+  target.pathname=page.pathname;
+  if(/^\/(fr|en|ar)\/atlas(?:\/|$)/.test(page.pathname)){
+    const layer=page.searchParams.get('couche');
+    const region=page.searchParams.get('region');
+    if(layer && /^[a-z0-9-]{1,32}$/.test(layer))target.searchParams.set('couche',layer);
+    if(layer!=='corridors' && Object.hasOwn(countryData,region))target.searchParams.set('region',region);
+  }
+  return target.href;
+}
+
+export function downloadReport(input,language,page=new URL(window.location.href)){
   const doc=buildReport(input,language);
-  doc.url=site+window.location.pathname.replace(/^\/+/, '');
+  doc.url=reportURL(page);
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
