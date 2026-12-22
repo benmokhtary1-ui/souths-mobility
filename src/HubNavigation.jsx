@@ -67,7 +67,7 @@ export function ReadingIndex({ lang, section }) {
         dirty = false;
         nodes = [...root.querySelectorAll('h2,h3')].filter(el =>
           el.getClientRects().length && !el.closest('button,summary,[aria-hidden="true"],.sr-only,[role="dialog"],.feuillet,details:not([open])') &&
-          (el.tagName==='H2' || el.querySelector('[data-hors-ancre]') || el.matches('.surtitre')));
+          (el.tagName==='H2' || el.querySelector('[data-hors-ancre]') || el.matches('.surtitre,[data-chapter]')));
         const rows=nodes.map(el=>{
           const copy=el.cloneNode(true);
           copy.querySelectorAll('button,[data-hors-ancre],.sr-only,[aria-hidden=true]').forEach(n=>n.remove());
@@ -108,7 +108,7 @@ export function ReadingIndex({ lang, section }) {
   };
   const title=L('Sommaire','Contents',{ar:'الفهرس'});
   const actions=[{icon:ChevronsUp,label:L('Haut de page','Back to top',{ar:'أعلى الصفحة'}),run:()=>jump(document.getElementById('contenu'))}];
-  const group=document.getElementById('section-exports');
+  const group=typeof document!=='undefined' && document.getElementById('section-exports');
   if(group)actions.push({icon:Download,label:L('Téléchargements','Downloads',{ar:'التنزيلات'}),
     run:()=>jump(group.querySelector('button.barre-section-pdf:enabled,button:enabled') || group)});
   const menu=kind=><MenuSheet kind={kind} lang={lang} title={title} subtitle={section}
