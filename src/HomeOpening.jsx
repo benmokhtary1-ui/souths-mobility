@@ -58,8 +58,8 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const L=faireL(lang);
   const note=openingNote(lang);
   const links=[
-    [L('Consulter les recensements','Explore censuses',{ar:'استكشف التعدادات'}),()=>go('data')],
-    [L('Explorer les mobilités','Explore mobility',{ar:'استكشف التنقلات'}),()=>go('mobilites')],
+    [L('Consulter les recensements','Explore censuses',{ar:'استكشف التعدادات'}),()=>go('sources')],
+    [L('Explorer les corridors','Explore migration corridors',{ar:'استكشف ممرات الهجرة'}),()=>go('mobilites')],
     [L('Comparer les perceptions','Compare perceptions',{ar:'قارن التصورات'}),()=>atlas('frontieres')],
     [L('Méthode et grille de collecte','Methods and data collection template',{ar:'المنهج وشبكة جمع البيانات'}),method]
   ];

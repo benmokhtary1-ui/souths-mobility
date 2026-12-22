@@ -2594,6 +2594,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
   }, [done]);
   const empty = report.items?.length === 0;
   const label = compact ? (lang === 'ar' ? 'PDF · FR' : 'PDF') :
+    report.id==='comparison' ? tr({fr:'Télécharger la comparaison PDF',en:'Download comparison PDF',ar:'تنزيل المقارنة بالفرنسية (PDF)'},lang) :
     report.id==='home' ? tr({fr:'Télécharger la note PDF',en:'Download note as PDF',ar:'تنزيل الكلمة بالفرنسية (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report',ar:'تنزيل التقرير بالفرنسية (PDF)'},lang);
   const start = async () => {
@@ -2631,8 +2632,8 @@ const BarreSection = ({ lang, report, children = null }) => (
 );
 
 const PRINT_CITATION = {
-  fr: "Ben Mokhtar, Y. (2026). African Mobility Hub. Fiche pays et sources des indicateurs. https://souths-mobility.vercel.app/",
-  en: "Ben Mokhtar, Y. (2026). African Mobility Hub. Country profile and indicator sources. https://souths-mobility.vercel.app/",
+  fr: "Ben Mokhtar, Y. (2026). African Mobility Hub. Données et analyses sur les mobilités africaines.",
+  en: "Ben Mokhtar, Y. (2026). African Mobility Hub. Data and analysis on African mobility.",
 };
 
 // ----------------------------------------------------------------------------
@@ -4510,7 +4511,7 @@ const COUCHES_ATLAS = [
     plain: { fr: "Nombre de dépôts enregistrés pour chaque pays parmi les six textes retenus.",
              en: 'Number of deposits recorded for each country across the six selected instruments.' },
     hint: { fr: "Décompte établi sur les listes officielles de statut de l’Union africaine.", en: 'Counted from the African Union’s official status lists.' } },
-  { cle: 'compte', ind: () => CARTE_RECENSEMENT, mene: 'data',
+  { cle: 'compte', ind: () => CARTE_RECENSEMENT, mene: 'sources',
     question: { fr: 'Où en sont les recensements ?', en: 'Who counts its people?', ar: 'مَن يُحصي سكانه؟' },
     plain: { fr: "Où en est chaque pays de son recensement. Une date annoncée puis reportée ne compte pas comme un recensement réalisé.",
              en: 'Where each country stands on its census. A date announced then postponed does not count as a census held.' },
@@ -6572,7 +6573,7 @@ const AnchoringMatrix = ({ lang }) => {
           <span className="surtitre surtitre--accent">
             {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
           </span>
-          <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
+          <h3 data-chapter="" className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
             {L("Quels traités les États ont-ils rejoints ?",
                'Which treaties have states joined?')}
           </h3>
@@ -6595,15 +6596,15 @@ const AnchoringMatrix = ({ lang }) => {
               au-dessus du remplissage est le nombre d'États qui manquent. */}
           <div>
             <div className="flex items-baseline justify-between gap-4 mb-1">
-              <span className="surtitre">{L(`Dépôts sur ${total} pays`, `Deposits across ${total} countries`)}</span>
-              <span className="surtitre">{L('du plus consensuel au plus contraignant', 'most consensual to most binding')}</span>
+              <span className="surtitre">{L(`Dépôts enregistrés sur ${total} pays`, `Recorded deposits across ${total} countries`)}</span>
+              
             </div>
             <div className="frise">
               {totals.map((i, idx) => {
-                const teinte = i.n >= 46 ? 'var(--ok)' : i.n >= 30 ? 'var(--warn)' : 'var(--bad)';
+                const teinte = 'var(--accent-deep)';
                 const part = `${(i.n / total) * 100}%`;
                 return (
-                  <div key={i.key} className="frise-colonne">
+                  <div key={i.key} className="frise-colonne" style={{'--part':part}}>
                     <span className="frise-plot" style={{ '--part': part }} title={tr(i.full, lang)}>
                       <span className="frise-n" style={{ color: teinte }}>{i.n}</span>
                       <span
@@ -6616,8 +6617,9 @@ const AnchoringMatrix = ({ lang }) => {
                 );
               })}
             </div>
+            <p className="treaty-caption">{L('Le nombre de dépôts indique combien de pays ont formalisé leur participation. Il ne mesure ni la portée juridique du texte ni son application.', 'The deposit count shows how many countries formalised participation. It does not establish the legal scope of an instrument or its implementation.')}</p>
           </div>
-  
+
           {/* L’asymetrie de protection */}
           <div className="aparte aparte--contre">
             <p className="surtitre" style={{ color: 'var(--bad)' }}>
@@ -9713,7 +9715,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <DataSwitch mode={mode} lang={lang} go={go}/>
       {mode==='data' ? <>
 
-      <EvidenceLab lang={lang} text={text} exportRows={exportRows}/>
+      <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <Coverage lang={lang} exportRows={exportRows}/>
       <SurveyPanel lang={lang} exportRows={exportRows}/>
       </> : <>
@@ -11817,7 +11819,11 @@ export default function App() {
           />
         )}
         {activeTab === 'home' && (
-          <TabHome text={text} lang={lang} allerAtlas={allerAtlas} allerVers={allerVers}
+          <TabHome text={text} lang={lang} allerAtlas={allerAtlas} allerVers={page=>{
+              if(page==='mobilites')setVoletMobilites('corridors');
+              if(page==='governance')setActiveSdgzTab('au');
+              allerVers(page);
+            }}
             method={() => { setActiveResourceTab('methodology'); allerVers('about'); }}
             openCountry={(id,layer) => { setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setCoucheAtlas(layer); setActiveTab('atlas'); setShowModal(true); }} />
         )}

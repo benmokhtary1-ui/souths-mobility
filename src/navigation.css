@@ -165,3 +165,38 @@ html body .reader .fiche-boite .fiche-tete button.profile-close {
   html body .reader .fiche-boite .fiche-tete #country-name {font-size:1.22rem!important}
   html body .reader .fiche-pied,html body .reader .profile-tabs {padding-block:.22rem}
 }
+
+#contenu #comparateur {scroll-margin-block-start:9.5rem}
+#contenu summary[data-chapter] {scroll-margin-block-start:9.5rem}
+html body #contenu #comparateur .evidence-links .browse-pairs {
+  display:flex;flex:3 1 27rem;min-width:0;max-width:100%;justify-content:space-between;
+  line-height:1.4;text-align:start;overflow-wrap:anywhere;
+}
+#contenu #comparateur .browse-pairs span {min-width:0}
+#contenu #comparateur .browse-pairs svg {color:var(--accent-deep)}
+html body #contenu #comparateur .evidence-links .browse-region {
+  display:flex;justify-content:space-between;flex:1 1 13rem;max-width:100%;text-align:start;
+}
+html body #contenu #comparateur .lab-readout .browse-point {
+  grid-column:1/-1;display:flex;justify-content:space-between;width:100%;text-align:start;
+  background:#163c3b;color:#fff;border:1px solid #9cd9c7;border-radius:.75rem;padding:.58rem .95rem;
+}
+#contenu #comparateur .lab-readout .browse-point span {padding:0;border:0}
+#contenu #comparateur .lab-readout .browse-point:hover {background:#0f5142}
+#contenu #comparateur details table {width:100%;table-layout:fixed}
+#contenu #comparateur details :is(th,td) {min-width:0;overflow-wrap:anywhere;white-space:normal}
+#contenu .treaty-caption {margin-top:.8rem;color:var(--ink-soft);font-size:var(--compact-size)}
+@media screen and (max-width:680px){
+  #contenu .frise {display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;padding-top:.8rem}
+  #contenu .frise-colonne {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem;align-items:center}
+  #contenu .frise-colonne .frise-plot {display:contents}
+  #contenu .frise-colonne .frise-nom {grid-column:1;grid-row:1;text-align:start;overflow-wrap:anywhere}
+  #contenu .frise-colonne .frise-n {position:static;grid-column:2;grid-row:1;text-align:end;font-size:1.06rem}
+  #contenu .frise-colonne .frise-part {
+    grid-column:1/-1;grid-row:2;height:7px!important;border-radius:1rem;
+    background:linear-gradient(to right,var(--accent) var(--part),var(--rule) var(--part))!important;
+    transform:none;animation:none;
+  }
+  [dir=rtl] #contenu .frise-colonne .frise-part {transform:scaleX(-1)}
+  html body #contenu #comparateur details :is(th,td) {padding:.55rem .28rem!important;font-size:.88rem!important}
+}

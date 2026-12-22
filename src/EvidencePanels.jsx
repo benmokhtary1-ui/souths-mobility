@@ -4,10 +4,9 @@ import React, {useState} from 'react';
 import {faireL,tr} from './i18n/tr';
 import {countryData} from './data/countries.js';
 import './readings.css';
-import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,diagnostic,surveyCSV} from './data/africanEvidence.js';
-import {visaSource} from './data/visa2026.js';
-import {UNHCR_SOURCE} from './unhcrData.js';
-import {SOURCE_MONDE} from './data/mondeData.js';
+import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,surveyCSV} from './data/africanEvidence.js';
+import MenuSheet from './MenuSheet.jsx';
+import {comparison,measures,pairs} from './data/comparisons.js';
 
 const countries=Object.entries(countryData).flatMap(([region,list])=>list.map(c=>({...c,region})));
 const name=(c,lang)=>tr(c.name,lang)||c.name.fr;
@@ -41,7 +40,7 @@ export function SurveyPanel({lang,iso,exportRows}) {
   const row=voices[selected];
   const Tag=iso?'div':'section';
   return <Tag className="evidence-panel">
-    <h3>{L('La mobilité vue par les habitants','Mobility through residents’ eyes',{ar:'التنقل من منظور السكان'})}</h3>
+    <h3 data-chapter={iso?undefined:''}>{L('La mobilité vue par les habitants','Mobility through residents’ eyes',{ar:'التنقل من منظور السكان'})}</h3>
     {!iso && <>
       <p>{L('Dans les 38 pays enquêtés en 2024–2025, 45 % des adultes en moyenne ont envisagé d’émigrer, dont 25 % qui y ont beaucoup pensé. Sur les 31 pays également interrogés en 2016–2018, cette dernière part est passée de 18 à 25 %.','Across 38 countries surveyed in 2024–2025, 45% of adults on average considered emigrating, including 25% who gave it a lot of thought. Across 31 countries also surveyed in 2016–2018, the latter share rose from 18% to 25%.',{ar:'في 38 بلدًا شملها المسح عامي 2024 و2025، فكّر 45٪ في الهجرة في المتوسط، ومنهم 25٪ فكّروا فيها كثيرًا. وارتفعت هذه النسبة الأخيرة من 18٪ إلى 25٪ في 31 بلدًا شملتها الجولتان.'})}</p>
       <select aria-label={L('Pays de l’enquête','Survey country',{ar:'بلد المسح'})} value={pick} onChange={e=>setPick(e.target.value)}>
@@ -116,45 +115,20 @@ export function LabourTrend({lang,exportRows}){
   </section>;
 }
 
-const worldBank='https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS';
-const measures={
-  support:['Libre circulation · %','Free movement · %','حرية التنقل',c=>voices[c.iso2]?.support,voicesURL,'2024–25'],
-  easy:['Passage jugé facile · %','Crossing seen as easy · %','سهولة العبور',c=>voices[c.iso2]?.easy,voicesURL,'2024–25'],
-  lot:['Émigration très envisagée · %','Thought a lot about emigrating · %','التفكير كثيرًا في الهجرة',c=>voices[c.iso2]?.lot,voicesURL,'2024–25'],
-  share:['Migrants · % population','Migrants · % population','المهاجرون من السكان',c=>parseFloat(c.evolution),SOURCE_MONDE.url,2024],
-  stock:['Migrants · personnes','Migrants · people','عدد المهاجرين',c=>Number(c.stock),SOURCE_MONDE.url,2024],
-  women:['Femmes · % des migrants','Women · % of migrants','النساء من المهاجرين',c=>parseFloat(c.female),SOURCE_MONDE.url,2024],
-  visa:['Visas · /100','Visas · /100','التأشيرات',c=>c.avoi,visaSource,2026],
-  cash:['Transferts reçus · % PIB','Remittances · % GDP','التحويلات من الناتج المحلي',c=>c.remittances_year===2024?c.remittances:null,worldBank,2024],
-  refuge:['Réfugiés accueillis · personnes','Hosted refugees · people','عدد اللاجئين المستضافين',c=>c.refugees_hosted,UNHCR_SOURCE.url,2024]
-};
-const pairs=[
-  ['support','easy','Un principe peut être largement soutenu là où les passages paraissent difficiles. Les pourcentages nationaux ne disent pas si les mêmes personnes ont donné les deux réponses.','Support can be widespread where crossings seem difficult. National shares cannot tell us whether the same individuals gave both answers.','لا تكشف النسب الوطنية ما إذا كان الأشخاص أنفسهم قد أعطوا الإجابتين.'],
-  ['support','visa','Les habitants parlent de leur région. L’indice mesure les formalités imposées aux ressortissants de 53 autres pays africains. Les populations, le sens du passage et les dates diffèrent.','Residents discuss their region. The index measures entry rules for 53 other African nationalities. Direction, populations and dates differ.','يختلف اتجاه التنقل والفترة الزمنية والفئة المعنية بين الرأي وقواعد الدخول.'],
-  ['stock','refuge','Les deux effectifs dépendent de la taille des pays. Une personne réfugiée peut aussi figurer dans le stock migratoire. Ne pas additionner ces colonnes.','Both counts depend on country size. Refugees may already be included in migrant stocks. Do not add the columns.','يتأثر العددان بحجم البلد وقد يشمل رصيد المهاجرين لاجئين. لا تجمع العمودين.'],
-  ['share','refuge','Le passage à une part de population sur un seul axe modifie la comparaison. Les réfugiés restent en effectif brut. Il faudrait deux dénominateurs harmonisés pour comparer des taux.','Only one axis is population-adjusted. Refugees are still counted in persons. Comparing rates requires harmonised denominators.','محور واحد فقط منسوب إلى السكان. مقارنة المعدلات تستلزم توحيد المقامات.'],
-  ['lot','cash','Les envois peuvent provenir de personnes établies depuis longtemps. Le ratio dépend aussi du PIB, des circuits de transfert observés et du taux de change. Seules les données de 2024 sont retenues pour les transferts.','Long-established migrants may send funds. GDP, recorded channels and exchange rates also affect this ratio. Only 2024 remittances are used.','تتأثر النسبة بالناتج المحلي وسعر الصرف وقنوات التحويل المرصودة. تقتصر التحويلات على عام 2024.'],
-  ['women','share','Les deux parts ont des dénominateurs différents. La composition des résidents ne renseigne pas à elle seule sur la liberté de partir, le travail domestique ou les conditions d’emploi.','These shares have different denominators. Resident composition alone cannot establish freedom to move, domestic work or employment conditions.','تختلف المقامات ولا تسمح النسب باستنتاج ظروف العمل أو حرية التنقل.'],
-  ['visa','share','Une règle observée en 2026 ne peut expliquer à elle seule un stock de 2024. Il faudrait suivre les changements de règles et les entrées ultérieures par nationalité.','A 2026 rule cannot explain a 2024 stock by itself. Follow policy changes and subsequent entries by nationality.','لا تفسر قاعدة عام 2026 رصيد عام 2024. يلزم تتبع القواعد وحالات الدخول اللاحقة حسب الجنسية.']
-];
-export function EvidenceLab({lang,text,exportRows}){
+export function EvidenceLab({lang,text,exportRows,Exports}){
   const L=faireL(lang);
   const params=new URLSearchParams(window.location.search);
   const [pair,setPair]=useState(()=>Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===params.get('comparaison'))));
   const [region,setRegion]=useState(()=>Object.keys(countryData).includes(params.get('zone'))?params.get('zone'):'all');
   const [spot,setSpot]=useState(()=>params.get('pays'));
-  const [x,y,fr,en,ar]=pairs[pair];
-  const label=k=>L(measures[k][0],measures[k][1],{ar:measures[k][2]})+' · '+measures[k][5];
-  const group=countries.filter(c=>region==='all'||c.region===region);
-  const rows=group.map(c=>({iso:c.iso2,name:name(c,lang),x:measures[x][3](c),y:measures[y][3](c)}));
-  const {valid,rho,tests,range}=diagnostic(rows);
+  const {x,y,fr,en,ar,label,rows,valid,rho,tests,range,hit,path}=comparison(pair,region,lang,spot);
+  const areas=[{key:'all',label:L('Tous les pays','All countries',{ar:'جميع البلدان'})},
+    ...Object.keys(countryData).map(key=>({key,label:tr(text.regions[key],lang)}))];
+  const coeff=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:3}):'—';
+  const options=pairs.map(([a,b],key)=>({key,label:label(a)+' × '+label(b)}));
   const f=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:2}):'—';
   const excluded=rows.filter(r=>!valid.includes(r));
-  const hit=valid.find(r=>r.iso===spot)||valid[0];
-  const share=new URL(window.location.href);
-  share.pathname='/'+lang+'/'+(lang==='en'?'data':'donnees');
-  share.search=new URLSearchParams({comparaison:x+'-'+y,zone:region,...(hit?{pays:hit.iso}:{})}).toString();
-  share.hash='comparateur';
+  const share=new URL(path,window.location.origin);
   const max=axis=>Math.max(...valid.map(r=>r[axis]))||1;
   const scale=(axis,v)=>100*v/max(axis);
   function locate(e){
@@ -168,16 +142,14 @@ export function EvidenceLab({lang,text,exportRows}){
     if(near) setSpot(near.iso);
   }
   const tick=n=>n.toLocaleString(lang,{notation:'compact',maximumFractionDigits:2});
-  return <section id="comparateur" className="evidence-panel" style={{scrollMarginTop:"7rem"}}>
+  return <section id="comparateur" className="evidence-panel" >
     <h2>{L('Comparer deux indicateurs','Compare two indicators',{ar:'مقارنة مؤشرين'})}</h2>
     <div className="evidence-links">
-      <select aria-label={L('Indicateurs','Indicators',{ar:'المؤشرات'})} value={pair} onChange={e=>setPair(+e.target.value)}>
-        {pairs.map(([a,b],i)=><option key={a+b} value={i}>{label(a)} × {label(b)}</option>)}
-      </select>
-      <select aria-label={L('Région','Region',{ar:'المنطقة'})} value={region} onChange={e=>setRegion(e.target.value)}>
-        <option value="all">{L('Tous les pays','All countries',{ar:'جميع البلدان'})}</option>
-        {Object.keys(countryData).map(k=><option key={k} value={k}>{tr(text.regions[k],lang)}</option>)}
-      </select>
+      <MenuSheet lang={lang} kind="browse-pairs" numbered current={pair} items={options} onChoose={setPair}
+        title={L('Choisir deux indicateurs','Choose two indicators',{ar:'اختر مؤشرين'})}
+        label={options[pair].label}/>
+      <MenuSheet lang={lang} kind="browse-region" current={region} onChoose={setRegion}
+        title={L('Région','Region',{ar:'المنطقة'})} label={areas.find(r=>r.key===region).label} items={areas}/>
     </div>
     {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.',{ar:'لا توجد بيانات مزدوجة لهذه الفترات في المنطقة.'})}</p>}
     {hit && <>
@@ -198,9 +170,9 @@ export function EvidenceLab({lang,text,exportRows}){
       <div>{label(x)} →</div>
       </figure>
       <div className="lab-readout">
-        <select aria-label={L('Point sélectionné','Selected point',{ar:'النقطة المحددة'})} value={hit.iso} onChange={e=>setSpot(e.target.value)}>
-          {valid.map(r=><option key={r.iso} value={r.iso}>{r.name}</option>)}
-        </select>
+        <MenuSheet lang={lang} kind="browse-point" current={hit.iso} onChoose={setSpot}
+          title={L('Choisir un pays','Choose a country',{ar:'اختر بلدا'})} label={hit.name}
+          items={valid.map(r=>({key:r.iso,label:r.name,hint:r.iso})).sort((a,b)=>a.label.localeCompare(b.label,lang))}/>
         <span>X · {link(measures[x][4],label(x))} <b>{f(hit.x)}</b></span>
         <span>Y · {link(measures[y][4],label(y))} <b>{f(hit.y)}</b></span>
       </div></div>
@@ -208,25 +180,28 @@ export function EvidenceLab({lang,text,exportRows}){
     <p>{L(fr,en,{ar})}</p>
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values',{ar:'بلدان تتوفر فيها القيمتان'})}</dt><dd>{valid.length} / {rows.length}</dd></div>
-      <div><dt>{L('Corrélation de rang','Rank correlation',{ar:'ارتباط الرتب'})} · Spearman</dt><dd dir="ltr">{valid.length>=8?f(rho):'—'}</dd></div>
-      <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time',{ar:'بحذف بلد واحد في كل مرة'})}</dt><dd dir="ltr">{valid.length>=9&&range?range.map(f).join(' … '):'—'}</dd></div>
+      <div><dt>{L('Corrélation de rang','Rank correlation',{ar:'ارتباط الرتب'})} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd></div>
+      <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time',{ar:'بحذف بلد واحد في كل مرة'})}</dt><dd dir="ltr">{range?range.map(coeff).join(' … '):'—'}</dd></div>
     </dl>
     {valid.length<9 && <small>{L('Le seuil de huit pays s’applique aussi après retrait. Il faut donc neuf observations pour afficher la plage de sensibilité.','The eight-country threshold also applies after removal. The sensitivity range requires nine observations.',{ar:'يشترط وجود ثمانية بلدان بعد الاستبعاد، أي تسعة قبل حساب نطاق الحساسية.'})}</small>}
     {valid.length>=9 && range && range[0]<0 && range[1]>0 && <p><strong>{L('Le signe change selon le pays retiré.','The sign changes depending on which country is omitted.',{ar:'تتغير الإشارة بحسب البلد المحذوف.'})}</strong></p>}
     <details><summary>{L('Comment lire la corrélation ?','How to read the correlation',{ar:'كيف نقرأ الارتباط؟'})}</summary><small>{L('Chaque pays pèse autant. Les ex æquo reçoivent le rang moyen. Par prudence, le site masque le coefficient sous huit paires ou si une série est constante. La plage mesure la sensibilité à un pays. Elle ne mesure pas l’incertitude statistique. Un coefficient proche de zéro reste compatible avec une relation non linéaire.','Countries have equal weight. Ties use average ranks. We suppress estimates below eight pairs or with a constant series. The range measures single-country sensitivity, not statistical uncertainty. A near-zero value can coexist with a nonlinear relationship.',{ar:'لكل بلد الوزن نفسه. تُستخدم رتبة متوسطة للقيم المتساوية. يُحجب المعامل لأقل من ثمانية أزواج أو عند ثبات القيم. يقيس النطاق الحساسية لحذف بلد ولا يمثل فاصل ثقة. قد توجد علاقة غير خطية حتى عند اقتراب المعامل من الصفر.'})}</small></details>
-    <details><summary>{L('Valeurs et pays exclus','Values and excluded countries',{ar:'القيم والبلدان المستبعدة'})} · {excluded.length}</summary>
+    <details><summary data-chapter="">{L('Valeurs par pays','Country values',{ar:'القيم حسب البلد'})}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded',{ar:excluded.length+' خارج الحساب'})}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.',{ar:'الشرطة تعني قيمة مفقودة أو خارج الفترة.'})}</p>
-      <table><thead><tr><th>ISO</th><th>{label(x)}</th><th>{label(y)}</th></tr></thead>
+      <table><thead><tr><th>{L('Pays · ISO','Country · ISO',{ar:'البلد · ISO'})}</th><th>{label(x)}</th><th>{label(y)}</th></tr></thead>
         <tbody>{rows.map(r=><tr key={r.iso}><th>{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}</td><td>{f(r.y)}</td></tr>)}</tbody>
       </table>
     </details>
-    <Sources lang={lang} items={[x,y].map(k=>({label:label(k)+" · "+measures[k][5],url:measures[k][4]}))}/>
+    <Sources lang={lang} items={[x,y].map(k=>({label:label(k),url:measures[k][4]}))}/>
     <div className="evidence-links">
     <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison',{ar:'رابط هذه المقارنة'})} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>
-    <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
+    </div>
+    <Exports lang={lang} report={{id:'comparison',pair,region,spot:hit?.iso}}>
+    <button type="button" className="barre-section-csv" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
       iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:measures[x][4],y:label(y),y_value:r.y,y_source:measures[y][4],
       comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=9?tests.find(t=>t.iso===r.iso)?.value:null
-    })))}>{L('Données et calculs · CSV','Data and calculations · CSV',{ar:'البيانات والحسابات · CSV'})}</button></div>
+    })))}>{L('Données et calculs · CSV','Data and calculations · CSV',{ar:'البيانات والحسابات · CSV'})}</button>
+    </Exports>
   </section>;
 }
 
@@ -314,7 +289,7 @@ export function Coverage({lang,exportRows}){
     return {key,label:L(fr,en,{ar}),period,url,values,missing};
   });
   return <details className="evidence-panel" style={{display:"block"}}>
-    <summary>{L('Couverture et téléchargement des indicateurs','Indicator coverage and downloads',{ar:'تغطية المؤشرات وتنزيلها'})} · {series.length}</summary>
+    <summary data-chapter="">{L('Couverture et téléchargement des indicateurs','Indicator coverage and downloads',{ar:'تغطية المؤشرات وتنزيلها'})} · {series.length}</summary>
     <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.',{ar:'يشمل الملف 54 بلدًا قبل التصفية. الخانة الفارغة تعني غياب قيمة للفترة المحددة. تظل الأصفار مسجلة. إعادة نشر المسح نفسه لا توفر رصدًا مستقلًا.'})}</p>
     <dl>{series.map(s=><div key={s.key} style={{flexWrap:'wrap'}}>
       <dt>{link(s.url,s.label)} · {s.period}</dt><dd>{s.values.length-s.missing.length} / {s.values.length}</dd>
