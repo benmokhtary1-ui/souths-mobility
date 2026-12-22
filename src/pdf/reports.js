@@ -1,3 +1,4 @@
+import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
 import {comparison,pairs} from '../data/comparisons.js';
 import {regionLabels} from '../data/atlasScope.js';
 import {ghanaURL,ghanaSeries,censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
@@ -95,6 +96,24 @@ export function buildReport(input,language) {
       [[l('Année','Year'),70],[l('À l’étranger','Abroad'),129],[l('Dont dans les 54 pays','Of whom in the 54 countries'),173],[l('Part intra-africaine','Intra-African share'),145]],
       intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
     doc.sources.push(...note.chapters.flatMap(c=>c.refs.map(r=>[r.label,r.url])));
+  } else if(id==='atlas' && input.community){
+    const r=input.community;
+    const code=t(recNames[r.id]);
+    const inside=c=>r.members.includes(c.iso2);
+    const n=items.filter(inside).length;
+    const yes=l('Dans le groupe','In group'),no=l('Hors du groupe','Outside group');
+    const bins=[{label:yes,color:'147C54',count:n},{label:no,color:'526A78',count:items.length-n}];
+    header(t(recFullNames[r.id]),'Atlas   /   AVOI 2026   /   '+code+'   /   '+size(items.length,'pays','countries'),
+      l('La carte situe les pays retenus dans le calcul de la moyenne de cette communauté. Un pays peut appartenir à plusieurs groupes.',
+        'The map shows countries included in the average for this community. One country can belong to several groups.'));
+    doc.map={selected:items.length,bins,unit:code,colors:Object.fromEntries(items.map(c=>[c.id,bins[inside(c)?0:1].color]))};
+    doc.mapNote=l('Dans cette sélection, '+n+' pays sur '+items.length+' appartiennent au groupe. La moyenne AVOI de la communauté entière ('+r.members.length+' pays) est de '+scoreText(r.avoi,lang)+'. Elle mesure les conditions d’entrée des ressortissants africains, indépendamment des droits de résidence ou de travail.',
+      'In this selection, '+n+' of '+items.length+' countries belong to the group. The AVOI average for the entire community ('+r.members.length+' countries) is '+scoreText(r.avoi,lang)+'. It measures entry requirements for African nationals. Residence and employment rights are separate.');
+    table(l('Pays de la sélection','Countries in selection'),[[country,205],[code,167],['AVOI 2026   /   1',145]],
+      ordered(items).map(c=>[name(c)+' ('+c.iso2.toUpperCase()+')',inside(c)?yes:no,scoreText(visa2026[c.iso2].score,lang)]));
+    cite('visa');
+    const href=site+(en?'en/governance/recs':'fr/gouvernance/cer')+'?cer='+r.id;
+    doc.sources.push([l('Consulter la fiche de la communauté','Open the community profile')+' · '+code,href]);
   } else if(id==='atlas'){
     const {layer}=input;
     const [key,label,unit,year,src]=({
@@ -192,7 +211,8 @@ export function buildReport(input,language) {
       l('Chaque cas concerne une démarche ou une catégorie de voyageurs. La validité du visa, le séjour autorisé et le délai pour demander la résidence ont des significations distinctes. Consulter le lien de chaque notice avant un déplacement.','Each case covers a procedure or a category of travellers. Visa validity, authorised stay and application deadlines are distinct. Consult the linked authority before travel.'));
     for(const group of items)cards(t(group.region),group.countries.map(stayCard));
   } else if(id==='recs'){
-    header(l('Communautés économiques régionales','Regional economic communities'),'AVOI 2026   /   '+size(items.length,'communautés','communities'),l('Une même destination peut appartenir à plusieurs communautés. Les scores portent sur les conditions d’entrée des ressortissants africains.','Destinations can belong to more than one community. Scores describe entry requirements for African nationals.'));
+    header(l('Communautés économiques régionales','Regional economic communities'),'AVOI 2026   /   '+size(items.length,items.length===1?'communauté':'communautés',items.length===1?'community':'communities'),l('Une même destination peut appartenir à plusieurs communautés. Les scores portent sur les conditions d’entrée des ressortissants africains.','Destinations can belong to more than one community. Scores describe entry requirements for African nationals.'));
+    if(items.length===8)doc.lead+=' '+l('La moyenne des huit communautés est de '+scoreText(recMean,lang)+'. En comptant chaque pays une seule fois, la moyenne des 54 pays est de '+scoreText(countryMean,lang)+'.','The mean for the eight communities is '+scoreText(recMean,lang)+'. Counting each country once gives a mean of '+scoreText(countryMean,lang)+' for the 54 countries.');
     chart(l('Communauté','Community'),items.map(r=>[t(r.name).split(' (')[0],r.avoi]),'AVOI / 1',l('Ouverture des visas','Visa openness'),1);
     cards(l('Cadres de circulation','Movement frameworks'),items.map(r=>({
       title:t(r.name),body:t(r.desc),url:r.sources.find(x=>x.url!==visaSource)?.url,
@@ -300,7 +320,7 @@ export function buildReport(input,language) {
   return doc;
 }
 
-// The report cites the view at click time. Preserve only Atlas dimensions,
+// The report cites the view at click time. Preserve only Atlas dimensions or a community,
 // never a search string, tracking parameters or an arbitrary external host.
 export function reportURL(page){
   const target=new URL(site);
@@ -310,6 +330,10 @@ export function reportURL(page){
     const region=page.searchParams.get('region');
     if(layer && /^[a-z0-9-]{1,32}$/.test(layer))target.searchParams.set('couche',layer);
     if(layer!=='corridors' && Object.hasOwn(countryData,region))target.searchParams.set('region',region);
+  }
+  if(/^\/(fr|en|ar)\/(gouvernance\/cer|governance\/recs)\/?$/.test(page.pathname)){
+    const id=page.searchParams.get('cer');
+    if(Object.hasOwn(recNames,id))target.searchParams.set('cer',id);
   }
   return target.href;
 }

@@ -5,6 +5,7 @@ import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend,
 import {surveyCSV, voicesURL, median as sampleMedian, spearman} from './data/africanEvidence.js';
 import {SectionMark, followLight, resetLight, useMapCamera, DeckControls, CompareBars} from './SceneMotion.jsx';
 import {useAtlasTour, TourControls} from './AtlasTour.jsx';
+import {regionalCommunities,recNames,recFullNames,recMean,countryMean,scoreText} from './data/communities.js';
 import { countryRecAffiliations } from './data/recMembers.js';
 import { stayNotes, makeStayMatrix } from './data/stayNotes.js';
 import { treatyLists } from './data/treatyLists.js';
@@ -1852,118 +1853,6 @@ const CarteFeuillet = ({ objet: fiche, index, x, pas, carte, centre, actif, lang
   );
 };
 
-// La moyenne continentale de l’indice AVOI, telle que publiee par la BAD et
-// la Commission de l’UA. Elle sert de repere sur chaque carte et dans le
-// comparatif : ecrite deux fois, elle finirait par diverger.
-const AVOI_MOYENNE = 0.447; // AfDB & AUC, 2026, eight RECs.
-
-// La carte d'une Communauté régionale, pour le rail. Second rendu du même
-// carrousel que l'Observatoire des narratifs : la mécanique — glissement,
-// projection de l'élan, ressort de calage — ne change pas, seul le dessin de
-// la carte diffère.
-//
-// CE QUE LA CARTE PORTE. Le score AVOI, parce que c'est lui qui ordonne le
-// rail : la position dans le feuilletage EST le classement, du plus ouvert au
-// moins. La barre situe ce score sur la même échelle pour toutes, avec le
-// repère de la moyenne continentale — sans quoi 0,504 et 0,463 se ressemblent
-// alors que l'un est au-dessus de la moyenne et l'autre en dessous.
-//
-// La barre reprend la forme du site : 16 px, piste `--paper-sunk`, carrée.
-const CarteCER = ({ objet: rec, index, x, pas, carte, centre, actif, lang, onCentrer, onOuvrir, reduit, total }) => {
-  const L = faireL(lang);
-  // La borne haute de la barre : au-dessus du meilleur score, pour qu'aucune
-  // carte ne sature son échelle.
-  const BORNE = 0.7;
-
-  // Même géométrie que le feuilletage des affirmations : les deux carrousels
-  // partagent la coquille et les commandes, et se seraient contredits l'un
-  // l'autre en gardant des lois de profondeur différentes. Voir CarteFeuillet
-  // pour le relevé qui les fixe.
-  // La distance est CYCLIQUE : ramenée dans [-total/2, +total/2], une carte
-  // sortie par la droite revient par la gauche. C'est ce qui fait la boucle,
-  // sans dupliquer une seule carte.
-  // DEUX distances, et il faut les deux.
-  // `brut` est la place réelle de la carte dans le rang : c'est elle, et elle
-  // seule, que la correction ci-dessous doit annuler pour poser la carte où on
-  // la veut. `signe` est la distance VUE, ramenée dans [-total/2, +total/2] :
-  // une carte sortie par la droite y revient par la gauche, et c'est ce
-  // repliement qui fait la boucle sans dupliquer une seule carte.
-  const brut = useTransform(x, (v) => (index * pas + carte / 2 + v - centre) / pas);
-  const signe = useTransform(brut, (d) => {
-    if (!total) return d;
-    const demi = total / 2;
-    return ((d % total) + total + demi) % total - demi;
-  });
-  const ecart = useTransform(signe, (d) => Math.abs(d));
-  const echelle = useTransform(ecart, [0, 1, 2, 3], reduit ? [1, 1, 1, 1] : [1, 0.73, 0.599, 0.52]);
-  const opacite = useTransform(ecart, [0, 2, 2.4, 3.2], reduit ? [1, 1, 1, 1] : [1, 1, 0.9, 0]);
-  const glisse = useTransform([signe, brut], ([d, dBrut]) => {
-    if (reduit) return 0;
-    const a = Math.abs(d);
-    const voulu = a <= 1 ? a * 0.40 : a <= 2 ? 0.40 + (a - 1) * 0.259 : 0.659 + (a - 2) * 0.09;
-    // On part de la place RÉELLE (dBrut) et on vise la place VUE (d) : c'est
-    // ce seul écart qui transporte, sans saut, une carte d'un bout du rang à
-    // l'autre.
-    return Math.sign(d) * voulu * carte - dBrut * pas;
-  });
-  const plan = useTransform(ecart, (a) => Math.round(10 - Math.min(a, 4)));
-
-  const sigle = rec.id === 'censad' ? 'CEN-SAD' : rec.id.toUpperCase();
-  const auDessus = rec.avoi >= AVOI_MOYENNE;
-
-  return (
-    <motion.div
-      className="feuillet"
-      style={{ scale: echelle, x: glisse, zIndex: plan, opacity: opacite }}
-      data-actif={actif ? 'true' : 'false'}
-    >
-      <button
-        type="button"
-        className="feuillet-carte"
-        aria-current={actif ? 'true' : undefined}
-        onClick={() => onOuvrir(index)}
-        onFocus={() => onCentrer(index)}
-        style={{ '--teinte-cran': auDessus ? 'var(--tier-4)' : 'var(--tier-2)' }}
-      >
-        <span className="feuillet-etiquettes">
-          <span className="pastille pastille--cran">
-            {L('AVOI', 'AVOI')} {rec.avoi.toFixed(3).replace('.', lang === 'fr' ? ',' : '.')}
-          </span>
-          <span className="pastille pastille--theme">
-            {rec.founded}
-          </span>
-        </span>
-
-        <span className="feuillet-titre-cer">
-          <span className="feuillet-sigle">{sigle}</span>
-          <span className="feuillet-tag">{rec.tag}</span>
-        </span>
-
-        {/* La barre, et le repère de la moyenne publiée des huit CER : sans lui, deux
-            scores voisins se ressemblent alors qu'ils tombent de part et
-            d'autre de la moyenne. */}
-        <span className="feuillet-mesure" aria-hidden="true">
-          <span className="feuillet-piste">
-            <span className="feuillet-part"
-                  style={{ width: `${Math.min(100, (rec.avoi / BORNE) * 100)}%`,
-                           backgroundColor: auDessus ? 'var(--tier-4)' : 'var(--tier-2)' }} />
-            <span className="feuillet-moyenne" style={{ insetInlineStart: `${(AVOI_MOYENNE / BORNE) * 100}%` }} />
-          </span>
-          <span className="feuillet-echelle">
-            {L(`moyenne publiée des huit CER ${AVOI_MOYENNE.toFixed(3).replace('.', ',')}`,
-               `published average of the eight RECs ${AVOI_MOYENNE.toFixed(3)}`)}
-          </span>
-        </span>
-
-        <span className="feuillet-pied">
-          {L('Ouvrir la fiche', 'Open the file')}
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </span>
-      </button>
-    </motion.div>
-  );
-};
-
 // Le rail, sans rien savoir de ce qu'il porte : il recoit des objets munis
 // d'un `id` et le composant qui sait les dessiner. Toute la mecanique —
 // mesure du pas, projection de l'elan, ressort de calage — vit ici, et ici
@@ -3287,7 +3176,7 @@ const t = {
         disclaimer: "African Mobility Hub est un projet indépendant en développement actif. Les contenus, fonctionnalités et jeux de données sont régulièrement enrichis afin d’améliorer la couverture, la qualité et l’accessibilité des informations disponibles.",
         
         citation_title: "Pour citer ce projet :",
-        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub : Une infrastructure ouverte pour comprendre les mobilités africaines. Récupéré de https://souths-mobility.vercel.app/"
+        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub. Données et analyses sur les mobilités africaines. https://souths-mobility.vercel.app/"
       },
       method: { 
         summary: "Le Hub rassemble des séries publiques, calcule des indicateurs dérivés et documente ses propres compilations.",
@@ -3579,7 +3468,7 @@ const t = {
         disclaimer: "African Mobility Hub is an independent project in active development. Content, features, and datasets are regularly enriched to improve the coverage, quality, and accessibility of available information.",
         
         citation_title: "To cite this project:",
-        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub: An open infrastructure to understand African mobility. Retrieved from https://souths-mobility.vercel.app/"
+        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub. Data and analysis on African mobility. https://souths-mobility.vercel.app/"
       },
       method: { 
         summary: "The Hub brings together public series, calculates derived indicators and documents its own compilations.",
@@ -3609,35 +3498,6 @@ const t = {
 // Affiliation aux communautés économiques régionales (CER), pays par pays.
 // Sources : sites officiels de chaque CER (ECOWAS, ECCAS, EAC, IGAD, COMESA, SADC, CEN-SAD, UMA), consultés août 2026.
 // Ne reflète pas l’AES (Alliance des États du Sahel) : alliance politico-militaire hors des 8 CER reconnues par l’UA.
-const recNames = {
-  cedeao: { fr: 'CEDEAO', en: 'ECOWAS' },
-  cae: { fr: 'CAE', en: 'EAC' },
-  sadc: { fr: 'SADC', en: 'SADC' },
-  comesa: { fr: 'COMESA', en: 'COMESA' },
-  igad: { fr: 'IGAD', en: 'IGAD' },
-  ceeac: { fr: 'CEEAC', en: 'ECCAS' },
-  uma: { fr: 'UMA', en: 'AMU' },
-  censad: { fr: 'CEN-SAD', en: 'CEN-SAD' },
-};
-
-// CE QUE L ACRONYME NE DIT PAS.
-// La fiche pays affichait un monogramme dans une pastille, PUIS l acronyme :
-// pour l Union du Maghreb arabe elle ecrivait donc « UMA UMA », et pour la
-// Communaute des Etats saheliens « CS CEN-SAD ». Le monogramme ne portait
-// aucune information que l acronyme n avait deja. Ces huit noms complets sont
-// ceux du dossier des communautes economiques, plus bas dans la Gouvernance ;
-// ils y sont deja ecrits, et c est la meme table qui devrait les servir.
-const recFullNames = {
-  cedeao: { fr: 'Communauté économique des États de l’Afrique de l’Ouest', en: 'Economic Community of West African States' },
-  cae:    { fr: 'Communauté d’Afrique de l’Est', en: 'East African Community' },
-  sadc:   { fr: 'Communauté de développement d’Afrique australe', en: 'Southern African Development Community' },
-  comesa: { fr: 'Marché commun de l’Afrique orientale et australe', en: 'Common Market for Eastern and Southern Africa' },
-  igad:   { fr: 'Autorité intergouvernementale pour le développement', en: 'Intergovernmental Authority on Development' },
-  ceeac:  { fr: 'Communauté économique des États de l’Afrique centrale', en: 'Economic Community of Central African States' },
-  uma:    { fr: 'Union du Maghreb arabe', en: 'Arab Maghreb Union' },
-  censad: { fr: 'Communauté des États sahélo-sahariens', en: 'Community of Sahel-Saharan States' },
-};
-
 const countryRecNotes = {
   bf: { fr: "A quitté la CEDEAO en janvier 2025 (avec le Mali et le Niger, Alliance des États du Sahel).", en: "Left ECOWAS in January 2025 (with Mali and Niger, Alliance of Sahel States)." },
   ml: { fr: "A quitté la CEDEAO en janvier 2025 (avec le Burkina Faso et le Niger, Alliance des États du Sahel).", en: "Left ECOWAS in January 2025 (with Burkina Faso and Niger, Alliance of Sahel States)." },
@@ -4207,8 +4067,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             </button>
           </>
         ) : (
-          <Prose className="text-[13px] leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L('Survolez un pays — ou parcourez la carte au clavier — pour lire ses chiffres ici.',
-               'Hover a country — or move through the map with the keyboard — to read its figures here.')}</Prose>
+          <Prose className="text-[13px] leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L('Sélectionnez un pays sur la carte ou dans la liste pour lire ses chiffres.', 'Select a country on the map or in the list to see its figures.',{ar:'اختر بلداً من الخريطة أو القائمة لعرض بياناته.'})}</Prose>
         )}
       </aside>
 
@@ -5017,7 +4876,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const indicateur = (routes ? atlasLayers[0] : couche).ind();
   const corridorRows=CORRIDORS.filter(c=>c.intra && c.poids).sort((a,b)=>b.poids-a.poids);
   const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
-  const atlasReport=routes?{id:'corridors',items:corridorRows}:community?{id:'recs',items:[community]}:{id:'atlas',layer:couche.cle,items:scope};
+  const atlasReport=routes?{id:'corridors',items:corridorRows}:{id:'atlas',layer:couche.cle,items:scope,community};
 
   const plain = couche.plain || indicateur.plain;
   const hint = couche.hint || indicateur.hint;
@@ -5150,13 +5009,13 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
               // La question posee sur la carte doit retomber sur le volet qui y
               // repond, pas sur la premiere page de la section.
               if (couche.volet) setVoletMobilites?.(couche.volet);
-              if (couche.sousOnglet) setSousOngletGouvernance?.(couche.sousOnglet);
+              if (couche.sousOnglet) setSousOngletGouvernance?.(couche.sousOnglet,couche.rec);
               allerVers(couche.mene);
             }}
             className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest"
             style={{ color: 'var(--accent-deep)' }}
           >
-            {L('Approfondir cette question', 'Go deeper on this question', { ar: 'التعمّق في هذا السؤال' })}
+            {community ? L('Fiche de la communauté','Community profile',{ar:'بطاقة المجموعة'})+' · '+tr(recNames[community.id],lang) : L('Approfondir cette question', 'Go deeper on this question', { ar: 'التعمّق في هذا السؤال' })}
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         )}
@@ -5164,7 +5023,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       </>}
       <BarreSection lang={lang} report={atlasReport}>
         {routes ? <CsvButton label={L('Corridors documentés (CSV)','Documented corridors (CSV)')} onClick={()=>downloadCSV('corridors.csv',toCSV(corridorRows.map(c=>({origin_destination:tr(c.note,lang),stock:c.poids,source:'UN DESA / IOM'}))))}/> :
-        community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',source:visaSource}))))}/> :
+        community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
         <CsvButton onClick={exportCountriesCSV} label={L('Données nationales (CSV)','Country data (CSV)',{ar:'بيانات البلدان (CSV)'})}/>}
       </BarreSection>
       {!routes && <>
@@ -5291,226 +5150,6 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   );
 };
 
-function regionalCommunities(lang) {
-  const recsList = [
-    {
-      id: 'cedeao',
-      avoi: 0.681,
-      founded: 1975,
-      hq: { fr: 'Abuja, Nigeria', en: 'Abuja, Nigeria' },
-      name: { fr: 'CEDEAO / ECOWAS (Afrique de l’Ouest)', en: 'ECOWAS (West Africa)' },
-      tag: tr({"fr":"Visites et résidence","en":"Visits and residence"}, lang),
-      desc: {
-        fr: "Le protocole de 1979 distingue entrée, résidence et établissement. Le Burkina Faso, le Mali et le Niger ont quitté la CEDEAO le 29 janvier 2025. Le communiqué de retrait maintenait à titre transitoire des facilités de circulation pour leurs ressortissants.",
-        en: "The 1979 protocol distinguishes entry, residence and establishment. Burkina Faso, Mali and Niger left ECOWAS on 29 January 2025. The withdrawal notice retained transitional travel arrangements for their citizens."
-      },
-      instruments: {
-        fr: "Protocole A/P.1/5/79, article 3",
-        en: "Protocol A/P.1/5/79, Article 3"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,681 (rang 1 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.681 (rank 1 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Protocole A/P.1/5/79, article 3","en":"Protocol A/P.1/5/79, Article 3"},lang),url:"https://ecowas.int/wp-content/uploads/2024/08/PROTOCOL-RELATING-TO-FREE-MOVEMENT-OF-PERSONS.pdf"},
-        {label:'CEDEAO · 29.01.2025',url:'https://www.ecowas.int/communique-de-presse-2/?lang=fr'},
-
-        { label: "Union africaine — Fiche CER : CEDEAO", url: "https://au.int/en/recs/ecowas" },
-      ]
-    },
-    {
-      id: 'cae',
-      avoi: 0.541,
-      founded: 2000,
-      hq: { fr: 'Arusha, Tanzanie', en: 'Arusha, Tanzania' },
-      name: { fr: 'CAE / EAC (Communauté d’Afrique de l’Est)', en: 'EAC (East African Community)' },
-      tag: tr({"fr":"Marché commun","en":"Common market"}, lang),
-      desc: {
-        fr: "La Somalie est le huitième État partenaire. Le marché commun distingue la circulation des personnes, l’accès à l’emploi, le droit de résidence et le droit d’établissement. Les formalités varient selon l’activité et la destination.",
-        en: "Somalia is the eighth partner state. The common market distinguishes movement of persons, employment, residence and establishment. Procedures vary by activity and destination."
-      },
-      instruments: {
-        fr: "Protocole sur le marché commun, signé en 2009 et en vigueur depuis juillet 2010",
-        en: "Common Market Protocol, signed in 2009 and in force since July 2010"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,541 (rang 2 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.541 (rank 2 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Protocole sur le marché commun, signé en 2009 et en vigueur depuis juillet 2010","en":"Common Market Protocol, signed in 2009 and in force since July 2010"},lang),url:"https://www.eac.int/documents?controller=download&file=3b342f87-d7bb-4e7d-bd3e-1a000cefe451&name=Concept+Paper+on+the+High-Level+Summit+Retreat.pdf&task=download.file#page=2"},
-        { label: "CAE — Vue d’ensemble et États partenaires", url: "https://www.eac.int/overview-of-eac" },
-        { label: "CAE — Adhésion de la Somalie comme 8e État partenaire", url: "https://www.eac.int/press-releases/3049-somalia-finally-joins-eac-as-the-bloc-s-8th-partner-state" },
-
-      ]
-    },
-    {
-      id: 'sadc',
-      avoi: 0.496,
-      founded: 1992,
-      hq: { fr: 'Gaborone, Botswana', en: 'Gaborone, Botswana' },
-      name: { fr: 'SADC (Communauté de Développement de l’Afrique australe)', en: 'SADC (Southern African Development Community)' },
-      tag: tr({"fr":"Facilitation des déplacements","en":"Travel facilitation"}, lang),
-      desc: {
-        fr: "Le protocole prévoit une mise en œuvre progressive de l’entrée, de la résidence et de l’établissement. Pour un trajet donné, les exemptions de visa se vérifient auprès du pays de destination.",
-        en: "The protocol envisages a phased approach to entry, residence and establishment. For a specific journey, check visa exemptions with the destination country."
-      },
-      instruments: {
-        fr: "Protocole sur la facilitation de la circulation des personnes (2005)",
-        en: "Protocol on the Facilitation of Movement of Persons (2005)"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,496 (rang 3 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.496 (rank 3 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Protocole sur la facilitation de la circulation des personnes (2005)","en":"Protocol on the Facilitation of Movement of Persons (2005)"},lang),url:"https://www.sadc.int/document/protocol-facilitation-movement-persons-2005"},
-        { label: "SADC — États membres", url: "https://www.sadc.int/member-states" },
-        { label: "SADC — Histoire et Traité", url: "https://www.sadc.int/pages/history-and-treaty" },
-
-      ]
-    },
-    {
-      id: 'comesa',
-      avoi: 0.474,
-      founded: 1994,
-      hq: { fr: 'Lusaka, Zambie', en: 'Lusaka, Zambia' },
-      name: { fr: 'COMESA (Marché Commun de l’Afrique Orientale et Australe)', en: 'COMESA (Common Market for Eastern and Southern Africa)' },
-      tag: tr({"fr":"Visas et établissement","en":"Visas and establishment"}, lang),
-      desc: {
-        fr: "Les 21 pays du COMESA participent à un marché commun. Deux textes distincts traitent de l’assouplissement des visas et des conditions dans lesquelles une personne peut résider ou exercer une activité dans un autre pays membre.",
-        en: "COMESA brings 21 countries together in a common market. Separate instruments address visa facilitation and the conditions for living or pursuing an activity in another member country."
-      },
-      instruments: {
-        fr: "Protocoles sur les visas (1984) et sur la libre circulation (1998)",
-        en: "Visa facilitation (1984) and free movement (1998) protocols"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,474 (rang 5 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.474 (rank 5 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Protocoles sur les visas (1984) et sur la libre circulation (1998)","en":"Visa facilitation (1984) and free movement (1998) protocols"},lang),url:"https://www.comesa.int/un-nouvel-elan-pour-mettre-en-oeuvre-les-protocoles-du-comesa-sur-la-libre-circulation/?lang=fr"},
-        { label: "COMESA — États membres", url: "https://www.comesa.int/comesa-members-states/" },
-        { label: "Union africaine — Fiche CER : COMESA", url: "https://au.int/en/recs/comesa" },
-
-      ]
-    },
-    {
-      id: 'igad',
-      avoi: 0.460,
-      founded: 1996,
-      hq: { fr: 'Djibouti, Djibouti', en: 'Djibouti City, Djibouti' },
-      name: { fr: 'IGAD (Autorité intergouvernementale pour le développement)', en: 'IGAD (Intergovernmental Authority on Development)' },
-      tag: tr({"fr":"Mobilités pastorales","en":"Pastoral mobility"}, lang),
-      desc: {
-        fr: "L’IGAD traite séparément la circulation des personnes et le déplacement transfrontalier des troupeaux. La transhumance soulève notamment des questions d’accès saisonnier aux pâturages et aux points d’eau.",
-        en: "IGAD addresses the movement of people and cross-border livestock movements separately. Transhumance raises questions of seasonal access to pasture and water."
-      },
-      instruments: {
-        fr: "Protocole de l’IGAD sur la transhumance",
-        en: "IGAD Protocol on Transhumance"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,460 (rang 6 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.460 (rank 6 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Protocole de l’IGAD sur la transhumance","en":"IGAD Protocol on Transhumance"},lang),url:"https://igad.int/djibouti-igad-strengthens-policy-dialogue-to-accelerate-ratification-of-the-igad-protocol-on-transhumance/"},
-        { label: "IGAD — Communiqué sur le retrait de l’Érythrée (2025)", url: "https://igad.int/igad-regrets-eritreas-decision-to-withdraw-from-the-organisation/" },
-        { label: "IGAD — Présentation et structure", url: "https://igad.int/about/" },
-        { label: "Union africaine — Fiche CER : IGAD", url: "https://au.int/en/recs/igad" },
-      ]
-    },
-    {
-      id: 'ceeac',
-      avoi: 0.265,
-      founded: 1983,
-      hq: { fr: 'Libreville, Gabon', en: 'Libreville, Gabon' },
-      name:{fr:'CEEAC (Communauté économique des États de l’Afrique centrale)',en:'ECCAS (Economic Community of Central African States)'},
-      tag: tr({"fr":"Périmètres régionaux","en":"Regional coverage"}, lang),
-      desc: {
-        fr: "Sur les dix pays de la CEEAC retenus par l’AVOI 2026, six appartiennent aussi à la CEMAC. La dispense de visa entre ces six pays ne s’étend pas automatiquement aux quatre autres.",
-        en: "Six of the ten ECCAS countries covered by AVOI 2026 also belong to CEMAC. Visa-free travel among these six does not automatically extend to the other four."
-      },
-      instruments: {
-        fr: "Traité de la CEEAC et régime de circulation de la CEMAC",
-        en: "ECCAS Treaty and CEMAC movement arrangements"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,265 (rang 7 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.265 (rank 7 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        { label: "CEEAC — Présentation de la Communauté", url: "https://www.ceeac-eccas.org/2023/05/28/eccas-in-brief/" },
-        { label: "Union africaine — Fiche CER : CEEAC", url: "https://au.int/en/recs/eccas" },
-
-      ]
-    },
-    {
-      id: 'uma',
-      avoi: 0.181,
-      founded: 1989,
-      hq: { fr: 'Rabat, Maroc (Secrétariat)', en: 'Rabat, Morocco (Secretariat)' },
-      name: { fr: 'UMA (Union du Maghreb arabe)', en: 'AMU (Arab Maghreb Union)' },
-      tag: tr({"fr":"Intégration maghrébine","en":"Maghreb integration"}, lang),
-      desc: {
-        fr: "L’Algérie, la Libye, le Maroc, la Mauritanie et la Tunisie ont fondé l’UMA en 1989. Son traité prévoit la circulation progressive des personnes. Les formalités restent à vérifier pour chaque couple de pays.",
-        en: "Algeria, Libya, Mauritania, Morocco and Tunisia founded the AMU in 1989. Its treaty envisages progressively freer movement. Entry requirements depend on the country pair."
-      },
-      instruments: {
-        fr: "Traité de Marrakech (1989)",
-        en: "Marrakech Treaty (1989)"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,181 (rang 8 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.181 (rank 8 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Traité de Marrakech (1989)","en":"Marrakech Treaty (1989)"},lang),url:"https://au.int/sites/default/files/documents/38176-doc-african_integration_report-eng_final.pdf#page=140"},
-        { label: "UMA — Historique et institutions", url: "https://maghrebarabe.org/en/historical/" },
-        { label: "Union africaine — Fiche CER : UMA", url: "https://au.int/en/recs/uma" },
-
-      ]
-    },
-    {
-      id: 'censad',
-      avoi: 0.479,
-      founded: 1998,
-      hq: { fr: 'Tripoli, Libye', en: 'Tripoli, Libya' },
-      name: { fr: 'CEN-SAD (Communauté des États sahélo-sahariens)', en: 'CEN-SAD (Community of Sahel-Saharan States)' },
-      tag: tr({"fr":"Coopération transrégionale","en":"Cross-regional cooperation"}, lang),
-      desc: {
-        fr: "Les 24 pays retenus dans l’édition 2026 de l’AVOI appartiennent souvent à plusieurs communautés. Une dispense de visa entre deux de ces pays peut relever d’un autre accord régional ou bilatéral.",
-        en: "Many of the 24 countries covered by AVOI 2026 belong to several communities. A visa exemption between two of them may derive from a different regional or bilateral agreement."
-      },
-      instruments: {
-        fr: "Traité instituant la CEN-SAD (1998)",
-        en: "Treaty establishing CEN-SAD (1998)"
-      },
-      dynamics: {
-        fr:"Dans l’édition 2026, le score moyen de cette communauté est de 0,479 (rang 4 sur 8). Les exigences d’entrée peuvent varier entre États membres.",
-        en:"In the 2026 edition, the community averages 0.479 (rank 4 of 8). Entry requirements can differ across member states."
-      },
-      sources: [
-        {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
-        {label:tr({"fr":"Traité instituant la CEN-SAD (1998)","en":"Treaty establishing CEN-SAD (1998)"},lang),url:"https://aucapps.au.int/en/recs/censad?qt-qt_documents_sp=0"},
-        { label: "CEN-SAD — États membres et Secrétariat exécutif", url: "https://censad.int/en/who-are-we/member-states/" },
-        { label: "Union africaine — Fiche CER : CEN-SAD", url: "https://au.int/en/recs/censad" },
-        { label: "Xinhua — Réouverture du siège de la CEN-SAD à Tripoli (2026)", url: "https://english.news.cn/20260412/160868c2d62b40ff917e3c2b511748a0/c.html" },
-      ]
-    }
-  ];
-  return recsList;
-}
 const AtlasJump = ({lang,layer}) => {
   const go = React.useContext(AtlasNavigation);
   const L=faireL(lang);
@@ -5521,11 +5160,6 @@ const AtlasJump = ({lang,layer}) => {
     <strong>{tr(entry?.question,lang)}</strong><ArrowRight size={17} aria-hidden="true"/>
   </a>;
 };
-
-const countryIdIndex = {};
-Object.values(countryData).flat().forEach(c => {
-  countryIdIndex[c.id] = { iso2: c.iso2, name: c.name };
-});
 
 const countryRegionMap = {};
 Object.entries(countryData).forEach(([regionKey, countries]) => {
@@ -6059,7 +5693,9 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
           {L('Rechercher une affirmation', 'Find a claim', {ar:'البحث عن ادعاء'})}
         </button>
       </div>
-      <BarreSection lang={lang} report={{id:'evidence',items:results}} />
+      <BarreSection lang={lang} report={{id:'evidence',items:results}}>
+        {results.length>0 && <CsvButton onClick={()=>exportEvidenceCSV(results)} label={tr({fr:'Résultats · CSV',en:'Results · CSV',ar:'النتائج · CSV'},lang)}/>}
+      </BarreSection>
 
       <Reperes
         lang={lang}
@@ -6128,7 +5764,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
                 setQuery(''); setActiveCategory('All'); setActiveTier('All');
               }}><X size={15} aria-hidden="true" />{L('Effacer les filtres','Clear filters',{ar:'مسح الفلاتر'})}</button>
             )}
-            <CsvButton onClick={exportEvidenceCSV} label="CSV" />
+
           </div>
         </div>
 
@@ -6225,7 +5861,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
           ) : (
             <div className="etat-vide">
               <BookOpen className="w-6 h-6" style={{ color: 'var(--rule-strong)' }} aria-hidden="true" />
-              <Prose lang={lang}>{L("Choisissez une affirmation dans le rail ci-dessus.", "Pick a claim from the rail above.")}</Prose>
+              <Prose lang={lang}>{L("Sélectionnez une affirmation pour lire son analyse.", "Select a claim to read the analysis.")}</Prose>
             </div>
           )}
         </div>
@@ -6667,7 +6303,7 @@ const AnchoringMatrix = ({ lang }) => {
             <div className="overflow-x-auto border border-slate-200">
               <table className="w-full text-[12px]">
                 <caption className="table-titre">
-                  {L('Dépôts pour les six instruments continentaux, pays par pays. Cliquez un en-tête pour trier.',
+                  {L('Dépôts pour les six instruments continentaux, pays par pays. Sélectionnez un en-tête pour trier.',
                      'Deposits for the six continental instruments, country by country. Click a header to sort.')}
                 </caption>
                 <thead>
@@ -8032,86 +7668,59 @@ const TabCorridors = ({ text, lang, children }) => {
 // de sa pile. Le contenu est celui d'avant, mot pour mot — carte des
 // membres, instruments, dynamique, sources ; ce qui change est qu'il est
 // toujours ouvert, en pleine colonne, au lieu d'attendre un clic.
-const DossierCER = ({ rec, lang }) => {
-  const isOpen = true;   // la fiche ouverte est le seul état
-  return (
-                <div className="p-6 bg-slate-50 border-t border-slate-200 animate-in fade-in duration-300 space-y-5">
-                  <div className="flex flex-wrap gap-4 pb-4 border-b border-slate-200">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                      <span className="text-xs text-slate-600"><span className="font-bold text-slate-800">{rec.founded}</span> — {tr({ fr: 'fondation', en: 'founded' }, lang)}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                      <span className="text-xs text-slate-600 font-bold text-slate-800">{tr(rec.hq, lang)}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-3.5 h-3.5 text-slate-400" />
-                      <span className="text-xs text-slate-600"><span className="font-bold text-slate-800">{Object.values(countryRecAffiliations).filter(a => a.includes(rec.id)).length}</span> {tr({ fr: 'États membres', en: 'member states' }, lang)}</span>
-                    </div>
-                  </div>
-                  <Prose className="text-sm text-slate-800 leading-relaxed font-medium" lang={lang}>{tr({ fr: rec.desc.fr, en: rec.desc.en }, lang)}</Prose>
-
-                  <div className="space-y-4">
-<AtlasJump lang={lang} layer={'cer-'+rec.id}/>
-
-
-                    <div className="lg:col-span-3 bg-white p-5 rounded-md border border-slate-200 shadow-sm">
-                      <p className="surtitre flex items-center">
-                        <Users className="w-3.5 h-3.5 me-1.5 text-emerald-600" /> {tr({ fr: "États membres", en: "Member states" }, lang)}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {Object.entries(countryRecAffiliations)
-                          .filter(([, recs]) => recs.includes(rec.id))
-                          .map(([iso2]) => {
-                            const meta = Object.values(countryIdIndex).find(m => m.iso2 === iso2);
-                            const note = countryRecNotes[iso2];
-                            return (
-                              <span
-                                key={iso2}
-                                title={note ? tr(note, lang) : undefined}
-                                className="group/chip relative inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-slate-50 border border-slate-200 px-2 py-1 rounded-md cursor-default transition-all duration-200 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-900 hover:-translate-y-0.5 hover:shadow-sm"
-                              >
-                                <CountryFlag iso2={iso2} emoji="" size="sm" />
-                                {meta ? (tr(meta.name, lang) || meta.name.fr) : iso2.toUpperCase()}
-                                {note && <AlertTriangle className="w-3 h-3 text-amber-500" />}
-                              </span>
-                            );
-                          })}
-                      </div>
-                      <Prose className="text-[10px] text-slate-400 mt-3" lang={lang}>{tr({ fr: "Survolez un pays (carte ou étiquette) pour le situer ; le pictogramme ambré signale un retrait récent ou en cours.", en: "Hover a country (map or label) to locate it; the amber icon flags a recent or ongoing withdrawal." }, lang)}</Prose>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-white p-5 rounded-md border border-slate-200 shadow-sm">
-                      <p className="surtitre flex items-center"><FileText className="w-3.5 h-3.5 me-1.5 text-blue-600" /> {tr({ fr: "Instruments clés", en: "Key Instruments" }, lang)}</p>
-                      <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: rec.instruments.fr, en: rec.instruments.en }, lang)}</Prose>
-                    </div>
-                    <div className="bg-white p-5 rounded-md border border-slate-200 shadow-sm">
-                      <p className="surtitre flex items-center"><Activity className="w-3.5 h-3.5 me-1.5 text-emerald-600" /> {tr({ fr: "Dynamique & défis", en: "Dynamics & Challenges" }, lang)}</p>
-                      <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: rec.dynamics.fr, en: rec.dynamics.en }, lang)}</Prose>
-                    </div>
-                  </div>
-
-                  <Sources lang={lang} items={rec.sources || []}/>
-
-                </div>
-  );
+const DossierCER = ({ rec, lang, onSelect, list }) => {
+  const L=faireL(lang);
+  const members=Object.values(countryData).flat().filter(c=>rec.members.includes(c.iso2))
+    .sort((a,b)=>tr(a.name,lang).localeCompare(tr(b.name,lang),lang));
+  const score=n=>scoreText(n,lang);
+  return <section className="rec-profile" id="communaute">
+    <MenuSheet lang={lang} kind="browse-community" title={L('Communautés régionales','Regional communities',{ar:'المجموعات الإقليمية'})}
+      numbered current={rec.id} items={list.map(r=>({key:r.id,label:tr(r.name,lang)}))}
+      onChoose={onSelect} label={tr(recNames[rec.id],lang)+' · '+L('Changer de communauté','Change community',{ar:'تغيير المجموعة'})}/>
+    <h3 data-chapter="" id="nom-communaute" tabIndex={-1}>{tr(recFullNames[rec.id],lang)}</h3>
+    <div className="rec-meta"><span>{L('Création','Founded',{ar:'التأسيس'})} · {rec.founded}</span>
+      <span>{L('Siège','Headquarters',{ar:'المقر'})} · {tr(rec.hq,lang)}</span>
+    </div>
+    <Prose lang={lang}>{tr(rec.desc,lang)}</Prose>
+    <p><strong>{L('Texte de référence','Reference instrument',{ar:'النص المرجعي'})}</strong> · {tr(rec.instruments,lang)}</p>
+    <h4>{L('Ouverture des visas','Visa openness',{ar:'انفتاح التأشيرات'})} · AVOI 2026</h4>
+    <p>{L('Dans les '+members.length+' pays retenus pour cette communauté, les scores nationaux vont de '+score(rec.min)+' à '+score(rec.max)+'. La moyenne du groupe est de '+score(rec.avoi)+'.',
+      'National scores for the '+members.length+' countries included in this group range from '+score(rec.min)+' to '+score(rec.max)+'. The group average is '+score(rec.avoi)+'.',
+      {ar:'تتراوح درجات البلدان المشمولة ('+members.length+') بين '+score(rec.min)+' و'+score(rec.max)+' بمتوسط '+score(rec.avoi)+'.'})}</p>
+    <AtlasJump lang={lang} layer={'cer-'+rec.id}/>
+    <h4>{L('Fiches pays','Country profiles',{ar:'بطاقات البلدان'})} · {members.length}</h4>
+    <div className="rec-members">
+    {members.map(c=><a key={c.iso2} href={viewPath({lang,tab:'atlas',detail:slugPays(lang==='en'?c.name.en:c.name.fr),couche:'cer-'+rec.id})}>
+      <CountryFlag iso2={c.iso2} emoji="" size="sm"/><span>{tr(c.name,lang)}</span>
+      <ArrowRight size={14} aria-hidden="true"/>
+    </a>)}
+    </div>
+    <Sources lang={lang} items={rec.sources}/>
+  </section>;
 };
 
-const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
-  const [expandedRec, setExpandedRec] = useState(null);
+const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRec, setExpandedRec }) => {
+  const L=faireL(lang);
+  const focusRec=()=>{
+    const target=document.getElementById('nom-communaute');
+    if(!target)return;
+    target.focus({preventScroll:true});
+    document.getElementById('communaute')?.scrollIntoView({block:'start'});
+  };
+  useEffect(()=>{
+    if(activeSdgzTab!=='recs' || !expandedRec)return;
+    const frame=requestAnimationFrame(focusRec);
+    return ()=>cancelAnimationFrame(frame);
+  },[activeSdgzTab,expandedRec]);
+  const selectRec=id=>id===expandedRec?focusRec():setExpandedRec(id);
   const [matrixView, setMatrixView] = useState('table'); // 'table' ou 'details'
   const [expandedGovBody, setExpandedGovBody] = useState(null); // 'stc' | 'pafom' | null
 
   // ========================================================================
   // 1. LES COMMUNAUTÉS ÉCONOMIQUES RÉGIONALES (CER)
   // ========================================================================
-  const recsList = useMemo(()=>regionalCommunities(lang),[lang]);
-
-  // Le rail est ordonné par ouverture : la position y porte le classement.
-  const recsClasses = useMemo(() => [...recsList].sort((a, b) => b.avoi - a.avoi), [recsList]);
+  const recsClasses = useMemo(()=>regionalCommunities(lang),[lang]);
+  const currentRec=recsClasses.find(r=>r.id===expandedRec)||recsClasses[0];
 
   // ========================================================================
   // 2. LES CADRES ET TEXTES FONDAMENTAUX DE L’UNION AFRICAINE
@@ -8233,14 +7842,15 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
   const legalMatrixData = makeStayMatrix(countryData,stayFilter);
   const visibleCount = legalMatrixData.reduce((n,g) => n + g.countries.length,0);
   const exportRecsCSV = () => {
-    const rows = recsList.map(r => ({
+    const rows = recsClasses.map((r,i) => ({
       rec_id: r.id, name_fr: r.name.fr, name_en: r.name.en,
       founded: r.founded, headquarters: r.hq?.fr,
-      avoi_0_1: r.avoi,
+      avoi_0_1: r.avoi, avoi_year:2026,rank:i+1, min_0_1:r.min,max_0_1:r.max,
       member_states: Object.values(countryRecAffiliations).filter(a => a.includes(r.id)).length,
       members_iso2: Object.entries(countryRecAffiliations).filter(([, a]) => a.includes(r.id)).map(([iso]) => iso).join(' | '),
       key_instruments_fr: r.instruments?.fr,
-      dynamics_fr: r.dynamics?.fr,
+      key_instruments_en:r.instruments.en,headquarters_en:r.hq.en,
+      dynamics_fr:r.desc.fr, dynamics_en:r.desc.en,
       sources: (r.sources || []).map(s => s.url).join(' | '),
     }));
     downloadCSV('african_mobility_recs.csv', toCSV(rows));
@@ -8879,105 +8489,29 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab }) => {
           </div>
         )}
 
-        {activeSdgzTab === 'recs' && (
-          <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="surface bg-emerald-900 text-white p-6 md:p-8 rounded-xl shadow-md border border-emerald-800">
-
-              <h2 className="font-serif font-bold text-2xl mb-3">
-                 {tr({"fr": "Comment comparer les huit communautés régionales ?", "en": "How can the eight regional communities be compared?"},lang)}
-              </h2>
-              <Prose className="text-sm" lang={lang}>{tr({"fr": "L’indice AVOI mesure les formalités de visa à l’entrée. Les moyennes régionales regroupent les pays membres, dont certains appartiennent à plusieurs communautés. Consultez les textes de chaque communauté pour connaître les droits de résidence et de travail.", "en": "The AVOI measures visa requirements for entry. Regional averages include member countries, some of which belong to several communities. Consult each community’s legal instruments for residence and employment rights."},lang)}</Prose>
+        {activeSdgzTab === 'recs' && <div className="rec-analysis">
+          <section className="rec-chart">
+            <h2>{L('Comment comparer les huit communautés régionales ?', 'How do the eight regional communities compare?',{ar:'كيف نقارن بين المجموعات الإقليمية الثماني؟'})}</h2>
+            <p>{L('L’indice d’ouverture des visas (AVOI) mesure les conditions d’entrée des ressortissants des 53 autres pays africains. La moyenne d’une communauté porte sur cet ensemble de voyageurs. Elle ne mesure ni la réciprocité entre ses membres ni le droit de séjour ou de travail.',
+              'The Africa Visa Openness Index (AVOI) measures entry requirements for nationals of the other 53 African countries. A community’s average covers all these travellers. It does not measure reciprocity among its members or rights to stay or work.',
+              {ar:'يقيس المؤشر شروط دخول مواطني البلدان الأفريقية الـ53 الأخرى. ولا يقيس المعاملة بالمثل داخل المجموعة أو الحق في الإقامة والعمل.'})}</p>
+            <h3>{L('Ouverture des visas','Visa openness',{ar:'انفتاح التأشيرات'})} · AVOI 2026</h3>
+            <p className="rec-tip">{L('Choisissez une ligne pour ouvrir la fiche. Les scores vont de 0 à 1.', 'Select a row to open its profile. Scores range from 0 to 1.',{ar:'اختر سطراً لفتح البطاقة. تتراوح الدرجات بين 0 و1.'})}</p>
+            <div className="rec-bars">
+              {recsClasses.map(r=><button key={r.id} type="button" aria-pressed={r.id===currentRec.id}
+                aria-controls="communaute" onClick={()=>selectRec(r.id)} title={tr(recFullNames[r.id],lang)}>
+                <span>{tr(recNames[r.id],lang)}</span>
+                <span className="rec-track" dir="ltr" aria-hidden="true"><i style={{width:r.avoi*100+'%'}}/><b style={{left:recMean*100+'%'}}/></span>
+                <span dir="ltr">{scoreText(r.avoi,lang)}</span><ArrowRight size={15} aria-hidden="true"/>
+              </button>)}
             </div>
-
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <h3 className="text-sm font-bold text-slate-800 mb-1">
-                {tr({ fr: "Classement de l’ouverture visa (indice AVOI, 2026)", en: "Visa openness ranking (AVOI index, 2026)" }, lang)}
-              </h3>
-              <Prose className="text-xs text-slate-500 mb-5" lang={lang}>{tr({fr:"Pour chaque communauté, la BAD et la CUA calculent la moyenne des scores de ses membres envers l’ensemble des autres pays africains. La réciprocité au sein de la communauté est un indicateur distinct.",en:"For each community, the AfDB and AUC average its members’ scores towards all other African countries. Reciprocity within the community is a separate measure."},lang)}</Prose>
-              {/* UN TRAIT SANS LÉGENDE, POSÉ OÙ LES BARRES NE LE METTENT PAS.
-                  Ce repère était écrit en dur à 50,1 % — la moyenne publiée des huit CER
-                  telle que la publient la BAD et la Commission de l’UA. Or les
-                  huit scores affichés juste à côté, ceux-là mêmes que le rapport
-                  donne, ont pour moyenne arithmétique 0,458. Un lecteur qui fait
-                  l’addition trouve donc le trait quatre points trop à droite,
-                  et rien à l’écran ne lui disait ce qu’était ce trait : il
-                  n’avait ni libellé, ni infobulle.
-
-                  La règle de la plateforme veut qu’on recalcule plutôt qu’on
-                  reprenne. Le trait est donc la moyenne des huit barres, calculée
-                  sur elles, et il porte son nom. Le chiffre publié reste cité
-                  dans le chapô, avec l’écart énoncé : c’est une divergence de la
-                  source, et la masquer serait la reprendre à notre compte. */}
-              {(() => {
-                const moyenne = recsList.reduce((n, r) => n + r.avoi, 0) / recsList.length;
-                // UNE SEULE RÉFÉRENCE POUR LES DEUX GRAPHIQUES DE CETTE SECTION.
-                // Le rail des feuillets, plus haut, colore chaque CER selon
-                // qu'elle passe AVOI_MOYENNE — le chiffre publié. Tracer ici la
-                // moyenne arithmétique des huit barres aurait donné deux verdicts
-                // opposés pour le même objet : le COMESA, à 0,463, tombe sous
-                // 0,501 et au-dessus de 0,458. Un lecteur aurait vu la même CER
-                // dite en dessous à un endroit, au-dessus à l'autre.
-                //
-                // Le repère est donc partout le chiffre publié, et il porte son
-                // nom. L'écart avec la moyenne des huit barres se dit en toutes
-                // lettres, sous le graphique et dans le chapô : c'est une
-                // divergence de la source, et elle s'énonce plutôt qu'elle ne se
-                // tranche par un trait qu'on déplace en silence.
-                return (
-                  <>
-                    <div className="space-y-3">
-                      {[...recsList].sort((a, b) => b.avoi - a.avoi).map((rec) => (
-                        <div key={rec.id} className="flex items-center gap-3" title={`${tr(rec.name, lang)}: ${rec.avoi.toFixed(3)}`}>
-                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide w-16 shrink-0">{rec.id === 'censad' ? 'CEN-SAD' : rec.id.toUpperCase()}</span>
-                          <div className="flex-1 relative h-4 overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-                            <div className="h-full bg-blue-700 bar-fill" style={{ width: `${Math.max(4, rec.avoi * 100)}%` }}></div>
-                            <div className="absolute top-0 bottom-0 w-px" style={{ left: `${AVOI_MOYENNE * 100}%`, backgroundColor: 'var(--ink-mute)' }} />
-                          </div>
-                          <span className="text-xs font-bold text-slate-700 w-10 sm:w-12 text-end shrink-0 tabular-nums">{rec.avoi.toFixed(3)}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="note-source" style={{ marginTop: 'var(--pas-2)' }}>
-                      {tr({
-                        fr: `Le trait vertical marque la moyenne publiée des huit CER, ${formatNumber(AVOI_MOYENNE, lang)}. La moyenne arithmétique des huit scores ci-dessus vaut, elle, ${formatNumber(Math.round(moyenne * 1000) / 1000, lang)} : l’écart vient de la source, la plateforme le signale sans le corriger.`,
-                        en: `The vertical rule marks the published average of the eight RECs, ${formatNumber(AVOI_MOYENNE, lang)}. The arithmetic mean of the eight scores above is ${formatNumber(Math.round(moyenne * 1000) / 1000, lang)}: the divergence comes from the source, and the platform flags it rather than correcting it.`,
-                      }, lang)}
-                    </p>
-                  </>
-                );
-              })()}
-            </div>
-
-            {/* ------- Le feuilletage des huit Communautés -------
-                L'accordéon empilait huit blocs sur 2 381 px et n'en ouvrait
-                qu'un, alors que ces huit entités portent déjà un classement —
-                l'AVOI, du simple au double. Le rail le rend lisible : la
-                position EST le classement, et la fiche s'ouvre dessous. */}
-            <Carrousel
-              items={recsClasses}
-              carte={CarteCER}
-              lang={lang}
-              choisie={expandedRec ?? recsClasses[0].id}
-              onChoisir={setExpandedRec}
-              className="mb-8 print:hidden"
-              etiquette={tr({
-                fr: `${recsClasses.length} Communautés régionales — de la plus ouverte à la moins`,
-                en: `${recsClasses.length} Regional Economic Communities — most to least open`,
-              }, lang)}
-            />
-
-            <div className="print:hidden">
-              {(() => {
-                const rec = recsClasses.find(r => r.id === (expandedRec ?? recsClasses[0].id)) || recsClasses[0];
-                return (
-                  <div key={rec.id} className="fiche-entree">
-                    <DossierCER rec={rec} lang={lang} />
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-        )}
+            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids et certains pays appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
+              'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation and some countries belong to several groups. Each country counts once in the second.',
+              {ar:'يمثل الخط متوسط المجموعات الثماني ('+scoreText(recMean,lang)+'). وتنتمي بعض البلدان إلى أكثر من مجموعة. أما متوسط البلدان الـ54 ('+scoreText(countryMean,lang)+') فيحتسب كل بلد مرة واحدة.'})}</p>
+            <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource}]}/>
+          </section>
+          <DossierCER key={currentRec.id} lang={lang} rec={currentRec} list={recsClasses} onSelect={selectRec}/>
+        </div>}
 
         {/* ============================================================== */}
         {/* NOUVEAU TAB 3 : ÉTATS JURIDIQUES ET MATRICE DES 54 PAYS */}
@@ -9262,7 +8796,9 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
         icon={BookOpen}
       />
 
-      <BarreSection lang={lang} report={{id:'library',items:filteredSections}} />
+      <BarreSection lang={lang} report={{id:'library',items:filteredSections}}>
+        {filteredSections.length>0 && <CsvButton onClick={()=>exportLibraryCSV(filteredSections)} label={tr({fr:'Résultats · CSV',en:'Results · CSV',ar:'النتائج · CSV'},lang)}/>}
+      </BarreSection>
 
       {/* QUATRE COMPTES ÉCRITS À LA MAIN, DONT TROIS AVAIENT DÉRIVÉ.
             Ce panneau annonçait « Soixante-sept références » quand le bandeau,
@@ -9283,7 +8819,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
         <h2 className="surtitre flex items-center">
           <Star className="w-4 h-4 me-2 text-amber-500 fill-amber-400" />
           {tr({ fr: "Essentiels — pour commencer", en: "Essentials — start here" }, lang)}
-          <CsvButton onClick={exportLibraryCSV} label={tr({ fr: "Bibliographie (CSV)", en: "Bibliography (CSV)" }, lang)} className="ms-auto normal-case tracking-normal" />
+
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {essentials.map((item, idx) => <LibraryCard key={idx} item={item} lang={lang} essential />)}
@@ -10177,7 +9713,9 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
         icon={Brain}
       />
 
-      <BarreSection lang={lang} report={{id:'glossary',items:filteredCategories}} />
+      <BarreSection lang={lang} report={{id:'glossary',items:filteredCategories}}>
+        {filteredCategories.length>0 && <CsvButton onClick={()=>exportGlossaryCSV(filteredCategories)} label={tr({fr:'Résultats · CSV',en:'Results · CSV',ar:'النتائج · CSV'},lang)}/>}
+      </BarreSection>
 
 <Prose lang={lang}>{tr({fr:"Pour chaque terme, repérez le contexte. Une convention définit les personnes protégées, une enquête précise qui elle interroge et une série statistique indique qui elle compte.",en:"Check the context for each term. A convention defines who qualifies for protection, a survey identifies its respondents and a statistical series specifies whom it counts."},lang)}</Prose>
 
@@ -10186,9 +9724,9 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
         <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
           <h2 className="text-xl font-serif font-bold text-slate-900 flex items-center">
             <Brain className="w-5 h-5 me-2.5 text-teal-700" />
-            {tr({ fr: 'Glossaire & Concepts Clés', en: 'Glossary & Key Concepts' }, lang)}
+            {tr({ fr: 'Glossaire et concepts clés', en: 'Glossary & Key Concepts' }, lang)}
           </h2>
-          <CsvButton onClick={exportGlossaryCSV} label={tr({ fr: "Glossaire (CSV)", en: "Glossary (CSV)" }, lang)} />
+
         </div>
         <Prose className="text-sm text-slate-500 leading-relaxed mb-5" lang={lang}>{tr({ fr: `${totalTerms} termes techniques et notions théoriques mobilisés à travers cette plateforme, expliqués et référencés.`, en: `${totalTerms} technical terms and theoretical concepts used throughout this platform, explained and referenced.` }, lang)}</Prose>
         <div className="relative">
@@ -11100,24 +10638,26 @@ const lireURL = () => {
     lang, tab:tab==='data' && (bouts[2]==='sources'||(!bouts[2] && location.hash==='#data'))?'sources':tab,
     detail: tab==='data' ? null : bouts[2] ? decodeRoute(bouts[2]) :
       ['methodologie','methodology'].includes(seg)?'methode':null,
+    rec:tab==='governance' && voletDuSegment(tab,bouts[2])==='recs' && Object.hasOwn(recNames,q.get('cer')) ? q.get('cer'):null,
     couche: atlasLayers.some(l=>l.cle===q.get('couche')) ? q.get('couche') : null,
     region: Object.hasOwn(countryData,q.get('region')) ? q.get('region') : null,
   };
 };
 
-const viewPath = ({ lang, tab, detail, couche, region }) => {
+const viewPath = ({ lang, tab, detail, couche, region, rec }) => {
   const seg = tr(ROUTES[tab], lang) || tr(ROUTES.atlas, lang);
   const chemin = `/${lang}/${seg}${detail ? `/${detail}` : ''}`;
   // On ne note que ce qui s ecarte du defaut : ecrire « couche=accueil » sur
   // toutes les adresses les allongerait sans rien dire.
   const q = new URLSearchParams();
+  if (tab==='governance' && voletDuSegment(tab,detail)==='recs' && Object.hasOwn(recNames,rec)) q.set('cer',rec);
   if (couche && couche !== 'accueil') q.set('couche', couche);
   if (region && region !== 'all') q.set('region', region);
   return chemin + (q.toString() ? '?'+q : '');
 };
 
-const ecrireURL = ({ lang, tab, detail, couche, region }, remplacer = false) => {
-  const url=new URL(viewPath({lang,tab,detail,couche,region}),window.location.origin);
+const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false) => {
+  const url=new URL(viewPath({lang,tab,detail,couche,region,rec}),window.location.origin);
   const q=url.searchParams;
   if (tab==='data') {
     const incoming=new URLSearchParams(window.location.search);
@@ -11225,6 +10765,7 @@ export default function App() {
 
   const [expandedIndicator, setExpandedIndicator] = useState(null);
   // La Gouvernance ouvre sur l’Union africaine, pas sur l’Agenda 2030.
+  const [expandedRec,setExpandedRec]=useState(depart.rec);
   const [activeSdgzTab, setActiveSdgzTab] = useState(depart.tab==='governance' && depart.view || 'au');
   // Le volet d'ouverture est la signature, pas la bibliothèque : on arrive par
   // « qui fait cela », on descend vers l'appareil.
@@ -11318,16 +10859,16 @@ export default function App() {
     return segmentDuVolet(activeTab, cle, lang);
   }, [activeTab, paysSlug, voletMobilites, activeSdgzTab, activeResourceTab, lang]);
 
-  const citationURL='https://souths-mobility.vercel.app'+viewPath({lang,tab:activeTab,detail:segmentDetail,
+  const citationURL='https://souths-mobility.vercel.app'+viewPath({lang,tab:activeTab,detail:segmentDetail,rec:expandedRec,
     couche:activeTab==='atlas'?coucheAtlas:null,region:activeTab==='atlas'?activeSubRegion:null});
   const initialURL=useRef(true);
   useEffect(() => {
-    ecrireURL({ lang, tab: activeTab, detail: segmentDetail, couche: activeTab==="atlas"?coucheAtlas:null, region: activeTab==="atlas"?activeSubRegion:null },initialURL.current);
+    ecrireURL({ lang, tab: activeTab, detail: segmentDetail,rec:expandedRec, couche: activeTab==="atlas"?coucheAtlas:null, region: activeTab==="atlas"?activeSubRegion:null },initialURL.current);
     initialURL.current=false;
   // Les reglages de vue font partie de l adresse : sans eux dans les
   // dependances, l effet ne se rejoue pas quand on change de couche ou de
   // region, et l URL reste sur l etat precedent.
-  }, [lang, activeTab, segmentDetail, coucheAtlas, activeSubRegion]);
+  }, [lang, activeTab, segmentDetail, coucheAtlas, activeSubRegion,expandedRec]);
 
   // Precedent / suivant du navigateur.
   useEffect(() => {
@@ -11346,7 +10887,7 @@ export default function App() {
         setShowModal(false);
         const cle = voletDuSegment(e.tab, e.detail) || defautDe(e.tab);
         if (e.tab === 'mobilites' && cle) setVoletMobilites(cle);
-        if (e.tab === 'governance' && cle) setActiveSdgzTab(cle);
+        if (e.tab === 'governance' && cle) {setActiveSdgzTab(cle);setExpandedRec(e.rec);}
         if (e.tab === 'about' && cle) setActiveResourceTab(cle);
       }
     };
@@ -11536,14 +11077,14 @@ export default function App() {
     downloadCSV('african_mobility_country_indicators_'+activeSubRegion+'.csv', toCSV(rows));
   };
 
-  const exportEvidenceCSV = () => {
-    const rows = evidenceCheckData.map(e => ({
+  const exportEvidenceCSV = selected => {
+    const rows = selected.map(e => ({
       id: e.id, category_fr: e.category?.fr, category_en: e.category?.en,
       confidence: e.confidence_level, verdict_fr: e.verdict?.fr, verdict_en: e.verdict?.en,
       claim_fr: e.narrative?.fr, claim_en: e.narrative?.en,
       reality_fr: e.reality?.fr, reality_en: e.reality?.en,
       sources: (e.sources?.fr || []).join(' | '),
-      limits_fr: e.limits?.fr,
+      limits_fr:e.limits?.fr,limits_en:e.limits?.en,sources_en:(e.sources?.en||[]).join(' | '),
     }));
     downloadCSV('african_mobility_evidence_check.csv', toCSV(rows));
   };
@@ -11559,8 +11100,8 @@ export default function App() {
     downloadCSV('african_mobility_census_question_depth_2010round.csv', toCSV(rows));
   };
 
-  const exportGlossaryCSV = () => {
-    const rows = glossaryData.flatMap(cat => cat.terms.map(t => ({
+  const exportGlossaryCSV = selected => {
+    const rows = selected.flatMap(cat => cat.terms.map(t => ({
       category_fr: cat.category?.fr, category_en: cat.category?.en,
       term_fr: t.term, term_en: t.en_term,
       definition_fr: t.fr, definition_en: t.en,
@@ -11570,12 +11111,12 @@ export default function App() {
     downloadCSV('african_mobility_glossary.csv', toCSV(rows));
   };
 
-  const exportLibraryCSV = () => {
-    const rows = libraryData.flatMap(sec => sec.items.map(i => ({
+  const exportLibraryCSV = selected => {
+    const rows = selected.flatMap(sec => sec.items.map(i => ({
       section_fr: sec.section?.fr, section_en: sec.section?.en,
       title: i.title, year: i.year,
       type_fr: i.type?.fr, type_en: i.type?.en,
-      description_fr: i.desc?.fr, url: i.url || '',
+      description_fr:i.desc?.fr,description_en:i.desc?.en, url: i.url || '',
       essential: i.essential ? 'yes' : 'no',
     })));
     downloadCSV('african_mobility_library.csv', toCSV(rows));
@@ -11811,7 +11352,7 @@ export default function App() {
                deja l’export PDF — plus de saut vers une autre section. */
             ouvrirPays={(id) => { setActiveSubTab(id); setShowModal(true); }}
             setVoletMobilites={setVoletMobilites}
-            setSousOngletGouvernance={setActiveSdgzTab}
+            setSousOngletGouvernance={(view,rec)=>{setActiveSdgzTab(view);setExpandedRec(rec||null)}}
             activeSubRegion={activeSubRegion} setActiveSubRegion={setActiveSubRegion}
             searchTerm={searchTerm} setSearchTerm={setSearchTerm}
             scope={currentCountries} display={overview}
@@ -11834,7 +11375,7 @@ export default function App() {
           <TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} />
         )}
         {activeTab === 'governance' && (
-          <TabGovernance text={text} lang={lang} activeSdgzTab={activeSdgzTab} setActiveSdgzTab={setActiveSdgzTab} />
+          <TabGovernance expandedRec={expandedRec} setExpandedRec={setExpandedRec} text={text} lang={lang} activeSdgzTab={activeSdgzTab} setActiveSdgzTab={setActiveSdgzTab} />
         )}
         {activeTab === 'about' && (
           <div className="space-y-8">
