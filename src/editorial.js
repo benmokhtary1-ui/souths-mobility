@@ -3,7 +3,7 @@
 const intros = {
   home: [
     ['African Mobility Hub','Penser les mobilités','depuis l’Afrique','Des données, des enquêtes et des textes en accès libre pour comprendre les migrations dans 54 pays africains et les liens du continent avec ses diasporas.'],
-    ['African Mobility Hub','Understanding mobility','from Africa','Explore open data, surveys and legal texts on migration across 54 African countries and the continent’s ties with its diasporas.'],
+    ['African Mobility Hub','An African perspective','on mobility','Explore open data, surveys and legal texts on migration across 54 African countries and the continent’s ties with its diasporas.'],
     ['African Mobility Hub','فهم التنقّلات','من منظور أفريقي','بيانات واستطلاعات ونصوص قانونية متاحة للجميع لفهم الهجرة في 54 بلدًا أفريقيًا وروابط القارة بجالياتها في الخارج.']],
   atlas: [
     ['Atlas','Comment les mobilités','varient-elles selon les pays ?','Choisissez une question, puis un pays pour consulter sa fiche.'],

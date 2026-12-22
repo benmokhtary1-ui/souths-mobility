@@ -1,153 +1,163 @@
-// One text for the landing page and the downloadable brief. Keep each
-// reference beside the argument it supports, including the Hub's own ratio.
+// Shared by the home page and its PDF. The ratio is the Hub's calculation
+// on the bilateral UN DESA matrix for the 54 countries covered here.
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './mondeData.js';
+import {voices} from './africanEvidence.js';
 
 const references = {
-  accra: {
-    label:'Ghana Statistical Service · 2021 PHC · Thematic Report on Migration · Table 4.3',
-    url:'https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf'
-  },
-  stock: {
-    label:'UN DESA · International Migrant Stock ' + intra.annee + ' · Destination and origin',
-    url:SOURCE_MONDE.url
-  },
-  protocol: {
-    label:'Union africaine · Protocole sur la libre circulation · 2018',
-    url:'https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons'
-  },
-  survey: {
-    label:'Afrobarometer · African Insights 2026 · Beyond Borders · Fig. 7–8',
-    url:'https://www.afrobarometer.org/feature/african-insights-2026-beyond-borders-citizen-perspectives-on-a-shifting-global-order/'
-  }
+  stock: ['UN DESA · International Migrant Stock '+intra.annee+' · Destination and origin',SOURCE_MONDE.url],
+  refugees: [
+    ['OUA · Convention sur les réfugiés · 1969 · art. I, § 2','OAU · Refugee Convention · 1969 · Art. I(2)','منظمة الوحدة الأفريقية · اتفاقية اللاجئين · 1969 · المادة الأولى، الفقرة 2'],
+    'https://au.int/en/treaties/oau-convention-governing-specific-aspects-refugee-problems-africa',
+    'https://au.int/fr/treaties/convention-de-loua-regissant-les-aspects-propres-aux-problemes-des-refugies-en-afrique'
+  ],
+  kampala: [
+    ['Union africaine · Convention de Kampala · 2009','African Union · Kampala Convention · 2009','الاتحاد الأفريقي · اتفاقية كمبالا · 2009'],
+    'https://au.int/en/treaties/african-union-convention-protection-and-assistance-internally-displaced-persons-africa',
+    'https://au.int/fr/treaties/convention-de-lunion-africaine-sur-la-protection-et-lassistance-aux-personnes-deplacees-en'
+  ],
+  agenda: [
+    ['Union africaine · Agenda 2063 · Aspiration 2','African Union · Agenda 2063 · Aspiration 2','الاتحاد الأفريقي · أجندة 2063 · الطموح الثاني'],
+    'https://au.int/en/agenda2063/aspirations','https://au.int/fr/agenda2063/aspirations'
+  ],
+  protocol: [
+    ['Union africaine · Protocole sur la libre circulation · 2018','African Union · Free Movement Protocol · 2018','الاتحاد الأفريقي · بروتوكول حرية التنقل · 2018'],
+    'https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons',
+    'https://au.int/fr/treaties/protocole-au-traite-instituant-la-communaute-economique-africaine-relatif-la-libre'
+  ],
+  survey: ['Afrobarometer · African Insights 2026 · Beyond Borders · Fig. 7–8',
+    'https://www.afrobarometer.org/feature/african-insights-2026-beyond-borders-citizen-perspectives-on-a-shifting-global-order/'],
+  observatory: [
+    ['Observatoire africain des migrations · Mandat et missions','African Migration Observatory · Mandate and objectives','المرصد الأفريقي للهجرة · المهام والأهداف'],
+    'https://amo.au.int/index.php/en/about','https://amo.au.int/fr/node/4'
+  ]
 };
 
-export function openingNote(lang='fr') {
-  const format = new Intl.NumberFormat(lang==='ar'?'ar-u-nu-latn':lang,{maximumFractionDigits:1});
-  const total = format.format(intra.partants/1e6);
-  const within = format.format(intra.dansUnAutreEtatUA/1e6);
-  const pct = format.format(intra.dansUnAutreEtatUA/intra.partants*100);
-  const year = intra.annee;
-  const accra = format.format(1492378);
-  const protocol = {...references.protocol, label:lang==='fr'?references.protocol.label:
-    lang==='ar'?'الاتحاد الأفريقي · بروتوكول حرية التنقل · 2018':'African Union · Free Movement Protocol · 2018'};
-  const texts = {
-    fr: {
+export function openingNote(language='fr') {
+  const lang=['fr','en','ar'].includes(language)?language:'fr';
+  const index=['fr','en','ar'].indexOf(lang);
+  const refs=(...ids)=>ids.map(id=>{
+    const [label,url,fr]=references[id];
+    return {label:Array.isArray(label)?label[index]:label,url:lang==='fr' && fr?fr:url};
+  });
+  const format=new Intl.NumberFormat(lang==='ar'?'ar-u-nu-latn':lang,{maximumFractionDigits:1});
+  const total=format.format(intra.partants/1e6);
+  const within=format.format(intra.dansUnAutreEtatUA/1e6);
+  const pct=format.format(intra.dansUnAutreEtatUA/intra.partants*100);
+  const year=intra.annee;
+  const n=Object.keys(voices).length;
+  // Published multi-country results, not reconstructed from rounded national percentages.
+  const support=56, difficult=63;
+  const texts={
+    fr:{
       label:'Note d’ouverture',
-      title:'Deux arrivées à Accra',
-      lead:'Imaginons deux personnes qui quittent leur ville natale pour s’installer à Accra. L’une vient de Kumasi, au Ghana, l’autre de Lomé, au Togo. Une seule a franchi une frontière nationale. Pour la ville qui doit prévoir des logements et des transports, les deux comptent.',
+      title:'Les mobilités au cœur du projet africain',
+      lead:'Que signifie, pour une Africaine ou un Africain, pouvoir construire sa vie à l’échelle du continent ? Notre ambition est panafricaine. Les sociétés africaines doivent pouvoir définir les questions que l’on pose sur leurs mobilités, produire les savoirs qui les éclairent et décider des politiques qui en découlent.',
       chapters:[
         {
-          title:'Ce que la ville voit',
+          id:'geography',title:'Des vies entre plusieurs lieux',
           paragraphs:[
-            `En 2021, le Ghana Statistical Service a recensé dans la région du Grand Accra ${accra} personnes nées dans une autre région du Ghana. Ce chiffre dit l’importance des migrations internes. Il ne dit ni quand ces personnes sont arrivées, ni combien de fois elles ont déménagé.`,
-            'Si la ville s’en tenait aux seules statistiques internationales, l’arrivée depuis Kumasi lui échapperait. C’est le point de départ du Hub. Quelles données faut-il réunir pour répondre aux questions que se posent les habitants, les collectivités et les chercheurs du continent ?'
-          ],
-          refs:[references.accra]
+            'Les migrations internes redessinent les liens entre villes et campagnes. La transhumance et le commerce transfrontalier font vivre des régions entières. Les diasporas relient l’Afrique au reste du monde par les solidarités familiales, les investissements et la circulation des savoirs.',
+            `En ${year}, sur les ${total} millions de migrants internationaux originaires des 54 pays étudiés, ${within} millions vivaient dans un autre de ces pays, soit ${pct} %. Ce calcul du Hub, fondé sur les estimations des Nations unies, situe les personnes selon leur lieu de résidence. Les migrations internes et les allers-retours sans changement de résidence échappent à ce décompte.`
+          ]
         },
         {
-          title:'Où vit-on quand on quitte son pays ?',
+          id:'rights',title:'Des droits pensés en Afrique',
           paragraphs:[
-            `En ${year}, sur les ${total} millions de migrants internationaux originaires des 54 pays étudiés, ${within} millions vivaient dans un autre de ces pays, soit ${pct} %. Nous avons calculé cette part à partir des estimations des Nations unies par pays d’origine et de résidence.`,
-            'Plus d’une personne sur deux résidait donc sur le continent. Cette photographie des lieux de résidence ne permet pas de compter les allers-retours. Combien de personnes traversent régulièrement une frontière pour étudier, commercer ou retrouver leur famille sans changer de domicile ?'
-          ],
-          refs:[references.stock]
+            'En 1969, les États africains ont élargi la définition du réfugié. La convention de l’Organisation de l’unité africaine protège notamment les personnes contraintes de chercher refuge hors de leur pays à la suite d’événements qui troublent gravement l’ordre public.',
+            'En 2009, la Convention de Kampala a précisé les obligations des États parties envers les personnes déplacées à l’intérieur de leur pays. Une même crise peut ainsi séparer des familles dont les membres relèvent de protections différentes selon qu’ils ont franchi ou non une frontière.'
+          ]
         },
         {
-          title:'Du droit de circuler au passage de la frontière',
+          id:'integration',title:'Comment se vit l’intégration africaine ?',
           paragraphs:[
-            'Le protocole adopté par l’Union africaine en 2018 distingue l’entrée, la résidence et l’établissement. Une dispense de visa suffit-elle pour ouvrir un commerce à destination ? La réponse dépend aussi des accords régionaux, du droit national et des démarches qu’exigent les administrations.',
-            'Dans les 38 pays étudiés par Afrobarometer en 2024 et 2025, 56 % des personnes interrogées en moyenne soutiennent la libre circulation dans leur sous-région. À une autre question, 63 % jugent difficile de franchir les frontières pour travailler ou commercer. Ces réponses éclairent les attentes et les obstacles perçus. Pour en connaître les causes, il faut aussi enquêter aux postes-frontières.'
-          ],
-          refs:[protocol,references.survey]
+            'Avec l’Agenda 2063, l’Union africaine fait de la libre circulation une ambition continentale. Son protocole de 2018 distingue l’entrée, la résidence et l’établissement. Pour qui souhaite exercer un métier dans un pays voisin, tout dépend aussi des accords régionaux, des lois nationales et des démarches exigées sur place.',
+            `Dans les ${n} pays couverts par Afrobarometer en 2024 et 2025, ${support} % des répondants soutiennent, en moyenne, la libre circulation dans leur sous-région. À une autre question, ${difficult} % jugent difficile de franchir les frontières pour travailler ou commercer. Pour situer les obstacles, il faut aussi écouter les voyageurs et les agents aux frontières.`
+          ]
         },
         {
-          title:'Des savoirs à mettre en commun',
+          id:'knowledge',title:'Faire des savoirs africains un bien commun',
           paragraphs:[
-            'African Mobility Hub réunit en accès libre des recensements, des enquêtes, des textes juridiques et des travaux de recherche. Une journaliste peut remonter à la source d’un chiffre, une association documenter un obstacle et une équipe de recherche comparer les réponses de plusieurs pays à un même enjeu.',
-            'Notre ambition est de faire travailler ensemble celles et ceux qui produisent ces savoirs en Afrique et dans ses diasporas. Une enquête locale, une définition mieux adaptée ou un chiffre rectifié peuvent changer la lecture d’un phénomène à l’échelle du continent. C’est aussi ainsi que les sociétés africaines prennent part à la définition des politiques qui les concernent.'
-          ],
-          refs:[]
+            'Un recensement national situe les populations. Une enquête de terrain peut expliquer pourquoi certaines personnes partent et d’autres restent, par choix ou faute de moyens. À l’échelle du continent, l’Observatoire africain des migrations travaille avec les instituts nationaux de statistique pour rendre leurs données comparables.',
+            'Initiative indépendante, African Mobility Hub réunit en accès libre données, textes juridiques et recherches. Chacun peut vérifier un chiffre, documenter un obstacle ou éclairer une décision. En rapprochant chercheurs, associations et institutions d’Afrique et de ses diasporas, nous voulons que les questions soulevées localement orientent la recherche et le débat public à l’échelle du continent.'
+          ]
         }
       ]
     },
-    en: {
+    en:{
       label:'Opening note',
-      title:'Two arrivals in Accra',
-      lead:'Imagine two people leaving their home towns to settle in Accra. One comes from Kumasi in Ghana, the other from Lomé in Togo. Only one has crossed a national border. For a city planning housing and transport, both count.',
+      title:'Mobility at the heart of Africa’s shared future',
+      lead:'What does it mean for Africans to be able to build a life across the continent? Our starting point is pan-African. African societies should be able to set the questions we ask about mobility, produce the knowledge to answer them and shape the policies that follow.',
       chapters:[
         {
-          title:'What the city sees',
+          id:'geography',title:'Lives that span several places',
           paragraphs:[
-            `In 2021 the Ghana Statistical Service counted ${accra} people in Greater Accra who were born in another region of Ghana. The figure shows the scale of internal migration. It tells us neither when people arrived nor how often they moved.`,
-            'A city relying solely on international migration statistics would miss the arrival from Kumasi. That is where the Hub starts. What data do we need to answer the questions that residents, local authorities and researchers across Africa are asking?'
-          ],
-          refs:[references.accra]
+            'Internal migration reshapes ties between cities and rural communities. Seasonal livestock movements and cross-border trade sustain livelihoods across entire regions. Diasporas connect Africa to the rest of the world through family support, investment and the exchange of knowledge.',
+            `In ${year}, ${within} million of the ${total} million international migrants from the 54 countries studied lived in another of those countries. The Hub calculated this share (${pct}%) from United Nations estimates by origin and residence. The figures leave out moves within a country and repeated journeys that involve no change of residence.`
+          ]
         },
         {
-          title:'Where do people live after leaving their country?',
+          id:'rights',title:'How Africa has shaped protection',
           paragraphs:[
-            `In ${year}, of the ${total} million international migrants from the 54 countries covered here, ${within} million lived in another of those countries. We calculated this share (${pct}%) from United Nations estimates by country of origin and residence.`,
-            'More than half lived on the continent. This snapshot of residence cannot capture repeated journeys. How many people regularly cross a border to study, trade or visit family while keeping their home on the other side?'
-          ],
-          refs:[references.stock]
+            'Africa has helped broaden the scope of international protection. In 1969, the Organisation of African Unity extended the refugee definition to cover people forced to seek refuge outside their country by circumstances including events that seriously disturb public order.',
+            'In 2009, the Kampala Convention set out obligations for states parties towards people displaced within their own country. A single crisis can split a family across a border. The legal protections available to its members can differ depending on who crossed it.'
+          ]
         },
         {
-          title:'From a right to a border crossing',
+          id:'integration',title:'What does African integration mean in daily life?',
           paragraphs:[
-            'The protocol adopted by the African Union in 2018 distinguishes entry, residence and establishment. Does a visa exemption entitle someone to open a shop abroad? Regional agreements, national law and local administrative procedures also shape the answer.',
-            'Across the 38 countries Afrobarometer surveyed in 2024 and 2025, an average of 56% of respondents supported free movement in their subregion. In a separate question, 63% said crossing borders for work or trade was difficult. These responses tell us about preferences and perceived barriers. Understanding the causes also requires fieldwork at border posts.'
-          ],
-          refs:[protocol,references.survey]
+            'The African Union’s Agenda 2063 makes free movement a continental priority. Its 2018 protocol distinguishes entry, residence and establishment. For someone planning to work in a neighbouring country, regional agreements, national law and local administrative procedures also matter.',
+            `Across the ${n} countries Afrobarometer surveyed in 2024 and 2025, an average of ${support}% of respondents supported free movement within their region. In a separate question, ${difficult}% said crossing borders to work or trade was difficult. Where do people encounter barriers? Travellers and the officials who apply the rules can help answer that question.`
+          ]
         },
         {
-          title:'Building shared knowledge',
+          id:'knowledge',title:'Sharing knowledge across Africa',
           paragraphs:[
-            'African Mobility Hub brings census data, surveys, legal texts and research together in one open resource. A journalist can trace a figure to its source, a community organisation can document a barrier and researchers can compare how countries address a shared concern.',
-            'We want people who produce knowledge in Africa and its diasporas to work together. A local survey, a more appropriate definition or a corrected figure can change how we understand mobility across the continent. This is one way African societies can shape the policies that affect them.'
-          ],
-          refs:[]
+            'A national census shows where people live. Field research can help explain why some leave and others stay, by choice or for lack of means. Across the continent, the African Migration Observatory works with national statistical offices to make their data comparable.',
+            'African Mobility Hub is an independent initiative. We bring together open data, legal texts and research so local authorities can inform decisions, associations can document barriers and anyone can check a figure. We want researchers, practitioners and institutions across Africa and its diasporas to work together so a question raised locally can shape research and public debate across the continent.'
+          ]
         }
       ]
     },
-    ar: {
+    ar:{
       label:'كلمة افتتاحية',
-      title:'شخصان يصلان إلى أكرا',
-      lead:'لنتخيّل شخصين غادرا مدينتي مولدهما للاستقرار في أكرا. جاء أحدهما من كوماسي في غانا والآخر من لومي في توغو. عبر أحدهما فقط حدودًا دولية. أمّا المدينة التي تخطّط للسكن والنقل فعليها أن تأخذ كليهما في الحسبان.',
+      title:'التنقّل في صميم المشروع الأفريقي',
+      lead:'ماذا يعني أن يكون في وسع الأفريقيات والأفريقيين بناء حياتهم على امتداد القارة؟ ننطلق من رؤية وحدوية أفريقية تؤكد حق المجتمعات الأفريقية في تحديد الأسئلة التي تطرحها حول تنقّلاتها وإنتاج المعارف التي تساعد على فهمها وصياغة السياسات المترتبة عليها.',
       chapters:[
         {
-          title:'ما تراه المدينة',
+          id:'geography',title:'حياة تتوزّع بين أماكن عدّة',
           paragraphs:[
-            `في عام 2021 أحصى جهاز الإحصاء الغاني في إقليم أكرا الكبرى ${accra} شخصًا وُلدوا في أقاليم أخرى من غانا. يبيّن هذا الرقم حجم الهجرة الداخلية، لكنه لا يحدّد متى وصل هؤلاء الأشخاص ولا عدد المرات التي غيّروا فيها مسكنهم.`,
-            'لو اكتفت المدينة بإحصاءات الهجرة الدولية لغاب عنها القادم من كوماسي. من هنا تنطلق المنصة. ما البيانات التي نحتاج إلى جمعها للإجابة عن أسئلة السكان والسلطات المحلية والباحثين في القارة؟'
-          ],
-          refs:[references.accra]
+            'تعيد الهجرة الداخلية تشكيل الروابط بين المدن والأرياف. ويشكّل الترحال الموسمي للرعاة والتجارة عبر الحدود مصدر رزق في مناطق بأكملها. وتربط الجاليات الأفريقية القارة ببقية العالم عبر التضامن الأسري والاستثمار وتبادل المعارف.',
+            `في عام ${year}، كان ${within} مليوناً من أصل ${total} مليون مهاجر دولي من البلدان الأفريقية الـ54 المشمولة بالدراسة يقيمون في بلد آخر منها، أي ${pct}%. حسبت المنصة هذه النسبة استناداً إلى تقديرات الأمم المتحدة بحسب بلد المنشأ والإقامة. ولا يشمل هذا الإحصاء الهجرة الداخلية ولا التنقّلات المتكرّرة التي لا يصاحبها تغيير في بلد الإقامة.`
+          ]
         },
         {
-          title:'أين يعيش من يغادر بلده؟',
+          id:'rights',title:'إسهام أفريقيا في تطوير حق الحماية',
           paragraphs:[
-            `في عام ${year} بلغ عدد المهاجرين الدوليين من البلدان الـ54 المشمولة بالدراسة ${total} مليونًا، منهم ${within} مليونًا يعيشون في بلد آخر من هذه البلدان. حسبنا هذه النسبة البالغة ${pct}% استنادًا إلى تقديرات الأمم المتحدة حسب بلد المنشأ وبلد الإقامة.`,
-            'أي إنّ أكثر من النصف يقيمون في القارة. ولا تتيح لنا بيانات الإقامة في تاريخ محدّد إحصاء الرحلات المتكرّرة. كم شخصًا يعبر الحدود بانتظام للدراسة أو التجارة أو زيارة الأسرة ويحتفظ بمسكنه على الجانب الآخر؟'
-          ],
-          refs:[references.stock]
+            'أسهمت أفريقيا في توسيع نطاق الحماية الدولية. ففي عام 1969 وسّعت منظمة الوحدة الأفريقية تعريف اللاجئ ليشمل من يضطرون إلى التماس اللجوء خارج بلدهم، لأسباب منها أحداث تخلّ بالنظام العام إخلالاً جسيماً.',
+            'وفي عام 2009 حدّدت اتفاقية كمبالا التزامات الدول الأطراف تجاه النازحين داخل بلدانهم. وقد تفرّق الأزمة الواحدة بين أفراد أسرة واحدة فيخضعون لأطر حماية قانونية مختلفة تبعاً لعبورهم الحدود أو بقائهم داخل البلد.'
+          ]
         },
         {
-          title:'من حق التنقّل إلى عبور الحدود',
+          id:'integration',title:'كيف يعيش الناس التكامل الأفريقي؟',
           paragraphs:[
-            'يميّز البروتوكول الذي اعتمده الاتحاد الأفريقي عام 2018 بين حق الدخول وحق الإقامة وحق التأسيس. هل يكفي الإعفاء من التأشيرة لفتح متجر في بلد آخر؟ تتوقّف الإجابة أيضًا على الاتفاقيات الإقليمية والقوانين الوطنية والإجراءات الإدارية.',
-            'في البلدان الـ38 التي شملتها استطلاعات أفروباروميتر عامي 2024 و2025، أيّد 56% من المستجوبين في المتوسط حرية التنقّل داخل منطقتهم الفرعية. وفي سؤال آخر، رأى 63% أن عبور الحدود للعمل أو التجارة صعب. تعكس الإجابات التطلعات والعوائق المتصوّرة، ويقتضي فهم أسبابها بحثًا ميدانيًا عند المعابر الحدودية.'
-          ],
-          refs:[protocol,references.survey]
+            'جعل الاتحاد الأفريقي حرية التنقّل هدفاً قارياً في أجندة 2063. ويميّز بروتوكول عام 2018 بين الدخول والإقامة والتأسيس. ومن يرغب في العمل في بلد مجاور تعنيه أيضاً الاتفاقيات الإقليمية والقوانين الوطنية والإجراءات الإدارية المحلية.',
+            `في البلدان الـ${n} التي شملتها استطلاعات أفروباروميتر عامي 2024 و2025، أيّد في المتوسط ${support}% من المستجيبين حرية التنقّل داخل منطقتهم. وفي سؤال آخر، رأى ${difficult}% أن عبور الحدود للعمل أو التجارة صعب. أين تكمن العوائق؟ يساهم المسافرون والموظفون المكلّفون بتطبيق القواعد في الإجابة عن هذا السؤال.`
+          ]
         },
         {
-          title:'بناء معرفة مشتركة',
+          id:'knowledge',title:'المعرفة الأفريقية ملك للجميع',
           paragraphs:[
-            'تتيح المنصة مجانًا بيانات التعدادات والاستطلاعات والنصوص القانونية والأبحاث. يمكن لصحفية أن تتتبّع مصدر رقم، ولجمعية أن توثّق عقبة، ولفريق بحث أن يقارن بين استجابات بلدان مختلفة لتحدٍّ مشترك.',
-            'نطمح إلى جمع منتجي المعرفة في أفريقيا وفي الشتات للعمل معًا. فقد يغيّر بحث محلي أو تعريف أدقّ أو تصحيح رقم فهمنا للتنقّل على مستوى القارة. وبذلك تساهم المجتمعات الأفريقية في صياغة السياسات التي تمسّها.'
-          ],
-          refs:[]
+            'يحدّد التعداد الوطني أماكن إقامة السكان. ويمكن للبحث الميداني أن يفسّر لماذا يغادر البعض ويبقى آخرون، باختيارهم أو لقلّة الإمكانات. وعلى مستوى القارة، يعمل المرصد الأفريقي للهجرة مع المعاهد الوطنية للإحصاء لتعزيز قابلية بياناتها للمقارنة.',
+            'منصة African Mobility Hub مبادرة مستقلة تتيح للجميع البيانات والنصوص القانونية والأبحاث. تستطيع الجماعات المحلية الاستناد إليها لاتخاذ قرار، والجمعيات توثيق عقبة، وأي شخص التحقّق من رقم. ونسعى إلى جمع الباحثين والعاملين في الميدان والمؤسسات في أفريقيا وفي جالياتها، كي تساهم الأسئلة التي تُطرح محلياً في توجيه البحث والنقاش العام على صعيد القارة.'
+          ]
         }
       ]
     }
   };
-  return texts[lang] || texts.fr;
+  const sources={
+    geography:refs('stock'),rights:refs('refugees','kampala'),
+    integration:refs('agenda','protocol','survey'),knowledge:refs('observatory')
+  };
+  const note=texts[lang];
+  return {...note,chapters:note.chapters.map(c=>({...c,refs:sources[c.id]}))};
 }
