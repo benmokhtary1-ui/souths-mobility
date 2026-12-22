@@ -17,7 +17,7 @@ export const measures={
   refuge:['Réfugiés accueillis · personnes','Hosted refugees · people',c=>c.refugees_hosted,UNHCR_SOURCE.url,2024]
 };
 export const pairs=[
-  ['support','easy','Le premier indicateur mesure le soutien à la libre circulation. Le second mesure la facilité perçue du passage de la frontière. Les moyennes nationales ne disent pas si les mêmes personnes ont donné les deux réponses.','The first measure concerns support for free movement. The second asks how easy it seems to cross a border. National averages cannot tell us whether the same people gave both answers.'],
+  ['support','easy','Le graphique retient les réponses « facile » et « très facile ». Le volet consacré à l’enquête présente les réponses « difficile » et « très difficile ». Les autres réponses et les arrondis peuvent laisser un écart avec 100 %. Les résultats nationaux ne disent pas qui a donné les deux réponses.','The plot uses “easy” and “very easy”. The survey panel reports “difficult” and “very difficult”. Other responses and rounding can leave a gap from 100%. National results cannot tell us which individuals gave both answers.'],
   ['support','visa','Les habitants parlent de leur région. L’indice mesure les formalités imposées aux ressortissants de 53 autres pays africains. Les populations, le sens du passage et les dates diffèrent.','Residents discuss their region. The index measures entry rules for 53 other African nationalities. Direction, populations and dates differ.'],
   ['stock','refuge','Les deux effectifs dépendent de la taille des pays. Une personne réfugiée peut aussi figurer dans le stock migratoire. Ne pas additionner ces colonnes.','Both counts depend on country size. Refugees may already be included in migrant stocks. Do not add the columns.'],
   ['share','refuge','Le passage à une part de population sur un seul axe modifie la comparaison. Les réfugiés restent en effectif brut. Il faudrait deux dénominateurs harmonisés pour comparer des taux.','Only one axis is population-adjusted. Refugees are still counted in persons. Comparing rates requires harmonised denominators.'],
@@ -60,7 +60,10 @@ function reading(x,y,lang,hit,valid,rho,range){
     cash:v=>L('les transferts reçus représentent '+v+' du PIB en 2024','remittances received account for '+v+' of GDP in 2024'),
     women:v=>L('les femmes représentent '+v+' des migrants internationaux en 2024','women account for '+v+' of international migrants in 2024')
   };
-  const example=hit.name+' — '+phrases[x](a)+L(' et ',' and ')+phrases[y](b)+'.';
+  const example=hit.name+' — '+phrases[x](a)+L(' et ',' and ')+phrases[y](b)+'.'+(y==='easy'
+    ? L(' Dans ce même pays, '+voices[hit.iso].difficult+' % jugent le passage difficile.',
+        ' In the same country, '+voices[hit.iso].difficult+'% describe crossing as difficult.')
+    : '');
   const unstable=range && range[0]<0 && range[1]>0;
   const interpretation=valid.length<8
     ? L('Moins de huit pays ont les deux valeurs. Le Hub affiche les observations et suspend le calcul de corrélation.','Fewer than eight countries have both values. The Hub shows the observations and withholds the correlation.')
