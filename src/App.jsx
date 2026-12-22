@@ -3218,7 +3218,7 @@ const t = {
         s8: "Banque mondiale — Base de données des transferts de fonds (2024)"
       },
       myth: "Postulat", reality: "Donnée Factuelle",
-      footer: { tag: "Les données publiques sur les mobilités africaines, réunies, datées et rendues comparables. La plateforme n’en produit aucune : elle les rassemble et dit d’où elles viennent.", sources: "Sources : UA / OIT / OIM / CEA (2021) • UN DESA (2024) • UNHCR (2025) • IDMC (2026) • OIT NORMLEX (2025) • Banque mondiale (2024)" },
+      footer: { tag: "Les données proviennent de recensements, d’enquêtes et de registres administratifs. Le Hub en documente le périmètre et propose ses propres calculs et analyses." },
       analysis_title: "Tableau de bord détaillé", analysis_btn: "Accéder au rapport"
     },
     en: {
@@ -3510,7 +3510,7 @@ const t = {
         s8: "World Bank — Migration and Remittances Data (2024)"
       },
       myth: "Premise", reality: "Factual Data",
-      footer: { tag: "Public data on African mobility, gathered, dated and made comparable. The platform produces none of it: it assembles it and says where it comes from.", sources: "Sources : AU / ILO / IOM / ECA (2021) • UN DESA (2024) • UNHCR (2025) • IDMC (2026) • ILO NORMLEX (2025) • World Bank (2024)" },
+      footer: { tag: "The data come from censuses, surveys and administrative records. The Hub documents their scope and contributes its own calculations and analysis." },
       analysis_title: "Detailed Dashboard", analysis_btn: "Access detailed report"
     }
 };
@@ -11307,7 +11307,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} page={activeTab==='sources'?'data':activeTab==='data'?'comparison':activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>allerVers(id==='data'?'sources':id)} lang={lang}>
+        <SectionNav items={navigation} page={activeTab==='sources'?'data':activeTab==='data'?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>allerVers(id==='data'?'sources':id)} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods'},lang):
@@ -11812,7 +11812,17 @@ export default function App() {
               <span className="surtitre surtitre--clair">
                 {tr({ fr: 'Sources & contact', en: 'Sources & contact' }, lang)}
               </span>
-              <Prose className="text-xs leading-relaxed mb-4" style={{ color: 'var(--reserve-douce)' }} lang={lang}>{text.footer.sources}</Prose>
+              <div className="grid gap-2 mb-4 text-sm" style={{color:'var(--reserve-douce)'}}>
+                {[
+                  ['sources',null,'Sources et indicateurs','Sources and indicators'],
+                  ['about','library','Bibliothèque','Library'],
+                  ['about','methodology','Méthode et calculs','Methods and calculations']
+                ].map(([tab,section,fr,en])=>
+                  <a className="underline underline-offset-4 w-fit" key={section||tab}
+                    href={viewPath({lang,tab,detail:segmentDuVolet(tab,section,lang)})}>
+                    {tr({fr,en},lang)}
+                  </a>)}
+              </div>
               <ProjectContact compact className="inline-flex items-center gap-2 text-sm transition-colors hover:text-[var(--accent-light)]"
                 style={{ color: 'var(--reserve-tenue)' }} />
             </div>
@@ -11822,7 +11832,7 @@ export default function App() {
             <p className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }}>
               © 2026 Yassine Ben Mokhtar — {tr({ fr: 'recherche indépendante', en: 'independent research' }, lang)}
             </p>
-            <Prose className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }} lang={lang}>{tr({ fr: 'Données publiques consolidées, chaque chiffre avec sa source et son millésime.', en: 'Consolidated public data; every figure with its source and vintage.' }, lang)}</Prose>
+            <Prose className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }} lang={lang}>{tr({ fr: 'Pour citer un chiffre, précisez sa source, sa date et le périmètre retenu.', en: 'When citing a figure, give its source, reference period and scope.' }, lang)}</Prose>
           </div>
         </div>
       </footer>
