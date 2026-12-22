@@ -57,16 +57,27 @@ export function OpeningArt() {
 export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const L=faireL(lang);
   const note=openingNote(lang);
-  const links=[
-    [L('Consulter les recensements','Explore censuses',{ar:'استكشف التعدادات'}),()=>go('sources')],
-    [L('Explorer les corridors','Explore migration corridors',{ar:'استكشف ممرات الهجرة'}),()=>go('mobilites')],
-    [L('Comparer les perceptions','Compare perceptions',{ar:'قارن التصورات'}),()=>atlas('frontieres')],
-    [L('Méthode et grille de collecte','Methods and data collection template',{ar:'المنهج وشبكة جمع البيانات'}),method]
-  ];
-  const jump=([label,action])=><button type="button" className="essay-jump" onClick={action}>
+  const links={
+    geography:[
+      [L('Explorer les corridors','Explore migration corridors',{ar:'استكشف ممرات الهجرة'}),()=>go('mobilites')],
+      [L('Consulter les recensements','Explore censuses',{ar:'استكشف التعدادات'}),()=>go('sources')]
+    ],
+    rights:[
+      [L('Consulter les textes africains','Read the African instruments',{ar:'راجع النصوص الأفريقية'}),()=>go('governance')]
+    ],
+    integration:[
+      [L('Le soutien à la libre circulation','Support for free movement',{ar:'تأييد حرية التنقل'}),()=>atlas('opinion')],
+      [L('Les difficultés de passage','Difficulties crossing borders',{ar:'صعوبات عبور الحدود'}),()=>atlas('frontieres')]
+    ],
+    knowledge:[
+      [L('Méthode et grille de collecte','Methods and data collection template',{ar:'المنهج وشبكة جمع البيانات'}),method],
+      [L('Vérifier une affirmation','Check a claim',{ar:'تحقق من ادعاء'}),()=>go('evidence')]
+    ]
+  };
+  const jump=([label,action])=><button key={label} type="button" className="essay-jump" onClick={action}>
     {label}<ArrowRight size={16} aria-hidden="true"/>
   </button>;
-  return <article className="home-essay" aria-labelledby="opening-title" tabIndex={-1}>
+  return <article id="note" className="home-essay" aria-labelledby="opening-title" tabIndex={-1}>
     <div className="essay-start">
       <div>
         <span className="essay-kicker">{note.label}</span>
@@ -75,14 +86,12 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
       </div>
       <p>{note.lead}</p>
     </div>
-    {note.chapters.map(({title,paragraphs,refs},i)=>
-      <section key={title} className="essay-chapter">
+    {note.chapters.map(({id,title,paragraphs,refs})=>
+      <section key={id} className="essay-chapter">
         <div className="essay-margin">
           <h2>{title}</h2>
           <div className="essay-actions print:hidden">
-            {jump(links[i])}
-            {i===2 && jump([L('Consulter les textes','Read the legal texts',{ar:'راجع النصوص القانونية'}),()=>go('governance')])}
-            {i===3 && jump([L('Vérifier une affirmation','Check a claim',{ar:'تحقق من ادعاء'}),()=>go('evidence')])}
+            {links[id].map(jump)}
           </div>
         </div>
         <div className="essay-text">

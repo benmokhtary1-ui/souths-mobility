@@ -76,14 +76,15 @@ export function buildReport(input,language) {
   if(id==='home'){
     const note=openingNote(lang);
     doc.series=note.label;
+    doc.url=site+(en?'en/home':'fr/accueil')+'#note';
     doc.compact=true;
     header(note.title,count+'   /   African Mobility Hub',note.lead);
-    cards(l('Penser les mobilités depuis l’Afrique','Understanding mobility from Africa'),note.chapters.map(c=>({
+    cards(l('Penser les mobilités depuis l’Afrique','African perspectives on mobility'),note.chapters.map(c=>({
       title:c.title,body:c.paragraphs.join(' '),url:c.refs[0]?.url
     })));
     cards(l('Annexe statistique','Statistical appendix'),[{
       title:l('Deux façons de compter','Two ways to count'),
-      body:l('La note suit les migrants selon leur origine. Le tableau regroupe les migrants internationaux selon leur région de résidence, toutes origines confondues. Les valeurs sont des effectifs à une date donnée.','The note groups migrants by origin. The table groups international migrants by region of residence, for all origins combined. Each figure counts people at a point in time.')
+      body:l('Le premier tableau recense les migrants internationaux qui résident dans les 54 pays, toutes origines confondues. Le second suit les personnes originaires de ces pays qui vivent à l’étranger. Une même personne peut figurer dans les deux tableaux. Ces effectifs ne s’additionnent pas.','The first table counts international migrants living in the 54 countries, regardless of origin. The second counts migrants from those countries living abroad. A person can appear in both tables. The two totals cannot be added together.')
     }]);
     doc.blocks.at(-1).newPage=true;
     const labels=l(['Nord','Ouest','Centre','Est','Sud'],['North','West','Central','East','Southern']);
@@ -95,6 +96,10 @@ export function buildReport(input,language) {
     table(l('Part des migrants originaires des 54 pays qui résident dans un autre de ces pays','Share of migrants from the 54 countries living in another of those countries'),
       [[l('Année','Year'),70],[l('À l’étranger','Abroad'),129],[l('Dont dans les 54 pays','Of whom in the 54 countries'),173],[l('Part intra-africaine','Intra-African share'),145]],
       intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
+    cards(l('Calcul du Hub','Hub calculation'),[{
+      title:l('Part intra-africaine en ','Intra-African share in ')+intra.annee,
+      body:num(intra.dansUnAutreEtatUA)+' / '+num(intra.partants)+' = '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' %   ·   '+l('Résidents à une date donnée. Les passages de frontière ne sont pas comptés.','Residents at a point in time. Border crossings are not counted.')
+    }]);
     doc.sources.push(...note.chapters.flatMap(c=>c.refs.map(r=>[r.label,r.url])));
   } else if(id==='atlas' && input.community){
     const r=input.community;
