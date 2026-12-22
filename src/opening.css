@@ -65,7 +65,6 @@
   #contenu .essay-jump {display:inline-flex;align-items:center;gap:.55rem;color:var(--accent-deep);text-align:start;font-weight:600;font-size:var(--compact-size);line-height:1.4;padding:.4rem 0}
   #contenu .essay-jump:hover {text-decoration:underline;text-underline-offset:.21em}
   #contenu .essay-jump svg {flex-shrink:0}
-  [dir=rtl] #contenu .essay-jump svg {transform:scaleX(-1)}
   html body main#contenu[data-section=home] article.home-essay .provenance {border:0; padding:0;margin-top:.9rem}
 }
 @media screen and (prefers-reduced-motion:no-preference) {

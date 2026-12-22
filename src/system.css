@@ -1,7 +1,7 @@
 /* Shared reading system. Numeric scales and status keys retain their data colours. */
 @media screen {
   :root {
-    --hub-type:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+    --hub-type:"IBM Plex Sans",system-ui,sans-serif;
     --hub-night:#0b2230;
     --hub-title:#103328;
     --hub-mint:#a6f2cd;
@@ -10,7 +10,6 @@
     --hub-pad:clamp(1rem,2.1vw,1.6rem);
     --hub-stage:radial-gradient(ellipse at 82% 36%,#16523e,transparent 64%),linear-gradient(118deg,#091b2a,#102f34);
   }
-  :root[dir=rtl] { --hub-type:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif }
   html body :is(#contenu[data-section],.nav-chrome,.reader,.hub-index,footer) {
     --sans:var(--hub-type); --serif:var(--hub-type); --accent:var(--hub-green); --accent-deep:#0b573e;
     --accent-light:var(--hub-mint); --accent-2:#10674a; --accent-soft:#def3e8; --accent-lavis:#edf8f2;
@@ -141,7 +140,6 @@
   #contenu .atlas-jump {display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:.4rem 1rem; padding:1rem 1.15rem; min-height:3rem; font-size:var(--compact-size); color:var(--accent-deep); text-decoration:none; text-align:start; margin-block:.8rem}
   #contenu .atlas-jump strong {flex:1 1 16rem;color:var(--ink);font-weight:600}
   #contenu .atlas-jump :last-child {margin-inline-start:auto}
-  [dir=rtl] .atlas-jump svg:last-child {transform:rotate(180deg)}
   #contenu .atlas-routes {display:grid; grid-template-columns:minmax(0,1fr) minmax(16rem,33%); align-items:start; gap:1rem}
   #contenu .atlas-routes aside {padding:var(--hub-pad); background:var(--paper-raised); border:1px solid var(--rule); border-radius:var(--hub-radius); min-width:0}
   .atlas-routes aside > *+* {margin-block-start:.9rem}
@@ -159,7 +157,6 @@
   html body #contenu .evidence-panel .provenance .source-list {display:block}
   html body #contenu[data-section] :is(.text-emerald-700,.text-amber-700,.text-blue-700,.text-indigo-700,.text-emerald-600,.text-amber-600,.text-blue-600,.text-indigo-600):not(.bar-fill) {color:var(--accent-deep)!important}
   html body #contenu[data-section] :is(.bg-emerald-50,.bg-blue-50,.bg-indigo-50,.bg-amber-50,.bg-blue-100,.bg-emerald-100,.bg-amber-100,.bg-amber-50\/50,.bg-emerald-50\/50):not(.bar-fill) { background-color:var(--accent-lavis)!important; border-color:var(--accent-filet)!important; color:var(--accent-deep)!important }
-  html[dir=rtl] body #contenu[data-section] :is(h1,h2,h3,h4,p,.surtitre,.provenance *,summary,.couche-btn) {letter-spacing:0!important;line-height:1.6!important}
 }
 @media screen and (max-width:850px) {
   #contenu .atlas-routes {grid-template-columns:minmax(0,1fr)}

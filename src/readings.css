@@ -80,3 +80,20 @@
   .trend-hit,.trend-stage input,.trend-canvas,.trend-dates,.voice-meter,.probe-iso {display:none}
   .trend-values > * {margin-inline-end:1em}
 }
+
+#contenu .section-reading {
+  display:grid;
+  gap:.8rem 2.5rem;
+  align-items:start;
+  margin-block:clamp(1.6rem,4vw,3rem) 1rem;
+  border-block-start:1px solid var(--rule);
+  padding-block-start:1.25rem;
+}
+#contenu .section-reading h2 {margin:0;line-height:1.2;text-wrap:balance}
+#contenu .section-reading p {max-width:72ch;margin:0 0 .72rem;text-wrap:pretty}
+#contenu #comparateur {scroll-margin-top:10rem}
+#contenu .pair-example {padding-inline-start:1rem;border-inline-start:3px solid var(--accent);font-weight:500}
+#contenu .pair-question {text-wrap:pretty;max-width:68ch}
+@media screen and (min-width:850px) {
+  #contenu .section-reading {grid-template-columns:minmax(12rem,1fr) minmax(0,2fr)}
+}

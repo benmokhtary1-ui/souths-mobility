@@ -3,11 +3,11 @@ import {Play, Pause, RotateCcw, X} from 'lucide-react';
 
 // Interior points in AFRICA_VIEWBOX units. These are editorial stops, not routes.
 const stops = [
-  ['504',240,85,'Afrique du Nord','North Africa','شمال أفريقيا'],
-  ['686',125,360,'Afrique de l’Ouest','West Africa','غرب أفريقيا'],
-  ['120',455,540,'Afrique centrale','Central Africa','وسط أفريقيا'],
-  ['404',780,605,'Afrique de l’Est','East Africa','شرق أفريقيا'],
-  ['710',605,1125,'Afrique australe','Southern Africa','الجنوب الأفريقي'],
+  ['504',240,85,'Afrique du Nord','North Africa'],
+  ['686',125,360,'Afrique de l’Ouest','West Africa'],
+  ['120',455,540,'Afrique centrale','Central Africa'],
+  ['404',780,605,'Afrique de l’Est','East Africa'],
+  ['710',605,1125,'Afrique australe','Southern Africa'],
 ];
 const duration = 5400;
 const last = stops.length - 1;
@@ -54,10 +54,10 @@ export function TourControls({tour, name, L}) {
   const {stop,index,playing,seek,toggle,exit} = tour;
   const replay = index === last;
   const Icon = playing ? Pause : replay ? RotateCcw : Play;
-  const label = playing ? L('Pause','Pause',{ar:'إيقاف مؤقت'}) :
-    replay ? L('Revoir','Replay',{ar:'إعادة العرض'}) :
-    stop ? L('Reprendre','Resume',{ar:'متابعة'}) : L('Parcours guidé','Guided tour',{ar:'جولة إرشادية'});
-  const region = row => L(row[3],row[4],{ar:row[5]});
+  const label = playing ? L('Pause','Pause') :
+    replay ? L('Revoir','Replay') :
+    stop ? L('Reprendre','Resume') : L('Parcours guidé','Guided tour');
+  const region = row => L(row[3],row[4]);
   return <div className="tour-panel" style={{'--interval':duration+'ms'}}>
     <div className="tour-controls">
       <button type="button" className="tour-play" onClick={toggle}>
@@ -73,13 +73,13 @@ export function TourControls({tour, name, L}) {
         })}
       </div>
       {stop && <button type="button" onClick={exit}
-        aria-label={L('Vue continentale','Continental view',{ar:'عرض القارة'})}>
+        aria-label={L('Vue continentale','Continental view')}>
         <X aria-hidden="true" size={17} />
       </button>}
     </div>
     <div className="tour-caption" aria-live="polite" aria-atomic="true">
       {stop ? <span key={index}><bdi dir="ltr">0{index+1} / 05</bdi> · {region(stop)} · {name(stop[0])}</span>
-        : L('Cinq pays, un par région','Five countries, one per region',{ar:'خمسة بلدان، بلد من كل منطقة'})}
+        : L('Cinq pays, un par région','Five countries, one per region')}
     </div>
   </div>;
 }

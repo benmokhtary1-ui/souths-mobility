@@ -12,7 +12,7 @@ export function LanguagePicker({ lang, setLang }) {
       <span aria-hidden="true">{lang.toUpperCase()}</span>
       <ChevronDown size={14} aria-hidden="true" />
       <select value={lang} onChange={e => setLang(e.target.value)}
-        aria-label={tr({fr:'Langue', en:'Language', ar:'اللغة'}, lang)}>
+        aria-label={tr({fr:'Langue', en:'Language'}, lang)}>
         {ACTIVES.map(code => <option key={code} lang={code} value={code}>{LANGUES[code].endonyme}</option>)}
       </select>
     </label>
@@ -39,7 +39,7 @@ export function SectionNav({ items, active, page, go, lang, children }) {
           </button>
         ))}
       </div>
-      <MenuSheet kind="browse-sections" lang={lang} title={tr({fr:'Rubriques',en:'Sections',ar:'الأقسام'},lang)}
+      <MenuSheet kind="browse-sections" lang={lang} title={tr({fr:'Rubriques',en:'Sections'},lang)}
         label={tr(items.find(i=>i.id===active)?.label,lang)} icon={List} current={active}
         items={items.map(({id,icon,label})=>({key:id,label:tr(label,lang),icon}))}
         onChoose={id=>page===id ? window.scrollTo(0,0) : go(id)} />
@@ -108,10 +108,10 @@ export function ReadingIndex({ lang, section }) {
     if (el.id === 'contenu') window.scrollTo(0,0);
     else el.scrollIntoView({block:'start'});
   };
-  const title=L('Sommaire','Contents',{ar:'الفهرس'});
-  const actions=[{icon:ChevronsUp,label:L('Haut de page','Back to top',{ar:'أعلى الصفحة'}),run:()=>jump(document.getElementById('contenu'))}];
+  const title=L('Sommaire','Contents');
+  const actions=[{icon:ChevronsUp,label:L('Haut de page','Back to top'),run:()=>jump(document.getElementById('contenu'))}];
   const group=typeof document!=='undefined' && document.getElementById('section-exports');
-  if(group)actions.push({icon:Download,label:L('Téléchargements','Downloads',{ar:'التنزيلات'}),
+  if(group)actions.push({icon:Download,label:L('Téléchargements','Downloads'),
     run:()=>jump(group.querySelector('button.barre-section-pdf:enabled,button:enabled') || group)});
   const menu=kind=><MenuSheet kind={kind} lang={lang} title={title} subtitle={section}
     icon={List} label={title} numbered quiet current={index} onChoose={i=>jump(chapters[i].el)}
@@ -122,7 +122,7 @@ export function ReadingIndex({ lang, section }) {
     {visible && createPortal(<aside className="hub-index print:hidden">
       {next && <button className="chapter-next" type="button"
         onClick={()=>jump(next.el)} title={next.label}
-        aria-label={L('Section suivante','Next section',{ar:'القسم التالي'})+' · '+next.label}>
+        aria-label={L('Section suivante','Next section')+' · '+next.label}>
         <ArrowDown size={17} aria-hidden="true" />
       </button>}
       {menu('browse-floating')}

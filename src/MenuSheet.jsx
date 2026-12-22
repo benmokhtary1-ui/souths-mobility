@@ -43,16 +43,16 @@ export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind
             {subtitle && <span>{subtitle}</span>}
             <h2 id={id+'-title'}>{title}</h2>
           </div>
-          <button type="button" onClick={close} aria-label={L('Fermer le menu','Close menu',{ar:'إغلاق القائمة'})}><X size={20} aria-hidden="true"/></button>
+          <button type="button" onClick={close} aria-label={L('Fermer le menu','Close menu')}><X size={20} aria-hidden="true"/></button>
         </div>
         {items.length>8 && <label className="sheet-search">
           <Search size={18} aria-hidden="true"/>
           <input type="search" value={q} onChange={e=>{search(e.target.value);ref.current.querySelector('.sheet-options').scrollTop=0}}
-            aria-label={L('Filtrer la liste','Filter the list',{ar:'تصفية القائمة'})}
-            placeholder={L('Filtrer la liste…','Filter the list…',{ar:'تصفية القائمة…'})}/>
+            aria-label={L('Filtrer la liste','Filter the list')}
+            placeholder={L('Filtrer la liste…','Filter the list…')}/>
         </label>}
         <div className="sheet-options">
-          {!matches.length && <p role="status">{L('Aucun résultat','No matches',{ar:'لا توجد نتائج'})}</p>}
+          {!matches.length && <p role="status">{L('Aucun résultat','No matches')}</p>}
           {matches.map(({key,number,label,group,icon:ItemIcon},i)=><div key={key}>
             {group && group!==matches[i-1]?.group && <div className="sheet-group">{group}</div>}
             <button type="button" aria-current={key===current?'location':undefined} onClick={()=>{close();onChoose(key)}}>

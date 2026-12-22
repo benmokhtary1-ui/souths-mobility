@@ -3,11 +3,11 @@ import {countryData} from './countries.js';
 import {INTRA_AFRICAIN_UA} from './mondeData.js';
 
 export const regionLabels={
-  af_med:{fr:'Afrique du Nord',en:'Northern Africa',ar:'شمال أفريقيا'},
-  af_west:{fr:'Afrique de l’Ouest',en:'West Africa',ar:'غرب أفريقيا'},
-  af_south:{fr:'Afrique australe',en:'Southern Africa',ar:'الجنوب الأفريقي'},
-  af_east:{fr:'Afrique de l’Est',en:'East Africa',ar:'شرق أفريقيا'},
-  af_central:{fr:'Afrique centrale',en:'Central Africa',ar:'وسط أفريقيا'}
+  af_med:{fr:'Afrique du Nord',en:'Northern Africa'},
+  af_west:{fr:'Afrique de l’Ouest',en:'West Africa'},
+  af_south:{fr:'Afrique australe',en:'Southern Africa'},
+  af_east:{fr:'Afrique de l’Est',en:'East Africa'},
+  af_central:{fr:'Afrique centrale',en:'Central Africa'}
 };
 
 const allCountries=Object.values(countryData).flat();
@@ -35,13 +35,13 @@ export function regionSummary(countries,continental){
     // Shares by origin cannot be weighted by the number of residents.
     retention:continental?INTRA_AFRICAIN_UA.part:null,
     distribution:continental?[
-      {label:{fr:'En Afrique',en:'In Africa',ar:'داخل أفريقيا'},value:INTRA_AFRICAIN_UA.part},
-      {label:{fr:'Hors d’Afrique',en:'Outside Africa',ar:'خارج أفريقيا'},value:INTRA_AFRICAIN_UA.partHorsContinent}
+      {label:{fr:'En Afrique',en:'In Africa'},value:INTRA_AFRICAIN_UA.part},
+      {label:{fr:'Hors d’Afrique',en:'Outside Africa'},value:INTRA_AFRICAIN_UA.partHorsContinent}
     ]:null
   };
 }
 
-const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'')
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[’ʼ'.\s-]+/g,' ').trim();
 
 export function countryMatches(countries,term,lang){

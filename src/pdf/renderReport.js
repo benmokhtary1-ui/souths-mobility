@@ -247,16 +247,30 @@ export function renderReport(doc) {
       let fresh=true;
       for(const card of block.cards){
         const t=wrap(card.title,12,2,width-12);
-        const b=wrap(card.body,10.5,1,width-12);
+        const paragraphs=(card.paragraphs||[card.body]).map(p=>wrap(p,10.5,1,width-12));
+        const bodyHeight=paragraphs.reduce((h,rows)=>h+rows.length*14+6,-6);
+        const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9.5,1,width-15)}));
+        const refsHeight=refs.reduce((h,r)=>h+r.rows.length*13+3,0);
         const f=wrap(card.note,9,1,width-12);
-        const h=t.length*15+b.length*14+f.length*12+(doc.compact?22:28);
+        const h=t.length*15+bodyHeight+refsHeight+f.length*12+(doc.compact?22:28);
         if(fresh || y+h>bottom)heading(block.title,Math.min(h,630));
         fresh=false;
         rect(X,y,width,.7,line);y+=8;
         const top=y;
         lines(t,12,2,teal,15,X,width-12);
         if(card.url){link(card.url,X,top,width,y-top+3);text('>',W-X-9,top+11,10,2,gold,10);}
-        y+=3;lines(b,10.5,1,ink,14,X,width-12);
+        y+=3;
+        paragraphs.forEach((rows,i)=>{
+          if(i)y+=6;
+          lines(rows,10.5,1,ink,14,X,width-12);
+        });
+        for(const ref of refs){
+          room(3+ref.rows.length*13);
+          y+=3;const top=y;
+          text('>',X,y+10,10,2,gold);
+          lines(ref.rows,9.5,1,teal,13,X+14,width-15);
+          link(ref.url,X,top,width,y-top);
+        }
         if(f.length){y+=3;lines(f,9,1,muted,12,X,width-12);}
         y+=doc.compact?8:14;
       }
