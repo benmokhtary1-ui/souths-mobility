@@ -59,19 +59,19 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const note=openingNote(lang);
   const links={
     geography:[
-      [L('Explorer les corridors','Explore migration corridors',{ar:'استكشف ممرات الهجرة'}),()=>go('mobilites')],
-      [L('Consulter les recensements','Explore censuses',{ar:'استكشف التعدادات'}),()=>go('sources')]
+      [L('Explorer les corridors','Explore migration corridors'),()=>go('mobilites')],
+      [L('Consulter les recensements','Explore censuses'),()=>go('sources')]
     ],
     rights:[
-      [L('Consulter les textes africains','Read the African instruments',{ar:'راجع النصوص الأفريقية'}),()=>go('governance')]
+      [L('Consulter les textes africains','Read the African instruments'),()=>go('governance')]
     ],
     integration:[
-      [L('Le soutien à la libre circulation','Support for free movement',{ar:'تأييد حرية التنقل'}),()=>atlas('opinion')],
-      [L('Les difficultés de passage','Difficulties crossing borders',{ar:'صعوبات عبور الحدود'}),()=>atlas('frontieres')]
+      [L('Le soutien à la libre circulation','Support for free movement'),()=>atlas('opinion')],
+      [L('Les difficultés de passage','Difficulties crossing borders'),()=>atlas('frontieres')]
     ],
     knowledge:[
-      [L('Méthode et grille de collecte','Methods and data collection template',{ar:'المنهج وشبكة جمع البيانات'}),method],
-      [L('Vérifier une affirmation','Check a claim',{ar:'تحقق من ادعاء'}),()=>go('evidence')]
+      [L('Méthode et grille de collecte','Methods and data collection template'),method],
+      [L('Vérifier une affirmation','Check a claim'),()=>go('evidence')]
     ]
   };
   const jump=([label,action])=><button key={label} type="button" className="essay-jump" onClick={action}>

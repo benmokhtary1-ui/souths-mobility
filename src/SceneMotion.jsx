@@ -67,16 +67,16 @@ export function DeckControls({lang,total,pos,select,playing,setPlaying,stage}) {
   },[playing,pos,total,setPlaying,stage]);
   const end = pos >= total-1;
   const Icon = playing ? Pause : end ? RotateCcw : Play;
-  const label = playing ? L('Pause','Pause',{ar:'إيقاف مؤقت'}) : end ?
-    L('Revoir les cartes','Replay cards',{ar:'إعادة العرض'}) :
-    L('Défilement automatique','Play cards',{ar:'عرض تلقائي'});
+  const label = playing ? L('Pause','Pause') : end ?
+    L('Revoir les cartes','Replay cards') :
+    L('Défilement automatique','Play cards');
   return <>
     <button className="rail-fleche deck-play" type="button" title={label} aria-label={label}
       onClick={() => { if (!playing && end) select(0); setPlaying(!playing); }}>
       <Icon size={16} aria-hidden="true" />
     </button>
     <input type="range" className="deck-slider" dir="ltr" min={1} max={total} value={Math.min(pos+1,total)}
-      aria-label={L('Aller à la carte','Go to card',{ar:'انتقل إلى البطاقة'})}
+      aria-label={L('Aller à la carte','Go to card')}
       aria-valuetext={(pos+1)+' / '+total}
       onChange={e=>{ setPlaying(false); select(+e.target.value-1); }} />
   </>;
@@ -90,10 +90,10 @@ export function CompareBars({rows,lang,unitTotal,unit,format,note}) {
   const max = Math.max(1,...rows.map(r=>r.value));
   return <div className="compare-bars">
     <div className="compare-header print:hidden">
-      <span aria-live="polite">{base ? L('Référence','Reference',{ar:'المرجع'})+' · '+base.name :
-        L('Choisissez une barre pour comparer les écarts.','Select a bar to compare differences.',{ar:'اختر شريطًا لمقارنة الفروق.'})}</span>
+      <span aria-live="polite">{base ? L('Référence','Reference')+' · '+base.name :
+        L('Choisissez une barre pour comparer les écarts.','Select a bar to compare differences.')}</span>
       {base && <button type="button" onClick={()=>setAnchor(null)}>
-        <X size={14} aria-hidden="true"/>{L('Effacer','Clear',{ar:'مسح'})}
+        <X size={14} aria-hidden="true"/>{L('Effacer','Clear')}
       </button>}
     </div>
     {rows.map(r=>{

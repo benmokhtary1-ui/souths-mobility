@@ -12,12 +12,12 @@ export default function Sources({items=[],lang='fr',note=null}) {
   const entry=({url,label},i)=><span className="provenance-item" key={i}>
     {url?<a href={url} target="_blank" rel="noopener noreferrer">{label}<ExternalLink size={13} aria-hidden="true"/></a>:label}
   </span>;
-  return <div className="provenance" role="group" aria-label={L('Références','References',{ar:'المراجع'})}>
-    <span className="provenance-lbl">{refs.length===0?L('Note','Note',{ar:'ملاحظة'}):refs.length===1?L('Source','Source',{ar:'المصدر'}):L('Sources','Sources',{ar:'المصادر'})}</span>
+  return <div className="provenance" role="group" aria-label={L('Références','References')}>
+    <span className="provenance-lbl">{refs.length===0?L('Note','Note'):refs.length===1?L('Source','Source'):L('Sources','Sources')}</span>
     <div className="source-list">
       {refs.slice(0,2).map(entry)}
       {refs.length>2 && <details key={refs[0].label}>
-        <summary>{L('Autres références','More references',{ar:'مراجع إضافية'})} ({refs.length-2})</summary>
+        <summary>{L('Autres références','More references')} ({refs.length-2})</summary>
         {refs.slice(2).map(entry)}
       </details>}
       {note && <span className="provenance-note">{note}</span>}

@@ -1,3 +1,4 @@
+import {ACTIVES} from '../src/i18n/langues.js';
 import assert from 'node:assert/strict';
 import {scopeCountries,regionSummary,regionLabels,countryMatches} from '../src/data/atlasScope.js';
 import {countryData} from '../src/data/countries.js';
@@ -7,7 +8,8 @@ import {renderReport} from '../src/pdf/renderReport.js';
 const all=scopeCountries('all');
 assert.equal(all.length,54);
 assert.deepEqual(Object.keys(regionLabels).sort(),Object.keys(countryData).sort());
-for(const lang of ['fr','en','ar']){
+assert.deepEqual(ACTIVES,['fr','en']);
+for(const lang of ACTIVES){
   assert.equal(new Set(all.map(c=>c.name[lang])).size,54);
   for(const c of all){
     assert.ok(c.name[lang]);
@@ -21,7 +23,7 @@ assert.equal(continental.remittanceCoverage,30);
 assert.equal(continental.history.at(-1).value,continental.stock);
 assert.equal(continental.distribution.reduce((v,r)=>v+r.value,0),100);
 assert.equal(countryMatches(all,'  cote d’ivoire ','en')[0].iso2,'ci');
-assert.equal(countryMatches(all,'المغرب','fr')[0].iso2,'ma');
+assert.equal(countryMatches(all,'Morocco','fr')[0].iso2,'ma');
 assert.equal(countryMatches(scopeCountries('af_west'),'Maroc','fr').length,0);
 const partial=regionSummary([{stock:10,female:20,remittances:0,remittances_year:2024},
   {stock:20,female:null,remittances:null,remittances_year:2024}],false);
@@ -53,4 +55,17 @@ assert.equal(url,'https://souths-mobility.vercel.app/fr/atlas/maroc?couche=ouvre
 assert.equal(reportURL(new URL('https://example.test/en/atlas?region=foo')),'https://souths-mobility.vercel.app/en/atlas');
 const content=await renderReport({...buildReport({id:'country',iso:'ma'},'fr'),url}).text();
 assert.ok(content.includes(url));
-console.log('54 pays, 3 langues, 5 régions, '+maps+' cartes régionales et lien de retour PDF vérifiés.');
+console.log('54 pays, 2 langues, 5 régions, '+maps+' cartes régionales et lien de retour PDF vérifiés.');
+
+assert.equal(reportURL(new URL('https://example.test/ar/atlas/maroc?couche=ouvre')),
+  'https://souths-mobility.vercel.app/fr/atlas/maroc?couche=ouvre');
+for(const lang of ACTIVES){
+  const doc=buildReport({id:'home'},lang);
+  const chapters=doc.blocks.slice(0,2).flatMap(b=>b.cards);
+  assert.equal(chapters.length,4);
+  const pdf=await renderReport(doc).text();
+  for(const chapter of chapters){
+    assert.ok(chapter.paragraphs.length>=3 && chapter.refs.length);
+    for(const ref of chapter.refs)assert.ok(pdf.includes(new URL(ref.url).href));
+  }
+}

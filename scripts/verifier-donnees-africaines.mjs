@@ -44,7 +44,7 @@ assert.equal(strict2010,45);
 assert.deepEqual(censusQuestionDepth.map(q=>q.pctRound),[97.9,89.4,85.1,48.9,14.9,12.8]);
 assert.deepEqual(censusQuestionDepth.map(q=>q.pct54),[85.2,77.8,74.1,42.6,13,11.1]);
 assert.deepEqual(ghanaSeries.map(g=>g.rows.length),[5,6]);
-for(const group of ghanaSeries)assert.ok(Math.abs(group.rows.reduce((sum,row)=>sum+row[3],0)-100)<.2);
+for(const group of ghanaSeries)assert.ok(Math.abs(group.rows.reduce((sum,row)=>sum+row[2],0)-100)<.2);
 assert.equal(labourSeries.find(r=>r.year===2019).total,12.9);
 for(const lang of ['fr','en']){
   for(const id of ['data','corridors']){

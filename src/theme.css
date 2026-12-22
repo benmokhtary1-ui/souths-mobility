@@ -14,11 +14,6 @@
    classes et rend la refonte réversible.
    ========================================================================== */
 
-/* Fraunces reste : c'est la police des chiffres, et elle seule.
-   Pour le texte, IBM Plex Sans remplace Schibsted Grotesk. Le choix n'est plus
-   libre depuis que l'arabe est active : il faut une famille dessinee d'un seul
-   trait pour les deux ecritures, sinon la page change de main en changeant de
-   langue. IBM Plex a sa compagne arabe, concue avec elle. */
 /* LES POLICES SE CHARGENT DEPUIS LE DOCUMENT, plus depuis ici. Un @import
    dans une feuille de style impose trois allers-retours en serie — le CSS,
    puis la feuille de Google, puis les fichiers — avant que le titre puisse
@@ -189,11 +184,11 @@ html, body { background: var(--paper) !important; }
    `document.fonts.check` le confirmait : faux.
    On reteinte donc l'utilitaire, comme on reteinte les gris et les rayons. */
 .font-sans {
-  font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif !important;
 }
 
 body {
-  font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif !important;
   color: var(--ink);
 }
 
@@ -269,7 +264,7 @@ h1, .font-serif.text-3xl, .font-serif.text-4xl, .font-serif.text-5xl { line-heig
      Une variable qui n'existe pas ne casse rien, elle appauvrit — c'est ce qui
      la rend difficile à voir. Elles sont donc nommées ici, une fois. */
   --serif: 'Fraunces', Georgia, serif;
-  --sans:  'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --sans:  'IBM Plex Sans', system-ui, sans-serif;
 }
 
 /* Le rembourrage des cartes de lecture : 32, 40, 48 et 64 px disaient la même
@@ -928,15 +923,7 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
   }
 }
 @keyframes filPoint { from { left: 0; } to { left: 83.333%; } }
-/* En arabe la course s'inverse. Un @keyframes ne peut pas vivre dans un
-   sélecteur — il en faut donc un second, nommé, appliqué sous la règle RTL. */
-:root[dir='rtl'] .fil-point { left: auto; right: 0; }
-@keyframes filPointRtl { from { right: 0; } to { right: 83.333%; } }
-@supports (animation-timeline: scroll()) {
-  :root[dir='rtl'] .fil-point { animation-name: filPointRtl; }
-}
 @media (prefers-reduced-motion: reduce) { .fil-point { display: none; } }
-:root[dir='rtl'] .fil-lecture { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) { .fil-lecture { display: none; } }
 
 /* ---------- Le trait qui se trace --------------------------------------
@@ -957,7 +944,6 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
   }
 }
 @keyframes traitTrace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-:root[dir='rtl'] .trait-trace { transform-origin: right center; }
 /* Sans support du defilement pilote, le filet est simplement en place. */
 @supports not (animation-timeline: view()) { .trait-trace { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .trait-trace { transform: none !important; } }
@@ -984,7 +970,6 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
     animation-timeline: view(block);
     animation-range: entry 15% cover 24%;
   }
-  :root[dir='rtl'] :is(main, .reader) :is(h2, h3, h4)[class~='border-b']::after { transform-origin: right center; }
 
   /* Les grilles s'animaient au chargement, y compris trente ecrans plus bas :
      le lecteur arrivait toujours apres la fete. Rattachees au defilement,
@@ -1420,8 +1405,7 @@ input[type="search"]:focus, select:focus { border-color: var(--rule-strong) !imp
 
 /* ---------- Nombres : la tranche de trois se voit -------------------------- */
 /* Le separateur de groupe garde sa valeur textuelle mais gagne de l'air, pour
-   que million, millier et unite se distinguent d'un coup d'oeil. La marge est
-   logique : elle suivra le sens de lecture en arabe sans etre reecrite.       */
+   que million, millier et unite se distinguent d'un coup d'oeil. */
 
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .num .num-sep { margin-inline: .07em; }
@@ -1579,7 +1563,7 @@ main:focus { outline: none; }
 /* L'approche reste celle de la regle « Libelles » plus haut, qui porte un
    !important : on ne touche donc qu'a la fonte. */
 :is(h1, h2, h3, h4, h5, h6).uppercase.tracking-widest {
-  font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif !important;
 }
 
 /* ---------- Mesure : la ligne, pas le conteneur --------------------------- */
@@ -2305,7 +2289,6 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
   width: auto;
   z-index: 0;
 }
-:root[dir='rtl'] .scene-flux-carte { inset-inline-end: -5%; transform: translateY(-50%); }
 
 /* Le trait du continent : present, jamais bavard. */
 .flux-continent path {
@@ -2915,7 +2898,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 .evolution-borne--fin b { font-size: calc(31px * var(--corps, 1)); color: var(--ink); letter-spacing: -.015em; }
 .evolution-borne small { font-size: calc(13px * var(--corps, 1)); color: var(--ink-mute); font-variant-numeric: tabular-nums; }
 .evolution-fleche { width: 14px; height: 14px; color: var(--ink-mute); align-self: center; flex: none; }
-:root[dir="rtl"] .evolution-fleche { transform: scaleX(-1); }
 .evolution-ecart {
   font-size: calc(13px * var(--corps, 1)); font-weight: 600;
   color: var(--ink-soft); font-variant-numeric: tabular-nums;
@@ -3026,7 +3008,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
   background: var(--rule-strong);
   transform: translateX(-50%);
 }
-:root[dir="rtl"] .rang-mediane, :root[dir="rtl"] .rang-point { transform: translateX(50%); }
 .rang-point {
   position: absolute; top: 50%; width: 11px; height: 11px;
   margin-top: -5.5px; border-radius: 50%;
@@ -3045,7 +3026,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
   transform: translateX(-50%); white-space: nowrap;
   color: var(--ink-mute);
 }
-:root[dir="rtl"] .rang-bornes-med { transform: translateX(50%); }
 /* Sous 480 px la mediane croiserait les bornes : elle passe sous la piste, au
    centre, et cesse d etre calee sur son abscisse. */
 @media (max-width: 479px) {
@@ -3494,11 +3474,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 }
 /* En lecture droite-a-gauche le panneau arrive de l'autre bord : une regle
    ne peut pas contenir un @keyframes, il lui faut sa propre suite d'images. */
-@keyframes panneauEntreRTL {
-  from { opacity: 0; transform: translateX(-14px); }
-  to   { opacity: 1; transform: none; }
-}
-:root[dir='rtl'] .panneau-pays { animation-name: panneauEntreRTL; }
 .panneau-pays:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .panneau-vedette {
@@ -3551,7 +3526,7 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-  .panneau-pays, :root[dir='rtl'] .panneau-pays { animation-name: panneauEntreBas; }
+  .panneau-pays { animation-name: panneauEntreBas; }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas-scene { transition: none; }
@@ -4256,9 +4231,6 @@ th[aria-sort="descending"] .tri-compte { color: var(--accent-deep); }
   font-style: normal; font-variant-numeric: tabular-nums;
   color: var(--accent-deep);
 }
-/* En arabe la carte se lit à droite : l'étiquette passe de l'autre côté du
-   curseur, sinon elle recouvre ce qu'on pointe. */
-[dir="rtl"] .carte-sonde { transform: translate(-.9rem, -50%); }
 
 /* Le cran de légende : un bouton qui ne se déguise pas en pastille. */
 .choro-cran {
@@ -4801,7 +4773,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
   transform-origin: left center;
   animation: traitTrace var(--dur-story) var(--ease) both;
 }
-:root[dir='rtl'] .note-cadrage-filet { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) { .note-cadrage-filet { animation: none; transform: none; } }
 
 /* La mesure de la note : 38 rem, soit les 68 caracteres ou l'oeil retrouve
@@ -5201,11 +5172,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
     var(--rule) 0,
     var(--rule) 83.333%,
     transparent 83.333%);
-}
-:root[dir='rtl'] :is(main, .reader) hr,
-:root[dir='rtl'] :is(main, .reader) .filet-marque {
-  background: linear-gradient(270deg,
-    var(--rule) 0, var(--rule) 83.333%, transparent 83.333%);
 }
 
 /* Le point : la puce des listes de lecture. Son rapport au corps reprend celui
@@ -5710,7 +5676,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
   perspective: 1400px;
   will-change: transform, opacity;
 }
-:root[dir='rtl'] .fiche-entree { transform-origin: right center; }
 
 @keyframes fiche-entree {
   from {
@@ -6020,12 +5985,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    La frise de Gouvernance mesure vers le haut : sa lumiere est verticale. */
 .bar-fill, .classement-jauge > span, .feuillet-part {
   background-image: linear-gradient(90deg,
-    rgba(255, 255, 255, .20) 0%,
-    rgba(255, 255, 255, .06) 42%,
-    rgba(0, 0, 0, .10) 100%);
-}
-:root[dir="rtl"] :is(.bar-fill, .classement-jauge > span, .feuillet-part) {
-  background-image: linear-gradient(270deg,
     rgba(255, 255, 255, .20) 0%,
     rgba(255, 255, 255, .06) 42%,
     rgba(0, 0, 0, .10) 100%);

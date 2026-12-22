@@ -1,3 +1,4 @@
+import {readingFor,countryReading} from '../data/interpretations.js';
 import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
 import {comparison,pairs} from '../data/comparisons.js';
 import {regionLabels} from '../data/atlasScope.js';
@@ -79,9 +80,12 @@ export function buildReport(input,language) {
     doc.url=site+(en?'en/home':'fr/accueil')+'#note';
     doc.compact=true;
     header(note.title,count+'   /   African Mobility Hub',note.lead);
-    cards(l('Penser les mobilités depuis l’Afrique','African perspectives on mobility'),note.chapters.map(c=>({
-      title:c.title,body:c.paragraphs.join(' '),url:c.refs[0]?.url
-    })));
+    for(let i=0;i<2;i++){
+      const pair=note.chapters.slice(i*2,i*2+2);
+      cards(i===0?l('Territoires et protection','Territories and protection'):l('Intégration et savoirs','Integration and knowledge'),
+        pair.map(c=>({title:c.title,paragraphs:c.paragraphs,refs:c.refs})));
+      if(i===1)doc.blocks.at(-1).newPage=true;
+    }
     cards(l('Annexe statistique','Statistical appendix'),[{
       title:l('Deux façons de compter','Two ways to count'),
       body:l('Le premier tableau recense les migrants internationaux qui résident dans les 54 pays, toutes origines confondues. Le second suit les personnes originaires de ces pays qui vivent à l’étranger. Une même personne peut figurer dans les deux tableaux. Ces effectifs ne s’additionnent pas.','The first table counts international migrants living in the 54 countries, regardless of origin. The second counts migrants from those countries living abroad. A person can appear in both tables. The two totals cannot be added together.')
@@ -100,7 +104,13 @@ export function buildReport(input,language) {
       title:l('Part intra-africaine en ','Intra-African share in ')+intra.annee,
       body:num(intra.dansUnAutreEtatUA)+' / '+num(intra.partants)+' = '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' %   ·   '+l('Résidents à une date donnée. Les passages de frontière ne sont pas comptés.','Residents at a point in time. Border crossings are not counted.')
     }]);
-    doc.sources.push(...note.chapters.flatMap(c=>c.refs.map(r=>[r.label,r.url])));
+    // Chapter sources are printed next to the text. The appendix uses the stock matrix.
+    cite('stock');
+    cards(l('Ce que change le dénominateur','Why the denominator matters'),[{
+      title:l('Résidence en Afrique et origine africaine','Residence in Africa and African origin'),
+      body:l('Les '+num(intra.dansUnAutreEtatUA)+' personnes vivant dans un autre des 54 pays représentent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' % des migrants originaires de ces pays. Rapporté aux '+num(total(all,'stock'))+' migrants internationaux qui y résident, le même effectif représente '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+' %. La première part répond à la question de la destination, la seconde à celle de l’origine.',
+        'The '+num(intra.dansUnAutreEtatUA)+' people living in another of the 54 countries account for '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+'% of migrants from these countries. Dividing the same count by the '+num(total(all,'stock'))+' international migrants living in them gives '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+'%. The first share describes destinations, the second origins.')
+    }]);
   } else if(id==='atlas' && input.community){
     const r=input.community;
     const code=t(recNames[r.id]);
@@ -190,7 +200,7 @@ export function buildReport(input,language) {
     header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA · IOM · GSS · UBOS',l('Exemples de stocks bilatéraux présentés dans la section. Chaque ligne associe une origine à un pays de résidence. Les effectifs ne représentent pas des départs annuels.','Selected bilateral stocks shown in this section. Each row pairs an origin with a country of residence. Counts do not represent annual departures.'));
     chart(l('Origine > résidence','Origin > residence'),items.map(c=>[t(c.note),c.poids]),l('Personnes','People'),l('Corridors documentés','Documented corridors'));
     doc.sources.push(['UN DESA · International Migrant Stock',SOURCE_MONDE.url],['IOM · World Migration Report','https://worldmigrationreport.iom.int/']);
-    for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,,v])=>[l(fr,english),num(v,1)]));
+    for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,v])=>[l(fr,english),num(v,1)]));
     cards(l('Limites du croisement','Limits to comparison'),[{title:'Ghana · 2021 PHC',body:l('Les motifs concernent les 15 ans ou plus, les destinations tous les âges. Impossible de déduire le motif par destination. Totaux arrondis.','Reasons cover ages 15+, destinations all ages. Reasons by destination cannot be inferred. Figures are rounded.')}]);
     doc.sources.push(['Ghana Statistical Service · Ghana in Numbers',ghanaURL]);
     table(l('Ouganda · passages enregistrés en 2024, milliers','Uganda · recorded crossings in 2024, thousands'),[[l('Point de passage','Crossing point'),217],[l('Entrées','Arrivals'),150],[l('Sorties','Departures'),150]],ugandaBorders.map(r=>[r.post==='Others'?l('Autres','Others'):r.post,num(r.arrivals),num(r.departures)]));
@@ -248,16 +258,15 @@ export function buildReport(input,language) {
     const area=region==='all'?l('Afrique','Africa'):t(regionLabels[region]);
     doc.series=l('Données et calculs','Data and calculations');
     doc.url=new URL(path,site).href;
-    header(l('Comparer deux indicateurs','Comparing two indicators'),area+'   /   '+size(rows.length,'pays','countries'),en?result.en:result.fr);
+    header(l('Comparer deux indicateurs','Comparing two indicators'),area+'   /   '+size(rows.length,'pays','countries'),result.question+' '+(en?result.en:result.fr));
     doc.metrics=[
       [valid.length+' / '+rows.length,l('Pays avec les deux valeurs','Countries with both values')],
       [num(rho,3),l('Corrélation de Spearman','Spearman correlation')],
       [range?range.map(v=>num(v,3)).join(' … '):missing,l('Retrait d’un pays à la fois','Omitting one country at a time')]
     ];
-    const note=l('Chaque pays a le même poids. Les ex æquo reçoivent le rang moyen. La corrélation est affichée à partir de huit observations et la plage de sensibilité à partir de neuf. Une association ne démontre pas de causalité.',
-      'Countries have equal weight. Tied values receive their mean rank. The correlation requires at least eight observations. The sensitivity range requires nine. Association alone does not establish causation.');
-    const caveat=range && range[0]<0 && range[1]>0 ? l(' Le signe varie selon le pays retiré.',' The sign changes depending on the country omitted.'):'';
-    doc.plot={x:label(x),y:label(y),points:valid,hit,note:note+caveat};
+    const guide=l('Un point par pays. X augmente vers la droite, Y vers le haut. À +1 les rangs coïncident, à -1 ils sont inversés. Le Hub exige huit pays et deux séries non constantes. Dès neuf pays, la plage indique les résultats après retrait de chaque pays à tour de rôle. Une association ne prouve pas de causalité.',
+      'Each point is a country. X increases to the right, Y upwards. Ranks match at +1 and reverse at -1. The Hub requires eight countries and two non-constant series. From nine countries, the range shows results after removing each country in turn. Association does not establish causation.');
+    doc.plot={x:label(x),y:label(y),points:valid,hit,note:[result.interpretation,guide].filter(Boolean).join(' ')};
     const producers={support:'survey',easy:'survey',lot:'survey',share:'stock',stock:'stock',women:'stock',visa:'visa',cash:'cash',refuge:'hcr'};
     for(const key of new Set([producers[x],producers[y]]))cite(key);
     doc.sources.push([l('Rouvrir cette comparaison dans le Hub','Reopen this comparison in the Hub'),doc.url]);
@@ -288,6 +297,7 @@ export function buildReport(input,language) {
     const c=all.find(c=>c.iso2===input.iso);
     const v=visa2026[c.iso2];
     header(name(c),l('Fiche pays','Country profile')+'   /   '+c.iso2.toUpperCase()+'   /   '+countryRecAffiliations[c.iso2].map(id=>en?({cae:"EAC",ceeac:"ECCAS",cedeao:"ECOWAS",uma:"AMU"})[id]||id:id).join(' · ').toUpperCase());
+    doc.lead=countryReading(c,lang);
     doc.metrics=[[num(c.stock),l('Migrants en 2024','Migrants in 2024')],[num(c.evolution)+' %',l('Part de la population','Population share')],[num(c.avoi)+' / 100','AVOI 2026']];
     table(l('Population et mobilité','Population and mobility'),[[l('Indicateur','Indicator'),256],[l('Année','Year'),65],[l('Valeur','Value'),95],['Source',101]],[
       [l('Femmes parmi les migrants (%)','Women among migrants (%)'),2024,num(c.female),'UN DESA'],
@@ -322,6 +332,12 @@ export function buildReport(input,language) {
     cite('stock','hcr','idp','cash','ilo','visa');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
+  const key=({forced:'contraintes',labour:'travail',climate:'climat',data:'sources',method:'methodology'})[id]||id;
+  const reading=readingFor(key,lang,id==='atlas'?items:all);
+  if(reading && !doc.map && id!=='matrix'){
+    cards(l('Interprétation','Interpretation'),[{title:reading.title,body:reading.body+' '+reading.question}]);
+    for(const {label,url} of reading.refs)if(!doc.sources.some(r=>r[1]===url))doc.sources.push([label,url]);
+  }
   return doc;
 }
 
@@ -329,14 +345,14 @@ export function buildReport(input,language) {
 // never a search string, tracking parameters or an arbitrary external host.
 export function reportURL(page){
   const target=new URL(site);
-  target.pathname=page.pathname;
-  if(/^\/(fr|en|ar)\/atlas(?:\/|$)/.test(page.pathname)){
+  target.pathname=page.pathname.replace(/^\/ar(?=\/|$)/,'/fr');
+  if(/^\/(fr|en)\/atlas(?:\/|$)/.test(target.pathname)){
     const layer=page.searchParams.get('couche');
     const region=page.searchParams.get('region');
     if(layer && /^[a-z0-9-]{1,32}$/.test(layer))target.searchParams.set('couche',layer);
     if(layer!=='corridors' && Object.hasOwn(countryData,region))target.searchParams.set('region',region);
   }
-  if(/^\/(fr|en|ar)\/(gouvernance\/cer|governance\/recs)\/?$/.test(page.pathname)){
+  if(/^\/(fr|en)\/(gouvernance\/cer|governance\/recs)\/?$/.test(target.pathname)){
     const id=page.searchParams.get('cer');
     if(Object.hasOwn(recNames,id))target.searchParams.set('cer',id);
   }

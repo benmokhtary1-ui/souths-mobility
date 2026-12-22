@@ -10,6 +10,12 @@ for(const lang of ['fr','en']){
     for(const [pair,[x,y]] of pairs.entries()){
       const view=comparison(pair,region,lang,'ma');
       const report=buildReport({id:'comparison',pair,region,spot:'ma'},lang);
+      assert.ok(view.question);
+      if(view.hit){
+        assert.ok(view.example.includes(view.hit.name));
+        assert.ok(view.interpretation && report.plot.note.includes(view.interpretation));
+      }
+      assert.doesNotMatch(view.example,/undefined|NaN|Infinity/);
       for(const row of view.rows){
         assert.ok(row.x===null || Number.isFinite(row.x));
         assert.ok(row.y===null || Number.isFinite(row.y));
