@@ -137,6 +137,52 @@ export function renderReport(doc) {
     room(28+space);rect(X,y+4,3,14,gold);
     text(title,X+11,y+16,15,3,ink,width-11);y+=28;
   }
+  if(doc.plot){
+    const {x,y:yLabel,points,hit,note}=doc.plot;
+    const fmt=n=>n.toLocaleString(doc.en?'en':'fr',{maximumFractionDigits:2});
+    const top=y+34,left=X+67,w=width-80,h=184;
+    text('Y   /   '+yLabel,X,y+13,11,2,ink);
+    if(points.length){
+      const xmax=Math.max(...points.map(r=>r.x))||1, ymax=Math.max(...points.map(r=>r.y))||1;
+      rect(left,top,w,h,soft);
+      for(const f of [0,.25,.5,.75,1]){
+        rect(left+w*f,top,.5,h,line);
+        rect(left,top+h*(1-f),w,.5,line);
+        text(fmt(ymax*f),X,top+h*(1-f)+3,8.6,1,muted,60);
+        text(fmt(xmax*f),left+(w-43)*f,top+h+15,8.6,1,muted,56);
+      }
+      // Draw the selected observation last so coincident values stay legible.
+      for(const point of [...points.filter(r=>r!==hit),hit]){
+        const cx=left+w*point.x/xmax,cy=top+h*(1-point.y/ymax);
+        const side=point===hit?8:4.6;
+        if(point===hit)rect(cx-6,cy-6,12,12,ink);
+        rect(cx-side/2,cy-side/2,side,side,point===hit?'F7BE62':teal);
+      }
+      y=top+h+35;
+      text('X   /   '+x,left,y,11,2,ink,w);
+      rect(X,y+16,8,8,gold);
+      text(hit.name+'   /   X   '+fmt(hit.x)+'     Y   '+fmt(hit.y),X+15,y+24,10,2,teal,width-17);
+      y+=39;
+    }else{
+      text('X   /   '+x,X,y+34,11,2,ink);
+      text(doc.en?'No country has both values for these periods.':'Aucun pays ne dispose des deux valeurs pour ces périodes.',X,y+61,10,2,teal);
+      y+=82;
+    }
+    lines(wrap(note,10,1,width),10,1,ink,14);y+=10;
+    heading(doc.en?'Sources and scope':'Sources et périmètre',70);
+    for(const [label,url] of doc.sources){
+      text('>   '+label,X,y+12,9.5,2,teal,width);
+      link(url,X,y,width,16);y+=18;
+    }
+    start();
+    const guide=()=>{
+      text('X   /   '+x,X,y+10,10,2,ink);
+      text('Y   /   '+yLabel,X,y+26,10,2,ink);y+=35;
+      lines(wrap(doc.en?'A dash indicates an unavailable value or calculation. Only countries with both values enter the correlation.':'Un tiret signale une valeur ou un calcul indisponible. Seuls les pays disposant des deux valeurs entrent dans la corrélation.',9,1,width),9,1,muted,12);y+=5;
+    };
+    guide();
+    page.plotGuide=guide;
+  }
   if(doc.map){
     const m=doc.map;
     rect(X,y,width,384,'F4F8F8');
@@ -177,7 +223,11 @@ export function renderReport(doc) {
       };
       head();
       rows.forEach((row,i)=>{
-        if(y+20>bottom)head();
+        if(y+20>bottom){
+          const guide=page.plotGuide;
+          if(guide){start();guide();page.plotGuide=guide;}
+          head();
+        }
         if(i%2===0)rect(X,y,width,20,'F1F6F5');
         let x=X;
         cols.forEach(([,w],j)=>{
@@ -212,7 +262,7 @@ export function renderReport(doc) {
       }
     }
   }
-  if(doc.sources?.length){
+  if(!doc.plot && doc.sources?.length){
     heading(doc.en?'Sources and scope':'Sources et périmètre',Math.min(350,doc.sources.reduce((n,[label])=>n+14*wrap(label,9.5,1,width-15).length+5,0)));
     for(const [label,url] of doc.sources){
       const rows=wrap(label,9.5,1,width-15);

@@ -1,3 +1,5 @@
+import {comparison,pairs} from '../data/comparisons.js';
+import {regionLabels} from '../data/atlasScope.js';
 import {ghanaURL,ghanaSeries,censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
 import {voices, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
 import {atlasMap} from './atlasMap.js';
@@ -214,7 +216,31 @@ export function buildReport(input,language) {
     header(title,l('Gouvernance internationale','International governance'),lead);
     cards(id==='sdgs'?l('Cibles retenues','Selected targets'):l('Objectifs','Objectives'),rows.map(o=>({title:[o.num,o.title].filter(Boolean).join('   /   '),body:o.desc})));
     doc.sources.push([title+'   /   '+linkName(url),url]);
-    } else if(id==='data'){
+    } else if(id==='comparison'){
+    const {pair,region,spot}=input;
+    const result=comparison(pair,region,lang,spot);
+    const {x,y,label,rows,valid,rho,hit,range,tests,path}=result;
+    const area=region==='all'?l('Afrique','Africa'):t(regionLabels[region]);
+    doc.series=l('Données et calculs','Data and calculations');
+    doc.url=new URL(path,site).href;
+    header(l('Comparer deux indicateurs','Comparing two indicators'),area+'   /   '+size(rows.length,'pays','countries'),en?result.en:result.fr);
+    doc.metrics=[
+      [valid.length+' / '+rows.length,l('Pays avec les deux valeurs','Countries with both values')],
+      [num(rho,3),l('Corrélation de Spearman','Spearman correlation')],
+      [range?range.map(v=>num(v,3)).join(' … '):missing,l('Retrait d’un pays à la fois','Omitting one country at a time')]
+    ];
+    const note=l('Chaque pays a le même poids. Les ex æquo reçoivent le rang moyen. La corrélation est affichée à partir de huit observations et la plage de sensibilité à partir de neuf. Une association ne démontre pas de causalité.',
+      'Countries have equal weight. Tied values receive their mean rank. The correlation requires at least eight observations. The sensitivity range requires nine. Association alone does not establish causation.');
+    const caveat=range && range[0]<0 && range[1]>0 ? l(' Le signe varie selon le pays retiré.',' The sign changes depending on the country omitted.'):'';
+    doc.plot={x:label(x),y:label(y),points:valid,hit,note:note+caveat};
+    const producers={support:'survey',easy:'survey',lot:'survey',share:'stock',stock:'stock',women:'stock',visa:'visa',cash:'cash',refuge:'hcr'};
+    for(const key of new Set([producers[x],producers[y]]))cite(key);
+    doc.sources.push([l('Rouvrir cette comparaison dans le Hub','Reopen this comparison in the Hub'),doc.url]);
+    table(l('Valeurs par pays','Country values'),[[country,169],['X',91],['Y',91],[l('Corrélation sans ce pays','Correlation without this country'),166]],
+      [...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=>[
+        r.name+' ('+r.iso.toUpperCase()+')',num(r.x),num(r.y),num(tests.find(t=>t.iso===r.iso)?.value,3)
+      ]));
+  } else if(id==='data'){
     header(l('Recensements et indicateurs','Censuses and indicators'),count+'   /   '+l('Cycles 1970 à 2020','1970 to 2020 rounds'),
       l('Les en-têtes indiquent les cycles internationaux. Une date prévue ne confirme pas la réalisation du recensement. Le statut précise la situation du cycle 2020.','Columns indicate international rounds. A planned date does not confirm a census was held. The status refers to the 2020 round.'));
     table(l('Années de référence par cycle','Reference years by round'),[[country,127],...[1970,1980,1990,2000,2010,2020].map(y=>[String(y),46]),[l('Statut','Status'),114]],ordered(all).map(c=>[name(c),...[1970,1980,1990,2000,2010,2020].map(y=>String(census(c)?.['r'+y]||'').match(/(?:19|20)\d{2}/)?.[0]||missing),status(c)]));
@@ -290,11 +316,11 @@ export function reportURL(page){
 
 export function downloadReport(input,language,page=new URL(window.location.href)){
   const doc=buildReport(input,language);
-  doc.url=reportURL(page);
+  doc.url=doc.url||reportURL(page);
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
-  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
+  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
   document.body.appendChild(a);
   try { a.click(); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
 }

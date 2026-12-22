@@ -65,7 +65,8 @@ export function ReadingIndex({ lang, section }) {
 
       if (dirty) {
         dirty = false;
-        nodes = [...root.querySelectorAll('h2,h3')].filter(el =>
+        nodes = [...root.querySelectorAll('h2,h3,summary[data-chapter]')].filter(el =>
+          (el.tagName==='SUMMARY' && el.getClientRects().length && !el.parentElement?.parentElement?.closest('details:not([open])')) ||
           el.getClientRects().length && !el.closest('button,summary,[aria-hidden="true"],.sr-only,[role="dialog"],.feuillet,details:not([open])') &&
           (el.tagName==='H2' || el.querySelector('[data-hors-ancre]') || el.matches('.surtitre,[data-chapter]')));
         const rows=nodes.map(el=>{
@@ -83,8 +84,8 @@ export function ReadingIndex({ lang, section }) {
     const schedule = () => { if (!frame) frame=requestAnimationFrame(update); };
     const invalidate = () => { dirty=true; schedule(); };
     const observer = new MutationObserver(records=>{
-      if (records.some(r=>r.type==='attributes' || r.target.parentElement?.closest('h2,h3') || r.target.closest?.('h2,h3') ||
-        [...r.addedNodes,...r.removedNodes].some(n=>n.matches?.('h2,h3') || n.querySelector?.('h2,h3')))) invalidate();
+      if (records.some(r=>r.type==='attributes' || r.target.parentElement?.closest('h2,h3,summary[data-chapter]') || r.target.closest?.('h2,h3,summary[data-chapter]') ||
+        [...r.addedNodes,...r.removedNodes].some(n=>n.matches?.('h2,h3,summary[data-chapter]') || n.querySelector?.('h2,h3,summary[data-chapter]')))) invalidate();
     });
     observer.observe(root,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['open','hidden','aria-expanded']});
     update();
@@ -101,7 +102,8 @@ export function ReadingIndex({ lang, section }) {
   const jump = el => {
 
     if (!el?.isConnected) return;
-    if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+    if(el.tagName==='SUMMARY')el.parentElement.open=true;
+    else if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
     el.focus({preventScroll:true});
     if (el.id === 'contenu') window.scrollTo(0,0);
     else el.scrollIntoView({block:'start'});
