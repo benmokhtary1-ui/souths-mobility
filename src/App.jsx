@@ -5132,7 +5132,16 @@ const ClaimHeading = ({fiche,lang,printComplete=false}) => {
   </header>;
 };
 
-const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, withoutHeading=false }) => {
+const ClaimResult = ({fiche,lang,plate=false}) => {
+  const L=faireL(lang);
+  return <section className={'claim-result'+(plate?' claim-result--plate':' px-6 md:px-8 py-5')}>
+    <p className="surtitre">{L('Ce que montrent les données','What the data show')}</p>
+    <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
+  </section>;
+};
+const ClaimSources = ({fiche,lang})=><Sources lang={lang} items={[...(fiche.source_links||[]),...tr(fiche.sources,lang)]}/>;
+
+const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, withoutHeading=false, withoutResult=false }) => {
   const L = faireL(lang);
   return (
     <article className="evidence-dossier bg-white border border-slate-200 break-inside-avoid">
@@ -5142,15 +5151,9 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, w
         </button>
       )}
       {!withoutHeading&&<ClaimHeading fiche={fiche} lang={lang} printComplete={printComplete}/>}
-      <div className="claim-result px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
-        <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
-          {L("Ce que montrent les donn\u00e9es", "What data shows")}
-        </p>
-        <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality, lang)}</Prose>
-      </div>
-
+      {!withoutResult&&<ClaimResult fiche={fiche} lang={lang}/>}
       <div className="claim-evidence-body">
-        <Sources lang={lang} items={[...(fiche.source_links||[]),...tr(fiche.sources,lang)]}/>
+        {!withoutResult&&<ClaimSources fiche={fiche} lang={lang}/>}
         <section className="claim-limits">
           <p className="surtitre flex items-center gap-1.5"><ShieldAlert size={15} aria-hidden="true"/>{L('Limites méthodologiques','Methodological limits')}</p>
           <Prose lang={lang}>{tr(fiche.limits,lang)}</Prose>
@@ -5188,8 +5191,9 @@ function EvidenceCarousel({items,selected,choose,lang}) {
   const index=items.findIndex(f=>f.id===selected.id);
   const previous=items[index-1],next=items[index+1];
   const touch=useRef(null),stage=useRef(null);
+  const direction=useRef('forward');
   const move=i=>{
-    if(!items[i])return;choose(items[i].id);
+    if(!items[i])return;direction.current=i<index?'back':'forward';choose(items[i].id);
     if(i===0||i===items.length-1)requestAnimationFrame(()=>stage.current?.focus({preventScroll:true}));
   };
   const edge=(fiche,direction)=>{
@@ -5215,15 +5219,16 @@ function EvidenceCarousel({items,selected,choose,lang}) {
       <span role="status" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
     </div>
     <div className="claim-carousel-track" data-single={items.length===1}>
-      {items.length>1&&edge(previous,-1)}
-      <div className="claim-carousel-current" key={selected.id} data-result={selected.id} role="group" tabIndex={-1}
+      <div className="claim-carousel-current" key={selected.id} data-direction={direction.current} data-result={selected.id} role="group" tabIndex={-1}
         aria-roledescription={L('diapositive','slide')} aria-label={L('Affirmation','Claim')+' '+(index+1)+' / '+items.length}
         onTouchStart={e=>{const p=e.changedTouches[0];touch.current=e.target.closest('a,button')?null:[p.clientX,p.clientY];}}
         onTouchCancel={()=>{touch.current=null;}}
         onTouchEnd={e=>{if(!touch.current)return;const p=e.changedTouches[0],dx=p.clientX-touch.current[0],dy=p.clientY-touch.current[1];touch.current=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(index+(dx<0?1:-1));}}>
         <ClaimHeading fiche={selected} lang={lang}/>
+        <ClaimResult fiche={selected} lang={lang} plate/>
+        <div className="claim-plate-sources"><ClaimSources fiche={selected} lang={lang}/></div>
       </div>
-      {items.length>1&&edge(next,1)}
+      {items.length>1&&<div className="claim-carousel-nav">{edge(previous,-1)}{edge(next,1)}</div>}
     </div>
     <div className="claim-carousel-meter" aria-hidden="true"><span style={{width:100*(index+1)/items.length+'%'}}/></div>
   </section>;
@@ -5370,7 +5375,7 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
       ) : (
         <div className="print:hidden evidence-dossier-wrap" id="evidence-dossier" tabIndex={-1}>
           {selected&&<div key={selected.id} className="fiche-entree">
-            <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} withoutHeading/>
+            <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} withoutHeading withoutResult/>
           </div>}
           {selected&&following&&<button type="button" className="claim-continue" onClick={continueReading}>
             <span>{L('Dossier suivant','Next claim')}<strong>{tr(following.narrative,lang)}</strong></span><ArrowRight size={20} aria-hidden="true"/>

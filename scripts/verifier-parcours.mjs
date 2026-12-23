@@ -124,3 +124,20 @@ assert.match(evidenceCheckData.find(f=>f.id==='015').limits.fr,/six des 47/);
 const reports=readFileSync(new URL('../src/pdf/reports.js',import.meta.url),'utf8');
 assert.ok(reports.includes('14,5 millions')&&reports.includes('12,9 millions'));
 console.log('Non-régression : ordre des téléchargements, révisions JLMP visibles, méthode du comparateur, réserves intégrées et portée des classements.');
+
+// Shared proof sheet: the complete selected observation appears alongside
+// its claim, and the critical apparatus follows without repeating the answer.
+// Printed records must still contain the full result and source references.
+const carousel=app.split('function EvidenceCarousel(')[1].split('const TabEvidenceCheck')[0];
+assert.ok(carousel.includes('<ClaimHeading fiche={selected} lang={lang}/>'));
+assert.ok(carousel.includes('<ClaimResult fiche={selected} lang={lang} plate/>'));
+assert.ok(carousel.includes('<ClaimSources fiche={selected} lang={lang}/>'));
+assert.ok(carousel.indexOf('claim-carousel-current')<carousel.indexOf('claim-carousel-nav'));
+assert.ok(app.includes('showBack={false} withoutHeading withoutResult/>'));
+assert.ok(app.includes('showBack={false} printComplete/>'));
+assert.ok(app.includes('{!withoutResult&&<ClaimResult') && app.includes('{!withoutResult&&<ClaimSources'));
+const flow=readFileSync(new URL('../src/flow.css',import.meta.url),'utf8');
+for(const selector of ['.story-evidence','.chapter-figure','.claim-result--plate'])assert.ok(flow.includes(selector));
+assert.ok(flow.includes('@media screen and (prefers-reduced-motion:no-preference)'));
+assert.ok(panels.includes('Chaque pays pèse autant'));
+console.log('Planche de preuves : énoncé, résultat, sources, défilement et impression sans doublon.');

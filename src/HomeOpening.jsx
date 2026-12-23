@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useId} from 'react';
 import {ArrowDown, ArrowRight, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
@@ -19,8 +19,18 @@ const deposits=key=>countryScope.filter(c=>c.au_treaties[key]).length;
 // encoding. The continent remains continuous, without internal borders.
 const africaSilhouette = Object.values(africaCountryPaths).join(' ');
 function AfricaSilhouette() {
+  const uid=useId().replace(/:/g,'');
   return <svg className="opening-silhouette" viewBox={AFRICA_VIEWBOX} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-    <path d={africaSilhouette} fill="#a0d4b9"/>
+    <defs>
+      <linearGradient id={uid+'-jade'} x1="0%" y1="8%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#b8edcd"/><stop offset="100%" stopColor="#529e86"/>
+      </linearGradient>
+      <pattern id={uid+'-engraving'} width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <path d="M0 0V20" stroke="#073d33" strokeOpacity=".14" strokeWidth="2"/>
+      </pattern>
+    </defs>
+    <path d={africaSilhouette} fill={'url(#'+uid+'-jade)'}/>
+    <path d={africaSilhouette} fill={'url(#'+uid+'-engraving)'}/>
   </svg>;
 }
 
