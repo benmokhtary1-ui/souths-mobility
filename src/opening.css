@@ -396,3 +396,16 @@
   html body #contenu[data-section] .claim-selects {grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding:.45rem}
   html body #contenu[data-section] .claim-selects label:last-child {grid-column:1/-1}
 }
+
+/* The title is not a tall empty sidebar: a magazine-style text measure
+   uses the available desktop width, while the phone keeps a single column. */
+@media screen {
+  html body #contenu[data-section=home] .project-intro {grid-template-columns:minmax(0,1fr);gap:.85rem}
+  html body #contenu[data-section=home] .project-intro-heading h2 {font-size:calc(clamp(1.65rem,2.45vw,2.2rem)*var(--corps,1))!important}
+  #contenu .project-intro-text {max-width:76ch}
+  html body #contenu .project-intro-text p+p {margin-top:.7rem!important}
+}
+@media screen and (min-width:950px) {
+  #contenu .project-intro-text {column-count:2;column-gap:clamp(1.5rem,4vw,3rem);column-rule:1px solid var(--rule);max-width:none;orphans:3;widows:3}
+  #contenu .project-intro-text p {break-inside:auto}
+}

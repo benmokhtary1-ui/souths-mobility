@@ -128,7 +128,7 @@ export function HomeNote({lang,exportsBar}){
       <h2 id="opening-title">{note.title}</h2>
     </header>
     <div className="project-intro-copy">
-      {paragraphs.map((p,i)=><p key={i}>{p}</p>)}
+      <div className="project-intro-text">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>
       <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url},...note.orientationRefs]}/>
       <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note intégrale et ses démonstrations','Read the full note and its evidence')}<ArrowRight size={17} aria-hidden="true"/></a>
     </div>
