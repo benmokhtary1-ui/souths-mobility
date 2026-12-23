@@ -449,3 +449,33 @@
   #contenu .framing-evidence {grid-template-columns:minmax(0,1fr)}
   #contenu .framing-essay,#contenu .framing-method {gap:.9rem}
 }
+
+/* Final editorial finishing: one strong title, a reader's measure,
+   discreet inline references and a single jump to the method. */
+@media screen {
+  html body #contenu .framing-essay .project-lead,
+  html body #contenu .framing-method .project-lead {text-align:start!important;line-height:1.55!important;max-width:72ch!important}
+  #contenu .framing-essay>header,#contenu .framing-method>header,
+  #contenu .framing-copy,#contenu .framing-conventions,#contenu .framing-references {max-width:84ch}
+  #contenu .framing-meta {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}
+  #contenu .framing-meta a {display:inline-flex;align-items:center;gap:.3rem;min-height:34px;color:var(--accent-deep);font-size:var(--compact-size);text-decoration:underline;text-underline-offset:.22em}
+  html body #contenu .framing-essay h1 {font-size:calc(clamp(2.1rem,4.2vw,3.3rem)*var(--corps,1))!important;line-height:1.1!important}
+  #contenu .framing-inline-source {color:var(--accent-deep);font-size:.86em;white-space:normal;text-decoration:underline;text-underline-offset:.16em}
+  #contenu .framing-cites {display:inline-flex;gap:.13rem;vertical-align:super;margin-inline-start:.18rem;font-size:.73em;line-height:1;white-space:normal}
+  #contenu .framing-cites a {display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;min-height:1.35em;color:var(--accent-deep);font-weight:700;text-decoration:underline;text-underline-offset:.14em}
+  #contenu .framing-evidence-block {display:grid;gap:.8rem}
+  #contenu .framing-evidence-block>header {padding-block:.7rem;border-block-start:1px solid var(--rule)}
+  #contenu .framing-evidence-block>header h2 {margin:.1rem 0 0!important}
+  #contenu .framing-evidence-item {display:grid;grid-template-rows:1fr auto;gap:.4rem;min-width:0}
+  #contenu .framing-figure-ref {color:var(--ink-mute);font-size:var(--compact-size);padding-inline:.35rem}
+  #contenu .framing-references {width:100%;margin-inline:auto;padding-block:.7rem;border-block-start:1px solid var(--rule)}
+  #contenu .framing-references h2 {font-size:1.15rem!important;margin:0 0 .4rem!important}
+  #contenu .framing-references ol {list-style:decimal;padding-inline-start:1.6rem;margin:0;columns:2;column-gap:1.6rem;color:var(--ink-mute);font-size:var(--compact-size);line-height:1.35}
+  #contenu .framing-references li {break-inside:avoid;padding:.3rem 0}
+  #contenu .framing-references li a {display:inline-flex;align-items:baseline;gap:.2rem;color:var(--accent-deep);text-decoration:underline;text-underline-offset:.16em}
+  #contenu .framing-references li svg {flex:none}
+}
+@media screen and (max-width:720px) {
+  #contenu .framing-references ol {columns:1}
+  #contenu .framing-cites a {min-width:1.7em;min-height:1.7em}
+}

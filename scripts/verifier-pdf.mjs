@@ -39,7 +39,7 @@ for(const lang of ['fr','en']){
     if(input.id==='home') {
       assert.equal(pageCount,2);
       assert.ok(report.url.endsWith(lang==='fr'?'/fr/a-propos/note-de-projet#note':'/en/about/project-note#note'));
-      assert.equal(report.sources.length,15);
+      assert.equal(report.sources.length,16);
       assert.ok(report.sources.some(r=>r[1]===report.url));
       assert.ok(s.includes('/Author (Yassine Ben Mokhtar)'));
     }

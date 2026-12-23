@@ -1,12 +1,11 @@
 import React, {useId} from 'react';
-import {ArrowRight, ExternalLink} from 'lucide-react';
+import {ArrowDown, ArrowRight, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
 import {scopeCountries} from './data/atlasScope.js';
 import {voices} from './data/africanEvidence.js';
 import {censusQuestionDepth, base2010} from './data/measurement.js';
-import Sources from './Sources.jsx';
 import {africaCountryPaths} from './africaMapPaths.js';
 import './opening.css';
 
@@ -113,8 +112,7 @@ export function HomeNote({lang,exportsBar}){
       <h2 id="opening-title">{note.title}</h2>
     </header>
     <div className="project-intro-copy">
-      <div className="project-intro-text">{note.home.map((p,i)=><p key={i}>{p}</p>)}</div>
-      <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url}]}/>
+      <div className="project-intro-text">{note.home.map((p,i)=><p key={i}>{p}{i===1&&<> <a className="framing-inline-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">(UN DESA, {intra.annee})</a></>}</p>)}</div>
       <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a>
     </div>
     {exportsBar}
@@ -124,10 +122,15 @@ export function HomeNote({lang,exportsBar}){
 export function ProjectAnalysis({lang,exportsBar}){
   const L=faireL(lang);
   const note=openingNote(lang);
-  const references=[...note.orientationRefs,...note.chapters.flatMap(c=>c.refs)];
+  const references=note.referenceList;
+  const refNumbers=Object.fromEntries(references.map((r,i)=>[r.id,i+1]));
+  const cite=(ids=[])=>ids.length>0&&<span className="framing-cites" aria-label={L('Références','References')}>{ids.map(id=>{
+    const ref=references.find(r=>r.id===id);
+    return <a key={id} href={ref.url} target="_blank" rel="noreferrer" title={ref.label} aria-label={L('Référence ','Reference ')+refNumbers[id]+': '+ref.label}>{refNumbers[id]}</a>;
+  })}</span>;
   return <article id="note" className="project-analysis framing-essay" aria-labelledby="full-note-title">
     <header className="project-intro-heading">
-      <span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span>
+      <div className="framing-meta"><span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span><a href="#methode">{L('Accéder à la méthode','Go to method')}<ArrowDown size={14} aria-hidden="true"/></a></div>
       <h1 id="full-note-title">{note.title}</h1>
       <p className="project-lead">{note.lead}</p>
     </header>
@@ -135,14 +138,20 @@ export function ProjectAnalysis({lang,exportsBar}){
       {note.orientation.map((p,i)=><p key={i}>{p}</p>)}
       {note.chapters.map(({id,title,paragraphs})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
         <span id={'story-title-'+id} className="framing-anchor" aria-hidden="true"/>
-        {paragraphs.map((p,i)=><p key={i}>{p}</p>)}
+        {paragraphs.map((p,i)=><p key={i}>{p}{cite(note.paragraphRefs[id][i])}</p>)}
       </div>)}
-      <p className="framing-outlook">{L('Ce projet trouve une partie de son inspiration dans les recherches doctorales de Yassine Ben Mokhtar (Université internationale de Rabat, 2026) sur les dynamiques multiniveaux du régime africain de gouvernance migratoire. Il en prolonge la perspective par un outil indépendant, ouvert à la comparaison, à la critique et à d’autres champs de recherche.','Part of the project’s inspiration comes from Yassine Ben Mokhtar’s doctoral research (International University of Rabat, 2026) on the multilevel dynamics of the African migration governance regime. The Hub extends that perspective through an independent tool open to comparison, critical scrutiny and other research fields.')}</p>
+      <p className="framing-outlook">{L('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar,','The project builds in part on Yassine Ben Mokhtar’s doctoral research,')} <cite>Dynamiques multiniveaux du régime africain de gouvernance migratoire : principes, normes, règles et procédures à l’épreuve des pratiques de l’« entre-deux national »</cite> {L('(Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','(International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')}</p>
     </div>
-    <div className="framing-evidence" aria-label={L('Quelques repères empiriques','Selected empirical reference points')}>
-      {note.chapters.map(({id})=><EvidenceFigure key={id} id={id} lang={lang}/>)}
-    </div>
-    <Sources lang={lang} items={references}/>
+    <section className="framing-evidence-block" aria-labelledby="framing-evidence-title">
+      <header><span className="essay-kicker">{L('Quatre regards complémentaires','Four complementary perspectives')}</span><h2 id="framing-evidence-title">{L('Le cadre à l’épreuve des faits','Testing the framing against evidence')}</h2></header>
+      <div className="framing-evidence">
+        {note.chapters.map(({id})=><div className="framing-evidence-item" key={id}><EvidenceFigure id={id} lang={lang}/><div className="framing-figure-ref">{L('Source','Source')}{cite(note.figureRefs[id])}</div></div>)}
+      </div>
+    </section>
+    <section className="framing-references" aria-labelledby="framing-references-title">
+      <h2 id="framing-references-title">{L('Références de la note','References for the note')}</h2>
+      <ol>{references.map((r,i)=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><span>{r.label}</span><ExternalLink size={12} aria-hidden="true"/></a></li>)}</ol>
+    </section>
     {exportsBar}
   </article>;
 }
