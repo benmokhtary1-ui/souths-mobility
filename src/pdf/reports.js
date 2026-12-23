@@ -1,3 +1,4 @@
+import {authorThesis} from '../data/authorThesis.js';
 import {readingFor,countryReading} from '../data/interpretations.js';
 import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
 import {comparison,pairs} from '../data/comparisons.js';
@@ -227,7 +228,7 @@ export function buildReport(input,language) {
     header(lib?l('Bibliothèque','Library'):l('Lexique','Glossary'),num(n)+' '+(lib?l('références','references'):l('définitions','definitions')),
       l('Les titres suivis du signe > ouvrent la source ou la notice de l’éditeur.','Titles followed by > link to the source or publisher’s page.'));
     for(const group of items){
-      if(lib)cards(t(group.section),group.items.map(x=>({title:t(x.title),body:t(x.desc),note:[x.year,t(x.type),linkName(x.url)||l('Lien public non identifié','No public link identified')].join('   ·   '),url:x.url})));
+      if(lib)cards(t(group.section),group.items.map(x=>({title:t(x.title),body:t(x.desc),note:[x.year,t(x.type),linkName(x.url)||t(x.accessNote)||l('Lien public non identifié','No public link identified')].join('   ·   '),url:x.url})));
       else cards(t(group.category),group.terms.map(x=>({title:en?x.en_term:x.term,body:t(x),note:t(x.source),url:x.source?.url})));
     }
   } else if(id==='matrix'){
@@ -305,7 +306,7 @@ export function buildReport(input,language) {
     if(about)cards(l('Utiliser la plateforme','Using the platform'),[
       {title:l('Explorer','Explore'),body:l('L’Atlas permet de comparer des pays sur un même indicateur. Les fiches pays détaillent les années et les sources.','Compare countries on a single indicator in the Atlas. Country profiles provide dates and sources.')},
       {title:l('Vérifier et citer','Verify and cite'),body:l('Pour réutiliser les données, mentionner le producteur, la série et l’année observée. Préciser le calcul de la plateforme lorsque le chiffre est dérivé.','When reusing data, cite the producer, series and observation year. Identify calculations made by the platform for derived figures.')},
-      {title:l('Origine du projet','Research background'),body:l('Ce projet s’inscrit dans le prolongement des recherches doctorales de Yassine Ben Mokhtar à l’Université internationale de Rabat sur la gouvernance migratoire africaine.','The project builds on Yassine Ben Mokhtar’s doctoral research at the International University of Rabat on African migration governance.')}
+      {title:l('Origine du projet','Research background'),body:en?authorThesis.refEn:authorThesis.ref,note:t(authorThesis.accessNote)}
     ]);
     if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('De la source à la comparaison','From source to comparison'),paragraphs:[t(methodNarrative[0]),l('Les dénominateurs et millésimes sont conservés. Une valeur manquante reste manquante ; une corrélation n’établit pas une causalité. Les textes, signatures, dépôts et règles nationales sont distingués de l’exercice effectif des droits. Les sources et calculs restent traçables.','Denominators and reference years are retained. Missing values remain missing; correlation does not establish causation. Instruments, signatures, deposits and national rules are distinguished from effective access to rights. Sources and calculations remain traceable.')]}]);
     cards(l('Portée du Hub','Scope of the Hub'),[{title:l('Une sélection de connaissances','A selection of knowledge'),body:t(coverageCaveat),refs:[coverageReference]}]);

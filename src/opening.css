@@ -545,3 +545,46 @@
   #contenu .identity-link {max-width:100%}
   #contenu .framing-references ol {column-gap:0}
 }
+
+
+@media screen {
+  #contenu .identity-publication-year {color:var(--ink-soft)}
+  #contenu .identity-publication-row[data-featured=true] {
+    border-inline-start:2px solid var(--journey-bronze);
+    padding-inline-start:.65rem;
+  }
+  #contenu .hub-identity-works .bascule-groupe .couche-btn {min-height:44px}
+  html body #contenu .identity-publication-row p {
+    font-size:var(--compact-size)!important;line-height:1.5!important;
+    margin:0!important;text-align:start!important;
+  }
+}
+@media screen and (max-width:480px) {
+  #contenu .identity-publication-row {gap:.5rem}
+  #contenu .identity-works-heading .bascule-groupe {
+    width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #contenu .identity-works-heading .couche-btn {min-width:0;white-space:normal;justify-content:center;text-align:center}
+}
+
+
+/* The three resource views use the same editorial header and search measure. */
+@media screen {
+  html body main#contenu[data-section=about] :is(.library-heading,.library-search) {
+    width:100%;max-width:94ch!important;margin-inline:auto!important;
+  }
+  html body main#contenu[data-section=about] .library-heading {
+    border-block-start:2px solid var(--journey-bronze);border-block-end:1px solid var(--rule);
+    padding:clamp(1rem,2.6vw,2rem) 0 1.1rem;
+  }
+  html body main#contenu[data-section=about] .library-heading .project-lead {
+    max-width:86ch!important;line-height:1.55!important;
+  }
+  #contenu .glossary-result-count {min-height:0}
+  html body #contenu .gloss-category-title {font-size:calc(1.125rem*var(--corps,1))!important}
+  html body #contenu .term-card summary .gloss-term-title {
+    font-size:calc(1.1rem*var(--corps,1))!important;margin:0!important;
+  }
+  #contenu .method-denominator {border-block-start:1px solid var(--rule);padding-block-start:.65rem;margin-block:.75rem}
+  #contenu .method-denominator h4 {font-weight:650;font-size:var(--body-size);margin:0 0 .3rem}
+}

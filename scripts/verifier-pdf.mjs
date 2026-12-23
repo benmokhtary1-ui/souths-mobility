@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { buildReport, downloadReport } from '../src/pdf/reports.js';
 import { renderReport } from '../src/pdf/renderReport.js';
 import { countryData } from '../src/data/countries.js';
+import {authorThesis} from '../src/data/authorThesis.js';
 import { libraryData } from '../src/data/library.js';
 import { glossaryData } from '../src/data/glossary.js';
 import { evidenceCheckData } from '../src/narrativesData.js';
@@ -66,6 +67,12 @@ for(const lang of ['fr','en']){
       if(input.items.length===1)assert.equal(pageCount,1,'individual claim remains one page');
     }
     if(input.id==='gcr')assert.equal(pageCount,1,'compact refugee compact');
+    if(input.id==='about'||input.id==='library'){
+      const thesis=report.blocks.flatMap(b=>b.cards||[]).find(c=>(c.title||'').includes(authorThesis.title)||(c.body||'').includes(authorThesis.title));
+      assert.ok(thesis,'thesis bibliographic citation');
+      assert.ok(thesis.note.includes(authorThesis.accessNote[lang]),'private manuscript status');
+      assert.ok(!thesis.url,'no manuscript link');
+    }
     if(input.id==='home') {
       assert.equal(pageCount,2);
       assert.ok(report.url.endsWith(lang==='fr'?'/fr/a-propos/note-de-projet#note':'/en/about/project-note#note'));

@@ -1,3 +1,4 @@
+import {authorThesis} from './data/authorThesis.js';
 import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './ReadingJourney.jsx';
 import PermanentLink from './PermanentLink.jsx';
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
@@ -8587,7 +8588,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
           {item.url ? <>{tr({ fr: 'Consulter', en: 'View source' }, lang)} <ExternalLink className="w-3 h-3" /></> : (tr({ fr: `Année ${item.year}`, en: `Year ${item.year}` }, lang))}
         </span>
       )}
-      {!item.url && <small className="text-xs">{tr({fr:'Lien public non identifié',en:'No public link identified'},lang)}</small>}
+      {!item.url && <small className="text-xs">{tr(item.accessNote||{fr:'Lien public non identifié',en:'No public link identified'},lang)}</small>}
     </CardTag>
   );
 };
@@ -9505,6 +9506,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
 
   const totalTerms = glossaryData.reduce((sum, c) => sum + c.terms.length, 0);
   const noResults = filteredCategories.length === 0;
+  const shownTerms=filteredCategories.reduce((count,cat)=>count+cat.terms.length,0);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -9520,19 +9522,19 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
         {filteredCategories.length>0 && <CsvButton onClick={()=>exportGlossaryCSV(filteredCategories)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
       </BarreSection>
 
-      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <Prose className="text-sm text-slate-500 leading-relaxed mb-5" lang={lang}>{tr({ fr: `${totalTerms} termes techniques et notions théoriques mobilisés à travers cette plateforme, expliqués et référencés.`, en: `${totalTerms} technical terms and theoretical concepts used throughout this platform, explained and referenced.` }, lang)}</Prose>
-        <div className="relative">
-          <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" aria-hidden="true" />
-          <input
-            type="search" aria-label={L('Rechercher un terme','Search terms')}
-            placeholder={tr({ fr: "Rechercher un terme…", en: "Search a term…" }, lang)}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 text-sm rounded-lg ps-10 pe-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-shadow"
-          />
+      <section className="library-search glossary-search" aria-label={L('Rechercher dans le glossaire','Search the glossary')}>
+        <label className="library-search-label" htmlFor="glossary-search-input">{L('Rechercher un terme','Find a term')}</label>
+        <div className="library-search-input">
+          <Search size={20} aria-hidden="true"/>
+          <input id="glossary-search-input" type="search"
+            placeholder={L('Un terme, une définition, un mot-clé…','A term, definition or keyword…')}
+            value={searchTerm} onChange={e=>setSearchTerm(e.target.value)}/>
         </div>
-      </div>
+        <div className="library-result-count glossary-result-count" role="status">
+          {query?L(`${shownTerms} terme${shownTerms===1?'':'s'} sur ${totalTerms}`,`${shownTerms} of ${totalTerms} terms`):
+            L(`${totalTerms} termes et notions référencés`,`${totalTerms} referenced terms and concepts`)}
+        </div>
+      </section>
       {!query && <button type="button" className="gloss-toggle print:hidden" onClick={()=>setExpanded(v=>!v)}>
         {expanded ? L('Replier les définitions','Collapse definitions') : L('Afficher toutes les définitions','Show all definitions')}
       </button>}
@@ -9562,15 +9564,15 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
       ) : (
         filteredCategories.map((cat, cIdx) => (
           <div key={cIdx} className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-            <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-5 border-b border-slate-100 pb-3">
+            <h2 className="gloss-category-title flex items-center text-lg font-serif font-bold text-slate-800 mb-5 border-b border-slate-100 pb-3">
               <cat.icon className="w-5 h-5 me-2.5 text-teal-700" />
               {tr(cat.category, lang)}
               <span data-hors-ancre className="ms-2.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{cat.terms.length}</span>
-            </h3>
+            </h2>
             <div className="space-y-4">
               {cat.terms.map((t) => (
               <details id={resourceAnchor('glossary',t.term)} data-result={t.term} key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query}>
-                  <summary><h4 className="font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h4></summary>
+                  <summary><h3 className="gloss-term-title font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h3></summary>
                   <Prose className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
 
                   {/* Ce que le choix du mot produit : la definition n’est pas descriptive,
@@ -9718,6 +9720,7 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
 // Links are verified at the level actually available: article, open text,
 // publisher table of contents, or a clearly labelled institutional summary.
 const authorPublications = [
+  authorThesis,
   {
     ref: "Ben Mokhtar, Y. « Charting New Courses in the Southern Mediterranean: Governance Approaches to Environmental and Climate-Induced Mobility ». Papier de travail, projet Go Green, septembre 2024.",
     refEn:"Ben Mokhtar, Y. “Charting New Courses in the Southern Mediterranean: Governance Approaches to Environmental and Climate-Induced Mobility”. Go Green project working paper, September 2024.",
@@ -9933,6 +9936,7 @@ function MarqueExpliquee({lang = 'fr'}) {
 const TabAbout = ({ text, lang, children, methodOpen=false }) => {
   const L=faireL(lang);
   const methodRef=useRef(null);
+  const denominatorNote=readingFor('methodology',lang);
   useEffect(()=>{if(methodOpen){const id=requestAnimationFrame(()=>{methodRef.current?.scrollIntoView({block:'start'});});return()=>cancelAnimationFrame(id);}},[methodOpen,lang]);
   const [isCopied, setIsCopied] = useState(false);
   // Rien d’ouvert au depart : les travaux de l’auteur se consultent, ils ne
@@ -9965,6 +9969,11 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           <h3>{text.about.data_title}</h3>
           <p>{text.about.data_p1}</p>
           <Sources lang={lang} items={text.about.data_list.map(item=>({label:item.name,url:item.url}))}/>
+          <div className="method-denominator">
+            <h4>{denominatorNote.title}</h4>
+            <p>{denominatorNote.body} {denominatorNote.question}</p>
+            <Sources lang={lang} items={denominatorNote.refs}/>
+          </div>
           <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>
         </section>
       </section>
@@ -10041,9 +10050,9 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
               </a>
             </div>
             <ol className="identity-publications">
-            {[...authorPublications].sort((a, b) => b.year - a.year).map((pub, idx) => (
-            <li key={idx} className="identity-publication-row">
-            <span className="shrink-0 w-10 pt-0.5 font-serif font-bold text-slate-300 text-sm tabular-nums group-hover:text-blue-500 transition-colors">
+            {[...authorPublications].sort((a, b) => Number(Boolean(b.featured))-Number(Boolean(a.featured)) || b.year-a.year).map((pub, idx) => (
+            <li key={pub.ref} className="identity-publication-row" data-featured={pub.featured||undefined}>
+            <span className="identity-publication-year shrink-0 w-10 pt-0.5 font-serif font-bold text-sm tabular-nums">
             {pub.year}
             </span>
             <div className="min-w-0">
@@ -10506,14 +10515,21 @@ export default function App() {
     return () => window.removeEventListener('popstate', surRetour);
   }, [setShowModal]);
 
-  const previousSection=useRef(activeTab);
+  const readingPage=activeTab+'/'+(activeTab==='about'?activeResourceTab:
+    activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:'');
+  const previousSection=useRef(readingPage);
   useEffect(()=>{
-    const changed=previousSection.current!==activeTab;
-    previousSection.current=activeTab;
-    if(!changed)return;
+    const changed=previousSection.current!==readingPage;
+    previousSection.current=readingPage;
+    if(!changed||showModal)return;
+    // The destination can be a deliberate deep link, not a request for the
+    // beginning of the reading page. Those targets manage their own scroll.
+    if((activeTab==='about'&&activeResourceTab==='methodology')||
+      (lookup?.tab===activeTab&&(!lookup.view||lookup.view===activeResourceTab))||
+      (location.hash&&document.getElementById(decodeRoute(location.hash.slice(1)))))return;
     window.scrollTo({top:0,behavior:'instant'});
-    if(!showModal)document.getElementById('contenu')?.focus({preventScroll:true});
-  },[activeTab,showModal]);
+    document.getElementById('contenu')?.focus({preventScroll:true});
+  },[readingPage,showModal,lookup,activeTab,activeResourceTab]);
   // A global result must take the reader to the selected entry, including
   // repeated searches from within the current section with filters applied.
   useEffect(()=>{
@@ -10719,6 +10735,7 @@ export default function App() {
       title: i.title, year: i.year,
       type_fr: i.type?.fr, type_en: i.type?.en,
       description_fr:i.desc?.fr,description_en:i.desc?.en, url: i.url || '',
+      access_fr:i.accessNote?.fr||'',access_en:i.accessNote?.en||'',
       essential: i.essential ? 'yes' : 'no',
     })));
     downloadCSV('african_mobility_library.csv', toCSV(rows));
@@ -10984,7 +11001,7 @@ export default function App() {
         )}
         <SectionReading lang={lang} scope={currentCountries}
           view={activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:
-            activeTab==='about'?activeResourceTab:activeTab}/>
+            activeTab==='about'?(['methodology','projectNote'].includes(activeResourceTab)?'about':activeResourceTab):activeTab}/>
         </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
         <NextReading lang={lang} tab={activeTab}/>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
