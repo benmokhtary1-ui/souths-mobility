@@ -409,3 +409,43 @@
   #contenu .project-intro-text {column-count:2;column-gap:clamp(1.5rem,4vw,3rem);column-rule:1px solid var(--rule);max-width:none;orphans:3;widows:3}
   #contenu .project-intro-text p {break-inside:auto}
 }
+
+/* Framing is an editorial essay, never split into newspaper columns or
+   independent cards. Data figures are a consolidated evidence plate. */
+@media screen {
+  html body #contenu[data-section=home] .project-intro {
+    display:block;padding:clamp(1.25rem,4vw,2.8rem) clamp(1rem,5.5vw,4.2rem)!important;
+  }
+  html body #contenu[data-section=home] .project-intro-heading,
+  html body #contenu[data-section=home] .project-intro-copy {max-width:82ch;margin-inline:auto}
+  html body #contenu[data-section=home] .project-intro-copy {margin-top:1rem}
+  html body #contenu .project-intro-text {column-count:1;column-rule:0;max-width:82ch}
+  html body #contenu .project-intro-text p {max-width:82ch!important;line-height:1.72!important}
+  #contenu .framing-essay,#contenu .framing-method {max-width:69rem;margin-inline:auto;min-width:0;display:grid;gap:clamp(1rem,2vw,1.7rem)}
+  #contenu .framing-essay>header,#contenu .framing-method>header {
+    max-width:82ch;width:100%;margin-inline:auto;border-block-end:1px solid var(--rule);
+    padding:clamp(1rem,2.6vw,2rem) 0 1.1rem;border-block-start:2px solid var(--journey-bronze);
+  }
+  html body #contenu .framing-essay h1 {font-size:calc(clamp(2rem,4.3vw,3.35rem)*var(--corps,1))!important;line-height:1.11!important;letter-spacing:-.035em!important;margin:0!important}
+  #contenu .framing-copy {max-width:82ch;width:100%;margin-inline:auto;min-width:0}
+  html body #contenu .framing-copy p {font-size:var(--body-size)!important;line-height:1.75!important;margin:0 0 .9rem!important;max-width:none!important;color:var(--ink-soft)!important;text-align:start!important}
+  html body #contenu .framing-copy p:first-child {color:var(--ink)!important}
+  #contenu .framing-passage,#contenu .framing-anchor {scroll-margin-block-start:var(--hub-chrome-offset)}
+  #contenu .framing-outlook {border-block-start:1px solid var(--rule);padding-top:.8rem;font-style:italic}
+  #contenu .framing-evidence {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:stretch}
+  #contenu .framing-evidence .chapter-figure {margin:0;min-width:0}
+  #contenu .framing-conventions {max-width:82ch;width:100%;margin-inline:auto}
+  #contenu .framing-conventions dl {margin:0}
+  #contenu .framing-conventions dl>div {border-block-end:1px solid var(--rule);padding:.65rem 0}
+  #contenu .framing-conventions dt {font-weight:650;color:var(--ink);display:flex;flex-wrap:wrap;gap:.25rem .7rem;align-items:baseline}
+  #contenu .framing-conventions dt small {font-size:var(--compact-size);color:var(--journey-bronze-ink)}
+  #contenu .framing-conventions dd {margin:.2rem 0 0;font-size:var(--compact-size);line-height:1.55;color:var(--ink-soft)}
+  #contenu .framing-essay .provenance {max-width:82ch;width:100%;margin-inline:auto}
+  #contenu .framing-essay .provenance .source-list {display:flex;flex-wrap:wrap;gap:.3rem .8rem}
+  #contenu .framing-method >header .project-lead {max-width:74ch}
+}
+@media screen and (max-width:720px) {
+  html body #contenu[data-section=home] .project-intro {padding:1.05rem .72rem!important}
+  #contenu .framing-evidence {grid-template-columns:minmax(0,1fr)}
+  #contenu .framing-essay,#contenu .framing-method {gap:.9rem}
+}

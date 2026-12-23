@@ -10,7 +10,7 @@ import { makeStayMatrix } from '../src/data/stayNotes.js';
 
 const countries=Object.values(countryData).flat();
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
-assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,14);
+assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,13);
 assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home'\}\}/g)||[]).length,2);
 const samples=[
   ...['home','about','method','labour','forced','climate'].map(id=>({id})),

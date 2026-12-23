@@ -63,15 +63,12 @@ assert.equal(reportURL(new URL('https://example.test/ar/atlas/maroc?couche=ouvre
 for(const lang of ACTIVES){
   const doc=buildReport({id:'home'},lang);
   const expected=openingNote(lang);
-  const chapterTitles=new Set(expected.chapters.map(c=>c.title));
-  const chapters=doc.blocks.flatMap(b=>b.cards||[]).filter(c=>chapterTitles.has(c.title));
-  // The PDF is now a concise synthesis: preserve the orientation and four
-  // perspectives, both original statistical tables, every citation and the full-note link.
-  const orientation=doc.blocks.flatMap(b=>b.cards||[]).find(c=>c.paragraphs?.includes(expected.orientation[0]));
-  assert.ok(orientation?.paragraphs.length>=2);
-  assert.equal(chapters.length,4);
-  assert.deepEqual(chapters.map(c=>c.title),expected.chapters.map(c=>c.title));
-  for(const chapter of chapters)assert.ok(chapter.paragraphs.length>=2);
+  // The synthesis is intentionally continuous and shares the introduction
+  // and original stock evidence with the web essay.
+  const prose=doc.blocks.flatMap(b=>b.cards||[]).find(c=>c.paragraphs?.includes(expected.home[0]));
+  assert.ok(prose?.paragraphs.includes(expected.home[2]));
+  assert.ok(prose.paragraphs.includes(expected.chapters[0].paragraphs[0]));
+  assert.ok(prose.paragraphs.length>=4);
   assert.equal(doc.blocks.filter(b=>b.rows?.length).length,2);
   const pdf=await renderReport(doc).text();
   assert.ok(pdf.includes('/Type /Pages /Count 2 '));
