@@ -14,7 +14,7 @@ for(const m of glossaryMatches(sentence,'fr'))assert.equal(sentence.slice(m.inde
 const app=fs.readFileSync('src/App.jsx','utf8');
 assert.ok(app.includes('!popRef.current?.contains(e.target)'), 'pointer events must not dismiss the source link');
 assert.ok(app.includes('aria-controls={open && box ? popId : undefined}'));
-assert.ok(app.includes('ouvert ? construireIndex(lang) : []'));
+assert.ok(app.includes('ouvert ? construireIndex(lang,searchCorpus||{}) : []'));
 console.log('Glossaire : frontières de mots, pluriels, positions exactes, deux notions distinctes au maximum, accès aux sources.');
 const {PLAIN_TERMS}=await import('../src/data/plainTerms.js');
 for(const [key,term] of Object.entries(PLAIN_TERMS)){

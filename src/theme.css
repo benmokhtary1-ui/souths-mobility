@@ -6444,3 +6444,10 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
   line-height: 1.5;
 }
 
+
+/* Loading a large collection should not displace the navigation or imply an empty corpus. */
+.corpus-loading{max-width:54rem;margin:clamp(1rem,4vw,3rem) auto;min-height:13rem;padding:clamp(1rem,3vw,2rem);border:1px solid var(--rule);border-radius:14px;background:var(--paper-raised);color:var(--ink)}
+.corpus-loading h1{font-size:clamp(1.7rem,3.7vw,2.6rem);font-weight:700;margin:0 0 .65rem}
+.corpus-loading p,.corpus-search-status{color:var(--ink-soft);line-height:1.55}
+.corpus-search-status{padding:.4rem .8rem;font-size:.85rem}
+.corpus-loading button,.corpus-search-status button{margin-top:.5rem;min-height:44px;text-decoration:underline}

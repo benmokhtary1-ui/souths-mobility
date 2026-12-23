@@ -52,7 +52,9 @@ import {
   Briefcase, Brain, Lightbulb, Compass, Star, Clock, Sparkles, Calendar, Mic, Type,
   PlayCircle
 } from 'lucide-react';
-import { evidenceCheckData } from './narrativesData';
+import CorpusView from './LazyCorpus.jsx';
+import {corpusManifest} from './data/corpusManifest.js';
+import {cachedSearchCorpus,loadSearchCorpus,loadCorpus} from './data/lazyCorpus.js';
 import { ACTIVES, LANGUE_DEFAUT, tagDe } from './i18n/langues';
 import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
@@ -68,8 +70,6 @@ import { iiagRank, IIAG_SOURCE } from './iiagData';
 import { countryData } from './data/countries';
 import { visa2026, visaSource } from './data/visa2026.js';
 import {scopeCountries,regionSummary,countryMatches,regionLabels} from './data/atlasScope.js';
-import { glossaryData } from './data/glossary';
-import { libraryData } from './data/library';
 import { methodConventions, methodNarrative } from './data/methodConventions';
 import { SOURCE_MONDE, REGIONS_DESA, MONDE_2024, RESTE_DANS_SA_REGION,
          CORRIDORS_INTERREGIONAUX, SEUIL_AUTRES_CORRIDORS, COUVERTURE_STATISTIQUE,
@@ -499,9 +499,9 @@ const prefersReducedMotion = () =>
 // le corpus qu’il annonce — l’exact contraire de ce qu’il cherche a etablir.
 const ASSISE = {
   etats: Object.values(countryData).flat().length,
-  references: (libraryData || []).reduce((n, s) => n + (s.items || []).length, 0),
-  notions: (glossaryData || []).reduce((n, g) => n + (g.terms || []).length, 0),
-  enonces: (evidenceCheckData || []).length,
+  references: corpusManifest.library,
+  notions: corpusManifest.glossary,
+  enonces: corpusManifest.evidence,
 };
 
 // Un nombre qui se pose au lieu d’apparaitre. La duree est courte et la course
@@ -665,9 +665,9 @@ const useAncresDeCitation = (lang, tab) => {
   useEffect(() => {
     const aller = () => {
       const id = decodeRoute(location.hash.slice(1));
-      if (!id) return;
+      if (!id) return true;
       const cible = document.getElementById(id) || (Object.hasOwn(editorialAnchors,id)?document.getElementById(editorialAnchors[id]):null);
-      if (!cible) return;
+      if (!cible) return false;
       for(let node=cible;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
       if(cible.matches('[id^="term-"],[id^="source-"]')){
         const focus=cible.querySelector('summary')||cible;
@@ -680,10 +680,20 @@ const useAncresDeCitation = (lang, tab) => {
         block: 'start',
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       }));
+      return true;
     };
-    const t = setTimeout(aller, 420);
-    window.addEventListener('hashchange', aller);
-    return () => { clearTimeout(t); window.removeEventListener('hashchange', aller); };
+    let observer=null;
+    const attendre=()=>{
+      observer?.disconnect();
+      if(aller())return;
+      const main=document.getElementById('contenu');
+      if(!main)return;
+      observer=new MutationObserver(()=>{if(aller())observer?.disconnect();});
+      observer.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['id']});
+    };
+    const t = setTimeout(attendre, 420);
+    window.addEventListener('hashchange', attendre);
+    return () => { clearTimeout(t);observer?.disconnect();window.removeEventListener('hashchange', attendre); };
   }, [lang, tab]);
 };
 
@@ -3869,7 +3879,7 @@ const sansAccents = (s) => String(s || '').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
   .replace(/[’‘ʼ]/g, "'").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[‐‑–—]/g,"-");
 
-const construireIndex = (lang) => {
+const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData=[]}={}) => {
   const fiches = [];
   const L = (o) => (typeof o === 'string' ? o : (tr(o, lang) || o?.fr || ''));
   // Les mots-cles sont TOUJOURS bilingues, quelle que soit la langue affichee :
@@ -3938,7 +3948,18 @@ const RechercheGlobale = ({ lang, aller }) => {
   const ref = useRef(null);
   const champRef = useRef(null);
 
-  const index = useMemo(() => ouvert ? construireIndex(lang) : [], [lang,ouvert]);
+  const [searchCorpus,setSearchCorpus]=useState(cachedSearchCorpus);
+  const [searchFailed,setSearchFailed]=useState(false);
+  const [attempt,setAttempt]=useState(0);
+  useEffect(()=>{
+    if(!ouvert||searchCorpus)return;
+    let cancelled=false;
+    setSearchFailed(false);
+    loadSearchCorpus().then(data=>{if(!cancelled)setSearchCorpus(data);},
+      ()=>{if(!cancelled)setSearchFailed(true);});
+    return()=>{cancelled=true};
+  },[ouvert,searchCorpus,attempt]);
+  const index = useMemo(() => ouvert ? construireIndex(lang,searchCorpus||{}) : [], [lang,ouvert,searchCorpus]);
 
   const resultats = useMemo(() => {
     const t = sansAccents(q).trim();
@@ -3998,7 +4019,7 @@ const RechercheGlobale = ({ lang, aller }) => {
             type="search"
             value={q}
             onChange={(e) => { setQ(e.target.value); setFiltre(null); setLimit(20); }}
-            onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'&&vus.length){e.preventDefault();focusResult(0);}else if(e.key==='Enter'&&vus.length===1){e.preventDefault();chooseResult(vus[0]);}}}
+            onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'&&vus.length){e.preventDefault();focusResult(0);}else if(e.key==='Enter'&&vus.length===1&&(searchCorpus||searchFailed)){e.preventDefault();chooseResult(vus[0]);}}}
             aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform')}
             placeholder={L('Une page, un pays, une affirmation, une source…', 'A page, country, claim or source…')}
             className="recherche-champ"
@@ -4007,6 +4028,9 @@ const RechercheGlobale = ({ lang, aller }) => {
             onClick={()=>{setOuvert(false);ref.current.querySelector('.recherche-btn')?.focus()}}><X size={18}/></button>
           </div>
 
+          {!searchCorpus && <div className="corpus-search-status">
+            {searchFailed?<><p role="status">{L('Recherche limitée aux pays et aux pages : les autres données sont indisponibles.','Search limited to countries and pages: other data unavailable.')}</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>{L('Réessayer','Try again')}</button></>:<p role="status">{L('Chargement des dossiers et des références…','Loading claims and references…')}</p>}
+          </div>}
           {q.trim().length >= 2 && (
             <>
               <span className="sr-only" role="status">{L(`${vus.length} résultat${vus.length===1?'':'s'}`,`${vus.length} result${vus.length===1?'':'s'}`)}</span>
@@ -4022,8 +4046,7 @@ const RechercheGlobale = ({ lang, aller }) => {
               </div>
 
               {vus.length === 0 ? (
-                <Prose className="recherche-vide" lang={lang}>{L('Rien ne correspond. Essayez un mot plus court, ou le nom d’un pays.',
-                     'Nothing matches. Try a shorter word, or a country name.')}</Prose>
+                <Prose className="recherche-vide" lang={lang}>{!searchCorpus&&!searchFailed?L('Recherche en cours…','Searching…'):L('Rien ne correspond dans les résultats disponibles.','No matches in the available results.')}</Prose>
               ) : (
                 <ul className="recherche-liste" onKeyDown={e=>{
                   if(!['ArrowUp','ArrowDown'].includes(e.key))return;
@@ -5210,7 +5233,7 @@ function EvidenceCarousel({items,selected,choose,lang}) {
   </section>;
 }
 
-const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {
+const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeTier, setActiveTier] = useState('All');
@@ -8236,7 +8259,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
   );
 };
 
-const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
+const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children, entry=null }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
   // Les trois axes sont ouverts à la recherche dans une seule ligne de filtres.
@@ -9128,7 +9151,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
   );
 };
 
-const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
+const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, children }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const query = searchTerm.trim().toLowerCase();
   const [expanded,setExpanded] = useState(false);
@@ -9941,7 +9964,7 @@ export default function App() {
   });
   const [lang, setLang] = useState(depart.lang);
   const [activeTab, setActiveTab] = useState(depart.tab);
-  const [claimId,setClaimId]=useState(()=>evidenceCheckData.some(f=>f.id===depart.detail)&&depart.tab==='evidence'?depart.detail:evidenceCheckData[0]?.id);
+  const [claimId,setClaimId]=useState(()=>corpusManifest.claimIds.includes(depart.detail)&&depart.tab==='evidence'?depart.detail:corpusManifest.claimIds[0]);
   const [lookup,setLookup]=useState(null);
   const lookupNumber=useRef(0);
 
@@ -10099,7 +10122,7 @@ export default function App() {
   // Le troisieme segment : un pays dans l’Atlas, un volet partout ailleurs.
   const segmentDetail = useMemo(() => {
     if (activeTab === 'atlas') return paysSlug;
-    if (activeTab === 'evidence') return claimId && claimId!==evidenceCheckData[0]?.id?claimId:null;
+    if (activeTab === 'evidence') return claimId && claimId!==corpusManifest.claimIds[0]?claimId:null;
     const cle = activeTab === 'mobilites' ? voletMobilites
               : activeTab === 'governance' ? activeSdgzTab
               : activeTab === 'about' ? activeResourceTab : null;
@@ -10129,7 +10152,7 @@ export default function App() {
       setLookup(null);
       setLang(e.lang);
       setActiveTab(e.tab);
-      if(e.tab==='evidence')setClaimId(evidenceCheckData.some(f=>f.id===e.detail)?e.detail:evidenceCheckData[0]?.id);
+      if(e.tab==='evidence')setClaimId(corpusManifest.claimIds.includes(e.detail)?e.detail:corpusManifest.claimIds[0]);
       if (e.tab === 'atlas') {
         setCoucheAtlas(e.couche || 'accueil');
         const c = paysParSlug(e.detail);
@@ -10540,7 +10563,7 @@ export default function App() {
                     if(tab==='mobilites')setVoletMobilites(view);
                     if(tab==='governance'){setActiveSdgzTab(view);setExpandedRec(null);}
                     if(tab==='about')setActiveResourceTab(view);
-                    if(tab==='evidence')setClaimId(evidenceCheckData[0]?.id);
+                    if(tab==='evidence')setClaimId(corpusManifest.claimIds[0]);
                     requestAnimationFrame(()=>{
                       const target=view==='methodology'?document.getElementById('methode'):document.getElementById('contenu');
                       if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
@@ -10566,7 +10589,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav items={navigation} prefetch={id=>{if(id==='data')loadCorpus('evidence').catch(()=>{});}} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):
@@ -10602,7 +10625,7 @@ export default function App() {
           <TabHome text={text} lang={lang} />
         )}
         {activeTab === 'evidence' && (
-          <TabEvidenceCheck key={lookup?.serial} entry={lookup} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
+          <CorpusView kind="evidence" Component={TabEvidenceCheck} key={lookup?.serial} entry={lookup} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
         )}
         {activeTab === 'mobilites' && (
           <TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} />
@@ -10616,15 +10639,15 @@ export default function App() {
               const resourceSwitch = (
                 <nav className="bascule-groupe section-switch resource-subnav" aria-label={tr({fr:'À propos',en:'About'},lang)}>
                   {[['about','À propos','About'],['library','Bibliothèque','Library'],['glossary','Glossaire','Glossary']].map(([id,fr,en])=>
-                    <button key={id} type="button" className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} aria-pressed={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} onClick={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</button>)}
+                    <button key={id} type="button" className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} aria-pressed={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} onPointerEnter={e=>{if(e.pointerType==='mouse'&&id!=='about')loadCorpus(id).catch(()=>{});}} onFocus={()=>{if(id!=='about')loadCorpus(id).catch(()=>{});}} onClick={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</button>)}
                 </nav>
 
               );
               if (['about','methodology','projectNote'].includes(activeResourceTab))
                 return <TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'}>{resourceSwitch}</TabAbout>;
               return activeResourceTab === 'library'
-                ? <TabLibrary key={lookup?.serial} entry={lookup?.view==='library'?lookup:null} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</TabLibrary>
-                : <TabGlossary key={lookup?.serial} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</TabGlossary>;
+                ? <CorpusView kind="library" Component={TabLibrary} key={lookup?.serial} entry={lookup?.view==='library'?lookup:null} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</CorpusView>
+                : <CorpusView kind="glossary" Component={TabGlossary} key={lookup?.serial} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</CorpusView>;
             })()}
           </div>
         )}

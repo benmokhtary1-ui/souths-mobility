@@ -20,7 +20,7 @@ export function LanguagePicker({ lang, setLang }) {
   );
 }
 
-export function SectionNav({ items, active, page, go, hrefFor, lang, children }) {
+export function SectionNav({ items, active, page, go, hrefFor, lang, children, prefetch }) {
   const L=faireL(lang);
   return (
     <div className="hub-sections">
@@ -31,6 +31,8 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children })
           return <a key={id} href={hrefFor(id)} data-nav-id={id} className="nav-tab"
             aria-current={active === id ? 'page' : undefined}
             aria-label={step?String(stage+1).padStart(2,'0')+' '+step.verb+' · '+step.subject:tr(label,lang)}
+            onPointerEnter={e=>{if(e.pointerType==='mouse')prefetch?.(id)}}
+            onFocus={()=>prefetch?.(id)}
             onClick={e => {
               if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
               e.preventDefault();
