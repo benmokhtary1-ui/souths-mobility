@@ -9668,8 +9668,8 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
 // publisher table of contents, or a clearly labelled institutional summary.
 const authorPublications = [
   {
-    ref: "Ben Mokhtar, Y. « Charting New COURSES in the Southern Mediterranean: Governance Approach to Environmental and Climate-Induced Mobility ». Papier de travail, projet Go Green, septembre 2024.",
-    refEn:"Ben Mokhtar, Y. “Charting New COURSES in the Southern Mediterranean: Governance Approach to Environmental and Climate-Induced Mobility”. Go Green project working paper, September 2024.",
+    ref: "Ben Mokhtar, Y. « Charting New Courses in the Southern Mediterranean: Governance Approaches to Environmental and Climate-Induced Mobility ». Papier de travail, projet Go Green, septembre 2024.",
+    refEn:"Ben Mokhtar, Y. “Charting New Courses in the Southern Mediterranean: Governance Approaches to Environmental and Climate-Induced Mobility”. Go Green project working paper, September 2024.",
     kind: { fr: "Papier de travail", en: "Working paper" },
     year: 2024,
     url: "https://site.unibo.it/gogreen-trans-mediterranean-challenges-climate-change/en/people/",

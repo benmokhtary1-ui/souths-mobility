@@ -125,3 +125,18 @@
   #contenu .identity-media-excerpt {margin:.25rem 0 0}
   #contenu .identity-media-row .identity-access-note {display:block;margin-top:.2rem}
 }
+
+/* The document profile has a sticky chapter index in addition to the global
+   bar. Keep the targeted chapter heading beneath both after an anchor jump. */
+@media screen {
+  html body main#contenu.reader.profile-page .fiche-mvt {
+    scroll-margin-top:calc(var(--hub-chrome-offset) + 4.4rem)!important;
+    scroll-margin-block-start:calc(var(--hub-chrome-offset) + 4.4rem)!important;
+  }
+}
+@media screen and (max-width:850px) {
+  html body main#contenu.reader.profile-page .fiche-mvt {
+    scroll-margin-top:calc(var(--hub-chrome-offset) + 1rem)!important;
+    scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1rem)!important;
+  }
+}
