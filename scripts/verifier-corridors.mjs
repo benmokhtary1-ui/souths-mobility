@@ -48,3 +48,23 @@ for(const lang of ['fr','en']){
   assert.ok(body.includes('/Subtype /Link'));
 }
 console.log('2,862 directed pairs, 8 years, nulls and zeros distinguished, total reconciled, 7 case studies and 2 corridor PDFs verified.');
+const {BILATERAL_META:metadata,BILATERAL_YEARS:years}=await import('../src/data/bilateralMeta.js');
+assert.deepEqual(metadata,BILATERAL_META);
+assert.deepEqual(years,BILATERAL_YEARS);
+const {selectCorridors,reversePair,pairKey,compatibleFilters,allowedEndpoint}=await import('../src/data/corridorSelection.js');
+const defaultView=selectCorridors({year:2024});
+assert.equal(defaultView.selected[9],1820882);
+assert.equal(pairKey(reversePair(defaultView.selected)),'384-854');
+assert.equal(reversePair(defaultView.selected)[9],574409);
+const pinned=selectCorridors({year:1990,selection:pairKey(defaultView.selected)});
+assert.equal(pairKey(pinned.selected),pairKey(defaultView.selected));
+const missing=BILATERAL_ROWS.find(r=>r[9]===null);
+const missingView=selectCorridors({year:2024,selection:pairKey(missing)});
+assert.equal(missingView.selected[9],null);assert.ok(missingView.listed.includes(missing));
+const zero=BILATERAL_ROWS.find(r=>r[9]===0);
+const zeroView=selectCorridors({year:2024,selection:pairKey(zero)});
+assert.equal(zeroView.selected[9],0);assert.ok(zeroView.listed.includes(zero));
+assert.deepEqual(compatibleFilters('504','12','af_south'),['504','all']);
+assert.equal(allowedEndpoint('12','504','af_south'),false);
+assert.equal(allowedEndpoint('710','504','af_south'),true);
+console.log('Métadonnées légères cohérentes, sélection maintenue et inversion exacte, filtres compatibles, zéro et absence conservés.');

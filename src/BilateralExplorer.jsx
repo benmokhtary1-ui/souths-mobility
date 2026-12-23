@@ -1,13 +1,15 @@
 import PermanentLink from './PermanentLink.jsx';
 import {readCorridor,corridorPath} from './data/deepLinks.js';
-import { useMemo, useState, useId } from 'react';
+import { useMemo, useState, useId, useEffect, useRef } from 'react';
 import { countryData } from './data/countries';
 import { africaCountryPaths, AFRICA_VIEWBOX } from './africaMapPaths';
-import { BILATERAL_YEARS, BILATERAL_ROWS, BILATERAL_META } from './data/bilateralCorridors';
+import { BILATERAL_YEARS, BILATERAL_META } from './data/bilateralMeta.js';
+import {selectCorridors,reversePair,pairKey,validStock as valid,allowedEndpoint,compatibleFilters} from './data/corridorSelection.js';
 import { faireL, tr } from './i18n/tr';
 import Sources from './Sources';
 import {regionLabels} from './data/atlasScope.js';
 import {regionalCorridors} from './data/corridorViews.js';
+export {rankedCorridors,corridorCsvRows} from './data/corridorViews.js';
 import './bilateral-explorer.css';
 
 // Geographic convention comes exclusively from the existing projected shapes.
@@ -35,20 +37,17 @@ function arc(row) {
   const dx=b[0]-a[0],dy=b[1]-a[1];
   return `M${a[0]} ${a[1]} Q${(a[0]+b[0])/2-dy*.19} ${(a[1]+b[1])/2+dx*.19} ${b[0]} ${b[1]}`;
 }
-const pairKey=r=>String(r[0])+'-'+String(r[1]);
-const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
-const TOP_COUNT=12;
 const REGIONS=['af_med','af_west','af_central','af_east','af_south'];
 const regionShort={af_med:{fr:'Nord',en:'North'},af_west:{fr:'Ouest',en:'West'},af_central:{fr:'Centre',en:'Central'},af_east:{fr:'Est',en:'East'},af_south:{fr:'Sud',en:'South'}};
 const source=BILATERAL_META.url;
 
 function RegionalMatrix({lang,year}){
   const L=faireL(lang);
-  const data=regionalCorridors(year);
+  const data=useMemo(()=>regionalCorridors(year),[year]);
   const fmt=v=>v===null?'—':v>0&&v<10000?L('<0,01','<0.01'):new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(v/1e6);
   const max=Math.max(1,...data.map(r=>r.total??0));
   return <details className="editorial-depth regional-corridor-matrix">
-    <summary data-chapter>{L('Comparer les cinq régions africaines','Compare the five African regions')} · {year}</summary>
+    <summary data-chapter>{L('Matrice des stocks entre les cinq régions africaines','Stock matrix across the five African regions')} · {year}</summary>
     <div className="depth-content">
       <p>{L('Stocks estimés en millions de personnes : lignes = régions d’origine, colonnes = régions de résidence. Chaque cellule additionne uniquement les valeurs disponibles ; aucun mouvement à l’intérieur d’un même pays n’est compté sur la diagonale.','Estimated stocks in millions of people: rows = origin regions, columns = residence regions. Each cell adds available values only; the diagonal excludes movement within a country.')}</p>
       <div className="regional-corridor-scroll"><table>
@@ -77,22 +76,57 @@ export default function BilateralExplorer({lang='fr'}) {
   const [destination,setDestination]=useState(initial?.destination||'all');
   const [selection,setSelection]=useState(initial?.pair||null);
   const at=BILATERAL_YEARS.indexOf(year)+2;
-  const fmt=v=>valid(v)?new Intl.NumberFormat(lang).format(v):'—';
+  const formatter=useMemo(()=>new Intl.NumberFormat(lang),[lang]);
+  const fmt=v=>valid(v)?formatter.format(v):'—';
   const name=id=>tr(byId[id]?.name,lang)||String(id);
   const label=r=>name(r[0])+' → '+name(r[1]);
   const ordered=useMemo(()=>[...countries].sort((a,b)=>(tr(a.name,lang)||'').localeCompare(tr(b.name,lang)||'',lang)),[lang]);
-  const candidates=useMemo(()=>BILATERAL_ROWS.filter(r=>String(r[0])!==String(r[1])&&
-      (origin==='all'||String(r[0])===origin)&&(destination==='all'||String(r[1])===destination)&&
-      (region==='all'||byId[r[0]]?.region===region||byId[r[1]]?.region===region))
-      .sort((a,b)=>(valid(b[at])?b[at]:-1)-(valid(a[at])?a[at]:-1)),[origin,destination,region,at]);
-  const matching=candidates.filter(r=>valid(r[at])&&r[at]>0&&arc(r));
-  const top=matching.slice(0,TOP_COUNT);
-  const covered=candidates.filter(r=>valid(r[at])).length;
-  const zero=candidates.filter(r=>r[at]===0).length;
-  const selected=candidates.find(r=>pairKey(r)===selection)||top[0]||candidates[0];
-  const drawn=selected&&matching.includes(selected)&&!top.includes(selected)?[...top,selected]:top;
-  const max=Math.max(1,...matching.map(r=>r[at]));
-  const setFilter=(fn,value)=>{fn(value);setSelection(null);};
+  const result=useMemo(()=>selectCorridors({year,origin,destination,region,selection}),[year,origin,destination,region,selection]);
+  const {candidates,positive,top,selected,listed,covered,zero}=result;
+  const drawn=(selected&&positive.includes(selected)&&!top.includes(selected)?[...top,selected]:top).filter(r=>!!arc(r));
+  const max=Math.max(1,...positive.map(r=>r[at]));
+  const reverse=reversePair(selected);
+  const touched=useRef(false);
+  const choose=key=>{touched.current=true;setSelection(key)};
+  const setFilter=(fn,value)=>{touched.current=true;fn(value);setSelection(null);};
+  const changeYear=value=>{touched.current=true;setSelection(selected?pairKey(selected):null);setYear(value);};
+  const changeRegion=value=>{
+    touched.current=true;
+    const [o,d]=compatibleFilters(origin,destination,value);
+    setOrigin(o);setDestination(d);setRegion(value);setSelection(null);
+  };
+  const reverseDirection=()=>{
+    if(!reverse)return;
+    touched.current=true;setOrigin(destination);setDestination(origin);setSelection(pairKey(reverse));
+  };
+  const reset=()=>{
+    touched.current=false;
+    setOrigin('all');setDestination('all');setRegion('all');setYear(BILATERAL_YEARS.at(-1));setSelection(null);
+    const q=new URLSearchParams(location.search);q.delete('pair');q.delete('year');
+    history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+  };
+  // The address records the pair and year actually being viewed, not an
+  // outdated pair inherited from a copied link. Use replaceState to avoid
+  // adding a browser-history step for every chart interaction.
+  useEffect(()=>{
+    if(!touched.current||!selected)return;
+    const q=new URLSearchParams(location.search);
+    q.set('pair',pairKey(selected));q.set('year',String(year));
+    const url=location.pathname+'?'+q+'#corridor-maps';
+    if(url!==location.pathname+location.search+location.hash)history.replaceState(history.state,'',url);
+  },[selected,year]);
+  useEffect(()=>{
+    const restore=()=>{
+      const q=new URLSearchParams(location.search);
+      if(!/\/(?:mobilites|mobilities)\/corridors\/?$/.test(location.pathname)&&q.get('couche')!=='corridors')return;
+      const next=readCorridor(location.search);
+      touched.current=false;
+      setYear(next?.year||BILATERAL_YEARS.at(-1));setOrigin(next?.origin||'all');setDestination(next?.destination||'all');setRegion('all');setSelection(next?.pair||null);
+    };
+    window.addEventListener('popstate',restore);
+    return()=>window.removeEventListener('popstate',restore);
+  },[]);
+  const narrowed=year!==BILATERAL_YEARS.at(-1)||origin!=='all'||destination!=='all'||region!=='all'||selection!==null;
   const time=selected? BILATERAL_YEARS.map((y,i)=>({y,v:selected[i+2]})): [];
   const maxTime=Math.max(1,...time.map(t=>valid(t.v)?t.v:0));
   const px=i=>52+(time[i].y-BILATERAL_YEARS[0])*270/(BILATERAL_YEARS.at(-1)-BILATERAL_YEARS[0]);
@@ -102,15 +136,15 @@ export default function BilateralExplorer({lang='fr'}) {
   const yearIndex=time.findIndex(t=>t.y===year);
   return <section className="bilateral-explorer" aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
-      <span className="surtitre">{L('Atlas des liens bilatéraux','Atlas of bilateral links')}</span>
       <h2>{L('Stocks bilatéraux de migrants intra-africains','Bilateral stocks of intra-African migrants')}</h2>
       <p>{L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
     </header>
     <div className="bilateral-controls print:hidden">
-      <label><span>{L('Année de référence','Reference year')}</span><select value={year} onChange={e=>setYear(Number(e.target.value))}>{BILATERAL_YEARS.map(y=><option key={y}>{y}</option>)}</select></label>
-      <label><span>{L('Origine','Origin')}</span><select value={origin} onChange={e=>setFilter(setOrigin,e.target.value)}><option value="all">{L('Tous les pays','All countries')}</option>{ordered.map(c=><option value={c.id} key={c.id} disabled={String(c.id)===destination}>{name(c.id)}</option>)}</select></label>
-      <label><span>{L('Région concernée','Region involved')}</span><select value={region} onChange={e=>{setRegion(e.target.value);setSelection(null);setOrigin('all');setDestination('all');}}><option value="all">{L('Toute l’Afrique','All Africa')}</option>{Object.entries(regionLabels).map(([key,v])=><option key={key} value={key}>{tr(v,lang)}</option>)}</select></label>
-      <label><span>{L('Résidence','Residence')}</span><select value={destination} onChange={e=>setFilter(setDestination,e.target.value)}><option value="all">{L('Tous les pays','All countries')}</option>{ordered.map(c=><option value={c.id} key={c.id} disabled={String(c.id)===origin}>{name(c.id)}</option>)}</select></label>
+      <label><span>{L('Année de référence','Reference year')}</span><select value={year} onChange={e=>changeYear(Number(e.target.value))}>{BILATERAL_YEARS.map(y=><option key={y}>{y}</option>)}</select></label>
+      <label><span>{L('Région (origine ou résidence)','Region (origin or residence)')}</span><select value={region} onChange={e=>changeRegion(e.target.value)}><option value="all">{L('Toute l’Afrique','All Africa')}</option>{Object.entries(regionLabels).map(([key,v])=><option key={key} value={key}>{tr(v,lang)}</option>)}</select></label>
+      <label><span>{L('Pays d’origine','Country of origin')}</span><select value={origin} onChange={e=>setFilter(setOrigin,e.target.value)}><option value="all">{L('Tous les pays','All countries')}</option>{ordered.map(c=><option value={c.id} key={c.id} disabled={!allowedEndpoint(c.id,destination,region)}>{name(c.id)}</option>)}</select></label>
+      <label><span>{L('Pays de résidence','Country of residence')}</span><select value={destination} onChange={e=>setFilter(setDestination,e.target.value)}><option value="all">{L('Tous les pays','All countries')}</option>{ordered.map(c=><option value={c.id} key={c.id} disabled={!allowedEndpoint(c.id,origin,region)}>{name(c.id)}</option>)}</select></label>
+      {narrowed&&<div className="bilateral-reset"><button type="button" onClick={reset}>{L('Réinitialiser les filtres','Reset filters')}</button></div>}
     </div>
     <div className="bilateral-grid">
       <figure className="bilateral-map">
@@ -122,7 +156,7 @@ export default function BilateralExplorer({lang='fr'}) {
           <g className="bilateral-land">{Object.entries(africaCountryPaths).map(([id,path])=><path key={id} d={path} data-highlight={selected&&String(selected[0])===id?"origin":selected&&String(selected[1])===id?"destination":undefined}/>)}</g>
           {drawn.filter(r=>r!==selected).concat(drawn.includes(selected)?[selected]:[]).map(r=>{
             const active=r===selected;
-            return <g key={pairKey(r)} className="bilateral-link" data-active={active} onClick={()=>setSelection(pairKey(r))}>
+            return <g key={pairKey(r)} className="bilateral-link" data-active={active} onClick={()=>choose(pairKey(r))}>
               <title>{label(r)} · {fmt(r[at])}</title><path d={arc(r)} vectorEffect="non-scaling-stroke" fill="none" stroke="transparent" strokeWidth="22"/>
               <path d={arc(r)} vectorEffect="non-scaling-stroke" className="bilateral-trace" fill="none"
                 strokeWidth={1+4.5*Math.sqrt(r[at]/max)} markerEnd={`url(#${uid}-${active?'active':'arrow'})`}/>
@@ -130,7 +164,16 @@ export default function BilateralExplorer({lang='fr'}) {
             </g>;
           })}
         </svg>
-        <figcaption><b>{L('Stock, non flux','Stock, not flow')}</b> · {L(drawn.length+' liens affichés parmi '+matching.length+' liens de stock positif dans la sélection. Largeur à échelle racine carrée, relative au plus grand stock de la sélection.',drawn.length+' links shown among '+matching.length+' positive-stock links in the selection. Square-root stroke width relative to the largest stock in the selection.')}<br/>{L(fmt(covered)+' / '+fmt(candidates.length)+' couples renseignés, dont '+fmt(zero)+' zéros ; '+fmt(candidates.length-covered)+' sans valeur.',fmt(covered)+' / '+fmt(candidates.length)+' pairs reported, including '+fmt(zero)+' zeros; '+fmt(candidates.length-covered)+' unavailable.')}</figcaption>
+        <figcaption>
+          {selected&&<div className="bilateral-map-selected" aria-hidden="true"><span>{label(selected)} · {year}</span><bdi>{fmt(selected[at])}</bdi></div>}
+          <div className="bilateral-legend"><span><i className="origin-swatch"/>{L('Origine sélectionnée','Selected origin')}</span><span><i className="residence-swatch"/>{L('Résidence sélectionnée','Selected residence')}</span></div>
+          <p><b>{L('Stocks, non flux','Stocks, not flows')}</b> · {L(fmt(drawn.length)+' liaisons affichées / '+fmt(positive.length)+' stocks positifs. Largeur à échelle racine carrée, relative au stock maximal de la sélection.',fmt(drawn.length)+' links shown / '+fmt(positive.length)+' positive stocks. Square-root width scale, relative to the largest stock in the selection.')}</p>
+          <div className="bilateral-coverage" aria-label={L('Couverture des données','Data coverage')}>
+            <span><bdi>{fmt(covered)} / {fmt(candidates.length)}</bdi><small>{L('couples renseignés','reported pairs')}</small></span>
+            <span><bdi>{fmt(zero)}</bdi><small>{L('zéros','zeros')}</small></span>
+            <span><bdi>{fmt(candidates.length-covered)}</bdi><small>{L('sans valeur','unavailable')}</small></span>
+          </div>
+        </figcaption>
       </figure>
       <aside className="bilateral-detail">
         {selected ? <>
@@ -143,6 +186,10 @@ export default function BilateralExplorer({lang='fr'}) {
             </h3>
             <strong>{fmt(selected[at])}</strong>
             <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Personnes originaires du premier pays et résidentes dans le second, selon UN DESA.','People originating in the first country and living in the second, according to UN DESA.')}</p>
+            {reverse&&<button type="button" className="bilateral-reverse" onClick={reverseDirection} aria-label={L('Voir le sens inverse : ','View the reverse direction: ')+label(reverse)+' · '+(valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable'))}>
+              <span><small>{L('Sens inverse · même année','Reverse direction · same year')}</small><b>{label(reverse)}</b></span>
+              <bdi>{valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable')}</bdi>
+            </button>}
             <PermanentLink key={pairKey(selected)+year+lang} lang={lang} path={corridorPath(lang,pairKey(selected),year)} label={L('Lien de cette liaison','Link to this pair')}/>
           </div>
           {time.some(t=>valid(t.v))?<figure className="bilateral-trend">
@@ -159,17 +206,14 @@ export default function BilateralExplorer({lang='fr'}) {
             <details><summary>{L('Valeurs par année','Values by year')}</summary><dl>{time.map(t=><div key={t.y}><dt>{t.y}</dt><dd>{fmt(t.v)}</dd></div>)}</dl></details>
           </figure>:<p className="bilateral-limit">{L('Aucun millésime renseigné pour ce couple.','No reference year is reported for this pair.')}</p>}
         </>:<p role="status">{L('Aucun couple disponible.','No available pair.')}</p>}
-        <div className="bilateral-list print:hidden" aria-label={L('Principaux liens sélectionnés','Main selected links')}>
-          {top.map(r=><button key={pairKey(r)} type="button" aria-pressed={selected===r} onClick={()=>setSelection(pairKey(r))}><span>{label(r)}</span><bdi>{fmt(r[at])}</bdi></button>)}
-        </div>
+        {listed.length>0&&<div className="bilateral-list print:hidden" aria-label={L('Liaisons principales dans la sélection','Leading links within the selection')}>
+          <p className="bilateral-list-title">{L('Liaisons principales dans la sélection · ','Leading links within selection · ')}{year}</p>
+          {listed.map(r=><button key={pairKey(r)} type="button" aria-pressed={selected===r} onClick={()=>choose(pairKey(r))}><span>{label(r)}{!top.includes(r)&&<small>{L('Liaison sélectionnée','Selected pair')}</small>}</span><bdi>{fmt(r[at])}</bdi></button>)}
+        </div>}
       </aside>
     </div>
     <div className="bilateral-method">
-      <details className="editorial-depth"><summary>{L('Lire la carte et ses limites','How to read the map and its limits')}</summary><div className="depth-content">
-        <p className="bilateral-limit">{L('Les liens ne représentent pas l’itinéraire emprunté ; une valeur manquante ne vaut pas zéro. Les points sont des centres graphiques, pas les lieux de passage.','Links do not represent travel itineraries; missing values are not zeros. Endpoints are graphical centroids, not crossing points.')}</p>
-        <p className="bilateral-limit">{L('L’origine repose de préférence sur le pays de naissance, ou à défaut sur la citoyenneté. Les séries historiques reprennent le découpage de l’édition 2024 : elles ne reconstituent pas les frontières historiques. Le code 732 est regroupé conformément au périmètre cartographique du Hub.','Origin preferably uses country of birth, or citizenship where birthplace is unavailable. Historical series use the 2024 edition’s geography, rather than reconstructing historical boundaries. Area code 732 is grouped under the Hub’s mapping convention.')}</p>
-      </div></details>
-        <Sources lang={lang} items={[{url:source,label:'UN DESA · International Migrant Stock 2024 · Destination and origin (Table 1)'},{url:'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf',label:'UN DESA · Key facts and figures · methodology'}]} note={L('Couverture : cellules numériques de la source, distinctes d’observations directes. Les données suivent le périmètre de 54 pays et la convention cartographique AMH.','Coverage means numeric cells in the source, not direct observations. Data follow the AMH scope of 54 countries and cartographic convention.')}/>
+      <Sources lang={lang} items={[{url:source,label:'UN DESA · International Migrant Stock 2024 · Destination and origin (Table 1)'},{url:'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf',label:'UN DESA · Key facts and figures · methodology'}]} note={L('Les centres graphiques ne représentent pas des points de passage. L’origine repose généralement sur le pays de naissance, parfois sur la citoyenneté. Les séries utilisent le découpage de l’édition 2024 et le périmètre cartographique du Hub (code 732 regroupé). La couverture désigne les cellules numériques et non des observations directes.','Graphical centroids do not represent crossing points. Origin generally uses country of birth, sometimes citizenship. The series use the 2024 edition’s geography and the Hub’s cartographic scope (area code 732 grouped). Coverage means numeric cells, not direct observations.')}/>
     </div>
     <RegionalMatrix lang={lang} year={year}/>
   </section>;

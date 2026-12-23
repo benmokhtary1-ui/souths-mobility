@@ -1,10 +1,13 @@
-import {BILATERAL_YEARS,BILATERAL_ROWS} from './bilateralCorridors.js';
-const keys=new Set(BILATERAL_ROWS.map(r=>r[0]+'-'+r[1]));
+import {BILATERAL_YEARS} from './bilateralMeta.js';
+import {countryData} from './countries.js';
+const ids=new Set(Object.values(countryData).flat().map(c=>String(c.id)));
 export function claimPath(lang,id){return '/'+lang+'/'+(lang==='en'?'evidence':'verification')+'/'+encodeURIComponent(id);}
 export function readCorridor(search){
   const q=new URLSearchParams(search),pair=q.get('pair'),year=Number(q.get('year'));
-  if(!keys.has(pair)||!BILATERAL_YEARS.includes(year))return null;
-  const [origin,destination]=pair.split('-');
+  const parts=pair?.split('-')||[];
+  if(parts.length!==2||!BILATERAL_YEARS.includes(year))return null;
+  const [origin,destination]=parts;
+  if(origin===destination||!ids.has(origin)||!ids.has(destination))return null;
   return {pair,year,origin,destination};
 }
 export function corridorPath(lang,pair,year){

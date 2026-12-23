@@ -16,7 +16,7 @@ import { methodConventions, methodNarrative } from '../data/methodConventions.js
 import {openingNote} from '../data/openingNote.js';
 import {claimPath} from '../data/deepLinks.js';
 import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from '../data/knowledgeLimits.js';
-import {BILATERAL_META} from '../data/bilateralCorridors.js';
+import {BILATERAL_META} from '../data/bilateralMeta.js';
 import {corridorCases} from '../data/corridorCases.js';
 import { INTRA_AFRICAIN_UA as intra, SOURCE_MONDE } from '../data/mondeData.js';
 import { censusByCountry, census2020Status } from '../censusData.js';

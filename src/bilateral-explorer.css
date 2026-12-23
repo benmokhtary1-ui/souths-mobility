@@ -98,3 +98,43 @@
   #contenu .bilateral-link[data-active=true] .bilateral-trace {animation:bilateral-focus .38s ease-out both}
   @keyframes bilateral-focus {from{opacity:.32}to{opacity:1}}
 }
+
+/* Clarify the data relationships without adding a second layer of navigation. */
+@media screen {
+ #contenu .bilateral-controls{align-items:end}
+ #contenu .bilateral-controls label span{font-size:var(--reference-size);line-height:1.35}
+ #contenu .bilateral-reset{grid-column:1/-1;display:flex;justify-content:flex-end;margin-top:-.4rem}
+ #contenu .bilateral-reset button{min-height:40px;color:var(--accent-deep);text-decoration:underline;text-underline-offset:.15em;font-size:var(--reference-size)}
+ #contenu .bilateral-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .8rem;margin-bottom:.5rem;font-size:var(--reference-size)}
+ #contenu .bilateral-legend span{display:inline-flex;align-items:center;gap:.35rem}
+ #contenu .bilateral-legend i{display:inline-block;width:.8rem;height:.8rem;border:1px solid #c5ead8;border-radius:3px}
+ #contenu .bilateral-legend .origin-swatch{background:#39826a}
+ #contenu .bilateral-legend .residence-swatch{background:#9d7445;border-color:#ffcc86}
+ #contenu .bilateral-map figcaption p{margin:.3rem 0 .5rem!important;font-size:var(--reference-size);line-height:1.4}
+ #contenu .bilateral-coverage{display:grid;grid-template-columns:1.45fr 1fr 1fr;text-align:center;gap:.3rem;border-top:1px solid #b4e7c127;padding-top:.5rem}
+ #contenu .bilateral-coverage span{display:grid;gap:.12rem;line-height:1.25;min-width:0}
+ #contenu .bilateral-coverage bdi{font-weight:650;font-variant-numeric:tabular-nums;color:#f0fbf4;font-size:clamp(.92rem,1.6vw,1.05rem)}
+ #contenu .bilateral-coverage small{font-size:.72rem;color:#cce1d9}
+ #contenu .bilateral-map-selected{display:none}
+ #contenu .bilateral-reverse{display:flex;align-items:center;justify-content:space-between;gap:.6rem;text-align:start;background:var(--accent-lavis);border:1px solid var(--rule);border-radius:.5rem;padding:.55rem .65rem;margin:.6rem 0;min-height:44px;width:100%}
+ #contenu .bilateral-reverse:hover,#contenu .bilateral-reverse:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+ #contenu .bilateral-reverse span{display:grid;min-width:0;gap:.18rem}
+ #contenu .bilateral-reverse small,#contenu .bilateral-list button small{display:block;font-size:var(--reference-size);color:var(--ink-mute);line-height:1.3}
+ #contenu .bilateral-reverse b{font-size:var(--compact-size);overflow-wrap:anywhere}
+ #contenu .bilateral-reverse bdi{font-weight:700;color:var(--accent-deep);font-size:var(--compact-size);white-space:nowrap}
+ #contenu .bilateral-list-title{font-weight:650;color:var(--ink-soft);font-size:var(--reference-size);padding:.35rem .5rem;margin:0!important}
+ #contenu .bilateral-list button bdi{color:var(--accent-deep)}
+}
+@media screen and (max-width:850px) {
+ #contenu .bilateral-map-selected{display:flex;justify-content:space-between;gap:.5rem;font-size:var(--compact-size);border-bottom:1px solid #b4e7c127;padding-bottom:.5rem;margin-bottom:.5rem}
+ #contenu .bilateral-map-selected bdi{white-space:nowrap;color:#ffcc86;font-weight:700}
+ #contenu .bilateral-list{max-height:none;overflow:visible;overscroll-behavior:auto}
+}
+@media screen and (max-width:550px) {
+ #contenu .bilateral-controls{gap:.55rem}
+ #contenu .bilateral-controls select{font-size:.85rem;max-width:100%}
+ #contenu .regional-corridor-matrix table{min-width:0;border-spacing:2px}
+ #contenu .regional-corridor-matrix th:first-child{width:20%}
+ #contenu .regional-corridor-matrix td,#contenu .regional-corridor-matrix th{padding:.35rem .12rem;font-size:.75rem;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ #contenu .regional-corridor-matrix td small{font-size:.65rem}
+}
