@@ -383,3 +383,35 @@
   }
   html body main#contenu[data-section=about] .glossaire-sommaire {justify-content:center}
 }
+
+/* A compact reading rail, common resource controls and restrained jade emphasis. */
+@media screen {
+  html body .nav-chrome .hub-tabs {gap:.26rem;align-items:stretch}
+  html body .nav-chrome .hub-tabs .nav-tab {border:0!important;box-shadow:none!important;border-radius:.45rem!important;min-height:44px;padding:.34rem .52rem!important}
+  html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {display:grid!important;grid-template-columns:auto minmax(0,auto);grid-template-rows:auto auto;justify-content:center;align-content:center;align-items:baseline;gap:.13rem .32rem;text-align:center}
+  html body .nav-chrome .nav-stage-text {display:contents}
+  html body .nav-chrome .nav-stage-number {grid-column:1;grid-row:1;align-self:baseline;margin:0;color:#cfae81;font-size:.68rem;font-weight:600;line-height:1.1}
+  html body .nav-chrome .nav-stage-text strong {grid-column:2;grid-row:1;font-size:.87rem;font-weight:600;line-height:1.14;white-space:normal}
+  html body .nav-chrome .nav-stage-text small {grid-column:1/-1;grid-row:2;display:block;color:#b9cdc8;font-size:.68rem;font-weight:400;line-height:1.15;white-space:normal;text-align:center}
+  html body .nav-chrome .hub-tabs .nav-tab:is([data-nav-id=home],[data-nav-id=about]) svg {display:block!important;width:16px;height:16px;color:#cfae81!important}
+  html body .nav-chrome .hub-tabs .nav-tab[aria-current=page] {background:#def3e8!important;color:#173d30!important;box-shadow:none!important}
+  html body .nav-chrome .hub-tabs .nav-tab[aria-current=page] .nav-stage-text small {color:#365c4c!important}
+  html body .nav-chrome .hub-tabs .nav-tab[aria-current=page] :is(.nav-stage-number,svg) {color:#835321!important}
+  html body .nav-chrome .hub-tabs .nav-tab:focus-visible {outline:2px solid #e0b279;outline-offset:2px}
+  html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;max-width:54rem!important;margin-inline:auto!important;justify-content:center!important;gap:.4rem!important;border:0!important;padding:0!important}
+  html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch>button {min-width:0;width:100%;min-height:44px;grid-column:auto!important;border:1px solid var(--rule)!important;background:var(--paper-raised)!important;border-radius:.6rem!important;box-shadow:none!important;padding:.45rem .35rem!important}
+  html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch>button:last-child:nth-child(odd) {grid-column:auto!important}
+  html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch>button[aria-pressed=true] {background:var(--accent-soft)!important;color:var(--accent-deep)!important;border-color:var(--accent-deep)!important;box-shadow:inset 0 -2px var(--accent-deep)!important}
+  #contenu mark.editorial-emphasis,.reader mark.editorial-emphasis {color:var(--accent-deep);background:var(--accent-soft);padding:.025em .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:inherit}
+}
+@media screen and (max-width:40rem) {
+  :root {--hub-chrome-offset:8rem}
+  html body .nav-chrome .hub-tabs {grid-template-columns:1.05fr .76fr 1.20fr 1.06fr .75fr;gap:.08rem}
+  html body .nav-chrome .hub-tabs .nav-tab {min-height:58px;padding:.27rem .1rem!important}
+  html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;gap:.10rem;justify-items:center}
+  html body .nav-chrome .nav-stage-number {grid-column:1;grid-row:1;font-size:.65rem}
+  html body .nav-chrome .nav-stage-text strong {grid-column:1;grid-row:2;font-size:clamp(.69rem,2.95vw,.81rem);overflow-wrap:anywhere}
+  html body .nav-chrome .nav-stage-text small {grid-column:1;grid-row:3;font-size:.60rem;overflow-wrap:anywhere;max-width:100%}
+  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {gap:.15rem;font-size:.69rem}
+  html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch {gap:.22rem!important}
+}

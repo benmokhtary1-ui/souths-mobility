@@ -1399,10 +1399,10 @@ const headerAccents = {
 //
 // Trois choses ne se devinent pas a la lecture du trace.
 //
-// L’AFRIQUE EST CENTREE SUR SA MASSE, PAS SUR SA BOITE. La formule du lacet
-// donne son centre de masse a (520,8 ; 402,7) quand celui de la boite est a
-// (500 ; 563) : cent soixante unites d’ecart, soit 14 % de la hauteur, le Sahara
-// etant large et le sud effile. Le cadrage est pris a mi-chemin des deux.
+// L’AFRIQUE EST ALIGNEE OPTIQUEMENT. Les traces projetés ont une masse visuelle
+// davantage concentrée au nord. Le déplacement vertical de 4,14425 unités
+// par rapport au centre de la boîte rapproche le centre de masse du centre
+// de l’anneau sans réduire l’espace nécessaire au sud du continent.
 //
 // LE SOUDAGE. Remplir 54 traces adjacents laisse des cheveux d’anticrenelage aux
 // coutures. Un stroke de meme couleur que le fill les referme : le continent
@@ -1458,9 +1458,9 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
       <path d="M95.09 63.91 L94.34 75.6 L90.84 71.27 L85.33 70.4 Z" fill={teinte('pointes', `url(#${dg})`)} />
       <path d="M95.09 36.09 L85.33 29.6 L90.84 28.73 L94.34 24.4 Z" fill={teinte('pointes', `url(#${dg})`)} />
       <circle className="emblem-dot" cx="96" cy="50" r="6.3" fill={teinte('point', t.point)} />
-      {/* Centre du cadre géographique (503,035 ; 688,565), ramené à
-          (50 ; 50), centre de la marque, sans modifier l’échelle. */}
-      <g transform="translate(25.87444 16.97642) scale(0.04796)"
+      {/* Compensation optique verticale de +4,14425 unités : la masse du nord
+          s'équilibre mieux avec l'Afrique australe, sans modifier l'échelle. */}
+      <g transform="translate(25.87444 21.12067) scale(0.04796)"
          fill={teinte('afrique', t.afrique)} stroke={teinte('afrique', t.afrique)}
          strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
         {Object.entries(africaCountryPaths).map(([id, d]) => <path key={id} d={d} />)}
@@ -2407,23 +2407,6 @@ function ProjectContact({className,style,compact=false}){
   </a>;
 }
 
-function SectionReading({view,lang,scope}){
-  const note=readingFor(view,lang,scope);
-  if(!note||view==='library')return null;
-  if(view!=='atlas')return <section className="reading-conclusion">
-    <h2>{note.title}</h2>
-    <p>{note.body}</p><p>{note.question}</p><Sources lang={lang} items={note.refs}/>
-  </section>;
-  return <section className="section-reading" aria-labelledby="reading-title">
-    <h2 id="reading-title">{note.title}</h2>
-    <div>
-      <p>{note.body}</p>
-      <p>{note.question}</p>
-      <Sources lang={lang} items={note.refs}/>
-    </div>
-  </section>;
-}
-
 function ProfileSummary({display, lang, go}) {
   const L = faireL(lang);
   const rows = [
@@ -3238,7 +3221,7 @@ const t = {
         founder_p4: "Les analyses, interprétations et éventuelles erreurs relèvent de la seule responsabilité de son auteur et n’engagent aucune institution avec laquelle il a collaboré.",
 
         collab_title: "Collaboration et contact",
-        collab_p1: "Les collaborations académiques, institutionnelles et techniques sont bienvenues, qu’il s’agisse de jeux de données, de publications, de visualisations, de corrections, de projets communs ou de partenariats.",
+        collab_p1: "Les collaborations académiques, institutionnelles et techniques sont bienvenues, notamment pour confronter les observations de terrain, documenter les désaccords et partager les résultats de recherche.",
         contact_p: "Pour toute question, proposition de collaboration ou contribution au projet :",
         disclaimer: "African Mobility Hub est un projet indépendant en développement actif. Les contenus, fonctionnalités et jeux de données sont régulièrement enrichis afin d’améliorer la couverture, la qualité et l’accessibilité des informations disponibles.",
         
@@ -3530,7 +3513,7 @@ const t = {
         founder_p4: "Analyses, interpretations, and any potential errors are the sole responsibility of the author and do not commit any institution with which he has collaborated.",
 
         collab_title: "Collaboration and contact",
-        collab_p1: "Academic, institutional and technical collaborations are welcome — datasets, publications, visualizations, corrections, joint projects or partnerships alike.",
+        collab_p1: "Academic, institutional and technical collaborations are welcome, in particular to compare field observations, document disagreement and share research findings.",
         contact_p: "For any questions, collaboration proposals, or contributions to the project:",
         disclaimer: "African Mobility Hub is an independent project in active development. Content, features, and datasets are regularly enriched to improve the coverage, quality, and accessibility of available information.",
         
@@ -4748,9 +4731,10 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
 //
 // Il se recompose a chaque changement de couche : c’est ce qui donne au bouton
 // de question une consequence visible, au-dela du repeignage de la carte.
-const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selection }) => {
+const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection }) => {
   const L = faireL(lang);
   const categoriel = Array.isArray(indicateur?.categories);
+  const rankingTitle=L('Classement des pays : ','Country ranking: ')+(metricLabel||tr(indicateur?.label,lang));
 
   // Un pays ne porte pas sa region : c’est `countryData` qui la lui donne, par
   // la cle sous laquelle il est range. On part donc du decoupage, pas du pays.
@@ -4799,13 +4783,13 @@ const ClassementCouche = ({ lang, indicateur, region = null, onChoisir, selectio
   );
 
   return (
-    <section className="bg-white border border-slate-200 overflow-hidden" aria-label={L('Classement de la couche affichée', 'Ranking for the displayed layer')}>
+    <section className="bg-white border border-slate-200 overflow-hidden" aria-label={rankingTitle}>
       <div className="px-6 md:px-8 pt-5 pb-3 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="font-serif font-bold text-lg text-slate-900 leading-snug">
-          {region ? L('Classement régional','Regional ranking') : L('Classement continental','Continental ranking')}
+          {rankingTitle}
         </h2>
         <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
-          {tr(indicateur.label, lang)} · {rangs.length} {L('pays classés', 'countries ranked')}
+          {region?tr(regionLabels[region],lang):L('Afrique','Africa')} · {rangs.length} {L('pays classés', 'countries ranked')}
         </span>
       </div>
       <div className="px-6 md:px-8 pb-4 text-sm">
@@ -5167,8 +5151,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             angle: { fr: "La matrice comptabilise les dépôts, distincts des signatures.", en: 'The matrix counts deposits separately from signatures.' } },
         ]}
         pied={{
-          fr: "Les 54 fiches pays indiquent les années disponibles. Pour comparer deux valeurs, vérifiez aussi leur unité et leur population de référence.",
-          en: "The 54 country profiles show observation years. Check units and reference populations before comparing values.",
+          fr: "Les fiches pays indiquent les années disponibles. Les comparaisons entre cartes doivent retenir les pays renseignés dans les deux séries et tenir compte des unités et populations de référence.",
+          en: "Country profiles show observation years. Map comparisons should retain countries reported in both series and account for units and reference populations.",
         }}
       />
       {/* Le palmares de la couche courante.
@@ -5181,6 +5165,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       <ClassementCouche
         lang={lang}
         indicateur={indicateur}
+        metricLabel={tr(couche.question,lang)}
         region={cadre}
         onChoisir={browseCountry}
         selection={paysOuvert}
@@ -5197,7 +5182,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
                 ? L("Vue d’ensemble du continent", 'Continental overview')
                 : L("Vue d’ensemble de la sous-région", 'Sub-regional overview')}
             </span>
-            <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{display.name}</h2>
+            <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{L("Indicateurs démographiques et économiques","Demographic and economic indicators")} · {display.name}</h2>
           </div>
           <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
             {display.countryCount}{' '}
@@ -5762,9 +5747,10 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId,
         pied={{
           fr:"Chaque fiche présente une appréciation éditoriale, ses sources et les limites de la comparaison. Les pistes d’interprétation sont des hypothèses.",
           en:"Each entry presents an editorial assessment, sources and limitations. Suggested explanations are hypotheses."
-
-        }}
-      />
+        }}>
+        <p className="orientation-lead">{L('Le rapport Afrobarometer et la carte du Hub sur la libre circulation reprennent la même enquête dans 38 pays. Leur concordance vérifie la transcription,','The Afrobarometer report and the Hub’s free movement map draw on the same survey in 38 countries. Their agreement verifies transcription,')} <mark className="editorial-emphasis">{L('sans constituer une confirmation indépendante.','not independent corroboration.')}</mark></p>
+        <Sources lang={lang} items={readingFor('evidence',lang).refs}/>
+      </Reperes>
 
 
       {/* Version imprimee : le registre filtre se deplie en dossiers successifs,
@@ -6532,8 +6518,8 @@ const TabForced = ({ text, lang, children }) => {
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
           <Prose className="lede" lang={lang}>{L(
-            "Un déplacement forcé peut rester interne. Pour une personne qui a quitté son pays, les circonstances du départ et les risques encourus au retour comptent pour apprécier le besoin de protection. Le tableau compare les dépôts enregistrés sur deux listes de l’UA à des dates différentes. Pour apprécier la protection effective, il faut aussi examiner le droit national, les recours et l’accès aux services.",
-            "Forced displacement may remain internal. For people outside their country, circumstances of departure and risks on return matter when assessing protection needs. The figures compare deposits on two AU lists from different dates. Assessing protection in practice also requires national law, remedies and access to services."
+            "Un déplacement forcé peut rester interne. Pour une personne qui a quitté son pays, les circonstances du départ et les risques encourus au retour comptent pour apprécier le besoin de protection. Le tableau compare les dépôts enregistrés sur deux listes de l’UA à des dates différentes. Le nombre de réfugiés accueillis ne renseigne pas les délais d’enregistrement, les moyens des collectivités, les recours ni l’accès à l’école et aux soins. Ces dimensions doivent être documentées séparément.",
+            "Forced displacement may remain internal. For people outside their country, circumstances of departure and risks on return matter when assessing protection needs. The figures compare deposits on two AU lists from different dates. Refugee counts do not establish registration delays, local authority resources, access to remedies, schooling or health care. These dimensions require separate evidence."
             )}</Prose>
           <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
         </div>
@@ -7027,7 +7013,7 @@ const TabLabour = ({ text, lang, children }) => {
 
           <div>
             <p className="surtitre">
-              {L("Là où la donnée manque vraiment", "Where the data really runs out")}
+              {L("Couverture de l’enquête", "Survey coverage")}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
           "Le résultat porte sur les dix pays observés. La couverture ne permet pas d’en déduire une proportion pour les 54 pays.",
@@ -7055,11 +7041,11 @@ const TabLabour = ({ text, lang, children }) => {
 
           <div className="p-5" style={{ backgroundColor: 'var(--warn-soft)', border: '1px solid #E4CFA4' }}>
             <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
-              {L("Protection sociale : l’angle mort", "Social protection: the blind spot")}
+              {L("Couverture et portabilité de la protection sociale", "Social protection coverage and portability")}
             </p>
             <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--warn-ink)' }} lang={lang}>{L(
-                "Selon le Rapport mondial sur la protection sociale 2024–2026 de l’OIT, en 2023, 19,1 % de la population totale d’Afrique bénéficie d’au moins une prestation monétaire de protection sociale (ODD 1.3.1), contre 52,4 % dans le monde. Ce taux concerne la population générale, pas les seuls travailleurs migrants. La portabilité des droits des migrants doit être examinée séparément.",
-                "According to the ILO World Social Protection Report 2024–2026, in 2023, 19.1% of Africa’s total population was covered by at least one cash social protection benefit (SDG 1.3.1), against 52.4% worldwide. This rate concerns the general population, not migrant workers alone. Portability of migrant entitlements must be examined separately."
+                "Selon le Rapport mondial sur la protection sociale 2024–2026 de l’OIT, en 2023, 19,1 % de la population totale d’Afrique bénéficie d’au moins une prestation monétaire de protection sociale (ODD 1.3.1), contre 52,4 % dans le monde. Ce taux concerne la population générale, pas les seuls travailleurs migrants. La portabilité des droits des migrants doit être examinée séparément, par exemple à travers le traitement d’une demande de pension, depuis la preuve des cotisations dans le pays d’emploi jusqu’au paiement dans le pays de retour.",
+                "According to the ILO World Social Protection Report 2024–2026, in 2023, 19.1% of Africa’s total population was covered by at least one cash social protection benefit (SDG 1.3.1), against 52.4% worldwide. This rate concerns the general population, not migrant workers alone. Portability of migrant entitlements requires separate evidence, for example tracking a pension claim from proof of contributions in the country of employment to payment in the country of return."
               )}</Prose>
             <Sources lang={lang} items={[{label:"ILO · World Social Protection Report 2024–26 · Fig. 2.3a",url:"https://www.ilo.org/media/593496/download#page=71"}]}/>
           </div>
@@ -7249,7 +7235,7 @@ const TabClimat = ({ text, lang, children }) => {
             s:L('fin 2025 · IDMC · '+coverageCata+'/'+pays.length+' pays renseignés','end of 2025 · IDMC · '+coverageCata+'/'+pays.length+' countries reported') },
           { v: formatNumber(totalConflit, lang), l: L('Déplacés par un conflit', 'Displaced by conflict'),
             s:L('fin 2025 · IDMC · '+coverageConflit+'/'+pays.length+' pays renseignés','end of 2025 · IDMC · '+coverageConflit+'/'+pays.length+' countries reported') },
-          { v: nbDomine + '/' + nbComparables, l: L('États où la catastrophe devance', 'States where disaster leads'),
+          { v: nbDomine + '/' + nbComparables, l: L('Pays où les déplacements liés aux catastrophes sont plus nombreux', 'Countries with more disaster-related displacement'),
             s:L('parmi les pays renseignés pour les deux causes','among countries with both causes reported') },
         ].map((k, i) => (
           <div key={i} className="bg-white border border-slate-200 p-5 lift">
@@ -7266,8 +7252,8 @@ const TabClimat = ({ text, lang, children }) => {
           {L('Déplacements internes par pays', 'Internal displacement by country')}
         </h2>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mb-5" lang={lang}>{L(
-          "Le tableau recense les personnes encore déplacées dans leur pays fin 2025. Il inclut les séismes et d’autres aléas sans lien direct avec le climat. Ces chiffres ne permettent donc pas d’attribuer chaque déplacement au changement climatique. Un blanc dans le fichier source reste une donnée non renseignée, distincte d’un zéro.",
-          "The table counts people still displaced within their country at the end of 2025. Disasters include earthquakes and other non-climatic hazards. The figures cannot attribute individual movements to climate change. A blank in the source file remains missing, distinct from zero."
+          "Le tableau recense les personnes encore déplacées dans leur pays fin 2025. Il inclut les séismes et d’autres aléas sans lien direct avec le climat. Ces chiffres ne permettent pas d’attribuer chaque déplacement au changement climatique. La présence des deux causes dans un pays ne signifie pas que les mêmes ménages ont subi les deux événements. Un blanc dans le fichier source reste une donnée non renseignée, distincte d’un zéro.",
+          "The table counts people still displaced within their country at the end of 2025. Disasters include earthquakes and other non-climatic hazards. The figures cannot attribute individual movements to climate change. Recording both causes in one country does not establish that the same households experienced both events. A blank in the source file remains missing, distinct from zero."
 
         )}</Prose>
 
@@ -7405,8 +7391,8 @@ const TabCorridors = ({ text, lang, children }) => {
           "A person born in Mali and counted in Côte d’Ivoire links the two countries in a statistical matrix. The record tells us neither which towns they passed through nor how often they crossed the border."
         )}</Prose>
         <Prose className="text-sm leading-relaxed text-start" lang={lang}>{L(
-          "Le nombre de passages enregistrés dépend de l’emplacement des points de suivi, des périodes couvertes et des itinéraires empruntés. Deux routes ne peuvent être comparées directement si les dispositifs d’observation diffèrent.",
-          "Recorded crossings depend on monitoring locations, coverage periods and routes taken. Direct comparisons require comparable monitoring arrangements."
+          "Le nombre de passages enregistrés dépend de l’emplacement des points de suivi, des périodes couvertes et des itinéraires empruntés. Deux routes ne peuvent être comparées directement si les dispositifs d’observation diffèrent. L’étude de la mobilité commerciale requiert également des données sur les temps d’attente et les coûts des trajets.",
+          "Recorded crossings depend on monitoring locations, coverage periods and routes taken. Direct comparisons require comparable monitoring arrangements. Studying trade mobility also requires evidence on waiting times and journey costs."
         )}</Prose>
 
       </AfricanCounterpoint>
@@ -7779,8 +7765,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         titre={{ fr: "Signature, ratification, dépôt et entrée en vigueur",
                  en: 'Signature, ratification, deposit and entry into force' }}
         chapeau={{
-          fr: "La matrice compte les dépôts enregistrés par l’Union africaine. Pour savoir si un traité lie un État à une date donnée, il faut aussi vérifier ses clauses d’entrée en vigueur.",
-          en: "The matrix counts deposits recorded by the African Union. Determining whether a treaty binds a state on a given date also requires checking its entry into force provisions."
+          fr: "La matrice compte les dépôts enregistrés par l’Union africaine. Pour savoir si un traité lie un État à une date donnée, il faut vérifier ses clauses d’entrée en vigueur. Son application suppose aussi d’identifier le service compétent, les preuves exigées et les voies de recours.",
+          en: "The matrix counts deposits recorded by the African Union. Determining whether a treaty binds a state on a given date requires checking its entry into force provisions. Implementation also requires identifying the responsible authority, evidence requirements and avenues of appeal."
         }}
         notions={[
           { mot: { fr: 'Signature', en: 'Signature' },
@@ -7848,6 +7834,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <span className="surtitre text-blue-600">{tr({ fr: "Cible ONU", en: "UN Target" }, lang)}</span>
                     <h3 className="font-serif font-bold text-slate-900 text-base mb-2">{pt.title}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed">{pt.desc}</p>
+                    {idx===0&&<><p className="text-xs text-slate-600 leading-relaxed mt-2">{readingFor('sdgs',lang).body}</p><Sources lang={lang} items={readingFor('sdgs',lang).refs}/></>}
                   </div>
                 </div>
               ))}
@@ -7978,6 +7965,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest border border-slate-100 px-1.5 py-0.5 rounded-sm inline-block mb-1.5">{obj.num}</span>
                   <h3 className="font-serif font-bold text-slate-900 text-sm mb-1.5">{obj.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{obj.desc}</p>
+                  {idx===0&&<><p className="text-xs text-slate-600 leading-relaxed mt-2">{readingFor('gcm',lang).body} {readingFor('gcm',lang).question}</p><Sources lang={lang} items={readingFor('gcm',lang).refs}/></>}
                 </div>
               ))}
             </div>
@@ -8054,6 +8042,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 <div key={idx} className="p-5 bg-white rounded-lg border border-slate-200 shadow-sm">
                   <h3 className="font-serif font-bold text-slate-900 text-base mb-2">{obj.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{obj.desc}</p>
+                  {idx===0&&<p className="text-xs text-slate-600 leading-relaxed mt-2">{L('Le nombre de réfugiés accueillis ne mesure pas le partage des responsabilités, qui suppose aussi de documenter les financements locaux, le coût des services et l’accès au travail.','Refugee counts do not measure responsibility sharing, which also requires evidence on local funding, service costs and access to employment.')}</p>}
                 </div>
               ))}
             </div>
@@ -8371,8 +8360,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </button>)}
             </div>
             <small className="rec-identity-note">{L('Les couleurs distinguent les institutions, pas les scores. Les logos affichés servent uniquement à leur identification ; le Hub n’est affilié à aucune d’elles. Les autres sont représentées par leur sigle.','Colours distinguish institutions, not scores. Logos are shown solely for identification; the Hub is not affiliated with any of them. The others are represented by their acronyms.')}</small>
-            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids et certains pays appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
-              'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation and some countries belong to several groups. Each country counts once in the second.')}</p>
+            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids ; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' des 54 pays appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
+              'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' of the 54 countries belong to multiple groups. Each country counts once in the second.')}</p>
             <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource}]}/>
           </section>
           <DossierCER key={currentRec.id} lang={lang} rec={currentRec} list={recsClasses} onSelect={selectRec}/>
@@ -8647,7 +8636,6 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
   const noResults = filteredSections.length === 0;
 
   const L = faireL(lang);
-  const citationNote = readingFor('library',lang);
   const hasFilters = !!query || activeFilter!=='all' || filtreType!=='tous' || filtrePeriode!=='toutes' || seulementEssentielles;
   const clearFilters = () => {
     setSearchTerm(''); setActiveFilter('all'); setFiltreType('tous'); setFiltrePeriode('toutes'); setSeulementEssentielles(false);
@@ -8660,6 +8648,8 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
         <span className="essay-kicker">{text.headers.library.badge}</span>
         <h1>{text.headers.library.title} {text.headers.library.highlight}</h1>
         <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
+        <p className="library-access-note">{L(`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`)}</p>
+        <p className="library-access-note">{L('Pour citer une donnée, indiquer le producteur, le millésime et, le cas échéant, la figure ou le calcul utilisé.','When citing data, specify the producer, reference year and, where applicable, the figure or calculation used.')}</p>
       </header>
 
       <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>
@@ -8735,12 +8725,6 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
           </section>
         ))}
       </div>
-      <aside className="library-citation">
-        <h2>{citationNote.title}</h2>
-        <p>{citationNote.body} {citationNote.question}</p>
-        <Sources lang={lang} items={citationNote.refs}/>
-        <p className="library-access-note">{L(`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`)}</p>
-      </aside>
       <BarreSection lang={lang} report={{id:'library',items:filteredSections}}>
         {filteredSections.length>0&&<CsvButton onClick={()=>exportLibraryCSV(filteredSections)} label={L('Résultats · CSV','Results · CSV')}/>}
       </BarreSection>
@@ -9516,7 +9500,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
         <span className="essay-kicker">{text.headers.glossary.badge}</span>
         <h1>{text.headers.glossary.title} {text.headers.glossary.highlight}</h1>
         <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
-        <p className="project-lead glossary-intro">{L("Pour chaque terme, repérez le contexte. Une convention définit les personnes protégées, une enquête précise qui elle interroge et une série statistique indique qui elle compte.","Check the context for each term. A convention defines who qualifies for protection, a survey identifies its respondents and a statistical series specifies whom it counts.")}</p>
+        <p className="project-lead glossary-intro">{L("Les définitions juridiques, statistiques et théoriques ont des périmètres distincts. Une même personne peut appartenir à plusieurs catégories ; leurs effectifs ne doivent pas être additionnés sans vérifier ces périmètres.","Legal, statistical and theoretical definitions have distinct scopes. The same person may belong to several categories; their counts must not be added without checking those scopes.")}</p>
       </header>
 
       <BarreSection lang={lang} report={{id:'glossary',items:filteredCategories}}>
@@ -9969,12 +9953,8 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
         <section className="framing-conventions method-source-section">
           <h3>{text.about.data_title}</h3>
           <p>{text.about.data_p1}</p>
-          <Sources lang={lang} items={text.about.data_list.map(item=>({label:item.name,url:item.url}))}/>
-          <div className="method-denominator">
-            <h4>{denominatorNote.title}</h4>
-            <p>{denominatorNote.body} {denominatorNote.question}</p>
-            <Sources lang={lang} items={denominatorNote.refs}/>
-          </div>
+          <p>{denominatorNote.body} {denominatorNote.question}</p>
+          <Sources lang={lang} items={[...text.about.data_list.map(item=>({label:item.name,url:item.url})),...denominatorNote.refs]}/>
           <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>
         </section>
       </section>
@@ -11000,9 +10980,7 @@ export default function App() {
             exportIndicatorsCSV={exportIndicatorsCSV}
           />
         )}
-        <SectionReading lang={lang} scope={currentCountries}
-          view={activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:
-            activeTab==='about'?(['methodology','projectNote'].includes(activeResourceTab)?'about':activeResourceTab):activeTab}/>
+
         </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
         <NextReading lang={lang} tab={activeTab}/>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
