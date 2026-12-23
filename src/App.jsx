@@ -1,6 +1,7 @@
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
 import {HomeNote, OpeningArt} from './HomeOpening.jsx';
+import {MobilityStory, GovernanceStory, DataStory} from './SectionStory.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
 import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
 import {surveyCSV, voicesURL, median as sampleMedian, spearman} from './data/africanEvidence.js';
@@ -5607,8 +5608,8 @@ const DataSwitch = ({lang,mode,go}) => (
       sources:{fr:'Sources et méthodes',en:'Sources and methods'},
       evidence:{fr:'Vérifier une affirmation',en:'Check a claim'},
       data:{fr:'Comparateur',en:'Compare indicators'}
-    }).map(([k,label])=><button type="button" key={k} className="couche-btn" data-actif={mode===k?'true':'false'}
-      aria-pressed={mode===k} onClick={()=>go(k)}>{tr(label,lang)}</button>)}
+    }).map(([k,label],i)=><button type="button" key={k} className="couche-btn" data-actif={mode===k?'true':'false'}
+      aria-pressed={mode===k} onClick={()=>go(k)}><span className="story-step" aria-hidden="true">0{i+1}</span>{tr(label,lang)}</button>)}
   </nav>
 );
 const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
@@ -5686,16 +5687,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
         icon={Search}
       />
       <DataSwitch mode="evidence" lang={lang} go={go}/>
-      <div className="claims-jump print:hidden">
-        <button type="button" onClick={() => {
-            const field = document.getElementById('claim-query');
-            field?.focus({preventScroll:true});
-            field?.scrollIntoView({block:'center', behavior:prefersReducedMotion() ? 'instant' : 'smooth'});
-          }}>
-          <Search size={17} aria-hidden="true" />
-          {L('Rechercher une affirmation', 'Find a claim')}
-        </button>
-      </div>
+      <DataStory lang={lang} mode="evidence"/>
       <BarreSection lang={lang} report={{id:'evidence',items:results}}>
         {results.length>0 && <CsvButton onClick={()=>exportEvidenceCSV(results)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
       </BarreSection>
@@ -6828,6 +6820,7 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
   const entete = (
     <>
       {bascule}
+      <MobilityStory lang={lang} view={volet}/>
       {volet === 'climat' ? (
         <Reperes
           lang={lang}
@@ -7889,6 +7882,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       <nav aria-label={tr({fr:"Gouvernance",en:"Governance"},lang)} className="bascule-groupe section-switch">
         {governanceViews.map(([id,fr,en])=><button key={id} type="button" className="couche-btn" data-actif={id===activeSdgzTab} aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</button>)}
       </nav>
+      <GovernanceStory lang={lang}/>
         {activeSdgzTab === 'matrix' && <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Visas en Afrique · édition 2026","en":"Visa openness in Africa · 2026"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"En 2026, 30,5 % des combinaisons entre nationalité et destination africaines permettent un voyage sans visa, contre 28,2 % en 2025. Le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités. Chaque combinaison compte une fois, quel que soit le nombre de voyageurs.","en":"In 2026, 30.5% of African nationality–destination pairs allowed visa-free travel, up from 28.2% in 2025. Benin, The Gambia, Rwanda and Togo granted visa-free entry to all 53 other nationalities. Each pair counts once regardless of how many people travel."},lang)}</Prose>
@@ -9245,6 +9239,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       />
 
       <DataSwitch mode={mode} lang={lang} go={go}/>
+      <DataStory lang={lang} mode={mode}/>
       {mode==='data' ? <>
 
       <SurveyPanel lang={lang} exportRows={exportRows}/>
