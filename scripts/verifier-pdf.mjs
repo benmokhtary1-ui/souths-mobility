@@ -7,6 +7,10 @@ import { libraryData } from '../src/data/library.js';
 import { glossaryData } from '../src/data/glossary.js';
 import { evidenceCheckData } from '../src/narrativesData.js';
 import { makeStayMatrix } from '../src/data/stayNotes.js';
+import { regionalCommunities } from '../src/data/communities.js';
+import { rankedCorridors } from '../src/data/corridorViews.js';
+import { treatyLists } from '../src/data/treatyLists.js';
+import { pairs } from '../src/data/comparisons.js';
 
 const countries=Object.values(countryData).flat();
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
@@ -20,11 +24,30 @@ const samples=[
   {id:'glossary',items:glossaryData}, {id:'library',items:libraryData},
   {id:'evidence',items:evidenceCheckData}, {id:'matrix',items:makeStayMatrix(countryData)}
 ];
+// Read the checked-in data literals used by the page controls. JSX icon
+// placeholders are non-semantic; no external input is evaluated here.
+const depositsFor=(key,effectiveDate)=>[{value:countries.filter(c=>c.au_treaties[key]).length,total:countries.length,effectiveDate,source:treatyLists[key].url,label:{fr:'pays · liste UA du '+treatyLists[key].asOf,en:'countries · AU list dated '+treatyLists[key].asOf}}];
+const au=eval('('+app.slice(app.indexOf('const auFrameworks = [')+21).split('\n  ];')[0]+'\n])');
+const themes=eval('('+app.slice(app.indexOf('const indicatorThemes = [')+24).split('\n];')[0].replace(/<\w+\s*\/>/g,'null')+'\n])');
+const pacts=eval('('+app.slice(app.indexOf('const t = {\n    fr: {')+10).split('\n};')[0]+'\n})');
+assert.equal(au.length,7);
+assert.equal(themes.flatMap(t=>t.items).length,12);
+const extras=lang=>[
+  {id:'corridors',items:rankedCorridors(2024,30)},
+  {id:'recs',items:regionalCommunities(lang)}, {id:'au',items:au},
+  ...['sdgs','gcm','gcr'].map(id=>({id,pacts:pacts[lang].sdg_section})),
+  {id:'data',items:themes},
+  ...evidenceCheckData.map(e=>({id:'evidence',items:[e]})),
+  ...pairs.flatMap((_,pair)=>['all',...Object.keys(countryData)].map(region=>({id:'comparison',pair,region}))),
+  ...regionalCommunities(lang).map(community=>({id:'atlas',community,items:countries}))
+];
+let checked=0;
 for(const lang of ['fr','en']){
   const single=buildReport({id:'matrix',items:makeStayMatrix(countryData,'maroc')},lang);
   assert.equal(single.blocks.flatMap(b=>b.cards).length,1);
   assert.throws(()=>buildReport({id:'library',items:[]},lang),/Empty report/);
-  for(const input of samples){
+  for(const input of [...samples,...extras(lang)]){
+    checked++;
     const report=buildReport(input,lang);
     if(input.id==='atlas') {
       assert.equal(report.map.bins.reduce((n,b)=>n+b.count,0),54);
@@ -36,6 +59,13 @@ for(const lang of ['fr','en']){
     assert.ok(s.startsWith('%PDF-1.4'));
     const pageCount=Number(s.match(/\/Type \/Pages \/Count (\d+) /)[1]);
     if(['home','method','about','country'].includes(input.id)) assert.ok(pageCount<=2,input.id+' '+lang+' '+pageCount+' pages');
+    if(input.id==='evidence'){
+      const cards=report.blocks[0].cards;
+      assert.equal(cards.length,input.items.length);
+      input.items.forEach((f,i)=>assert.ok(cards[i].title.startsWith(f.id+'. '),'stable claim ID'));
+      if(input.items.length===1)assert.equal(pageCount,1,'individual claim remains one page');
+    }
+    if(input.id==='gcr')assert.equal(pageCount,1,'compact refugee compact');
     if(input.id==='home') {
       assert.equal(pageCount,2);
       assert.ok(report.url.endsWith(lang==='fr'?'/fr/a-propos/note-de-projet#note':'/en/about/project-note#note'));
@@ -58,7 +88,7 @@ for(const lang of ['fr','en']){
     }
   }
 }
-console.log(samples.length*2+' PDF · en-têtes, objets, liens et index vérifiés.');
+console.log(checked+' PDF · en-têtes, objets, liens et index vérifiés.');
 
 // The actual click handler must produce the same two-page PDF, not an older
 // alternate export route. Substitute only the browser object-URL/download sink.
