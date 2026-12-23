@@ -6527,8 +6527,8 @@ const TabForced = ({ text, lang, children }) => {
       {/* Le cadrage */}
       <Reveal delay={20} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Du déplacement à la protection',
-             'From displacement to protection')}
+          {L('Cadres de protection internationale et interne',
+             'International and internal protection frameworks')}
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
           <Prose className="lede" lang={lang}>{L(
@@ -7263,7 +7263,7 @@ const TabClimat = ({ text, lang, children }) => {
       {/* Le classement, et son filtre en direct. */}
       <Reveal className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Où la catastrophe déplace', 'Where disaster displaces')}
+          {L('Déplacements internes par pays', 'Internal displacement by country')}
         </h2>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mb-5" lang={lang}>{L(
           "Le tableau recense les personnes encore déplacées dans leur pays fin 2025. Il inclut les séismes et d’autres aléas sans lien direct avec le climat. Ces chiffres ne permettent donc pas d’attribuer chaque déplacement au changement climatique. Un blanc dans le fichier source reste une donnée non renseignée, distincte d’un zéro.",
@@ -7758,9 +7758,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         badge={text.headers.governance.badge}
         plate={"Pl. VIII"}
         lang={lang}
-        title={text.headers.governance.title}
-        highlight={text.headers.governance.highlight}
-        desc={text.headers.governance.desc}
+        title={L(({au:'Union africaine',recs:'Communautés économiques',matrix:'Régimes d’entrée',sdgs:'Objectifs de',gcm:'Pacte mondial',gcr:'Pacte mondial'})[activeSdgzTab]||'Gouvernance',({au:'African Union',recs:'Regional economic',matrix:'Entry and',sdgs:'Sustainable development',gcm:'Global Compact',gcr:'Global Compact'})[activeSdgzTab]||'Governance')}
+        highlight={L(({au:'et gouvernance migratoire',recs:'régionales',matrix:'et de séjour',sdgs:'développement durable',gcm:'pour les migrations',gcr:'sur les réfugiés'})[activeSdgzTab]||'des mobilités',({au:'and migration governance',recs:'communities',matrix:'stay regulations',sdgs:'goals',gcm:'for Migration',gcr:'on Refugees'})[activeSdgzTab]||'of mobility')}
+        desc={L(({au:'Instruments continentaux, dépôts et institutions de mise en œuvre.',recs:'Comparaison des huit communautés économiques régionales reconnues par l’Union africaine.',matrix:'Formalités d’entrée, durées de séjour et conditions nationales documentées.',sdgs:'Cibles relatives aux mobilités dans l’Agenda 2030 et leurs correspondances africaines.',gcm:'Objectifs du Pacte, Position africaine commune et mécanismes de suivi.',gcr:'Objectifs du Pacte, cadres africains de protection et partage des responsabilités.'})[activeSdgzTab]||text.headers.governance.desc,({au:'Continental instruments, deposits and implementation institutions.',recs:'Comparison of the eight regional economic communities recognised by the African Union.',matrix:'Entry requirements, duration of stay and documented national conditions.',sdgs:'Mobility-related targets in the 2030 Agenda and corresponding African frameworks.',gcm:'Compact objectives, the Common African Position and follow-up mechanisms.',gcr:'Compact objectives, African protection frameworks and responsibility sharing.'})[activeSdgzTab]||text.headers.governance.desc)}
         icon={Landmark}
       />
 
