@@ -13,6 +13,8 @@ import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
 import { methodConventions } from '../data/methodConventions.js';
 import {openingNote} from '../data/openingNote.js';
+import {BILATERAL_META} from '../data/bilateralCorridors.js';
+import {corridorCases} from '../data/corridorCases.js';
 import { INTRA_AFRICAIN_UA as intra, SOURCE_MONDE } from '../data/mondeData.js';
 import { censusByCountry, census2020Status } from '../censusData.js';
 import { unhcrByCountry, UNHCR_SOURCE } from '../unhcrData.js';
@@ -198,9 +200,13 @@ export function buildReport(input,language) {
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
   } else if(id==='corridors'){
-    header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA · IOM · GSS · UBOS',l('Exemples de stocks bilatéraux présentés dans la section. Chaque ligne associe une origine à un pays de résidence. Les effectifs ne représentent pas des départs annuels.','Selected bilateral stocks shown in this section. Each row pairs an origin with a country of residence. Counts do not represent annual departures.'));
-    chart(l('Origine > résidence','Origin > residence'),items.map(c=>[t(c.note),c.poids]),l('Personnes','People'),l('Corridors documentés','Documented corridors'));
-    doc.sources.push(['UN DESA · International Migrant Stock',SOURCE_MONDE.url],['IOM · World Migration Report','https://worldmigrationreport.iom.int/']);
+    const coverage=BILATERAL_META.coverage[2024];
+    header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA 2024',l('Les trente principaux stocks bilatéraux estimés en 2024, sélectionnés dans la matrice origine–destination. Les stocks ne représentent ni les trajets ni les départs annuels.','The thirty largest estimated bilateral stocks in 2024, selected from the origin–destination matrix. Stocks represent neither journeys nor annual departures.'));
+    cards(l('Couverture de la matrice','Matrix coverage'),[{title:num(coverage.total)+'   /   '+l('personnes résidentes estimées','estimated resident people'),
+      body:l('54 pays, '+coverage.observed+' couples renseignés parmi '+BILATERAL_META.pairs+' possibles, dont '+coverage.positive+' positifs et '+coverage.zero+' zéros. Les '+coverage.missing+' couples sans valeur ne sont pas assimilés à zéro. Le code 732 est regroupé au code 504 selon la convention cartographique du Hub. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté.','54 countries, '+coverage.observed+' reported pairs among '+BILATERAL_META.pairs+' possible, including '+coverage.positive+' positive stocks and '+coverage.zero+' zeros. The '+coverage.missing+' pairs without values are not treated as zero. Code 732 is grouped with 504 under the Hub’s mapping convention. Origin generally refers to birthplace, sometimes citizenship.')}]);
+    table(l('Principaux liens orientés en 2024 · personnes','Leading directed links in 2024 · people'),[[l('Origine > résidence','Origin > residence'),232],['2015',95],['2020',95],['2024',95]],items.map(c=>[t(c.note),num(c.series?.[2015]),num(c.series?.[2020]),num(c.poids)]));
+    doc.sources.push(['UN DESA · International Migrant Stock · Destination and origin · Table 1',SOURCE_MONDE.url],['IOM DTM · Global Overview of Migration Routes','https://dtm.iom.int/global-overview-of-migration-routes-portal']);
+    cards(l('Sept situations de mobilité documentées','Seven documented mobility situations'),corridorCases.map(c=>({title:t(c.title),body:t(c.value)+' · '+t(c.unit)+' · '+t(c.date)+'\n'+t(c.body),note:l('Limite : ','Limit: ')+t(c.limit)+'   /   '+l('Question publique : ','Public policy question: ')+t(c.policy),refs:[{label:c.citation,url:c.url}]})));
     for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,v])=>[l(fr,english),num(v,1)]));
     cards(l('Limites du croisement','Limits to comparison'),[{title:'Ghana · 2021 PHC',body:l('Les motifs concernent les 15 ans ou plus, les destinations tous les âges. Impossible de déduire le motif par destination. Totaux arrondis.','Reasons cover ages 15+, destinations all ages. Reasons by destination cannot be inferred. Figures are rounded.')}]);
     doc.sources.push(['Ghana Statistical Service · Ghana in Numbers',ghanaURL]);

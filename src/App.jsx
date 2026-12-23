@@ -1,6 +1,9 @@
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
 import {HomeNote, OpeningArt} from './HomeOpening.jsx';
+import BilateralExplorer from './BilateralExplorer.jsx';
+import {CorridorCases} from './CorridorCases.jsx';
+import {rankedCorridors,corridorCsvRows} from './data/corridorViews.js';
 import {MobilityStory, GovernanceStory, DataStory} from './SectionStory.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
 import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
@@ -4451,38 +4454,17 @@ const ESCALES_OIM = AFRICA_POINTS;
 // La source est citee dans le bandeau : un trace sur une carte est une
 // affirmation comme une autre.
 const CORRIDORS = [
-  // ---- Corridors intra-africains -------------------------------------------
-  // Ils viennent en premier parce qu’ils pesent le plus, et parce qu’aucun
-  // atlas ne les trace. Effectifs : stocks bilateraux d’UN DESA, repris par
-  // l’OIM dans le Rapport sur les migrations dans le monde.
-  { de: 'ouaga', vers: 'abidjan', intra: true, poids: 1376350, note: { fr: "Burkina Faso → Côte d’Ivoire", en: "Burkina Faso → Côte d’Ivoire" } },
-  { de: 'bamako', vers: 'abidjan', intra: true, poids: 522146, note: { fr: "Mali → Côte d’Ivoire", en: "Mali → Côte d’Ivoire" } },
-  { de: 'conakry', vers: 'abidjan', intra: true, poids: 167516, note: { fr: "Guinée → Côte d’Ivoire", en: "Guinea → Côte d’Ivoire" } },
-  { de: 'juba', vers: 'kampala', intra: true, poids: 1100000, note: { fr: 'Soudan du Sud → Ouganda', en: 'South Sudan → Uganda' } },
-  { de: 'kinshasa', vers: 'kampala', intra: true, poids: 320000, note: { fr: 'RDC → Ouganda', en: 'DRC → Uganda' } },
-
-  // ---- Les deux plus grandes origines vers l’Afrique du Sud ----------------
-  // Le recensement sud-africain donne des parts, non des effectifs : 84 % des
-  // migrants internationaux viennent de la SADC, Zimbabwe 48,5 % et Mozambique
-  // 20 % en tete. On porte la part telle qu’elle est publiee plutot que de la
-  // multiplier par un stock venu d’une autre source — deux systemes de mesure
-  // ne se croisent pas pour fabriquer un troisieme chiffre.
-  { de: 'harare', vers: 'lecap', intra: true, part: '48,5 %',
-    note: { fr: "Zimbabwe → Afrique du Sud", en: 'Zimbabwe → South Africa' } },
-  { de: 'maputo', vers: 'lecap', intra: true, part: '20 %',
-    note: { fr: "Mozambique → Afrique du Sud", en: 'Mozambique → South Africa' } },
-
   // ---- Le deplacement soudanais, 2023-2024 ---------------------------------
   // Un objet distinct du corridor de peuplement : ce sont des personnes qui
   // fuient, comptees a l’arrivee par le HCR et l’OIM, non un stock de residents
   // releve par recensement. La carte les trace, la legende les separe.
-  { de: 'khartoum', vers: 'caire', deplacement: true, poids: 1200000,
+  { de: 'khartoum', vers: 'caire', deplacement: true,
     note: { fr: 'Soudan → Égypte', en: 'Sudan → Egypt' } },
-  { de: 'khartoum', vers: 'juba', deplacement: true, poids: 675000,
+  { de: 'khartoum', vers: 'juba', deplacement: true,
     note: { fr: 'Soudan → Soudan du Sud', en: 'Sudan → South Sudan' } },
-  { de: 'khartoum', vers: 'ndjamena', deplacement: true, poids: 600000,
+  { de: 'khartoum', vers: 'ndjamena', deplacement: true,
     note: { fr: 'Soudan → Tchad', en: 'Sudan → Chad' } },
-  { de: 'khartoum', vers: 'addis', deplacement: true, poids: 75000,
+  { de: 'khartoum', vers: 'addis', deplacement: true,
     note: { fr: 'Soudan → Éthiopie', en: 'Sudan → Ethiopia' } },
 
   // ---- Routes extracontinentales, cartographiees par l’OIM -----------------
@@ -4879,20 +4861,31 @@ function AtlasControl({lang,value,onChange}){
 function AtlasRoutes({lang,go}){
   const L=faireL(lang);
   const [filter,setFilter]=useState('intra');
-  const [running,play]=useState(!prefersReducedMotion());
-  return <div className="atlas-routes">
-    <SceneFlux filter={filter} running={running} lang={lang}/>
-    <aside>
-      <h2>{L('Corridors et déplacements','Corridors and displacement')}</h2>
-      <div className="bascule-groupe">{[['intra','Résidence','Residence'],['deplacement','Départs du Soudan','Departures from Sudan'],['routes','Routes suivies','Monitored routes']].map(([key,fr,en])=>
-        <button key={key} type="button" className="couche-btn" data-actif={filter===key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{L(fr,en)}</button>)}</div>
-      <p>{filter==='intra'?L('Ces liens indiquent le pays d’origine et le pays de résidence. Le tracé ne décrit pas le trajet emprunté.','Links connect origin and residence. The lines do not describe actual journeys.'):filter==='deplacement'?L('Principales destinations observées lors des déplacements depuis le Soudan en 2023 et 2024.','Selected destinations of people displaced from Sudan in 2023 and 2024.'):L('Schéma des points de passage suivis sur les routes atlantique, orientale et australe. La largeur des traits ne représente pas le nombre de passages.','Schematic links between monitoring points along Atlantic, eastern and southern routes. Line width does not indicate traffic.')}</p>
-      <ul>{CORRIDORS.filter(c=>c[filter] && c.note).map(c=><li key={c.de+c.vers}>{tr(c.note,lang)}</li>)}</ul>
-      <button type="button" className="couche-btn" onClick={()=>play(!running)}>{running?L('Suspendre l’animation','Pause animation'):L('Animer les tracés','Animate paths')}</button>
-      <Sources lang={lang} items={filter==='intra'?['UN DESA · International Migrant Stock','Statistics South Africa · Census 2022']:filter==='deplacement'?[L('HCR et OIM · 2023–2024','UNHCR and IOM · 2023–2024')]:['IOM · Global Overview of Migration Routes · 2026']}/>
-      <button className="atlas-jump" type="button" onClick={go}>{L('Lire l’analyse des corridors','Read corridor analysis')}<ArrowRight size={16}/></button>
-    </aside>
-  </div>
+  const [running,play]=useState(false);
+  return <section className="corridor-maps">
+    <nav className="chart-select corridor-map-modes" aria-label={L('Objet de la carte','Map subject')}>
+      {[[ 'intra',L('Stocks bilatéraux','Bilateral stocks')],['deplacement',L('Destinations de protection','Protection destinations')],['routes',L('Routes observées','Monitored routes')]].map(([key,label])=>
+        <button key={key} type="button" className="couche-btn" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}>{label}</button>)}
+    </nav>
+    {filter==='intra'?<BilateralExplorer lang={lang}/>:<div className="atlas-routes">
+      <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
+      <aside>
+        <h2>{filter==='deplacement'?L('Destinations de refuge depuis le Soudan','Refuge destinations from Sudan'):L('Des routes suivies et des dispositifs d’observation','Monitored routes and observation systems')}</h2>
+        {filter==='deplacement'?<>
+          <p>{L('Exemples de pays de destination documentés en 2023–2024. Les arcs sont schématiques et de largeur égale : ils ne décrivent ni les itinéraires ni les effectifs de personnes accueillies.','Examples of destination countries documented in 2023–2024. Curves are schematic and equal-width: they represent neither itineraries nor counts of people hosted.')}</p>
+          <ul>{CORRIDORS.filter(c=>c.deplacement&&c.note).map(c=><li key={c.de+c.vers}>{tr(c.note,lang)}</li>)}</ul>
+          <Sources lang={lang} items={[{label:'UNHCR · Sudan situation',url:'https://data.unhcr.org/en/situations/sudansituation'},{label:'UNHCR · P21 Chad · 2025',url:'https://data.unhcr.org/en/documents/details/121191'}]}/>
+        </>:<>
+          <p>{L('Les tracés indiquent schématiquement des espaces de circulation étudiés par l’OIM. Les réseaux évoluent ; une ligne ne démontre ni un trajet individuel ni un volume de passage. La carte n’est pas un inventaire des itinéraires.','Lines schematically indicate spaces of mobility studied by IOM. Networks evolve; a line establishes neither an individual trip nor a volume of crossings. This map is not a route inventory.')}</p>
+          <ul>{[L('Afrique de l’Ouest et Atlantique','West Africa and Atlantic'),L('Corne de l’Afrique','Horn of Africa'),L('Afrique orientale et australe','Eastern and Southern Africa')].map(v=><li key={v}>{v}</li>)}</ul>
+          <p>{L('Les routes méditerranéennes centrale et occidentale, ainsi que les mobilités intra-régionales, sont analysées dans le portail DTM. Elles restent des objets distincts des stocks bilatéraux.','The Central and Western Mediterranean routes, along with intraregional mobility, are analysed in the DTM portal. They remain distinct from bilateral stocks.')}</p>
+          {!prefersReducedMotion()&&<button type="button" className="couche-btn" onClick={()=>play(!running)}>{running?L('Suspendre l’animation','Pause animation'):L('Animer le schéma','Animate schematic')}</button>}
+          <Sources lang={lang} items={[{label:'IOM DTM · Global Overview of Migration Routes · 2026',url:'https://dtm.iom.int/global-overview-of-migration-routes-portal'},{label:'IOM DTM · Understanding intraregional migration',url:'https://dtm.iom.int/reports/understanding-intraregional-migration-mapping-routes-and-mobility-within-regions'}]}/>
+        </>}
+      </aside>
+    </div>}
+    {go&&<button className="atlas-jump" type="button" onClick={go}>{L('Lire les études de cas et l’analyse des corridors','Read the case studies and corridor analysis')}<ArrowRight size={16}/></button>}
+  </section>;
 }
 
 const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtlas, setVoletMobilites, setSousOngletGouvernance,
@@ -4914,7 +4907,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const routes = couche.cle==='corridors';
   const community = couche.rec && regionalCommunities(lang).find(c=>c.id===couche.rec);
   const indicateur = (routes ? atlasLayers[0] : couche).ind();
-  const corridorRows=CORRIDORS.filter(c=>c.intra && c.poids).sort((a,b)=>b.poids-a.poids);
+  const corridorRows=rankedCorridors(2024,30);
   const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
   const atlasReport=routes?{id:'corridors',items:corridorRows}:{id:'atlas',layer:couche.cle,items:scope,community};
 
@@ -5062,7 +5055,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       </div>
       </>}
       <BarreSection lang={lang} report={atlasReport}>
-        {routes ? <CsvButton label={L('Corridors documentés (CSV)','Documented corridors (CSV)')} onClick={()=>downloadCSV('corridors.csv',toCSV(corridorRows.map(c=>({origin_destination:tr(c.note,lang),stock:c.poids,source:'UN DESA / IOM'}))))}/> :
+        {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorCsvRows()))}/> :
         community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
         <CsvButton onClick={exportCountriesCSV} label={L('Données nationales (CSV)','Country data (CSV)')}/>}
       </BarreSection>
@@ -7363,30 +7356,19 @@ const TabClimat = ({ text, lang, children }) => {
 const TabCorridors = ({ text, lang, children }) => {
   const L = faireL(lang);
 
-  // Les corridors documentes par la plateforme, du plus lourd au plus leger.
-  const rangs = useMemo(
-    () => CORRIDORS.filter(c => c.intra && c.poids).sort((a, b) => b.poids - a.poids),
-    []
-  );
-
-
-  const exporterCorridors = () => {
-    downloadCSV('african_mobility_corridors_intra_africains.csv', toCSV(rangs.map(c => ({
-      corridor_fr: c.note?.fr, corridor_en: c.note?.en,
-      stock_bilateral: c.poids,
-      source: 'UN DESA, International Migrant Stock — repris par l’OIM',
-    }))));
-  };
-
+  const rangs=rankedCorridors(2024,30);
+  const exporterCorridors=()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorCsvRows()));
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader {...sectionIntro("corridors",lang)} lang={lang} icon={GitMerge}/>
 
       <BarreSection lang={lang} report={{id:'corridors',items:rangs}}>
         <CsvButton onClick={exporterCorridors}
-                   label={L('Corridors documentés (CSV)', 'Documented corridors (CSV)')} />
+                   label={L('Matrice bilatérale complète (CSV)', 'Full bilateral matrix (CSV)')} />
       </BarreSection>
       {children}
+      <AtlasRoutes lang={lang}/>
+      <CorridorCases lang={lang}/>
       <AtlasJump lang={lang} layer="corridors"/>
       <details className="hub-disclosure"><summary>{L('Mobilités internes · Afrique du Sud, Maroc et Ghana','Internal mobility · South Africa, Morocco and Ghana')}</summary>
         <FieldNotes lang={lang} topic="internal"/>
@@ -7408,26 +7390,26 @@ const TabCorridors = ({ text, lang, children }) => {
         titre={{ fr: "Un corridor, une route : deux objets qu’on confond",
                  en: 'A corridor and a route: two objects that get confused' }}
         chapeau={{
-          fr: "Les deux mots désignent un mouvement entre deux points, et se mesurent de façons opposées. L’un se compte en personnes installées, l’autre en passages observés — et c’est la raison pour laquelle l’un est bien connu et l’autre presque pas.",
-          en: 'Both words name a movement between two points, and they are measured in opposite ways. One counts people settled, the other crossings observed — which is why one is well known and the other barely.'
+          fr: "Un corridor est un espace de relations et de mobilités. Sa composante résidentielle peut être approchée par les stocks bilatéraux ; les trajets et circulations demandent d’autres observations.",
+          en: 'A corridor is a space of relationships and mobilities. Its residential component can be approximated through bilateral stocks; journeys and circulation require other observations.'
         }}
         notions={[
           { mot: { fr: 'Corridor', en: 'Corridor' },
-            sens: { fr: "Un couple de pays, mesuré par le nombre de personnes nées dans le premier et résidant dans le second. La mesure est tirée des recensements : elle décrit une installation constatée à une date, et laisse hors champ les allers-retours comme les séjours qui n’ont pas abouti à une résidence.",
-                    en: 'A pair of countries, measured by how many people born in the first reside in the second. The measurement comes from censuses: it describes settlement observed at a date, and leaves out round trips as well as stays that did not result in residence.' } },
+            sens: { fr: "Un espace de mobilité entre territoires. Le stock bilatéral estime le nombre de migrants d’une origine résidant dans une destination ; il laisse hors champ de nombreux séjours temporaires et allers-retours.",
+                    en: 'A space of mobility between territories. Bilateral stock estimates migrants of a given origin living in a destination; it misses many temporary stays and round trips.' } },
           { mot: { fr: 'Route', en: 'Route' },
             sens: { fr: "Un tracé de passage, mesuré par des observations de terrain aux points de franchissement. Une mesure du mouvement, non de l’installation.",
                     en: 'A path of transit, measured by field observation at crossing points. A measure of movement, not of settlement.' } },
           { mot: { fr: 'Stock bilatéral', en: 'Bilateral stock' },
-            sens: { fr: "La case d’un tableau à double entrée pays d’origine × pays de résidence, publié par UN DESA tous les deux ans. C’est de là que sortent tous les chiffres de corridor.",
-                    en: 'The cell of a two-way table of origin country × country of residence, published by UN DESA every two years. Every corridor figure comes from there.' } },
+            sens: { fr: "Une cellule de la matrice origine × résidence publiée par UN DESA. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté. Les valeurs de l’édition 2024 sont des estimations à huit dates.",
+                    en: 'A cell of the UN DESA origin × residence matrix. Origin generally uses birthplace, sometimes citizenship. The 2024 edition provides estimates at eight dates.' } },
           { mot: { fr: 'Suivi de flux', en: 'Flow monitoring' },
-            sens: { fr: "Le comptage répété des passages en un point donné. L’OIM en opère sur les routes menant hors du continent ; il n’existe pas d’équivalent continental pour les corridors intérieurs.",
-                    en: 'Repeated counting of crossings at a given point. IOM runs it on routes leading off the continent; no continental equivalent exists for internal corridors.' } },
+            sens: { fr: "Le comptage ou l’échantillonnage répété des passages à des points suivis. Les dispositifs nationaux et de l’OIM couvrent aussi des circulations intracontinentales, avec des périmètres hétérogènes.",
+                    en: 'Repeated counting or sampling of movements at monitored points. National and IOM monitoring also cover intra-continental circulation, with heterogeneous coverage.' } },
         ]}
         pied={{
-          fr: "Un corridor documenté par les stocks se met à jour tous les deux ans et ignore les allers-retours ; une route suivie sur le terrain se met à jour tous les mois et ignore ceux qui restent. Aucune des deux ne peut donc se substituer à l’autre : la première décrit une installation, la seconde un passage, et confondre les deux revient à lire un volume là où il n’y a qu’un flux, ou l’inverse.",
-          en: 'A corridor documented through stocks updates every two years and ignores round trips; a route monitored on the ground updates monthly and ignores those who stay. Neither can therefore stand in for the other: the first describes settlement, the second passage, and conflating them means reading a volume where there is only a flow, or the reverse.'
+          fr: "Un stock décrit une population résidente à une date ; un suivi de flux documente les passages pendant une période. Les deux grandeurs se complètent mais ne s’additionnent pas.",
+          en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
         }}
       />
 
@@ -7445,52 +7427,6 @@ const TabCorridors = ({ text, lang, children }) => {
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
       ]} />
 </EditorialDepth>
-
-      <MovementOpener
-        n="01"
-        sur="02"
-        kicker={L('Ce qui est documenté', 'What is documented')}
-        thesis={L(
-          "La sélection présentée ici documente cinq liens entre pays africains. Elle ne constitue pas un inventaire mondial des corridors.",
-          'This selection documents five links between African countries. It is not a global inventory of corridors.'
-        )}
-      />
-
-      <Reveal className="bg-white border border-slate-200 overflow-hidden">
-        <div className="px-6 md:px-8 pt-6 pb-4">
-          <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug mb-2">
-            {L('Cinq corridors, des espaces de résidence et de circulation',
-               'Five corridors, spaces of residence and circulation')}
-          </h2>
-          <Prose className="text-[13px] leading-relaxed max-w-3xl" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
-            "Chaque barre est un stock bilatéral : le nombre de personnes nées dans le premier pays et résidant dans le second. Le corridor Burkina Faso — Côte d’Ivoire illustre l’importance de ces espaces de mobilité. Un stock bilatéral ne se compare pas directement à un nombre de passages sur une route.",
-            'Each bar is a bilateral stock: how many people born in the first country reside in the second. The Burkina Faso–Côte d’Ivoire corridor illustrates the importance of these mobility spaces. A bilateral stock cannot be compared directly with recorded crossings along a route.'
-          )}</Prose>
-        </div>
-
-        <div className="px-6 md:px-8 pb-6">
-          <CompareBars lang={lang} format={v=>formatNumber(v,lang)}
-            rows={rangs.map(c=>({name:tr(c.note,lang),value:c.poids,color:'var(--accent)'}))}/>
-        </div>
-
-
-        <div className="px-6 md:px-8 py-4 border-t border-slate-100" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-          <Prose className="text-[12px] leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L(
-            "Cinq corridors seulement sont représentés ici, quand le continent en compte des dizaines. La sélection retient les seuls corridors pour lesquels un chiffre bilatéral publié a pu être retrouvé et vérifié. Les autres ne sont pas couverts par cette sélection. La matrice origine–destination et les sources nationales permettent d’approfondir le tableau.",
-            'Only five corridors are shown here, where the continent has dozens. The selection keeps only those corridors for which a published bilateral figure could be found and verified. The remaining corridors are outside this selection. The origin–destination matrix and national sources allow further investigation.'
-          )}</Prose>
-        </div>
-      </Reveal>
-
-      <MovementOpener
-        n="02"
-        sur="02"
-        kicker={L("Les sources", "Sources")}
-        thesis={L(
-          "Que sait-on des trajets entre pays africains ?",
-          "What do we know about journeys between African countries?"
-        )}
-      />
 
       <AfricanCounterpoint
         lang={lang}
@@ -7523,20 +7459,21 @@ const TabCorridors = ({ text, lang, children }) => {
             url: 'https://worldmigrationreport.iom.int/' },
           { label: L('OIM — Global Overview of Migration Routes, janvier-avril 2026',
                      'IOM — Global Overview of Migration Routes, January-April 2026'),
-            url: 'https://dtm.iom.int/' },
+            url: 'https://dtm.iom.int/global-overview-of-migration-routes-portal' },
           { label: L('MIDEQ — Corridor Burkina Faso – Côte d’Ivoire, programme de recherche',
                      'MIDEQ — Burkina Faso – Côte d’Ivoire corridor, research programme'),
             url: 'https://www.mideq.org/en/migration-corridors/burkina-faso-cote-divoire/' },
         ]}
         note={L(
-            "Chaque corridor a son année de référence. Les valeurs de 2023 et de 2024 ne forment pas un relevé simultané. Un stock bilatéral ne permet de reconstituer ni les étapes du voyage ni le nombre de retours.",
-            "Each corridor has a reference year. The 2023 and 2024 figures are not simultaneous. A bilateral stock cannot recover journey stages or the number of returns."
+            "La carte des stocks utilise uniquement les millésimes de l’édition UN DESA 2024. Les études de cas conservent chacune leur période et unité. Un stock bilatéral ne reconstitue ni les étapes du voyage ni les retours.",
+            "The stock map uses only the UN DESA 2024 edition’s reference years. Case studies retain their own periods and units. Bilateral stocks cannot recover journey stages or returns."
         )}
       />
 
       {/* Ce que valent 64 % : la meme mesure, pour toutes les regions. La
           publication d'UN DESA la donne region par region ; on la pose sans
           trier, et l'ordre place l'Europe devant l'Afrique. */}
+      <EditorialDepth title={L('Mettre les stocks africains en perspective mondiale','African stocks in global perspective')}>
       <Reveal delay={40} className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
           {L("Rester dans sa région : l’Afrique parmi les autres",
@@ -7593,7 +7530,7 @@ const TabCorridors = ({ text, lang, children }) => {
         <Sources lang={lang} items={[{ label: tr(SOURCE_MONDE.label, lang), url: SOURCE_MONDE.url }]}
                  note={L("Le seuil de 7 millions est celui que la publication indique pour l’ensemble des corridors qu’elle ne détaille pas ; elle ne donne pas la valeur du corridor Afrique subsaharienne – Europe.",
                          "The 7-million threshold is the one the publication gives for all corridors it does not itemise; it does not report a value for the Sub-Saharan Africa – Europe corridor.")} />
-      </Reveal>
+      </Reveal></EditorialDepth>
 
     </div>
   );

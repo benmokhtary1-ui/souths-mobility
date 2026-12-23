@@ -3,10 +3,11 @@ import {ArrowDown} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import Sources from './Sources.jsx';
 import {scopeCountries} from './data/atlasScope.js';
-import {labourSeries, labourURL, ugandaBorders, ugandaURL, voicesURL} from './data/africanEvidence.js';
+import {labourSeries, labourURL, voicesURL} from './data/africanEvidence.js';
 import {UNHCR_SOURCE} from './unhcrData.js';
 import {visa2026, visaSource} from './data/visa2026.js';
 import {treatyLists} from './data/treatyLists.js';
+import {BILATERAL_META} from './data/bilateralCorridors.js';
 
 const countries=scopeCountries('all');
 const sum=rows=>rows.reduce((a,b)=>a+b,0);
@@ -14,7 +15,7 @@ const fmt=(n,lang,digits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits:d
 const source=(label,url)=>({label,url});
 const percent=(n,lang)=>fmt(n,lang)+(lang==='fr'?' %':'%');
 const countRefugees=countries.map(c=>c.refugees_hosted).filter(Number.isFinite);
-const posts=ugandaBorders.find(r=>r.post==='Total');
+
 const visaRows=Object.values(visa2026);
 const pairs=sum(visaRows.map(r=>r.free+r.arrival+r.before));
 const visaFree=sum(visaRows.map(r=>r.free));
@@ -71,9 +72,9 @@ export function MobilityStory({lang,view}){
     corridors:{
       title:L('Circuler au-delà du changement de résidence','Moving beyond changes of residence'),
       lead:L('Les marchés, les réseaux sociaux et les circulations quotidiennes structurent des espaces qui dépassent les frontières nationales. Un tableau de stocks ne peut restituer à lui seul cette géographie vécue.','Markets, social networks and everyday circulation shape spaces spanning national borders. A table of stocks alone cannot capture this lived geography.'),
-      proofs:[{value:million((posts.arrivals+posts.departures)/1000,2),label:L('Passages enregistrés en Ouganda en 2024','Crossings recorded in Uganda in 2024'),detail:L('Entrées + sorties · milliers arrondis','Arrivals + departures · rounded thousands')}],
-      limit:L('Un passage ne correspond pas nécessairement à une personne distincte ni à un changement de résidence.','A crossing does not necessarily represent a unique person or a change of residence.'),
-      refs:[source('UBOS · Statistical Abstract 2025 · Table 6.3',ugandaURL+'#page=100')]
+      proofs:[{value:fmt(BILATERAL_META.coverage[2024].positive,lang,0),label:L('Liaisons bilatérales avec un stock estimé positif','Bilateral links with a positive estimated stock'),detail:L('UN DESA · matrice 2024 · 54 pays','UN DESA · 2024 matrix · 54 countries')}],
+      limit:L('Sur les '+fmt(BILATERAL_META.pairs,lang,0)+' couples orientés possibles, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' sont renseignés. Les autres ne sont pas assimilés à zéro.','Of '+fmt(BILATERAL_META.pairs,lang,0)+' possible directed pairs, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' are reported. Missing pairs are not treated as zero.'),
+      refs:[source('UN DESA · International Migrant Stock 2024 · Table 1',BILATERAL_META.url)]
     },
     climat:{
       title:L('Pouvoir partir, pouvoir rester','Being able to leave, being able to stay'),
