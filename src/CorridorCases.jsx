@@ -18,13 +18,15 @@ export function CorridorCases({lang}){
     <nav className="chart-select case-controls" aria-label={L('Études de cas','Case studies')}>
       {corridorCases.map(c=><button type="button" key={c.id} className="couche-btn" aria-pressed={current===c.id} onClick={()=>setCurrent(c.id)}>{tr(c.tag,lang)}</button>)}
     </nav>
-    <article className="case-panel" aria-labelledby={id+'-case'}>
+    <article className="case-panel" aria-labelledby={id+'-case'} data-case={current}>
       <figure className="case-locator"><svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={L('Pays concernés par le cas sélectionné','Countries covered by the selected case')}>
         <title>{tr(story.title,lang)}</title>
-        {Object.entries(africaCountryPaths).map(([key,path])=><path key={key} d={path} className={story.countries.includes(key)?'case-on':'case-off'} />)}
+        <defs><linearGradient id={id+'-case-highlight'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d4a05a"/><stop offset="1" stopColor="#9b652d"/></linearGradient></defs>
+        {Object.entries(africaCountryPaths).map(([key,path])=><path key={key} d={path} className={story.countries.includes(key)?'case-on':'case-off'} style={story.countries.includes(key)?{'--case-highlight':`url(#${id}-case-highlight)`}:undefined} />)}
         {AFRICA_PETITS_ETATS.filter(([key])=>story.countries.includes(key)).map(([key,x,y])=><circle key={key} cx={x} cy={y} r="10" className="case-on"/>)}
       </svg><figcaption>{L('Pays concernés · repère géographique, pas un tracé de route','Countries covered · geographical context, not a route trace')}</figcaption></figure>
-      <div className="case-copy">
+      <div key={current} className="case-copy">
+        <span className="case-index">{L('Étude de cas','Case study')} {corridorCases.findIndex(c=>c.id===current)+1} / {corridorCases.length}</span>
         <h3 id={id+'-case'}>{tr(story.title,lang)}</h3>
         <div className="case-metric"><strong>{tr(story.value,lang)}</strong><span>{tr(story.unit,lang)}</span><small>{tr(story.date,lang)}</small></div>
         <p>{tr(story.body,lang)}</p>

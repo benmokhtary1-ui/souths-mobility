@@ -66,3 +66,35 @@
  #contenu .regional-corridor-matrix table {table-layout:fixed}
  #contenu .regional-corridor-matrix th:first-child {width:22%}
 }
+
+/* Cinematic atlas: layered green light and warm bronze focal points.
+   Line width, country outlines, positions and values remain data-driven. */
+@media screen {
+  html body #contenu .bilateral-map {
+    background:radial-gradient(ellipse at 50% 24%,#2c654c 0%,#143d35 42%,#0b222b 77%,#0b161d 100%);
+    border:1px solid #69967a55;box-shadow:inset 0 1px 0 #b4e7c12b,0 14px 32px #0b231b18;
+  }
+  #contenu .bilateral-map svg {background:
+    linear-gradient(0deg,#102c2733,transparent 48%),
+    repeating-linear-gradient(0deg,transparent 0 37px,#d3f5dd09 38px 39px),
+    repeating-linear-gradient(90deg,transparent 0 37px,#d3f5dd09 38px 39px)}
+  #contenu .bilateral-land {filter:drop-shadow(0 4px 5px #061e1ab0)}
+  #contenu .bilateral-land path {fill:var(--bilateral-fill,#22463e);stroke:#729687;stroke-width:.85}
+  #contenu .bilateral-land path[data-highlight=origin] {fill:#39826a;stroke:#a6f2cd;stroke-width:1.5}
+  #contenu .bilateral-land path[data-highlight=destination] {fill:#9d7445;stroke:#ffcc86;stroke-width:1.5}
+  #contenu .bilateral-link[data-active=true] .bilateral-trace {filter:drop-shadow(0 0 3px #ffc175a0);stroke:#ffcc86}
+  #contenu .bilateral-map figcaption {border-top:1px solid #b4e7c127;background:#0b202ac7;padding:.7rem .85rem!important}
+  #contenu .bilateral-endpoints {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:end}
+  #contenu .bilateral-endpoints>span:not(.pair-arrow) {display:grid;gap:.25rem;border-inline-start:2px solid var(--accent);padding-inline-start:.45rem;min-width:0}
+  #contenu .bilateral-endpoints .pair-residence {border-inline-start-color:var(--journey-bronze,#b2773c)!important}
+  #contenu .bilateral-endpoints small {font-size:var(--reference-size)!important;color:var(--ink-mute);font-weight:500;line-height:1.3}
+  #contenu .bilateral-endpoints b {font-size:clamp(.94rem,1.5vw,1.15rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+  #contenu .pair-arrow {color:var(--journey-bronze-ink,#765025);font-size:1.3rem;line-height:1.1;align-self:end}
+  #contenu .bilateral-year-marker {stroke:var(--journey-bronze,#b2773c);stroke-width:1;stroke-dasharray:3 3}
+  #contenu .bilateral-trend svg {background:linear-gradient(180deg,var(--paper-sunk),transparent);border-radius:.4rem}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #contenu .bilateral-land path,#contenu .bilateral-link {transition:fill .32s ease,stroke .32s ease,opacity .25s ease}
+  #contenu .bilateral-link[data-active=true] .bilateral-trace {animation:bilateral-focus .38s ease-out both}
+  @keyframes bilateral-focus {from{opacity:.32}to{opacity:1}}
+}

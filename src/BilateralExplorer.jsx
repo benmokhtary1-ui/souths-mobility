@@ -98,6 +98,8 @@ export default function BilateralExplorer({lang='fr'}) {
   const px=i=>52+(time[i].y-BILATERAL_YEARS[0])*270/(BILATERAL_YEARS.at(-1)-BILATERAL_YEARS[0]);
   const py=v=>118-v*90/maxTime;
   const chartSegments=time.map((p,i)=>i>0&&valid(p.v)&&valid(time[i-1].v)?`M${px(i-1)},${py(time[i-1].v)}L${px(i)},${py(p.v)}`:null);
+  const chartAreas=time.map((p,i)=>i>0&&valid(p.v)&&valid(time[i-1].v)?`M${px(i-1)},118 L${px(i-1)},${py(time[i-1].v)} L${px(i)},${py(p.v)} L${px(i)},118 Z`:null);
+  const yearIndex=time.findIndex(t=>t.y===year);
   return <section className="bilateral-explorer" aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
       <span className="surtitre">{L('Atlas des liens bilatéraux','Atlas of bilateral links')}</span>
@@ -114,10 +116,11 @@ export default function BilateralExplorer({lang='fr'}) {
       <figure className="bilateral-map">
         <svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={L('Carte des stocks bilatéraux sélectionnés. Les liens peuvent être sélectionnés dans la liste.','Map of selected bilateral stocks. Links can be selected in the list.')}>
           <defs>
+            <linearGradient id={uid+'-terrain'} x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stopColor="#315c50"/><stop offset=".56" stopColor="#1b443c"/><stop offset="1" stopColor="#12332f"/></linearGradient>
             <marker id={uid+'-arrow'} markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L16 8 L0 16 Z" fill="#76c0a5"/></marker>
             <marker id={uid+'-active'} markerWidth="22" markerHeight="22" refX="19" refY="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L22 11 L0 22 Z" fill="#ffcc86"/></marker>
           </defs>
-          <g className="bilateral-land">{Object.entries(africaCountryPaths).map(([id,path])=><path key={id} d={path} data-highlight={selected&&String(selected[0])===id?"origin":selected&&String(selected[1])===id?"destination":undefined}/>)}</g>
+          <g className="bilateral-land" style={{'--bilateral-fill':`url(#${uid}-terrain)`}}>{Object.entries(africaCountryPaths).map(([id,path])=><path key={id} d={path} data-highlight={selected&&String(selected[0])===id?"origin":selected&&String(selected[1])===id?"destination":undefined}/>)}</g>
           {drawn.filter(r=>r!==selected).concat(drawn.includes(selected)?[selected]:[]).map(r=>{
             const active=r===selected;
             return <g key={pairKey(r)} className="bilateral-link" data-active={active} onClick={()=>setSelection(pairKey(r))}>
@@ -134,7 +137,11 @@ export default function BilateralExplorer({lang='fr'}) {
         {selected ? <>
           <div className="bilateral-feature" aria-live="polite">
             <span className="surtitre">{year} · {L('Stock bilatéral estimé','Estimated bilateral stock')}</span>
-            <h3>{label(selected)}</h3>
+            <h3 className="bilateral-endpoints" aria-label={label(selected)}>
+              <span className="pair-origin"><small>{L('Origine','Origin')}</small><b>{name(selected[0])}</b></span>
+              <span className="pair-arrow" aria-hidden="true">→</span>
+              <span className="pair-residence"><small>{L('Résidence','Residence')}</small><b>{name(selected[1])}</b></span>
+            </h3>
             <strong>{fmt(selected[at])}</strong>
             <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Personnes originaires du premier pays et résidentes dans le second, selon UN DESA.','People originating in the first country and living in the second, according to UN DESA.')}</p>
             <PermanentLink key={pairKey(selected)+year+lang} lang={lang} path={corridorPath(lang,pairKey(selected),year)} label={L('Lien de cette liaison','Link to this pair')}/>
@@ -142,7 +149,10 @@ export default function BilateralExplorer({lang='fr'}) {
           {time.some(t=>valid(t.v))?<figure className="bilateral-trend">
             <figcaption>{L('Évolution du stock, millésimes estimés','Change in stock, estimate years')}</figcaption>
             <svg viewBox="0 0 350 152" role="img" aria-label={L('Courbe historique. Les valeurs exactes figurent dans le tableau.','Historical line chart. Exact values are in the table.')}>
+              <defs><linearGradient id={uid+'-trend-area'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity=".3"/><stop offset="1" stopColor="var(--accent)" stopOpacity=".025"/></linearGradient></defs>
               {[0,.5,1].map(f=><g key={f}><line x1="52" x2="322" y1={py(maxTime*f)} y2={py(maxTime*f)} className="bilateral-gridline"/><text x="47" y={py(maxTime*f)+3} textAnchor="end">{new Intl.NumberFormat(lang,{notation:'compact', maximumFractionDigits:1}).format(maxTime*f)}</text></g>)}
+              {chartAreas.map((d,i)=>d&&<path key={i+'-area'} d={d} fill={`url(#${uid}-trend-area)`}/>)}
+              {yearIndex>=0&&<line x1={px(yearIndex)} x2={px(yearIndex)} y1="23" y2="118" className="bilateral-year-marker"/>}
               {chartSegments.map((d,i)=>d&&<path key={i} d={d} className="bilateral-sparkline" fill="none"/>)}
               {time.map((t,i)=>valid(t.v)&&<circle cx={px(i)} cy={py(t.v)} r={t.y===year?5:3} key={t.y} className={t.y===year?'bilateral-point-active':'bilateral-point'}/>)}
               {time.map((t,i)=>(i===0||i===time.length-1||i===Math.floor(time.length/2))&&<text key={t.y} x={px(i)} y="139" textAnchor="middle">{t.y}</text>)}
