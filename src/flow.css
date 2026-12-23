@@ -368,3 +368,18 @@
   html body main#contenu[data-section] .case-controls {justify-content:safe center!important}
   html body main#contenu[data-section] .corridor-map-modes {flex-wrap:wrap!important}
 }
+
+/* The sources page has several chapters much taller than the historic
+   620px intrinsic estimate. In production a jump to Downloads initially
+   landed 835px early as those chapters expanded. Give this long data page
+   its true layout from first paint; its in-page links now land once. */
+@media screen {
+  html body main#contenu[data-section=sources] .chapitre {
+    content-visibility:visible;contain-intrinsic-size:none;
+  }
+  html body main#contenu[data-section=about] .gloss-toggle {
+    width:fit-content!important;max-width:100%;margin-inline:auto!important;
+    justify-self:center;min-height:44px;
+  }
+  html body main#contenu[data-section=about] .glossaire-sommaire {justify-content:center}
+}
