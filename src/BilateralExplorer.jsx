@@ -8,7 +8,7 @@ import {selectCorridors,reversePair,pairKey,validStock as valid,allowedEndpoint,
 import { faireL, tr } from './i18n/tr';
 import Sources from './Sources';
 import {regionLabels} from './data/atlasScope.js';
-import {regionalCorridors} from './data/corridorViews.js';
+import {regionalCorridors,destinationShare2024} from './data/corridorViews.js';
 export {rankedCorridors,corridorCsvRows} from './data/corridorViews.js';
 import './bilateral-explorer.css';
 
@@ -134,6 +134,7 @@ export default function BilateralExplorer({lang='fr'}) {
   const chartSegments=time.map((p,i)=>i>0&&valid(p.v)&&valid(time[i-1].v)?`M${px(i-1)},${py(time[i-1].v)}L${px(i)},${py(p.v)}`:null);
   const chartAreas=time.map((p,i)=>i>0&&valid(p.v)&&valid(time[i-1].v)?`M${px(i-1)},118 L${px(i-1)},${py(time[i-1].v)} L${px(i)},${py(p.v)} L${px(i)},118 Z`:null);
   const yearIndex=time.findIndex(t=>t.y===year);
+  const share=selected&&year===2024?destinationShare2024(selected[1],selected[at]):null;
   return <section className="bilateral-explorer" aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
       <h2>{L('Stocks bilatéraux de migrants intra-africains','Bilateral stocks of intra-African migrants')}</h2>
@@ -186,6 +187,7 @@ export default function BilateralExplorer({lang='fr'}) {
             </h3>
             <strong>{fmt(selected[at])}</strong>
             <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Personnes originaires du premier pays et résidentes dans le second, selon UN DESA.','People originating in the first country and living in the second, according to UN DESA.')}</p>
+            {share?.share!=null && <p>{share.share.toLocaleString(lang,{maximumFractionDigits:2})} % {L('du stock de migrants internationaux du pays de résidence, toutes origines confondues','of the destination’s international migrant stock, all origins')} ({fmt(share.denominator)} · 2024).{String(selected[1])==='504'&&' '+L('Même périmètre bilatéral : codes 504 et 732 regroupés.','Same bilateral perimeter: codes 504 and 732 combined.')}</p>}
             {reverse&&<button type="button" className="bilateral-reverse" onClick={reverseDirection} aria-label={L('Voir le sens inverse : ','View the reverse direction: ')+label(reverse)+' · '+(valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable'))}>
               <span><small>{L('Sens inverse · même année','Reverse direction · same year')}</small><b>{label(reverse)}</b></span>
               <bdi>{valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable')}</bdi>

@@ -1,8 +1,9 @@
+import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from '../data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
 import {readingFor,countryReading} from '../data/interpretations.js';
 import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
-import {comparison,pairs} from '../data/comparisons.js';
+import {comparison,pairs,comparisonSources} from '../data/comparisons.js';
 import {regionLabels} from '../data/atlasScope.js';
 import {ghanaURL,ghanaSeries,censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
 import {voices, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
@@ -53,7 +54,7 @@ export function buildReport(input,language) {
   const country=l('Pays','Country');
   const name=c=>t(c.name);
   const title=l('Mobilités africaines','African mobility');
-  const doc={brief:['home','method','about','gcr'].includes(input.id),compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
+  const doc={brief:['home','method','about','gcr','country'].includes(input.id),compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
@@ -132,7 +133,9 @@ export function buildReport(input,language) {
     doc.sources.push([l('Consulter la fiche de la communauté','Open the community profile')+' · '+code,href]);
   } else if(id==='atlas'){
     const {layer}=input;
-    const [key,label,unit,year,src]=({
+    const pairInfo=PAIRED_LAYERS[layer];
+    const comp=pairInfo&&PAIRED_LAYERS[pairInfo.comp];
+    const [key,label,unit,year,src]=pairInfo?[pairInfo.key,pairInfo.label[lang],pairInfo.unit||l('Personnes','People'),pairInfo.year,'paired']:({
       opinion:['support',l('Soutien à la libre circulation régionale','Support for regional free movement'),'%', '2024–2025','survey'],
       frontieres:['difficult',l('Difficulté perçue aux frontières','Perceived difficulty crossing borders'),'%', '2024–2025','survey'],
       aspirations:['lot',l('Émigration très envisagée','Gave emigration a lot of thought'),'%', '2024–2025','survey'],
@@ -168,17 +171,22 @@ export function buildReport(input,language) {
       treaties:l('Pour chacun des six textes suivis, le calcul retient les dépôts consignés dans la liste officielle de l’Union africaine.','The calculation counts deposits recorded on the African Union status lists for six instruments.'),
       census:l('Situation des recensements nationaux pour le cycle 2020, selon les informations rassemblées par la plateforme.','Status of national censuses for the 2020 round as compiled by the platform.')
     };
-    doc.lead=explanations[key];
+    doc.lead=pairInfo?pairInfo.plain[lang]:explanations[key];
     doc.mapNote=key==='census'?l('Le cycle 2020 couvre les années 2015 à 2024. Les dates prévues et les opérations réalisées sont distinguées.','The 2020 round covers 2015 to 2024. Scheduled and completed operations are distinguished.'):l('Les seuils sont calculés sur les valeurs disponibles pour les 54 pays. Chaque classe regroupe les valeurs supérieures à la borne basse et inférieures ou égales à la borne haute. Les classes vides sont omises.','Thresholds use available values across the 54 countries. Intervals exclude the lower bound and include the upper bound. Empty intervals are omitted.');
     doc.mapNote+=' '+l('Les points indiquent les petits territoires. Un tiret dans le tableau indique une valeur indisponible.','Dots mark small territories. A dash in the table denotes missing data.');
-    if(src==='survey'||key==='remittances'||key==='refugees_hosted')doc.mapNote=l('Valeurs disponibles','Available values')+' · '+selected.filter(c=>valid(c[key])).length+' / '+selected.length+'. '+l('Les seuils utilisent les observations disponibles sur le continent. Un tiret signifie que le pays est absent de la série ou de la période.','Thresholds use available observations across Africa. A dash marks a country outside the series or reference period.');
+    if(pairInfo||src==='survey'||key==='remittances'||key==='refugees_hosted')doc.mapNote=l('Valeurs disponibles','Available values')+' · '+selected.filter(c=>valid(c[key])).length+' / '+selected.length+'. '+l('Les seuils utilisent les observations disponibles sur le continent. Un tiret signifie que le pays est absent de la série ou de la période.','Thresholds use available observations across Africa. A dash marks a country outside the series or reference period.');
     if(key==='census')table(label,[[country,174],[l('Statut','Status'),180],[l('Date de la série','Series date'),163]],ordered(items).map(c=>[name(c),status(c),census(c)?.r2020||missing]));
-    else {
+    else if(pairInfo){
+      const rows=[...items].sort((a,b)=>(pairedValue(b,key)??-1)-(pairedValue(a,key)??-1));
+      table(l('Comparaison par pays','Country comparison'),[[country,167],[pairInfo.label[lang],175],[comp.label[lang],175]],rows.map(c=>[name(c),num(pairedValue(c,key),3),num(pairedValue(c,comp.key),3)]));
+      doc.mapNote+=' '+l('Les deux colonnes ont des unités différentes ; chaque observation manquante reste vide de valeur.','The two columns use distinct units; each missing observation remains unreported.');
+      doc.sources.push(...[...new Map([...pairInfo.source,...comp.source].map(m=>[m.url,m])).values()].map(m=>[m.label,m.url]));
+    } else {
       const sorted=selected.map(c=>[name(c),key==='treaties'?deposits(c):c[key]])
         .sort((a,b)=>(valid(b[1])?Number(b[1]):-1)-(valid(a[1])?Number(a[1]):-1));
       chart(country,sorted,unit,l('Comparaison par pays','Country comparison'),key==='avoi'?100:key==='treaties'?6:null);
     }
-    cite(src);
+    if(!pairInfo)cite(src);
   } else if(id==='forced'||id==='climate'){
     const forced=id==='forced';
     const rows=forced || !input.filter || input.filter==='tous' ? all : all.filter(c=>items.some(p=>p.id===c.id));
@@ -207,7 +215,8 @@ export function buildReport(input,language) {
     cards(l('Périmètre de la connaissance','Scope of the evidence'),[{title:l('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data'),body:t(corridorCaveat),refs:corridorReferences}]);
     cards(l('Couverture de la matrice','Matrix coverage'),[{title:num(coverage.total)+'   /   '+l('personnes résidentes estimées','estimated resident people'),
       body:l('54 pays, '+coverage.observed+' couples renseignés parmi '+BILATERAL_META.pairs+' possibles, dont '+coverage.positive+' positifs et '+coverage.zero+' zéros. Les '+coverage.missing+' couples sans valeur ne sont pas assimilés à zéro. Le code 732 est regroupé au code 504 selon la convention cartographique du Hub. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté.','54 countries, '+coverage.observed+' reported pairs among '+BILATERAL_META.pairs+' possible, including '+coverage.positive+' positive stocks and '+coverage.zero+' zeros. The '+coverage.missing+' pairs without values are not treated as zero. Code 732 is grouped with 504 under the Hub’s mapping convention. Origin generally refers to birthplace, sometimes citizenship.')}]);
-    table(l('Principaux liens orientés en 2024 · personnes','Leading directed links in 2024 · people'),[[l('Origine > résidence','Origin > residence'),232],['2015',95],['2020',95],['2024',95]],items.map(c=>[t(c.note),num(c.series?.[2015]),num(c.series?.[2020]),num(c.poids)]));
+    table(l('Principaux liens orientés en 2024 · personnes','Leading directed links in 2024 · people'),[[l('Origine > résidence','Origin > residence'),198],['2015',77],['2020',77],['2024',80],[l('% stock résidence¹','% destination stock¹'),85]],items.map(c=>[t(c.note),num(c.series?.[2015]),num(c.series?.[2020]),num(c.poids),num(c.destinationShare,2)]));
+    doc.blocks.at(-1).title+=' · '+l('¹ Toutes origines, même périmètre','¹ All origins, same perimeter');
     doc.sources.push(['UN DESA · International Migrant Stock · Destination and origin · Table 1',SOURCE_MONDE.url],['IOM DTM · Global Overview of Migration Routes','https://dtm.iom.int/global-overview-of-migration-routes-portal']);
     cards(l('Sept situations de mobilité documentées','Seven documented mobility situations'),corridorCases.map(c=>({title:t(c.title),body:t(c.value)+' · '+t(c.unit)+' · '+t(c.date)+'\n'+t(c.body),note:l('Limite : ','Limit: ')+t(c.limit)+'   /   '+l('Enjeu pour l’action publique : ','Public policy considerations: ')+t(c.policy),refs:[{label:c.citation,url:c.url}]})));
     for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,v])=>[l(fr,english),num(v,1)]));
@@ -294,7 +303,8 @@ export function buildReport(input,language) {
       'Each point is a country. X increases to the right, Y upwards. Ranks match at +1 and reverse at -1. The Hub requires eight countries and two non-constant series. From nine countries, the range shows results after removing each country in turn. Association does not establish causation.');
     doc.plot={x:label(x),y:label(y),points:valid,hit,note:[result.interpretation,guide].filter(Boolean).join(' ')};
     const producers={support:'survey',easy:'survey',lot:'survey',share:'stock',stock:'stock',women:'stock',visa:'visa',cash:'cash',refuge:'hcr'};
-    for(const key of new Set([producers[x],producers[y]]))cite(key);
+    for(const key of new Set([producers[x],producers[y]].filter(Boolean)))cite(key);
+    for(const m of [x,y].map(k=>comparisonSources[k]).filter(Boolean).flat())if(!doc.sources.some(([,url])=>url===m.url))doc.sources.push([m.label,m.url]);
     doc.sources.push([l('Rouvrir cette comparaison dans le Hub','Reopen this comparison in the Hub'),doc.url]);
     table(l('Valeurs par pays','Country values'),[[country,169],['X',91],['Y',91],[l('Corrélation sans ce pays','Correlation without this country'),166]],
       [...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=>[
@@ -328,11 +338,12 @@ export function buildReport(input,language) {
     doc.lead=countryReading(c,lang);
     doc.metrics=[[num(c.stock),l('Migrants en 2024','Migrants in 2024')],[num(c.evolution)+' %',l('Part de la population','Population share')],[num(c.avoi)+' / 100','AVOI 2026']];
     table(l('Population et mobilité','Population and mobility'),[[l('Indicateur','Indicator'),256],[l('Année','Year'),65],[l('Valeur','Value'),95],['Source',101]],[
-      [l('Femmes parmi les migrants (%)','Women among migrants (%)'),2024,num(c.female),'UN DESA'],
-      [l('Réfugiés accueillis','Refugees hosted'),2024,num(c.refugees_hosted),'UNHCR'],
-      [l('Déplacement interne · conflits','Internal displacement · conflict'),2025,num(c.idp_conflict),'IDMC'],
-      [l('Déplacement interne · catastrophes','Internal displacement · disasters'),2025,num(c.idp_disaster),'IDMC'],
+      [l('Femmes migrantes : % / personnes','Migrant women: % / people'),2024,num(c.female)+' % / '+num(c.female_count),'UN DESA'],
+      [l('Réfugiés accueillis','Refugees hosted'),2024,num(c.refugees_hosted)+' / '+num(c.refugees_per100k),'UNHCR'],
+      [l('Déplacement interne · conflits','Internal displacement · conflict'),2025,num(c.idp_conflict)+' / '+num(c.idp_conflict_per100k),'IDMC'],
+      [l('Déplacement interne · catastrophes','Internal displacement · disasters'),2025,num(c.idp_disaster)+' / '+num(c.idp_disaster_per100k),'IDMC'],
       [l('Transferts reçus (% du PIB)','Remittances (% GDP)'),c.remittances_year||missing,num(c.remittances),'World Bank'],
+      [l('Transferts reçus (millions USD courants)','Remittances (million current USD)'),c.remittances_usd_year||missing,num(c.remittances_usd==null?null:c.remittances_usd/1e6,3),'World Bank'],
       [l('Instruments fondamentaux ratifiés','Fundamental instruments ratified'),2025,c.normlex.fundamental+' / 11','ILO']
     ]);
     chart(l('Année','Year'),c.history.map(h=>[String(h.year),h.value]),l('Personnes','People'),l('Migrants internationaux résidents','Resident international migrants'));
@@ -344,7 +355,6 @@ export function buildReport(input,language) {
       const info=treatyLists[k],v=info.records[c.iso2];
       return {title:label,body:(v==='signed'?l('Signature seule','Signature only'):v||l('Aucun acte indiqué','No action listed'))+'   /   '+l('Liste du ','List dated ')+info.asOf,url:info.url};
     }));
-    doc.blocks.at(-1).newPage=true;
     cards(l('Comment lire ces dates','Reading these dates'),[{
       title:l('Sources du dépositaire','Depositary records'),
       body:l('Chaque titre ouvre la liste officielle de l’Union africaine. La première date correspond au dépôt et la seconde à la liste consultée. Les actes postérieurs peuvent manquer.','Each heading opens the African Union status list. The first date identifies the deposit and the second dates the list. Later actions may be missing.'),url:registry
@@ -358,6 +368,8 @@ export function buildReport(input,language) {
       cite('survey');
     }
     cite('stock','hcr','idp','cash','ilo','visa');
+    doc.sources.push([USD_SOURCE.label,USD_SOURCE.url],[POP_SOURCE.label,POP_SOURCE.url]);
+    doc.lead+=' '+l('Protection : personnes / taux pour 100 000 habitants (population à mi-année : UN DESA 2024, WDI 2025).','Protection: people / rate per 100,000 residents (mid-year population: UN DESA 2024, WDI 2025).');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
   return doc;

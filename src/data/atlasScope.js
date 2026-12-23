@@ -23,15 +23,16 @@ export function regionSummary(countries,continental){
     return series.length && series.every(Number.isFinite)?series.reduce((a,b)=>a+b,0):null;
   };
   const stock=total(c=>c.stock);
-  const women=total(c=>number(c.female)*number(c.stock));
+  const women=total(c=>c.female_count);
   const shares=countries.map(c=>number(remittanceAt(c,2024))).filter(Number.isFinite);
   const n=shares.length;
+  const dollars=countries.map(c=>c.remittances_usd_2024).filter(Number.isFinite);
   const history=[1990,2024].map(year=>({year,value:total(c=>c.history?.find(d=>d.year===year)?.value)}))
     .filter(d=>d.value!=null);
   return {
-    stock, female:stock>0 && women!=null?Number((women/stock).toFixed(1)):null,
+    stock, female_count:women, female:stock>0 && women!=null?Number((100*women/stock).toFixed(1)):null,
     remittances:n?Number(median(shares).toFixed(2)):null,
-    remittanceCoverage:n,remittances_year:2024,history,countryCount:countries.length,
+    remittanceCoverage:n,remittances_usd:dollars.length?dollars.reduce((a,b)=>a+b,0):null,remittances_usd_year:2024,remittanceUSDCoverage:dollars.length,remittances_year:2024,history,countryCount:countries.length,
     // Shares by origin cannot be weighted by the number of residents.
     retention:continental?INTRA_AFRICAIN_UA.part:null,
     distribution:continental?[
