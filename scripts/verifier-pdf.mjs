@@ -72,6 +72,7 @@ for(const lang of ['fr','en']){
       assert.equal(report.sources.length,17);
       assert.ok(report.sources.some(r=>r[1]===report.url));
       assert.ok(s.includes('/Author (Yassine Ben Mokhtar)'));
+      assert.match(s,/\/Title <FEFF[0-9A-F]+>/,'Unicode PDF metadata');
     }
     assert.equal((s.match(/\/Brand Do/g)||[]).length,pageCount);
     assert.equal((s.match(/\/Subtype \/Form/g)||[]).length,1);
