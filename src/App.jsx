@@ -997,7 +997,7 @@ const ordinal = (n, lang) => {
 // Reste donc ce que le lecteur cherche : où se place ce pays, et de quel côté
 // de la médiane. Le rang s'écrit en toutes lettres, la médiane est nommée là
 // où elle tombe, et les deux bouts portent leur rang plutôt qu'un superlatif.
-const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700', encre = 'text-blue-800' }) => {
+const RangContinental = ({ valeur, serie, libelle, lang }) => {
   const v = nombreOuNull(valeur);
   const valeurs = (serie || []).map(nombreOuNull).filter(x => x !== null).sort((a, b) => b - a);
   if (v === null || valeurs.length < 5) return null;
@@ -1023,10 +1023,10 @@ const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700',
   }, lang);
 
   return (
-    <div className="mt-5 pt-4 border-t border-slate-100 print:mt-3 print:pt-2 print:break-inside-avoid">
+    <div className="rang-figure mt-5 pt-4 border-t border-slate-100 print:mt-3 print:pt-2 print:break-inside-avoid">
       <div className="rang-heading flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
         <span className="surtitre">{libelle} · {tr({ fr: 'rang parmi les pays renseignés', en: 'rank among reporting countries' }, lang)}</span>
-        <span className={`text-sm font-serif font-bold tabular-nums ${encre}`}>
+        <span className="rang-value text-sm font-serif font-bold tabular-nums text-slate-900">
           {ordinal(rang, lang)} <span className="text-slate-400 text-xs font-sans font-semibold">/ {n}</span>
           {' '}<span className="ms-1 text-[11px] font-sans font-semibold text-slate-500">{cote}</span>
         </span>
@@ -1037,7 +1037,7 @@ const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700',
       <div className="rang-rail" role="img" aria-label={lecture}>
         <span className="rang-piste" aria-hidden="true" />
         <span className="rang-mediane" aria-hidden="true" style={{ insetInlineStart: `${posMed}%` }} />
-        <span aria-hidden="true" className={`rang-point ${teinte} print:!bg-slate-900`}
+        <span aria-hidden="true" className="rang-point print:!bg-slate-900"
               style={{ insetInlineStart: `${posRang}%` }} />
       </div>
 
@@ -10633,7 +10633,7 @@ export default function App() {
                     {!display.isRegion && (
                       <RangContinental valeur={display.evolution} serie={seriesContinentales.part}
                                        libelle={tr({ fr: 'Part des migrants dans la population', en: 'Migrants as a share of population' }, lang)}
-                                       lang={lang} teinte="bar-fill" encre="text-slate-900" />
+                                       lang={lang} />
                     )}
                   </div>}
 
@@ -10646,7 +10646,7 @@ export default function App() {
                     {!display.isRegion && (
                       <RangContinental valeur={display.female} serie={seriesContinentales.female}
                                        libelle={tr({ fr: 'Part des femmes dans le stock migratoire', en: 'Women in the migrant stock' }, lang)}
-                                       lang={lang} teinte="bar-fill" encre="text-slate-900" />
+                                       lang={lang} />
                     )}
                   </div>
                 </div>
@@ -10669,7 +10669,7 @@ export default function App() {
                 {!display.isRegion && display.remittances != null && display.remittances_year != null && (
                   <RangContinental valeur={display.remittances} serie={seriesContinentales.remittances(display.remittances_year)}
                                    libelle={tr({ fr: 'Transferts reçus, en part du PIB', en: 'Remittances received as a share of GDP' }, lang)}
-                                   lang={lang} teinte="bar-fill" encre="text-slate-900" />
+                                   lang={lang} />
                 )}
 
                 <p className="fiche-note">{tr({fr:'La série inclut les transferts personnels et la rémunération des salariés. Les circuits informels peuvent être sous-estimés.',en:'The series includes personal transfers and compensation of employees. Informal transfers may be undercounted.'},lang)}</p>

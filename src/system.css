@@ -1041,3 +1041,42 @@
   #contenu .rec-identity-mark.is-large img {width:3.5rem;height:3.5rem;}
   #contenu .rec-identity-mark.is-large:not(.has-logo)>span {font-size:.74rem;padding:.7rem .35rem;}
 }
+
+/* Rang parmi les pays renseignés : un seul repère bronze, la médiane
+   reste distincte. Même traitement pour les trois indicateurs des fiches,
+   sans modifier les séries, les rangs ou le positionnement du repère. */
+@media screen {
+  html body #contenu[data-section] .rang-figure {
+    background:var(--accent-lavis)!important;
+    border:0!important;
+    border-radius:.5rem;
+    margin-block:.7rem!important;
+    padding:.6rem .8rem!important;
+  }
+  html body #contenu[data-section] .rang-figure .rang-heading {
+    gap:.2rem .7rem;
+    margin-block:0 .5rem!important;
+  }
+  html body #contenu[data-section] .rang-figure .rang-value {
+    color:var(--journey-bronze-ink)!important;
+  }
+  html body #contenu[data-section] .rang-figure .rang-rail {height:18px}
+  html body #contenu[data-section] .rang-figure .rang-piste {
+    height:3px;
+    border-radius:2px;
+    background:color-mix(in srgb,var(--accent) 45%,var(--accent-lavis));
+  }
+  html body #contenu[data-section] .rang-figure .rang-mediane {
+    width:2px;background:var(--ink-mute);border-radius:1px;
+  }
+  html body #contenu[data-section] .rang-figure .rang-point {
+    width:13px;height:13px;margin-top:-6.5px;
+    background:var(--journey-bronze)!important;
+    border:1px solid var(--journey-bronze-ink);
+    box-shadow:0 0 0 2px var(--accent-lavis);
+    transform:translateX(-50%);animation:none;
+  }
+  html body #contenu[data-section] .rang-figure .rang-bornes {
+    margin-block:3px 0!important;
+  }
+}
