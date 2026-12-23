@@ -1080,3 +1080,13 @@
     margin-block:3px 0!important;
   }
 }
+
+/* Developments in the mobility openings are prose, not extra cards. */
+@media screen {
+  html body #contenu[data-section] .section-story--analysis {align-items:start}
+  html body #contenu[data-section] .section-story--analysis .story-copy p+p,
+  html body #contenu[data-section] .mobility-remittance-analysis p+p {margin-top:.65rem!important}
+}
+@media screen and (min-width:850px) {
+  html body #contenu[data-section] .section-story--analysis {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+}

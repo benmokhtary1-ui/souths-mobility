@@ -1,4 +1,5 @@
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
+import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from '../data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
@@ -193,6 +194,9 @@ export function buildReport(input,language) {
     const rows=forced || !input.filter || input.filter==='tous' ? all : all.filter(c=>items.some(p=>p.id===c.id));
     header(forced?l('Refuge et asile','Refuge and asylum'):l('Déplacements internes','Internal displacement'),size(rows.length,'pays','countries')+'   /   '+(forced?'HCR · UNHCR   /   2014 – 2024':'IDMC   /   GRID 2026'),
       forced?l('Effectifs par pays d’accueil ; catégories HCR distinctes, qui ne s’additionnent pas. L’apatridie n’implique pas nécessairement un déplacement. Les séries IDMC de fin 2025 ont un autre périmètre. Les effectifs ne renseignent pas les délais d’enregistrement ni l’accès aux services. Le tiret indique une observation manquante.','Counts by host country; distinct UNHCR categories that cannot be added. Statelessness does not necessarily imply displacement. End-2025 IDMC series have a different scope. Counts do not measure registration delays or access to services. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements de l’année ; les deux causes recensées dans un pays ne désignent pas nécessairement les mêmes ménages. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. The counts do not measure movements during the year; recording both causes in a country does not establish that the same households were affected. A dash indicates an unreported source value, not zero.'));
+    const analysis=mobilityAnalysis(forced?'contraintes':'climat',lang);
+    doc.lead+=' '+analysis.brief;
+    doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     if(forced){
       table(l('Protection internationale','International protection'),[[country,126],[l('Réf. 2014','Ref. 2014'),76],[l('Réf. 2024','Ref. 2024'),77],[l('Asile 2024','Asylum 2024'),79],[l('Apatrides 2024','Stateless 2024'),80],[l('PDI HCR 2024','UNHCR IDP 2024'),79]],ordered(all).map(c=>{
         const r=unhcrByCountry[c.iso2];return [name(c),num(r?.[2014]?.refugees),num(r?.[2024]?.refugees),num(r?.[2024]?.asylum),num(r?.[2024]?.stateless),num(r?.[2024]?.idps)];
@@ -206,14 +210,20 @@ export function buildReport(input,language) {
     header(l('Travail et migrations','Labour and migration'),count+'   /   NORMLEX 2025',
       l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne mesure pas l’accès effectif aux droits. La portabilité d’une pension suppose notamment de documenter les cotisations et leur prise en compte dans le pays de retour.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts do not measure access to rights. Assessing pension portability requires evidence on contributions and their recognition in the country of return.'));
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
+    const labourAnalysis=mobilityAnalysis('travail',lang);
+    doc.lead+=' '+labourAnalysis.brief;
+    doc.sources.push(...labourAnalysis.refs.map(r=>[r.label,r.url]));
     // The old and revised editions use distinct estimates of the same year.
     doc.lead+=' '+l('La troisième édition estimait 14,5 millions de migrants internationaux actifs en 2019 ; la quatrième a révisé cet effectif à 12,9 millions. Dans la série révisée, il atteint 13,1 millions en 2022. Comparer les estimations de deux éditions différentes confondrait évolution et révision.','The third edition estimated 14.5 million international migrants in the labour force in 2019; the fourth revised the figure to 12.9 million. In the revised series, it reaches 13.1 million in 2022. Comparing estimates from different editions would mix change over time with revision.');
     doc.sources.push(['AU · Labour Migration Statistics in Africa · 3rd edition','https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf']);
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
-    cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact,refs:remittanceReferences}]);
+    cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact+' '+mobilityAnalysis('remittances',lang).brief,refs:[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}]);
   } else if(id==='corridors'){
     const coverage=BILATERAL_META.coverage[2024];
     header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA 2024',l('Les trente principaux stocks bilatéraux estimés en 2024, sélectionnés dans la matrice origine–destination. Les stocks ne représentent ni les trajets ni les départs annuels.','The thirty largest estimated bilateral stocks in 2024, selected from the origin–destination matrix. Stocks represent neither journeys nor annual departures.'));
+    const analysis=mobilityAnalysis('corridors',lang);
+    doc.lead+=' '+analysis.brief;
+    doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     cards(l('Périmètre de la connaissance','Scope of the evidence'),[{title:l('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data'),body:t(corridorCaveat),refs:corridorReferences}]);
     cards(l('Couverture de la matrice','Matrix coverage'),[{title:num(coverage.total)+'   /   '+l('personnes résidentes estimées','estimated resident people'),
       body:l('54 pays, '+coverage.observed+' couples renseignés parmi '+BILATERAL_META.pairs+' possibles, dont '+coverage.positive+' positifs et '+coverage.zero+' zéros. Les '+coverage.missing+' couples sans valeur ne sont pas assimilés à zéro. Le code 732 est regroupé au code 504 selon la convention cartographique du Hub. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté.','54 countries, '+coverage.observed+' reported pairs among '+BILATERAL_META.pairs+' possible, including '+coverage.positive+' positive stocks and '+coverage.zero+' zeros. The '+coverage.missing+' pairs without values are not treated as zero. Code 732 is grouped with 504 under the Hub’s mapping convention. Origin generally refers to birthplace, sometimes citizenship.')}]);
@@ -387,6 +397,7 @@ export function buildReport(input,language) {
     doc.lead+=' '+l('Protection : personnes / taux pour 100 000 habitants (population à mi-année : UN DESA 2024, WDI 2025).','Protection: people / rate per 100,000 residents (mid-year population: UN DESA 2024, WDI 2025).');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
+  if(['forced','climate','labour','corridors'].includes(id)) doc.sources=[...new Map(doc.sources.map(r=>[r[1],r])).values()];
   return doc;
 }
 

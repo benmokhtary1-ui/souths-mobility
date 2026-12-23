@@ -1,5 +1,6 @@
 import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
+import {mobilityAnalysis} from './data/mobilityAnalysis.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
@@ -6535,10 +6536,11 @@ const TabLabour = ({ text, lang, children }) => {
 
       <BarreSection lang={lang} report={{id:'labour'}} />
       {children}
-      <div className="max-w-4xl mx-auto text-sm leading-relaxed">
+      <div className="mobility-remittance-analysis max-w-4xl mx-auto text-sm leading-relaxed">
         <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
         <p>{remittanceContext(lang).example}</p>
-        <Sources lang={lang} items={remittanceReferences}/>
+        {mobilityAnalysis('remittances',lang).lead.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+        <Sources lang={lang} items={[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}/>
         <div className="flex flex-wrap justify-center gap-3"><AtlasJump lang={lang} layer="argent"/><AtlasJump lang={lang} layer="argent-usd"/></div>
       </div>
 
