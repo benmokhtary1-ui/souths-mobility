@@ -183,8 +183,10 @@ const DEMANDES = [
       && /\.fiche-mvt\s*\{[^}]*padding:/s.test(css)
       && css.includes(':not(.fiche-corps)')],
 
-  ['la jauge de robustesse se compte',
-   () => css.includes('.jauge-cran') && !app.includes('className="block w-[7px] h-[3px]"')],
+  ['le verdict éditorial est distinct de la robustesse des preuves',
+   () => app.includes('VerdictMark') && !app.includes('RobustnessMeter')
+      && app.includes('Robustesse de la preuve : non évaluée séparément.')
+      && app.includes("evidence_confidence: 'not_assessed'")],
 
   // --- LA FICHE PAYS : LA FORME, REPRISE EN ENTIER -----------------------
   ['la fiche ne cache plus rien derrière un onglet',

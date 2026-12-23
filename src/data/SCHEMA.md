@@ -93,6 +93,15 @@ privé — et **le défaut ne se voit qu'à l'exécution, jamais au build**.
 
 ---
 
+## Vérification des affirmations
+
+Le champ historique `confidence_level` de `narrativesData.js` indique un
+groupe de verdicts éditoriaux. Il ne correspond pas à un score de robustesse
+des sources. Dans l’export CSV, `confidence` reste vide pour compatibilité ;
+`verdict_group` porte le groupe et `evidence_confidence` indique
+`not_assessed`. Les verdicts détaillés, les références et les limites restent
+distincts.
+
 ## Règles qui tiennent pour tout le corpus
 
 1. **Aucun chiffre sans source.** Un chiffre dont la provenance n'est pas

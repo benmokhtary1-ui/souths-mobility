@@ -133,7 +133,7 @@
   --bad:          #A32222;   /* 7,2:1 */
   --bad-soft:     #FAE6E4;
 
-  /* Echelle de robustesse (Evidence Check) : ordinale, quatre crans.
+  /* Catégories de verdict éditorial (Evidence Check), non ordinales.
      Mesurees >= 5,8:1 sur papier releve, creuse et courant. */
   --tier-4:       #0E6B45;   /* etaye */
   --tier-3:       #6E5A0E;   /* a nuancer */
@@ -5767,8 +5767,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
   text-align: start;
   background: var(--paper-raised);
   border: 1px solid var(--rule);
-  /* Le cran de robustesse tient le bord d'attaque : c'est la première chose
-     que l'œil rencontre, et elle est codée par la couleur ET par la jauge. */
+  /* Le verdict éditorial combine couleur, texte et pictogramme. */
   border-inline-start: 3px solid var(--teinte-cran, var(--rule-strong));
   border-radius: 10px;
   box-shadow: 0 1px 2px rgba(14, 17, 22, .04);
@@ -5794,19 +5793,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
   line-height: 1.3;
   white-space: nowrap;
 }
-/* La jauge de robustesse : quatre crans, comptables. Elle mesurait 34 × 3 px,
-   soit trois pixels de haut — a cette taille les quatre positions ne se
-   distinguent plus, et l encodage sans couleur que la section explique en tete
-   ne se lisait pas. Le cran plein prend un aplat, le vide un contour : deux
-   etats francs plutot qu un degrade de gris.                                 */
-.jauge-crans { display: inline-flex; align-items: center; gap: 3px; }
-.jauge-cran {
-  display: block; width: 8px; height: 8px;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 1px;
-}
-.jauge-cran[data-plein="non"] { background: transparent; }
-
 .pastille--cran {
   color: var(--teinte-cran);
   background: color-mix(in oklab, var(--teinte-cran) 10%, transparent);

@@ -6,8 +6,8 @@ export const methodConventions = [
     label: { fr: "Périmètre et découpage", en: "Perimeter and breakdown" },
     value: { fr: "54 pays, 5 régions", en: "54 countries, 5 regions" },
     detail: {
-      fr: "Les 54 pays documentés par la plateforme sont regroupés selon les cinq régions de l’Union africaine, qui compte officiellement 55 membres. Le périmètre documentaire et la convention cartographique de la plateforme sont distincts du périmètre institutionnel de l’Union africaine. Le dénominateur de chaque série dépend de sa source. Le Burundi relève de l’Afrique centrale, le Rwanda de l’Est et l’Angola de l’Afrique australe.",
-      en: "The 54 countries covered by the platform are grouped using the five African Union regions. The African Union officially has 55 members. The platform’s data coverage and cartographic convention are distinct from the African Union’s institutional membership. Each series uses its source-specific denominator. Burundi is in Central Africa, Rwanda in Eastern Africa and Angola in Southern Africa."
+      fr: "Les 54 pays documentés par la plateforme sont regroupés selon les cinq régions de l’Union africaine, qui compte officiellement 55 membres. Le périmètre documentaire et la convention cartographique de la plateforme sont distincts du périmètre institutionnel de l’Union africaine. Le dénominateur de chaque série dépend de sa source. Les tracés issus de Natural Earth (1:50 millions) sont projetés en Eckert IV, méridien central 16° E, pour conserver les proportions de superficie. Le Burundi relève de l’Afrique centrale, le Rwanda de l’Est et l’Angola de l’Afrique australe.",
+      en: "The 54 countries covered by the platform are grouped using the five African Union regions. The African Union officially has 55 members. The platform’s data coverage and cartographic convention are distinct from the African Union’s institutional membership. Each series uses its source-specific denominator. The Natural Earth outlines (1:50 million) are projected in Eckert IV, central meridian 16° E, to preserve relative areas. Burundi is in Central Africa, Rwanda in Eastern Africa and Angola in Southern Africa."
     }
   },
   {
