@@ -140,3 +140,129 @@
     scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1rem)!important;
   }
 }
+
+/* One reading column; wide diagrams remain wide. The box is centered, not
+   the running text. Reuse the atlas's pale jade surface for evidence and
+   institutional text rather than leaving unrelated, orphaned white cards. */
+@media screen {
+  #contenu {--reading-column:54rem;--reading-pad:clamp(.85rem,2vw,1.45rem);}
+  html body #contenu[data-section] :is(.reading-conclusion,.section-reading) {
+    width:100%!important;max-width:var(--reading-column)!important;
+    margin-inline:auto!important;justify-self:center;align-self:center;
+    display:block!important;text-align:start!important;
+  }
+  html body #contenu[data-section] :is(.reading-conclusion,.section-reading) :is(h2,p,.provenance) {
+    width:100%;max-width:none!important;margin-inline:0!important;text-align:start!important;
+  }
+  html body #contenu[data-section] .section-reading h2 {margin-block:0 .6rem!important}
+  html body #contenu[data-section] .section-reading p {margin-block:.35rem!important;line-height:1.55}
+  html body #contenu[data-section] .claim-evidence-body {
+    width:100%;max-width:var(--reading-column)!important;margin-inline:auto!important;
+    padding:var(--reading-pad)!important;
+  }
+  html body #contenu[data-section] :is(.claim-evidence-body,.claim-result) > :is(p,.suite-alineas) {
+    width:100%;max-width:none!important;margin-inline:0!important;text-align:start!important;
+  }
+  html body #contenu[data-section] .claim-result > :is(p,.suite-alineas) {
+    max-width:var(--reading-column)!important;margin-inline:auto!important;
+  }
+  html body #contenu[data-section] .claim-result > .suite-alineas p,
+  html body #contenu[data-section] .claim-limits :is(p,.suite-alineas),
+  html body #contenu[data-section] .claim-notes :is(p,ul) {
+    max-width:none!important;margin-inline:0!important;text-align:start!important;
+  }
+  html body #contenu[data-section] .claim-limits {
+    background:var(--accent-lavis)!important;border:1px solid var(--accent-filet)!important;
+    border-radius:var(--hub-radius);padding:var(--reading-pad)!important;
+  }
+  html body #contenu[data-section] .claim-limits .surtitre {color:var(--accent-deep)!important}
+  html body #contenu[data-section] .african-counterpoint {
+    background:var(--hub-map)!important;border:1px solid var(--accent-filet)!important;
+    border-radius:var(--hub-radius)!important;overflow:hidden;
+    padding:var(--reading-pad)!important;box-shadow:none!important;
+  }
+  html body #contenu[data-section] .counterpoint-heading,
+  html body #contenu[data-section] .counterpoint-body {
+    max-width:var(--reading-column);width:100%;margin-inline:auto!important;
+  }
+  html body #contenu[data-section] .counterpoint-heading {
+    display:flex;align-items:center;justify-content:space-between;gap:.85rem;
+    padding:0 0 .7rem;border-bottom:1px solid var(--accent-filet);
+  }
+  html body #contenu[data-section] .counterpoint-title {min-width:0;text-align:start}
+  html body #contenu[data-section] .counterpoint-title h2 {margin:.2rem 0 0!important;padding:0;max-width:none!important;text-align:start}
+  html body #contenu[data-section] .counterpoint-body {display:grid;gap:.7rem;padding-top:.7rem}
+  html body #contenu[data-section] .counterpoint-body > * {margin:0!important;min-width:0;max-width:none!important}
+  html body #contenu[data-section] .counterpoint-body :is(p,h3,ul) {
+    width:auto;max-width:none!important;margin-inline:0!important;text-align:start!important;
+  }
+  html body #contenu[data-section] .counterpoint-body :is(p,.suite-alineas) {line-height:1.56!important}
+  html body #contenu[data-section] .counterpoint-body .aparte {
+    padding:.7rem .85rem!important;background:var(--paper-raised)!important;
+    border:1px solid var(--accent-filet)!important;border-radius:var(--hub-radius)!important;
+  }
+  html body #contenu[data-section] .counterpoint-facts li {
+    display:grid!important;grid-template-columns:minmax(5.4rem,8rem) minmax(0,1fr);
+    align-items:start;gap:.65rem;padding:.42rem 0!important;
+  }
+  html body #contenu[data-section] .counterpoint-facts li > span:first-child {width:auto!important;}
+  html body #contenu[data-section] .counterpoint-logo,
+  html body #contenu[data-section] .institutional-logo {
+    width:3rem;height:3rem;object-fit:contain;flex:none;
+    padding:.18rem;background:#fff;border-radius:.45rem;
+  }
+  html body #contenu[data-section] .institutional-intro,
+  html body #contenu[data-section] .sdg-target-card {
+    background:var(--hub-map)!important;border:1px solid var(--accent-filet)!important;
+    border-radius:var(--hub-radius)!important;box-shadow:none!important;
+  }
+  #contenu .institutional-copy {display:flex;align-items:center;gap:.8rem;min-width:0}
+  html body #contenu[data-section] .institutional-copy :is(p,.suite-alineas),
+  html body #contenu[data-section] .sdg-target-card p {max-width:none!important;text-align:start!important;margin-inline:0!important}
+  #contenu .sdg-target-card img {width:3.65rem;height:3.65rem;object-fit:contain;align-self:flex-start}
+  /* The older grid made each non-SVG row stretch from the left edge. The
+     fixed max-width then clipped its right half. Use the same plate width
+     and center axis for map, legend, lookup, and source line. */
+  html body main#contenu[data-section=atlas] .atlas-scene .carte-continent > :is(.atlas-legend,aside) {
+    justify-self:center!important;width:100%!important;max-width:52rem!important;margin-inline:auto!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-scene .carte-continent>.atlas-legend {
+    justify-content:center!important;text-align:start;
+  }
+  html body main#contenu[data-section=atlas] .atlas-scene .atlas-legend .atlas-bins {
+    width:100%;justify-content:center!important;gap:clamp(.35rem,2vw,1.35rem)!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-scene .atlas-legend .surtitre {text-align:center;flex-basis:100%}
+  html body main#contenu[data-section=atlas] .atlas-source-row {
+    width:100%;max-width:52rem!important;margin-inline:auto!important;justify-content:center!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-source-row .map-reading {width:auto!important;max-width:100%;flex:none}
+  html body main#contenu[data-section=atlas] .atlas-scene .carte-continent>svg[data-cadre] {
+    aspect-ratio:1022/1394;align-self:center!important;
+    padding-block:clamp(.45rem,1vw,.9rem)!important;
+  }
+}
+@media screen and (max-width:40rem) {
+  html body #contenu[data-section] .counterpoint-facts li {grid-template-columns:minmax(4.65rem,5.7rem) minmax(0,1fr);gap:.5rem}
+  #contenu .institutional-copy {align-items:flex-start}
+  html body #contenu[data-section] .counterpoint-logo,
+  html body #contenu[data-section] .institutional-logo {width:2.5rem;height:2.5rem}
+}
+
+/* Reading introductions use the same visual axis as their terms/tables.
+   Explicit grid children stay wide; short explanatory cards do not leave an
+   unexplained third of the page unused. */
+@media screen {
+  html body #contenu[data-section] :is(.reading-orientation,.editorial-continuous) {
+    width:100%;max-width:68rem;margin-inline:auto!important;
+  }
+  html body #contenu[data-section] .reading-orientation .orientation-lead {
+    max-width:none!important;margin-inline:0!important;
+  }
+  html body #contenu[data-section] .reading-orientation:not(:has(.orientation-table,.orientation-terms)) {
+    max-width:var(--reading-column);
+  }
+  html body #contenu[data-section] .editorial-continuous > .depth-content > :is(p,.suite-alineas,.reading-addendum) {
+    width:100%;max-width:var(--reading-column)!important;margin-inline:auto!important;text-align:start!important;
+  }
+}
