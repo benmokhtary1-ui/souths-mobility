@@ -3,6 +3,7 @@ import PermanentLink from './PermanentLink.jsx';
 import {claimPath,readCorridor} from './data/deepLinks.js';
 import {journeyStage} from './data/readingJourney.js';
 import {SEARCH_PAGES} from './data/searchPages.js';
+import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
@@ -3104,9 +3105,9 @@ const t = {
         tab_sdg: "Objectifs de développement durable (ODD)",
         tab_gcm: "Pacte mondial pour les migrations (GCM)",
         tab_gcr: "Pacte mondial sur les réfugiés (GCR)",
-        sdg_desc: "L’Agenda 2030 de l’ONU intègre formellement les mobilités comme accélérateur de développement. La Cible 17.18 impose la désagrégation des données statistiques par statut migratoire.",
-        gcm_desc: "Adopté à Marrakech en 2018, le Pacte mondial pour des migrations sûres, ordonnées et régulières énonce 23 objectifs structurants axés sur la souveraineté, les droits et la coopération factuelle.",
-        gcr_desc: "Affirmé en 2018, le Pacte mondial sur les réfugiés (GCR) établit un cadre de partage équitable des charges pour soutenir les pays du Sud qui accueillent 73 % des réfugiés mondiaux (HCR, Global Trends 2024).",
+        sdg_desc: "L’Agenda 2030 intègre les mobilités au développement durable. La cible 17.18 prévoyait, d’ici à 2020, de renforcer l’appui aux capacités statistiques des pays en développement pour accroître la disponibilité de données fiables et ventilées, notamment selon le statut migratoire.",
+        gcm_desc: "Adopté à Marrakech en 2018, le Pacte mondial pour des migrations sûres, ordonnées et régulières énonce 23 objectifs de coopération. Il est juridiquement non contraignant et s’inscrit dans le cadre du droit international.",
+        gcr_desc: "Affirmé en 2018, le Pacte mondial sur les réfugiés organise une coopération volontaire pour un partage plus équitable des responsabilités. Fin 2025, les pays à revenu faible ou intermédiaire accueillaient 68 % des réfugiés et autres personnes ayant besoin d’une protection internationale selon le HCR.",
         link_text: "Accéder au portail officiel",
         sdg_points: [
           { goal: 10, title: "Cible 10.7 (Gouvernance des migrations)", desc: "Faciliter une migration ordonnée, sûre, régulière et responsable grâce à des politiques planifiées et bien gérées. La cible migratoire de l’Agenda 2030, suivie par 4 indicateurs (coûts de recrutement, gouvernance, sécurité des parcours, réfugiés)." },
@@ -3396,9 +3397,9 @@ const t = {
         tab_sdg: "Sustainable Development Goals (SDGs)",
         tab_gcm: "Global Compact for Migration (GCM)",
         tab_gcr: "Global Compact on Refugees (GCR)",
-        sdg_desc: "The UN 2030 Agenda officially incorporates mobility as a driver of sustainable development. Target 17.18 mandates data disaggregation by migratory status.",
-        gcm_desc: "Adopted in Marrakech in 2018, the Global Compact for Safe, Orderly and Regular Migration outlines 23 objectives centered on sovereignty, rights, and factual cooperation.",
-        gcr_desc: "Affirmed in 2018, the Global Compact on Refugees (GCR) provides a framework for equitable responsibility-sharing to support Southern countries hosting 73% of the world’s refugees (UNHCR, Global Trends 2024).",
+        sdg_desc: "The 2030 Agenda integrates mobility into sustainable development. Target 17.18 called for stronger statistical capacity support to developing countries by 2020 to increase the availability of reliable disaggregated data, including by migratory status.",
+        gcm_desc: "Adopted in Marrakech in 2018, the Global Compact for Safe, Orderly and Regular Migration sets out 23 cooperation objectives. It is legally non-binding and operates within international law.",
+        gcr_desc: "Affirmed in 2018, the Global Compact on Refugees establishes voluntary cooperation for more equitable responsibility sharing. At end-2025, low- and middle-income countries hosted 68% of refugees and other people in need of international protection according to UNHCR.",
         link_text: "Access official portal",
         sdg_points: [
           { goal: 10, title: "Target 10.7 (Migration Governance)", desc: "Facilitate orderly, safe, regular and responsible migration through planned and well-managed policies. The centerpiece migration target of the 2030 Agenda, tracked through 4 indicators (recruitment costs, governance, safe journeys, refugees)." },
@@ -4909,10 +4910,15 @@ function AtlasRoutes({lang,go}){
   const [filter,setFilter]=useState('intra');
   const [running,play]=useState(false);
   return <section id="corridor-maps" tabIndex={-1} className="corridor-maps">
+    <aside className="coverage-disclaimer" aria-labelledby="corridor-coverage-title">
+      <span className="surtitre">{L('Périmètre de la connaissance','Scope of the evidence')}</span>
+      <h2 id="corridor-coverage-title">{L('Des mobilités bien plus vastes que ce que montrent les cartes','Mobility extends far beyond these maps')}</h2>
+      <p>{tr(corridorCaveat,lang)}</p>
+      <Sources lang={lang} items={corridorReferences}/>
+    </aside>
     <nav className="chart-select corridor-map-modes" aria-label={L('Objet de la carte','Map subject')}>
       {[[ 'intra',L('Stocks bilatéraux','Bilateral stocks')],['deplacement',L('Destinations de protection','Protection destinations')],['routes',L('Routes observées','Monitored routes')]].map(([key,label])=>
         <button key={key} type="button" className="couche-btn" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}>{label}</button>)}
-      {!go&&<a className="case-jump" href="#corridor-cases">{L('Voir les études de cas','See case studies')}<ArrowRight size={16} aria-hidden="true"/></a>}
     </nav>
     {filter==='intra'?<BilateralExplorer lang={lang}/>:<div className="atlas-routes">
       <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
@@ -4931,6 +4937,7 @@ function AtlasRoutes({lang,go}){
         </>}
       </aside>
     </div>}
+      {!go&&<a className="case-jump" href="#corridor-cases">{L('Voir les études de cas','See case studies')}<ArrowRight size={16} aria-hidden="true"/></a>}
     {go&&<button className="atlas-jump" type="button" onClick={go}>{L('Lire les études de cas et l’analyse des corridors','Read the case studies and corridor analysis')}<ArrowRight size={16}/></button>}
   </section>;
 }
@@ -6485,7 +6492,7 @@ const TabForced = ({ text, lang, children }) => {
       {children}
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Déplacement forcé dans le monde","en":"Forced displacement worldwide"},lang)}</h2>
-        <Prose lang={lang}>{tr({"fr":"Fin juin 2026, le HCR estimait à 118,2 millions le nombre de personnes déplacées de force dans le monde. Cet ensemble inclut les déplacés internes. Les tableaux par pays ci-dessous décrivent notamment les réfugiés accueillis en 2024 et permettent une comparaison avec 2014.","en":"UNHCR estimated that 118.2 million people worldwide were forcibly displaced at the end of June 2026. This includes internally displaced people. The country tables below include refugees hosted in 2024 and provide a comparison with 2014."},lang)}</Prose>
+        <Prose lang={lang}>{tr({"fr":"Selon le rapport de novembre 2026 du HCR, 118,2 millions de personnes dans le monde demeuraient déplacées de force fin juin, du fait de persécutions, conflits, violences, violations des droits humains ou événements troublant gravement l’ordre public. Cette estimation provisoire n’inclut pas l’ensemble des déplacements dus aux catastrophes. L’apatridie est une catégorie juridique distincte, sans déplacement nécessaire. Les tableaux africains ci-dessous mobilisent les millésimes 2014, 2024 et fin 2025, non ce total mondial.","en":"According to UNHCR’s November 2026 report, 118.2 million people worldwide remained forcibly displaced at the end of June due to persecution, conflict, violence, human rights violations or events seriously disturbing public order. This provisional estimate does not encompass all disaster displacement. Statelessness is a separate legal category and does not necessarily imply displacement. The African tables below use 2014, 2024 and end-2025 reference years, not this global total."},lang)}</Prose>
         <Sources lang={lang} items={[{"label":"UNHCR — Mid-Year Trends 2026","url":"https://www.unhcr.org/media/mid-year-trends-2026"},{"label":"UNHCR — Global Trends 2025","url":"https://www.unhcr.org/media/global-trends-report-2025"}]} />
       </section>
 
@@ -6692,7 +6699,7 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
   // La bascule est passee en enfant au volet, qui la place sous son bandeau :
   // au-dessus du titre, elle flottait sans rien a quoi se rattacher.
   const bascule = (
-    <div className="mb-2 -mt-2">
+    <div className="mobility-selector">
 
     <nav className="bascule-groupe section-switch flow-subnav mobility-subnav" aria-label={L('Thèmes des mobilités', 'Mobility topics')}>
         {volets.map(v => (
@@ -6941,8 +6948,8 @@ const TabLabour = ({ text, lang, children }) => {
             quoi: { fr: 'États ont ratifié les onze instruments fondamentaux de l’OIT', en: 'states have ratified all eleven fundamental ILO instruments' },
             source: { fr: 'OIT, base NORMLEX', en: 'ILO, NORMLEX database' } },
           { valeur: formatNumber(19.1,lang), unite: { fr: '%', en: '%' },
-            quoi: { fr: 'de la population africaine couverte par une protection sociale', en: 'of the African population covered by social protection' },
-            source: { fr: 'contre 52,4 % dans le monde — OIT', en: 'against 52.4% worldwide — ILO' } },
+            quoi: { fr: 'de la population totale d’Afrique couverte par au moins une prestation monétaire de protection sociale', en: 'of Africa’s total population covered by at least one cash social protection benefit' },
+            source: { fr: 'données 2023 · 52,4 % mondial — OIT', en: '2023 data · 52.4% worldwide — ILO' } },
         ]} />
       </Reveal>
       {/* Migration de travail : exploitation directe des deux dernieres editions. */}
@@ -7043,9 +7050,10 @@ const TabLabour = ({ text, lang, children }) => {
               {L("Protection sociale : l’angle mort", "Social protection: the blind spot")}
             </p>
             <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--warn-ink)' }} lang={lang}>{L(
-                "La 4e édition rappelle que 19,1 % seulement de la population africaine bénéficie d’au moins une prestation de protection sociale (indicateur ODD 1.3.1). La moyenne mondiale est de 52,4 % — la première fois que la moitié de l’humanité est couverte. Un travailleur migrant cumule ce déficit continental et la non-portabilité de ses droits d’un pays à l’autre.",
-                "The 4th edition recalls that only 19.1% of Africa’s population is covered by at least one social protection benefit (SDG indicator 1.3.1), against 52.4% worldwide — the first time half of humanity is covered. A migrant worker compounds this continental deficit with the non-portability of entitlements across borders."
+                "Selon le Rapport mondial sur la protection sociale 2024–2026 de l’OIT, en 2023, 19,1 % de la population totale d’Afrique bénéficie d’au moins une prestation monétaire de protection sociale (ODD 1.3.1), contre 52,4 % dans le monde. Ce taux concerne la population générale, pas les seuls travailleurs migrants. La portabilité des droits des migrants doit être examinée séparément.",
+                "According to the ILO World Social Protection Report 2024–2026, in 2023, 19.1% of Africa’s total population was covered by at least one cash social protection benefit (SDG 1.3.1), against 52.4% worldwide. This rate concerns the general population, not migrant workers alone. Portability of migrant entitlements must be examined separately."
               )}</Prose>
+            <Sources lang={lang} items={[{label:"ILO · World Social Protection Report 2024–26 · Fig. 2.3a",url:"https://www.ilo.org/media/593496/download#page=71"}]}/>
           </div>
         </AfricanCounterpoint>
       </Reveal>
@@ -7667,8 +7675,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       },
       article: {
         ref: { fr: "Article 1.2 — Convention OUA 1969", en: "Article 1.2 - 1969 OAU Convention" },
-        textFr: "« Le terme “réfugié” s’applique également à toute personne qui, du fait d’une agression, d’une occupation extérieure, d’une domination étrangère ou d’événements troublant gravement l’ordre public (…) est obligée de quitter sa résidence habituelle. »",
-        textEn: "« The term “refugee” shall also apply to every person who, owing to external aggression, occupation, foreign domination or events seriously disturbing public order (…) is compelled to leave his place of habitual residence. »"
+        textFr: "L’article I(2) élargit la définition aux personnes contraintes de quitter leur résidence habituelle pour chercher refuge hors de leur pays d’origine ou de nationalité, notamment en raison d’événements troublant gravement l’ordre public.",
+        textEn: "Article I(2) extends the definition to people compelled to leave their habitual residence to seek refuge outside their country of origin or nationality, including owing to events seriously disturbing public order."
       }
     },
     {
@@ -7903,7 +7911,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   {tr({ fr: "Principe de souveraineté nationale (par. 15)", en: "National sovereignty principle (para. 15)" }, lang)}
                 </p>
                 <Prose className="text-[13px] text-slate-600 leading-relaxed" lang={lang}>{tr({ fr: "« Le Pacte mondial réaffirme le droit souverain des États de définir leur politique migratoire nationale et leur prérogative de gouverner les migrations relevant de leur juridiction, en conformité avec le droit international. »", en: "\"The Global Compact reaffirms the sovereign right of States to determine their national migration policy and their prerogative to govern migration within their jurisdiction, in conformity with international law.\"" }, lang)}</Prose>
-                <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{tr({ fr: "Cette clause est ce qui a rendu le texte adoptable ; c’est aussi ce qui limite sa portée. Elle explique pourquoi un même objectif peut être invoqué pour ouvrir des voies régulières comme pour justifier un durcissement des entrées.", en: "This clause is what made the text adoptable; it is also what limits its reach. It explains why the same objective can be invoked to open regular pathways and to justify tightening entry alike." }, lang)}</Prose>
+                <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{tr({ fr: "Le principe de souveraineté laisse aux États une marge d’appréciation dans le respect du droit international. L’application de chaque mesure doit être appréciée au regard de l’ensemble des obligations pertinentes.", en: "The sovereignty principle leaves states a margin of discretion within international law. Each measure must be assessed against all relevant obligations." }, lang)}</Prose>
               </div>
 
               <div>
@@ -8056,7 +8064,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   url: "https://www.unhcr.org/global-trends" },
               ]}
             >
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte mondial sur les réfugiés date de 2018. La Convention de l’OUA sur les réfugiés date de 1969 : un demi-siècle plus tôt, et avec une définition plus large que celle de Genève. La Convention de 1951 repose notamment sur une crainte fondée de persécution pour les motifs énumérés à l’article 1A(2). L’article I(2) du texte africain protège aussi quiconque fuit « une agression extérieure, une occupation, une domination étrangère ou des événements troublant gravement l’ordre public ». Les critères applicables et les procédures nationales déterminent l’accès à la protection.", en: "The Global Compact on Refugees dates from 2018. The OAU Refugee Convention dates from 1969: half a century earlier, and with a broader definition than Geneva’s. Where the 1951 Convention requires a well-founded fear of persecution for the grounds listed in Article 1A(2), Article I(2) of the African text also protects anyone fleeing \"external aggression, occupation, foreign domination or events seriously disturbing public order\". Applicable criteria and national procedures shape access to protection." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte mondial sur les réfugiés date de 2018. La Convention de l’OUA sur les réfugiés date de 1969 : un demi-siècle plus tôt, et avec une définition plus large que celle de Genève. La Convention de 1951 repose notamment sur une crainte fondée de persécution pour les motifs énumérés à l’article 1A(2). L’article I(2) du texte africain élargit aussi la définition aux personnes contraintes de quitter leur résidence habituelle et de chercher refuge hors de leur pays d’origine ou de nationalité, notamment à la suite d’événements troublant gravement l’ordre public. Les critères applicables et les procédures nationales déterminent l’accès à la protection.", en: "The Global Compact on Refugees dates from 2018. The OAU Refugee Convention dates from 1969: half a century earlier, and with a broader definition than Geneva’s. Where the 1951 Convention requires a well-founded fear of persecution for the grounds listed in Article 1A(2), Article I(2) of the African text also extends the definition to people compelled to leave their habitual residence to seek refuge outside their country of origin or nationality, including owing to events seriously disturbing public order. Applicable criteria and national procedures shape access to protection." }, lang)}</Prose>
 
               <CounterpointFacts items={[
                 { when: "1969", what: tr({ fr: "Convention de l’OUA, adoptée à Addis-Abeba le 10 septembre — définition élargie du réfugié, en vigueur depuis le 20 juin 1974.", en: "OAU Convention, adopted in Addis Ababa on 10 September — broadened refugee definition, in force since 20 June 1974." }, lang)},
@@ -9057,8 +9065,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         titre={{ fr: "Comment se fabrique un chiffre sur les migrations",
                  en: 'How a migration figure is made' }}
         chapeau={{
-          fr: "Aucune institution ne dénombre directement les migrants du monde : les chiffres qui circulent sont des agrégats, construits à partir de ce que chaque État a lui-même mesuré, avec ses instruments et selon son calendrier. Or ces instruments ne sont pas équivalents. Un recensement, un registre de séjour, une enquête auprès des ménages et un poste-frontière ne saisissent ni la même population, ni la même période, ni le même événement. Identifier celui dont un chiffre provient est donc l’opération à conduire avant toute interprétation, et elle commande la lecture de ce qui suit.",
-          en: 'No institution counts the world’s migrants directly: the figures in circulation are aggregates, built from what each state has measured for itself, with its own instruments and on its own schedule. Those instruments are not equivalent. A census, a residence register, a household survey and a border post capture neither the same population, nor the same period, nor the same event. Identifying which one a figure comes from is therefore the operation to carry out before any interpretation, and it governs how everything below reads.'
+          fr: "Aucune institution ne dénombre directement les migrants du monde : les agrégats internationaux combinent des observations nationales, des données institutionnelles et des estimations selon des méthodes propres à chaque série. Or ces instruments ne sont pas équivalents. Un recensement, un registre de séjour, une enquête auprès des ménages et un poste-frontière ne saisissent ni la même population, ni la même période, ni le même événement. Identifier celui dont un chiffre provient est donc l’opération à conduire avant toute interprétation, et elle commande la lecture de ce qui suit.",
+          en: 'No institution counts the world’s migrants directly: international aggregates combine national observations, institutional data and estimates under methods specific to each series. Those instruments are not equivalent. A census, a residence register, a household survey and a border post capture neither the same population, nor the same period, nor the same event. Identifying which one a figure comes from is therefore the operation to carry out before any interpretation, and it governs how everything below reads.'
         }}
         notions={[
           { mot: { fr: 'Stock', en: 'Stock' },
@@ -9494,23 +9502,18 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader
-        badge={text.headers.glossary.badge}
-        plate={"Pl. X"}
-        lang={lang}
-        title={text.headers.glossary.title}
-        highlight={text.headers.glossary.highlight}
-        desc={text.headers.glossary.desc}
-        icon={Brain}
-      />
+      {children}
+      <header className="library-heading project-intro-heading glossary-heading">
+        <span className="essay-kicker">{text.headers.glossary.badge}</span>
+        <h1>{text.headers.glossary.title} {text.headers.glossary.highlight}</h1>
+        <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
+        <p className="project-lead glossary-intro">{L("Pour chaque terme, repérez le contexte. Une convention définit les personnes protégées, une enquête précise qui elle interroge et une série statistique indique qui elle compte.","Check the context for each term. A convention defines who qualifies for protection, a survey identifies its respondents and a statistical series specifies whom it counts.")}</p>
+      </header>
 
       <BarreSection lang={lang} report={{id:'glossary',items:filteredCategories}}>
         {filteredCategories.length>0 && <CsvButton onClick={()=>exportGlossaryCSV(filteredCategories)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
       </BarreSection>
 
-<Prose lang={lang}>{tr({fr:"Pour chaque terme, repérez le contexte. Une convention définit les personnes protégées, une enquête précise qui elle interroge et une série statistique indique qui elle compte.",en:"Check the context for each term. A convention defines who qualifies for protection, a survey identifies its respondents and a statistical series specifies whom it counts."},lang)}</Prose>
-
-      {children}
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <Prose className="text-sm text-slate-500 leading-relaxed mb-5" lang={lang}>{tr({ fr: `${totalTerms} termes techniques et notions théoriques mobilisés à travers cette plateforme, expliqués et référencés.`, en: `${totalTerms} technical terms and theoretical concepts used throughout this platform, explained and referenced.` }, lang)}</Prose>
         <div className="relative">
@@ -9950,6 +9953,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           <h2>{L('De la connaissance à la preuve','From knowledge to evidence')}</h2>
           <p className="project-lead">{L('La méthode prolonge le cadre intellectuel du projet. Elle rend les comparaisons discutables, les chiffres vérifiables et leurs limites explicites.','The method extends the project’s intellectual framing, making comparisons open to scrutiny, figures verifiable and their limits explicit.')}</p>
         </header>
+        <div className="method-coverage"><p>{tr(coverageCaveat,lang)}</p><Sources lang={lang} items={[coverageReference]}/></div>
         <TabMethodology text={text} lang={lang} embedded/>
         <section className="framing-conventions method-source-section">
           <h3>{text.about.data_title}</h3>
@@ -10941,7 +10945,7 @@ export default function App() {
           <div className="space-y-8">
             {(() => {
               const resourceSwitch = (
-                <nav className="bascule-groupe section-switch" aria-label={tr({fr:'À propos',en:'About'},lang)}>
+                <nav className="bascule-groupe section-switch resource-subnav" aria-label={tr({fr:'À propos',en:'About'},lang)}>
                   {[['about','À propos','About'],['library','Bibliothèque','Library'],['glossary','Glossaire','Glossary']].map(([id,fr,en])=>
                     <button key={id} type="button" className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} aria-pressed={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} onClick={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</button>)}
                 </nav>

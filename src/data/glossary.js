@@ -26,15 +26,15 @@ export const glossaryData = [
       {
         term: "Migration interne",
         en_term: "Internal Migration",
-        fr: "Mouvement de personnes à l’intérieur d’un État impliquant l’établissement d’une nouvelle résidence temporaire ou permanente (ex: rural vers urbain). C’est la forme de migration la plus courante (OIM).",
-        en: "Movement of people within a State involving the establishment of a new temporary or permanent residence (e.g., rural-to-urban). It is the most common form of migration (IOM).",
+        fr: "Mouvement de personnes à l’intérieur d’un État impliquant l’établissement d’une nouvelle résidence temporaire ou permanente (ex: rural vers urbain).",
+        en: "Movement of people within a State involving the establishment of a new temporary or permanent residence (e.g., rural-to-urban).",
         source: { fr: "OIM — Glossaire de la migration", en: "IOM — Glossary on Migration" }
       },
       {
         term: "Migration de travail",
         en_term: "Labor Migration",
-        fr: "Mouvement d’individus de leur pays d’origine vers un autre pays à des fins d’emploi. L’OIT et le MPFA (2018-2030) soulignent qu’elle peut générer un « triple gain » (pour le pays d’origine, de destination et le migrant) si elle est bien gouvernée.",
-        en: "Movement of individuals from their home country to another country for the purpose of employment. The ILO and MPFA (2018-2030) emphasize that it can create a 'triple win' scenario if well-governed."
+        fr: "Mobilité motivée notamment par le travail. La migration internationale de travail implique un changement de pays, tandis que les mobilités professionnelles internes relèvent d’autres mesures.",
+        en: "Mobility motivated by work, among other factors. International labour migration involves a change of country, whereas internal work-related mobility is captured by other measures."
       ,
         source: "OIM — Glossaire de la migration (2019)"
       },
@@ -48,8 +48,8 @@ export const glossaryData = [
       {
         term: "Migration saisonnière",
         en_term: "Seasonal Migration (Labor)",
-        fr: "Déplacement temporaire lié aux fluctuations saisonnières de secteurs spécifiques (agriculture, tourisme). En Afrique, c’est une stratégie de subsistance traditionnelle facilitée par des protocoles régionaux comme celui de la CEDEAO.",
-        en: "Temporary movement linked to seasonal fluctuations in specific industries (agriculture, tourism). In Africa, it is a traditional livelihood strategy facilitated by regional protocols like ECOWAS.",
+        fr: "Déplacement temporaire lié aux fluctuations saisonnières de secteurs spécifiques (agriculture, tourisme). En Afrique, ce type de circulation contribue aux moyens de subsistance ; des protocoles régionaux comme celui de la CEDEAO peuvent faciliter le déplacement, sans ouvrir automatiquement un droit à l’emploi.",
+        en: "Temporary movement linked to seasonal fluctuations in specific industries (agriculture, tourism). In Africa, such circulation contributes to livelihoods; regional protocols such as ECOWAS may facilitate movement without automatically granting a right to employment.",
         source: { fr: "Protocole de la CEDEAO sur la libre circulation", en: "ECOWAS Protocol on Free Movement" }
       },
       {
@@ -151,8 +151,8 @@ export const glossaryData = [
       {
         term: "Apatride",
         en_term: "Stateless Person",
-        fr: "Personne qu’aucun État ne considère comme son ressortissant par l’application de sa législation (Convention de 1954). Cette situation prive l’individu de l’accès aux droits fondamentaux, à l’identité légale et aux services de base.",
-        en: "A person who is not considered as a national by any State under the operation of its law (1954 Convention). This condition deprives individuals of access to fundamental rights, legal identity, and basic services.",
+        fr: "Personne qu’aucun État ne considère comme son ressortissant par l’application de sa législation (Convention de 1954). L’absence de nationalité peut entraver l’accès effectif à l’identité légale et aux services, sans faire disparaître les droits fondamentaux.",
+        en: "A person who is not considered as a national by any State under the operation of its law (1954 Convention). Lack of nationality can hinder effective access to legal identity and services without extinguishing fundamental rights.",
         source: { fr: "Convention de 1954 relative au statut des apatrides", en: "1954 Convention relating to the Status of Stateless Persons" }
       },
       {
@@ -434,10 +434,10 @@ export const glossaryData = [
       {
         term: "Corridor migratoire",
         en_term: "Migration Corridor",
-        fr: "Paire pays d’origine–pays de destination reliée par un flux ou un stock significatif de migrants. C’est l’unité d’analyse standard des statistiques bilatérales de migration (UN DESA, Banque mondiale). Elle fait apparaître, au-delà des agrégats nationaux, la géographie réelle des déplacements.",
-        en: "An origin-destination country pair linked by a significant migrant flow or stock. It is the standard unit of analysis in bilateral migration statistics (UN DESA, World Bank), and it reveals the real geography of movement beyond national aggregates."
+        fr: "Espace relationnel de mobilités entre territoires, structuré par des réseaux sociaux, économiques, historiques et des pratiques de circulation. Les stocks origine–résidence n’en mesurent qu’une composante ; ils ne localisent ni les routes, ni les étapes, ni les passages ou les mobilités non observées.",
+        en: "A relational space of mobility between territories, shaped by social, economic and historical networks and practices of circulation. Origin–residence stocks measure only one component; they do not locate routes, stages, crossings or unobserved movements."
       ,
-        source: "UN DESA — International Migrant Stock ; Banque mondiale"
+        source: {fr:"Définition analytique du Hub · STATAFRIC (2025), p. 57 ; UN DESA (2024)",en:"Hub analytical definition · STATAFRIC (2025), p. 57; UN DESA (2024)",url:"https://statafric.au.int/sites/default/files/2025-12/statafric_guidelines_migration_statistics_en_20251215_0.pdf#page=57"}
       },
       {
         term: "Régime (de gouvernance migratoire)",

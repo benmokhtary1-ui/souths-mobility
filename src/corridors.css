@@ -51,9 +51,9 @@
   #contenu .case-index {color:var(--journey-bronze-ink,#765025);font-size:var(--reference-size);font-weight:650;letter-spacing:.035em;text-transform:uppercase}
   html body #contenu .case-panel {background:linear-gradient(130deg,var(--paper-raised) 38%,var(--paper-sunk));padding:clamp(.85rem,2.2vw,1.4rem)}
   #contenu .case-locator {background:radial-gradient(ellipse at 48% 35%,#34694e,#153b32 57%,#0e2027);color:#f0faf4;border:1px solid #9acfaf40;overflow:hidden;box-shadow:inset 0 1px 1px #a6f2cd30}
-  #contenu .case-locator svg {filter:drop-shadow(0 5px 8px #071e18aa)}
+  #contenu .case-locator svg {filter:none}
   #contenu .case-locator .case-off {fill:#34594f;stroke:#90af9d80;stroke-width:1.5}
-  #contenu .case-locator .case-on {fill:var(--case-highlight,#d4a05a);stroke:#ffcc86;stroke-width:2.8}
+  #contenu .case-locator .case-on {fill:#d4a05a;stroke:#ffcc86;stroke-width:2.8}
   #contenu .case-locator figcaption {color:#d7e9df!important;font-size:var(--reference-size)!important}
   #contenu .case-metric {border-inline-start-color:var(--journey-bronze,#b2773c);background:linear-gradient(100deg,var(--accent-lavis),var(--paper-raised))}
 }

@@ -295,7 +295,7 @@
   #contenu .opening-data-number>span:first-child {font-size:clamp(2.4rem,13.3cqi,4.9rem);letter-spacing:-.07em;line-height:.96;color:#edfff5;white-space:nowrap;text-shadow:0 2px 19px #c6ffdc26}
   #contenu .opening-data-trend {color:#efc58b;font-weight:650;font-size:.78rem;line-height:1.35}
   html body main#contenu[data-section=home] .opening-data .opening-data-metric p {font-size:calc(.92rem * var(--corps,1))!important;line-height:1.44!important;margin:0!important;overflow-wrap:anywhere}
-  #contenu .opening-relief {display:block;width:100%;height:auto;max-height:15rem;min-width:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 13px 11px #020c0999);transform:perspective(650px) rotateY(-9deg) rotateZ(-5deg);}
+  #contenu .opening-silhouette {display:block;width:100%;height:auto;max-height:15rem;min-width:0;overflow:visible;pointer-events:none;transform:none;}
   #contenu .opening-proportion {height:12px;box-shadow:0 1px 6px #0008 inset;border:1px solid #819b8966;gap:2px}
   #contenu .opening-proportion i:first-child {background:linear-gradient(180deg,#a9f3cb,#78c9ac)}
   #contenu .opening-proportion i:last-child {background:#6a8584}
@@ -315,8 +315,8 @@
   html[data-theme=nuit] #contenu :is(.proof-track i:first-child,.proof-ticks i[data-filled=true]) {background:linear-gradient(180deg,#9ce4bd,#5caa8e);}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  #contenu .opening-relief {animation:atlas-relief-arrive .85s cubic-bezier(.17,.75,.2,1) both;transition:transform .5s ease-out;transform:translate(calc(var(--scene-x,0px)*.32),calc(var(--scene-y,0px)*.32)) perspective(650px) rotateY(-9deg) rotateZ(-5deg);}
-  @keyframes atlas-relief-arrive {from{opacity:0;transform:translateY(9px) scale(.94) perspective(650px) rotateY(-18deg) rotateZ(-8deg)}to{opacity:1;}}
+  #contenu .opening-silhouette {animation:atlas-silhouette-arrive .45s ease-out both;transform:none;}
+  @keyframes atlas-silhouette-arrive {from{opacity:0}to{opacity:1}}
   #contenu .opening-data {animation:atlas-panel-arrive .65s cubic-bezier(.17,.75,.2,1) both;}
   #contenu .narrative-chapter:not([data-inactive=true]) .chapter-figure {animation:atlas-panel-arrive .4s ease-out both;}
   @keyframes atlas-panel-arrive {from{opacity:0;translate:0 7px} to{opacity:1;translate:0 0}}
@@ -324,11 +324,11 @@
 @container (max-width:240px) {
   #contenu .opening-data-focus {grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:.15rem;}
   #contenu .opening-data-number>span:first-child {font-size:clamp(1.9rem,13.3cqi,2.4rem);}
-  #contenu .opening-relief {max-height:9rem;}
+  #contenu .opening-silhouette {max-height:9rem;}
 }
 @container (max-width:185px) {
   #contenu .opening-data-focus {grid-template-columns:1fr;}
-  #contenu .opening-relief {max-height:7rem;justify-self:center;width:70%;}
+  #contenu .opening-silhouette {max-height:7rem;justify-self:center;width:70%;}
 }
 
 /* A project essay first, a guide second. No dashboard controls or hidden
@@ -366,12 +366,12 @@
 }
 
 /* The hero introduces the project; it no longer acts as a miniature dashboard.
-   Keep the attractive relief, but leave the opening note visible promptly. */
+   Keep the geographic silhouette, but leave the opening note visible promptly. */
 @media screen {
   html body main#contenu[data-section=home] header.page-bandeau.hub-front {
     padding:clamp(.9rem,1.7vw,1.5rem) clamp(1rem,3vw,2.5rem)!important;
   }
-  #contenu .opening-relief {max-height:10.8rem}
+  #contenu .opening-silhouette {max-height:10.8rem}
   #contenu .opening-data-focus {margin:.35rem 0 .5rem}
   #contenu .opening-data-number {margin-block:0 .35rem}
   #contenu .opening-data-legend {margin:.45rem 0 .55rem}
@@ -381,7 +381,7 @@
 @media screen and (max-width:640px){
   html body main#contenu[data-section=home] header.page-bandeau.hub-front {gap:.65rem!important;padding:.95rem!important}
   html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {margin-block:.45rem .55rem!important;font-size:calc(clamp(1.65rem,7.1vw,2.3rem)*var(--corps,1))!important}
-  #contenu .opening-relief {max-height:8rem}
+  #contenu .opening-silhouette {max-height:8rem}
   #contenu .opening-data .opening-data-number>span:first-child {font-size:clamp(2.25rem,11.7cqi,3.25rem)}
   #contenu .opening-data-legend b {font-size:1.13rem}
 }

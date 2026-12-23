@@ -13,6 +13,8 @@ import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
 import { methodConventions, methodNarrative } from '../data/methodConventions.js';
 import {openingNote} from '../data/openingNote.js';
+import {claimPath} from '../data/deepLinks.js';
+import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from '../data/knowledgeLimits.js';
 import {BILATERAL_META} from '../data/bilateralCorridors.js';
 import {corridorCases} from '../data/corridorCases.js';
 import { INTRA_AFRICAIN_UA as intra, SOURCE_MONDE } from '../data/mondeData.js';
@@ -49,7 +51,7 @@ export function buildReport(input,language) {
   const country=l('Pays','Country');
   const name=c=>t(c.name);
   const title=l('Mobilités africaines','African mobility');
-  const doc={brief:['home','method','about'].includes(input.id),compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
+  const doc={brief:['home','method','about','gcr'].includes(input.id),compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
@@ -87,7 +89,7 @@ export function buildReport(input,language) {
       note.home[0],note.chapters[0].paragraphs[0],
       l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances. Les estimations sont une pratique mondiale : l’ONU a intégralement réévalué 60 des 233 pays et territoires en 2024.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production. Estimation is a global practice: the UN fully reassessed 60 of 233 countries and areas in 2024.'),
       l('Le Hub confronte les affirmations aux sources et relie les données aux cadres juridiques et aux pratiques. Les définitions, unités, années et dénominateurs sont conservés ; les lacunes restent visibles. Les engagements juridiques sont distingués de leur effectivité. Les résultats éclairent la décision publique sans présumer de la causalité ni idéaliser le continent.','The Hub tests claims against sources and relates data to legal frameworks and practice. Definitions, units, reference years and denominators are retained; gaps remain visible. Legal commitments are distinguished from their implementation. Results inform public decisions without assuming causation or idealising the continent.'),
-      note.home[2],
+      t(coverageCaveat),note.home[2],
     ];
     cards(l('Le projet et sa démarche','The project and its approach'),[{title:l('Note de cadrage','Framing note'),paragraphs:summary}]);
     // All citations from the essay remain accessible in the synthesis.
@@ -179,10 +181,10 @@ export function buildReport(input,language) {
     const forced=id==='forced';
     const rows=forced || !input.filter || input.filter==='tous' ? all : all.filter(c=>items.some(p=>p.id===c.id));
     header(forced?l('Refuge et asile','Refuge and asylum'):l('Déplacements internes','Internal displacement'),size(rows.length,'pays','countries')+'   /   '+(forced?'HCR · UNHCR   /   2014 – 2024':'IDMC   /   GRID 2026'),
-      forced?l('Effectifs par pays d’accueil. Les demandes d’asile en cours sont indiquées séparément. Le tiret indique une observation manquante.','Counts by host country. Pending asylum claims appear separately. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements survenus pendant l’année. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. These figures do not measure movements during the year. A dash indicates an unreported source value, not zero.'));
+      forced?l('Effectifs par pays d’accueil ; catégories HCR distinctes, qui ne s’additionnent pas. L’apatridie n’implique pas nécessairement un déplacement. Les séries IDMC de fin 2025 ont un autre périmètre. Le tiret indique une observation manquante.','Counts by host country; distinct UNHCR categories that cannot be added. Statelessness does not necessarily imply displacement. End-2025 IDMC series have a different scope. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements survenus pendant l’année. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. These figures do not measure movements during the year. A dash indicates an unreported source value, not zero.'));
     if(forced){
-      table(l('Protection internationale','International protection'),[[country,152],[l('Réfugiés 2014','Refugees 2014'),107],[l('Réfugiés 2024','Refugees 2024'),115],[l('Demandeurs 2024','Applicants 2024'),143]],ordered(all).map(c=>{
-        const r=unhcrByCountry[c.iso2];return [name(c),num(r?.[2014]?.refugees),num(r?.[2024]?.refugees),num(r?.[2024]?.asylum)];
+      table(l('Protection internationale','International protection'),[[country,126],[l('Réf. 2014','Ref. 2014'),76],[l('Réf. 2024','Ref. 2024'),77],[l('Asile 2024','Asylum 2024'),79],[l('Apatrides 2024','Stateless 2024'),80],[l('PDI HCR 2024','UNHCR IDP 2024'),79]],ordered(all).map(c=>{
+        const r=unhcrByCountry[c.iso2];return [name(c),num(r?.[2014]?.refugees),num(r?.[2024]?.refugees),num(r?.[2024]?.asylum),num(r?.[2024]?.stateless),num(r?.[2024]?.idps)];
       }));cite('hcr');
       table(l('Déplacements internes · fin 2025','Internal displacement · end of 2025'),[[country,237],[l('Conflits','Conflict'),140],[l('Catastrophes','Disasters'),140]],ordered(all).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster)]));cite('idp');
     }else{
@@ -197,6 +199,7 @@ export function buildReport(input,language) {
   } else if(id==='corridors'){
     const coverage=BILATERAL_META.coverage[2024];
     header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA 2024',l('Les trente principaux stocks bilatéraux estimés en 2024, sélectionnés dans la matrice origine–destination. Les stocks ne représentent ni les trajets ni les départs annuels.','The thirty largest estimated bilateral stocks in 2024, selected from the origin–destination matrix. Stocks represent neither journeys nor annual departures.'));
+    cards(l('Périmètre de la connaissance','Scope of the evidence'),[{title:l('Des mobilités bien plus vastes que ce que montrent les cartes','Mobility extends far beyond these maps'),body:t(corridorCaveat),refs:corridorReferences}]);
     cards(l('Couverture de la matrice','Matrix coverage'),[{title:num(coverage.total)+'   /   '+l('personnes résidentes estimées','estimated resident people'),
       body:l('54 pays, '+coverage.observed+' couples renseignés parmi '+BILATERAL_META.pairs+' possibles, dont '+coverage.positive+' positifs et '+coverage.zero+' zéros. Les '+coverage.missing+' couples sans valeur ne sont pas assimilés à zéro. Le code 732 est regroupé au code 504 selon la convention cartographique du Hub. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté.','54 countries, '+coverage.observed+' reported pairs among '+BILATERAL_META.pairs+' possible, including '+coverage.positive+' positive stocks and '+coverage.zero+' zeros. The '+coverage.missing+' pairs without values are not treated as zero. Code 732 is grouped with 504 under the Hub’s mapping convention. Origin generally refers to birthplace, sometimes citizenship.')}]);
     table(l('Principaux liens orientés en 2024 · personnes','Leading directed links in 2024 · people'),[[l('Origine > résidence','Origin > residence'),232],['2015',95],['2020',95],['2024',95]],items.map(c=>[t(c.note),num(c.series?.[2015]),num(c.series?.[2020]),num(c.poids)]));
@@ -210,8 +213,13 @@ export function buildReport(input,language) {
   } else if(id==='evidence'){
     header(l('Vérification des affirmations','Evidence check'),size(items.length,'affirmations','claims'),l('Chaque notice distingue l’affirmation examinée, le verdict éditorial et les limites des données. La robustesse des preuves n’est pas évaluée séparément.','Each entry separates the claim, the editorial verdict and the limits of the evidence. Evidence strength is not assessed separately.'));
     cards(l('Résultats et références','Results and references'),items.map((f,i)=>({
-      title:(i+1)+'. '+t(f.narrative),body:t(f.verdict)+'   /   '+t(f.reality),
-      note:[t(f.limits),...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),refs:f.source_links||[]
+      title:f.id+'. '+t(f.narrative),paragraphs:[
+        t(f.verdict)+'   /   '+t(f.reality),
+        l('Limites méthodologiques : ','Methodological limits: ')+t(f.limits),
+        l('Indicateurs croisés : ','Crossed indicators: ')+(t(f.indicators)||[]).join(' · '),
+        ...(t(f.why_persists)?.length?[l('Pistes d’interprétation : ','Possible explanations: ')+t(f.why_persists).join(' · ')]:[])
+      ],note:[...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),
+      refs:[...(f.source_links||[]),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
     })));
   } else if(id==='library'||id==='glossary'){
     const lib=id==='library';
@@ -228,7 +236,7 @@ export function buildReport(input,language) {
       l('Chaque cas concerne une démarche ou une catégorie de voyageurs. La validité du visa, le séjour autorisé et le délai pour demander la résidence ont des significations distinctes. Consulter le lien de chaque notice avant un déplacement.','Each case covers a procedure or a category of travellers. Visa validity, authorised stay and application deadlines are distinct. Consult the linked authority before travel.'));
     for(const group of items)cards(t(group.region),group.countries.map(stayCard));
   } else if(id==='recs'){
-    header(l('Communautés économiques régionales','Regional economic communities'),'AVOI 2026   /   '+size(items.length,items.length===1?'communauté':'communautés',items.length===1?'community':'communities'),l('Une même destination peut appartenir à plusieurs communautés. Les scores portent sur les conditions d’entrée des ressortissants africains.','Destinations can belong to more than one community. Scores describe entry requirements for African nationals.'));
+    header(l('Communautés économiques régionales','Regional economic communities'),'AVOI 2026   /   '+size(items.length,items.length===1?'communauté':'communautés',items.length===1?'community':'communities'),l('Une même destination peut appartenir à plusieurs communautés. Les scores portent sur les conditions d’entrée des ressortissants africains. Les chiffres des CER sont des moyennes simples non pondérées des scores nationaux des membres, et non des mesures de libre circulation réciproque interne.','Destinations can belong to more than one community. Scores describe entry requirements for African nationals. REC figures are simple unweighted averages of members’ national scores, not measures of reciprocal intra-REC free movement.'));
     if(items.length===8)doc.lead+=' '+l('La moyenne des huit communautés est de '+scoreText(recMean,lang)+'. En comptant chaque pays une seule fois, la moyenne des 54 pays est de '+scoreText(countryMean,lang)+'.','The mean for the eight communities is '+scoreText(recMean,lang)+'. Counting each country once gives a mean of '+scoreText(countryMean,lang)+' for the 54 countries.');
     chart(l('Communauté','Community'),items.map(r=>[t(r.name).split(' (')[0],r.avoi]),'AVOI / 1',l('Ouverture des visas','Visa openness'),1);
     cards(l('Cadres de circulation','Movement frameworks'),items.map(r=>({
@@ -252,6 +260,12 @@ export function buildReport(input,language) {
     }[id];
     header(title,l('Gouvernance internationale','International governance'),lead);
     cards(id==='sdgs'?l('Cibles retenues','Selected targets'):l('Objectifs','Objectives'),rows.map(o=>({title:[o.num,o.title].filter(Boolean).join('   /   '),body:o.desc})));
+    const counterpoints={
+      sdgs:{title:l('Agenda 2063 · le pendant africain','Agenda 2063 · the African counterpart'),body:l('L’Agenda 2063 suit un horizon continental propre. Le projet phare du passeport africain et de la libre circulation vise à faciliter les mobilités ; le protocole de 2018 et ses conditions d’entrée en vigueur doivent être distingués des objectifs politiques de l’Agenda.','Agenda 2063 follows its own continental horizon. The African passport and free movement flagship aims to facilitate mobility; the 2018 Protocol and its entry-into-force requirements differ from the Agenda’s political objectives.'),refs:[{label:'AU · Agenda 2063 flagship projects',url:'https://au.int/en/agenda2063/flagship-projects'},{label:'UN · SDG 17',url:'https://sdgs.un.org/goals/goal17'}]},
+      gcm:{title:l('La position africaine commune','The Common African Position'),body:l('Le projet de position africaine commune (2017) inscrit des priorités africaines dans l’architecture du Pacte. Celui-ci est juridiquement non contraignant ; la souveraineté des États s’exerce dans le respect du droit international. La mise en œuvre relève notamment de revues régionales et de plans d’action.','The 2017 draft Common African Position articulated African priorities within the Compact’s architecture. The Compact is legally non-binding; states exercise sovereignty in accordance with international law. Implementation involves regional reviews and action plans.'),refs:[{label:'AU · Draft Common African Position (2017)',url:'https://au.int/sites/default/files/newsevents/workingdocuments/33023-wd-english_common_african_position_on_gcom.pdf'},{label:'UN · A/RES/73/195',url:'https://docs.un.org/en/A/RES/73/195'}]},
+      gcr:{title:l('Les normes africaines de protection','African protection norms'),body:l('La Convention de l’OUA de 1969 élargit la définition du réfugié aux personnes contraintes de chercher refuge hors de leur pays en cas notamment de troubles graves à l’ordre public. La Convention de Kampala de 2009 protège les personnes déplacées internes. Elles lient leurs États parties ; le Pacte mondial organise une coopération volontaire.','The 1969 OAU Convention broadens the refugee definition to people compelled to seek refuge outside their country, including owing to events seriously disturbing public order. The 2009 Kampala Convention protects internally displaced persons. They bind their parties; the Global Compact organises voluntary cooperation.'),refs:[{label:'OAU · Refugee Convention (1969)',url:'https://au.int/en/treaties/oau-convention-governing-specific-aspects-refugee-problems-africa'},{label:'AU · Kampala Convention (2009)',url:treatyLists.kampala.url},{label:'UN · A/RES/73/151',url:'https://docs.un.org/en/A/RES/73/151'},{label:'UNHCR · Global Trends 2025',url:'https://www.unhcr.org/what-we-do/reports-and-publications/global-trends'}]}
+    };
+    cards(l('Le pendant africain','The African counterpart'),[counterpoints[id]]);
     doc.sources.push([title+'   /   '+linkName(url),url]);
     } else if(id==='comparison'){
     const {pair,region,spot}=input;
@@ -294,6 +308,7 @@ export function buildReport(input,language) {
       {title:l('Origine du projet','Research background'),body:l('Ce projet s’inscrit dans le prolongement des recherches doctorales de Yassine Ben Mokhtar à l’Université internationale de Rabat sur la gouvernance migratoire africaine.','The project builds on Yassine Ben Mokhtar’s doctoral research at the International University of Rabat on African migration governance.')}
     ]);
     if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('De la source à la comparaison','From source to comparison'),paragraphs:[t(methodNarrative[0]),l('Les dénominateurs et millésimes sont conservés. Une valeur manquante reste manquante ; une corrélation n’établit pas une causalité. Les textes, signatures, dépôts et règles nationales sont distingués de l’exercice effectif des droits. Les sources et calculs restent traçables.','Denominators and reference years are retained. Missing values remain missing; correlation does not establish causation. Instruments, signatures, deposits and national rules are distinguished from effective access to rights. Sources and calculations remain traceable.')]}]);
+    cards(l('Portée du Hub','Scope of the Hub'),[{title:l('Une sélection de connaissances','A selection of knowledge'),body:t(coverageCaveat),refs:[coverageReference]}]);
     cards(l('Conventions de lecture','Reading guide'),(about?methodConventions.slice(0,2):methodConventions).map(m=>({title:t(m.label),body:t(m.detail),note:t(m.value)})));
     cite('stock','visa','idp','hcr','au');
   } else if(id==='country'){

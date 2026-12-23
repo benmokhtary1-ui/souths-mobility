@@ -46,8 +46,8 @@ export const methodConventions = [
     label: { fr: "Chiffres non vérifiables", en: "Unverifiable figures" },
     value: {fr:"Dernière valeur confirmée",en:"Last confirmed value"},
     detail: {
-      fr: "Lorsqu’un décompte exact ne peut être confirmé sur une source officielle, la plateforme affiche la dernière valeur vérifiée avec sa date et une réserve explicite. Jamais une estimation lissée, jamais un chiffre arrondi sans provenance.",
-      en: "When an exact count cannot be confirmed against an official source, the platform shows the last verified value with its date and an explicit caveat. Never a smoothed estimate, never a rounded figure without provenance."
+      fr: "Une valeur confirmée à une date antérieure n’est affichée comme telle qu’avec son millésime. Si la source ne renseigne pas l’indicateur pour la période indiquée, la cellule demeure manquante. Une estimation ou un arrondi doit être attribué à sa source.",
+      en: "A value confirmed for an earlier reference year is shown as such with its date. If the source does not report an indicator for the stated period, the cell remains missing. Estimates and rounded figures must be traceable to their source."
     }
   },
   {
@@ -70,8 +70,8 @@ export const methodConventions = [
     label: { fr: "Affirmations évaluées", en: "Assessed claims" },
     value: { fr: "Formulées par l’auteur", en: "Authored in-house" },
     detail: {
-      fr: "Les affirmations examinées dans Evidence Check sont rédigées par l’auteur pour illustrer des perceptions courantes, sans reprendre les mots d’un média ou d’une institution identifiés. Seules les sections « ce que montrent les données » portent une source institutionnelle.",
-      en: "The claims examined in Evidence Check are written by the author to illustrate common perceptions, without quoting any identified outlet or institution. Only the \"what the data shows\" sections carry institutional sourcing."
+      fr: "Les affirmations examinées dans Evidence Check sont rédigées par l’auteur à des fins d’analyse, sans mesure de leur fréquence, sans reprendre les mots d’un média ou d’une institution identifiés. Seules les sections « ce que montrent les données » portent une source institutionnelle.",
+      en: "The claims examined in Evidence Check are written by the author for analysis, without measuring their prevalence, without quoting any identified outlet or institution. Only the \"what the data shows\" sections carry institutional sourcing."
     }
   },
   {
