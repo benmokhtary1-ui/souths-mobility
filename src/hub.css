@@ -671,7 +671,7 @@
   #contenu .term-card[open] { padding-bottom:1.1rem; border-color:var(--accent); background:var(--accent-lavis) }
   #contenu .term-card summary { cursor:pointer; display:flex; align-items:center; gap:1rem; justify-content:space-between; padding:.85rem 0; list-style:none }
   .term-card summary::-webkit-details-marker { display:none }
-  #contenu .term-card summary h4 { margin:0; font-size:1.1rem }
+  #contenu .term-card summary .gloss-term-title { margin:0; font-size:1.1rem }
   .term-card summary::after { content:"+"; font-size:1.25rem; color:var(--accent-deep) }
   .term-card[open] summary::after { content:"−" }
   #contenu [data-reference] { border-radius:1rem; border-top:3px solid var(--accent); padding:1.2rem }

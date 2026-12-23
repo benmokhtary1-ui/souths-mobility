@@ -60,3 +60,17 @@ assert.ok(app.includes("id={resourceAnchor('glossary',t.term)}")&&app.includes("
 const navigation=readFileSync(new URL('../src/HubNavigation.jsx',import.meta.url),'utf8');
 assert.ok(navigation.includes('href={hrefFor(id)}')&&navigation.includes('e.metaKey||e.ctrlKey'));
 console.log(ids.length+' références et définitions : ancres partageables, navigation principale par liens natifs.');
+
+
+// Author's thesis is cited in the two bibliographic surfaces, with no public
+// manuscript link. The title must stay identical across the FR/EN views.
+const {authorThesis}=await import('../src/data/authorThesis.js');
+const thesis=libraryData.flatMap(s=>s.items).filter(item=>item.title===authorThesis.libraryTitle);
+assert.equal(thesis.length,1);
+assert.equal(thesis[0].url,null);
+assert.deepEqual(thesis[0].accessNote,authorThesis.accessNote);
+assert.ok(authorThesis.ref.includes(authorThesis.title)&&authorThesis.refEn.includes(authorThesis.title));
+assert.ok(app.includes('const authorPublications = [\n  authorThesis,'));
+assert.ok(app.includes('Number(Boolean(b.featured))-Number(Boolean(a.featured))'));
+assert.ok(app.includes('const previousSection=useRef(readingPage)'));
+console.log('Thèse non publique : notice cohérente, titre de référence et accès contrôlés.');
