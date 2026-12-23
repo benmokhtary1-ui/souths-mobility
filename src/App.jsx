@@ -4417,7 +4417,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
   // qu une phrase les reprend. Les deux branches passent par le meme format.
   // Les deux branches passent par le même format : la branche à unité
   // concaténait la valeur brute, ce qui donnait « 17.7% » en français.
-  const fmt = v => formatNumber(v,lang)+(indicateur.unit==='%'?' %':indicateur.unit||'');
+  const fmt = v => formatNumber(v,lang)+(indicateur.unit?' '+indicateur.unit:'');
   const scope = region ? countryData[region] || [] : Object.values(countryData).flat();
   const omitted = scope.filter(c=>!Number.isFinite(indicateur.get(c)));
   const contrast=pairInfo && pairedLeader(scope,pairInfo.layer);
@@ -4454,7 +4454,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
       </div>
       <div className="px-6 md:px-8 pb-4 text-sm">
         <p>{L('Couverture','Coverage')} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values')} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
-        {contrast && <p className="mt-2 leading-relaxed">{L('Sur les','Among the')} {contrast.n} {L('pays renseignés pour les deux mesures','countries with both measures')}, {L('premiers selon chaque mesure :','leaders by measure:')} <strong>{leader(contrast.active,'a',pairInfo,contrast.activeTies)}</strong> ({tr(pairInfo.label,lang)}) ; <strong>{leader(contrast.other,'b',other,contrast.otherTies)}</strong> ({tr(other.label,lang)}). <button className="underline font-semibold py-2" type="button" onClick={()=>onComplement(pairInfo.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')}</button></p>}
+        {contrast && <p className="mt-2 leading-relaxed">{L('Parmi les','Among the')} {contrast.n} {L('pays renseignés dans les deux séries','countries with both measures')}, {L('les premiers sont','the leaders are')} <strong>{leader(contrast.active,'a',pairInfo,contrast.activeTies)}</strong> {L('et','and')} <strong>{leader(contrast.other,'b',other,contrast.otherTies)}</strong> {L('selon l’unité retenue.','depending on the chosen unit.')} <button className="underline font-semibold py-2" type="button" onClick={()=>onComplement(pairInfo.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')}</button></p>}
         {omitted.length>0 && <details className="hub-disclosure">
           <summary>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</summary>
           <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
@@ -4805,10 +4805,10 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             angle: { fr: "Effectif à une date donnée ; les stocks de deux années ne s’additionnent pas pour calculer un flux.", en: 'A count at a reference date; stocks from two years cannot be added to calculate a flow.' } },
           { source: { fr: 'Mobilité contrainte', en: 'Forced mobility' },
             mesure: { fr: 'IDMC et HCR.', en: 'IDMC and UNHCR.' },
-            angle: { fr: "Deux périmètres de suivi distincts : les deux séries sont affichées plutôt qu’harmonisées.", en: 'Two distinct monitoring perimeters: both series are shown rather than reconciled.' } },
+            angle: { fr: "Périmètres distincts. Effectifs et ratios pour 100 000 habitants ; populations à mi-année UN DESA 2024 et Banque mondiale 2025.", en: 'Distinct monitoring scopes. Counts and rates per 100,000 residents; mid-year populations from UN DESA 2024 and World Bank 2025.' } },
           { source: { fr: 'Économie', en: 'Economy' },
             mesure: { fr: 'Banque mondiale.', en: 'World Bank.' },
-            angle: {fr:"Transferts personnels et rémunération des salariés, en part du PIB.",en:"Personal transfers and compensation of employees as a share of GDP."} },
+            angle: {fr:"Transferts personnels et rémunération des salariés : montant en USD courants et part du PIB.",en:"Personal transfers and compensation of employees: current USD amount and GDP share."} },
           { source: { fr: 'Droit', en: 'Law' },
             mesure: { fr: "Listes officielles de statut de l’Union africaine.", en: 'Official African Union status lists.' },
             angle: { fr: "La matrice comptabilise les dépôts, distincts des signatures.", en: 'The matrix counts deposits separately from signatures.' } },
@@ -4889,12 +4889,12 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         <div className="px-6 md:px-8 py-4 border-t border-slate-100" style={{ backgroundColor: 'var(--paper-sunk)' }}>
           <Prose className="text-[12px] leading-relaxed" style={{ color: 'var(--ink-soft)' }} lang={lang}>
             {text.comparative_view_desc}{' '}
-            {L(`La médiane retient toutes les valeurs observées en 2024 (${display.remittanceCoverage} pays sur ${display.countryCount}).`,
-              `The median uses all observations for 2024 (${display.remittanceCoverage} of ${display.countryCount} countries).`)}
+            {L(`La médiane retient les valeurs observées en 2024 (${display.remittanceCoverage} pays sur ${display.countryCount}). Le montant additionne uniquement les ${display.remittanceUSDCoverage} pays renseignés ; il ne constitue pas un total exhaustif.`,
+              `The median uses the 2024 observations (${display.remittanceCoverage} of ${display.countryCount} countries). The amount sums only the ${display.remittanceUSDCoverage} reporting countries; it is not an exhaustive total.`)}
           </Prose>
           <Sources lang={lang} items={[
             {label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url},
-            {label:L('Banque mondiale · Transferts personnels reçus','World Bank · Personal remittances received'),url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}
+            {label:L('Banque mondiale · Transferts personnels reçus','World Bank · Personal remittances received'),url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'},USD_SOURCE
           ]}/>
         </div>
       </section></>}
