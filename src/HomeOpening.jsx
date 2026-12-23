@@ -21,7 +21,7 @@ const deposits=key=>countryScope.filter(c=>c.au_treaties[key]).length;
 const africaSilhouette = Object.values(africaCountryPaths).join(' ');
 function AfricaRelief() {
   const id = useId();
-  return <svg className="opening-relief" viewBox="-90 -65 1210 1515" aria-hidden="true" focusable="false">
+  return <svg className="opening-relief" viewBox="-84 -64 1220 1560" aria-hidden="true" focusable="false">
     <defs>
       <path id={`${id}-shape`} d={africaSilhouette}/>
       <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1">

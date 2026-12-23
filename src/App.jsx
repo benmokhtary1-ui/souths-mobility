@@ -50,6 +50,7 @@ import { ACTIVES, LANGUE_DEFAUT, tagDe } from './i18n/langues';
 import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
 import './system.css';
+import './flow.css';
 import Sources from './Sources.jsx';
 import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
 import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
@@ -1448,7 +1449,9 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
       <path d="M95.09 63.91 L94.34 75.6 L90.84 71.27 L85.33 70.4 Z" fill={teinte('pointes', `url(#${dg})`)} />
       <path d="M95.09 36.09 L85.33 29.6 L90.84 28.73 L94.34 24.4 Z" fill={teinte('pointes', `url(#${dg})`)} />
       <circle className="emblem-dot" cx="96" cy="50" r="6.3" fill={teinte('point', t.point)} />
-      <g transform="translate(25.523 26.844) scale(0.04796)"
+      {/* Centre du cadre géographique (503,035 ; 688,565), ramené à
+          (50 ; 50), centre de la marque, sans modifier l’échelle. */}
+      <g transform="translate(25.87444 16.97642) scale(0.04796)"
          fill={teinte('afrique', t.afrique)} stroke={teinte('afrique', t.afrique)}
          strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
         {Object.entries(africaCountryPaths).map(([id, d]) => <path key={id} d={d} />)}
@@ -2327,7 +2330,7 @@ const LateRound = ({ lang }) => {
 // qu’il vient de corriger.
 // Secondary material is still available in full; the summary is a navigation
 // target and browser print expands it temporarily.
-const EditorialDepth = ({title,children}) => {
+const EditorialDepth = ({title,children,continuous=false}) => {
   const ref=useRef(null);
   useEffect(()=>{
     const before=()=>{const el=ref.current;if(el){el.dataset.printWasOpen=String(el.open);el.open=true;}};
@@ -2337,6 +2340,7 @@ const EditorialDepth = ({title,children}) => {
     window.addEventListener('beforeprint',before);window.addEventListener('afterprint',after);window.addEventListener('hashchange',hash);
     return()=>{window.removeEventListener('beforeprint',before);window.removeEventListener('afterprint',after);window.removeEventListener('hashchange',hash);};
   },[]);
+  if(continuous)return <section className="editorial-continuous"><h2>{title}</h2><div className="depth-content">{children}</div></section>;
   return <details ref={ref} className="editorial-depth"><summary data-chapter>{title}</summary><div className="depth-content">{children}</div></details>;
 };
 
@@ -2396,9 +2400,9 @@ function ProjectContact({className,style,compact=false}){
 
 function SectionReading({view,lang,scope}){
   const note=readingFor(view,lang,scope);
-  if(!note)return null;
+  if(!note||view==='library')return null;
   if(view!=='atlas')return <section className="reading-conclusion">
-    <span className="conclusion-kicker">{tr({fr:'Pour aller plus loin',en:'For further enquiry'},lang)}</span>
+    {view==='glossary'&&<span className="conclusion-kicker">{tr({fr:'Pour aller plus loin',en:'For further enquiry'},lang)}</span>}
     <h2>{note.title}</h2>
     <p>{note.body}</p><p>{note.question}</p><Sources lang={lang} items={note.refs}/>
   </section>;
@@ -3928,7 +3932,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
     <div className="carte-continent grid lg:grid-cols-[1fr_15rem] gap-4 items-start"
          ref={cadre}
          data-brossage={classeActive !== null ? 'true' : 'false'}>
-      <svg {...camera} data-quantitative={!categoriel}
+      <svg {...camera} preserveAspectRatio="xMidYMid meet" data-quantitative={!categoriel}
            className="w-full h-auto block"
            data-cadre={region ? 'region' : 'continent'}
            style={region ? { '--carte-h': `${hauteurDuCadre(region)}px` } : undefined}
@@ -4543,7 +4547,7 @@ const SceneFlux = ({lang,filter,running}) => {
   const traces=group.map(traceCorridor).filter(Boolean);
   return (
     <div className="atlas-route-stage">
-      <svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={tr({fr:'Corridors africains',en:'African corridors'},lang)}>
+      <svg viewBox={AFRICA_VIEWBOX} preserveAspectRatio="xMidYMid meet" role="img" aria-label={tr({fr:'Corridors africains',en:'African corridors'},lang)}>
 
         <g className="flux-continent">
           {Object.entries(africaCountryPaths).map(([id, d]) => <path key={id} d={d} />)}
@@ -5232,8 +5236,7 @@ const AtlasJump = ({lang,layer}) => {
   const entry=atlasLayers.find(c=>c.cle===layer);
   return <a className="atlas-jump" href={'/'+lang+'/atlas?couche='+encodeURIComponent(layer)}
     onClick={e=>{if(go && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && e.button===0){e.preventDefault();go(layer)}}}>
-    <MapIcon size={18} aria-hidden="true"/><span>{L('Voir dans l’Atlas','View in Atlas')}</span>
-    <strong>{tr(entry?.question,lang)}</strong><ArrowRight size={17} aria-hidden="true"/>
+    <MapIcon size={14} aria-hidden="true"/><span>{L('Carte dans l’Atlas','Map in the Atlas')} : {tr(entry?.question,lang)}</span><ArrowRight size={14} aria-hidden="true"/>
   </a>;
 };
 
@@ -5435,25 +5438,12 @@ const FilterChip = ({ active, onClick, children }) => (
 );
 
 // Dossier d’une affirmation : citation, verdict, donnees, puis l’appareil critique.
-const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false }) => {
-  const t = tierOf(fiche.confidence_level);
-  const VerdictIcon = t.Icon;
-  const CatIcon = evidenceCategoryIcons[fiche.category.fr] || Globe;
-  const L = faireL(lang);
-
-
-  return (
-    <article className="evidence-dossier bg-white border border-slate-200 break-inside-avoid">
-      {showBack && onBack && (
-        <button
-          onClick={onBack}
-          className="lg:hidden flex items-center gap-1.5 px-6 pt-5 text-[10px] font-bold uppercase tracking-widest text-slate-500"
-        >
-          <ChevronRight className="w-3 h-3 rotate-180" /> {L("Retour au registre", "Back to register")}
-        </button>
-      )}
-
-      <header className="px-6 md:px-8 pt-6 pb-5">
+const ClaimHeading = ({fiche,lang,printComplete=false}) => {
+  const t=tierOf(fiche.confidence_level);
+  const VerdictIcon=t.Icon;
+  const CatIcon=evidenceCategoryIcons[fiche.category.fr]||Globe;
+  const L=faireL(lang);
+  return <header className="claim-heading px-6 md:px-8 pt-6 pb-5">
         <div className="claim-metadata">
           <span className="claim-category"><CatIcon size={15} aria-hidden="true"/>{tr(fiche.category,lang)}</span>
           <span className="claim-verdict" style={{'--verdict-tone':t.color}}>
@@ -5463,8 +5453,19 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false })
         <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900">{tr(fiche.narrative,lang)}</blockquote>
         <p className="text-xs text-slate-500 mt-2">{L('Verdict éditorial. Robustesse de la preuve : non évaluée séparément.','Editorial verdict. Evidence strength: not assessed separately.')}</p>
         {!printComplete&&<PermanentLink key={fiche.id+lang} lang={lang} path={claimPath(lang,fiche.id)} label={L('Lien de cette affirmation','Link to this claim')}/>}
-      </header>
+  </header>;
+};
 
+const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, withoutHeading=false }) => {
+  const L = faireL(lang);
+  return (
+    <article className="evidence-dossier bg-white border border-slate-200 break-inside-avoid">
+      {showBack && onBack && (
+        <button onClick={onBack} className="lg:hidden flex items-center gap-1.5 px-6 pt-5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <ChevronRight className="w-3 h-3 rotate-180" /> {L("Retour au registre", "Back to register")}
+        </button>
+      )}
+      {!withoutHeading&&<ClaimHeading fiche={fiche} lang={lang} printComplete={printComplete}/>}
       <div className="px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
         <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
           {L("Ce que montrent les donn\u00e9es", "What data shows")}
@@ -5503,6 +5504,55 @@ const DataSwitch = ({lang,mode,go}) => (
       aria-pressed={mode===k} onClick={()=>go(k)}>{tr(label,lang)}</button>)}
   </nav>
 );
+// The selected claim is the carousel's centre and the dossier's heading.
+// Only adjacent previews are mounted: navigation is linear, not a competing
+// lecture/selection interface. The content and permanent ID stay shared.
+function EvidenceCarousel({items,selected,choose,lang}) {
+  const L=faireL(lang);
+  const index=items.findIndex(f=>f.id===selected.id);
+  const previous=items[index-1],next=items[index+1];
+  const touch=useRef(null),stage=useRef(null);
+  const move=i=>{
+    if(!items[i])return;choose(items[i].id);
+    if(i===0||i===items.length-1)requestAnimationFrame(()=>stage.current?.focus({preventScroll:true}));
+  };
+  const edge=(fiche,direction)=>{
+    const isNext=direction===1;
+    const label=isNext?L('Affirmation suivante','Next claim'):L('Affirmation précédente','Previous claim');
+    const Arrow=isNext?ChevronRight:ChevronLeft;
+    return <button type="button" className="claim-neighbor" data-side={isNext?'next':'previous'}
+      disabled={!fiche} aria-label={label} onClick={()=>move(index+direction)}>
+      <span className="claim-neighbor-direction"><Arrow size={21} aria-hidden="true"/><span>{label}</span></span>
+      {fiche?<><span className="claim-neighbor-category">{tr(fiche.category,lang)}</span>
+        <span className="claim-neighbor-title">{tr(fiche.narrative,lang)}</span></>:<span className="claim-neighbor-category">{(isNext?L('Fin de la sélection','End of selection'):L('Début de la sélection','Start of selection'))}</span>}
+    </button>;
+  };
+  return <section className="claim-carousel print:hidden" id="evidence-deck" ref={stage} role="region" aria-roledescription={L('carrousel','carousel')}
+    aria-label={L('Parcourir les affirmations','Browse claims')} tabIndex={-1}
+    onKeyDown={e=>{
+      if(!e.target.closest('.claim-neighbor')&&e.target!==e.currentTarget&&!e.target.matches('.claim-carousel-current'))return;
+      const dest={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:items.length-1}[e.key];
+      if(dest==null)return;e.preventDefault();move(dest);
+    }}>
+    <div className="claim-carousel-top">
+      <span>{L('À l’épreuve des faits','Testing the evidence')}</span>
+      <span role="status" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
+    </div>
+    <div className="claim-carousel-track" data-single={items.length===1}>
+      {items.length>1&&edge(previous,-1)}
+      <div className="claim-carousel-current" key={selected.id} data-result={selected.id} role="group" tabIndex={-1}
+        aria-roledescription={L('diapositive','slide')} aria-label={L('Affirmation','Claim')+' '+(index+1)+' / '+items.length}
+        onTouchStart={e=>{const p=e.changedTouches[0];touch.current=e.target.closest('a,button')?null:[p.clientX,p.clientY];}}
+        onTouchCancel={()=>{touch.current=null;}}
+        onTouchEnd={e=>{if(!touch.current)return;const p=e.changedTouches[0],dx=p.clientX-touch.current[0],dy=p.clientY-touch.current[1];touch.current=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(index+(dx<0?1:-1));}}>
+        <ClaimHeading fiche={selected} lang={lang}/>
+      </div>
+      {items.length>1&&edge(next,1)}
+    </div>
+    <div className="claim-carousel-meter" aria-hidden="true"><span style={{width:100*(index+1)/items.length+'%'}}/></div>
+  </section>;
+}
+
 const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
@@ -5567,10 +5617,19 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId,
     "🔴": L('Non étayé / contredit', 'Not substantiated / contradicted')
   }[level] || level);
 
-  const revealDossier=()=>requestAnimationFrame(()=>{const el=document.getElementById('evidence-dossier');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});});
-  const revealDeck=()=>{const el=document.getElementById('evidence-deck');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});};
+  const selectedIndex=results.findIndex(r=>r.id===selectedId);
+  const following=results[selectedIndex+1];
+  const continueReading=()=>{
+    if(!following)return;
+    setSelectedId(following.id);
+    requestAnimationFrame(()=>{
+      const el=document.getElementById('evidence-deck');
+      el?.focus({preventScroll:true});
+      el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});
+    });
+  };
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="verification-flow space-y-8 animate-in fade-in duration-500">
       <PageHeader
         badge={text.headers.evidence.badge}
         plate={"Pl. III"}
@@ -5581,20 +5640,12 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId,
         icon={Search}
       />
       <DataSwitch mode="evidence" lang={lang} go={go}/>
-      {/* ------- Ce que la note évalue -------
-          La portée vient AVANT la première affirmation : sans elle, le lecteur
-          prend une sélection d’auteur pour un échantillon, ou le verdict pour une mesure de confiance. */}
-
-      {/* ------- Les affirmations, et de quoi les restreindre -------
-          Le titre, la phrase qui dit ce que fait une fiche, la barre qui
-          restreint le corpus, le rail qui le parcourt : quatre blocs separes
-          par deux titres, pour un seul geste — on choisit ce qu on lit, puis
-          on le lit. Le titre qui coiffait la barre annoncait une recherche qui
-          s annonce toute seule ; il a disparu, et la barre a
-          rejoint ce qu elle filtre. */}
       <div className="claim-workspace">
-        <h2 className="sr-only">{L('Les affirmations, une par une','The claims, one by one')}</h2>
         <p className="claim-scope">{L('Sélection éditoriale, non mesure de la fréquence des affirmations. Les verdicts portent sur les données examinées.','Editorial selection, not a measure of how widely claims are held. Verdicts refer to the evidence examined.')}</p>
+        {selected&&<EvidenceCarousel items={results} selected={selected} choose={setSelectedId} lang={lang}/>}
+        <details className="claim-filter-disclosure print:hidden">
+          <summary><Search size={18} aria-hidden="true"/><span>{L('Rechercher et filtrer','Search and filter')}</span>
+            <span className="claim-filter-count">{results.length} / {evidenceCheckData.length}</span><ChevronDown size={17} aria-hidden="true"/></summary>
       <div className="claim-filters bg-white border border-slate-200 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center gap-3 px-3 py-2.5 border-b border-slate-100">
           <div className="relative flex-1">
@@ -5644,6 +5695,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId,
           </label>
         </div>
       </div>
+        </details>
       </div>
 
       {results.length === 0 ? (
@@ -5652,31 +5704,14 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId,
           <Prose className="text-sm text-slate-500" lang={lang}>{L("Aucune affirmation ne correspond \u00e0 cette recherche.", "No claim matches this search.")}</Prose>
         </div>
       ) : (
-        <>
         <div className="print:hidden evidence-dossier-wrap" id="evidence-dossier" tabIndex={-1}>
-          {selected ? <>
-            <div className="evidence-dossier-toolbar">
-              <span aria-live="polite">{L('Dossier','Claim')} {results.findIndex(r=>r.id===selected.id)+1} / {results.length}</span>
-              {results.length>1&&<button type="button" className="story-jump deck-jump" onClick={revealDeck}>{L('Feuilleter les dossiers','Browse claims')} <ArrowRight size={16} aria-hidden="true"/></button>}
-              {results.length>1 && <div className="evidence-dossier-arrows">
-                <button type="button" className="couche-btn" aria-label={L('Affirmation précédente','Previous claim')} onClick={()=>setSelectedId(results[(results.findIndex(r=>r.id===selected.id)-1+results.length)%results.length].id)}><ChevronLeft size={18} aria-hidden="true"/></button>
-                <button type="button" className="couche-btn" aria-label={L('Affirmation suivante','Next claim')} onClick={()=>setSelectedId(results[(results.findIndex(r=>r.id===selected.id)+1)%results.length].id)}><ChevronRight size={18} aria-hidden="true"/></button>
-              </div>}
-            </div>
-            <div key={selected.id} data-result={selected.id} className="fiche-entree">
-              <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} />
-            </div>
-          </> : <div className="etat-vide"><Prose lang={lang}>{L('Sélectionnez une affirmation pour lire son analyse.','Select a claim to read its analysis.')}</Prose></div>}
+          {selected&&<div key={selected.id} className="fiche-entree">
+            <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} withoutHeading/>
+          </div>}
+          {selected&&following&&<button type="button" className="claim-continue" onClick={continueReading}>
+            <span>{L('Dossier suivant','Next claim')}<strong>{tr(following.narrative,lang)}</strong></span><ArrowRight size={20} aria-hidden="true"/>
+          </button>}
         </div>
-        {results.length>1 && <div className="evidence-deck print:hidden" id="evidence-deck" tabIndex={-1}>
-          <h2>{L('Explorer les autres affirmations','Explore other claims')}</h2>
-          <Carrousel items={results} carte={CarteFeuillet} lang={lang} choisie={selectedId} onChoisir={setSelectedId} onOpen={revealDossier}
-            etiquette={L('Feuilleter les dossiers','Browse claims')} aria={L(results.length+' affirmations',results.length+' claims')}/>
-          <button type="button" className="story-jump" onClick={revealDossier}>
-            {L('Lire le dossier sélectionné','Read the selected claim')} <ArrowRight size={16} aria-hidden="true"/>
-          </button>
-        </div>}
-        </>
       )}
 
       <BarreSection lang={lang} report={{id:'evidence',items:results}}>
@@ -6536,7 +6571,7 @@ const TabForced = ({ text, lang, children }) => {
 
 </div>
         {/* Ce qu’un etat instantane masquait : la pente sur dix ans. */}
-        <EditorialDepth title={L('Évolution 2014–2024','Change over 2014–2024')}>
+        <EditorialDepth continuous title={L('Évolution 2014–2024','Change over 2014–2024')}>
         <div className="mt-8 pt-6" style={{ borderTop: '1px solid var(--rule)' }}>
           <p className="surtitre">
             {L('Une décennie de bascule (HCR, 2014 → 2024)', 'A decade of shift (UNHCR, 2014 → 2024)')}
@@ -6646,13 +6681,13 @@ const VOLETS_MOBILITES = {
 
 const TabMobilites = ({ text, lang, volet, setVolet }) => {
   const L = faireL(lang);
-  const volets = Object.entries(VOLETS_MOBILITES).map(([cle, label]) => ({ cle, label }));
+  const volets = ['corridors','travail','contraintes','climat'].map(cle=>({cle,label:VOLETS_MOBILITES[cle]}));
   // La bascule est passee en enfant au volet, qui la place sous son bandeau :
   // au-dessus du titre, elle flottait sans rien a quoi se rattacher.
   const bascule = (
     <div className="mb-2 -mt-2">
 
-    <nav className="bascule-groupe section-switch flex flex-wrap gap-2" aria-label={L('Volets de la section', 'Section panes')}>
+    <nav className="bascule-groupe section-switch flow-subnav mobility-subnav" aria-label={L('Thèmes des mobilités', 'Mobility topics')}>
         {volets.map(v => (
           <button
             key={v.cle}
@@ -7298,14 +7333,6 @@ const TabCorridors = ({ text, lang, children }) => {
       </BarreSection>
       {children}
       <AtlasRoutes lang={lang}/>
-      <CorridorCases lang={lang}/>
-      <AtlasJump lang={lang} layer="corridors"/>
-      <EditorialDepth title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
-        <FieldNotes lang={lang} topic="internal"/>
-        <Ghana lang={lang} exportRows={exportRows}/>
-        <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
-      </EditorialDepth>
-
       <Reperes
         lang={lang}
         titre={{ fr: "Un corridor, une route : deux objets qu’on confond",
@@ -7333,6 +7360,14 @@ const TabCorridors = ({ text, lang, children }) => {
           en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
         }}
       />
+      <CorridorCases lang={lang}/>
+      <EditorialDepth continuous title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
+        <FieldNotes lang={lang} topic="internal"/>
+        <Ghana lang={lang} exportRows={exportRows}/>
+        <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
+      </EditorialDepth>
+      <AtlasJump lang={lang} layer="corridors"/>
+
 
 
       <AfricanCounterpoint
@@ -7380,7 +7415,7 @@ const TabCorridors = ({ text, lang, children }) => {
       {/* Ce que valent 64 % : la meme mesure, pour toutes les regions. La
           publication d'UN DESA la donne region par region ; on la pose sans
           trier, et l'ordre place l'Europe devant l'Afrique. */}
-      <EditorialDepth title={L('Mettre les mobilités africaines en perspective mondiale','African mobility in global perspective')}>
+      <EditorialDepth continuous title={L('Mettre les mobilités africaines en perspective mondiale','African mobility in global perspective')}>
 <BandeChiffres lang={lang} chiffres={[
         { valeur: '≈ 25', unite: { fr: 'millions', en: 'million' },
           quoi: { fr: 'd’Africains vivent dans un autre pays africain', en: 'Africans live in another African country' },
@@ -7683,13 +7718,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         {activeSdgzTab === 'recs' && <CsvButton onClick={exportRecsCSV} label={tr({ fr: "CER (CSV)", en: "RECs (CSV)" }, lang)} />}
         {activeSdgzTab === 'matrix' && <CsvButton onClick={exportLegalMatrixCSV} label={tr({ fr: "Séjours · sélection (CSV)", en: "Stays · selection (CSV)" }, lang)} />}
       </BarreSection>
-      <nav aria-label={tr({fr:"Gouvernance",en:"Governance"},lang)} className="bascule-groupe section-switch">
-        {governanceViews.slice(0,3).map(([id,fr,en])=><button key={id} type="button" className="couche-btn" data-actif={id===activeSdgzTab} aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</button>)}
-        <button type="button" className="couche-btn" aria-pressed={['sdgs','gcm','gcr'].includes(activeSdgzTab)} onClick={()=>setActiveSdgzTab(['sdgs','gcm','gcr'].includes(activeSdgzTab)?activeSdgzTab:'sdgs')}>{L('Cadres mondiaux','Global frameworks')}</button>
+      <nav aria-label={tr({fr:"Gouvernance",en:"Governance"},lang)} className="bascule-groupe section-switch flow-subnav governance-subnav">
+        {governanceViews.map(([id,fr,en])=><button key={id} type="button" className="couche-btn" data-actif={id===activeSdgzTab} aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</button>)}
       </nav>
-      {['sdgs','gcm','gcr'].includes(activeSdgzTab)&&<nav className="chart-select global-frameworks" aria-label={L('Cadres mondiaux','Global frameworks')}>
-        {governanceViews.slice(3).map(([id,fr,en])=><button key={id} type="button" className="couche-btn" aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</button>)}
-      </nav>}
       {['au','recs','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
       {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
 
@@ -8073,7 +8104,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <AtlasJump lang={lang} layer="ratifie"/>
               <AnchoringMatrix lang={lang} />
               <GovernanceCross lang={lang}/>
-              <EditorialDepth title={L("De la norme à la mise en œuvre : institutions et programmes","From norms to implementation: institutions and programmes")}>
+              <EditorialDepth continuous title={L("De la norme à la mise en œuvre : institutions et programmes","From norms to implementation: institutions and programmes")}>
 <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                 <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
@@ -8512,10 +8543,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
 const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
-  // La bibliotheque n’avait qu’un axe de filtre : la famille. Elle porte pourtant
-  // quinze types, trois periodes et douze entrees essentielles, dont aucun n’etait
-  // atteignable. Trois axes s’ajoutent, tous en pastilles visibles d’un coup —
-  // pas en listes deroulantes qui cachent ce qu’elles proposent.
+  // Les trois axes sont ouverts à la recherche dans une seule ligne de filtres.
   const [filtreType, setFiltreType] = useState('tous');
   const [filtrePeriode, setFiltrePeriode] = useState('toutes');
   const [seulementEssentielles, setSeulementEssentielles] = useState(!entry);
@@ -8564,126 +8592,105 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
 
   const noResults = filteredSections.length === 0;
 
+  const L = faireL(lang);
+  const citationNote = readingFor('library',lang);
+  const hasFilters = !!query || activeFilter!=='all' || filtreType!=='tous' || filtrePeriode!=='toutes' || seulementEssentielles;
+  const clearFilters = () => {
+    setSearchTerm(''); setActiveFilter('all'); setFiltreType('tous'); setFiltrePeriode('toutes'); setSeulementEssentielles(false);
+  };
+
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader
-        badge={text.headers.library.badge}
-        plate={"Pl. IX"}
-        lang={lang}
-        title={text.headers.library.title}
-        highlight={text.headers.library.highlight}
-        desc={text.headers.library.desc}
-        icon={BookOpen}
-      />
-
-      <BarreSection lang={lang} report={{id:'library',items:filteredSections}}>
-        {filteredSections.length>0 && <CsvButton onClick={()=>exportLibraryCSV(filteredSections)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
-      </BarreSection>
-
-      {/* QUATRE COMPTES ÉCRITS À LA MAIN, DONT TROIS AVAIENT DÉRIVÉ.
-            Ce panneau annonçait « Soixante-sept références » quand le bandeau,
-            six centimètres plus haut, en annonçait 70 — celui-là les comptait.
-            La première famille disait 28 pour 31, et le pied « douze
-            essentielles » pour quatorze. Les quatre nombres avaient été justes
-            le jour où on les a tapés, et la bibliothèque a grandi sans eux.
-
-            La plateforme demande partout qu'un chiffre se recalcule plutôt
-            qu'il ne se reprenne. Sa propre bibliographie n'y échappe pas : les
-            comptes viennent désormais de `libraryData`, et ne peuvent plus
-            vieillir. */}
+    <section className="library-editorial animate-in fade-in duration-500">
       {children}
-      <button type="button" className="couche-btn library-essential" aria-pressed={seulementEssentielles} onClick={()=>{setSeulementEssentielles(v=>!v);setActiveFilter('all');setFiltreType('tous');setFiltrePeriode('toutes');setSearchTerm('');}}>
-        <Star size={16} aria-hidden="true"/> {tr({fr:'Références pour commencer',en:'Starting references'},lang)} ({nbEssentiels})
-      </button>
+      <header className="library-heading project-intro-heading">
+        <span className="essay-kicker">{text.headers.library.badge}</span>
+        <h1>{text.headers.library.title}</h1>
+        <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
+      </header>
 
-      <div className="bg-white p-4 md:p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <div className="relative">
-          <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" aria-hidden="true" />
+      <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>
+        <label htmlFor="library-search-input" className="library-search-label">{L('Rechercher une référence','Find a reference')}</label>
+        <div className="library-search-input">
+          <Search size={20} aria-hidden="true"/>
           <input
-            type="text"
-            aria-label={tr({ fr: 'Rechercher dans la bibliothèque', en: 'Search the library' }, lang)}
-            placeholder={tr({ fr: "Rechercher une source, un auteur, un mot-clé…", en: "Search a source, author, keyword…" }, lang)}
+            id="library-search-input"
+            type="search"
+            placeholder={L("Une source, un auteur, un mot-clé…","A source, author, keyword…")}
             value={searchTerm}
-            onChange={(e) => {setSearchTerm(e.target.value);if(e.target.value.trim())setSeulementEssentielles(false);}}
-            className="w-full bg-slate-50 border border-slate-200 text-sm rounded-lg ps-10 pe-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-shadow"
+            onChange={e=>{setSearchTerm(e.target.value);if(e.target.value.trim())setSeulementEssentielles(false);}}
           />
         </div>
-        <div className="bascule-groupe flex flex-wrap gap-2">
-          <button
-            onClick={() => {setActiveFilter('all');setSeulementEssentielles(false);}}
-            data-actif={activeFilter === 'all' && !seulementEssentielles ? 'true' : 'false'}
-            className="bascule transition-all border"
-          >
-            {tr({ fr: 'Tout voir', en: 'View All' }, lang)} ({totalDocs})
-          </button>
-          {libraryData.map((section, idx) => (
-            <button
-              key={idx}
-              onClick={() => {setActiveFilter(String(idx));setSeulementEssentielles(false);}}
-              data-actif={activeFilter === String(idx) && !seulementEssentielles ? 'true' : 'false'}
-              className="bascule transition-all border"
-            >
-              {tr(section.section, lang)} ({section.items.length})
-            </button>
-          ))}
+        <div className="library-filter-fields">
+          <label>
+            <span>{L('Famille','Collection')}</span>
+            <select value={activeFilter} onChange={e=>{setActiveFilter(e.target.value);setSeulementEssentielles(false);}}>
+              <option value="all">{L('Toutes les familles','All collections')} ({totalDocs})</option>
+              {libraryData.map((section,idx)=><option key={idx} value={String(idx)}>{tr(section.section,lang)} ({section.items.length})</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{L('Type','Type')}</span>
+            <select value={filtreType} onChange={e=>{setFiltreType(e.target.value);setSeulementEssentielles(false);}}>
+              <option value="tous">{L('Tous les types','All types')}</option>
+              {Object.entries(FAMILLES_TYPE).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{L('Période','Period')}</span>
+            <select value={filtrePeriode} onChange={e=>{setFiltrePeriode(e.target.value);setSeulementEssentielles(false);}}>
+              <option value="toutes">{L('Toutes les périodes','All periods')}</option>
+              {Object.entries(PERIODES).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
+            </select>
+          </label>
         </div>
-
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="grid gap-1 text-sm">
-          <span className="surtitre">{tr({fr:'Type',en:'Type'},lang)}</span>
-          <select className="w-full bg-white rounded-md border border-slate-200 px-3 py-2" value={filtreType} onChange={e=>{setFiltreType(e.target.value);setSeulementEssentielles(false);}}>
-            <option value="tous">{tr({fr:'Tous les types',en:'All types'},lang)}</option>
-            {Object.entries(FAMILLES_TYPE).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm">
-          <span className="surtitre">{tr({fr:'Période',en:'Period'},lang)}</span>
-          <select className="w-full bg-white rounded-md border border-slate-200 px-3 py-2" value={filtrePeriode} onChange={e=>{setFiltrePeriode(e.target.value);setSeulementEssentielles(false);}}>
-            <option value="toutes">{tr({fr:'Toutes les périodes',en:'All periods'},lang)}</option>
-            {Object.entries(PERIODES).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
-          </select>
-        </label>
-      </div>
-      </div>
-          {/* Le compte se dit : sans lui, on ne sait pas si un filtre a mordu. */}
-          <p className="text-xs pt-3 border-t border-slate-100" style={{ color: 'var(--muted)' }} aria-live="polite">
-            {(query || activeFilter!=='all' || filtreType!=='tous' || filtrePeriode!=='toutes' || seulementEssentielles) &&
-          <button type="button" className="filter-clear print:hidden" onClick={()=>{
-            setSearchTerm(''); setActiveFilter('all'); setFiltreType('tous'); setFiltrePeriode('toutes'); setSeulementEssentielles(false);
-          }}><X size={14} aria-hidden="true"/>{faireL(lang)('Effacer les filtres','Clear filters')}</button>}
-        {nbResultats === totalDocs
-              ? tr({ fr: `${totalDocs} références`, en: `${totalDocs} references` }, lang)
-              : tr({ fr: `${nbResultats} référence${nbResultats > 1 ? 's' : ''} sur ${totalDocs}`,
-                     en: `${nbResultats} of ${totalDocs} references` }, lang)}
-          </p>
-
-      <div className="space-y-8">
-        {noResults ? (
-          <div className="etat-vide">
-            <Search aria-hidden="true" />
-            <Prose className="text-slate-500 text-sm" lang={lang}>{tr({ fr: "Aucune source ne correspond à votre recherche.", en: "No source matches your search." }, lang)}</Prose>
+        <div className="library-result-bar">
+          <label className="library-starting">
+            <input type="checkbox" checked={seulementEssentielles} onChange={e=>{
+              setSeulementEssentielles(e.target.checked);setActiveFilter('all');setFiltreType('tous');setFiltrePeriode('toutes');setSearchTerm('');
+            }}/>
+            <span>{L('Références pour commencer','Starting references')} ({nbEssentiels})</span>
+          </label>
+          <div className="library-result-count">
+            <span aria-live="polite">
+              {nbResultats===totalDocs
+                ? L(`${totalDocs} références`,`${totalDocs} references`)
+                : L(`${nbResultats} référence${nbResultats>1?'s':''} sur ${totalDocs}`,`${nbResultats} of ${totalDocs} references`)}
+            </span>
+            {hasFilters&&<button type="button" className="library-clear print:hidden" onClick={clearFilters}>
+              <X size={15} aria-hidden="true"/>{L('Tout voir','View all')}
+            </button>}
           </div>
-        ) : (
-          filteredSections.map((section) => (
-            <div key={section.idx} className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-              <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-5 border-b border-slate-100 pb-3">
-                <section.icon className="w-5 h-5 me-2.5 text-amber-700" />
-                {tr(section.section, lang)}
-                <span data-hors-ancre className="ms-2.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{section.items.length}</span>
-              </h3>
-              <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-                {section.items.map((item, iIdx) => <LibraryCard key={item.title+iIdx} item={item} lang={lang} />)}
-              </div>
-            </div>
-          ))
-        )}
-
-        <div className="aparte aparte--reserve text-xs leading-relaxed">
-          {tr({fr:`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,en:`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`},lang)}
         </div>
+      </section>
+
+      <div className="library-results">
+        {noResults?(
+          <div className="etat-vide">
+            <Search aria-hidden="true"/>
+            <Prose lang={lang}>{L("Aucune source ne correspond à votre recherche.","No source matches your search.")}</Prose>
+          </div>
+        ):filteredSections.map(section=>(
+          <section key={section.idx} className="library-collection" aria-labelledby={'library-collection-'+section.idx}>
+            <header className="library-collection-heading">
+              <h2 id={'library-collection-'+section.idx}>{tr(section.section,lang)}</h2>
+              <span data-hors-ancre>{section.items.length}</span>
+            </header>
+            <div className="library-reference-list">
+              {section.items.map((item,iIdx)=><LibraryCard key={item.title+iIdx} item={item} lang={lang}/>)}
+            </div>
+          </section>
+        ))}
       </div>
-    </div>
+      <aside className="library-citation">
+        <h2>{citationNote.title}</h2>
+        <p>{citationNote.body} {citationNote.question}</p>
+        <Sources lang={lang} items={citationNote.refs}/>
+        <p className="library-access-note">{L(`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`)}</p>
+      </aside>
+      <BarreSection lang={lang} report={{id:'library',items:filteredSections}}>
+        {filteredSections.length>0&&<CsvButton onClick={()=>exportLibraryCSV(filteredSections)} label={L('Résultats · CSV','Results · CSV')}/>}
+      </BarreSection>
+    </section>
   );
 };
 
@@ -8908,18 +8915,18 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
 // assez ce qu’il contient pour qu’on decide sans l’ouvrir.
 const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes = [], pied = null, children }) => {
   return (
-    <details className="hub-guide" key={tr(titre,lang)}>
-      <summary>{tr(titre,lang)}</summary>
-      <div className="guide-body">
+    <section className="reading-orientation" key={tr(titre,lang)}>
+      <h2>{tr(titre,lang)}</h2>
+      <div className="orientation-body">
 
-          <Prose className="text-sm leading-relaxed max-w-3xl mb-6" style={{ color: 'var(--ink-soft)' }} lang={lang}>
+          <Prose className="orientation-lead" style={{ color: 'var(--ink-soft)' }} lang={lang}>
             {tr(chapeau, lang)}
           </Prose>
 
           {notions.length > 0 && (
-            <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 mb-7">
+            <dl className="orientation-terms">
               {notions.map((n, i) => (
-                <div key={i} className="border-s-2 ps-4" style={{ borderColor: 'var(--accent-filet)' }}>
+                <div key={i} className="orientation-term" style={{ borderColor: 'var(--accent-filet)' }}>
                   <dt className="font-serif font-bold text-[15px] text-slate-900 mb-1">{tr(n.mot, lang)}</dt>
                   <dd className="text-[13px] leading-relaxed" style={{ color: 'var(--ink-soft)' }}>{tr(n.sens, lang)}</dd>
                 </div>
@@ -8930,7 +8937,7 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
           {lignes.length > 0 && (
             /* La table dit deux choses de chaque source, et la seconde compte
                autant que la premiere : ce qu’elle ne voit pas. */
-            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+            <div className="orientation-table overflow-x-auto">
               <table className="w-full text-[13px] border-collapse">
                 <thead>
                   <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -8965,7 +8972,7 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
           )}
           {children}
         </div>
-    </details>
+    </section>
 
   );
 };
@@ -8997,7 +9004,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <Coverage lang={lang} exportRows={exportRows}/>
-      <EditorialDepth title={L('La mobilité vue par les habitants · enquête Afrobarometer','Mobility through residents’ eyes · Afrobarometer survey')}>
+      <EditorialDepth continuous title={L('La mobilité vue par les habitants · enquête Afrobarometer','Mobility through residents’ eyes · Afrobarometer survey')}>
         <SurveyPanel lang={lang} exportRows={exportRows}/>
       </EditorialDepth>
       </> : <>
@@ -10842,7 +10849,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} page={activeTab==='evidence'?'data':['sources','data'].includes(activeTab)?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>allerVers(id==='data'?'evidence':id)} lang={lang}>
+        <SectionNav items={navigation} page={activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');allerVers(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):
@@ -10914,8 +10921,8 @@ export default function App() {
         <SectionReading lang={lang} scope={currentCountries}
           view={activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:
             activeTab==='about'?activeResourceTab:activeTab}/>
-        <NextReading lang={lang} tab={activeTab}/>
         </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
+        <NextReading lang={lang} tab={activeTab}/>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
             section en a un : sans cela, un tirage des « Corridors » se citait
             « Mobilités », et l’on ne retrouvait pas ce qu’on avait imprimé. */}

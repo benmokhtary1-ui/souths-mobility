@@ -51,7 +51,7 @@ function brandForm() {
   ops.push('0 J '+rgb(ringColor(70))+' rg 95.09 63.91 m 94.34 75.6 l 90.84 71.27 l 85.33 70.4 l h f');
   ops.push(rgb(ringColor(30))+' rg 95.09 36.09 m 85.33 29.6 l 90.84 28.73 l 94.34 24.4 l h f');
   ops.push(rgb('A5ABB8')+' rg '+circleArc(96,50,6.3,0,360)+' h f');
-  ops.push('q .04796 0 0 .04796 25.523 26.844 cm '+rgb('FFFDF9')+' rg '+rgb('FFFDF9')+' RG 4 w 1 J 1 j');
+  ops.push('q .04796 0 0 .04796 25.87444 16.97642 cm '+rgb('FFFDF9')+' rg '+rgb('FFFDF9')+' RG 4 w 1 J 1 j');
   for(const path of Object.values(africaCountryPaths)){
     const cmds=path.replace(/([ML])(-?[\d.]+),(-?[\d.]+)|Z/g,(_,op,a,b)=>op?a+' '+b+(op==='M'?' m ':' l '):'h ');
     if(/[^.0-9mlh -]/.test(cmds))throw new Error('Unexpected emblem path');
