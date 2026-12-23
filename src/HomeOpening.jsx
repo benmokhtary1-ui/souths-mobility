@@ -69,10 +69,10 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const note=openingNote(lang);
   const sectionNames={geography:L('Géographie','Geography'),rights:L('Normes','Norms'),integration:L('Pratiques','Practice'),knowledge:L('Connaissances','Knowledge')};
   const leads={
-    geography:L('Les mobilités dessinent des territoires que les frontières politiques ne suffisent pas à décrire.','Mobility connects territories in ways national boundaries cannot fully describe.'),
-    rights:L('Les instruments africains ont élargi les catégories de protection. Franchir une frontière change le droit applicable et les autorités compétentes.','African instruments have widened protection categories. Crossing a border changes the applicable law and competent authorities.'),
-    integration:L('L’intégration se joue entre les engagements adoptés, les règles nationales et les décisions administratives qui leur donnent une portée concrète.','Integration takes shape between adopted commitments, national rules and the administrative decisions that give them practical effect.'),
-    knowledge:L('Compter les personnes et comprendre leur mobilité sont deux opérations différentes. Les catégories retenues déterminent ce qui devient visible.','Counting people and understanding their mobility are different tasks. The categories used determine what becomes visible.')
+    geography:L('Les circulations africaines dessinent des espaces sociaux et économiques que les frontières politiques ne suffisent pas à décrire. Elles invitent à penser l’intégration à partir de ces réalités.','African mobility shapes social and economic spaces that national boundaries cannot fully describe. It invites us to understand integration through these realities.'),
+    rights:L('Les institutions africaines ont élaboré des instruments de protection qui répondent à des réalités propres au continent. Leur portée dépend aussi du droit national et de l’accès aux droits.','African institutions have developed protection instruments addressing the continent’s own realities. Their reach also depends on national law and access to rights.'),
+    integration:L('L’intégration avance par des engagements communs dont les États négocient, traduisent ou parfois suspendent la portée. Elle demeure inégale et se manifeste jusque dans les décisions administratives.','Integration advances through shared commitments whose reach states negotiate, translate or sometimes suspend. It remains uneven, taking shape in everyday administrative decisions.'),
+    knowledge:L('Les données participent à la définition des priorités migratoires. La capacité de l’Afrique à produire ses propres catégories compte, autant que les conditions de leur collecte, de leur financement et de leur usage.','Data help shape migration priorities. Africa’s capacity to develop its own categories matters, as do the conditions under which data are collected, funded and used.')
   };
   const links={
     geography:[[L('Explorer les corridors','Explore migration corridors'),()=>go('mobilites')],[L('Consulter les recensements','Explore censuses'),()=>go('sources')]],
@@ -93,7 +93,7 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
         <span className="chapter-no">0{i+1} / 04 <i/> {sectionNames[id]}</span>
         <h2 id={'story-title-'+id}>{title}</h2>
         <p className="chapter-lead">{leads[id]}</p>
-        {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où la norme rencontre la procédure et l’expérience vécue.','The national in-between: where norms meet procedure and lived experience.')}</p>}
+        {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
         <div className="essay-actions print:hidden">{links[id].map(jump)}</div>
       </div>
       <EvidenceFigure id={id} lang={lang}/>

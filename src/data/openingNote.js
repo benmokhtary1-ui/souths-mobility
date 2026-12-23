@@ -63,7 +63,7 @@ export function openingNote(language='fr') {
     fr:{
       label:'Note d’ouverture',
       title:'Les mobilités au cœur du projet africain',
-      lead:'Que signifie pouvoir faire sa vie à l’échelle de l’Afrique ? Pour une commerçante qui traverse la frontière chaque semaine, pour un étudiant qui souhaite faire reconnaître son diplôme ou pour une famille en quête de protection, l’intégration se joue dans des décisions très concrètes. Qui peut partir, rester, revenir et faire valoir ses droits ? Ces questions donnent sa raison d’être à African Mobility Hub.',
+      lead:'Que signifie pouvoir faire sa vie à l’échelle de l’Afrique ? Pour une commerçante qui traverse la frontière chaque semaine, pour un étudiant qui souhaite faire reconnaître son diplôme ou pour une famille en quête de protection, l’intégration se joue dans des décisions très concrètes. Qui peut partir, rester, revenir et faire valoir ses droits ? Ces questions donnent sa raison d’être à African Mobility Hub. Les sociétés et les institutions africaines ont leurs propres manières de définir, d’organiser et de négocier les mobilités. Comprendre leur portée suppose aussi d’en examiner les contradictions et les rapports de pouvoir qui les traversent.',
       chapters:[
         {
           id:'geography',title:'Où se construit l’espace africain ?',
@@ -86,7 +86,7 @@ export function openingNote(language='fr') {
           paragraphs:[
             `L’Agenda 2063 place la libre circulation au cœur de l’intégration. Le protocole de 2018 distingue l’entrée, la résidence et l’établissement. Au 8 août 2023, seuls ${deposits('free_movement')} des 54 pays avaient déposé leur instrument auprès de l’Union africaine. Des accords régionaux peuvent déjà ouvrir certains de ces droits.`,
             `Dans les ${n} pays couverts par Afrobarometer en 2024 et 2025, ${support} % des adultes en moyenne défendent la liberté de vivre et de travailler dans un autre pays de leur région. À une autre question, ${difficult} % jugent difficile de franchir les frontières pour travailler ou commercer. D’après le calcul du Hub, chacune de ces réponses est majoritaire dans ${both} pays. Ce rapprochement des résultats nationaux ne permet pas de savoir qui a donné les deux réponses.`,
-            'Nous appelons « entre-deux national » cet espace de décision où l’État traduit un engagement africain en règles, en pièces à fournir et en voies de recours. Une administration peut faciliter l’exercice d’un droit, en restreindre l’accès ou le laisser sans effet. Pour le comprendre, il faut confronter le texte régional aux consignes reçues au guichet et au récit des personnes concernées.'
+            'Nous appelons « entre-deux national » cet espace de décision où l’État traduit un engagement africain en règles, en pièces à fournir et en voies de recours. Une administration peut faciliter l’exercice d’un droit, en restreindre l’accès ou le laisser sans effet. Les désaccords peuvent conduire à des ajustements ; ils peuvent aussi suspendre durablement un engagement. Pour le comprendre, il faut confronter le texte régional aux consignes reçues au guichet et au récit des personnes concernées.'
           ]
         },
         {
@@ -102,7 +102,7 @@ export function openingNote(language='fr') {
     en:{
       label:'Opening note',
       title:'Mobility at the heart of Africa’s shared future',
-      lead:'What does it mean to be able to build a life across Africa? For a trader crossing a border every week, a graduate seeking recognition of a degree or a family looking for protection, integration takes shape in everyday decisions. Who can leave, stay, return and claim their rights? These questions are the starting point for African Mobility Hub.',
+      lead:'What does it mean to be able to build a life across Africa? For a trader crossing a border every week, a graduate seeking recognition of a degree or a family looking for protection, integration takes shape in everyday decisions. Who can leave, stay, return and claim their rights? These questions are the starting point for African Mobility Hub. African societies and institutions have their own ways of defining, organising and negotiating mobility. Understanding their reach also requires attention to contradictions and the power relations that shape them.',
       chapters:[
         {
           id:'geography',title:'Where does African integration take shape?',
@@ -125,7 +125,7 @@ export function openingNote(language='fr') {
           paragraphs:[
             `Agenda 2063 places free movement at the heart of integration. The 2018 protocol distinguishes entry, residence and establishment. As of 8 August 2023, only ${deposits('free_movement')} of the 54 countries had deposited their instruments with the African Union. Regional agreements may already confer some of these rights.`,
             `Across the ${n} countries surveyed by Afrobarometer in 2024 and 2025, an average of ${support}% of adults favoured the freedom to live and work elsewhere in their region. Asked separately, ${difficult}% described crossing borders for work or trade as difficult. The Hub counted ${both} countries where each view commanded a majority. National percentages cannot tell us which individuals gave both answers.`,
-            'We use the term “national in-between” for the space in which states translate African commitments into rules, paperwork and avenues of appeal. Authorities can make a right easier to exercise, restrict access or leave it ineffective. Understanding which occurs means reading regional agreements alongside the instructions officials receive and the accounts of those who deal with them.'
+            'We use the term “national in-between” for the space in which states translate African commitments into rules, paperwork and avenues of appeal. Authorities can make a right easier to exercise, restrict access or leave it ineffective. Disagreements can lead to adjustments; they can also suspend a commitment for a long time. Understanding which occurs means reading regional agreements alongside the instructions officials receive and the accounts of those who deal with them.'
           ]
         },
         {

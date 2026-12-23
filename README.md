@@ -45,8 +45,11 @@ ne corrigent rien : ils disent où regarder.
 institutions productrices — UN DESA, IDMC, OIT, Banque mondiale. Ils restent
 dans le dépôt pour une raison : **un chiffre se recalcule, il ne se reprend
 pas.** Un pourcentage arrive toujours avec le périmètre de sa source, et la
-règle du projet est de refaire le calcul sur les 54 États de l'Union africaine
-plutôt que de citer un agrégat dont on ignore l'assiette.
+règle du projet est de refaire le calcul sur les pays effectivement documentés,
+plutôt que de citer un agrégat dont on ignore l'assiette. Les 54 pays couverts
+par la plateforme sont regroupés selon les cinq régions de l'Union africaine,
+qui compte officiellement 55 membres. Le périmètre de chaque série peut différer ;
+son dénominateur doit rester celui de la source.
 
 `outils/` porte les générateurs Python qui ont produit les bases à partir de ces
 fichiers. `src/data/` porte le résultat, documenté champ par champ dans
@@ -74,4 +77,7 @@ une donnée européenne lue par Genève.
 
 ## Licence
 
-Voir `LICENSE`.
+Voir `LICENSE` pour le code. Les fichiers et données de tiers restent soumis aux
+conditions de leurs producteurs ; la licence du code ne vaut pas autorisation
+de redistribution de ces sources. Tout archivage scientifique doit vérifier
+ces conditions fichier par fichier.
