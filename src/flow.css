@@ -1,0 +1,110 @@
+/* One journey, four visible stages. The site navigation is a map of the
+   actual editorial hierarchy, rather than a separate set of hidden menus. */
+@media screen {
+  html body .nav-chrome .hub-sections {display:flex;justify-content:center;min-width:0}
+  html body .nav-chrome .hub-tabs {
+    display:flex;align-items:stretch;justify-content:center;gap:.15rem;
+    width:100%;min-width:0;overflow:visible;padding-block:.18rem;
+  }
+  html body .nav-chrome .hub-tabs .nav-tab {
+    display:flex;align-items:center;justify-content:center;gap:.32rem;
+    flex:0 1 auto;min-width:0;min-height:44px;padding:.38rem .55rem!important;
+    white-space:normal;text-align:start;line-height:1.1;color:#d3e1e4;
+  }
+  .nav-chrome .nav-stage-number {color:#cfae81;font-size:.68rem;font-weight:650;font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:.08rem}
+  .nav-chrome .nav-stage-text {display:grid;gap:.12rem;min-width:0}
+  .nav-chrome .nav-stage-text strong {font-size:.89rem;font-weight:700;line-height:1.1}
+  .nav-chrome .nav-stage-text small {font-size:.69rem;line-height:1.12;color:#bad0cf;white-space:nowrap}
+  .nav-chrome .nav-tab[aria-current=page] .nav-stage-number {color:#ffcd92}
+  .nav-chrome .nav-tab[aria-current=page] .nav-stage-text small {color:#c1f3de}
+  .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {border-inline-start:1px solid #cedcd016}
+  .nav-chrome .hub-tabs .nav-tab[data-nav-id=home],.nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {font-size:.83rem}
+  .nav-chrome .hub-tabs .nav-tab svg {width:14px;height:14px;flex:none}
+  .nav-chrome .hub-tabs .nav-tab[aria-current=page] {box-shadow:inset 0 -2px #9cebc2}
+  #contenu .journey-subject {font-size:.82em;color:var(--ink-soft);font-weight:600}
+  html body #contenu .next-reading {display:flex;justify-content:flex-end;margin:1rem 0 .15rem;padding:.2rem 0;border-block:0;border-block-start:1px solid var(--rule)}
+  #contenu .next-reading .journey-next {min-height:44px;padding:.5rem .25rem;gap:.55rem;text-align:end}
+  #contenu .next-reading .journey-next>span {gap:.13rem}
+  #contenu .next-reading .journey-next small {font-size:var(--reference-size);color:var(--ink-mute)}
+  #contenu .next-reading .journey-next strong {font-size:var(--body-size);font-weight:700}
+  html body #contenu[data-section]:not([data-section=about]) .reading-conclusion {border-radius:0!important;box-shadow:none!important;border:0!important;border-block-start:1px solid var(--rule)!important;background:none!important;padding:1.15rem 0!important}
+  html body #contenu[data-section]:not([data-section=about]) .reading-conclusion h2 {margin-top:0!important}
+  /* Links back to a map are useful as references, not oversized calls to action. */
+  html body #contenu[data-section] .atlas-jump {
+    display:inline-flex!important;align-items:center;justify-content:flex-start;gap:.4rem;flex-wrap:wrap;max-width:100%;
+    padding:.25rem 0!important;margin:.2rem 0!important;min-height:36px;width:fit-content;
+    background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+    color:var(--accent-deep)!important;font-size:var(--compact-size)!important;text-decoration:underline;text-underline-offset:.2em;
+  }
+  html body #contenu[data-section] .atlas-jump:hover {translate:none!important;background:none!important;box-shadow:none!important}
+  html body #contenu[data-section] .atlas-jump svg {flex:none;margin:0!important}
+  /* Orientations and core demonstrations are chapters in the reading, not
+     drawers concealing the conceptual substance. */
+  #contenu .reading-orientation,#contenu .editorial-continuous {
+    min-width:0;padding:clamp(.9rem,2vw,1.5rem) 0;border-block-start:1px solid var(--rule);
+  }
+  html body #contenu[data-section] .reading-orientation>h2,
+  html body #contenu[data-section] .editorial-continuous>h2 {
+    margin:0 0 .6rem!important;font-size:calc(clamp(1.22rem,2.2vw,1.65rem)*var(--corps,1))!important;
+    color:var(--ink)!important;line-height:1.25!important;
+  }
+  html body #contenu .orientation-body .orientation-lead {max-width:94ch!important;margin:0 0 .6rem!important;text-align:start!important;line-height:1.58!important;color:var(--ink-soft)!important}
+  #contenu .orientation-terms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem;margin:.45rem 0;padding:0}
+  #contenu .orientation-term {min-width:0;border-block-end:1px solid var(--rule);padding:.5rem 0}
+  #contenu .orientation-term dt {font-size:var(--body-size)!important;color:var(--ink)!important;margin:0 0 .15rem!important;font-weight:680}
+  html body #contenu .orientation-term dd {font-size:var(--compact-size)!important;line-height:1.5!important;color:var(--ink-soft)!important;margin:0!important;text-align:start!important}
+  #contenu .orientation-table {margin-block:.7rem;border:1px solid var(--rule);border-radius:.35rem}
+  #contenu .orientation-table :is(th,td) {padding:.38rem .5rem!important}
+  #contenu .orientation-body .note-source {margin-block:.55rem!important}
+  #contenu .editorial-continuous .depth-content {gap:clamp(.7rem,1.6vw,1.15rem)}
+  html body #contenu[data-section] .flow-subnav {display:flex;flex-wrap:wrap;gap:.1rem 0!important;justify-content:flex-start!important}
+  #contenu .flow-subnav>button {flex:1 1 0;min-width:0}
+  .hub-index {gap:0}
+  .hub-index>.sheet-launch {min-height:40px;padding:.42rem .65rem;font-size:.82rem}
+}
+@media screen and (max-width:82rem) {
+  html body .nav-chrome .hub-sections {padding:.25rem .7rem .35rem}
+  html body .nav-chrome .hub-tabs .nav-tab {flex:1 1 auto}
+}
+@media screen and (max-width:72rem), screen and (max-width:80rem) and (orientation:portrait) {
+  html body .nav-chrome .hub-tabs {display:flex!important}
+  html body .nav-chrome .hub-tabs .nav-tab:not([aria-current]) {display:flex!important}
+  html body .hub-index {display:flex}
+}
+@media screen and (max-width:40rem) {
+  :root {--hub-chrome-offset:7.2rem}
+  html body .nav-chrome .hub-sections {padding:.15rem .28rem .25rem;max-width:100%}
+  html body .nav-chrome .hub-tabs {
+    display:grid!important;grid-template-columns:.92fr .8fr 1.24fr 1.03fr .95fr;
+    gap:0;align-items:stretch;width:100%;
+  }
+  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=home] {display:none!important}
+  html body .nav-chrome .hub-tabs .nav-tab {
+    display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:.14rem;padding:.18rem .1rem!important;min-height:44px;border-radius:.25rem;
+    min-width:0;white-space:normal;
+  }
+  .nav-chrome .nav-stage-number {font-size:.64rem;align-self:center;margin:0;line-height:1}
+  .nav-chrome .nav-stage-text strong {font-size:clamp(.69rem,3.04vw,.81rem);font-weight:700;white-space:nowrap}
+  .nav-chrome .nav-stage-text small {display:none}
+  .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {font-size:clamp(.68rem,2.85vw,.8rem);line-height:1.05}
+  .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] svg {display:none}
+  .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {border-inline-start:0}
+  .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {border-inline-start:1px solid #ffffff29}
+  html body #contenu #parcours ol {grid-template-columns:minmax(0,1fr);gap:0}
+  html body #contenu #parcours li+li {border-inline-start:0;border-top:1px solid var(--rule)}
+  html body #contenu #parcours a {min-height:47px;align-items:center;padding:.35rem .2rem}
+  #contenu .journey-label {gap:.07rem}
+  #contenu .journey-label strong {font-size:.96rem}
+  #contenu .journey-label small {font-size:.76rem}
+  #contenu .orientation-terms {grid-template-columns:minmax(0,1fr)}
+  #contenu .flow-subnav {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));}
+  #contenu .flow-subnav button {min-width:0!important}
+  html body .hub-index {inset-inline-end:.5rem;bottom:calc(.45rem + env(safe-area-inset-bottom));}
+  .hub-index>.sheet-launch {min-height:38px;font-size:.75rem;padding:.3rem .5rem;opacity:.9}
+  .hub-index>.sheet-launch svg {width:14px;height:14px}
+}
+@media print {
+  .reading-orientation,.editorial-continuous {display:block}
+  .next-reading {display:none!important}
+}
