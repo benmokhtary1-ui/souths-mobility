@@ -2537,7 +2537,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
   const empty = report.items?.length === 0;
   const label = compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Télécharger la comparaison PDF',en:'Download comparison PDF'},lang) :
-    report.id==='home' ? tr({fr:'Télécharger cette note (PDF)',en:'Download this note (PDF)'},lang) :
+    report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
@@ -9546,73 +9546,6 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
 // Méthodologie : conventions, chaîne de traitement et limites déclarées.
 // Décrit ce que la plateforme fait réellement — pas de pipeline automatisé fictif.
 // ----------------------------------------------------------------------------
-const methodPipeline = [
-  {
-    icon: Search,
-    title: { fr: "1. Identification de la source", en: "1. Source identification" },
-    body: {
-      fr: "Chaque indicateur est rattaché à une institution productrice identifiée (UN DESA, HCR, IDMC, OIT, Banque mondiale, BAD, CUA, OIM). Aucune donnée n’est retenue sans producteur nommé et série publiquement consultable.",
-      en: "Each indicator is tied to an identified producing institution (UN DESA, UNHCR, IDMC, ILO, World Bank, AfDB, AUC, IOM). No figure is retained without a named producer and a publicly consultable series."
-    }
-  },
-  {
-    icon: Database,
-    title: { fr: "2. Harmonisation", en: "2. Harmonisation" },
-    body: {
-      fr: "Les séries sont ramenées à un périmètre commun de 54 pays et au découpage régional de l’Union africaine. Les millésimes hétérogènes sont conservés tels quels et datés champ par champ, plutôt que ré-estimés pour produire une fausse homogénéité.",
-      en: "Series are brought onto a common 54-country perimeter and the African Union’s regional breakdown. Heterogeneous vintages are kept as-is and dated field by field, rather than re-estimated to manufacture false homogeneity."
-    }
-  },
-  {
-    icon: Scale,
-    title: {fr:"3. Définitions",en:"3. Definitions"},
-    body: {
-      fr: "Pour un droit, identifier le texte applicable et les États liés. Pour un indicateur, conserver la définition du producteur.",
-      en: "For a right, identify the applicable instrument and the states bound by it. For an indicator, retain the producer’s definition.",
-    }
-  },
-  {
-    icon: CheckCircle2,
-    title: { fr: "4. Vérification et datation", en: "4. Verification and dating" },
-    body: {
-      fr: "Les chiffres de ratification, d’adhésion ou de composition sont vérifiés sur les portails officiels avant publication. Lorsqu’un chiffre exact n’est pas vérifiable, la plateforme affiche une valeur datée assortie d’une réserve explicite plutôt qu’une estimation lissée.",
-      en: "Ratification, accession, and membership figures are checked against official portals before publication. Where an exact figure cannot be verified, the platform shows a dated value with an explicit caveat rather than a smoothed estimate."
-    }
-  },
-  {
-    icon: Download,
-    title: { fr: "5. Restitution traçable", en: "5. Traceable output" },
-    body: {
-      fr: "Les exports CSV reprennent les données des tableaux concernés. Les dossiers PDF indiquent les sources, le périmètre et la date de génération.",
-      en: "CSV exports contain the relevant table data. PDF reports identify their sources, scope and generation date."
-    }
-  },
-];
-
-const methodLimits = [
-  {
-    fr: "Une absence de données peut signaler un défaut de couverture. La remplacer par zéro fausserait la comparaison.",
-    en: "Missing data may reflect a gap in coverage. Substituting zero would distort comparisons.",
-  },
-  {
-    fr: "Deux rapports qui citent le même recensement ne fournissent qu’une observation indépendante.",
-    en: "Two reports citing the same census provide only one independent observation.",
-  },
-  {
-    fr: "Une corrélation entre pays ne démontre ni un lien de cause à effet ni une relation identique au niveau individuel.",
-    en: "A correlation across countries establishes neither causation nor the same relationship at individual level.",
-  },
-  {
-    fr:"La matrice juridique est un relevé documentaire. Les règles peuvent évoluer selon la date, la nationalité et le motif du séjour. Pour une démarche individuelle, consultez les autorités compétentes.",
-    en:"The legal matrix is a documentary snapshot. Rules may vary by date, nationality and purpose of stay. For an individual case, consult the competent authorities."
-
-  },
-  {
-    fr: "Les déplacements saisonniers et les allers-retours transfrontaliers peuvent échapper à un recensement fondé sur le lieu de résidence habituelle.",
-    en: "A census based on usual residence can miss seasonal moves and repeated cross-border journeys.",
-  },
-];
-
 // LA CONVENTION, MESURÉE SUR ELLE-MÊME
 // ---------------------------------------------------------------------------
 // La cinquième convention déclare que les séries « ne partagent pas toutes la
@@ -9717,69 +9650,16 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
     <BarreSection lang={lang} report={{id:'method'}} sectionId={embedded?'method-exports':'section-exports'}/>
     {children}
 
-    {/* Chaîne de traitement */}
-    <Reveal className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
-      <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-        {tr({ fr: "De la source à la page", en: "From source to page" }, lang)}
-      </h2>
-
-      <ol style={{gap:"var(--gutter, 1rem)"}} className="collection-grid steps grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5">
-        {methodPipeline.map((step, i) => {
-          const Icon = step.icon;
-          return (
-            <li key={i} className="relative bg-slate-50 border border-slate-200 rounded-lg p-5 hover:border-teal-300 hover:bg-white transition-colors group">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white border border-slate-200 text-teal-700 mb-3 group-hover:border-teal-300 transition-colors">
-                <Icon className="w-4 h-4" />
-              </span>
-              <h3 className="text-xs font-bold text-slate-900 mb-1.5 leading-snug">{tr(step.title, lang)}</h3>
-              <Prose className="text-[11px] text-slate-600 leading-relaxed" lang={lang}>{tr(step.body, lang)}</Prose>
-            </li>
-          );
-        })}
-      </ol>
-    </Reveal>
-
-    {/* Conventions déclarées */}
-    <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
-      <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-        {tr({ fr: "Conventions déclarées", en: "Declared conventions" }, lang)}
-      </h2>
-
-      <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-        {methodConventions.map((c, i) => (
-          <div key={i} className="border-s-2 border-teal-200 ps-4">
-            <dt className="flex flex-wrap items-baseline gap-2 mb-1.5">
-              <span className="surtitre">{tr(c.label, lang)}</span>
-              <span className="text-sm font-serif font-bold text-teal-800">{tr(c.value, lang)}</span>
-            </dt>
-            <dd className="text-xs text-slate-600 leading-relaxed text-start">{tr(c.detail, lang)}</dd>
-          </div>
-        ))}
-      </dl>
-    </Reveal>
-
-    <DispersionMillesimes lang={lang} />
-
-    {/* Limites */}
-    <Reveal delay={40} className="surface bg-slate-900 rounded-xl p-8 md:p-10 border border-slate-800 shadow-sm text-white">
-      <div className="flex items-center gap-3 mb-2">
-        <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
-        <h2 className="text-xl md:text-2xl font-serif font-bold">
-          {tr({ fr: "Ce que ces données ne disent pas", en: "What this data does not say" }, lang)}
-        </h2>
-      </div>
-
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-        {methodLimits.map((l, i) => (
-          <li key={i} className="flex items-start gap-3">
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-            <Prose className="text-xs text-slate-300 leading-relaxed text-start" lang={lang}>{tr(l, lang)}</Prose>
-          </li>
-        ))}
-      </ul>
-    </Reveal>
-
-
+    <div className="framing-copy method-narrative">
+      <p>{tr({fr:"La démarche du Hub procède par rapprochements documentés. Chaque observation est rattachée à un producteur, à une série, à une population de référence, à une unité et à un millésime. Les recensements décrivent des populations résidentes ; les registres administratifs renseignent des actes ou des passages ; les enquêtes documentent des expériences et des intentions. Lorsque des données sont estimées, elles gardent le statut et la définition que leur donne la source. La comparaison repose sur cette distinction.",en:"The Hub works through documented comparisons. Each observation is tied to a producer, series, reference population, unit and vintage. Censuses describe resident populations; administrative registers capture acts or crossings; surveys document experiences and intentions. Estimates retain the status and definition assigned by their source. Comparison depends on these distinctions."},lang)}</p>
+      <p>{tr({fr:"Les séries sont rapprochées à l’échelle des 54 pays documentés et des cinq régions, en conservant leurs années propres. Les valeurs absentes restent absentes ; deux publications issues d’une même observation ne constituent pas deux preuves indépendantes. Les calculs du Hub (parts, ratios et agrégations) indiquent leur dénominateur. Les affirmations de la rubrique Vérification sont formulées à des fins d’analyse, confrontées aux données disponibles et assorties des limites de la démonstration. Une corrélation entre pays ne permet pas de conclure à une causalité, ni à une relation identique à l’échelle individuelle.",en:"Series are aligned to the 54 countries covered and five regions while retaining their own reference years. Missing values remain missing; two publications derived from the same observation are not independent evidence. Hub calculations (shares, ratios and aggregates) identify their denominator. Evidence Check claims are formulated for analysis, tested against available data and accompanied by the limits of the evidence. A cross-country correlation establishes neither causation nor an identical individual-level relationship."},lang)}</p>
+      <p>{tr({fr:"Le travail juridique distingue les textes, la signature, les dépôts, l’entrée en vigueur et les règles nationales documentées. La matrice n’établit pas l’effectivité d’un droit ni les formalités d’une démarche individuelle. Les données décrivent une situation datée : la comparabilité impose de préserver l’année de référence, même lorsqu’elle diffère entre pays. Pour chaque série, les sources, les réserves et les calculs doivent pouvoir être retrouvés. Les exports CSV reprennent les données des tableaux ; les PDF en indiquent le périmètre et les références. Les conditions de réutilisation demeurent celles des producteurs.",en:"Legal analysis distinguishes instruments, signatures, deposits, entry into force and documented national rules. The matrix establishes neither effective access to a right nor the requirements of an individual application. Data describe dated situations: comparison requires retaining the reference year even when it differs by country. Each series should be traceable to its sources, caveats and calculations. CSV exports contain the table data; PDFs identify their scope and references. Producers’ reuse conditions continue to apply."},lang)}</p>
+    </div>
+    <section className="framing-conventions">
+      <h3>{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</h3>
+      <dl>{methodConventions.map((c,i)=><div key={i}><dt>{tr(c.label,lang)} <small>{tr(c.value,lang)}</small></dt><dd>{tr(c.detail,lang)}</dd></div>)}</dl>
+    </section>
+    <DispersionMillesimes lang={lang}/>
     <ContributionKit lang={lang} exportRows={exportRows}/>
 
   </div>
@@ -9979,119 +9859,22 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
 
   return (
     <section className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader
-        badge={text.headers.about.badge}
-        plate={"Pl. XII"}
-        lang={lang}
-        title={text.headers.about.title}
-        highlight={text.headers.about.highlight}
-        desc={text.headers.about.desc}
-        icon={Info}
-      />
-
-      {/* Trois des quatre volets de cette page portaient la barre — la
-          Bibliotheque, le Glossaire, la Methode — et « A propos » non. C etait
-          la seule section du site sans son bouton d export : la page qui dit
-          d ou vient la plateforme et ce qu elle ne pretend pas etre ne pouvait
-          pas s imprimer, quand tout le reste le pouvait. */}
-      <BarreSection lang={lang} report={{id:'about'}} />
-
       {children}
-      
-      {/* Ouverture editoriale : le bandeau sombre est desormais porte par le masthead,
-          ce bloc revient donc au papier et s’ouvre sur une lettrine. */}
-      <div className="bg-white border border-slate-200 p-8 md:p-10">
-        <span className="surtitre surtitre--accent">
-          {text.about.intro_subtitle}
-        </span>
-        <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 mb-6 max-w-3xl">
-          {text.about.intro_title}
-        </h2>
-        <span className="block h-px w-24 mb-7" style={{ backgroundColor: 'var(--accent)' }} />
-        <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-3xl text-start">
-          <Prose className="lede" lang={lang}>{text.about.intro_p1}</Prose>
-            <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de projet intégrale','Read the full project note')}<ArrowRight size={16} aria-hidden="true"/></a>
-
-
-        </div>
-      </div>
-
-      {/* Les deux blocs étaient côte à côte dans une grille de deux colonnes :
-          chacun s’y étirait en hauteur sur une demi-largeur, et la liste des
-          sources, coincée à deux colonnes dans une demi-page, tombait sur une
-          quinzaine de lignes. Ils passent en pleine largeur, l’un sous l’autre —
-          ce sont des blocs de lecture, ils se lisent en travers, pas en long. */}
-      <details ref={methodRef} id="methode" className="editorial-depth method-section" key={methodOpen?'method':'project'} open={methodOpen||undefined}>
-        <summary data-chapter>{L('Méthode, sources et réutilisation','Method, sources and reuse')}</summary>
-        <div className="depth-content">
-          <p className="method-lead">{L('Retrouvez la chaîne de traitement, les définitions, les limites, les conventions et les modalités de réutilisation du Hub.','Explore the Hub’s processing pipeline, definitions, limitations, conventions and reuse conditions.')}</p>
-          <TabMethodology text={text} lang={lang} embedded/>
-          <section className="method-source-section"><h2>{L('Institutions sources et exemples de couverture','Source institutions and coverage examples')}</h2><div className="depth-content">
-        <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center space-x-3 mb-5">
-            <div className="p-2 bg-emerald-50 rounded-sm"><Database className="w-5 h-5 text-emerald-700" /></div>
-            <h2 className="text-xl font-serif font-bold text-slate-900">{text.about.data_title}</h2>
-          </div>
-          <div className="space-y-4 text-sm text-slate-600 leading-relaxed text-start">
-            <Prose lang={lang}>{text.about.data_p1}</Prose>
-            
-            {/* Le bloc occupant toute la largeur, la liste des sources tient
-                désormais quatre colonnes : elle faisait une quinzaine de lignes
-                dans une demi-page, elle en fait quatre. */}
-            <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid directory grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 my-6">
-              {text.about.data_list.map((item, idx) => {
-                // Sans emblème disponible, on retombe sur l’icône générique : le repli
-                // textuel de InstitutionLogo doublonnerait le nom affiché juste à côté.
-                const logo = item.logo ? institutionLogos.find(i => i.key === item.logo) : null;
-                const logoBox = logo && logo.src && (
-                  <span className="w-8 h-8 rounded-sm bg-white border border-slate-200 flex items-center justify-center p-1 me-2.5 shrink-0">
-                    <InstitutionLogo name={logo.name} src={logo.src} className="max-h-5 max-w-full" />
-                  </span>
-                );
-                return item.url ? (
-                  <a
-                    key={idx}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center p-3 rounded-md bg-slate-50 border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 transition-colors group shadow-sm"
-                  >
-                    {logoBox || <ExternalLink className="w-4 h-4 text-emerald-600 me-2.5 shrink-0 group-hover:text-emerald-700" />}
-                    <span className="text-xs font-semibold text-slate-700 group-hover:text-emerald-900">{item.name}</span>
-                  </a>
-                ) : (
-                  <div key={idx} className="flex items-center p-3 rounded-md bg-slate-50 border border-slate-100">
-                    {logoBox || <CheckCircle2 className="w-4 h-4 text-slate-400 me-2.5 shrink-0" />}
-                    <span className="text-xs font-semibold text-slate-600">{item.name}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <Prose className="text-xs text-slate-400" lang={lang}>{tr({ fr: "Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.", en: "The Hub is independent. Citing these institutions does not imply partnership or endorsement." }, lang)}</Prose>
-
-          </div>
-
-          {/* Les sources et leurs angles morts sont un seul sujet, et ils
-              tenaient dans deux cartes distantes de sept cents pixels : on
-              lisait la liste des bases, puis, bien plus bas et sans lien
-              apparent, ce qu’elles ne voient pas. Le second bloc devient la
-              seconde moitié du premier — d’abord ce sur quoi la plateforme
-              s’appuie, ensuite ce que cela laisse dans l’ombre. */}
-          <div className="mt-9 pt-8 border-t border-slate-200">
-            <div className="flex items-center space-x-3 mb-5">
-              <div className="p-2 bg-amber-50 rounded-sm"><Globe className="w-5 h-5 text-amber-700" /></div>
-              <h3 className="text-lg font-serif font-bold text-slate-900">{tr({fr:"Quels déplacements passent inaperçus ?",en:"Which journeys go unrecorded?"},lang)}</h3>
-            </div>
-          <div className="space-y-4 text-sm text-slate-600 leading-relaxed text-start">
-<Prose lang={lang}>{tr({fr:"Une commerçante peut franchir une frontière chaque semaine sans changer de résidence. Une famille peut déménager à des centaines de kilomètres sans quitter son pays. Pour étudier ces mobilités, il faut croiser les observations aux frontières, les enquêtes locales et les données sur les changements de résidence.",en:"A trader may cross a border every week without moving home. A family may move hundreds of kilometres within one country. Studying both journeys requires border observations, local surveys and records of changes of residence."},lang)}</Prose>
-
-          </div>
-          </div>
-        </div>
-
-          </div></section>
-        </div>
-      </details>
+      <ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}} sectionId='note-exports'/>}/>
+      <section ref={methodRef} id="methode" className="framing-method method-section">
+        <header className="project-intro-heading">
+          <span className="essay-kicker">{L('Le comment','How it works')}</span>
+          <h2>{L('De la connaissance à la preuve','From knowledge to evidence')}</h2>
+          <p className="project-lead">{L('La méthode prolonge le cadre intellectuel du projet. Elle rend les comparaisons discutables, les chiffres vérifiables et leurs limites explicites.','The method extends the project’s intellectual framing, making comparisons open to scrutiny, figures verifiable and their limits explicit.')}</p>
+        </header>
+        <TabMethodology text={text} lang={lang} embedded/>
+        <section className="framing-conventions method-source-section">
+          <h3>{text.about.data_title}</h3>
+          <p>{text.about.data_p1}</p>
+          <Sources lang={lang} items={text.about.data_list.map(item=>({label:item.name,url:item.url}))}/>
+          <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>
+        </section>
+      </section>
 
 
       <details className="editorial-depth"><summary data-chapter>{L("L’identité visuelle du Hub","The Hub’s visual identity")}</summary><div className="depth-content"><MarqueExpliquee lang={lang}/></div></details>
@@ -11113,12 +10896,11 @@ export default function App() {
               const resourceSwitch = (
                 <nav className="bascule-groupe section-switch" aria-label={tr({fr:'À propos',en:'About'},lang)}>
                   {[['about','À propos','About'],['library','Bibliothèque','Library'],['glossary','Glossaire','Glossary']].map(([id,fr,en])=>
-                    <button key={id} type="button" className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&activeResourceTab==='methodology')} aria-pressed={activeResourceTab===id||(id==='about'&&activeResourceTab==='methodology')} onClick={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</button>)}
+                    <button key={id} type="button" className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} aria-pressed={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} onClick={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</button>)}
                 </nav>
 
               );
-              if(activeResourceTab==='projectNote')return <ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}}/>}/>;
-              if (['about','methodology'].includes(activeResourceTab))
+              if (['about','methodology','projectNote'].includes(activeResourceTab))
                 return <TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'}>{resourceSwitch}</TabAbout>;
               return activeResourceTab === 'library'
                 ? <TabLibrary key={lookup?.serial} entry={lookup?.view==='library'?lookup:null} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</TabLibrary>

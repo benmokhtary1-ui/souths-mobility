@@ -107,30 +107,15 @@ function EvidenceFigure({id,lang}) {
 export function HomeNote({lang,exportsBar}){
   const L=faireL(lang);
   const note=openingNote(lang);
-  const ratio=percent(intra.part,lang);
-  const paragraphs=[
-    L(
-      'African Mobility Hub est un projet indépendant de recherche et de données en accès libre, destiné aux décideurs publics, chercheurs, enseignants, étudiants et à toute personne qui souhaite mieux comprendre les mobilités africaines. Il part d’une réalité souvent reléguée au second plan dans les débats internationaux : en 2024, '+ratio+' des migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays. Cela n’efface ni les mobilités intercontinentales ni les risques encourus sur les routes. Cela invite à réinscrire la question migratoire dans les sociétés, les territoires et les politiques publiques du continent.',
-      'African Mobility Hub is an independent open-data research project for public decision-makers, researchers, educators, students and anyone seeking to understand African mobilities. It starts from a reality often overlooked in international debates: in 2024, '+ratio+' of international migrants from the 54 countries studied lived in another of those countries. This does not erase intercontinental mobility or the dangers people face on journeys. It invites us to situate migration in the societies, territories and public policies of the continent.'
-    ),
-    L(
-      'L’Afrique produit déjà des données, des catégories, des normes et des dispositifs de gouvernance. Ses recensements, ses enquêtes et ses registres coexistent, comme ailleurs, avec des estimations et des lacunes. Le Maroc documente les mobilités internes dans le RGPH 2024 ; le Ghana analyse les motifs de migration à partir du recensement de 2021. En 2024, l’ONU a intégralement réévalué les stocks migratoires de 60 pays et territoires sur 233 ; les autres estimations extrapolent l’édition 2020. De la Convention de l’OUA de 1969 à la Convention de Kampala et aux cadres régionaux de circulation, les institutions africaines ont aussi élaboré des réponses propres à leurs réalités socio-historiques, politiques, économiques et environnementales. Leur mise en œuvre demeure inégale et doit être étudiée à partir des pratiques nationales.',
-      'Africa already produces data, categories, norms and governance arrangements. Censuses, surveys and registers coexist, as elsewhere, with estimates and gaps. Morocco documents internal mobility in its 2024 census; Ghana analyses migration motives using its 2021 census. In 2024, the UN fully reassessed migrant stocks in 60 of 233 countries and areas; the remaining estimates extrapolate the 2020 edition. From the 1969 OAU Convention to the Kampala Convention and regional mobility frameworks, African institutions have also developed responses rooted in their social, historical, political, economic and environmental realities. Implementation remains uneven and requires scrutiny of national practices.'
-    ),
-    L(
-      'La démarche du Hub consiste à confronter les affirmations aux sources, distinguer les stocks des flux et des déplacements, situer les mobilités dans l’espace et rapprocher les engagements juridiques de leur traduction concrète. Le projet entend éclairer l’action publique africaine sans idéaliser le continent ni nier ses capacités. Chaque chiffre est assorti de son périmètre et de ses limites ; les données et les calculs sont réutilisables lorsque les conditions des sources le permettent.',
-      'The Hub tests claims against sources, distinguishes stocks from flows and displacement, situates mobility geographically and relates legal commitments to their translation into practice. It seeks to inform African public policy without idealising the continent or denying its capacities. Each figure is accompanied by its scope and limits; data and calculations can be reused under the conditions of their sources.'
-    ),
-  ];
   return <article id="note" className="project-intro" aria-labelledby="opening-title" tabIndex={-1}>
     <header className="project-intro-heading">
       <span className="essay-kicker">{L('Note de projet','Project note')}</span>
       <h2 id="opening-title">{note.title}</h2>
     </header>
     <div className="project-intro-copy">
-      <div className="project-intro-text">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>
-      <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url},...note.orientationRefs]}/>
-      <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note intégrale et ses démonstrations','Read the full note and its evidence')}<ArrowRight size={17} aria-hidden="true"/></a>
+      <div className="project-intro-text">{note.home.map((p,i)=><p key={i}>{p}</p>)}</div>
+      <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url}]}/>
+      <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a>
     </div>
     {exportsBar}
   </article>;
@@ -139,33 +124,25 @@ export function HomeNote({lang,exportsBar}){
 export function ProjectAnalysis({lang,exportsBar}){
   const L=faireL(lang);
   const note=openingNote(lang);
-  const sectionNames={geography:L('Géographie','Geography'),rights:L('Normes','Norms'),integration:L('Pratiques','Practice'),knowledge:L('Connaissances','Knowledge')};
-  const chapters={
-    geography:[L('Explorer les corridors','Explore corridors'),L('/fr/mobilites/corridors','/en/mobilities/corridors')],
-    rights:[L('Consulter les textes africains','Read African instruments'),L('/fr/gouvernance','/en/governance')],
-    integration:[L('Comparer les règles d’entrée et de séjour','Compare entry and stay rules'),L('/fr/gouvernance/matrice','/en/governance/matrix')],
-    knowledge:[L('Sources et couverture','Sources and coverage'),L('/fr/donnees/sources','/en/data/sources')],
-  };
-  return <article id="note" className="project-analysis" aria-labelledby="full-note-title">
+  const references=[...note.orientationRefs,...note.chapters.flatMap(c=>c.refs)];
+  return <article id="note" className="project-analysis framing-essay" aria-labelledby="full-note-title">
     <header className="project-intro-heading">
-      <a href={L('/fr/accueil#note','/en/home#note')} className="project-back">{L('← Accueil','← Home')}</a>
-      <span className="essay-kicker">{L('Note de projet · édition intégrale','Project note · full edition')}</span>
+      <span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span>
       <h1 id="full-note-title">{note.title}</h1>
       <p className="project-lead">{note.lead}</p>
     </header>
-    <section className="project-context">
-      <h2>{L('Pourquoi cette plateforme ?','Why this platform?')}</h2>
+    <div className="framing-copy">
       {note.orientation.map((p,i)=><p key={i}>{p}</p>)}
-      <Sources lang={lang} items={note.orientationRefs}/>
-    </section>
-    {note.chapters.map(({id,title,paragraphs,refs})=><section key={id} id={'story-'+id} className="project-chapter" aria-labelledby={'story-title-'+id}>
-      <div className="project-chapter-copy">
-        <span className="chapter-no">{sectionNames[id]}</span><h2 id={'story-title-'+id}>{title}</h2>
+      {note.chapters.map(({id,title,paragraphs})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
+        <span id={'story-title-'+id} className="framing-anchor" aria-hidden="true"/>
         {paragraphs.map((p,i)=><p key={i}>{p}</p>)}
-      </div>
-      <EvidenceFigure id={id} lang={lang}/>
-      <div className="project-chapter-source"><Sources lang={lang} items={refs}/><a href={chapters[id][1]} className="project-analysis-link">{chapters[id][0]}<ArrowRight size={16} aria-hidden="true"/></a></div>
-    </section>)}
+      </div>)}
+      <p className="framing-outlook">{L('Ce projet trouve une partie de son inspiration dans les recherches doctorales de Yassine Ben Mokhtar (Université internationale de Rabat, 2026) sur les dynamiques multiniveaux du régime africain de gouvernance migratoire. Il en prolonge la perspective par un outil indépendant, ouvert à la comparaison, à la critique et à d’autres champs de recherche.','Part of the project’s inspiration comes from Yassine Ben Mokhtar’s doctoral research (International University of Rabat, 2026) on the multilevel dynamics of the African migration governance regime. The Hub extends that perspective through an independent tool open to comparison, critical scrutiny and other research fields.')}</p>
+    </div>
+    <div className="framing-evidence" aria-label={L('Quelques repères empiriques','Selected empirical reference points')}>
+      {note.chapters.map(({id})=><EvidenceFigure key={id} id={id} lang={lang}/>)}
+    </div>
+    <Sources lang={lang} items={references}/>
     {exportsBar}
   </article>;
 }
