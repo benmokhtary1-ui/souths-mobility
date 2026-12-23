@@ -291,7 +291,7 @@ export function buildReport(input,language) {
     } else if(id==='comparison'){
     const {pair,region,spot}=input;
     const result=comparison(pair,region,lang,spot);
-    const {x,y,label,rows,valid,rho,hit,range,tests,path}=result;
+    const {x,y,label,rows,valid,rho,hit,range,tests,path,ranks,matched,extents}=result;
     const area=region==='all'?l('Afrique','Africa'):t(regionLabels[region]);
     doc.series=l('Données et calculs','Data and calculations');
     doc.url=new URL(path,site).href;
@@ -301,16 +301,18 @@ export function buildReport(input,language) {
       [num(rho,3),l('Corrélation de Spearman','Spearman correlation')],
       [range?range.map(v=>num(v,3)).join(' … '):missing,l('Retrait d’un pays à la fois','Omitting one country at a time')]
     ];
-    const guide=l('Un point par pays. X augmente vers la droite, Y vers le haut. À +1 les rangs coïncident, à -1 ils sont inversés. Le Hub exige huit pays et deux séries non constantes. Dès neuf pays, la plage indique les résultats après retrait de chaque pays à tour de rôle. Une association ne prouve pas de causalité.',
-      'Each point is a country. X increases to the right, Y upwards. Ranks match at +1 and reverse at -1. The Hub requires eight countries and two non-constant series. From nine countries, the range shows results after removing each country in turn. Association does not establish causation.');
-    doc.plot={x:label(x),y:label(y),points:valid,hit,note:[result.interpretation,guide].filter(Boolean).join(' ')};
+    const guide=l('Un point par pays. X augmente vers la droite, Y vers le haut. À +1 les rangs coïncident, à -1 ils sont inversés. Les ex æquo reçoivent le rang moyen ; le rang 1 correspond à la valeur la plus élevée. Le Hub exige huit pays et deux séries non constantes. Dès neuf pays, la plage indique les résultats après retrait de chaque pays à tour de rôle. Une association ne prouve pas de causalité.',
+      'Each point is a country. X increases to the right, Y upwards. Ranks match at +1 and reverse at -1. Ties receive mean ranks; rank 1 is the highest value. The Hub requires eight countries and two non-constant series. From nine countries, the range shows results after removing each country in turn. Association does not establish causation.');
+    doc.plot={x:label(x),y:label(y),points:valid,hit,extents,note:[result.example,result.interpretation,guide].filter(Boolean).join(' ')};
     const producers={support:'survey',easy:'survey',lot:'survey',share:'stock',stock:'stock',women:'stock',visa:'visa',cash:'cash',refuge:'hcr'};
     for(const key of new Set([producers[x],producers[y]].filter(Boolean)))cite(key);
     for(const m of [x,y].map(k=>comparisonSources[k]).filter(Boolean).flat())if(!doc.sources.some(([,url])=>url===m.url))doc.sources.push([m.label,m.url]);
     doc.sources.push([l('Rouvrir cette comparaison dans le Hub','Reopen this comparison in the Hub'),doc.url]);
-    table(l('Valeurs par pays','Country values'),[[country,169],['X',91],['Y',91],[l('Corrélation sans ce pays','Correlation without this country'),166]],
-      [...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=>[
-        r.name+' ('+r.iso.toUpperCase()+')',num(r.x),num(r.y),num(tests.find(t=>t.iso===r.iso)?.value,3)
+    table(l('Valeurs par pays','Country values'),matched?[[country,155],['X',92],[l('Rang X','Rank X'),54],['Y',92],[l('Rang Y','Rank Y'),54],[l('Corr. sans pays','Corr. without'),70]]:[[country,169],['X',91],['Y',91],[l('Corrélation sans ce pays','Correlation without this country'),166]],
+      [...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=>matched?[
+        r.name+' ('+r.iso.toUpperCase()+')',num(r.x,3),num(ranks[r.iso]?.x,1),num(r.y,3),num(ranks[r.iso]?.y,1),num(tests.find(t=>t.iso===r.iso)?.value,3)
+      ]:[
+        r.name+' ('+r.iso.toUpperCase()+')',num(r.x,3),num(r.y,3),num(tests.find(t=>t.iso===r.iso)?.value,3)
       ]));
   } else if(id==='data'){
     header(l('Recensements et indicateurs','Censuses and indicators'),count+'   /   '+l('Cycles 1970 à 2020','1970 to 2020 rounds'),

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {pairs,comparison} from '../src/data/comparisons.js';
+import {pairs,comparison,comparisonRanks,axisExtent,atlasComparisonPath,matchedMeasurePairs} from '../src/data/comparisons.js';
 import {regionLabels,scopeCountries} from '../src/data/atlasScope.js';
 import {buildReport} from '../src/pdf/reports.js';
 import {renderReport} from '../src/pdf/renderReport.js';
@@ -11,6 +11,13 @@ for(const lang of ['fr','en']){
       const view=comparison(pair,region,lang,'ma');
       const report=buildReport({id:'comparison',pair,region,spot:'ma'},lang);
       assert.ok(view.question);
+      assert.doesNotMatch(view.label(x)+' '+view.label(y),/20\d\d · 20\d\d/);
+      assert.ok(view.valid.every(r=>r.x<=view.extents.x&&r.y<=view.extents.y));
+      assert.equal(report.plot.extents.x,view.extents.x);
+      if(view.matched){
+        assert.equal(report.blocks[0].cols.length,6);
+        assert.equal(Object.keys(view.ranks).length,view.valid.length);
+      }
       if(view.hit){
         assert.ok(view.example.includes(view.hit.name));
         assert.ok(view.interpretation && report.plot.note.includes(view.interpretation));
@@ -39,3 +46,19 @@ for(const lang of ['fr','en']){
   }
 }
 console.log(total+' comparaisons en PDF, périmètres, seuils et adresses vérifiés.');
+
+for(const lang of ['fr','en']){
+  const key='cash-cashUsd',i=pairs.findIndex(p=>p.slice(0,2).join('-')===key);
+  const v=comparison(i,'all',lang);
+  assert.equal(v.hit.iso,'gm');assert.deepEqual(v.ranks.gm,{x:1,y:21});
+  assert.deepEqual(v.extents,{x:25,y:30000});
+  assert.equal(v.leaders.y[0].iso,'eg');
+  const route=new URL(atlasComparisonPath(lang,'argent-usd','af_med','ma'),'https://example.test');
+  assert.equal(route.searchParams.get('comparaison'),key);
+  assert.equal(route.searchParams.get('zone'),'af_med');
+  assert.equal(route.searchParams.get('pays'),'ma');
+  assert.equal(route.hash,'#comparateur');
+  assert.ok(pairs.some(([a,b])=>a==='share'&&b==='refugeRate'));
+  assert.deepEqual(comparisonRanks([{iso:'a',x:2,y:1},{iso:'b',x:2,y:3},{iso:'c',x:1,y:2}]),{a:{x:1.5,y:3},b:{x:1.5,y:1},c:{x:3,y:2}});
+}
+console.log('Classements appariés, axes lisibles, accès Atlas et comparaison normalisée vérifiés.');

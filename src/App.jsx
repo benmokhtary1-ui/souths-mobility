@@ -1,3 +1,4 @@
+import {atlasComparisonPath} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
@@ -4423,6 +4424,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
   const omitted = scope.filter(c=>!Number.isFinite(indicateur.get(c)));
   const contrast=pairInfo && pairedLeader(scope,pairInfo.layer);
   const other=pairInfo?.compInfo;
+  const pairLink=pairInfo&&atlasComparisonPath(lang,pairInfo.layer,region,scope.find(c=>String(c.id)===String(selection))?.iso2);
   const leader=(r,val,m,ties)=>tr(r.country.name,lang)+' · '+formatNumber(r[val],lang)+(m.unit?' '+m.unit:'')+(ties>1?' ('+ties+' '+L('ex æquo','tied')+')':'');
 
   const Ligne = ({ r }) => (
@@ -4455,7 +4457,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
       </div>
       <div className="px-6 md:px-8 pb-4 text-sm">
         <p>{L('Couverture','Coverage')} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values')} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
-        {contrast && <p className="mt-2 leading-relaxed">{L('Parmi les','Among the')} {contrast.n} {L('pays renseignés dans les deux séries','countries with both measures')}, {L('les premiers sont','the leaders are')} <strong>{leader(contrast.active,'a',pairInfo,contrast.activeTies)}</strong> {L('et','and')} <strong>{leader(contrast.other,'b',other,contrast.otherTies)}</strong> {L('selon l’unité retenue.','depending on the chosen unit.')} <button className="underline font-semibold py-2" type="button" onClick={()=>onComplement(pairInfo.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')}</button></p>}
+        {contrast && <p className="mt-2 leading-relaxed">{L('Parmi les','Among the')} {contrast.n} {L('pays renseignés dans les deux séries','countries with both measures')}, {L('les premiers sont','the leaders are')} <strong>{leader(contrast.active,'a',pairInfo,contrast.activeTies)}</strong> {L('et','and')} <strong>{leader(contrast.other,'b',other,contrast.otherTies)}</strong> {L('selon l’unité retenue.','depending on the chosen unit.')} <button className="underline font-semibold py-2" type="button" onClick={()=>onComplement(pairInfo.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')}</button>{pairLink&&<> · <a className="underline font-semibold" href={pairLink}>{L('Comparer les deux classements','Compare the two rankings')}</a></>}</p>}
         {omitted.length>0 && <details className="hub-disclosure">
           <summary>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</summary>
           <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
@@ -8636,13 +8638,11 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       />
 
       <DataSwitch mode={mode} lang={lang} go={go}/>
-      <DataStory lang={lang} mode={mode}/>
+      {mode!=='data'&&<DataStory lang={lang} mode={mode}/>}
       {mode==='data' ? <>
 
       <Coverage lang={lang} exportRows={exportRows}/>
-      <EditorialDepth continuous title={L('Perceptions des mobilités · enquête Afrobarometer','Perceptions of mobility · Afrobarometer survey')}>
-        <SurveyPanel lang={lang} exportRows={exportRows}/>
-      </EditorialDepth>
+      <SurveyPanel lang={lang} exportRows={exportRows}/>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       </> : <>
       <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />

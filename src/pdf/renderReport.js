@@ -181,9 +181,9 @@ export function renderReport(doc, tightFlow=false) {
     const top=y+34,left=X+67,w=width-80,h=184;
     text('Y   /   '+yLabel,X,y+13,11,2,ink);
     if(points.length){
-      const xmax=Math.max(...points.map(r=>r.x))||1, ymax=Math.max(...points.map(r=>r.y))||1;
+      const xmax=doc.plot.extents?.x||(Math.max(...points.map(r=>r.x))||1), ymax=doc.plot.extents?.y||(Math.max(...points.map(r=>r.y))||1);
       rect(left,top,w,h,soft);
-      for(const f of [0,.25,.5,.75,1]){
+      for(const f of [0,.5,1]){
         rect(left+w*f,top,.5,h,line);
         rect(left,top+h*(1-f),w,.5,line);
         text(fmt(ymax*f),X,top+h*(1-f)+3,8.6,1,muted,60);

@@ -97,3 +97,24 @@
 @media screen and (min-width:850px) {
   #contenu .section-reading {grid-template-columns:minmax(12rem,1fr) minmax(0,2fr)}
 }
+
+/* The chart is the visual focus; values remain explicit and the surrounding
+   narrative is continuous. Tables use compact aligned cells at all widths. */
+@media screen {
+  #contenu #comparateur {border:0;border-block-start:1px solid var(--rule);border-radius:0;background:transparent;margin-block:.8rem;padding:clamp(.65rem,2vw,1.4rem) 0;gap:.8rem}
+  #contenu #comparateur .lab-scene {gap:clamp(.75rem,2vw,1.65rem)}
+  #contenu .lab-readout .lab-rank {display:block;color:#b7dacf;font-size:.8rem;margin-top:.2rem}
+  #contenu .lab-readout span b {font-size:clamp(1.15rem,3.2cqi,1.9rem)}
+  #contenu .evidence-panel .compare-values,#contenu .evidence-panel .coverage-table {margin:.5rem 0;border-collapse:collapse}
+  #contenu .evidence-panel :is(.compare-values,.coverage-table) :is(th,td) {padding:.35rem .5rem;line-height:1.32;font-size:var(--compact-size)}
+  #contenu .evidence-panel .compare-values :is(th,td):not(:first-child),#contenu .evidence-panel .coverage-table :is(th,td):last-child {text-align:end;font-variant-numeric:tabular-nums}
+  #contenu .evidence-panel .compare-values td small {display:block;color:var(--ink-soft);font-size:.76rem}
+  #contenu .evidence-panel .coverage-table th:first-child {width:76%}
+  #contenu .evidence-panel .coverage-source {display:block;font-weight:400;margin-top:.15rem;font-size:.76rem}
+  #contenu .evidence-panel .coverage-gaps>div {display:block;padding:.4rem 0}
+  #contenu .evidence-panel .coverage-gaps dt {font-weight:600;font-size:var(--compact-size)}
+  #contenu .evidence-panel .coverage-gaps dd {margin:.15rem 0 0}
+  #contenu .evidence-panel .coverage-gaps dd small {font-weight:400}
+  #contenu .evidence-panel h3.coverage-subtitle {margin:.7rem 0 .2rem;font-size:var(--body-size)}
+  #contenu .evidence-panel .voice-bars>div {padding-block:.6rem;gap:.35rem}
+}
