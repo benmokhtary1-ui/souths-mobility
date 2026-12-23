@@ -7,13 +7,10 @@ import {labourSeries, labourURL, ugandaBorders, ugandaURL, voicesURL} from './da
 import {UNHCR_SOURCE} from './unhcrData.js';
 import {visa2026, visaSource} from './data/visa2026.js';
 import {treatyLists} from './data/treatyLists.js';
-import {base2010, censusQuestionDepth} from './data/measurement.js';
 
 const countries=scopeCountries('all');
 const sum=rows=>rows.reduce((a,b)=>a+b,0);
 const fmt=(n,lang,digits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits:digits}).format(n);
-const censusRef={label:'Y. Ben Mokhtar (2024) · UNSD · Annex 3',url:'https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74'};
-const q=key=>censusQuestionDepth.find(r=>r.key===key).states;
 const source=(label,url)=>({label,url});
 const percent=(n,lang)=>fmt(n,lang)+(lang==='fr'?' %':'%');
 const countRefugees=countries.map(c=>c.refugees_hosted).filter(Number.isFinite);
@@ -106,14 +103,14 @@ export function DataStory({lang,mode}){
   const L=faireL(lang);
   const items={
     sources:{
-      kicker:L('01 · MESURER','01 · MEASURE'),title:L('Que voit-on réellement ?','What can we actually see?'),
-      lead:L('Une donnée migratoire dépend de la manière dont le déplacement est défini, enregistré et agrégé. Les catégories, les institutions et les absences qui la produisent déterminent ce qu’une politique peut prendre en compte.','Migration data depend on how movement is defined, recorded and aggregated. The categories, institutions and gaps that shape them influence what policy can take into account.'),
-      proofs:[{value:q('arrival')+'/'+base2010,label:L('Dossiers avec une question sur l’année d’arrivée','Records asking about year of arrival')},{value:q('reason')+'/'+base2010,label:L('Dossiers avec une question sur le motif de migration','Records asking about reason for migration')}],
-      limit:L('Cycle 2010 · une question présente ne garantit ni la qualité ni l’exhaustivité des réponses.','2010 round · the presence of a question guarantees neither quality nor completeness of responses.'),
-      refs:[censusRef]
+      kicker:L('02 · MESURER','02 · MEASURE'),title:L('Que voit-on réellement ?','What can we actually see?'),
+      lead:L('Les recensements, les registres et les enquêtes alimentent les systèmes d’information africains. Comme partout ailleurs, les données observées coexistent avec les estimations. Pour les décideurs, l’enjeu est d’identifier quelles données sont utilisables, où elles manquent et comment améliorer leur production.','Censuses, registers and surveys feed African information systems. As elsewhere, observations coexist with estimates. For decision-makers, the task is to identify which data can be used, where they are missing and how to strengthen their production.'),
+      proofs:[{value:'60/233',label:L('Pays et territoires intégralement réévalués par l’ONU','Countries and areas fully reassessed by the UN'),detail:L('Périmètre mondial · International Migrant Stock 2024','Worldwide scope · International Migrant Stock 2024')}],
+      limit:L('Les autres estimations extrapolent l’édition 2020 ; cela ne signifie pas que les pays concernés ne produisent aucune donnée.','Remaining estimates extrapolate the 2020 edition; this does not mean those countries produce no data.'),
+      refs:[source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')]
     },
     evidence:{
-      kicker:L('02 · ÉPROUVER','02 · TEST'),title:L('Que peut-on affirmer ?','What can we claim?'),
+      kicker:L('01 · ÉPROUVER','01 · TEST'),title:L('Que peut-on affirmer ?','What can we claim?'),
       lead:L('Une affirmation se juge à l’aune de la source, du périmètre et de la grandeur mesurée. Les dossiers de vérification confrontent les formulations qui circulent sur les migrations africaines aux travaux et aux données disponibles.','Claims must be assessed against their source, scope and the quantity being measured. Evidence files confront statements about African migration with available research and data.'),
       proofs:[{value:'56'+L(' %','%'),label:L('Soutiennent la libre circulation dans leur région','Support regional free movement'),detail:L('Afrobarometer · 38 pays · 2024–2025','Afrobarometer · 38 countries · 2024–2025')}],
       limit:L('Une opinion déclarée ne mesure ni les passages aux frontières ni les droits effectivement accessibles.','A stated opinion measures neither border crossings nor access to rights.'),

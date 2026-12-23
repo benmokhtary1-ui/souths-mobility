@@ -6,6 +6,10 @@ import {scopeCountries} from './atlasScope.js';
 import {voices,labourURL,labourSeries} from './africanEvidence.js';
 
 const references = {
+  stockMethod: ['UN DESA · International Migrant Stock 2024 · methodology','https://www.un.org/development/desa/pd/content/international-migrant-stock'],
+  hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
+  ghana: ['Ghana Statistical Service · 2021 census · thematic report on migration','https://census2021.statsghana.gov.gh/newspage.php?2021-PHC-Thematic-Report-on-Migration-Released=&readmorenews=MjQ1NDQwMjA5NS4wMTQ1'],
+  mpfa: [['UA · Cadre de politique migratoire pour l’Afrique 2018–2030','AU · Migration Policy Framework for Africa 2018–2030'],'https://au.int/sites/default/files/documents/35956-doc-2018_mpfa_english_version.pdf'],
   jlmp: [['UA · Statistiques sur la migration de travail · 4e édition · fig. 3.6','AU · Labour Migration Statistics · 4th edition · Fig. 3.6'],labourURL],
   status: [['UA · Kampala · État des dépôts au 8 juillet 2024','AU · Kampala · Deposits as of 8 July 2024'],treatyLists.kampala.url],
   movement: [['UA · Libre circulation · Dépôts au 8 août 2023','AU · Free movement · Deposits as of 8 August 2023'],treatyLists.free_movement.url],
@@ -63,7 +67,12 @@ export function openingNote(language='fr') {
     fr:{
       label:'Note d’ouverture',
       title:'Les mobilités au cœur du projet africain',
-      lead:'Que signifie pouvoir faire sa vie à l’échelle de l’Afrique ? Pour une commerçante qui traverse la frontière chaque semaine, pour un étudiant qui souhaite faire reconnaître son diplôme ou pour une famille en quête de protection, l’intégration se joue dans des décisions très concrètes. Qui peut partir, rester, revenir et faire valoir ses droits ? Ces questions donnent sa raison d’être à African Mobility Hub. Les sociétés et les institutions africaines ont leurs propres manières de définir, d’organiser et de négocier les mobilités. Comprendre leur portée suppose aussi d’en examiner les contradictions et les rapports de pouvoir qui les traversent.',
+      lead:'Les mobilités africaines sont au cœur de la vie des sociétés, des économies et des institutions du continent. African Mobility Hub propose aux décideurs publics, chercheurs, étudiants, journalistes et citoyens de partir des connaissances disponibles, des réalités vécues et des textes qui structurent ces mobilités.',
+      orientation:[
+        'Les données africaines existent. Les instituts nationaux produisent des recensements, enquêtes et registres : au Maroc, le RGPH 2024 documente les changements de commune ; au Ghana, le recensement 2021 donne lieu à une analyse des motifs de migration, du travail et des conditions de vie. Les lacunes de couverture, de financement et d’harmonisation sont réelles, mais les estimations concernent le monde entier. Dans l’édition 2024 du stock migratoire de l’ONU, 60 des 233 pays et territoires ont fait l’objet d’une réévaluation complète ; les autres estimations extrapolent l’édition 2020.',
+        'Les situations migratoires prennent forme dans des histoires, des rapports politiques, des espaces économiques, familiaux et environnementaux différents. La plupart des migrants internationaux originaires des 54 pays étudiés résident dans un autre de ces pays. Ce constat oblige à recentrer le débat sur les mobilités internes au continent, sans minorer les dangers des parcours ni les mobilités intercontinentales. Le vocabulaire de l’« invasion » ne fournit aucune grandeur mesurable : il faut distinguer effectifs résidents, départs, passages et demandes de protection.',
+        'Les institutions africaines contribuent à définir les catégories, les normes et les dispositifs d’action publique, de la Convention OUA de 1969 à celle de Kampala et au Cadre de politique migratoire pour l’Afrique. Leur portée dépend des ressources, des arbitrages et des pratiques nationales. Le Hub met en regard chiffres, textes et réalités pour éclairer des réponses adaptées aux contextes : accès aux droits, reconnaissance des qualifications, protection, adaptation environnementale et collecte de données.'
+      ],
       chapters:[
         {
           id:'geography',title:'Où se construit l’espace africain ?',
@@ -102,7 +111,12 @@ export function openingNote(language='fr') {
     en:{
       label:'Opening note',
       title:'Mobility at the heart of Africa’s shared future',
-      lead:'What does it mean to be able to build a life across Africa? For a trader crossing a border every week, a graduate seeking recognition of a degree or a family looking for protection, integration takes shape in everyday decisions. Who can leave, stay, return and claim their rights? These questions are the starting point for African Mobility Hub. African societies and institutions have their own ways of defining, organising and negotiating mobility. Understanding their reach also requires attention to contradictions and the power relations that shape them.',
+      lead:'African mobilities are central to the life of societies, economies and institutions across the continent. African Mobility Hub helps public decision-makers, researchers, students, journalists and citizens start from available knowledge, lived realities and the legal frameworks that shape mobility.',
+      orientation:[
+        'African data exist. National statistical offices produce censuses, surveys and registers: Morocco’s 2024 census documents moves between municipalities; Ghana’s 2021 census informed an analysis of migration motives, employment and living conditions. Gaps in coverage, funding and harmonisation are real, but estimation is a worldwide practice. In the UN’s 2024 migrant stock edition, 60 of 233 countries and areas received full reassessment; estimates for the remainder extrapolate the 2020 edition.',
+        'Migration situations arise from different histories, political relations, family and economic networks, and environmental conditions. Most international migrants originating in the 54 countries studied live in another of those countries. This finding invites a renewed focus on intra-African mobility without diminishing the dangers along journeys or intercontinental mobility. The language of “invasion” supplies no measurable quantity: distinguish resident stocks, departures, crossings and requests for protection.',
+        'African institutions contribute to defining categories, norms and public policy arrangements, from the 1969 OAU Convention to the Kampala Convention and the Migration Policy Framework for Africa. Their reach depends on resources, choices and national practices. The Hub brings figures, legal texts and lived realities together to inform context-sensitive responses on rights, skills recognition, protection, environmental adaptation and data collection.'
+      ],
       chapters:[
         {
           id:'geography',title:'Where does African integration take shape?',
@@ -144,5 +158,5 @@ export function openingNote(language='fr') {
     integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory')
   };
   const note=texts[lang];
-  return {...note,chapters:note.chapters.map(c=>({...c,refs:sources[c.id]}))};
+  return {...note,orientationRefs:refs('stockMethod','hcp','ghana','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]}))};
 }

@@ -80,6 +80,7 @@ export function buildReport(input,language) {
     doc.url=site+(en?'en/home':'fr/accueil')+'#note';
     doc.compact=true;
     header(note.title,count+'   /   African Mobility Hub',note.lead);
+    cards(l('Pourquoi cette plateforme ?','Why this platform?'),[{title:l('Une connaissance située pour la décision publique','Situated knowledge for public decisions'),paragraphs:note.orientation,refs:note.orientationRefs}]);
     for(let i=0;i<2;i++){
       const pair=note.chapters.slice(i*2,i*2+2);
       cards(i===0?l('Territoires et protection','Territories and protection'):l('Intégration et savoirs','Integration and knowledge'),
