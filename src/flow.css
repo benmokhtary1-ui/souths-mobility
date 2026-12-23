@@ -482,9 +482,9 @@
   #contenu .sdg-goal-row:last-child {border-bottom:0}
   #contenu .sdg-goal-row>img {width:3.1rem;height:3.1rem;object-fit:contain;border-radius:.35rem}
   #contenu .sdg-goal-targets {display:grid;gap:.55rem;min-width:0}
-  #contenu .sdg-goal-targets:has(>:nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.8vw,1.3rem)}
+  #contenu .sdg-goal-targets:has(>:nth-child(2)) {grid-template-columns:minmax(0,1fr);gap:.5rem}
   #contenu .sdg-target {min-width:0}
-  #contenu .sdg-target+.sdg-target {border-inline-start:1px solid var(--accent-filet);padding-inline-start:.8rem}
+  #contenu .sdg-target+.sdg-target {border-block-start:1px solid var(--accent-filet);padding-top:.5rem}
   html body main#contenu[data-section=governance] :is(.sdg-target,.objective-list li) h3 {
     color:var(--ink)!important;font-size:var(--body-size)!important;line-height:1.3!important;font-weight:680;
     text-align:start!important;margin:0 0 .23rem!important;width:auto;max-width:none!important;
@@ -517,7 +517,13 @@
     border-bottom:1px solid var(--rule);min-width:0;
   }
   #contenu .objective-list:not(.objective-list--refugees)>li:first-child {grid-column:1/-1}
+  html body main#contenu[data-section=governance] .objective-list--refugees {grid-template-columns:minmax(0,1fr);gap:0}
   #contenu .objective-list--refugees li {grid-template-columns:minmax(0,1fr)}
+  #contenu .objective-list--refugees li>div {display:grid;grid-template-columns:minmax(12rem,.85fr) minmax(0,1.6fr);gap:.25rem 1rem;align-items:baseline}
+  #contenu .objective-list--refugees li>div>h3 {grid-row:1}
+  #contenu .objective-list--refugees li>div>p {grid-column:2}
+  #contenu[data-section=governance] .objective-list--refugees li:nth-last-child(2) {border-bottom:1px solid var(--rule)}
+  #contenu .institutional-logo[src$="unhcr.svg"] {width:4.1rem!important;aspect-ratio:1.4;object-fit:contain}
   #contenu .objective-number {color:var(--accent-deep);font-weight:650;font-size:var(--reference-size);font-variant-numeric:tabular-nums}
   #contenu .objective-list li:nth-last-child(-n+2) {border-bottom:0}
   html body main#contenu[data-section=governance] .counterpoint-title h2 {margin-top:0!important}
@@ -557,6 +563,8 @@
   #contenu .sdg-target+.sdg-target {border-inline-start:0;border-block-start:1px solid var(--accent-filet);padding-inline-start:0;padding-top:.6rem}
   html body main#contenu[data-section=governance] .objective-list {grid-template-columns:minmax(0,1fr)}
   #contenu .objective-list li:nth-last-child(2) {border-bottom:1px solid var(--rule)}
+  #contenu .objective-list--refugees li>div {grid-template-columns:minmax(0,1fr);gap:.15rem}
+  #contenu .objective-list--refugees li>div>h3,#contenu .objective-list--refugees li>div>p {grid-row:auto;grid-column:1}
   #contenu .institutional-link {align-self:flex-start;margin-inline-start:3.3rem}
 }
 @media screen and (max-width:40rem) {
