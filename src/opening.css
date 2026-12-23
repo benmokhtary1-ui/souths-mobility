@@ -161,13 +161,6 @@
   .chapter-reading summary {cursor:pointer;font-size:.85rem;font-weight:600;color:var(--accent-deep);}
   .chapter-reading[open] summary {margin-bottom:1rem;}
   .chapter-reading>div {max-width:75ch;}
-  .opening-next {padding:clamp(1.25rem,3.3vw,2.5rem);margin:1.5rem 0;background:var(--paper-raised);border:1px solid var(--rule);border-radius:1rem;display:grid;gap:1.3rem;}
-  .opening-next h2 {font-size:1.8rem!important;line-height:1.15!important;margin-bottom:.5rem!important;}
-  .opening-next-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;}
-  .opening-next-grid button {padding:1rem;background:var(--paper-sunk);border:1px solid var(--rule);text-align:start;display:grid;gap:.5rem;border-radius:.65rem;color:var(--ink);}
-  .opening-next-grid button:hover{background:#e1eee6;border-color:#9bcab3;}
-  .opening-next-grid strong {display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:var(--accent-deep);font-size:1.05rem;}
-  .opening-next-grid span {font-size:.8rem;color:var(--ink-soft);line-height:1.4;}
   main#contenu[data-section=home] :is(a,button,summary):focus-visible {outline:2px solid #b2773c;outline-offset:4px;}
 }
 @media screen and (max-width:850px) {
@@ -176,17 +169,16 @@
   .opening-index a:nth-child(3) {border-inline-start:0;}
   .opening-index a:nth-child(n+3){border-block-start:1px solid var(--rule);}
   .opening-index a {padding:.85rem .65rem;}
-  .opening-next-grid {grid-template-columns:1fr;}
   .chapter-figure {padding:1.1rem;}
 }
 @media print {
-  .opening-index,.opening-next,.chapter-figure,.opening-data {display:none!important;}
+  .opening-index,.chapter-figure,.opening-data {display:none!important;}
   .chapter-reading summary {display:none!important;}
   .chapter-reading>div {display:block!important;}
 }
 
 @media screen {
-  html[data-theme=nuit] .opening-index a:hover,html[data-theme=nuit] .opening-next-grid button:hover {background:#203c36;}
+  html[data-theme=nuit] .opening-index a:hover {background:#203c36;}
   html[data-theme=nuit] .proof-track,html[data-theme=nuit] .proof-ticks i {background:#456359;}
   html[data-theme=nuit] .proof-track i:first-child,html[data-theme=nuit] .proof-ticks i[data-filled=true] {background:#86dcb2;}
   html[data-theme=nuit] .proof-track--split i:last-child {background:#456359;}
@@ -215,12 +207,11 @@
   #contenu .opening-index button:not([aria-pressed=true]):hover {background:var(--accent-lavis)}
   html body main#contenu[data-section=home] .home-essay .narrative-chapter[data-inactive=true] {display:none!important}
   html body main#contenu[data-section=home] article.home-essay .narrative-chapter {padding-block:clamp(1.2rem,2.6vw,2rem)!important}
-  #contenu .opening-next-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media screen and (max-width:850px) {
   #contenu .mission-arguments {grid-template-columns:minmax(0,1fr);gap:1rem}
   #contenu .mission-arguments>section+section {margin-top:0;border-top:1px solid var(--rule);padding-top:1rem}
-  #contenu .opening-index,#contenu .opening-next-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #contenu .opening-index {grid-template-columns:repeat(2,minmax(0,1fr))}
   #contenu .opening-index button:nth-child(n+3) {border-top:1px solid var(--rule)}
   #contenu .opening-index button:nth-child(3) {border-inline-start:0}
 }
@@ -228,4 +219,44 @@
   .home-essay .opening-index {display:none!important}
   .home-essay .narrative-chapter[data-inactive=true] {display:block!important}
   .mission-arguments>section {margin-block:.65em}
+}
+
+/* One integrated opening note: PDF utility, evidence, and a natural next step. */
+@media screen {
+  html body main#contenu[data-section=home] .home-essay .note-download {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:.65rem 1.4rem; padding:.8rem 1rem; margin:.4rem 0 1.6rem;
+    border-block-end:1px solid var(--rule); background:var(--paper-raised);
+  }
+  html body main#contenu[data-section=home] .home-essay .note-download p {
+    display:grid; gap:.18rem; margin:0!important; max-width:60ch;
+    font-size:var(--compact-size)!important; line-height:1.4!important;
+  }
+  .note-download p strong {color:var(--ink);font-weight:650}
+  html body main#contenu[data-section=home] article.home-essay .note-download #section-exports {flex:0 1 auto}
+  .perspectives-intro {padding-inline:.15rem}
+  .perspectives-intro h3 {font-size:1.18rem; font-weight:650; line-height:1.25; color:var(--ink); margin:0 0 .3rem}
+  html body main#contenu[data-section=home] article.home-essay .perspectives-intro p {font-size:var(--compact-size)!important}
+  .perspective-continuation {
+    display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+    gap:.25rem .9rem;padding:.65rem .5rem;border-block:1px solid var(--rule);
+    color:var(--ink-mute);font-size:var(--compact-size)
+  }
+  .perspective-continuation>span {margin-inline-end:auto;font-variant-numeric:tabular-nums}
+  .perspective-continuation button {display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.25rem .5rem;color:var(--accent-deep);font-weight:600;text-align:start}
+  .perspective-continuation button:hover {text-decoration:underline}
+  .perspective-continuation button svg {flex:none}
+  .narrative-chapter h2 {scroll-margin-block:10rem}
+  .proof-rows {gap:.62rem}
+  .proof-row {gap:.23rem}
+  .proof-row-label strong {font-size:1.14rem}
+  .proof-timeline {margin:.9rem 0}
+  .chapter-figure figcaption {margin-bottom:.75rem}
+  .proof-key {margin-top:.65rem}
+  .proof-threshold {margin-top:.7rem;padding-top:.65rem}
+}
+@media screen and (max-width:540px) {
+  .perspective-continuation {justify-content:flex-start}
+  .perspective-continuation>span {flex-basis:100%}
+  .note-download #section-exports {width:100%}
 }

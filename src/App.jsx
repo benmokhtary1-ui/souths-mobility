@@ -2526,7 +2526,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
   const empty = report.items?.length === 0;
   const label = compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Télécharger la comparaison PDF',en:'Download comparison PDF'},lang) :
-    report.id==='home' ? tr({fr:'Télécharger la note PDF',en:'Download note as PDF'},lang) :
+    report.id==='home' ? tr({fr:'Télécharger cette note (PDF)',en:'Download this note (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
   const start = async () => {
     if (busy || empty) return;
@@ -7802,14 +7802,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       {['sdgs','gcm','gcr'].includes(activeSdgzTab)&&<nav className="chart-select global-frameworks" aria-label={L('Cadres mondiaux','Global frameworks')}>
         {governanceViews.slice(3).map(([id,fr,en])=><button key={id} type="button" className="couche-btn" aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</button>)}
       </nav>}
-      {activeSdgzTab==='au'&&<GovernanceStory lang={lang}/>}
-        {activeSdgzTab === 'matrix' && <section className="space-y-2">
-        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Visas en Afrique · édition 2026","en":"Visa openness in Africa · 2026"},lang)}</h2>
-        <Prose lang={lang}>{tr({"fr":"En 2026, 30,5 % des combinaisons entre nationalité et destination africaines permettent un voyage sans visa, contre 28,2 % en 2025. Le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités. Chaque combinaison compte une fois, quel que soit le nombre de voyageurs.","en":"In 2026, 30.5% of African nationality–destination pairs allowed visa-free travel, up from 28.2% in 2025. Benin, The Gambia, Rwanda and Togo granted visa-free entry to all 53 other nationalities. Each pair counts once regardless of how many people travel."},lang)}</Prose>
-        <Sources lang={lang} items={[{"label":"AfDB & AUC — Africa Visa Openness Report 2026","url":"https://www.visaopenness.org/fileadmin/uploads/afdb/Documents/2026AVOI-final_R16dec26.pdf"}]} />
-      <AtlasJump lang={lang} layer="ouvre"/></section>}
+      {['au','recs','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
+      {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
 
-        {activeSdgzTab === 'au' && <Reperes
+        {activeSdgzTab === 'au' && <EditorialDepth title={L('Comment lire les engagements juridiques ?','How should legal commitments be read?')}><Reperes
         lang={lang}
         titre={{ fr: "Signer, ratifier, déposer : ce qui engage réellement un État",
                  en: 'Signing, ratifying, depositing: what actually binds a state' }}
@@ -7854,7 +7850,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           fr: "Référence juridique · Convention de Vienne sur le droit des traités (1969), articles 11 à 18 et 24. Pour chaque instrument, consulter aussi les clauses finales.",
           en: 'Legal reference · Vienna Convention on the Law of Treaties (1969), Articles 11–18 and 24. See also the final clauses of each instrument.'
         }}
-      />}
+      /></EditorialDepth>}
 
       <section className="gov-content">
 
@@ -9148,7 +9144,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         lang={lang}
         title={mode==='data'?L('Que peut-on','What can we'):text.headers.data.title}
         highlight={mode==='data'?L('comparer ?','compare?'):text.headers.data.highlight}
-        desc={mode==='data'?L('Partez des réponses des habitants, vérifiez quels pays sont couverts, puis comparez deux indicateurs.','Start with the survey responses, check country coverage, then compare two indicators.'):text.headers.data.desc}
+        desc={mode==='data'?L('Choisissez deux indicateurs, examinez les pays comparables, puis vérifiez les réponses d’enquête et la couverture des séries.','Choose two indicators, examine comparable countries, then check survey responses and series coverage.'):text.headers.data.desc}
         icon={Database}
       />
 
@@ -9156,9 +9152,11 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <DataStory lang={lang} mode={mode}/>
       {mode==='data' ? <>
 
-      <SurveyPanel lang={lang} exportRows={exportRows}/>
-      <Coverage lang={lang} exportRows={exportRows}/>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
+      <Coverage lang={lang} exportRows={exportRows}/>
+      <EditorialDepth title={L('La mobilité vue par les habitants · enquête Afrobarometer','Mobility through residents’ eyes · Afrobarometer survey')}>
+        <SurveyPanel lang={lang} exportRows={exportRows}/>
+      </EditorialDepth>
       </> : <>
       <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
       <details className="hub-disclosure"><summary>{L("Lire les sources internationales","Reading international sources")}</summary>
@@ -11033,28 +11031,16 @@ export default function App() {
     downloadCSV('african_mobility_library.csv', toCSV(rows));
   };
 
-  // L’ordre suit quatre familles, dans l’ordre ou on les lit : on entre par la
-  // carte, on s’oriente, on eprouve une idee recue, on lit les deux analyses,
-  // on ouvre les deux outils de donnees, on verifie l’appareil.
-  //   entrer     — Atlas, Accueil
-  //   eprouver   — Evidence Check
-  //   comprendre — Donnees & Stats : d’ou vient le chiffre, avant de s’en servir
-  //   analyser   — Mobilites, Gouvernance
-  //   consulter  — Explorateur
-  //   verifier   — Ressources & methode, A propos
-  // « Donnees & Stats » suit immediatement l’epreuve des idees recues : on a
-  // vu ce que les chiffres dementent, on apprend alors comment ils sont
-  // fabriques — et seulement ensuite on lit le continent avec.
+  // Les preuves viennent juste après la note de l'accueil ; l'Atlas permet
+  // ensuite de situer les phénomènes, avant les analyses et les engagements.
+  // Les anciennes routes et états des volets restent inchangés.
   const navigation = [
     // L’accueil présente le projet et renvoie aux sources de chaque exemple.
     { id: 'home', icon: Compass, label: { fr: 'Accueil', en: 'Home' } },
+    { id: 'data', icon: BarChart3, label: { fr: 'Preuves & données', en: 'Evidence & data' } },
     { id: 'atlas', icon: MapIcon, label: { fr: 'Atlas', en: 'Atlas' } },
-
-    { id: 'data', icon: BarChart3, label: { fr: 'Données', en: 'Data' } },
     { id: 'mobilites', icon: ShieldAlert, label: { fr: 'Mobilités', en: 'Mobilities' } },
     { id: 'governance', icon: Landmark, label: { fr: 'Gouvernance', en: 'Governance' } },
-    // « À propos » porte désormais tout l'appareil du site : la signature, les
-    // sources, les mots et la méthode. Quatre volets, une seule entrée.
     { id: 'about', icon: Info, label: { fr: 'À propos', en: 'About' } },
   ];
 
@@ -11221,7 +11207,11 @@ export default function App() {
         <SectionNav items={navigation} page={activeTab==='evidence'?'data':['sources','data'].includes(activeTab)?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>allerVers(id==='data'?'evidence':id)} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
-              activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods'},lang):
+              activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):
+              activeTab==='data'?tr({fr:'Comparateur',en:'Compare indicators'},lang):
+              activeTab==='governance'?governanceTitle(activeSdgzTab,lang):
+              activeTab==='mobilites'?tr(VOLETS_MOBILITES[voletMobilites],lang):
+              activeTab==='about'?(activeResourceTab==='library'?tr({fr:'Bibliothèque',en:'Library'},lang):activeResourceTab==='glossary'?tr({fr:'Glossaire',en:'Glossary'},lang):tr({fr:'À propos et méthode',en:'About and method'},lang)):
               tr(navigation.find(row=>row.id===activeTab)?.label,lang)}
             lang={lang} />}
         </SectionNav>

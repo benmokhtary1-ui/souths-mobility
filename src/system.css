@@ -491,3 +491,54 @@
   }
   html[data-lecture-mesure="courte"] body :is(#contenu[data-section],.reader) :is(p.text-sm,p.text-base,.text-sm>p,.lede,.note-cadrage-corps p,.guide-body p,.reading-addendum p,.chapter-reading p,.story-copy p):not(.surtitre,.note-source,.sr-only) {max-width:58ch!important}
 }
+
+/* Dense data, not dense prose. A matrix row is a reading unit in its own
+   right; keep the column headings and source paragraphs legible, without
+   repeating the spacing of editorial paragraphs on every observation. */
+@media screen {
+  html body :is(#contenu[data-section],.reader) table tbody :is(th,td) {
+    padding-block:4px!important;
+    line-height:1.35!important;
+  }
+  html body :is(#contenu[data-section],.reader) table thead th {
+    padding-block:6px!important;
+    line-height:1.3!important;
+  }
+  html body :is(#contenu[data-section],.reader) table :is(td,th) p {
+    margin-block:2px 0!important;
+    font-size:inherit!important;
+    line-height:inherit!important;
+  }
+  html body :is(#contenu[data-section],.reader) table :is(td,th):has(> :is(button,select,input,summary,[role=button])) {
+    padding-block:3px!important;
+  }
+  /* Horizontal bar groups only: match their repeated row shape, never a
+     generic space-y utility used by an essay, story, or source list. */
+  html body :is(#contenu[data-section],.reader) :is(.figure-row,.vintage-row,.flex.items-center:has(> :is(div,span) > .bar-fill)) {
+    gap:clamp(4px,.8vw,10px)!important;
+  }
+  html body :is(#contenu[data-section],.reader) :is(.figure-row,.vintage-row) {padding-block:1px!important}
+  html body :is(#contenu[data-section],.reader) :is(.figure-row,.vintage-row,.flex.items-center:has(> :is(div,span) > .bar-fill)) + :is(.figure-row,.vintage-row,.flex.items-center:has(> :is(div,span) > .bar-fill)) {
+    margin-block:3px 0!important;
+  }
+  html body :is(#contenu[data-section],.reader) .compare-ligne {padding-block:2px}
+  html body :is(#contenu[data-section],.reader) :is(.ratif-ligne,.fiche-releve-ligne) {padding-block:3px}
+  html body :is(#contenu[data-section],.reader) .fiche-releve-ligne:first-child {padding-block-start:0}
+  html body :is(#contenu[data-section],.reader) .duo-ligne + .duo-ligne {margin-top:4px;padding-top:4px}
+  html body :is(#contenu[data-section],.reader) .evidence-panel dl.voice-bars>div {gap:4px;padding-block:6px}
+  html body :is(#contenu[data-section],.reader) .bilateral-trend dl>div {padding-block:3px}
+  /* These rankings are controls: eliminate the empty gap between controls,
+     but don't make any hit target smaller than 44px. */
+  html body #contenu[data-section] ol:has(>li>.classement-ligne)>li+li {margin-block:1px 0!important}
+  html body #contenu[data-section] .classement-ligne {min-height:44px;padding-block:4px}
+  html body #contenu[data-section] .rec-bars {gap:1px}
+  html body #contenu[data-section] .rec-bars button {min-height:45px;padding-block:4px}
+  html body #contenu[data-section] .bilateral-list button {min-height:44px;padding-block:4px}
+  html body #contenu[data-section] .regional-corridor-matrix table {border-spacing:2px}
+}
+
+/* The compact desktop column headings retain full-cell click areas; touch
+   screens keep the existing large control targets. */
+@media screen and (pointer:coarse), screen and (max-width:640px) {
+  html body :is(#contenu[data-section],.reader) table :is(button,select,input,summary,[role=button]) {min-height:44px}
+}

@@ -65,11 +65,19 @@ for(const lang of ACTIVES){
   const expected=openingNote(lang);
   const chapterTitles=new Set(expected.chapters.map(c=>c.title));
   const chapters=doc.blocks.flatMap(b=>b.cards||[]).filter(c=>chapterTitles.has(c.title));
-  assert.ok(doc.blocks.flatMap(b=>b.cards||[]).some(c=>c.paragraphs?.length===3&&c.refs?.length===expected.orientationRefs.length));
+  // The PDF is now a concise synthesis: preserve the orientation and four
+  // perspectives, both original statistical tables, every citation and the full-note link.
+  const orientation=doc.blocks.flatMap(b=>b.cards||[]).find(c=>c.paragraphs?.includes(expected.orientation[0]));
+  assert.ok(orientation?.paragraphs.length>=2);
   assert.equal(chapters.length,4);
+  assert.deepEqual(chapters.map(c=>c.title),expected.chapters.map(c=>c.title));
+  for(const chapter of chapters)assert.ok(chapter.paragraphs.length>=2);
+  assert.equal(doc.blocks.filter(b=>b.rows?.length).length,2);
   const pdf=await renderReport(doc).text();
-  for(const chapter of chapters){
-    assert.ok(chapter.paragraphs.length>=3 && chapter.refs.length);
-    for(const ref of chapter.refs)assert.ok(pdf.includes(new URL(ref.url).href));
+  assert.ok(pdf.includes('/Type /Pages /Count 2 '));
+  assert.ok(doc.sources.some(r=>r[1]===doc.url));
+  for(const ref of [...expected.orientationRefs,...expected.chapters.flatMap(c=>c.refs)]){
+    assert.ok(doc.sources.some(r=>r[0]===ref.label&&r[1]===ref.url));
+    assert.ok(pdf.includes(new URL(ref.url).href));
   }
 }

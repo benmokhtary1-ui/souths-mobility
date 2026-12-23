@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildReport } from '../src/pdf/reports.js';
+import { buildReport, downloadReport } from '../src/pdf/reports.js';
 import { renderReport } from '../src/pdf/renderReport.js';
 import { countryData } from '../src/data/countries.js';
 import { libraryData } from '../src/data/library.js';
@@ -33,7 +33,16 @@ for(const lang of ['fr','en']){
     assert.equal(blob.type,'application/pdf');
     const s=await blob.text();
     assert.ok(s.startsWith('%PDF-1.4'));
-    if(input.id==='country') assert.ok(s.includes('/Type /Pages /Count 2 '));
+    const pageCount=Number(s.match(/\/Type \/Pages \/Count (\d+) /)[1]);
+    if(['home','method','about','country'].includes(input.id)) assert.ok(pageCount<=2,input.id+' '+lang+' '+pageCount+' pages');
+    if(input.id==='home') {
+      assert.equal(pageCount,2);
+      assert.equal(report.sources.length,15);
+      assert.ok(report.sources.some(r=>r[1]===report.url));
+      assert.ok(s.includes('/Author (Yassine Ben Mokhtar)'));
+    }
+    assert.equal((s.match(/\/Brand Do/g)||[]).length,pageCount);
+    assert.equal((s.match(/\/Subtype \/Form/g)||[]).length,1);
     if(input.id==='atlas') assert.equal(s.match(/B\*/g).length,54);
     assert.doesNotMatch(s,/\b(?:undefined|NaN)\b|\[object Object\]/);
     assert.ok(s.includes('/Subtype /Link'));
@@ -48,3 +57,17 @@ for(const lang of ['fr','en']){
   }
 }
 console.log(samples.length*2+' PDF · en-têtes, objets, liens et index vérifiés.');
+
+// The actual click handler must produce the same two-page PDF, not an older
+// alternate export route. Substitute only the browser object-URL/download sink.
+let clicked=false,exported;
+const oldCreate=URL.createObjectURL,oldTimeout=globalThis.setTimeout;
+try {
+  URL.createObjectURL=blob=>{exported=blob;return 'blob:verified';};
+  globalThis.setTimeout=()=>0;
+  globalThis.document={createElement:()=>({click(){clicked=true;assert.match(this.download,/African-Mobility-Hub-home-fr.pdf$/);},remove(){}}),body:{appendChild(){}}};
+  downloadReport({id:'home'},'fr',new URL('https://souths-mobility.vercel.app/fr/accueil'));
+  assert.ok(clicked);
+  assert.ok((await exported.text()).includes('/Type /Pages /Count 2 '));
+} finally { URL.createObjectURL=oldCreate;globalThis.setTimeout=oldTimeout;delete globalThis.document; }
+console.log('Téléchargement réel de la synthèse FR : nom, Blob PDF et pagination vérifiés.');
