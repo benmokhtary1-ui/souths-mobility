@@ -666,3 +666,27 @@
 }
 
 @media screen and (pointer:coarse) {html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde {display:none!important}}
+
+/* A methodological distinction is part of the reading, not a second drawer. */
+@media screen {
+  html body main#contenu[data-section] .inline-reading-note {
+    width:100%;max-width:var(--reading-column,54rem)!important;margin-inline:auto!important;
+    border-block-start:1px solid var(--rule);padding:.55rem 0 0;min-width:0;
+  }
+  html body main#contenu[data-section] .inline-reading-note p {
+    max-width:none!important;margin:0!important;text-align:start!important;
+  }
+  html body main#contenu[data-section] .inline-reading-note .provenance {margin-top:.35rem!important;padding-top:.25rem!important}
+  #contenu .labour-supplement {display:grid;gap:.65rem;min-width:0}
+  html body main#contenu[data-section] .labour-supplement > div {margin:0!important}
+  html body main#contenu[data-section] .comparison-method {display:grid;gap:.4rem;margin:.3rem 0 .55rem!important;padding:0;background:none;border:0}
+  html body main#contenu[data-section] .comparison-method p {margin:0!important;line-height:1.5!important;max-width:none!important}
+  #contenu .rang-heading .surtitre {min-width:0;overflow-wrap:anywhere;flex:1 1 13rem;line-height:1.4}
+  #contenu .rang-heading > span:last-child {flex:0 1 auto;white-space:normal}
+}
+@media screen and (pointer:coarse) {
+  html body .hub-index>.sheet-launch,
+  html body #contenu .hub-identity-panel .study-controls button,
+  html body #contenu .identity-link,html body #contenu .identity-copy,
+  html body #contenu .bilateral-reset button {min-height:44px!important}
+}

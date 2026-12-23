@@ -10,14 +10,13 @@ export function PageExport({children}){
   if(destination===undefined)return children; // isolated country profile
   return destination?createPortal(children,destination):null;
 }
-export function PageExports({children,lang,section}){
+export function PageExports({children,lang}){
   const L=faireL(lang);
   const [destination,setDestination]=useState(null);
   return <ExportContext.Provider value={destination}>
     {children}
     <section className="page-downloads print:hidden" id="telechargements" aria-labelledby="downloads-title">
-      <h2 id="downloads-title">{section==='home'?L('La note de projet en PDF','Project note as PDF'):L('Téléchargements','Downloads')}</h2>
-      {section==='home'&&<p>{L('La synthèse de la démarche et des démonstrations, avec leurs sources.','A concise version of the approach and evidence, with their sources.')}</p>}
+      <h2 id="downloads-title">{L('Téléchargements','Downloads')}</h2>
       <div className="download-actions" ref={setDestination}/>
     </section>
   </ExportContext.Provider>;
