@@ -7,7 +7,7 @@ import {countryData} from './data/countries.js';
 import './readings.css';
 import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,surveyCSV} from './data/africanEvidence.js';
 import MenuSheet from './MenuSheet.jsx';
-import {comparison,measures,pairs,producers,comparisonSources} from './data/comparisons.js';
+import {comparison,measures,pairs,producers,comparisonSources,questions,matchedMeasurePairs,measureUnit} from './data/comparisons.js';
 
 const countries=Object.entries(countryData).flatMap(([region,list])=>list.map(c=>({...c,region})));
 const name=(c,lang)=>tr(c.name,lang)||c.name.fr;
@@ -40,8 +40,9 @@ export function SurveyPanel({lang,iso,exportRows}) {
   const selected=iso||pick;
   const row=voices[selected];
   const Tag=iso?'div':'section';
-  return <Tag className="evidence-panel">
-    <h3 data-chapter={iso?undefined:''}>{L('Perceptions des mobilités','Perceptions of mobility')}</h3>
+  const Heading=iso?'h3':'h2';
+  return <Tag className="evidence-panel" id={iso?undefined:L('perceptions-des-mobilites','perceptions-of-mobility')}>
+    <Heading data-chapter={iso?undefined:''}>{iso?L('Perceptions des mobilités','Perceptions of mobility'):L('Perceptions des mobilités · enquête Afrobarometer','Perceptions of mobility · Afrobarometer survey')}</Heading>
     {!iso && <>
       <p>{L('Dans les 38 pays enquêtés en 2024–2025, 45 % des adultes en moyenne ont envisagé d’émigrer, dont 25 % qui y ont beaucoup pensé. Sur les 31 pays également interrogés en 2016–2018, cette dernière part est passée de 18 à 25 %.','Across 38 countries surveyed in 2024–2025, 45% of adults on average considered emigrating, including 25% who gave it a lot of thought. Across 31 countries also surveyed in 2016–2018, the latter share rose from 18% to 25%.')}</p>
       <select aria-label={L('Pays de l’enquête','Survey country')} value={pick} onChange={e=>setPick(e.target.value)}>
@@ -60,7 +61,7 @@ export function SurveyPanel({lang,iso,exportRows}) {
       </div>;
     })}</dl> :
       <p>{L('Ce pays ne figure pas dans les 38 enquêtes de cette série.','This country is outside this series of 38 surveys.')}</p>}
-    {row && <p>{L('La barre indique le pourcentage du pays choisi. Le trait marque la médiane, à mi-chemin entre les 19e et 20e résultats des 38 pays classés par ordre croissant.','The bar shows the percentage in the selected country. The marker is the median, halfway between the 19th and 20th values when the 38 results are ranked from lowest to highest.')}</p>}
+    {row && <p>{L('Le trait sur chaque barre indique la médiane des 38 pays ; il ne s’agit pas d’une moyenne pondérée par la population.','The marker on each bar indicates the 38-country median, rather than a population-weighted average.')}</p>}
     {row && <small>{L('Adultes interrogés en 2024–2025. Les petites différences peuvent relever de l’incertitude d’échantillonnage. Ces réponses ne permettent pas de compter les départs.','Adults surveyed in 2024–2025. Small gaps may reflect sampling uncertainty. Responses cannot be used to count departures.')}</small>}
     {iso && fieldSources.filter(s=>s[0]===iso).map(s=><p key={iso}>{link(s[3],s[1])} · {lang==="en"?s[5]:s[4]}</p>)}
     <Sources lang={lang} items={[{url:voicesURL+'#page=15',label:'Afrobarometer · African Insights 2026 · fig. 7–11'}]}/>
@@ -120,15 +121,18 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
   const [pair,setPair]=useState(()=>Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===params.get('comparaison'))));
   const [region,setRegion]=useState(()=>Object.keys(countryData).includes(params.get('zone'))?params.get('zone'):'all');
   const [spot,setSpot]=useState(()=>params.get('pays'));
-  const {x,y,fr,en,label,rows,valid,rho,tests,range,hit,path,question,example,interpretation}=comparison(pair,region,lang,spot);
+  const {x,y,fr,en,label,rows,valid,rho,tests,range,hit,path,question,example,interpretation,ranks,matched,extents,leaders}=comparison(pair,region,lang,spot);
   const areas=[{key:'all',label:L('Tous les pays','All countries')},
     ...Object.keys(countryData).map(key=>({key,label:tr(text.regions[key],lang)}))];
   const coeff=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:3}):'—';
-  const options=pairs.map(([a,b],key)=>({key,label:label(a)+' × '+label(b)}));
-  const f=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:2}):'—';
+  const options=pairs.map(([a,b],key)=>({key,label:questions[a+'-'+b][lang==='en'?1:0],hint:label(a)+' × '+label(b),group:matchedMeasurePairs.has(a+'-'+b)?L('Volumes et proportions','Counts and proportions'):L('Indicateurs croisés','Cross-indicator comparisons')}));
+  const groupedOptions=[...options.filter(o=>matchedMeasurePairs.has(pairs[o.key][0]+'-'+pairs[o.key][1])),...options.filter(o=>!matchedMeasurePairs.has(pairs[o.key][0]+'-'+pairs[o.key][1]))];
+  const f=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:3}):'—';
+  const readingValue=(k,n)=>f(n)+(measureUnit(k,lang)?' '+measureUnit(k,lang):'');
+  const rankLabel=n=>L('Rang','Rank')+' '+f(n)+' / '+valid.length;
   const excluded=rows.filter(r=>!valid.includes(r));
   const share=new URL(path,window.location.origin);
-  const max=axis=>Math.max(...valid.map(r=>r[axis]))||1;
+  const max=axis=>extents[axis];
   const scale=(axis,v)=>100*v/max(axis);
   function locate(e){
     const box=e.currentTarget.getBoundingClientRect();
@@ -140,20 +144,19 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     }
     if(near) setSpot(near.iso);
   }
-  const tick=n=>n.toLocaleString(lang,{notation:'compact',maximumFractionDigits:2});
+  const tick=n=>n.toLocaleString(lang,{notation:n>=100000?'compact':'standard',maximumFractionDigits:2});
   return <section id="comparateur" className="evidence-panel" tabIndex={-1}>
     <h2>{L('Comparer deux indicateurs','Compare two indicators')}</h2>
-    <p className="pair-question" aria-live="polite"><strong>{question}</strong></p>
     <div className="evidence-links">
-      <MenuSheet lang={lang} kind="browse-pairs" numbered current={pair} items={options} onChoose={setPair}
+      <MenuSheet lang={lang} kind="browse-pairs" current={pair} items={groupedOptions} onChoose={setPair}
         title={L('Choisir deux indicateurs','Choose two indicators')}
-        label={options[pair].label}/>
+        label={question}/>
       <MenuSheet lang={lang} kind="browse-region" current={region} onChoose={setRegion}
         title={L('Région','Region')} label={areas.find(r=>r.key===region).label} items={areas}/>
     </div>
     {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.')}</p>}
     {hit && <>
-      <p>{L('Un point représente un pays. Plus il est à droite, plus la première valeur est élevée. Plus il est haut, plus la seconde est élevée. Touchez un point ou choisissez un pays dans la liste.','Each dot is a country. Further right means a higher first value. Higher up means a higher second value. Tap a dot or choose a country from the list.')}</p>
+      <p>{L('Chaque point représente un pays. Sélectionnez-le sur le graphique ou dans la liste pour lire ses deux valeurs.','Each dot represents a country. Select it on the chart or in the list to read both values.')}</p>
       <div className="lab-scene">
       <figure className="pair-chart" aria-label={label(x)+' × '+label(y)}>
       <figcaption>{label(y)} ↑</figcaption>
@@ -174,26 +177,29 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         <MenuSheet lang={lang} kind="browse-point" current={hit.iso} onChoose={setSpot}
           title={L('Choisir un pays','Choose a country')} label={hit.name}
           items={valid.map(r=>({key:r.iso,label:r.name,hint:r.iso})).sort((a,b)=>a.label.localeCompare(b.label,lang))}/>
-        <span>X · {link(measures[x][3],label(x))} <b>{f(hit.x)}</b></span>
-        <span>Y · {link(measures[y][3],label(y))} <b>{f(hit.y)}</b></span>
+        <span>{label(x)} <b>{readingValue(x,hit.x)}</b>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
+        <span>{label(y)} <b>{readingValue(y,hit.y)}</b>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
       </div></div>
-      <p className="pair-example" aria-live="polite">{example}</p>
-      <p>{interpretation} {L(fr,en)}</p>
+      <p className="pair-example" aria-live="polite">{leaders
+      ? <>{L('Sur les ','Among the ')}{valid.length}{L(' pays comparables : ',' comparable countries: ')}
+      <strong>{leaders.x[0].name}{leaders.x.length>1?' ('+leaders.x.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(x,leaders.x[0].x)}) {L('pour le premier indicateur ; ','for the first indicator; ')}
+      <strong>{leaders.y[0].name}{leaders.y.length>1?' ('+leaders.y.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(y,leaders.y[0].y)}) {L('pour le second.','for the second.')}</>
+      : example}</p>
+      <p>{L(fr,en)} {interpretation}</p>
     </>}
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values')}</dt><dd>{valid.length} / {rows.length}</dd></div>
       <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd></div>
       <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time')}</dt><dd dir="ltr">{range?range.map(coeff).join(' … '):'—'}</dd></div>
     </dl>
-    <p>{L('Le coefficient de Spearman compare les rangs des pays. À +1, les deux classements coïncident. À −1, ils sont inversés. Près de zéro, aucune tendance régulière ne se dégage. Une corrélation ne prouve pas qu’un phénomène entraîne l’autre.','Spearman’s coefficient compares country rankings. At +1 the rankings match. At −1 they are reversed. Near zero there is little consistent ordering. A correlation cannot establish that one phenomenon causes the other.')}</p>
     <div className="comparison-method" id={L('methode-et-valeurs-par-pays','method-and-country-values')}>
-      <p>{L('Chaque pays ayant les deux valeurs pèse autant, quelle que soit sa population. Les ex æquo reçoivent le rang moyen. Le Hub exige huit pays et deux séries non constantes pour afficher le coefficient ; ce seuil éditorial ne garantit pas sa précision.','Each country with both values has equal weight regardless of population. Ties receive the mean rank. The Hub requires eight countries and two non-constant series to report a coefficient; this editorial threshold cannot guarantee precision.')}</p>
-      <p>{L('À partir de neuf pays, le coefficient est recalculé en retirant chacun à tour de rôle. Les bornes indiquent le minimum et le maximum obtenus et renseignent sur l’influence de chaque observation. Ce n’est pas un intervalle de confiance. Une relation en U peut d’ailleurs donner un coefficient proche de zéro.','With at least nine countries, the coefficient is recalculated leaving each country out in turn. The bounds show the minimum and maximum, revealing the influence of individual observations. This is not a confidence interval. A U-shaped relationship may produce a near-zero coefficient.')}</p>
+      <p>{L('Spearman compare les rangs sur les mêmes pays : +1 indique des rangs identiques, −1 des rangs inversés. Chaque pays pèse autant ; les ex æquo reçoivent le rang moyen. Le coefficient exige au moins huit observations appariées et deux séries non constantes.','Spearman compares ranks across the same countries: +1 indicates identical ranks and −1 reversed ranks. Each country has equal weight; ties receive the mean rank. The coefficient requires at least eight paired observations and two non-constant series.')}</p>
+      <p>{L('À partir de neuf pays, la plage indique le minimum et le maximum du coefficient après retrait de chaque pays à tour de rôle. Elle ne constitue pas un intervalle de confiance. Une corrélation, même forte, n’établit pas de causalité ; une relation non monotone peut donner un coefficient proche de zéro.','From nine countries, the range shows the minimum and maximum coefficient after omitting each country in turn. It is not a confidence interval. Even a strong correlation does not establish causality; a non-monotonic relationship may yield a near-zero coefficient.')}</p>
     </div>
     <details><summary data-chapter="">{L('Valeurs par pays','Country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.')}</p>
-      <table><thead><tr><th>{L('Pays · ISO','Country · ISO')}</th><th>{label(x)}</th><th>{label(y)}</th></tr></thead>
-        <tbody>{rows.map(r=><tr key={r.iso}><th>{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}</td><td>{f(r.y)}</td></tr>)}</tbody>
+      <table className="compare-values"><thead><tr><th scope="col">{L('Pays · ISO','Country · ISO')}</th><th scope="col">{label(x)}</th><th scope="col">{label(y)}</th></tr></thead>
+        <tbody>{[...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=><tr key={r.iso}><th scope="row">{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}{matched&&ranks[r.iso]&&<small>{rankLabel(ranks[r.iso].x)}</small>}</td><td>{f(r.y)}{matched&&ranks[r.iso]&&<small>{rankLabel(ranks[r.iso].y)}</small>}</td></tr>)}</tbody>
       </table>
     </details>
     <Sources lang={lang} items={[...new Map([x,y].flatMap(k=>comparisonSources[k]||[{label:producers[k]+' · '+label(k),url:measures[k][3]}]).map(m=>[m.url,m])).values()]}/>
@@ -203,7 +209,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     <Exports lang={lang} report={{id:'comparison',pair,region,spot:hit?.iso}}>
     <button type="button" className="barre-section-csv" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
       iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:(comparisonSources[x]||[{url:measures[x][3]}]).map(m=>m.url).join(' | '),y:label(y),y_value:r.y,y_source:(comparisonSources[y]||[{url:measures[y][3]}]).map(m=>m.url).join(' | '),
-      comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=9?tests.find(t=>t.iso===r.iso)?.value:null
+      comparison_url:share.href,included:valid.includes(r),rank_x:ranks[r.iso]?.x??null,rank_y:ranks[r.iso]?.y??null,n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=9?tests.find(t=>t.iso===r.iso)?.value:null
     })))}>{L('Données et calculs · CSV','Data and calculations · CSV')}</button>
     </Exports>
   </section>;
@@ -284,24 +290,28 @@ export function Ghana({lang,exportRows}){
 export function Coverage({lang,exportRows}){
   const L=faireL(lang);
   const series=Object.entries(measures).map(([key,[fr,en,get,url,period]])=>{
-    const values=countries.map(c=>({iso2:c.iso2,country:name(c,lang),indicator:key,definition:en,definition_fr:fr,period,raw:get(c),source:url}));
+    const sources=comparisonSources[key]||[{url,label:producers[key]}];
+    const values=countries.map(c=>({iso2:c.iso2,country:name(c,lang),indicator:key,definition:en,definition_fr:fr,period,raw:get(c),source:sources.map(s=>s.url).join(' | ')}));
     const missing=values.filter(d=>!Number.isFinite(d.raw));
-    return {key,label:L(fr,en),period,url,values,missing};
+    return {key,label:L(fr,en),period,url,sources,values,missing};
   });
   const coverage=series.map(s=>countries.length-s.missing.length);
+  const gaps=new Map();
+  for(const s of series.filter(s=>s.missing.length)){
+    const key=s.missing.map(d=>d.iso2).sort().join('-');
+    if(!gaps.has(key))gaps.set(key,{labels:[],missing:s.missing});
+    gaps.get(key).labels.push(s.label+' · '+s.period);
+  }
   const min=Math.min(...coverage),max=Math.max(...coverage);
   return <section className="evidence-panel">
     <h2>{L('Couverture géographique des séries','Geographical coverage of the series')}</h2>
     <p>{L('Selon l’indicateur, le nombre de pays documentés varie de '+min+' à '+max+'. Pour comparer deux séries, on ne retient que les pays présents dans les deux. Changer d’indicateur peut donc changer le groupe étudié.','Depending on the indicator, coverage varies from '+min+' to '+max+' countries. Only countries present in both series enter a comparison. Choosing another indicator can therefore change the group being studied.')}</p>
     <details><summary>{L('Couverture par indicateur','Coverage by indicator')} · {series.length}</summary>
     <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.')}</p>
-    <dl>{series.map(s=><div key={s.key} style={{flexWrap:'wrap'}}>
-      <dt>{link(s.url,s.label)} · {s.period} · {producers[s.key]}</dt><dd>{s.values.length-s.missing.length} / {s.values.length}</dd>
-      {s.missing.length>0 && <dd className="coverage-missing" style={{width:'100%',margin:0}}>
-        <strong>{L('Pays sans valeur comparable','Countries without a comparable value')} · {s.missing.length}</strong>{' '}
-        <small>{s.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small>
-      </dd>}
-    </div>)}</dl>
+    <table className="coverage-table"><thead><tr><th scope="col">{L('Indicateur · année','Indicator · year')}</th><th scope="col">{L('Pays renseignés','Reporting countries')}</th></tr></thead>
+      <tbody>{series.map(s=><tr key={s.key}><th scope="row">{s.label} · {s.period}<small className="coverage-source">{s.sources.map(m=><React.Fragment key={m.url}>{link(m.url,m.label||producers[s.key])}{' '}</React.Fragment>)}</small></th><td>{s.values.length-s.missing.length} / {s.values.length}</td></tr>)}</tbody></table>
+    <h3 className="coverage-subtitle">{L('Périmètres non renseignés','Unreported coverage')}</h3>
+    <dl className="coverage-gaps">{[...gaps.values()].map(g=><div key={g.labels.join('|')}><dt>{g.labels.join(' ; ')}</dt><dd><small>{g.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small></dd></div>)}</dl>
     </details>
     <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV')}</button></PageExport>
   </section>;
