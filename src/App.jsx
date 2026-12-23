@@ -13,9 +13,7 @@ import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
 import {HomeNote, OpeningArt,ProjectAnalysis} from './HomeOpening.jsx';
-import BilateralExplorer from './BilateralExplorer.jsx';
 import {CorridorCases} from './CorridorCases.jsx';
-import {rankedCorridors,corridorCsvRows} from './data/corridorViews.js';
 import {MobilityStory, GovernanceStory, DataStory} from './SectionStory.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
 import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
@@ -52,7 +50,7 @@ import {
   Briefcase, Brain, Lightbulb, Compass, Star, Clock, Sparkles, Calendar, Mic, Type,
   PlayCircle
 } from 'lucide-react';
-import CorpusView from './LazyCorpus.jsx';
+import CorpusView,{useCorpusRecord,CorridorLoading} from './LazyCorpus.jsx';
 import {corpusManifest} from './data/corpusManifest.js';
 import {cachedSearchCorpus,loadSearchCorpus,loadCorpus} from './data/lazyCorpus.js';
 import { ACTIVES, LANGUE_DEFAUT, tagDe } from './i18n/langues';
@@ -3285,7 +3283,7 @@ const shadeFor = (value, cuts) => CHORO_RAMP[interval(value,cuts)] ?? CHORO_NODA
 
 const mapIndicators = [
   {
-    key: 'evolution', label: { fr: "Part de la population", en: "Share of population" },
+    key: 'evolution', label: { fr: "Part des migrants internationaux dans la population", en: "International migrants as a share of population" },
     unit: '%', get: c => parseFloat(c.evolution),
     hint: { fr: "Migrants internationaux en % de la population nationale (UN DESA, 2024).", en: "International migrants as % of national population (UN DESA, 2024)." },
     plain:{fr:"Part estimée de migrants internationaux dans la population résidente à mi-2024. La définition repose généralement sur le pays de naissance, parfois sur la nationalité selon les sources disponibles.",en:"Estimated international migrant share of residents in mid-2024. Sources usually use country of birth and sometimes citizenship."},
@@ -4569,13 +4567,12 @@ function AtlasControl({lang,value,onChange}){
       current={value} onChoose={onChange}/>
   </>;
 }
-function AtlasRoutes({lang,go}){
+function AtlasRoutes({lang,go,corridorContent,corridorFailed}){
   const L=faireL(lang);
   const [filter,setFilter]=useState('intra');
   const [running,play]=useState(false);
   return <section id="corridor-maps" tabIndex={-1} className="corridor-maps">
     <aside className="coverage-disclaimer" aria-labelledby="corridor-coverage-title">
-      <span className="surtitre">{L('Périmètre de la connaissance','Scope of the evidence')}</span>
       <h2 id="corridor-coverage-title">{L('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data')}</h2>
       <p>{tr(corridorCaveat,lang)}</p>
       <Sources lang={lang} items={corridorReferences}/>
@@ -4584,7 +4581,8 @@ function AtlasRoutes({lang,go}){
       {[[ 'intra',L('Stocks bilatéraux','Bilateral stocks')],['deplacement',L('Destinations de protection','Protection destinations')],['routes',L('Routes observées','Monitored routes')]].map(([key,label])=>
         <button key={key} type="button" className="couche-btn" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}>{label}</button>)}
     </nav>
-    {filter==='intra'?<BilateralExplorer lang={lang}/>:<div className="atlas-routes">
+    <div hidden={filter!=='intra'}>{corridorContent?<corridorContent.default lang={lang}/>:<CorridorLoading lang={lang} failed={corridorFailed}/>}</div>
+    {filter!=='intra'&&<div className="atlas-routes">
       <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
       <aside>
         <h2>{filter==='deplacement'?L('Destinations de refuge depuis le Soudan','Refuge destinations from Sudan'):L('Des routes suivies et des dispositifs d’observation','Monitored routes and observation systems')}</h2>
@@ -4635,7 +4633,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const routes = couche.cle==='corridors';
   const community = couche.rec && regionalCommunities(lang).find(c=>c.id===couche.rec);
   const indicateur = (routes ? atlasLayers[0] : couche).ind();
-  const corridorRows=useMemo(()=>routes?rankedCorridors(2024,30):[],[routes]);
+  const {data:corridorContent,failed:corridorFailed}=useCorpusRecord('corridors',routes);
+  const corridorRows=useMemo(()=>routes&&corridorContent?corridorContent.rankedCorridors(2024,30):[],[routes,corridorContent]);
   const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
   const atlasReport=routes?{id:'corridors',items:corridorRows}:{id:'atlas',layer:couche.cle,items:scope,community};
 
@@ -4713,7 +4712,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         </div>
         </>}
       </div>
-      {routes ? <AtlasRoutes lang={lang} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
+      {routes ? <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
 
       {/* La carte et sa lecture. Choisir un pays ouvre le panneau a cote au
           lieu de quitter l’ecran : le continent reste sous les yeux, le pays
@@ -4782,11 +4781,11 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         )}
       </div>
       </>}
-      <BarreSection lang={lang} report={atlasReport}>
-        {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorCsvRows()))}/> :
+      {(!routes||corridorContent)&&<BarreSection lang={lang} report={atlasReport}>
+        {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))}/> :
         community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
         <CsvButton onClick={exportCountriesCSV} label={L('Données nationales (CSV)','Country data (CSV)')}/>}
-      </BarreSection>
+      </BarreSection>}
       {!routes && <>
       <Reperes
         lang={lang}
@@ -7001,18 +7000,19 @@ const TabClimat = ({ text, lang, children }) => {
 const TabCorridors = ({ text, lang, children }) => {
   const L = faireL(lang);
 
-  const rangs=rankedCorridors(2024,30);
-  const exporterCorridors=()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorCsvRows()));
+  const {data:corridorContent,failed:corridorFailed}=useCorpusRecord('corridors');
+  const rangs=useMemo(()=>corridorContent?.rankedCorridors(2024,30)||[],[corridorContent]);
+  const exporterCorridors=()=>{if(corridorContent)downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))};
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader {...sectionIntro("corridors",lang)} lang={lang} icon={GitMerge}/>
 
-      <BarreSection lang={lang} report={{id:'corridors',items:rangs}}>
+      {corridorContent&&<BarreSection lang={lang} report={{id:'corridors',items:rangs}}>
         <CsvButton onClick={exporterCorridors}
                    label={L('Matrice bilatérale complète (CSV)', 'Full bilateral matrix (CSV)')} />
-      </BarreSection>
+      </BarreSection>}
       {children}
-      <AtlasRoutes lang={lang}/>
+      <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed}/>
       <Reperes
         lang={lang}
         titre={{ fr: "Corridors, routes et stocks bilatéraux",
@@ -7098,14 +7098,14 @@ const TabCorridors = ({ text, lang, children }) => {
       <EditorialDepth continuous title={L('Les mobilités africaines dans le contexte mondial','African mobility in the global context')}>
 <BandeChiffres lang={lang} chiffres={[
         { valeur: '≈ 25', unite: { fr: 'millions', en: 'million' },
-          quoi: { fr: 'd’Africains vivent dans un autre pays africain', en: 'Africans live in another African country' },
+          quoi: { fr: 'de migrants originaires des 54 pays résident dans un autre pays du périmètre', en: 'migrants originating from the 54 countries live in another country within that scope' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
         { valeur: '+ 17', unite: { fr: '%', en: '%' },
           quoi: { fr: 'de plus qu’en 2020. La part intra-africaine est passée de 51,9 % en 2015 à 53,0 % en 2020 et 54,4 % en 2024',
                   en: 'more than in 2020 — and the intra-African share is rising: 51.9% in 2015, 53.0% in 2020, 54.4% in 2024' },
           source: { fr: 'Calcul sur la matrice bilatérale d’UN DESA, 2024', en: 'Computed from UN DESA’s bilateral matrix, 2024' } },
         { valeur: '45,7', unite: { fr: 'millions', en: 'million' },
-          quoi: { fr: 'de migrants internationaux originaires d’Afrique, toutes destinations confondues', en: 'international migrants originating from Africa, all destinations' },
+          quoi: { fr: 'de migrants internationaux originaires des 54 pays étudiés, toutes destinations confondues', en: 'international migrants originating from the 54 countries studied, all destinations' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
       ]} />
 
@@ -10589,7 +10589,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} prefetch={id=>{if(id==='data')loadCorpus('evidence').catch(()=>{});}} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav items={navigation} prefetch={id=>{if(id==='data')loadCorpus('evidence').catch(()=>{});if(id==='mobilites')loadCorpus('corridors').catch(()=>{});}} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):

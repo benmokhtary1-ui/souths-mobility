@@ -4,6 +4,7 @@ const load={
   evidence:()=>import('../narrativesData.js').then(m=>m.evidenceCheckData),
   library:()=>import('./library.js').then(m=>m.libraryData),
   glossary:()=>import('./glossary.js').then(m=>m.glossaryData),
+  corridors:()=>import('../BilateralExplorer.jsx'),
 };
 const records=new Map();
 const pending=new Map();
