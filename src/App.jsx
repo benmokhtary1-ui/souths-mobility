@@ -2402,7 +2402,6 @@ function SectionReading({view,lang,scope}){
   const note=readingFor(view,lang,scope);
   if(!note||view==='library')return null;
   if(view!=='atlas')return <section className="reading-conclusion">
-    {view==='glossary'&&<span className="conclusion-kicker">{tr({fr:'Pour aller plus loin',en:'For further enquiry'},lang)}</span>}
     <h2>{note.title}</h2>
     <p>{note.body}</p><p>{note.question}</p><Sources lang={lang} items={note.refs}/>
   </section>;
@@ -5071,7 +5070,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           par pays sans dire d’ou il venait ni de quand il datait, sur une
           plateforme dont la premiere regle est qu’un chiffre sans annee ne se
           lit pas. */}
-      <div className="flex flex-wrap items-baseline justify-between gap-4 pt-1 border-t" style={{ borderColor: 'var(--rule)' }}>
+      <div className="atlas-source-row flex flex-wrap items-baseline justify-between gap-4 pt-1 border-t" style={{ borderColor: 'var(--rule)' }}>
         {/* La consigne de lecture et la provenance en UNE note, pas en deux
             paragraphes. C’est la forme `.note-source` employée partout
             ailleurs sur le site : un filet fin, un corps de note, la couleur
@@ -5466,7 +5465,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, w
         </button>
       )}
       {!withoutHeading&&<ClaimHeading fiche={fiche} lang={lang} printComplete={printComplete}/>}
-      <div className="px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
+      <div className="claim-result px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
         <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
           {L("Ce que montrent les donn\u00e9es", "What data shows")}
         </p>
@@ -6242,9 +6241,9 @@ const AnchoringMatrix = ({ lang }) => {
   );
 };
 
-const AfricanCounterpoint = ({ kicker, title, lang, sources = [], accent = 'var(--accent-deep)', children }) => (
+const AfricanCounterpoint = ({ kicker, title, lang, sources = [], accent = 'var(--accent-deep)', institution, children }) => (
   <section
-    className="bg-white"
+    className="bg-white african-counterpoint"
     style={{
       borderStyle: 'solid',
       borderColor: 'var(--rule)',
@@ -6253,13 +6252,14 @@ const AfricanCounterpoint = ({ kicker, title, lang, sources = [], accent = 'var(
       borderTopColor: accent,
     }}
   >
-    <div className="px-6 md:px-8 pt-6 pb-5 border-b border-slate-200">
-      <span className="surtitre" style={{ color: accent }}>
-        {kicker}
-      </span>
-      <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{title}</h2>
-    </div>
-    <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
+    <header className="counterpoint-heading">
+      <div className="counterpoint-title">
+        <span className="surtitre" style={{ color: accent }}>{kicker}</span>
+        <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{title}</h2>
+      </div>
+      {institution && <img className="counterpoint-logo" src={institution.src} alt={institution.name} loading="lazy" />}
+    </header>
+    <div className="counterpoint-body text-sm text-slate-700 leading-relaxed">
       {children}
       <Sources items={sources} lang={lang} />
     </div>
@@ -6387,7 +6387,7 @@ const BandeChiffres = ({ chiffres, lang, className = '' }) => (
 
 // Repere date/fait : une ligne de chronologie compacte dans un contrepoint.
 const CounterpointFacts = ({ items }) => (
-  <ul className="divide-y divide-slate-100 border-y border-slate-100">
+  <ul className="counterpoint-facts divide-y divide-slate-100 border-y border-slate-100">
     {items.map((it, i) => (
       <li key={i} className="flex gap-4 py-2.5">
         <span className="w-28 shrink-0 text-[11px] font-bold uppercase tracking-wide tabular-nums" style={{ color: 'var(--accent-deep)' }}>
@@ -7497,19 +7497,48 @@ const TabCorridors = ({ text, lang, children }) => {
 // de sa pile. Le contenu est celui d'avant, mot pour mot — carte des
 // membres, instruments, dynamique, sources ; ce qui change est qu'il est
 // toujours ouvert, en pleine colonne, au lieu d'attendre un clic.
+// Editorial identity, never a claim of endorsement. The existing COMESA
+// PNG is byte-identical to its official web logo; CEN-SAD matches the AU
+// reference; UMA uses its press-kit PNG. Other emblems have documented
+// restrictions or unclear reuse terms, so use their ordinary acronym instead.
+const recIdentity = {
+  cedeao:{source:'https://www.ecowas.int/abidjan-is-hosting-the-first-workshop-for-communication-officers-of-institutions-and-agencies-on-the-graphic-charter-and-visual-identity-of-ecowas/'},
+  cae:{source:'https://www.eac.int/statements/1857-press-statement'},
+  sadc:{source:'https://www.sadc.int/latest-news/proper-use-sadc-name-logo-and-acronym'},
+  comesa:{logo:recLogos.comesa,source:'https://www.comesa.int/wp-content/uploads/2020/01/comesa-blue-png.png'},
+  igad:{source:'https://igad.int/download/igad-corporate-identity-ci-manual/'},
+  ceeac:{source:'https://www.ceeac-eccas.org/logo-et-identite-visuelle/'},
+  uma:{logo:'/logos/rec-uma-official.png',source:'https://maghrebarabe.org/fr/espace-presse/'},
+  censad:{logo:recLogos.censad,source:'https://au.int/sites/default/files/documents/32855-doc-keystats_2015.pdf#page=13'},
+};
+function RecIdentityMark({id,lang,large=false}) {
+  const brand=recIdentity[id];
+  const [broken,setBroken]=useState(false);
+  const logo=brand?.logo&&!broken;
+  const name=tr(recNames[id],lang);
+  return <span className={'rec-identity-mark'+(logo?' has-logo':'')+(large?' is-large':'')}>
+    {logo?<img src={brand.logo} alt="" onError={()=>setBroken(true)} loading="lazy" decoding="async"/>:<span>{name}</span>}
+    {logo&&!large&&<span className="rec-identity-label">{name}</span>}
+  </span>;
+}
 const DossierCER = ({ rec, lang, onSelect, list }) => {
   const L=faireL(lang);
   const members=Object.values(countryData).flat().filter(c=>rec.members.includes(c.iso2))
     .sort((a,b)=>tr(a.name,lang).localeCompare(tr(b.name,lang),lang));
   const score=n=>scoreText(n,lang);
-  return <section className="rec-profile" id="communaute">
+  return <section className="rec-profile" id="communaute" data-rec={rec.id}>
     <MenuSheet lang={lang} kind="browse-community" title={L('Communautés régionales','Regional communities')}
       numbered current={rec.id} items={list.map(r=>({key:r.id,label:tr(r.name,lang)}))}
       onChoose={onSelect} label={tr(recNames[rec.id],lang)+' · '+L('Changer de communauté','Change community')}/>
-    <h3 data-chapter="" id="nom-communaute" tabIndex={-1}>{tr(recFullNames[rec.id],lang)}</h3>
-    <div className="rec-meta"><span>{L('Création','Founded')} · {rec.founded}</span>
-      <span>{L('Siège','Headquarters')} · {tr(rec.hq,lang)}</span>
-    </div>
+    <header className="rec-profile-identity">
+      <RecIdentityMark key={rec.id} id={rec.id} lang={lang} large/>
+      <div><h3 data-chapter="" id="nom-communaute" tabIndex={-1}>{tr(recFullNames[rec.id],lang)}</h3>
+        <div className="rec-meta"><span>{L('Création','Founded')} · {rec.founded}</span>
+          <span>{L('Siège','Headquarters')} · {tr(rec.hq,lang)}</span>
+        </div>
+        <a className="rec-identity-credit" href={recIdentity[rec.id].source} target="_blank" rel="noreferrer">{L('Référence de l’identité visuelle','Visual identity reference')} <ExternalLink size={12} aria-hidden="true"/></a>
+      </div>
+    </header>
     <Prose lang={lang}>{tr(rec.desc,lang)}</Prose>
     <p><strong>{L('Texte de référence','Reference instrument')}</strong> · {tr(rec.instruments,lang)}</p>
     <h4>{L('Ouverture des visas','Visa openness')} · AVOI 2026</h4>
@@ -7774,8 +7803,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         {/* ============================================================== */}
         {activeSdgzTab === 'sdgs' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-              <Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.sdg_desc}</Prose>
+            <div className="institutional-intro flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+              <div className="institutional-copy"><img className="institutional-logo" src="/logos/un.svg" alt="ONU / UN" loading="lazy"/><Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.sdg_desc}</Prose></div>
               <a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center space-x-1.5 bg-blue-700 text-white px-4 py-2 rounded-sm text-xs font-bold hover:bg-blue-800 transition shrink-0 shadow-sm">
                 <span>{text.sdg_section.link_text}</span><ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -7786,7 +7815,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {text.sdg_section.sdg_points.map((pt, idx) => (
-                <div key={idx} className="p-5 bg-white rounded-lg border border-slate-200 shadow-sm flex gap-4">
+                <div key={idx} className="sdg-target-card p-5 bg-white rounded-lg border border-slate-200 shadow-sm flex gap-4">
                   {sdgIcons[pt.goal] && (
                     <img src={sdgIcons[pt.goal]} alt={`SDG ${pt.goal}`} className="w-14 h-14 rounded-md shrink-0 shadow-sm" />
                   )}
@@ -7801,6 +7830,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             <AfricanCounterpoint
               lang={lang}
+              institution={{src:"/logos/au.png",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({"fr": "Mobilités dans l’Agenda 2063 de l’Union africaine", "en": "Mobility in the African Union’s Agenda 2063"},lang)}
               sources={[
@@ -7837,8 +7867,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
         {activeSdgzTab === 'gcm' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-              <Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.gcm_desc}</Prose>
+            <div className="institutional-intro flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+              <div className="institutional-copy"><img className="institutional-logo" src="/logos/iom.png" alt="OIM / IOM" loading="lazy"/><Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.gcm_desc}</Prose></div>
               <a href="https://www.iom.int/global-compact-migration" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center space-x-1.5 bg-blue-700 text-white px-4 py-2 rounded-sm text-xs font-bold hover:bg-blue-800 transition shrink-0 shadow-sm">
                 <span>{text.sdg_section.link_text}</span><ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -7929,6 +7959,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             <AfricanCounterpoint
               lang={lang}
+              institution={{src:"/logos/au.png",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({"fr": "La position africaine commune sur le Pacte migratoire", "en": "The Common African Position on the Global Compact for Migration"},lang)}
               sources={[
@@ -7983,8 +8014,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
         {activeSdgzTab === 'gcr' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-              <Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.gcr_desc}</Prose>
+            <div className="institutional-intro flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+              <div className="institutional-copy"><img className="institutional-logo" src="/logos/unhcr.svg" alt="HCR / UNHCR" loading="lazy"/><Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.gcr_desc}</Prose></div>
               <a href="https://globalcompactrefugees.org/about-digital-platform/global-compact-refugees" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center space-x-1.5 bg-blue-700 text-white px-4 py-2 rounded-sm text-xs font-bold hover:bg-blue-800 transition shrink-0 shadow-sm">
                 <span>{text.sdg_section.link_text}</span><ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -8004,6 +8035,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             <AfricanCounterpoint
               lang={lang}
+              institution={{src:"/logos/au.png",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({fr:"Les motifs de protection ajoutés par la Convention de l’OUA de 1969",en:"Additional grounds for protection under the 1969 OAU Convention"},lang)}
               sources={[
@@ -8306,13 +8338,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             <h3>{L('Ouverture des visas','Visa openness')} · AVOI 2026</h3>
             <p className="rec-tip">{L('Choisissez une ligne pour ouvrir la fiche. Les scores vont de 0 à 1.', 'Select a row to open its profile. Scores range from 0 to 1.')}</p>
             <div className="rec-bars">
-              {recsClasses.map(r=><button key={r.id} type="button" aria-pressed={r.id===currentRec.id}
+              {recsClasses.map(r=><button key={r.id} type="button" data-rec={r.id} aria-pressed={r.id===currentRec.id}
                 aria-controls="communaute" onClick={()=>selectRec(r.id)} title={tr(recFullNames[r.id],lang)}>
-                <span>{tr(recNames[r.id],lang)}</span>
+                <RecIdentityMark id={r.id} lang={lang}/>
                 <span className="rec-track" dir="ltr" aria-hidden="true"><i style={{width:r.avoi*100+'%'}}/><b style={{left:recMean*100+'%'}}/></span>
                 <span dir="ltr">{scoreText(r.avoi,lang)}</span><ArrowRight size={15} aria-hidden="true"/>
               </button>)}
             </div>
+            <small className="rec-identity-note">{L('Les couleurs distinguent les institutions, pas les scores. Les logos affichés servent uniquement à leur identification ; le Hub n’est affilié à aucune d’elles. Les autres sont représentées par leur sigle.','Colours distinguish institutions, not scores. Logos are shown solely for identification; the Hub is not affiliated with any of them. The others are represented by their acronyms.')}</small>
             <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids et certains pays appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
               'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation and some countries belong to several groups. Each country counts once in the second.')}</p>
             <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource}]}/>
