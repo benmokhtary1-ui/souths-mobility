@@ -127,7 +127,7 @@ export function DataStory({lang,mode}){
   const L=faireL(lang);
   const items={
     sources:{
-      kicker:L('02 · MESURER','02 · MEASURE'),title:L('Que voit-on réellement ?','What can we actually see?'),
+      kicker:L('MESURER','MEASURE'),title:L('Que voit-on réellement ?','What can we actually see?'),
       lead:L('Les recensements, les registres et les enquêtes alimentent les systèmes d’information africains. Comme partout ailleurs, les données observées coexistent avec les estimations. Pour les décideurs, l’enjeu est d’identifier quelles données sont utilisables, où elles manquent et comment améliorer leur production.','Censuses, registers and surveys feed African information systems. As elsewhere, observations coexist with estimates. For decision-makers, the task is to identify which data can be used, where they are missing and how to strengthen their production.'),
       proofs:[{value:'60/233',label:L('Pays et territoires intégralement réévalués par l’ONU','Countries and areas fully reassessed by the UN'),detail:L('Périmètre mondial · International Migrant Stock 2024','Worldwide scope · International Migrant Stock 2024')}],
       limit:L('Les autres estimations extrapolent l’édition 2020 ; cela ne signifie pas que les pays concernés ne produisent aucune donnée.','Remaining estimates extrapolate the 2020 edition; this does not mean those countries produce no data.'),
@@ -135,7 +135,7 @@ export function DataStory({lang,mode}){
       next:{href:L('/fr/donnees#comparateur','/en/data#comparateur'),label:L('Comparer les indicateurs','Compare indicators')}
     },
     evidence:{
-      kicker:L('01 · ÉPROUVER','01 · TEST'),title:L('Que peut-on affirmer ?','What can we claim?'),
+      kicker:L('ÉPROUVER','TEST'),title:L('Que peut-on affirmer ?','What can we claim?'),
       lead:L('Une affirmation se juge à l’aune de la source, du périmètre et de la grandeur mesurée. Les dossiers de vérification confrontent les formulations qui circulent sur les migrations africaines aux travaux et aux données disponibles.','Claims must be assessed against their source, scope and the quantity being measured. Evidence files confront statements about African migration with available research and data.'),
       proofs:[{value:'56'+L(' %','%'),label:L('Soutiennent la libre circulation dans leur région','Support regional free movement'),detail:L('Afrobarometer · 38 pays · 2024–2025','Afrobarometer · 38 countries · 2024–2025')}],
       limit:L('Une opinion déclarée ne mesure ni les passages aux frontières ni les droits effectivement accessibles.','A stated opinion measures neither border crossings nor access to rights.'),
@@ -143,7 +143,7 @@ export function DataStory({lang,mode}){
       jump:{id:'claim-query',label:L('Rechercher une affirmation','Find a claim')}
     },
     data:{
-      kicker:L('03 · COMPARER','03 · COMPARE'),title:L('Qu’est-ce qui varie ensemble ?','What varies together?'),
+      kicker:L('COMPARER','COMPARE'),title:L('Qu’est-ce qui varie ensemble ?','What varies together?'),
       lead:L('Le comparateur confronte deux indicateurs dans les pays où ils sont tous les deux disponibles. Retrouvez ensuite la couverture des séries et les réponses des habitants sous le graphique.','The comparison tool relates two indicators in countries with both values available. Series coverage and survey responses remain available below the chart.'),
       proofs:[{value:L('1 pays = 1 point','1 country = 1 dot'),label:L('Corrélation de Spearman : comparaison des rangs','Spearman correlation: comparing ranks'),detail:L('Les pays ne sont pas pondérés par leur population.','Countries are not population-weighted.')}],
       limit:L('Une association ne prouve pas une cause. Vérifiez les années, les unités et les exclusions avant d’interpréter le résultat.','Association does not establish causation. Check years, units and exclusions before interpreting results.'),

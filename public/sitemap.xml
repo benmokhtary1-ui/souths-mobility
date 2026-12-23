@@ -29,4 +29,22 @@
   <url><loc>https://souths-mobility.vercel.app/en/about/library</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://souths-mobility.vercel.app/en/about/glossary</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://souths-mobility.vercel.app/en/about/method</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/donnees/sources</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/data/sources</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/mobilites/corridors</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/mobilities/corridors</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/mobilites/travail</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/mobilities/labour</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/mobilites/climat</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/mobilities/climate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/gouvernance/cer</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/governance/recs</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/gouvernance/matrice</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/governance/matrix</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/gouvernance/odd</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/governance/sdgs</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/gouvernance/pacte-migrations</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/governance/migration-compact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/gouvernance/pacte-refugies</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/governance/refugee-compact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

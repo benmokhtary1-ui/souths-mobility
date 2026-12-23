@@ -5,7 +5,7 @@ const scripts = [
   'verifier-le-fond-de-carte','verifier-les-regles','confronter-les-versions',
   'verifier-l-echelle','verifier-les-comptes','relever-les-definitions-doubles',
   'relever-les-attributions','verifier-communautes','verifier-comparaisons',
-  'verifier-corridors','verifier-donnees-africaines','verifier-pdf','verifier-perimetres',
+  'verifier-corridors','verifier-parcours','verifier-donnees-africaines','verifier-pdf','verifier-perimetres',
   'verifier-sejours','verifier-traites','verifier-visas','verifier-la-nuit',
 ];
 const failed=[];
