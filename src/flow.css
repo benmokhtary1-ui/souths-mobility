@@ -585,17 +585,19 @@
    stretched grid row; navigation to evidence remains an inline reference. */
 @media screen {
   html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde {
-    position:absolute;justify-self:start;align-self:start;width:max-content!important;
-    max-width:min(18rem,46%)!important;min-width:0!important;white-space:normal;
-    flex-wrap:wrap;gap:.15rem .4rem;padding:.3rem .48rem!important;margin:0!important;
+    position:absolute;justify-self:start;align-self:start;display:inline-flex!important;grid-column:auto!important;
+    width:max-content!important;max-width:min(18rem,85vw)!important;min-width:max-content!important;
+    white-space:nowrap;flex-wrap:nowrap;gap:.15rem .4rem;padding:.3rem .48rem!important;margin:0!important;
     border-radius:.42rem!important;transform:translate(.65rem,-50%);
   }
+  html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde>:is(b,i) {flex:0 0 auto;white-space:nowrap}
   html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde[data-side=left] {
     transform:translate(calc(-100% - .65rem),-50%);
   }
   html body main#contenu[data-section=atlas] header.page-bandeau .journey-marker {gap:.35rem!important}
-  html body main#contenu[data-section] a.atlas-jump {
-    width:fit-content!important;max-width:100%!important;align-self:center;justify-self:center;
+  html body main#contenu[data-section] a.atlas-jump.atlas-jump,
+  html body main#contenu[data-section] .space-y-8.animate-in:has(>header.page-bandeau)>a.atlas-jump {
+    display:inline-flex!important;width:fit-content!important;max-width:100%!important;align-self:center;justify-self:center;
     margin:.05rem auto!important;border:0!important;background:transparent!important;box-shadow:none!important;
     padding:.2rem .1rem!important;border-radius:0!important;min-height:44px;
   }
@@ -661,3 +663,5 @@
   #contenu .stay-toggle button {flex:1 1 0;justify-content:center}
   #contenu .stay-count {grid-row:2}
 }
+
+@media screen and (pointer:coarse) {html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde {display:none!important}}
