@@ -11,7 +11,7 @@ import PermanentLink from './PermanentLink.jsx';
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
 import {journeyStage} from './data/readingJourney.js';
 import {SEARCH_PAGES} from './data/searchPages.js';
-import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from './data/knowledgeLimits.js';
+import {corridorCaveat,corridorReferences} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
@@ -9214,10 +9214,14 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
     </div>
     <section className="framing-conventions">
       <h3>{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</h3>
-      <dl>{methodConventions.map((c,i)=><div key={i}><dt>{tr(c.label,lang)} <small>{tr(c.value,lang)}</small></dt><dd>{tr(c.detail,lang)}{c.label.fr==='Millésimes'&&<DispersionMillesimes lang={lang}/>}</dd></div>)}</dl>
+      <dl>{[
+        {title:{fr:'Périmètre géographique et institutionnel',en:'Geographic and institutional coverage'},items:[0,1,7]},
+        {title:{fr:'Définitions et règles juridiques',en:'Definitions and legal rules'},items:[3,6]},
+        {title:{fr:'Unités, millésimes et valeurs manquantes',en:'Units, reference years and missing values'},items:[2,4,5],wdi:true},
+        {title:{fr:'Vérification et indicateurs de recherche',en:'Evidence check and research indicators'},items:[8,9]}
+      ].map(group=><div key={group.title.fr}><dt>{tr(group.title,lang)}</dt><dd>{group.items.map(i=><p key={i} className="mb-1.5">{tr(methodConventions[i].detail,lang)}</p>)}{group.wdi&&<DispersionMillesimes lang={lang}/>}</dd></div>)}</dl>
     </section>
-    <ContributionKit lang={lang} exportRows={exportRows}/>
-
+    
   </div>
 );
 
@@ -9466,9 +9470,8 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
         <header className="project-intro-heading">
           <span className="essay-kicker">{L('Méthode et sources','Methods and sources')}</span>
           <h2>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h2>
-          <p className="project-lead">{L('La méthode prolonge le cadre intellectuel du projet. Elle rend les comparaisons discutables, les chiffres vérifiables et leurs limites explicites.','The method extends the project’s intellectual framing, making comparisons open to scrutiny, figures verifiable and their limits explicit.')}</p>
+          <p className="project-lead">{L('Le périmètre, les définitions et les règles de calcul permettent de vérifier les comparaisons et leurs limites.','Coverage, definitions and calculation rules make comparisons and their limits verifiable.')}</p>
         </header>
-        <div className="method-coverage"><p>{tr(coverageCaveat,lang)}</p><Sources lang={lang} items={[coverageReference]}/></div>
         <TabMethodology text={text} lang={lang} embedded/>
         <section className="framing-conventions method-source-section">
           <h3>{text.about.data_title}</h3>
@@ -9477,6 +9480,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           <Sources lang={lang} items={[...text.about.data_list.map(item=>({label:item.name,url:item.url})),...denominatorNote.refs]}/>
           <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>
         </section>
+        <ContributionKit lang={lang} exportRows={exportRows}/>
       </section>
 
 
