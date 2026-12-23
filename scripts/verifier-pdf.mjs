@@ -10,7 +10,8 @@ import { makeStayMatrix } from '../src/data/stayNotes.js';
 
 const countries=Object.values(countryData).flat();
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
-assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,13);
+assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,14);
+assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home'\}\}/g)||[]).length,2);
 const samples=[
   ...['home','about','method','labour','forced','climate'].map(id=>({id})),
   ...['accueil','effectif','ouvre','deplace','climat','refugies','argent','femmes','ratifie','compte','opinion','frontieres','aspirations']
@@ -37,6 +38,7 @@ for(const lang of ['fr','en']){
     if(['home','method','about','country'].includes(input.id)) assert.ok(pageCount<=2,input.id+' '+lang+' '+pageCount+' pages');
     if(input.id==='home') {
       assert.equal(pageCount,2);
+      assert.ok(report.url.endsWith(lang==='fr'?'/fr/a-propos/note-de-projet#note':'/en/about/project-note#note'));
       assert.equal(report.sources.length,15);
       assert.ok(report.sources.some(r=>r[1]===report.url));
       assert.ok(s.includes('/Author (Yassine Ben Mokhtar)'));

@@ -189,12 +189,10 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
       <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time')}</dt><dd dir="ltr">{range?range.map(coeff).join(' … '):'—'}</dd></div>
     </dl>
     <p>{L('Le coefficient de Spearman compare les rangs des pays. À +1, les deux classements coïncident. À −1, ils sont inversés. Près de zéro, aucune tendance régulière ne se dégage. Une corrélation ne prouve pas qu’un phénomène entraîne l’autre.','Spearman’s coefficient compares country rankings. At +1 the rankings match. At −1 they are reversed. Near zero there is little consistent ordering. A correlation cannot establish that one phenomenon causes the other.')}</p>
-    <details><summary>{L('Quels pays entrent dans le calcul ?','Which countries enter the calculation?')}</summary>
+    <details><summary data-chapter="">{L('Méthode et valeurs par pays','Method and country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
       <p>{L('Chaque pays ayant les deux valeurs pèse autant, quelle que soit sa population. Les ex æquo reçoivent le rang moyen. Le Hub exige huit pays et deux séries non constantes pour afficher le coefficient. Ce seuil éditorial ne garantit pas la précision du résultat.','Each country with both values has equal weight regardless of population. Ties receive the mean rank. The Hub requires eight countries and two non-constant series to report a coefficient. This editorial threshold cannot guarantee precision.')}</p>
       <p>{L('À partir de neuf pays, on recalcule le coefficient en retirant chaque pays à tour de rôle. Les deux bornes indiquent le minimum et le maximum obtenus. Cette plage renseigne sur l’influence d’un pays, sans mesurer l’incertitude statistique. Une relation en U peut donner une corrélation proche de zéro.','With at least nine countries, we recalculate the coefficient leaving each country out in turn. The bounds are the smallest and largest results. This range measures sensitivity to individual countries. It is not a confidence interval. A U-shaped relationship may produce a near-zero coefficient.')}</p>
-    </details>
-    <details><summary data-chapter="">{L('Valeurs par pays','Country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
-      <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.')}</p>
+      <p><strong>{L('Valeurs par pays','Country values')}</strong> {L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.')}</p>
       <table><thead><tr><th>{L('Pays · ISO','Country · ISO')}</th><th>{label(x)}</th><th>{label(y)}</th></tr></thead>
         <tbody>{rows.map(r=><tr key={r.iso}><th>{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}</td><td>{f(r.y)}</td></tr>)}</tbody>
       </table>
@@ -309,7 +307,7 @@ export function Coverage({lang,exportRows}){
         <small>{s.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small>
       </dd>}
     </div>)}</dl>
-    <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV')}</button></PageExport>
     </details>
+    <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV')}</button></PageExport>
   </section>;
 }

@@ -79,7 +79,7 @@ export function buildReport(input,language) {
   if(id==='home'){
     const note=openingNote(lang);
     doc.series=note.label;
-    doc.url=site+(en?'en/home':'fr/accueil')+'#note';
+    doc.url=site+(en?'en/about/project-note':'fr/a-propos/note-de-projet')+'#note';
     doc.compact=true;
     header(note.title,count+'   /   Yassine Ben Mokhtar   /   African Mobility Hub',note.lead);
     // A two-page synthesis; the complete analytical essay remains available at doc.url.

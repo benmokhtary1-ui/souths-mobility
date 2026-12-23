@@ -330,3 +330,69 @@
   #contenu .opening-data-focus {grid-template-columns:1fr;}
   #contenu .opening-relief {max-height:7rem;justify-self:center;width:70%;}
 }
+
+/* A project essay first, a guide second. No dashboard controls or hidden
+   chapters in the landing article, and the full edition reads continuously. */
+@media screen {
+  html body #contenu[data-section=home] .project-intro {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.75fr);gap:clamp(1rem,4.4vw,3.6rem);padding:clamp(1.2rem,3.2vw,2.4rem) clamp(.8rem,2.5vw,1.8rem);border-block-start:2px solid var(--journey-bronze);background:linear-gradient(115deg,var(--paper-raised),color-mix(in srgb,var(--paper-sunk) 28%,var(--paper-raised)));border-block-end:1px solid var(--rule);scroll-margin-block-start:var(--hub-chrome-offset)}
+  #contenu .project-intro-heading {display:grid;align-content:start;gap:.6rem;min-width:0}
+  html body #contenu .project-intro-heading h2 {font-size:calc(clamp(1.6rem,2.65vw,2.3rem)*var(--corps,1))!important;margin:0!important;line-height:1.15!important;letter-spacing:-.035em!important}
+  #contenu .project-intro-heading .essay-kicker {color:var(--journey-bronze-ink);font-size:var(--compact-size)}
+  #contenu .project-intro-copy {display:grid;gap:.85rem;min-width:0}
+  html body #contenu .project-intro-copy p {font-size:var(--body-size)!important;line-height:1.65!important;margin:0!important;max-width:75ch!important;text-align:start!important;color:var(--ink-soft)!important}
+  html body #contenu .project-intro-copy p:first-child {color:var(--ink)!important}
+  #contenu .project-analysis-link,#contenu .project-back {display:inline-flex;align-items:center;gap:.5rem;width:fit-content;min-height:44px;color:var(--accent-deep)!important;font-size:var(--compact-size);font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+  #contenu .project-analysis-link svg {flex:none}
+  #contenu .project-analysis {display:grid;gap:clamp(1.4rem,3vw,2.75rem);max-width:68rem;margin-inline:auto;min-width:0}
+  #contenu .project-analysis>header {border-block-end:2px solid var(--journey-bronze);padding-block:1.1rem;scroll-margin-block-start:var(--hub-chrome-offset)}
+  #contenu .project-analysis h1 {font-size:calc(clamp(2rem,4vw,3rem)*var(--corps,1));line-height:1.12;letter-spacing:-.04em;color:var(--ink)}
+  html body #contenu .project-analysis .project-lead {font-size:1.12rem!important;line-height:1.55!important;color:var(--ink)!important;max-width:72ch!important}
+  #contenu .project-context,#contenu .project-chapter-copy {display:grid;align-content:start;gap:.65rem}
+  #contenu .project-analysis p {margin:0!important;line-height:1.65!important;color:var(--ink-soft);max-width:74ch}
+  #contenu .project-chapter {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem 1.8rem;align-items:start;border-block-start:1px solid var(--rule);padding-block-start:1.35rem;scroll-margin-block-start:var(--hub-chrome-offset)}
+  #contenu .project-chapter-copy h2 {margin:0!important}
+  #contenu .project-chapter-copy .chapter-no {margin:0;color:var(--journey-bronze-ink)}
+  #contenu .project-chapter-source {grid-column:1/-1}
+  #contenu .project-analysis .chapter-figure .proof-limit {font-size:var(--reference-size)!important;margin-top:.75rem!important}
+}
+@media screen and (max-width:720px) {
+  html body #contenu[data-section=home] .project-intro {grid-template-columns:minmax(0,1fr);gap:.75rem;padding:1rem .5rem}
+  #contenu .project-chapter {grid-template-columns:minmax(0,1fr);gap:.8rem}
+  #contenu .project-intro-copy {gap:.7rem}
+}
+@media print {
+  .project-intro,.project-analysis,.project-chapter {display:block!important}
+  .project-back,.project-analysis-link {display:none!important}
+}
+
+/* The hero introduces the project; it no longer acts as a miniature dashboard.
+   Keep the attractive relief, but leave the opening note visible promptly. */
+@media screen {
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front {
+    padding:clamp(.9rem,1.7vw,1.5rem) clamp(1rem,3vw,2.5rem)!important;
+  }
+  #contenu .opening-relief {max-height:10.8rem}
+  #contenu .opening-data-focus {margin:.35rem 0 .5rem}
+  #contenu .opening-data-number {margin-block:0 .35rem}
+  #contenu .opening-data-legend {margin:.45rem 0 .55rem}
+  html body main#contenu[data-section=home] .opening-data {padding:clamp(.8rem,1.3vw,1.15rem)}
+  html body main#contenu[data-section=home] .home-essay .provenance {margin-top:.35rem}
+}
+@media screen and (max-width:640px){
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front {gap:.65rem!important;padding:.95rem!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {margin-block:.45rem .55rem!important;font-size:calc(clamp(1.65rem,7.1vw,2.3rem)*var(--corps,1))!important}
+  #contenu .opening-relief {max-height:8rem}
+  #contenu .opening-data .opening-data-number>span:first-child {font-size:clamp(2.25rem,11.7cqi,3.25rem)}
+  #contenu .opening-data-legend b {font-size:1.13rem}
+}
+@media screen {
+  html body #contenu[data-section] .reading-conclusion {padding:.9rem 0 .3rem;border-block-start:1px solid var(--rule);margin-top:1rem;max-width:74ch}
+  #contenu .conclusion-kicker {font-weight:650;color:var(--journey-bronze-ink);font-size:var(--reference-size);letter-spacing:.035em;text-transform:uppercase}
+  html body #contenu[data-section] .reading-conclusion h2 {font-size:1.18rem!important;margin:.35rem 0 .6rem!important;line-height:1.3!important}
+  html body #contenu[data-section] .reading-conclusion p {font-size:var(--body-size)!important;margin:.35rem 0!important;color:var(--ink-soft);line-height:1.55!important}
+  #contenu .reading-conclusion .provenance {margin-top:.35rem!important}
+}
+@media screen and (max-width:640px) {
+  html body #contenu[data-section] .claim-selects {grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding:.45rem}
+  html body #contenu[data-section] .claim-selects label:last-child {grid-column:1/-1}
+}
