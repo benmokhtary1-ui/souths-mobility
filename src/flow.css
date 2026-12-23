@@ -415,3 +415,17 @@
   html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {gap:.15rem;font-size:.69rem}
   html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch {gap:.22rem!important}
 }
+/* All thematic selectors share an axis and a useful touch target. */
+@media screen {
+  html body main#contenu[data-section] .chart-select:not(.corridor-map-modes):not(.case-controls) {
+    justify-content:center;width:100%;max-width:var(--reading-column,54rem);margin-inline:auto;
+  }
+  html body main#contenu[data-section] .chart-select .couche-btn {
+    min-height:44px;text-align:center;min-width:0;overflow-wrap:anywhere;
+  }
+}
+@media screen and (min-width:440px) and (max-width:40rem) {
+  html body .nav-chrome .hub-tabs {grid-template-columns:44px 1.05fr .76fr 1.2fr 1.06fr 44px}
+  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=home] {display:flex!important}
+  html body .nav-chrome .hub-tabs .nav-tab:is([data-nav-id=home],[data-nav-id=about])>span {display:none}
+}

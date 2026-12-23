@@ -1,3 +1,4 @@
+import {exportSources,nationalProvenance} from './data/exportMetadata.js';
 import {editorialAnchors} from './data/editorialAnchors.js';
 import {authorThesis} from './data/authorThesis.js';
 import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './ReadingJourney.jsx';
@@ -194,13 +195,13 @@ const Num = ({ value, lang = 'fr', unit = null, className = '', ...rest }) => {
 const PLAIN_TERMS = {
   avoi: {
     label: { fr: 'AVOI', en: 'AVOI' },
-    fr: "Une note sur 100 qui mesure à quel point un pays africain laisse entrer les autres Africains sans visa. 100 = aucun visa demandé à personne sur le continent.",
-    en: 'A score out of 100 measuring how freely an African country lets other Africans in without a visa. 100 = no visa asked of anyone on the continent.',
+    fr: "Indice sur 100 fondé sur les formalités d’entrée appliquées aux 53 autres nationalités africaines : absence de visa, visa à l’arrivée ou formalité préalable. Il ne mesure pas les droits de séjour ou de travail.",
+    en: 'Index scaled to 100, based on entry requirements for the other 53 African nationalities: visa-free, visa on arrival or prior authorisation. It does not measure residence or employment rights.',
   },
   zlecaf: {
     label: { fr: 'ZLECAf', en: 'AfCFTA' },
-    fr: "La zone de libre-échange continentale africaine : le grand accord commercial qui doit permettre aux marchandises de circuler entre pays africains sans droits de douane.",
-    en: 'The African Continental Free Trade Area: the continent-wide trade agreement meant to let goods move between African countries without customs duties.',
+    fr: "Zone de libre-échange continentale africaine : accord de libéralisation progressive du commerce selon les concessions tarifaires, règles d’origine et autres conditions convenues.",
+    en: 'The African Continental Free Trade Area: an agreement for progressive trade liberalisation under agreed tariff concessions, rules of origin and other conditions.',
   },
   ancrage: {
     label: { fr: "score d’ancrage", en: 'anchoring score' },
@@ -2535,6 +2536,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
     report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
+    report.id==='corridors' ? tr({fr:'Synthèse des corridors · 2024 (PDF)',en:'Corridor summary · 2024 (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
   const start = async () => {
     if (busy || empty) return;
@@ -4421,8 +4423,8 @@ const RechercheGlobale = ({ lang, aller }) => {
 const COUCHES_ATLAS = [
   // Sans `mene` : la carte, le panneau et la vue d’ensemble repondent ici meme.
   { cle: 'accueil', ind: () => mapIndicators.find(i => i.key === 'evolution'),
-    question:{fr:'Migrants internationaux : part de la population',en:'International migrants: share of population'} },
-  { cle:'effectif', ind:() => mapIndicators.find(i=>i.key==='stock'), question:{fr:'Migrants internationaux : effectifs',en:'International migrant stocks'} },
+    question:{fr:'Part des migrants internationaux dans la population',en:'International migrants as a share of population'} },
+  { cle:'effectif', ind:() => mapIndicators.find(i=>i.key==='stock'), question:{fr:'Effectifs de migrants internationaux',en:'International migrant stocks'} },
 
   { cle: 'ouvre', ind: () => mapIndicators.find(i => i.key === 'avoi'), mene: 'governance', sousOnglet: 'recs',
     question: { fr: 'Ouverture des visas', en: 'Visa openness' } },
@@ -4963,7 +4965,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const routes = couche.cle==='corridors';
   const community = couche.rec && regionalCommunities(lang).find(c=>c.id===couche.rec);
   const indicateur = (routes ? atlasLayers[0] : couche).ind();
-  const corridorRows=rankedCorridors(2024,30);
+  const corridorRows=useMemo(()=>routes?rankedCorridors(2024,30):[],[routes]);
   const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
   const atlasReport=routes?{id:'corridors',items:corridorRows}:{id:'atlas',layer:couche.cle,items:scope,community};
 
@@ -6456,7 +6458,7 @@ const TabForced = ({ text, lang, children }) => {
     downloadCSV('african_mobility_mobilites_contraintes.csv', toCSV(all.map(c => ({
       pays: nm(c), iso2: c.iso2 || '',
       deplaces_conflit:c.idp_conflict??'', idmc_stock_year:2025, idmc_source:'IDMC GRID 2026',
-      deplaces_catastrophes:c.idp_disaster??'', hcr_source:'https://www.unhcr.org/refugee-statistics', 
+      deplaces_catastrophes:c.idp_disaster??'', idmc_source_url:exportSources.idmc, idmc_unit:'persons still displaced at year end', hcr_source:exportSources.hcr, hcr_stock_year:2024, hcr_unit:'persons', hcr_geography:'country of asylum or population location according to UNHCR category', 
 
       hcr_refugies_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.refugees ?? '',
       hcr_demandeurs_asile_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.asylum ?? '',
@@ -6464,6 +6466,7 @@ const TabForced = ({ text, lang, children }) => {
       hcr_deplaces_internes_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.idps ?? '',
       convention_oua_1969:treatyStatus('refugees_1969',c.iso2), oua_as_of:treatyLists.refugees_1969.asOf,
       convention_kampala_2009:treatyStatus('kampala',c.iso2), kampala_as_of:treatyLists.kampala.asOf,
+      oua_source_url:treatyLists.refugees_1969.url,kampala_source_url:treatyLists.kampala.url,
     }))));
   };
 
@@ -6881,7 +6884,7 @@ const TabLabour = ({ text, lang, children }) => {
   const ilo = useMemo(() => {
     const all = Object.values(countryData).flat().filter(c => c.normlex);
     const rows = all.map(c => ({
-      n: nm(c),
+      n: nm(c), iso2:c.iso2,
       total: Number(c.normlex.total) || 0,
       fund: Number(c.normlex.fundamental) || 0,
       gov: Number(c.normlex.governance) || 0,
@@ -6902,7 +6905,7 @@ const TabLabour = ({ text, lang, children }) => {
   const exportCSV = () => {
     downloadCSV('african_mobility_conventions_oit.csv', toCSV(ilo.rows.map(r => ({
       pays: r.n, conventions_total: r.total, fondamentales_sur_11: r.fund,
-      gouvernance: r.gov, techniques: r.tech,
+      gouvernance: r.gov, techniques: r.tech, iso2:r.iso2, reference_year:2025, unit:'number of ratified instruments', source_url:r.link||exportSources.normlex,
     }))));
   };
 
@@ -7606,6 +7609,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
   const auFrameworks = [
     {
       title: { fr: "L’Agenda 2063 & STYIP (2024-2033)", en: "Agenda 2063 & STYIP (2024-2033)" },
+      source:'https://www.au.int/sites/default/files/Agenda%202063%20STYIP%20Feb%202024%20Launch%20Version_0.pdf#page=33',
       tag: {fr:'Planification continentale',en:'Continental planning'},
       desc: {
         fr: "Adopté en 2015, c’est le grand parapluie stratégique de l’Union. Son second plan décennal de mise en œuvre (STYIP) fait de la libre circulation un levier de développement.",
@@ -7689,10 +7693,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     },
     {
       title: { fr: "La Déclaration de Kampala sur la migration, l’environnement et le climat (2022)", en: "The Kampala Declaration on Migration, Environment and Climate Change (2022)" },
+      source:'https://eastandhornofafrica.iom.int/sites/g/files/tmzbdl701/files/documents/2024-09/eng.-addendum-kmdecc-declaration.pdf#page=3',
       tag: { fr: "Mobilité climatique", en: "Climate Mobility" },
       desc: {
-        fr: "Adoptée en juillet 2022 par 11 États d’Afrique de l’Est et de la Corne de l’Afrique, puis étendue à 48 pays du continent. Elle énonce 12 engagements pour répondre aux effets du changement climatique sur les mobilités humaines, en amont de tout instrument contraignant équivalent à l’échelle mondiale.",
-        en: "Adopted in July 2022 by 11 East African and Horn of Africa states, later expanded to 48 countries across the continent. It sets out 12 commitments to address the effects of climate change on human mobility, ahead of any equivalent binding instrument at the global level."
+        fr: "La déclaration ministérielle de juillet 2022 formule des engagements politiques sur les mobilités liées au changement climatique. Un addendum continental a été préparé en présence de 48 pays en août 2023, puis présenté à la signature ministérielle au Sommet africain sur le climat en septembre. Il rappelle 15 États signataires du texte de 2022.",
+        en: "The July 2022 ministerial declaration sets out political commitments on climate-related mobility. A continental addendum was prepared in the presence of 48 countries in August 2023 and presented for ministerial signature at the Africa Climate Summit in September. It recalls 15 states that signed the 2022 text."
       },
       article: {
         ref: { fr: "KDMECC (2022) - 12 engagements", en: "KDMECC (2022) - 12 commitments" },
@@ -8137,6 +8142,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                         {fw.article.textFr.startsWith('«') && <Quote className="absolute top-4 start-4 w-6 h-6 text-slate-100" />}
                         <span className="surtitre ms-6">{tr(fw.article.ref, lang)}</span>
                         <Prose className="text-sm font-serif text-slate-800 leading-relaxed ms-6 relative z-10" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
+                        {fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
                       </div>
                     </div>
                   ))}
@@ -10619,7 +10625,7 @@ export default function App() {
     appliquerLangue(lang);
 
     const desc = activeTab === 'atlas' && showModal && activeSubTab !== 'perspective'
-      ? (tr({ fr: `${display.name} : migrants présents, départs, ouverture des visas et traités ratifiés. Données vérifiées et sourcées.`, en: `${display.name}: resident migrants, departures, visa openness and ratified treaties. Verified, sourced data.` }, lang))
+      ? (tr({ fr: `${display.name} : stocks de migrants résidents et originaires du pays, ouverture des visas et statut des instruments juridiques. Données référencées.`, en: `${display.name}: migrant stocks by residence and origin, visa openness and status of legal instruments. Referenced data.` }, lang))
       : (text.headers[activeTab]?.desc || text.headers[activeTab]?.plain
          || (tr({ fr: "Données vérifiées et en accès libre sur les mobilités africaines.", en: 'Verified, openly accessible data on African mobility.' }, lang)));
     let m = document.querySelector('meta[name="description"]');
@@ -10628,32 +10634,33 @@ export default function App() {
   }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text]);
 
   const exportIndicatorsCSV = () => {
-    let csvContent = "ID,Theme(FR),Theme(EN),Indicator(FR),Indicator(EN),Description(FR),Description(EN)\n";
-    indicatorThemes.forEach(thm => thm.items.forEach(i => {
-      csvContent += `${i.id},"${thm.theme_fr}","${thm.theme_en}","${(i.fr||'').replace(/"/g, '""')}","${(i.en||'').replace(/"/g, '""')}","${(i.desc_fr||"").replace(/"/g, '""')}","${(i.desc_en||"").replace(/"/g, '""')}"\n`;
-    }));
-    downloadCSV("african_mobility_indicators_registry.csv", csvContent);
+    const rows=indicatorThemes.flatMap(theme=>theme.items.map(item=>({
+      ID:item.id,'Theme(FR)':theme.theme_fr,'Theme(EN)':theme.theme_en,
+      'Indicator(FR)':item.fr,'Indicator(EN)':item.en,
+      'Description(FR)':item.desc_fr,'Description(EN)':item.desc_en,
+      Method_FR:item.method_fr,Method_EN:item.method_en,
+      Status:'research_proposal_not_observed',Attribution:'Yassine Ben Mokhtar · African Mobility Hub'
+    })));
+    downloadCSV("african_mobility_indicators_registry.csv",toCSV(rows));
   };
 
   const exportCountryProfileCSV = () => {
     const records = [
-      ['International migrant stock',display.stock,2024,'UN DESA'],
-      ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA']] : []),
-      ['Women (% international migrants)',display.female,2024,'UN DESA'],
-      ...(display.retention != null ? [['Intra-African share (%)',display.retention,2024,'Hub / UN DESA bilateral matrix']] : []),
-      [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS'],
-
+      ['International migrant stock',display.stock,2024,'UN DESA','persons',exportSources.stock],
+      ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA','percent of resident population',exportSources.stock]] : []),
+      ['Women (% international migrants)',display.female,2024,'UN DESA','percent of international migrant stock',exportSources.stock],
+      ...(display.retention != null ? [['Intra-African share (%)',display.retention,2024,'Hub / UN DESA bilateral matrix','percent',exportSources.stock]] : []),
+      [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS','percent of GDP',exportSources.cash],
       ...(!display.isRegion ? [
-        ['Refugees hosted',display.refugees_hosted,2024,'UNHCR'],
-        ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026'],
-        ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026'],
-        ['Visa openness (/100)',display.avoi,2026,'AfDB / AUC, AVOI 2026, Annex 2'],
-      ...Object.entries(surveyCSV(display.iso2)).map(([key,value])=>[key,value,'2024-2025',voicesURL]),
-        ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url]),
+        ['Refugees hosted',display.refugees_hosted,2024,'UNHCR','persons by country of asylum',exportSources.hcr],
+        ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026','persons at end of year',exportSources.idmc],
+        ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026','persons at end of year',exportSources.idmc],
+        ['Visa openness (/100)',display.avoi,2026,'AfDB / AUC, AVOI 2026, Annex 2','score out of 100',exportSources.visa],
+        ...Object.entries(surveyCSV(display.iso2)).map(([key,value])=>[key,value,'2024-2025',voicesURL,'percent of respondents',voicesURL]),
+        ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url,'recorded status',treatyLists[k].url,treatyLists[k].asOf]),
       ] : []),
-
     ];
-    const csvContent = toCSV(records.map(([Metric,Value,Year,Source]) => ({Profile:display.name,Metric,Value,Year,Source})));
+    const csvContent = toCSV(records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of]) => ({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||''})));
     downloadCSV(`Profile_${display.name}.csv`, csvContent);
   };
 
@@ -10671,6 +10678,7 @@ export default function App() {
       visa_open_to_all_africa: visaOpenToAllAfrica[c.iso2]?.tier || '',
       ilo_conventions_total: c.normlex?.total,
       au_treaties_deposited: c.au_treaties ? Object.entries(c.au_treaties).filter(([, v]) => v).map(([k]) => k).join(' | ') : '',
+      ...nationalProvenance(c),
     }));
     downloadCSV('african_mobility_country_indicators_'+activeSubRegion+'.csv', toCSV(rows));
   };
@@ -10692,7 +10700,7 @@ export default function App() {
     const rows = censusQuestionDepth.map(q => ({
       question_fr: q.label.fr, question_en: q.label.en,
       states_of_47: q.states, base:base2010, strict_2005_2014_country_count:strict2010,
-      round:2010, included_in_2015:'GQ;SL', source:'Ben Mokhtar 2024 / UNSD',
+      round:2010, included_in_2015:'GQ;SL', source:'Ben Mokhtar 2024 / UNSD', source_url:exportSources.census, unit:'countries and percent',
       pct_of_censusing_states: q.pctRound,
       pct_of_54_african_states: q.pct54,
     }));
@@ -10991,6 +10999,7 @@ export default function App() {
           sectionLabel={(() => {
             const section = activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):activeTab==='sources'?tr({fr:'Sources et méthodes',en:'Sources and methods'},lang):tr(navigation.find(i => i.id === activeTab)?.label, lang);
             if (activeTab==='governance') return governanceTitle(activeSdgzTab,lang);
+            if(activeTab==='about')return tr(({library:{fr:'Bibliothèque',en:'Reference library'},glossary:{fr:'Glossaire',en:'Glossary'},methodology:{fr:'Méthode et sources',en:'Methods and sources'},projectNote:{fr:'Compter depuis l’Afrique · Note de cadrage',en:'Counting from Africa · Project note'},about:{fr:'À propos et méthode',en:'About and method'}})[activeResourceTab],lang);
             const volet = activeTab === 'mobilites' ? tr(VOLETS_MOBILITES[voletMobilites], lang) : null;
             // « Mobilités — Mobilités contraintes » bégaie : quand le volet porte
             // déjà le nom de la section, il se suffit.
