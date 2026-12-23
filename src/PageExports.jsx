@@ -16,8 +16,8 @@ export function PageExports({children,lang,section}){
   return <ExportContext.Provider value={destination}>
     {children}
     <section className="page-downloads print:hidden" id="telechargements" aria-labelledby="downloads-title">
-      <h2 id="downloads-title">{section==='home'?L('La note d’ouverture en PDF','Opening note as PDF'):L('Téléchargements','Downloads')}</h2>
-      {section==='home'&&<p>{L('La synthèse de cette note et de ses quatre perspectives, avec leurs sources.','A concise version of this note and its four perspectives, with their sources.')}</p>}
+      <h2 id="downloads-title">{section==='home'?L('La note de projet en PDF','Project note as PDF'):L('Téléchargements','Downloads')}</h2>
+      {section==='home'&&<p>{L('La synthèse de la démarche et des démonstrations, avec leurs sources.','A concise version of the approach and evidence, with their sources.')}</p>}
       <div className="download-actions" ref={setDestination}/>
     </section>
   </ExportContext.Provider>;

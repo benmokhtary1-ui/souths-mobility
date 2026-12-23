@@ -47,4 +47,6 @@
   <url><loc>https://souths-mobility.vercel.app/en/governance/migration-compact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://souths-mobility.vercel.app/fr/gouvernance/pacte-refugies</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://souths-mobility.vercel.app/en/governance/refugee-compact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/fr/a-propos/note-de-projet</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://souths-mobility.vercel.app/en/about/project-note</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

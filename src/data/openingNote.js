@@ -65,7 +65,7 @@ export function openingNote(language='fr') {
   const labour=y=>format.format(labourSeries.find(r=>r.year===y).total);
   const texts={
     fr:{
-      label:'Note d’ouverture',
+      label:'Note de projet',
       title:'Les mobilités au cœur du projet africain',
       lead:'Les mobilités africaines sont au cœur de la vie des sociétés, des économies et des institutions du continent. African Mobility Hub propose aux décideurs publics, chercheurs, étudiants, journalistes et citoyens de partir des connaissances disponibles, des réalités vécues et des textes qui structurent ces mobilités.',
       orientation:[
@@ -109,7 +109,7 @@ export function openingNote(language='fr') {
       ]
     },
     en:{
-      label:'Opening note',
+      label:'Project note',
       title:'Mobility at the heart of Africa’s shared future',
       lead:'African mobilities are central to the life of societies, economies and institutions across the continent. African Mobility Hub helps public decision-makers, researchers, students, journalists and citizens start from available knowledge, lived realities and the legal frameworks that shape mobility.',
       orientation:[
