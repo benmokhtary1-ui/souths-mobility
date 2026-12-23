@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {join} from 'node:path';
+const html=readFileSync('dist/index.html','utf8');
+const entry=[...new Set([...html.matchAll(/["']\/assets\/([^"']+\.js)["']/g)].map(m=>m[1]))];
+const assets=readdirSync('dist/assets');
+for(const name of ['narrativesData','library','glossary']){
+  const chunks=assets.filter(f=>f.startsWith(name+'-')&&f.endsWith('.js'));
+  assert.ok(chunks.length>0,`${name}: corpus must have its own chunk`);
+  assert.ok(chunks.every(f=>!entry.includes(f)),`${name}: not required by the first HTML entry`);
+}
+let bytes=0,gzip=0;
+for(const name of entry){
+  const data=readFileSync(join('dist/assets',name));
+  bytes+=data.length;
+  gzip+=gzipSync(data,{level:9}).length;
+}
+assert.ok(bytes<1_400_000&&gzip<450_000,`Initial JS budget exceeded: ${bytes} bytes; gzip ${gzip}`);
+console.log(`Budget du premier chargement JS : ${bytes} octets, gzip ${gzip} octets. Trois corpus chargés à la demande.`);

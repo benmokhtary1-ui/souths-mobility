@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/generer-manifeste-corpus.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/verifier-chargement.mjs",
+    "corpus": "node scripts/generer-manifeste-corpus.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "verifier": "node scripts/verifier-principal.mjs",
