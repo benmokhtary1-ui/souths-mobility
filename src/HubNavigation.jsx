@@ -20,20 +20,25 @@ export function LanguagePicker({ lang, setLang }) {
   );
 }
 
-export function SectionNav({ items, active, page, go, lang, children }) {
+export function SectionNav({ items, active, page, go, hrefFor, lang, children }) {
   const L=faireL(lang);
   return (
     <div className="hub-sections">
-      <div className="hub-tabs" aria-label={L('Parcours du Hub','Hub journey')}>
+      <div className="hub-tabs" role="group" aria-label={L('Parcours du Hub','Hub journey')}>
         {items.map(({id, icon: Icon, label}) => {
           const stage=journeyStage(id);
           const step=stage>=0?(JOURNEY_STEPS[stage][lang]||JOURNEY_STEPS[stage].fr):null;
-          return <button key={id} type="button" data-nav-id={id} className="nav-tab"
+          return <a key={id} href={hrefFor(id)} data-nav-id={id} className="nav-tab"
             aria-current={active === id ? 'page' : undefined}
             aria-label={step?String(stage+1).padStart(2,'0')+' '+step.verb+' · '+step.subject:tr(label,lang)}
-            onClick={() => page === id ? window.scrollTo(0, 0) : go(id)}>
+            onClick={e => {
+              if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+              e.preventDefault();
+              if(page===id)window.scrollTo(0,0);
+              else go(id);
+            }}>
             {step?<><span className="nav-stage-number" aria-hidden="true">{String(stage+1).padStart(2,'0')}</span><span className="nav-stage-text"><strong>{step.verb}</strong><small>{step.subject}</small></span></>:<><Icon size={15} aria-hidden="true"/><span>{tr(label,lang)}</span></>}
-          </button>;
+          </a>;
         })}
       </div>
       {children}

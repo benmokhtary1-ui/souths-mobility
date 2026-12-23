@@ -1,6 +1,6 @@
 import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './ReadingJourney.jsx';
 import PermanentLink from './PermanentLink.jsx';
-import {claimPath,readCorridor} from './data/deepLinks.js';
+import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
 import {journeyStage} from './data/readingJourney.js';
 import {SEARCH_PAGES} from './data/searchPages.js';
 import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from './data/knowledgeLimits.js';
@@ -1003,7 +1003,12 @@ const useAncresDeCitation = (lang, tab) => {
       if (!id) return;
       const cible = document.getElementById(id);
       if (!cible) return;
-      for(let node=cible.parentElement;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
+      for(let node=cible;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
+      if(cible.matches('[id^="term-"],[id^="source-"]')){
+        const focus=cible.querySelector('summary')||cible;
+        if(!focus.hasAttribute('tabindex')&&focus.tagName!=='A')focus.tabIndex=-1;
+        focus.focus({preventScroll:true});
+      }
       const chapitre = cible.closest('.chapitre[data-replie="true"]');
       if (chapitre) chapitre.querySelector('.chapitre-pliure')?.click();
       requestAnimationFrame(() => cible.scrollIntoView({
@@ -4332,7 +4337,7 @@ const RechercheGlobale = ({ lang, aller }) => {
     const clavier = (e) => {
       if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) { setOuvert(false);ref.current.querySelector('.recherche-btn')?.focus(); }
       // Barre oblique : le raccourci de recherche le plus repandu.
-      if (e.key === '/' && !document.querySelector('dialog[open],.reader[aria-modal=true]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.activeElement?.isContentEditable && !document.querySelector('dialog[open],.reader[aria-modal=true]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
         e.preventDefault(); setOuvert(true); setTimeout(() => champRef.current?.focus(), 20);
       }
     };
@@ -4370,8 +4375,9 @@ const RechercheGlobale = ({ lang, aller }) => {
 
           {q.trim().length >= 2 && (
             <>
+              <span className="sr-only" role="status">{L(`${vus.length} résultat${vus.length===1?'':'s'}`,`${vus.length} result${vus.length===1?'':'s'}`)}</span>
               <div className="recherche-filtres">
-                <button type="button" aria-pressed={!filtre} onClick={() => setFiltre(null)}>
+                <button type="button" aria-pressed={!filtre} onClick={() => {setFiltre(null);setLimit(20);}}>
                   {L('Tout','All')} <span className="num">{resultats.length}</span>
                 </button>
                 {Object.entries(TYPES).filter(([k]) => parType[k]).map(([k, lib]) => (
@@ -8555,7 +8561,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
   const CardTag = item.url ? 'a' : 'div';
   const cardProps = item.url ? { href: item.url, target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <CardTag data-reference="" data-result={item.title}
+    <CardTag id={resourceAnchor('library',item.title)} data-reference="" data-result={item.title}
       {...cardProps}
       className={essential
         ? `p-5 rounded-lg border border-amber-200 bg-amber-50 flex flex-col gap-2 transition-colors duration-200 ${item.url ? 'hover:border-amber-500 group cursor-pointer' : ''}`
@@ -9563,7 +9569,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
             </h3>
             <div className="space-y-4">
               {cat.terms.map((t) => (
-              <details data-result={t.term} key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query}>
+              <details id={resourceAnchor('glossary',t.term)} data-result={t.term} key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query}>
                   <summary><h4 className="font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h4></summary>
                   <Prose className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
 
@@ -10272,6 +10278,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   if(corridor){q.set('pair',corridor.pair);q.set('year',String(corridor.year));}
   const hash=location.hash;
   const keepHash=(tab==='home'&&(/^#(?:note|parcours|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
+    (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
     (tab==='sources'&&hash==='#data')||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps')||
     (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|methode|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
   const cible = url.pathname + url.search + (keepHash?hash:'');
@@ -10316,7 +10323,6 @@ export default function App() {
     profileOpen.current=next;
     setCountryPage(next);
   }, []);
-  useAncresDeCitation(lang, showModal ? `atlas/${activeSubTab}` : activeTab);
 
   // LA FICHE PAYS SE LIT D UN SEUL TENANT.
   // `modalView` designait l onglet visible, c est-a-dire les trois quarts du
@@ -10457,6 +10463,8 @@ export default function App() {
     return segmentDuVolet(activeTab, cle, lang);
   }, [activeTab, paysSlug, voletMobilites, activeSdgzTab, activeResourceTab, lang,claimId]);
 
+  useAncresDeCitation(lang, `${activeTab}/${segmentDetail||''}`);
+
   const citationURL='https://souths-mobility.vercel.app'+viewPath({lang,tab:activeTab,detail:segmentDetail,rec:expandedRec,
     couche:activeTab==='atlas'?coucheAtlas:null,region:activeTab==='atlas'?activeSubRegion:null});
   const initialURL=useRef(true);
@@ -10475,6 +10483,7 @@ export default function App() {
   useEffect(() => {
     const surRetour = () => {
       const e = lireURL();
+      setLookup(null);
       setLang(e.lang);
       setActiveTab(e.tab);
       if(e.tab==='evidence')setClaimId(evidenceCheckData.some(f=>f.id===e.detail)?e.detail:evidenceCheckData[0]?.id);
@@ -10517,6 +10526,13 @@ export default function App() {
         .find(el=>el.dataset.result===String(lookup.id) && el.getClientRects().length);
       if(!target)return;
       if(target.tagName==='DETAILS')target.open=true;
+      if(lookup.view==='glossary'||lookup.view==='library'){
+        const hash='#'+target.id;
+        if(location.hash!==hash){
+          const method=lookup.previousPath===location.pathname?'pushState':'replaceState';
+          window.history[method](window.history.state,'',location.pathname+location.search+hash);
+        }
+      }
       const focus=target.querySelector('summary')||target;
       if(!focus.hasAttribute('tabindex'))focus.tabIndex=-1;
       focus.focus({preventScroll:true});
@@ -10836,7 +10852,7 @@ export default function App() {
           general pendant que la page entiere change de couleur. Le pied de page,
           lui, n’en porte pas : c’est voulu, il garde l’emeraude en toute
           circonstance puisqu’il signe le site et non la section. */}
-      <nav data-section={activeTab}
+      <nav data-section={activeTab} aria-label={tr({fr:"Navigation principale",en:"Main navigation"},lang)}
            className="bg-[#0f172a] text-white sticky top-0 z-50 shadow-md print:hidden nav-chrome">
         <div className="border-b border-slate-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-[76px] items-center">
@@ -10887,7 +10903,7 @@ export default function App() {
                     if(view) setActiveResourceTab(view);
                     if(tab==='evidence')setClaimId(id);
                     setShowModal(false);
-                    setLookup({id,view,tab,serial:++lookupNumber.current});
+                    setLookup({id,view,tab,previousPath:location.pathname,serial:++lookupNumber.current});
                   }
                 }}
               />
@@ -10897,7 +10913,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav items={navigation} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):

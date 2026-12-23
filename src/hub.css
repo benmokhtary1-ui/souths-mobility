@@ -93,11 +93,11 @@
   .hub-language, .hub-all { position:relative; flex:none }
   .hub-language select, .hub-all select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:1rem }
   .hub-language option, .hub-all option { color:#101e2c; background:white }
-  .hub-language:focus-within, .hub-all:focus-within, .hub-tabs button:focus-visible { outline:2px solid #96f0dc; outline-offset:-3px }
+  .hub-language:focus-within, .hub-all:focus-within, .hub-tabs .nav-tab:focus-visible { outline:2px solid #96f0dc; outline-offset:-3px }
   .hub-sections { display:flex; align-items:center; max-width:80rem; margin-inline:auto; padding-inline:1rem }
   .hub-tabs { display:flex; overflow-x:auto; scrollbar-width:none; min-width:0; gap:.18rem; margin-inline:auto; padding-block:.35rem }
   .hub-tabs::-webkit-scrollbar { display:none }
-  .hub-tabs .nav-tab { display:flex; flex:none; align-items:center; gap:.5rem; color:#c6d2db; font-size:.91rem; font-weight:550;
+  .hub-tabs .nav-tab { text-decoration:none; display:flex; flex:none; align-items:center; gap:.5rem; color:#c6d2db; font-size:.91rem; font-weight:550;
     line-height:1.25; white-space:nowrap; min-height:2.6rem; padding:.65rem .93rem; border-radius:.72rem }
   .hub-tabs .nav-tab svg { color:#95aeC0 }
   .hub-tabs .nav-tab[aria-current="page"] { color:#abf7e7 !important; background:#76ead71b !important }

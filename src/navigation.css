@@ -294,3 +294,13 @@ html body #contenu .rec-profile .browse-community {
   html body .nav-chrome .hub-sections .browse-page {border-color:transparent;background:transparent;font-weight:500;padding-inline:.45rem}
   html body .nav-chrome .hub-sections .browse-page bdi {display:none}
 }
+
+
+/* Long resource links should land just below the current chrome, including
+   landscape where the header is no longer sticky. */
+#contenu :is([id^="term-"],[id^="source-"]) {
+  scroll-margin-block-start:calc(var(--hub-chrome-offset) + .5rem);
+}
+@media screen and (max-height:500px) {
+  #contenu :is([id^="term-"],[id^="source-"]) {scroll-margin-block-start:.75rem}
+}

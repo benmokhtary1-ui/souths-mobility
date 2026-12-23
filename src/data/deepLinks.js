@@ -11,3 +11,13 @@ export function corridorPath(lang,pair,year){
   const q=new URLSearchParams({pair,year:String(year)});
   return '/'+lang+'/'+(lang==='en'?'mobilities':'mobilites')+'/corridors?'+q.toString()+'#corridor-maps';
 }
+
+
+// Resource IDs use the canonical dataset title in both languages. They do not
+// depend on visible order, filters or the translated display title.
+export function resourceAnchor(view,title){
+  const prefix=view==='glossary'?'term':'source';
+  const slug=String(title).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return prefix+'-'+slug;
+}
