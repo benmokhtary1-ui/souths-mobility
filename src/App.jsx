@@ -1,3 +1,4 @@
+import {glossaryMatches} from './data/glossaryMatching.js';
 import {exportSources,nationalProvenance} from './data/exportMetadata.js';
 import {editorialAnchors} from './data/editorialAnchors.js';
 import {authorThesis} from './data/authorThesis.js';
@@ -461,85 +462,6 @@ const PLAIN_TERMS = {
 // endroits du site : elles ne servaient a personne. Ces motifs permettent de
 // les proposer partout ou le mot apparait, sans avoir a baliser la prose a la
 // main — et sans jamais la modifier.
-const MOTIFS_TERMES = {
-  avoi:              { fr: /\bAVOI\b/, en: /\bAVOI\b/ },
-  zlecaf:            { fr: /\bZLECAf\b/, en: /\bAfCFTA\b/ },
-  iiag:              { fr: /\bIIAG\b/, en: /\bIIAG\b/ },
-  kampala:           { fr: /Convention de Kampala/, en: /Kampala Convention/ },
-  retention:         { fr: /rétention (?:Sud-Sud|continentale)/, en: /South-South retention/ },
-  capabilites:       { fr: /capabilités de mouvement/, en: /(?:movement capabilities|capabilities of movement)/ },
-  apatridie:         { fr: /apatridie/, en: /statelessness/ },
-  gcm:               { fr: /Pacte mondial(?: sur les migrations)?/, en: /Global Compact for (?:Safe, Orderly and Regular )?Migration/ },
-  stock:             { fr: /stock de migrants/, en: /migrant stock/ },
-  cer:               { fr: /Communautés? économiques? régionales?/, en: /Regional Economic Communit(?:y|ies)/ },
-  oam:               { fr: /Observatoire africain des migrations/, en: /African Migration Observatory/ },
-  spearman:          { fr: /corrélation de rang/, en: /rank correlation/ },
-  cycle:             { fr: /cycles? de recensements?/, en: /census rounds?/ },
-  ancrage:           { fr: /score d['’]ancrage/, en: /anchoring score/ },
-  desa:              { fr: /UN DESA/, en: /UN DESA/ },
-  pdi:               { fr: /personnes? déplacées? internes?/, en: /internally displaced persons?/ },
-  refugie:           { fr: /réfugiés?\b/, en: /refugees?\b/ },
-  remises:           { fr: /transferts de fonds/, en: /remittances/ },
-  ratification:      { fr: /ratifications?\b/, en: /ratifications?\b/ },
-  entree_vigueur:    { fr: /entrée en vigueur/, en: /entry into force/ },
-  libre_circulation: { fr: /libre circulation/, en: /free movement/ },
-  recensement:       { fr: /recensements?\b/, en: /census(?:es)?\b/ },
-  dejure:            { fr: /population de jure/, en: /de jure population/ },
-  externalisation:   { fr: /externalisation des frontières/, en: /border externalisation/ },
-  normlex:           { fr: /NORMLEX/, en: /NORMLEX/ },
-  diaspora:          { fr: /diasporas?\b/, en: /diasporas?\b/ },
-  cedeao:            { fr: /\bCEDEAO\b/, en: /\bECOWAS\b/ },
-  protocole:         { fr: /protocoles?\b/, en: /protocols?\b/ },
-  mpfa:              { fr: /\bMPFA\b/, en: /\bMPFA\b/ },
-  shasa:             { fr: /\bSHaSA\b/, en: /\bSHaSA\b/ },
-  statafric:         { fr: /\bSTATAFRIC\b/, en: /\bSTATAFRIC\b/ },
-  apd:               { fr: /aide publique au développement|\bAPD\b/, en: /official development assistance|\bODA\b/ },
-  intraafricain:     { fr: /intra-africaine?s?\b/, en: /intra-African\b/ },
-  hcr:               { fr: /\bHCR\b/, en: /\bUNHCR\b/ },
-  oim:               { fr: /\bOIM\b/, en: /\bIOM\b/ },
-  oit:               { fr: /\bOIT\b/, en: /\bILO\b/ },
-  idmc:              { fr: /\bIDMC\b/, en: /\bIDMC\b/ },
-  visa:             { fr: /\bvisas?\b/, en: /\bvisas?\b/ },
-  residence:        { fr: /(?:droit|titre|permis|carte) de (?:séjour|résidence)/, en: /residence (?:permit|right)|right of residence/ },
-  regime:           { fr: /régime (?:africain )?(?:de gouvernance )?migratoire/, en: /migration (?:governance )?regime/ },
-  entredeux:        { fr: /entre-deux national/, en: /national in-between/ },
-  retour:           { fr: /retours? (?:volontaires?|forcés?)/, en: /(?:voluntary|forced) returns?/ },
-  asile:            { fr: /(?:droit d['’]|demande d['’])?asile\b/, en: /asylum\b/ },
-  pafom:            { fr: /\bPAFoM\b/, en: /\bPAFoM\b/ },
-  jlmp:             { fr: /\bJLMP\b/, en: /\bJLMP\b/ },
-  oua1969:          { fr: /Convention de l['’]OUA/, en: /OAU Convention/ },
-  reintegration:    { fr: /réintégration/, en: /reintegration/ },
-  irreguliere:      { fr: /migrations? irrégulières?/, en: /irregular migration/ },
-  reinstallation:   { fr: /réinstallation/, en: /resettlement/ },
-  braindrain:       { fr: /fuite des cerveaux/, en: /brain drain/ },
-  identite_legale:  { fr: /identité légale/, en: /legal identity/ },
-};
-
-// Assemble une seule expression pour toute la langue : un seul passage sur le
-// texte, et le motif le plus long l’emporte quand deux se chevauchent
-// (« personne deplacee interne » avant « recensement », par exemple).
-const CACHE_MOTIF = new Map();
-const motifGlobal = (lang) => {
-  if (!CACHE_MOTIF.has(lang)) {
-    const parts = Object.entries(MOTIFS_TERMES)
-      .map(([k, m]) => ({ k, src: (m[lang] || m.fr).source }))
-      .sort((a, b) => b.src.length - a.src.length);
-    CACHE_MOTIF.set(lang, {
-      re: new RegExp(parts.map(p => '(?:' + p.src + ')').join('|'), 'gi'),
-      ordre: parts,
-    });
-  }
-  return CACHE_MOTIF.get(lang);
-};
-
-// Retrouve la cle du terme correspondant a un fragment reconnu.
-const cleDuFragment = (fragment, lang) => {
-  for (const { k, src } of motifGlobal(lang).ordre) {
-    if (new RegExp('^(?:' + src + ')$', 'i').test(fragment)) return k;
-  }
-  return null;
-};
-
 // Prose : le texte est rendu tel quel, a ceci pres que la PREMIERE occurrence
 // de chaque notion devient consultable. Une seule par bloc — un paragraphe
 // constelle de mots soulignes se lit plus mal, pas mieux.
@@ -547,24 +469,16 @@ const cleDuFragment = (fragment, lang) => {
 // Au-dela, le texte se constelle de mots soulignes et l’oeil ne sait plus ou
 // se poser : l’aide devient une gene.
 const marquerLesNotions = (texte, lang) => {
-  const { re } = motifGlobal(lang);
-  re.lastIndex = 0;
-  const morceaux = [];
-  const vus = new Set();
-  let dernier = 0, m;
-  const PLAFOND = 2;
-
-  while ((m = re.exec(texte)) !== null) {
-    const k = cleDuFragment(m[0], lang);
-    if (!k || vus.has(k) || !PLAIN_TERMS[k] || vus.size >= PLAFOND) continue;
-    vus.add(k);
-    if (m.index > dernier) morceaux.push(texte.slice(dernier, m.index));
-    morceaux.push(<Terme key={k + m.index} k={k} lang={lang}>{m[0]}</Terme>);
-    dernier = m.index + m[0].length;
+  const morceaux=[];
+  let dernier=0;
+  for(const match of glossaryMatches(texte,lang)){
+    const {key:k,index,text}=match;
+    if(!PLAIN_TERMS[k])continue;
+    if(index>dernier)morceaux.push(texte.slice(dernier,index));
+    morceaux.push(<Terme key={k+index} k={k} lang={lang}>{text}</Terme>);
+    dernier=index+text.length;
   }
-  if (!morceaux.length) return texte;
-  morceaux.push(texte.slice(dernier));
-  return morceaux;
+  return morceaux.length?[...morceaux,texte.slice(dernier)]:texte;
 };
 
 // Une chaine qui porte une ligne vide se lit en alineas. Une idee par
@@ -597,9 +511,8 @@ const Terme = ({ k, lang = 'fr', children }) => {
   const [box, setBox] = useState(null);
   const ref = useRef(null);
   const entry = PLAIN_TERMS[k];
-  if (!entry) return <>{children}</>;
-
   const popRef = useRef(null);
+  const popId = useId();
 
   // Placement en deux temps. Le premier pose le panneau sous le terme ; le
   // second, une fois qu’il est monte, le mesure reellement et le recale pour
@@ -626,29 +539,33 @@ const Terme = ({ k, lang = 'fr', children }) => {
   useEffect(() => {
     if (!open) return;
     place();
-    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
-    const esc = (e) => { if (e.key === 'Escape') { setOpen(false); ref.current?.focus(); } };
-    document.addEventListener('mousedown', close);
+    const close = (e) => {
+      if (!ref.current?.contains(e.target) && !popRef.current?.contains(e.target)) setOpen(false);
+    };
+    const esc = (e) => { if (e.key === 'Escape' && (ref.current?.contains(document.activeElement)||popRef.current?.contains(document.activeElement))) { setOpen(false); ref.current?.focus(); } };
+    document.addEventListener('pointerdown', close);
     document.addEventListener('keydown', esc);
     window.addEventListener('scroll', place, true);
     window.addEventListener('resize', place);
     return () => {
-      document.removeEventListener('mousedown', close);
+      document.removeEventListener('pointerdown', close);
       document.removeEventListener('keydown', esc);
       window.removeEventListener('scroll', place, true);
       window.removeEventListener('resize', place);
     };
   }, [open]);
 
+  if (!entry) return <>{children}</>;
   const label = tr(entry.label, lang) || entry.label.fr;
   return (
-    <span className="terme-wrap">
+    <span className="terme-wrap" onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}>
       <button
         ref={ref}
         type="button"
         className="terme"
         aria-expanded={open}
-        aria-label={`${label} — ${tr({ fr: 'voir la définition simple', en: 'show the plain definition' }, lang)}`}
+        aria-controls={open && box ? popId : undefined}
+        aria-label={`${typeof children === 'string' ? children : label} — ${tr({ fr: 'voir la définition simple', en: 'show the plain definition' }, lang)}`}
         onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}
       >
         {children || label}
@@ -656,7 +573,9 @@ const Terme = ({ k, lang = 'fr', children }) => {
       {open && box && (
         <span
           ref={popRef}
-          role="tooltip"
+          id={popId}
+          role="group"
+          aria-label={tr({fr:"Définition de ",en:"Definition of "},lang)+label}
           className="terme-pop"
           style={{ left: box.left, width: box.w, top: box.top }}
         >
@@ -946,9 +865,13 @@ const useAncresDeCitation = (lang, tab) => {
     };
 
     poser();
-    const obs = new MutationObserver(() => poser());
+    let frame=0;
+    const obs = new MutationObserver(records=>{
+      if(!records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.matches?.('h2,h3')||n.querySelector?.('h2,h3'))||r.target.closest?.('h2,h3')))return;
+      if(!frame)frame=requestAnimationFrame(()=>{frame=0;poser()});
+    });
     obs.observe(main, { childList: true, subtree: true });
-    return () => obs.disconnect();
+    return () => {obs.disconnect();cancelAnimationFrame(frame)};
   }, [lang, tab]);
 
   // Un seul écouteur délégué : les ancres apparaissent et disparaîsent au fil des
@@ -2820,12 +2743,12 @@ const PrintCitationFooter = ({lang,sectionLabel,siteUrl}) => {
 const institutionLogos = [
   { key: 'un', name: "United Nations", src: "/logos/un.svg" },
   { key: 'worldbank', name: "World Bank", src: "/logos/worldbank.svg" },
-  { key: 'au', name: "African Union", src: "/logos/au.png" },
+  { key: 'au', name: "African Union", src: "/logos/au-display.webp" },
   { key: 'unhcr', name: "UNHCR", src: "/logos/unhcr.svg" },
   { key: 'ilo', name: "OIT", full: "OIT / ILO — NORMLEX", src: null },   // embleme officiel a recuperer aupres de l’OIT : le fichier Commons portant ce sigle est celui d’un motoriste allemand
   { key: 'iom', name: "IOM", src: "/logos/iom.png" },
   { key: 'afdb', name: "AfDB", src: "/logos/afdb.svg" },
-  { key: 'oecd', name: "OECD", src: "/logos/oecd.svg" },
+  { key: 'oecd', name: "OECD", src: "/logos/oecd-display.webp" },
   { key: 'idmc', name: "IDMC", src: "/logos/idmc.svg" },
   { key: 'uneca', name: "UNECA", src: "/logos/uneca.svg" },
   { key: 'undp', name: "UNDP", src: "/logos/undp.png" },
@@ -2834,7 +2757,7 @@ const institutionLogos = [
   { key: 'mmc', name: "Mixed Migration Centre", src: "/logos/mmc.png" },
   { key: 'afrobarometer', name: "Afrobarometer", src: "/logos/afrobarometer.png" },
   { key: 'iss', name: "ISS", full: "ISS African Futures", src: "/logos/iss.svg" },
-  { key: 'icmpd', name: "ICMPD", src: "/logos/icmpd.jpg" },
+  { key: 'icmpd', name: "ICMPD", src: "/logos/icmpd-display.webp" },
   { key: 'eurostat', name: "Eurostat", src: "/logos/eurostat.png" },
   { key: 'frontex', name: "Frontex", src: "/logos/frontex.svg" },
   { key: 'moibrahim', name: "Mo Ibrahim Foundation", full: "Mo Ibrahim Foundation — IIAG", src: "/logos/moibrahim.svg" },
@@ -2863,30 +2786,15 @@ const recLogos = {
 };
 
 const InstitutionLogo = ({ name, src, className = "max-h-8 max-w-full" }) => {
-  const [status, setStatus] = useState(src ? 'loading' : 'failed');
-
-  useEffect(() => {
-    if (!src) { setStatus('failed'); return; }
-    setStatus('loading');
-    const timer = setTimeout(() => {
-      setStatus((s) => (s === 'loading' ? 'failed' : s));
-    }, 8000);
-    return () => clearTimeout(timer);
-  }, [src]);
-
-  if (status === 'failed') {
+  const [failed,setFailed]=useState(null);
+  if(!src || failed===src){
     const initials = name.includes(' ') ? name.split(/\s+/).map(w => w[0]).slice(0, 3).join('') : name;
-    return <span className="font-serif font-bold text-slate-400 text-xs tracking-wide">{initials}</span>;
+    return <span role="img" aria-label={name} className="font-serif font-bold text-slate-400 text-xs tracking-wide">{initials}</span>;
   }
-  return (
-    <img
-      src={src}
-      alt={name}
-      onLoad={() => setStatus('loaded')}
-      onError={() => setStatus('failed')}
-      className={`${className} object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300`}
-    />
-  );
+  return <img src={src} alt={name} decoding="async"
+    onError={()=>setFailed(src)}
+    className={`${className} object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300`}/>;
+
 };
 
 // LE BANDEAU DES SOURCES INSTITUTIONNELLES
@@ -4220,7 +4128,7 @@ const CARTE_RECENSEMENT = {
 // ne trouverait plus « droit d’asile », qui est pourtant ce qui est écrit.
 const sansAccents = (s) => String(s || '').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
-  .replace(/[’‘ʼ]/g, "'").toLowerCase();
+  .replace(/[’‘ʼ]/g, "'").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[‐‑–—]/g,"-");
 
 const construireIndex = (lang) => {
   const fiches = [];
@@ -4291,7 +4199,7 @@ const RechercheGlobale = ({ lang, aller }) => {
   const ref = useRef(null);
   const champRef = useRef(null);
 
-  const index = useMemo(() => construireIndex(lang), [lang]);
+  const index = useMemo(() => ouvert ? construireIndex(lang) : [], [lang,ouvert]);
 
   const resultats = useMemo(() => {
     const t = sansAccents(q).trim();
@@ -7440,13 +7348,13 @@ const TabCorridors = ({ text, lang, children }) => {
       ]} />
 
       <Reveal delay={40} className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
-        <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L("Rester dans sa région : l’Afrique parmi les autres",
-             "Staying within one’s region: Africa among the others")}
-        </h2>
+        <h3 data-chapter="" id={L("rester-dans-sa-region-lafrique-parmi-les-autres","staying-within-ones-region-africa-among-the-others")} className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
+          {L("Part des migrants internationaux résidant dans leur région d’origine",
+             "International migrants residing within their region of origin")}
+        </h3>
         <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L(
-          "Une part intrarégionale ne signifie rien prise isolément : elle ne devient interprétable qu’une fois rapportée à ce que font les autres régions du monde. UN DESA calcule, pour chacune, la part des personnes nées dans la région qui résident dans un autre pays de cette même région ; la moyenne mondiale s’établit à 45 %, et c’est cette valeur qui sert ici de point de comparaison.",
-          "An intra-regional share means nothing taken on its own: it becomes interpretable only once set against what other world regions do. UN DESA computes, for each of them, the share of people born in the region who reside in another country of that same region; the world average stands at 45 per cent, and that is the value used here as the point of comparison."
+          "UN DESA calcule, pour chacune des régions du monde, la part des migrants internationaux qui résident dans un autre pays de leur région d’origine. La moyenne mondiale s’établit à 45 %.",
+          "For each world region, UN DESA calculates the share of international migrants residing in another country within their region of origin. The global share is 45%."
         )}</Prose>
 
         <ReservePerimetre lang={lang} />
@@ -7497,7 +7405,7 @@ const TabCorridors = ({ text, lang, children }) => {
                          "The 7-million threshold is the one the publication gives for all corridors it does not itemise; it does not report a value for the Sub-Saharan Africa – Europe corridor.")} />
       </Reveal>
 <section className="space-y-2">
-        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h2>
+        <h3 data-chapter="" className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h3>
         <Prose lang={lang}>{tr({"fr":"En 2025, les pays de l’UE ont délivré 3,9 millions de premiers titres de séjour à des ressortissants de pays tiers, dont 202 100 à des ressortissants marocains. Eurostat recense séparément 669 710 premières demandes d’asile, toutes nationalités confondues. Ces séries décrivent des démarches administratives différentes et ne s’additionnent pas.","en":"In 2025, EU countries issued 3.9 million first residence permits to non-EU citizens, including 202,100 to Moroccan citizens. Eurostat separately recorded 669,710 first-time asylum applications across all nationalities. These are different administrative series and cannot be added together."},lang)}</Prose>
         <Sources lang={lang} items={[{"label":"Eurostat — First residence permits in the EU, 2025","url":"https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260911-2"},{"label":"Eurostat — Asylum and temporary protection trends, 2014–2025","url":"https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260619-1"}]} />
       </section>
@@ -7847,7 +7755,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             <AfricanCounterpoint
               lang={lang}
-              institution={{src:"/logos/au.png",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
+              institution={{src:"/logos/au-display.webp",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({"fr": "Mobilités dans l’Agenda 2063 de l’Union africaine", "en": "Mobility in the African Union’s Agenda 2063"},lang)}
               sources={[
@@ -7977,7 +7885,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             <AfricanCounterpoint
               lang={lang}
-              institution={{src:"/logos/au.png",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
+              institution={{src:"/logos/au-display.webp",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({"fr": "La position africaine commune sur le Pacte migratoire", "en": "The Common African Position on the Global Compact for Migration"},lang)}
               sources={[
@@ -8054,7 +7962,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             <AfricanCounterpoint
               lang={lang}
-              institution={{src:"/logos/au.png",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
+              institution={{src:"/logos/au-display.webp",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
               kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({fr:"Les motifs de protection ajoutés par la Convention de l’OUA de 1969",en:"Additional grounds for protection under the 1969 OAU Convention"},lang)}
               sources={[
