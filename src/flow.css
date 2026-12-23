@@ -586,11 +586,12 @@
 @media screen {
   html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde {
     position:absolute;justify-self:start;align-self:start;display:inline-flex!important;grid-column:auto!important;
-    width:max-content!important;max-width:min(18rem,85vw)!important;min-width:max-content!important;
-    white-space:nowrap;flex-wrap:nowrap;gap:.15rem .4rem;padding:.3rem .48rem!important;margin:0!important;
+    width:clamp(8rem,14vw,12rem)!important;inline-size:clamp(8rem,14vw,12rem)!important;
+    min-width:8rem!important;max-width:12rem!important;min-inline-size:8rem!important;max-inline-size:12rem!important;
+    white-space:normal;flex-wrap:wrap;gap:.15rem .4rem;padding:.3rem .48rem!important;margin:0!important;
     border-radius:.42rem!important;transform:translate(.65rem,-50%);
   }
-  html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde>:is(b,i) {flex:0 0 auto;white-space:nowrap}
+  html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde>:is(b,i) {flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
   html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde[data-side=left] {
     transform:translate(calc(-100% - .65rem),-50%);
   }
