@@ -108,3 +108,12 @@
   .reading-orientation,.editorial-continuous {display:block}
   .next-reading {display:none!important}
 }
+
+/* Match the closed-atlas layout's full selector so the older two-column
+   legend rule cannot leave the map aligned to the left on desktop. */
+@media screen {
+  html body main#contenu[data-section=atlas] .atlas-scene[data-panneau=ferme] .carte-continent {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;justify-items:center;
+  }
+}

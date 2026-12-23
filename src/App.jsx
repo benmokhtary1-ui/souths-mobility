@@ -8546,7 +8546,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
   // Les trois axes sont ouverts à la recherche dans une seule ligne de filtres.
   const [filtreType, setFiltreType] = useState('tous');
   const [filtrePeriode, setFiltrePeriode] = useState('toutes');
-  const [seulementEssentielles, setSeulementEssentielles] = useState(!entry);
+  const [seulementEssentielles, setSeulementEssentielles] = useState(false);
 
   const FAMILLES_TYPE = {
     donnees:   { fr: 'Données', en: 'Data',        types: ['Base de données', 'Norme statistique', 'Enquête'] },
@@ -8604,7 +8604,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
       {children}
       <header className="library-heading project-intro-heading">
         <span className="essay-kicker">{text.headers.library.badge}</span>
-        <h1>{text.headers.library.title}</h1>
+        <h1>{text.headers.library.title} {text.headers.library.highlight}</h1>
         <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
       </header>
 
@@ -10849,7 +10849,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} page={activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');allerVers(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav items={navigation} page={activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');if(id!=='atlas')setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):
