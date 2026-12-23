@@ -61,11 +61,18 @@ function brandForm() {
   return ops.join('\n')+'\n';
 }
 
+// Info dictionary text strings use PDFDocEncoding by default, not the
+// WinAnsi font encoding. A Unicode BOM makes typographic French apostrophes
+// and accented titles display and index correctly in PDF readers.
+function metadataText(value) {
+  return '<FEFF'+String(value??'').split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('').toUpperCase()+'>';
+}
+
 function encode(pages,title) {
   const objects=['','<< /Type /Catalog /Pages 2 0 R >>',''];
   const add=s=>objects.push(s)-1;
   fonts.forEach(f=>add('<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>'));
-  const info=add('<< /Title '+literal(title)+' /Author (Yassine Ben Mokhtar) /Creator (African Mobility Hub) >>');
+  const info=add('<< /Title '+metadataText(title)+' /Author (Yassine Ben Mokhtar) /Creator (African Mobility Hub) >>');
   const brand=brandForm();
   const emblem=add('<< /Type /XObject /Subtype /Form /BBox [-4 -5 106 105] /Length '+brand.length+' >>\nstream\n'+brand+'endstream');
   const kids=pages.map(page=>{
