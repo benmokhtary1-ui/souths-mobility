@@ -549,9 +549,10 @@
 
 @media screen {
   #contenu .identity-publication-year {color:var(--ink-soft)}
-  #contenu .identity-publication-row[data-featured=true] {
-    border-inline-start:2px solid var(--journey-bronze);
-    padding-inline-start:.65rem;
+  #contenu .identity-publication-row[data-featured=true] {position:relative}
+  #contenu .identity-publication-row[data-featured=true]::before {
+    content:"";position:absolute;inset-block:.4rem;inset-inline-start:-.55rem;
+    width:2px;background:var(--journey-bronze);border-radius:2px;
   }
   #contenu .hub-identity-works .bascule-groupe .couche-btn {min-height:44px}
   html body #contenu .identity-publication-row p {

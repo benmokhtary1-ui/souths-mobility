@@ -325,7 +325,7 @@
   html body main#contenu[data-section] .resource-subnav {max-width:54rem!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem!important;border:0!important;background:none!important;padding:0!important}
   html body main#contenu[data-section] .resource-subnav button {width:100%!important;border:1px solid var(--rule)!important;background:var(--paper-raised)!important;border-radius:.65rem!important;min-height:44px;box-shadow:none!important}
   html body main#contenu[data-section] .resource-subnav button[aria-pressed=true] {border-color:var(--accent-deep)!important;background:var(--accent-lavis)!important;color:var(--accent-deep)!important;box-shadow:inset 0 -2px var(--accent-deep)!important}
-  html body main#contenu[data-section=about] .glossary-heading {width:100%;max-width:68rem!important;margin-inline:auto!important}
+  html body main#contenu[data-section=about] .glossary-heading {width:100%;max-width:94ch!important;margin-inline:auto!important}
   html body main#contenu[data-section=about] .glossary-intro {font-size:var(--compact-size)!important}
   html body main#contenu[data-section] .mobility-selector {width:100%;max-width:68rem;margin-inline:auto!important}
   html body main#contenu[data-section] .corridor-map-modes,
