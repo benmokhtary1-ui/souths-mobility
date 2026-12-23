@@ -1,5 +1,9 @@
 // Legacy display-heading fragments remain valid after the editorial revision.
 export const editorialAnchors = {
+  "ou-la-catastrophe-deplace":"deplacements-internes-par-pays",
+  "where-disaster-displaces":"internal-displacement-by-country",
+  "du-deplacement-a-la-protection":"cadres-de-protection-internationale-et-interne",
+  "from-displacement-to-protection":"international-and-internal-protection-frameworks",
   "who-carries-this-project":"project-author",
   "climate-environment-immobility-three-words-policy-conflates":"environmental-mobility-conceptual-distinctions",
   "a-corridor-and-a-route-two-objects-that-get-confused":"corridors-routes-and-bilateral-stocks",
