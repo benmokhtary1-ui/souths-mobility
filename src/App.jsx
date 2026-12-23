@@ -3464,7 +3464,8 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   const suivre = (e, id) => {
     const b = cadre.current?.getBoundingClientRect();
     if (!b) return;
-    setSonde({ x: e.clientX - b.left, y: e.clientY - b.top, id });
+    const x=e.clientX-b.left;
+    setSonde({ x, y: e.clientY-b.top, id, side:x>b.width/2?'left':'right' });
   };
 
   const lu = survole || selectedId;
@@ -3667,7 +3668,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           le regard au même endroit. Elle ne dit que le strict minimum — le nom et
           la valeur ; le détail reste au panneau, qui ne bouge pas. */}
       {sonde && countryById[sonde.id] && (
-        <span className="carte-sonde" aria-hidden="true"
+        <span className="carte-sonde" aria-hidden="true" data-side={sonde.side}
               style={{ insetInlineStart: `${sonde.x}px`, top: `${sonde.y}px` }}>
           <b>{tr(countryById[sonde.id].name, lang)}</b>
           <i>{fmt(valueOf(sonde.id))}</i>
@@ -4495,7 +4496,7 @@ const atlasReference = (key,lang)=>{
   const L=faireL(lang);
   if (['accueil','effectif','femmes'].includes(key)) return 'UN DESA · International Migrant Stock · 2024';
   if (['deplace','climat'].includes(key)) return L('IDMC · GRID 2026 · fin 2025','IDMC · GRID 2026 · end of 2025');
-  return ({refugies:L('HCR · Refugee Data Finder · 2024','UNHCR · Refugee Data Finder · 2024'),ouvre:L('BAD et CUA · Africa Visa Openness Index · 2026','AfDB and AUC · Africa Visa Openness Index · 2026'),ratifie:L('Union africaine · Statut des six traités','African Union · Status of the six treaties'),argent:L('Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · 2024','World Bank · BX.TRF.PWKR.DT.GD.ZS · 2024')})[key];
+  return ({refugies:L('HCR · Refugee Data Finder · 2024','UNHCR · Refugee Data Finder · 2024'),ouvre:L('BAD et CUA · Africa Visa Openness Index · 2026','AfDB and AUC · Africa Visa Openness Index · 2026'),ratifie:L('Union africaine · Statut des six traités','African Union · Status of the six treaties'),argent:L('Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · 2024 (mise à jour 16/12/2026)','World Bank · BX.TRF.PWKR.DT.GD.ZS · 2024 (updated 16 Dec 2026)')})[key];
 };
 const AtlasNavigation = React.createContext(null);
 const atlasLayers = [
@@ -7724,22 +7725,17 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         {/* ============================================================== */}
         {activeSdgzTab === 'au' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="surface">
-              <h2>{tr({"fr": "Traités et politiques de l’Union africaine", "en": "African Union treaties and policies"},lang)}</h2>
+            <section className="treaty-register" aria-labelledby={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")}>
+              <h2 id={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")}>{tr({"fr": "Traités et politiques de l’Union africaine", "en": "African Union treaties and policies"},lang)}</h2>
               <Prose lang={lang} className="text-sm">{tr({"fr": "L’Union africaine a succédé à l’Organisation de l’unité africaine en 2002. Pour savoir si un texte lie un État, consultez la date de dépôt et les conditions d’entrée en vigueur. Les programmes de coopération sont présentés séparément.", "en": "The African Union succeeded the Organization of African Unity in 2002. To determine whether an instrument binds a state, check its deposit date and entry into force provisions. Cooperation programmes are listed separately."},lang)}</Prose>
-            </div>
-
-            <div className="space-y-6">
-              {/* Textes Fondateurs */}
-              <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-                <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
+                <h3 data-chapter="" className="treaty-register-subtitle">
                   <FileText className="w-5 h-5 me-2 text-emerald-700" />
                  {tr({"fr": "Textes et cadres sur l’intégration, la circulation et la protection", "en": "Instruments and frameworks on integration, movement and protection"},lang)}
                 </h3>
-                <div className="space-y-4">
+                <div className="treaty-register-list">
                   {auFrameworks.map((fw, idx) => (
-                    <div key={idx} className="bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col md:flex-row gap-6">
-                      <div className="treaty-overview md:w-1/3 shrink-0">
+                    <article key={idx} className="treaty-row">
+                      <div className="treaty-overview">
                         <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded border border-emerald-200 uppercase tracking-widest inline-block mb-2">
                           {tr(fw.tag, lang)}
                         </span>
@@ -7776,17 +7772,17 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                           </div>
                         )}
                       </div>
-                      <div className="md:w-2/3 bg-white p-5 rounded-lg border border-slate-200 flex flex-col justify-center relative shadow-sm">
-                        {fw.article.textFr.startsWith('«') && <Quote className="absolute top-4 start-4 w-6 h-6 text-slate-100" />}
-                        <span className="surtitre ms-6">{tr(fw.article.ref, lang)}</span>
-                        <Prose className="text-sm font-serif text-slate-800 leading-relaxed ms-6 relative z-10" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
+                      <div className="treaty-art">
+                        <span className="surtitre">{tr(fw.article.ref, lang)}</span>
+                        <Prose className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
                         {fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
                       </div>
-                    </div>
+                    </article>
                   ))}
                 </div>
-              </div>
+              </section>
 
+            <div className="space-y-6">
               <AtlasJump lang={lang} layer="ratifie"/>
               <AnchoringMatrix lang={lang} />
               <GovernanceCross lang={lang}/>
@@ -8016,50 +8012,25 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         {/* ============================================================== */}
         {activeSdgzTab === 'matrix' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="surface bg-slate-900 text-white p-6 md:p-8 rounded-xl shadow-md border border-slate-800">
-              <span className="surtitre text-blue-400">
-                {tr({fr:'54 pays · Entrée et séjour',en:'54 countries · Entry and stay'},lang)}
-              </span>
-              <h2 className="font-serif font-bold text-2xl md:text-3xl mb-4 leading-tight">
-                {tr({fr:'Durées de séjour autorisées',en:'Permitted duration of stay'},lang)}
-              </h2>
-              <Prose className="text-slate-300 text-sm md:text-base leading-relaxed max-w-4xl" lang={lang}>{tr({fr:'La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.',en:'Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.'},lang)}</Prose>
-            </div>
-
-            {/* Disclaimer Methodologique */}
-            <div className="inset-note bg-amber-50 border-s-4 border-amber-500 p-5 rounded-e-lg shadow-sm">
-              <div className="flex items-start">
-                <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 me-3 shrink-0" />
-                <div>
-                  <h3 className="text-sm font-bold text-amber-900 mb-1">{tr({ fr: "À propos de ces données", en: "About this data" }, lang)}</h3>
-                  <p className="text-xs text-amber-800 leading-relaxed">
-                    {tr({fr:'Chaque pays présente un cas précis, selon la nationalité, le motif ou la démarche. Les durées ne sont pas directement comparables. Les étoiles suivent la classification AVOI 2026. Avant un voyage, vérifier les règles auprès des autorités compétentes.',en:'Each country illustrates a specific nationality, purpose or procedure. Durations cannot be compared directly. Stars follow the 2026 AVOI classification. Check with the relevant authorities before travel.'},lang)}
-
-                  </p>
-                </div>
+            <section className="stay-reading">
+              <h2>{L('Durées de séjour autorisées','Permitted duration of stay')}</h2>
+              <Prose lang={lang}>{L('La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.','Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.')}</Prose>
+              <div className="stay-caution" id={L('a-propos-de-ces-donnees','about-this-data')}>
+                <AlertCircle size={18} aria-hidden="true"/>
+                <p><strong>{L('Champ des données.','Scope of the data.')}</strong> {L('Chaque pays présente un cas précis, selon la nationalité, le motif ou la démarche. Les durées ne sont pas directement comparables. Les étoiles suivent la classification AVOI 2026. Avant un voyage, vérifier les règles auprès des autorités compétentes.','Each country illustrates a specific nationality, purpose or procedure. Durations cannot be compared directly. Stars follow the 2026 AVOI classification. Check with the relevant authorities before travel.')}</p>
               </div>
-            </div>
+            </section>
 
-            <label className="block text-sm font-semibold">
-              {tr({fr:'Rechercher un pays, une région ou une démarche',en:'Find a country, region or procedure'},lang)}
-              <input type="search" value={stayFilter} onChange={e=>setStayFilter(e.target.value)}
-                className="block rounded-lg border border-slate-300 p-3 w-full mt-2" style={{background:'var(--paper)',color:'var(--ink)'}} />
-              <span role="status" className="text-xs">{visibleCount} / 54 · {tr({fr:'pays affichés et inclus dans le CSV',en:'countries shown and included in the CSV'},lang)}</span>
-            </label>
-            {/* Toggle Vue Tableau / Vue Fiches */}
-            <div className="flex bg-slate-200 p-1.5 rounded-lg w-fit mx-auto md:mx-0">
-              <button
-                onClick={() => setMatrixView('table')}
-                className={`py-2 px-6 rounded-md text-xs font-bold transition-all flex items-center ${matrixView === 'table' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
-              >
-                <TableProperties className="w-3.5 h-3.5 me-2" /> {tr({ fr: "Vue Tableau (Synthèse)", en: "Table View (Summary)" }, lang)}
-              </button>
-              <button
-                onClick={() => setMatrixView('details')}
-                className={`py-2 px-6 rounded-md text-xs font-bold transition-all flex items-center ${matrixView === 'details' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
-              >
-                <FileText className="w-3.5 h-3.5 me-2" /> {tr({ fr: "Fiches Détaillées", en: "Detailed Sheets" }, lang)}
-              </button>
+            <div className="stay-tools">
+              <label className="stay-search">
+                <span>{L('Rechercher un pays, une région ou une démarche','Find a country, region or procedure')}</span>
+                <input type="search" value={stayFilter} onChange={e=>setStayFilter(e.target.value)} />
+              </label>
+              <div className="stay-toggle" role="group" aria-label={L('Présentation des cas','Case presentation')}>
+                <button type="button" aria-pressed={matrixView==='table'} onClick={()=>setMatrixView('table')}><TableProperties size={16} aria-hidden="true"/>{L('Tableau','Table')}</button>
+                <button type="button" aria-pressed={matrixView==='details'} onClick={()=>setMatrixView('details')}><FileText size={16} aria-hidden="true"/>{L('Fiches détaillées','Detailed entries')}</button>
+              </div>
+              <span role="status" className="stay-count">{visibleCount} / 54 · {L('pays affichés et inclus dans le CSV','countries shown and included in the CSV')}</span>
             </div>
 
             {/* VUE : TABLEAU */}
@@ -8289,11 +8260,10 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
     <section className="library-editorial animate-in fade-in duration-500">
       {children}
       <header className="library-heading project-intro-heading">
-        <span className="essay-kicker">{text.headers.library.badge}</span>
         <h1>{text.headers.library.title} {text.headers.library.highlight}</h1>
         <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
         <p className="library-access-note">{L(`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`)}</p>
-        <p className="library-access-note">{L('Pour citer une donnée, indiquer le producteur, le millésime et, le cas échéant, la figure ou le calcul utilisé.','When citing data, specify the producer, reference year and, where applicable, the figure or calculation used.')}</p>
+        <p className="library-access-note library-cite-inline">{L('Pour citer une donnée : producteur, millésime, figure ou calcul utilisé.','To cite data: producer, reference year, figure or calculation used.')}</p>
       </header>
 
       <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>
@@ -10777,9 +10747,9 @@ export default function App() {
                 <ProfileHeading index={2} lang={lang} />
 
                 <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
-                  <span className="fiche-mesure-quoi">{display.remittances!=null?tr({fr:'du PIB',en:'of GDP'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
+                  <span className="fiche-mesure-quoi">{display.remittances!=null?tr({fr:'du PIB',en:'of GDP'},lang):display.isRegion?tr({fr:'Non renseigné en 2024',en:'Not reported in 2024'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
                 {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
-                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+REMITTANCE_SOURCE.asOf+(display.remittances_year?' ('+display.remittances_year+')':''),url:REMITTANCE_SOURCE.url}]} />
+                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url}]} />
                 {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Dernière observation ancienne : elle ne décrit pas la situation actuelle.',en:'Older last observation: it does not describe the current situation.'},lang)}</p>}
 
                 {!display.isRegion && display.remittances != null && display.remittances_year != null && (
