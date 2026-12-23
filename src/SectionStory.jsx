@@ -74,7 +74,8 @@ export function MobilityStory({lang,view}){
       lead:L('Les marchés, les réseaux sociaux et les circulations quotidiennes structurent des espaces qui dépassent les frontières nationales. Un tableau de stocks ne peut restituer à lui seul cette géographie vécue.','Markets, social networks and everyday circulation shape spaces spanning national borders. A table of stocks alone cannot capture this lived geography.'),
       proofs:[{value:fmt(BILATERAL_META.coverage[2024].positive,lang,0),label:L('Liaisons bilatérales avec un stock estimé positif','Bilateral links with a positive estimated stock'),detail:L('UN DESA · matrice 2024 · 54 pays','UN DESA · 2024 matrix · 54 countries')}],
       limit:L('Sur les '+fmt(BILATERAL_META.pairs,lang,0)+' couples orientés possibles, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' sont renseignés. Les autres ne sont pas assimilés à zéro.','Of '+fmt(BILATERAL_META.pairs,lang,0)+' possible directed pairs, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' are reported. Missing pairs are not treated as zero.'),
-      refs:[source('UN DESA · International Migrant Stock 2024 · Table 1',BILATERAL_META.url)]
+      refs:[source('UN DESA · International Migrant Stock 2024 · Table 1',BILATERAL_META.url)],
+      jump:{id:'corridor-maps',label:L('Explorer les cartes','Explore maps')}
     },
     climat:{
       title:L('Pouvoir partir, pouvoir rester','Being able to leave, being able to stay'),

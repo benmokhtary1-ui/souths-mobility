@@ -59,3 +59,10 @@
  #contenu .regional-corridor-matrix td b,#contenu .regional-corridor-matrix td small {display:block;line-height:1.3;font-variant-numeric:tabular-nums}
  #contenu .regional-corridor-matrix td small {color:var(--ink-soft);font-size:var(--reference-size)}
 }
+@media screen {
+ #contenu .bilateral-method {display:grid;gap:.65rem}
+ #contenu .bilateral-method .provenance {margin:0!important}
+ #contenu .bilateral-method p {font-size:var(--compact-size);margin:0!important}
+ #contenu .regional-corridor-matrix table {table-layout:fixed}
+ #contenu .regional-corridor-matrix th:first-child {width:22%}
+}

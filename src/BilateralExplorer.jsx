@@ -43,7 +43,7 @@ const source=BILATERAL_META.url;
 function RegionalMatrix({lang,year}){
   const L=faireL(lang);
   const data=regionalCorridors(year);
-  const fmt=v=>v===null?'—':new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(v/1e6);
+  const fmt=v=>v===null?'—':v>0&&v<10000?L('<0,01','<0.01'):new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(v/1e6);
   const max=Math.max(1,...data.map(r=>r.total??0));
   return <details className="editorial-depth regional-corridor-matrix">
     <summary data-chapter>{L('Comparer les cinq régions africaines','Compare the five African regions')} · {year}</summary>
@@ -92,7 +92,7 @@ export default function BilateralExplorer({lang='fr'}) {
   const setFilter=(fn,value)=>{fn(value);setSelection(null);};
   const time=selected? BILATERAL_YEARS.map((y,i)=>({y,v:selected[i+2]})): [];
   const maxTime=Math.max(1,...time.map(t=>valid(t.v)?t.v:0));
-  const px=i=>38+(time[i].y-BILATERAL_YEARS[0])*284/(BILATERAL_YEARS.at(-1)-BILATERAL_YEARS[0]);
+  const px=i=>52+(time[i].y-BILATERAL_YEARS[0])*270/(BILATERAL_YEARS.at(-1)-BILATERAL_YEARS[0]);
   const py=v=>118-v*90/maxTime;
   const chartSegments=time.map((p,i)=>i>0&&valid(p.v)&&valid(time[i-1].v)?`M${px(i-1)},${py(time[i-1].v)}L${px(i)},${py(p.v)}`:null);
   return <section className="bilateral-explorer" aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
@@ -125,7 +125,7 @@ export default function BilateralExplorer({lang='fr'}) {
             </g>;
           })}
         </svg>
-        <figcaption><b>{L('Stock, non flux','Stock, not flow')}</b> · {L(drawn.length+' liens affichés parmi '+matching.length+' liens de stock positif dans la sélection. Largeur à échelle racine carrée, relative au plus grand stock de la sélection.',drawn.length+' links shown among '+matching.length+' positive-stock links in the selection. Square-root stroke width relative to the largest stock in the selection.')}<br/>{L(covered+' / '+candidates.length+' couples renseignés, dont '+zero+' zéros ; '+(candidates.length-covered)+' sans valeur.',covered+' / '+candidates.length+' pairs reported, including '+zero+' zeros; '+(candidates.length-covered)+' unavailable.')}</figcaption>
+        <figcaption><b>{L('Stock, non flux','Stock, not flow')}</b> · {L(drawn.length+' liens affichés parmi '+matching.length+' liens de stock positif dans la sélection. Largeur à échelle racine carrée, relative au plus grand stock de la sélection.',drawn.length+' links shown among '+matching.length+' positive-stock links in the selection. Square-root stroke width relative to the largest stock in the selection.')}<br/>{L(fmt(covered)+' / '+fmt(candidates.length)+' couples renseignés, dont '+fmt(zero)+' zéros ; '+fmt(candidates.length-covered)+' sans valeur.',fmt(covered)+' / '+fmt(candidates.length)+' pairs reported, including '+fmt(zero)+' zeros; '+fmt(candidates.length-covered)+' unavailable.')}</figcaption>
       </figure>
       <aside className="bilateral-detail">
         {selected ? <>
@@ -135,24 +135,28 @@ export default function BilateralExplorer({lang='fr'}) {
             <strong>{fmt(selected[at])}</strong>
             <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Migration internationale d’origine à résidence, selon la matrice UN DESA.','International migration from origin to residence, as reported in the UN DESA matrix.')}</p>
           </div>
-          <figure className="bilateral-trend">
+          {time.some(t=>valid(t.v))?<figure className="bilateral-trend">
             <figcaption>{L('Évolution du stock, millésimes estimés','Change in stock, estimate years')}</figcaption>
             <svg viewBox="0 0 350 152" role="img" aria-label={L('Courbe historique. Les valeurs exactes figurent dans le tableau.','Historical line chart. Exact values are in the table.')}>
-              {[0,.5,1].map(f=><g key={f}><line x1="38" x2="322" y1={py(maxTime*f)} y2={py(maxTime*f)} className="bilateral-gridline"/><text x="34" y={py(maxTime*f)+3} textAnchor="end">{new Intl.NumberFormat(lang,{notation:'compact', maximumFractionDigits:1}).format(maxTime*f)}</text></g>)}
+              {[0,.5,1].map(f=><g key={f}><line x1="52" x2="322" y1={py(maxTime*f)} y2={py(maxTime*f)} className="bilateral-gridline"/><text x="47" y={py(maxTime*f)+3} textAnchor="end">{new Intl.NumberFormat(lang,{notation:'compact', maximumFractionDigits:1}).format(maxTime*f)}</text></g>)}
               {chartSegments.map((d,i)=>d&&<path key={i} d={d} className="bilateral-sparkline" fill="none"/>)}
               {time.map((t,i)=>valid(t.v)&&<circle cx={px(i)} cy={py(t.v)} r={t.y===year?5:3} key={t.y} className={t.y===year?'bilateral-point-active':'bilateral-point'}/>)}
               {time.map((t,i)=>(i===0||i===time.length-1||i===Math.floor(time.length/2))&&<text key={t.y} x={px(i)} y="139" textAnchor="middle">{t.y}</text>)}
             </svg>
             <details><summary>{L('Valeurs par année','Values by year')}</summary><dl>{time.map(t=><div key={t.y}><dt>{t.y}</dt><dd>{fmt(t.v)}</dd></div>)}</dl></details>
-          </figure>
+          </figure>:<p className="bilateral-limit">{L('Aucun millésime renseigné pour ce couple.','No reference year is reported for this pair.')}</p>}
         </>:<p role="status">{L('Aucun couple disponible.','No available pair.')}</p>}
         <div className="bilateral-list print:hidden" aria-label={L('Principaux liens sélectionnés','Main selected links')}>
           {top.map(r=><button key={pairKey(r)} type="button" aria-pressed={selected===r} onClick={()=>setSelection(pairKey(r))}><span>{label(r)}</span><bdi>{fmt(r[at])}</bdi></button>)}
         </div>
+      </aside>
+    </div>
+    <div className="bilateral-method">
+      <details className="editorial-depth"><summary>{L('Lire la carte et ses limites','How to read the map and its limits')}</summary><div className="depth-content">
         <p className="bilateral-limit">{L('Les liens ne représentent pas l’itinéraire emprunté ; une valeur manquante ne vaut pas zéro. Les points sont des centres graphiques, pas les lieux de passage.','Links do not represent travel itineraries; missing values are not zeros. Endpoints are graphical centroids, not crossing points.')}</p>
         <p className="bilateral-limit">{L('L’origine repose de préférence sur le pays de naissance, ou à défaut sur la citoyenneté. Les séries historiques reprennent le découpage de l’édition 2024 : elles ne reconstituent pas les frontières historiques. Le code 732 est regroupé conformément au périmètre cartographique du Hub.','Origin preferably uses country of birth, or citizenship where birthplace is unavailable. Historical series use the 2024 edition’s geography, rather than reconstructing historical boundaries. Area code 732 is grouped under the Hub’s mapping convention.')}</p>
+      </div></details>
         <Sources lang={lang} items={[{url:source,label:'UN DESA · International Migrant Stock 2024 · Destination and origin (Table 1)'},{url:'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf',label:'UN DESA · Key facts and figures · methodology'}]} note={L('Couverture : cellules numériques de la source, distinctes d’observations directes. Les données suivent le périmètre de 54 pays et la convention cartographique AMH.','Coverage means numeric cells in the source, not direct observations. Data follow the AMH scope of 54 countries and cartographic convention.')}/>
-      </aside>
     </div>
     <RegionalMatrix lang={lang} year={year}/>
   </section>;
