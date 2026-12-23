@@ -1,3 +1,4 @@
+import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
 import {readingFor,countryReading} from '../data/interpretations.js';
 import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
@@ -39,7 +40,7 @@ const sources={
   hcr:['UNHCR · Refugee Data Finder · 2014 / 2024',UNHCR_SOURCE.url],
   idp:['IDMC · Global Report on Internal Displacement 2026','https://www.internal-displacement.org/global-report/'],
   ilo:['ILO · NORMLEX · 2025','https://normlex.ilo.org/'],
-  cash:['World Bank · BX.TRF.PWKR.DT.GD.ZS','https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'],
+  cash:['World Bank · BX.TRF.PWKR.DT.GD.ZS · '+REMITTANCE_SOURCE.asOf,REMITTANCE_SOURCE.url],
   census:['UNSD · Population and Housing Census Programme','https://unstats.un.org/unsd/demographic-social/census/'],
   au:['African Union · Treaty status lists',registry]
 };
@@ -148,7 +149,7 @@ export function buildReport(input,language) {
     })[layer];
     header(label,'Atlas   /   '+year+'   /   '+size(items.length,'pays','countries'));
     const adapt=c=>src==='survey'?{...c,[key]:voices[c.iso2]?.[key]??null}:
-      key==='remittances' && c.remittances_year!==2024 ? {...c,remittances:null} : c;
+      key==='remittances' ? {...c,remittances:remittanceAt(c,2024)} : c;
     const selected=items.map(adapt);
     doc.map=atlasMap(all.map(adapt),selected,key,lang,unit);
     doc.map.unit=key==='avoi'?l('Score sur 100','Score out of 100'):key==='treaties'?l('Dépôts sur 6','Deposits out of 6'):unit;
@@ -160,7 +161,7 @@ export function buildReport(input,language) {
       stock:l('Nombre de migrants internationaux résidant dans le pays à mi-année, toutes origines confondues.','International migrants residing in the country at mid-year, across all origins.'),
       evolution:l('Part des migrants internationaux dans la population du pays de résidence à mi-année.','International migrants as a share of the resident population at mid-year.'),
       female:l('Part des femmes parmi les migrants internationaux résidant dans chaque pays.','Women as a share of the international migrant population living in each country.'),
-      remittances:l('Transferts reçus en part du PIB. Seuls les pays dont la fiche indique 2024 comme dernier millésime sont comparés.','Personal remittances as a share of GDP. Only profiles with 2024 as their latest year are compared.'),
+      remittances:l('Transferts reçus en part du PIB. Toutes les observations disponibles pour 2024 sont comparées, même lorsqu’une valeur plus récente figure dans la fiche pays.','Personal remittances as a share of GDP. All available 2024 observations are compared, including countries with a more recent value in their profiles.'),
       idp_disaster:l('Personnes encore déplacées dans leur pays à la suite de catastrophes, y compris celles d’origine géophysique.','People still displaced within their own country by disasters, including geophysical hazards.'),
       idp_conflict:l('Personnes encore déplacées dans leur pays du fait de conflits et de violences à la fin de 2025.','People still displaced within their country by conflict and violence at the end of 2025.'),
       refugees_hosted:l('Nombre de réfugiés par pays d’accueil, selon le HCR. Les demandes d’asile en cours sont comptées séparément.','Refugees by host country as reported by UNHCR. Pending asylum claims are counted separately.'),

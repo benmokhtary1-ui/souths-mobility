@@ -1,3 +1,4 @@
+import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
 import {glossaryMatches} from './data/glossaryMatching.js';
 import {exportSources,nationalProvenance} from './data/exportMetadata.js';
@@ -3288,10 +3289,10 @@ const mapIndicators = [
     term: 'avoi'
   },
   {
-    key: 'remittances', label: { fr: "Transferts de fonds (% PIB)", en: "Remittances (% GDP)" },
-    unit:'%',get:c=>c.remittances_year===2024 && c.remittances!=null ? Number(c.remittances):NaN,
-    hint:{fr:"Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · années disponibles de 2015 à 2025. La carte et le classement retiennent 2024 pour rendre les pays comparables.",en:"World Bank · BX.TRF.PWKR.DT.GD.ZS · available years from 2015 to 2025. Map and ranking use 2024 for comparability."},
-    plain:{fr:"Transferts personnels reçus en pourcentage du PIB en 2024. Les fiches conservent le dernier millésime disponible pour chaque pays. Une hausse du ratio peut aussi résulter d’une baisse du PIB.",en:"Personal remittances received as a share of GDP in 2024. Profiles keep the latest available year for each country. A fall in GDP can also raise the ratio."},
+    key: 'remittances', label: { fr: "Transferts reçus (% du PIB) · 2024", en: "Remittances received (% of GDP) · 2024" },
+    unit:'%',get:c=>remittanceAt(c,2024)??NaN,
+    hint:{fr:"Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · extraction du 16 décembre 2026. Toutes les valeurs disponibles en 2024 sont retenues.",en:"World Bank · BX.TRF.PWKR.DT.GD.ZS · extract dated 16 December 2026. All available 2024 observations are used."},
+    plain:{fr:"Transferts personnels reçus en pourcentage du PIB en 2024. Les fiches retiennent la dernière valeur observée depuis 2015, qui peut dater d’une autre année. Une hausse du ratio peut aussi résulter d’une baisse du PIB.",en:"Personal remittances received as a share of GDP in 2024. Profiles use the latest observation since 2015, which may be from a different year. A fall in GDP can also raise the ratio."},
   },
   {
     key: 'idp_conflict', label: { fr: "Déplacés internes (conflit)", en: "IDPs (conflict)" },
@@ -4086,7 +4087,7 @@ const COUCHES_ATLAS = [
   { cle: 'refugies', ind: () => mapIndicators.find(i => i.key === 'refugees_hosted'), mene: 'mobilites', volet: 'contraintes',
     question: { fr: 'Réfugiés accueillis', en: 'Refugees hosted' } },
   { cle: 'argent', ind: () => mapIndicators.find(i => i.key === 'remittances'), mene: 'mobilites', volet: 'travail',
-    question: { fr: "Transferts de fonds reçus (% du PIB)", en: 'Remittances received (% of GDP)' } },
+    question: { fr: "Transferts reçus (% du PIB) · 2024", en: 'Remittances received (% of GDP) · 2024' } },
   { cle: 'femmes', ind: () => mapIndicators.find(i => i.key === 'female'), mene: 'mobilites', volet: 'travail',
     question:{fr:'Part des femmes parmi les migrants',en:'Share of women among migrants'} },
   { cle: 'ratifie', ind: () => CARTE_ANCRAGE, mene: 'governance', sousOnglet: 'au',
@@ -4325,7 +4326,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
           <span className="font-serif font-bold text-3xl tabular-nums leading-none" style={{ color: 'var(--accent-deep)' }}>
             {Array.isArray(indicateur.categories)
               ? (tr(indicateur.categories.find(c => c.key === valeurCouche)?.label, lang) || '—')
-              : <>{lisible(valeurCouche)}<span className="text-base font-semibold"> {indicateur.unit}</span></>}
+              : Number.isFinite(valeurCouche) ? <>{lisible(valeurCouche)}<span className="text-base font-semibold"> {indicateur.unit}</span></> : L('Non renseigné','Not reported')}
           </span>
         </div>
       )}
@@ -4874,8 +4875,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         <div className="px-6 md:px-8 py-4 border-t border-slate-100" style={{ backgroundColor: 'var(--paper-sunk)' }}>
           <Prose className="text-[12px] leading-relaxed" style={{ color: 'var(--ink-soft)' }} lang={lang}>
             {text.comparative_view_desc}{' '}
-            {L(`Seules les fiches dont le dernier relevé date de 2024 entrent dans la médiane (${display.remittanceCoverage} pays sur ${display.countryCount}).`,
-              `Only profiles whose latest observation is from 2024 enter the median (${display.remittanceCoverage} of ${display.countryCount} countries).`)}
+            {L(`La médiane retient toutes les valeurs observées en 2024 (${display.remittanceCoverage} pays sur ${display.countryCount}).`,
+              `The median uses all observations for 2024 (${display.remittanceCoverage} of ${display.countryCount} countries).`)}
           </Prose>
           <Sources lang={lang} items={[
             {label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url},
@@ -4919,7 +4920,7 @@ const seriesContinentales = (() => {
     part:         tous.map(c => c.evolution),
     female:       tous.map(c => c.female),
 
-    remittances: year => tous.filter(c => c.remittances_year === year).map(c => c.remittances),
+    remittances: year => tous.map(c=>remittanceAt(c,year)).filter(Number.isFinite),
     labour:       tous.map(c => c.labour_participation),
   };
 })();
@@ -9242,15 +9243,15 @@ const DispersionMillesimes = ({ lang }) => {
 
   const lignes = [
     ...d.rangs.map(([an, n]) => ({ cle: an, nom: String(an), n, manque: false })),
-    ...(d.sans ? [{ cle: 'sans', nom: L('aucune valeur déclarée', 'no value declared'), n: d.sans, manque: true }] : []),
+    ...(d.sans ? [{ cle: 'sans', nom: L('aucune valeur depuis 2015', 'no value since 2015'), n: d.sans, manque: true }] : []),
   ];
 
   return (
     <div className="method-vintage-example" role="group" aria-labelledby="vintage-example-title">
       <h4 id="vintage-example-title">{L('Exemple : les transferts de fonds reçus','Example: remittances received')}</h4>
       <Prose className="method-vintage-lead" lang={lang}>{L(
-        `Cette série illustre pourquoi un millésime unique serait trompeur : la dernière valeur disponible pour chaque pays date de ${d.ancien} à ${d.recent} selon le pays. L’année la plus fréquente est ${d.domine[0]} (${d.domine[1]} pays sur ${d.total}). Pour ${d.sans} pays, la base ne contient aucune valeur. Une case vide ne signifie donc pas que les ménages n’ont rien reçu.`,
-        `This series illustrates why using a single reference year would be misleading: the latest available figure for each country ranges from ${d.ancien} to ${d.recent}. The most common year is ${d.domine[0]} (${d.domine[1]} of ${d.total} countries). The database has no figure for ${d.sans} countries. A blank cell does not tell us whether households received money.`
+        `Les dernières valeurs disponibles ne portent pas sur la même année. Depuis 2015, les dates de dernière observation s’étendent de ${d.ancien} à ${d.recent} selon le pays. L’année la plus fréquente est ${d.domine[0]} (${d.domine[1]} pays sur ${d.total}). Pour ${d.sans} pays, aucune valeur n’est renseignée depuis 2015. Les comparaisons du Hub retiennent les observations de 2024, sans remplacer les absences par zéro.`,
+        `Latest observations refer to different years. Since 2015, the most recent observations range from ${d.ancien} to ${d.recent}. The most common year is ${d.domine[0]} (${d.domine[1]} of ${d.total} countries). There are no observations since 2015 for ${d.sans} countries. Hub comparisons use the 2024 observations, without treating missing values as zero.`
       )}</Prose>
 
       <div className="method-vintage-label">
@@ -10257,7 +10258,7 @@ export default function App() {
       ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA','percent of resident population',exportSources.stock]] : []),
       ['Women (% international migrants)',display.female,2024,'UN DESA','percent of international migrant stock',exportSources.stock],
       ...(display.retention != null ? [['Intra-African share (%)',display.retention,2024,'Hub / UN DESA bilateral matrix','percent',exportSources.stock]] : []),
-      [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS','percent of GDP',exportSources.cash],
+      [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS','percent of GDP',exportSources.cash,REMITTANCE_SOURCE.asOf],
       ...(!display.isRegion ? [
         ['Refugees hosted',display.refugees_hosted,2024,'UNHCR','persons by country of asylum',exportSources.hcr],
         ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026','persons at end of year',exportSources.idmc],
@@ -10277,7 +10278,7 @@ export default function App() {
       id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region:countryRegionMap[c.id],
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
-      ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:c.remittances_year===2024?c.remittances:null,
+      ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:remittanceAt(c,2024),
       idp_reference_year:2025, refugees_reference_year:2024,
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
       avoi_0_100:c.avoi, avoi_year:2026, avoi_2024_rounded:c.avoi_2024, visa_free:visa2026[c.iso2].free, visa_on_arrival:visa2026[c.iso2].arrival, visa_prior:visa2026[c.iso2].before,
@@ -10776,9 +10777,10 @@ export default function App() {
                 <ProfileHeading index={2} lang={lang} />
 
                 <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
-                  <span className="fiche-mesure-quoi">{tr({fr:'du PIB',en:'of GDP'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
+                  <span className="fiche-mesure-quoi">{display.remittances!=null?tr({fr:'du PIB',en:'of GDP'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
                 {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
-                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS'+(display.remittances_year?' ('+display.remittances_year+')':''),url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}]} />
+                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+REMITTANCE_SOURCE.asOf+(display.remittances_year?' ('+display.remittances_year+')':''),url:REMITTANCE_SOURCE.url}]} />
+                {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Dernière observation ancienne : elle ne décrit pas la situation actuelle.',en:'Older last observation: it does not describe the current situation.'},lang)}</p>}
 
                 {!display.isRegion && display.remittances != null && display.remittances_year != null && (
                   <RangContinental valeur={display.remittances} serie={seriesContinentales.remittances(display.remittances_year)}

@@ -1,10 +1,11 @@
+import {remittanceAt,REMITTANCE_SOURCE} from './remittances.js';
 import {voices,voicesURL,diagnostic} from './africanEvidence.js';
 import {visaSource} from './visa2026.js';
 import {UNHCR_SOURCE} from '../unhcrData.js';
 import {SOURCE_MONDE} from './mondeData.js';
 import {scopeCountries} from './atlasScope.js';
 
-const worldBank='https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS';
+const worldBank=REMITTANCE_SOURCE.url;
 export const measures={
   support:['Soutien à la libre circulation · %','Support for free movement · %',c=>voices[c.iso2]?.support,voicesURL,'2024–25'],
   easy:['Passage jugé facile · %','Crossing seen as easy · %',c=>voices[c.iso2]?.easy,voicesURL,'2024–25'],
@@ -13,7 +14,7 @@ export const measures={
   stock:['Migrants · personnes','Migrants · people',c=>c.stock==null || c.stock===''?null:Number(c.stock),SOURCE_MONDE.url,2024],
   women:['Femmes · % des migrants','Women · % of migrants',c=>parseFloat(c.female),SOURCE_MONDE.url,2024],
   visa:['Ouverture des visas · /100','Visa openness · /100',c=>c.avoi,visaSource,2026],
-  cash:['Transferts reçus · % PIB','Remittances · % GDP',c=>c.remittances_year===2024?c.remittances:null,worldBank,2024],
+  cash:['Transferts reçus · % PIB','Remittances · % GDP',c=>remittanceAt(c,2024),worldBank,2024],
   refuge:['Réfugiés accueillis · personnes','Hosted refugees · people',c=>c.refugees_hosted,UNHCR_SOURCE.url,2024]
 };
 export const pairs=[

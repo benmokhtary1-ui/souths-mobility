@@ -1,3 +1,4 @@
+import {remittanceAt} from './remittances.js';
 import {median} from './africanEvidence.js';
 import {countryData} from './countries.js';
 import {INTRA_AFRICAIN_UA} from './mondeData.js';
@@ -23,8 +24,7 @@ export function regionSummary(countries,continental){
   };
   const stock=total(c=>c.stock);
   const women=total(c=>number(c.female)*number(c.stock));
-  const shares=countries.filter(c=>c.remittances_year===2024)
-    .map(c=>number(c.remittances)).filter(Number.isFinite);
+  const shares=countries.map(c=>number(remittanceAt(c,2024))).filter(Number.isFinite);
   const n=shares.length;
   const history=[1990,2024].map(year=>({year,value:total(c=>c.history?.find(d=>d.year===year)?.value)}))
     .filter(d=>d.value!=null);

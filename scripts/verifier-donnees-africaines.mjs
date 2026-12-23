@@ -49,7 +49,7 @@ const result=diagnostic(all.map(({iso2:iso})=>({iso,x:voices[iso]?.support,y:voi
 assert.equal(result.valid.length,38);
 assert.equal(result.tests.length,38);
 assert.ok(Math.abs(result.rho-.074845)<1e-6);
-for(const [layer,count] of Object.entries({opinion:38,aspirations:38,frontieres:38,argent:30,refugies:52})){
+for(const [layer,count] of Object.entries({opinion:38,aspirations:38,frontieres:38,argent:41,refugies:52})){
   const report=buildReport({id:'atlas',layer,items:all},'fr');
   assert.ok(report.mapNote.includes(count+' / 54'),layer);
 }

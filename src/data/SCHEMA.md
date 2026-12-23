@@ -29,7 +29,7 @@ le Zimbabwe au Sud.
 | `female` | part des femmes parmi ces personnes, en % | UN DESA 2024 | |
 | `evolution` | stock de migrants internationaux en % de la population nationale | UN DESA 2024, Destination, table 3, les deux sexes | arrondi à une décimale |
 | `avoi` | ouverture des visas, note sur 100 | BAD & CUA, *Africa Visa Openness Report* 2026 | `visa2026.js`, annexe 2, score × 100. `avoi_2024` conserve la valeur historique arrondie. |
-| `remittances` | transferts personnels reçus en % du PIB | Banque mondiale, WDI, BX.TRF.PWKR.DT.GD.ZS (extrait 2026-07-13) | année dans `remittances_year` ; absence = null |
+| `remittances` | transferts personnels reçus en % du PIB | Banque mondiale, WDI, BX.TRF.PWKR.DT.GD.ZS (extrait 2026-12-16) | dernière année observée depuis 2015 dans `remittances_year` ; valeur absente = null. Pour une comparaison annuelle, utiliser `remittanceAt(pays, année)` dans `remittances.js`. Série archivée 1960–2025 ; générations reproductibles via `python scripts/generer-transferts.py --check`. |
 | `idp_conflict` | personnes déplacées internes par conflit/violence, stock au 31 décembre 2025 | IDMC, GIDD/GRID 2026, `1_Displacement_data`, colonne D (valeurs arrondies) | couverture : 19/54 ; case vide = null, pas zéro |
 | `idp_disaster` | personnes déplacées internes par catastrophe, stock au 31 décembre 2025 | IDMC, GIDD/GRID 2026, `1_Displacement_data`, colonne J (valeurs arrondies) | couverture : 33/54 ; case vide = null, pas zéro |
 | `refugees_hosted` | réfugiés accueillis | HCR, *Refugee Data Finder* 2024 | |

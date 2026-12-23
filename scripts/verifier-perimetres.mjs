@@ -20,7 +20,7 @@ for(const lang of ACTIVES){
 const continental=regionSummary(all,true);
 assert.equal(continental.stock,28895258);
 assert.equal(continental.female,47.1);
-assert.equal(continental.remittanceCoverage,30);
+assert.equal(continental.remittanceCoverage,41);
 assert.equal(continental.history.at(-1).value,continental.stock);
 assert.equal(continental.distribution.reduce((v,r)=>v+r.value,0),100);
 assert.equal(countryMatches(all,'  cote d’ivoire ','en')[0].iso2,'ci');
