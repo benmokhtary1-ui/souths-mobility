@@ -123,6 +123,13 @@ export function comparisonRanks(rows){
   const rank=(row,key)=>1+rows.filter(r=>r[key]>row[key]).length+(rows.filter(r=>r[key]===row[key]).length-1)/2;
   return Object.fromEntries(rows.map(r=>[r.iso,{x:rank(r,'x'),y:rank(r,'y')}]));
 }
+export function pairedRanksFor(countries,layer){
+  const a=PAIRED_LAYERS[layer],b=a&&PAIRED_LAYERS[a.comp];
+  if(!b)return {count:0,ranks:{}};
+  const rows=countries.map(c=>({iso:c.iso2,x:pairedValue(c,a.key),y:pairedValue(c,b.key)}))
+    .filter(r=>Number.isFinite(r.x)&&Number.isFinite(r.y));
+  return {count:rows.length,ranks:comparisonRanks(rows)};
+}
 // Three clean ticks on a scale starting at zero. The bounds are shared with the PDF.
 export function axisExtent(values){
   const max=Math.max(0,...values);

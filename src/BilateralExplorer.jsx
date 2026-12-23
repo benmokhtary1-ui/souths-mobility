@@ -86,8 +86,21 @@ export default function BilateralExplorer({lang='fr'}) {
   const drawn=(selected&&positive.includes(selected)&&!top.includes(selected)?[...top,selected]:top).filter(r=>!!arc(r));
   const max=Math.max(1,...positive.map(r=>r[at]));
   const reverse=reversePair(selected);
+  const detailRef=useRef(null);
   const touched=useRef(false);
   const choose=key=>{touched.current=true;setSelection(key)};
+  const chooseFromList=key=>{
+    choose(key);
+    requestAnimationFrame(()=>{
+      const detail=detailRef.current;
+      if(!detail)return;
+      const b=detail.getBoundingClientRect(),top=document.querySelector('.nav-chrome')?.getBoundingClientRect().bottom||0;
+      if(b.top<top||b.top>window.innerHeight-100){
+        detail.focus({preventScroll:true});
+        detail.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+    });
+  };
   const setFilter=(fn,value)=>{touched.current=true;fn(value);setSelection(null);};
   const changeYear=value=>{touched.current=true;setSelection(selected?pairKey(selected):null);setYear(value);};
   const changeRegion=value=>{
@@ -176,7 +189,7 @@ export default function BilateralExplorer({lang='fr'}) {
           </div>
         </figcaption>
       </figure>
-      <aside className="bilateral-detail">
+      <aside className="bilateral-detail" ref={detailRef} tabIndex={-1} aria-label={L("Liaison sélectionnée","Selected pair")}>
         {selected ? <>
           <div className="bilateral-feature" aria-live="polite">
             <span className="surtitre">{year} · {L('Stock bilatéral estimé','Estimated bilateral stock')}</span>
@@ -187,7 +200,10 @@ export default function BilateralExplorer({lang='fr'}) {
             </h3>
             <strong>{fmt(selected[at])}</strong>
             <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Personnes originaires du premier pays et résidentes dans le second, selon UN DESA.','People originating in the first country and living in the second, according to UN DESA.')}</p>
-            {share?.share!=null && <p>{share.share.toLocaleString(lang,{maximumFractionDigits:2})} % {L('du stock de migrants internationaux du pays de résidence, toutes origines confondues','of the destination’s international migrant stock, all origins')} ({fmt(share.denominator)} · 2024).{String(selected[1])==='504'&&' '+L('Même périmètre bilatéral : codes 504 et 732 regroupés.','Same bilateral perimeter: codes 504 and 732 combined.')}</p>}
+            {share?.share!=null && <div className="bilateral-share"><div><b>{share.share.toLocaleString(lang,{maximumFractionDigits:2})} %</b><span>{L('du stock migrant du pays de résidence','of the destination’s migrant stock')}</span></div>
+              <div className="bilateral-share-track" aria-hidden="true"><i style={{width:share.share+'%'}}/></div>
+              <small>{L('Toutes origines confondues','All origins')} · {fmt(share.denominator)} · 2024.{String(selected[1])==='504'&&' '+L('Codes 504 et 732 regroupés.','Codes 504 and 732 combined.')}</small>
+            </div>}
             {reverse&&<button type="button" className="bilateral-reverse" onClick={reverseDirection} aria-label={L('Voir le sens inverse : ','View the reverse direction: ')+label(reverse)+' · '+(valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable'))}>
               <span><small>{L('Sens inverse · même année','Reverse direction · same year')}</small><b>{label(reverse)}</b></span>
               <bdi>{valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable')}</bdi>
@@ -208,12 +224,13 @@ export default function BilateralExplorer({lang='fr'}) {
             <details><summary>{L('Valeurs par année','Values by year')}</summary><dl>{time.map(t=><div key={t.y}><dt>{t.y}</dt><dd>{fmt(t.v)}</dd></div>)}</dl></details>
           </figure>:<p className="bilateral-limit">{L('Aucun millésime renseigné pour ce couple.','No reference year is reported for this pair.')}</p>}
         </>:<p role="status">{L('Aucun couple disponible.','No available pair.')}</p>}
-        {listed.length>0&&<div className="bilateral-list print:hidden" aria-label={L('Liaisons principales dans la sélection','Leading links within the selection')}>
-          <p className="bilateral-list-title">{L('Liaisons principales dans la sélection · ','Leading links within selection · ')}{year}</p>
-          {listed.map(r=><button key={pairKey(r)} type="button" aria-pressed={selected===r} onClick={()=>choose(pairKey(r))}><span>{label(r)}{!top.includes(r)&&<small>{L('Liaison sélectionnée','Selected pair')}</small>}</span><bdi>{fmt(r[at])}</bdi></button>)}
-        </div>}
+
       </aside>
     </div>
+        {listed.length>0&&<div className="bilateral-list print:hidden" aria-label={L('Liaisons principales dans la sélection','Leading links within the selection')}>
+          <h3 className="bilateral-list-title">{L('Liaisons principales dans la sélection · ','Leading links within selection · ')}{year}</h3>
+          {listed.map(r=><button key={pairKey(r)} type="button" aria-pressed={selected===r} onClick={()=>chooseFromList(pairKey(r))}><span>{label(r)}{!top.includes(r)&&<small>{L('Liaison sélectionnée','Selected pair')}</small>}</span><bdi>{fmt(r[at])}</bdi></button>)}
+        </div>}
     <div className="bilateral-method">
       <Sources lang={lang} items={[{url:source,label:'UN DESA · International Migrant Stock 2024 · Destination and origin (Table 1)'},{url:'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf',label:'UN DESA · Key facts and figures · methodology'}]} note={L('Les centres graphiques ne représentent pas des points de passage. L’origine repose généralement sur le pays de naissance, parfois sur la citoyenneté. Les séries utilisent le découpage de l’édition 2024 et le périmètre cartographique du Hub (code 732 regroupé). La couverture désigne les cellules numériques et non des observations directes.','Graphical centroids do not represent crossing points. Origin generally uses country of birth, sometimes citizenship. The series use the 2024 edition’s geography and the Hub’s cartographic scope (area code 732 grouped). Coverage means numeric cells, not direct observations.')}/>
     </div>

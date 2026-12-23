@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {pairs,comparison,comparisonRanks,axisExtent,atlasComparisonPath,matchedMeasurePairs} from '../src/data/comparisons.js';
+import {pairs,comparison,comparisonRanks,axisExtent,atlasComparisonPath,matchedMeasurePairs,pairedRanksFor} from '../src/data/comparisons.js';
 import {regionLabels,scopeCountries} from '../src/data/atlasScope.js';
 import {buildReport} from '../src/pdf/reports.js';
 import {renderReport} from '../src/pdf/renderReport.js';
@@ -62,3 +62,6 @@ for(const lang of ['fr','en']){
   assert.deepEqual(comparisonRanks([{iso:'a',x:2,y:1},{iso:'b',x:2,y:3},{iso:'c',x:1,y:2}]),{a:{x:1.5,y:3},b:{x:1.5,y:1},c:{x:3,y:2}});
 }
 console.log('Classements appariés, axes lisibles, accès Atlas et comparaison normalisée vérifiés.');
+
+const atlasRanks=pairedRanksFor(scopeCountries('all'),'argent-usd');
+assert.equal(atlasRanks.count,41);assert.deepEqual(atlasRanks.ranks.ma,{x:3,y:9});assert.deepEqual(atlasRanks.ranks.gm,{x:21,y:1});

@@ -869,3 +869,99 @@
   @keyframes proof-title-arrive {from{transform:translateY(4px);opacity:1}to{transform:none;opacity:1}}
   html body #contenu[data-section=home] .opening-silhouette{animation:none!important}
 }
+
+/* Map and proof share a stable reading plate. The map keeps its centre
+   and width when a country is opened; all classes expose their boundaries. */
+@media screen {
+  html body main#contenu[data-section=atlas] .atlas-reading-scene{
+    display:block!important;max-width:none!important;width:100%;transition:none!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent{
+    display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;align-items:start!important;justify-items:stretch!important;gap:0!important;
+    border:1px solid var(--rule)!important;border-radius:var(--hub-radius)!important;
+    background:var(--paper-raised)!important;overflow:clip;position:relative;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre]{
+    grid-area:1 / 1 / 2 / 2!important;justify-self:center!important;max-width:none!important;
+    width:100%!important;height:clamp(25rem,67vh,42rem)!important;
+    border-radius:0!important;box-shadow:none!important;padding:.65rem!important;align-self:start!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre=region]{
+    height:clamp(23rem,56vh,35rem)!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel{
+    display:block;grid-area:1 / 2 / 3 / 3!important;min-width:0;align-self:stretch;
+    border-inline-start:1px solid var(--proof-rule);background:var(--proof-wash);
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>.atlas-legend{
+    grid-area:2 / 1 / 3 / 2!important;max-width:none!important;justify-content:center!important;
+    border:0!important;border-radius:0!important;border-block-start:1px solid var(--rule)!important;
+    width:100%!important;gap:.25rem!important;padding:.7rem .9rem!important;background:var(--paper-raised)!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .atlas-bins{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem!important;width:100%!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .choro-cran{display:flex;flex-direction:column;gap:.25rem;align-items:center;justify-content:center;min-height:44px;width:100%;border:0!important;overflow:visible;font-size:var(--reference-size)}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .choro-cran .atlas-break{display:block!important;color:var(--ink-soft);font-size:.75rem;line-height:1.2;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .choro-cran>span:first-child{width:100%;max-width:3rem}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .atlas-definition{margin:.3rem 0 0!important;text-align:start!important;font-size:var(--compact-size)!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene :is(.atlas-insight,.panneau-pays){
+    padding:clamp(.8rem,1.8vw,1.5rem)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel>aside{display:block!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel>.atlas-insight {display:grid!important;gap:.8rem;align-content:start;min-width:0}
+  #contenu .atlas-insight h2{margin:0!important;font-size:calc(1.35rem*var(--corps,1))!important;line-height:1.2!important;}
+  #contenu .atlas-insight .surtitre {color:var(--ink-mute)}
+  #contenu .atlas-insight-coverage{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem;color:var(--ink-soft);margin:0!important}
+  #contenu .atlas-insight-coverage b{font-size:clamp(1.6rem,2.5vw,2.3rem);font-variant-numeric:tabular-nums;color:var(--accent-deep);letter-spacing:-.04em}
+  #contenu .atlas-insight-pair{display:grid;gap:.5rem;border-block:1px solid var(--proof-rule);padding:.7rem 0}
+  #contenu .atlas-insight-pair>div{display:grid;gap:.22rem}
+  #contenu .atlas-insight-pair>div+div{border-block-start:1px solid var(--proof-rule);padding-top:.6rem}
+  html body #contenu .atlas-insight-pair button:not(.atlas-insight-link){
+    background:none!important;border:0!important;display:grid;gap:.1rem;text-align:start;padding:.25rem 0!important;min-height:44px;width:100%;color:var(--ink)!important;
+  }
+  #contenu .atlas-insight-pair button:not(.atlas-insight-link) strong{color:var(--accent-deep);font-size:clamp(1.25rem,2.15vw,1.85rem);font-variant-numeric:tabular-nums}
+  #contenu .atlas-insight-pair button:not(.atlas-insight-link):is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.2em}
+  #contenu .atlas-insight-link{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.25rem 0!important;color:var(--accent-deep)!important;font-weight:650;text-decoration:underline;text-underline-offset:.2em;font-size:var(--compact-size);background:none!important;border:0!important;text-align:start}
+  #contenu .atlas-insight-head{display:flex;justify-content:space-between;align-items:start;gap:.45rem}
+  #contenu .atlas-insight-head h3{margin:0!important}
+  #contenu .atlas-insight small,#contenu .atlas-pair-note{font-size:var(--reference-size)!important;line-height:1.35;color:var(--ink-mute);margin:.2rem 0}
+  html body #contenu .panneau-pays .panneau-vedette{display:grid;gap:.3rem;padding:.7rem 0!important;border-block:1px solid var(--proof-rule);background:transparent!important;border-radius:0!important}
+  #contenu .panneau-vedette>small,#contenu .atlas-paired-value small{color:var(--ink-mute);font-size:var(--reference-size)}
+  html body #contenu .atlas-paired-value{display:grid;text-align:start;gap:.28rem;padding:.6rem 0 0!important;border:0!important;border-block-start:1px solid var(--proof-rule)!important;background:none!important;color:var(--accent-deep)!important;width:100%;min-height:44px}
+  #contenu .atlas-paired-value>span{display:flex;justify-content:space-between;gap:.5rem;font-size:var(--reference-size)}
+  #contenu .atlas-paired-value>b{font-size:clamp(1.2rem,2.1vw,1.6rem);font-variant-numeric:tabular-nums;line-height:1.2}
+  #contenu .panneau-fermer{width:44px!important;height:44px!important;border-radius:.55rem!important}
+  /* Match the bilateral layout: one outer plate, not two competing cards. */
+  html body #contenu .bilateral-grid{gap:0!important;border:1px solid var(--rule);border-radius:var(--hub-radius);overflow:clip;background:var(--proof-wash);align-items:stretch}
+  html body #contenu .bilateral-grid .bilateral-map{border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body #contenu .bilateral-grid .bilateral-detail{border:0!important;border-radius:0!important;background:var(--proof-wash)!important;box-shadow:none!important;min-width:0}
+  html body #contenu .bilateral-grid .bilateral-detail .bilateral-trend{margin:.6rem 0 0;padding-top:.6rem}
+  #contenu .bilateral-share{display:grid;gap:.3rem;padding:.45rem 0 .55rem;border-bottom:1px solid var(--proof-rule)}
+  #contenu .bilateral-share>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem}
+  #contenu .bilateral-share b{font-size:1.3rem;color:var(--accent-deep);font-variant-numeric:tabular-nums;}
+  #contenu .bilateral-share span,#contenu .bilateral-share small{font-size:var(--reference-size);color:var(--ink-soft)}
+  #contenu .bilateral-share-track{height:7px;border-radius:4px;background:var(--rule);overflow:hidden}
+  #contenu .bilateral-share-track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-deep),var(--accent));border-radius:4px}
+  html body #contenu .bilateral-explorer>.bilateral-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem;max-height:none!important;overflow:visible!important;margin:0!important;padding:.2rem 0;border-block:1px solid var(--rule)}
+  #contenu .bilateral-explorer>.bilateral-list .bilateral-list-title{grid-column:1/-1;margin:0!important;padding:.4rem .35rem!important;font-weight:650}
+  #contenu .bilateral-explorer>.bilateral-list button{border-radius:0!important;min-height:44px;gap:.4rem;padding:.35rem .5rem!important}
+  #contenu .bilateral-detail {scroll-margin-block-start:var(--hub-chrome-offset)}
+}
+@media screen and (max-width:900px){
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre]{grid-area:1 / 1!important;height:clamp(22rem,111vw,38rem)!important;}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>.atlas-legend{grid-area:2 / 1!important;}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel{grid-area:3 / 1!important;border-inline-start:0;border-block-start:1px solid var(--proof-rule)}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre=region]{height:clamp(18rem,85vw,28rem)!important}
+}
+@media screen and (max-width:540px){
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .atlas-bins{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body #contenu .bilateral-explorer>.bilateral-list{grid-template-columns:1fr}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html body #contenu .atlas-reading-panel .panneau-pays{animation:atlas-reading-enter .25s ease-out both!important}
+  @keyframes atlas-reading-enter {from{opacity:.95;transform:translateY(4px)}to{opacity:1;transform:none}}
+  #contenu .bilateral-share-track i{transition:width .25s ease}
+}
