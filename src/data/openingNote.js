@@ -35,6 +35,7 @@ const references = {
   ],
   survey: ['Afrobarometer · African Insights 2026 · Beyond Borders · Fig. 7–8',
     'https://www.afrobarometer.org/feature/african-insights-2026-beyond-borders-citizen-perspectives-on-a-shifting-global-order/'],
+  census: ['UNSD · Population and Housing Census Programme','https://unstats.un.org/unsd/demographic-social/census/'],
   observatory: [
     ['Observatoire africain des migrations · Mandat et missions','African Migration Observatory · Mandate and objectives'],
     'https://amo.au.int/index.php/en/about','https://amo.au.int/fr/node/4'
@@ -46,7 +47,7 @@ export function openingNote(language='fr') {
   const index=['fr','en'].indexOf(lang);
   const refs=(...ids)=>ids.map(id=>{
     const [label,url,fr]=references[id];
-    return {label:Array.isArray(label)?label[index]:label,url:lang==='fr' && fr?fr:url};
+    return {id,label:Array.isArray(label)?label[index]:label,url:lang==='fr' && fr?fr:url};
   });
   const format=new Intl.NumberFormat(lang,{maximumFractionDigits:1});
   const total=format.format(intra.partants/1e6);
@@ -66,8 +67,8 @@ export function openingNote(language='fr') {
   const texts={
     fr:{
       label:'Note de cadrage',
-      title:'Connaître les mobilités africaines pour mieux les gouverner',
-      lead:'La manière de nommer, de mesurer et de représenter les mobilités détermine en grande partie la manière dont elles deviennent des objets de décision publique.',
+      title:'Compter depuis l’Afrique',
+      lead:'Connaître les mobilités pour éclairer la décision publique. La manière dont nous les nommons, les mesurons et les représentons engage déjà la façon de les gouverner.',
       home:[
         'African Mobility Hub est une initiative indépendante de recherche et de données ouvertes qui propose de saisir les mobilités humaines depuis les réalités africaines. Les circulations de travail, de commerce, d’étude, de famille ou de protection participent depuis longtemps à la formation des sociétés et des territoires du continent. Leur diversité historique, sociale, politique et environnementale appelle des connaissances et des réponses adaptées.',
         `En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays (${pct} %). Cette géographie invite à resituer les débats sur la migration au-delà des seules relations avec l’Europe. Les réalités de vulnérabilité et de violence aux frontières demeurent essentielles. Il importe tout autant de reconnaître la capacité des sociétés et des institutions africaines à produire leurs propres savoirs, catégories et instruments d’action, ainsi que les contraintes qui en limitent la portée.`,
@@ -81,8 +82,8 @@ export function openingNote(language='fr') {
         {
           id:'geography',title:'Une géographie des mobilités à restituer',
           paragraphs:[
-            `La géographie fournit un premier point d’appui. En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays, soit ${pct} %. En 2015, ils étaient ${before} millions (${priorPct} %). Ces stocks de résidents, issus de la matrice origine–destination de l’ONU, ne comprennent ni toutes les mobilités internes ni les passages répétés. Une part importante de la vie transfrontalière demeure donc hors de ce décompte.`,
-            'Cette mise en perspective permet de soumettre les récits alarmistes à l’épreuve des grandeurs observables, tout en gardant les expériences humaines au centre de l’analyse. Les dangers d’un parcours, le volume des arrivées, la population déjà installée et les besoins de protection sont des questions distinctes. Elles appellent des réponses publiques différentes.'
+            `La géographie fournit un premier point d’appui. En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays, soit ${pct} %. En 2015, ils étaient ${before} millions (${priorPct} %). Ces stocks de résidents, issus de la matrice origine–destination de l’ONU, ne renseignent ni les déplacements à l’intérieur des pays ni les passages répétés. Une part importante de la vie transfrontalière demeure donc hors de ce décompte.`,
+            'Cette géographie permet de soumettre les représentations de la migration à des grandeurs observables. Le terme d’« invasion », par exemple, ne précise ni une population, ni une période, ni une unité de mesure. Les risques d’un parcours, le nombre d’arrivées, les personnes déjà établies et les besoins de protection renvoient à des problèmes publics distincts, dont les migrations entre pays africains constituent une dimension centrale.'
           ]
         },
         {
@@ -103,17 +104,17 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'La production des savoirs',
           paragraphs:[
-            'La capacité de gouverner dépend également de la capacité de connaître. Les instituts africains de statistique produisent déjà recensements, enquêtes et analyses : le Maroc documente les mobilités internes au moyen du RGPH 2024 ; le Ghana a consacré un rapport thématique aux migrations à partir du recensement 2021. Les contraintes de financement, de couverture et de comparabilité sont réelles. Elles s’inscrivent cependant dans une pratique mondiale de l’estimation : l’édition 2024 des stocks migratoires de l’ONU a intégralement réévalué 60 des 233 pays et territoires ; les autres estimations extrapolent l’édition 2020.',
+            'Faire compter l’Afrique suppose d’abord de compter depuis l’Afrique. Les instituts africains de statistique produisent déjà recensements, enquêtes et analyses : le Maroc documente les mobilités internes au moyen du RGPH 2024 ; le Ghana a consacré un rapport thématique aux migrations à partir du recensement 2021. Les contraintes de financement, de couverture et de comparabilité sont réelles. Elles s’inscrivent cependant dans une pratique mondiale de l’estimation : l’édition 2024 des stocks migratoires de l’ONU a intégralement réévalué 60 des 233 pays et territoires ; les autres estimations extrapolent l’édition 2020.',
             `L’Observatoire africain des migrations, les instituts nationaux et les communautés régionales participent à la consolidation de cette connaissance. Le programme conjoint sur la migration de travail estime ainsi que la population active migrante en Afrique est passée de ${labour(2010)} millions en 2010 à ${labour(2022)} millions en 2022. Cette mesure, qui réunit personnes en emploi et au chômage, ne suffit pas à renseigner les conditions de travail ni la portabilité des droits sociaux. Les questions auxquelles les données ne répondent pas importent autant pour orienter la prochaine collecte.`,
-            'La vocation du Hub s’inscrit dans cette dynamique : réunir des savoirs dispersés, rendre leurs sources accessibles, expliciter les calculs, confronter les affirmations aux données et rapprocher les cadres juridiques de leurs conditions d’application. Il entend contribuer à une connaissance des mobilités qui prenne au sérieux l’agentivité africaine sans idéaliser les institutions ni éluder les asymétries internationales, les fragilités administratives et les atteintes aux droits. La connaissance doit pouvoir être discutée, corrigée et réutilisée par celles et ceux qui en ont besoin.'
+            'Pour un ministère du travail, le nombre de travailleurs migrants doit pouvoir être rapproché des conditions de séjour et des droits sociaux ; pour une collectivité, le nombre de déplacés doit éclairer les besoins en services et en protection. Face aux changements environnementaux, il importe également de distinguer les départs contraints, les circulations d’adaptation et les situations d’immobilité. African Mobility Hub entend réunir et rendre discutables les connaissances nécessaires à ces choix, tout en prenant au sérieux la capacité d’action africaine, les asymétries internationales, les fragilités administratives et les atteintes aux droits.'
           ]
         }
       ]
     },
     en:{
       label:'Framing note',
-      title:'Understanding African mobilities to inform their governance',
-      lead:'How mobilities are named, measured and represented shapes the way they become matters of public decision-making.',
+      title:'Counting from Africa',
+      lead:'Understanding mobilities to inform public decisions. How we name, measure and represent them already shapes how they are governed.',
       home:[
         'African Mobility Hub is an independent research and open-data initiative that approaches human mobility from African realities. Movement for work, trade, study, family and protection has long shaped societies and territories across the continent. Their historical, social, political and environmental diversity calls for knowledge and responses grounded in context.',
         `In ${year}, ${within} million of the ${total} million international migrants originating in the 54 countries studied lived in another of those countries (${pct}%). This geography invites us to place migration debates in a wider context than relations with Europe alone. Vulnerability and violence at borders remain essential concerns. Equally important is recognising the ability of African societies and institutions to produce their own knowledge, categories and policy instruments, as well as the constraints on their reach.`,
@@ -127,8 +128,8 @@ export function openingNote(language='fr') {
         {
           id:'geography',title:'Recovering the geography of mobility',
           paragraphs:[
-            `Geography offers a first point of reference. In ${year}, ${within} million of the ${total} million international migrants from the 54 countries studied lived in another of those countries: ${pct}%. In 2015, the figures were ${before} million (${priorPct}%). These resident stocks, drawn from the UN origin–destination matrix, exclude much internal mobility and repeated border crossings. A significant part of cross-border life lies outside this count.`,
-            'This perspective allows alarmist narratives to be tested against observable quantities while keeping human experience at the centre of analysis. The danger of a journey, the volume of arrivals, the resident population and protection needs are distinct questions requiring different public responses.'
+            `Geography offers a first point of reference. In ${year}, ${within} million of the ${total} million international migrants from the 54 countries studied lived in another of those countries: ${pct}%. In 2015, the figures were ${before} million (${priorPct}%). These resident stocks, drawn from the UN origin–destination matrix, do not measure movement within countries or repeated border crossings. A significant part of cross-border life lies outside this count.`,
+            'This geography allows representations of migration to be tested against observable quantities. The term “invasion”, for instance, specifies neither a population, a period nor a unit of measurement. Risks along a journey, arrivals, established residents and protection needs are distinct public policy questions, in which migration between African countries is a central dimension.'
           ]
         },
         {
@@ -149,9 +150,9 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'The production of knowledge',
           paragraphs:[
-            'The ability to govern also depends on the ability to know. African statistical offices already produce censuses, surveys and analysis: Morocco’s 2024 census documents internal mobility; Ghana published a migration report based on its 2021 census. Funding, coverage and comparability constraints are real. They exist, however, within a worldwide practice of estimation: the UN’s 2024 migrant stock edition fully reassessed 60 of 233 countries and areas; estimates for the remainder extrapolate the 2020 edition.',
+            'For Africa to count, knowledge must also be produced from Africa. African statistical offices already produce censuses, surveys and analysis: Morocco’s 2024 census documents internal mobility; Ghana published a migration report based on its 2021 census. Funding, coverage and comparability constraints are real. They exist, however, within a worldwide practice of estimation: the UN’s 2024 migrant stock edition fully reassessed 60 of 233 countries and areas; estimates for the remainder extrapolate the 2020 edition.',
             `The African Migration Observatory, national statistical offices and regional communities help consolidate this knowledge. The Joint Labour Migration Programme estimates that Africa’s international migrant labour force grew from ${labour(2010)} million in 2010 to ${labour(2022)} million in 2022. That measure includes employed and unemployed people; it does not establish working conditions or portability of social rights. The questions that data cannot answer matter just as much in guiding the next round of collection.`,
-            'The Hub’s purpose is to contribute to this endeavour: bring dispersed knowledge together, make sources accessible, explain calculations, test claims against evidence and relate legal frameworks to their conditions of application. It seeks to support an understanding of mobilities that takes African agency seriously without idealising institutions or overlooking international asymmetries, administrative fragilities and rights violations. Knowledge should be open to scrutiny, correction and reuse by those who need it.'
+            'For a labour ministry, the number of migrant workers must be related to residence conditions and social rights; for a local authority, displacement figures should inform service and protection needs. In the context of environmental change, it also matters to distinguish forced departures, mobility as adaptation and situations of immobility. African Mobility Hub seeks to assemble knowledge relevant to these decisions and open it to scrutiny, taking seriously African agency as well as international asymmetries, administrative fragilities and rights violations.'
           ]
         }
       ]
@@ -159,8 +160,17 @@ export function openingNote(language='fr') {
   };
   const sources={
     geography:refs('stock'),rights:refs('refugees','kampala','status'),
-    integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory')
+    integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census')
   };
   const note=texts[lang];
-  return {...note,orientationRefs:refs('stockMethod','hcp','ghana','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]}))};
+  // One citation map for both languages, ordered by first use in the text.
+  const paragraphRefs={
+    geography:[['stock'],[]],
+    rights:[['refugees','kampala','mpfa'],['status']],
+    integration:[['agenda','protocol','movement'],['survey'],[]],
+    knowledge:[['hcp','ghana','stockMethod'],['observatory','jlmp'],[]]
+  };
+  const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
+  const referenceList=refs(...new Set([...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));
+  return {...note,orientationRefs:refs('stockMethod','hcp','ghana','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]})),paragraphRefs,figureRefs,referenceList};
 }

@@ -62,7 +62,7 @@ import { visa2026, visaSource } from './data/visa2026.js';
 import {scopeCountries,regionSummary,countryMatches,regionLabels} from './data/atlasScope.js';
 import { glossaryData } from './data/glossary';
 import { libraryData } from './data/library';
-import { methodConventions } from './data/methodConventions';
+import { methodConventions, methodNarrative } from './data/methodConventions';
 import { SOURCE_MONDE, REGIONS_DESA, MONDE_2024, RESTE_DANS_SA_REGION,
          CORRIDORS_INTERREGIONAUX, SEUIL_AUTRES_CORRIDORS, COUVERTURE_STATISTIQUE,
          INTRA_AFRICAIN_UA } from './data/mondeData';
@@ -9651,9 +9651,7 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
     {children}
 
     <div className="framing-copy method-narrative">
-      <p>{tr({fr:"La démarche du Hub procède par rapprochements documentés. Chaque observation est rattachée à un producteur, à une série, à une population de référence, à une unité et à un millésime. Les recensements décrivent des populations résidentes ; les registres administratifs renseignent des actes ou des passages ; les enquêtes documentent des expériences et des intentions. Lorsque des données sont estimées, elles gardent le statut et la définition que leur donne la source. La comparaison repose sur cette distinction.",en:"The Hub works through documented comparisons. Each observation is tied to a producer, series, reference population, unit and vintage. Censuses describe resident populations; administrative registers capture acts or crossings; surveys document experiences and intentions. Estimates retain the status and definition assigned by their source. Comparison depends on these distinctions."},lang)}</p>
-      <p>{tr({fr:"Les séries sont rapprochées à l’échelle des 54 pays documentés et des cinq régions, en conservant leurs années propres. Les valeurs absentes restent absentes ; deux publications issues d’une même observation ne constituent pas deux preuves indépendantes. Les calculs du Hub (parts, ratios et agrégations) indiquent leur dénominateur. Les affirmations de la rubrique Vérification sont formulées à des fins d’analyse, confrontées aux données disponibles et assorties des limites de la démonstration. Une corrélation entre pays ne permet pas de conclure à une causalité, ni à une relation identique à l’échelle individuelle.",en:"Series are aligned to the 54 countries covered and five regions while retaining their own reference years. Missing values remain missing; two publications derived from the same observation are not independent evidence. Hub calculations (shares, ratios and aggregates) identify their denominator. Evidence Check claims are formulated for analysis, tested against available data and accompanied by the limits of the evidence. A cross-country correlation establishes neither causation nor an identical individual-level relationship."},lang)}</p>
-      <p>{tr({fr:"Le travail juridique distingue les textes, la signature, les dépôts, l’entrée en vigueur et les règles nationales documentées. La matrice n’établit pas l’effectivité d’un droit ni les formalités d’une démarche individuelle. Les données décrivent une situation datée : la comparabilité impose de préserver l’année de référence, même lorsqu’elle diffère entre pays. Pour chaque série, les sources, les réserves et les calculs doivent pouvoir être retrouvés. Les exports CSV reprennent les données des tableaux ; les PDF en indiquent le périmètre et les références. Les conditions de réutilisation demeurent celles des producteurs.",en:"Legal analysis distinguishes instruments, signatures, deposits, entry into force and documented national rules. The matrix establishes neither effective access to a right nor the requirements of an individual application. Data describe dated situations: comparison requires retaining the reference year even when it differs by country. Each series should be traceable to its sources, caveats and calculations. CSV exports contain the table data; PDFs identify their scope and references. Producers’ reuse conditions continue to apply."},lang)}</p>
+      {methodNarrative.map((paragraph,i)=><p key={i}>{tr(paragraph,lang)}</p>)}
     </div>
     <section className="framing-conventions">
       <h3>{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</h3>
@@ -9863,7 +9861,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
       <ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}} sectionId='note-exports'/>}/>
       <section ref={methodRef} id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
-          <span className="essay-kicker">{L('Le comment','How it works')}</span>
+          <span className="essay-kicker">{L('Méthode et sources','Methods and sources')}</span>
           <h2>{L('De la connaissance à la preuve','From knowledge to evidence')}</h2>
           <p className="project-lead">{L('La méthode prolonge le cadre intellectuel du projet. Elle rend les comparaisons discutables, les chiffres vérifiables et leurs limites explicites.','The method extends the project’s intellectual framing, making comparisons open to scrutiny, figures verifiable and their limits explicit.')}</p>
         </header>
@@ -10197,7 +10195,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const hash=location.hash;
   const keepHash=(tab==='home'&&(/^#(?:note|parcours|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
     (tab==='sources'&&hash==='#data')||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps')||
-    (tab==='about'&&['note-de-projet','project-note'].includes(detail)&&/^#(?:note|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|methode|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);

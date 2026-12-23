@@ -63,6 +63,19 @@ assert.equal(reportURL(new URL('https://example.test/ar/atlas/maroc?couche=ouvre
 for(const lang of ACTIVES){
   const doc=buildReport({id:'home'},lang);
   const expected=openingNote(lang);
+  const ids=expected.referenceList.map(r=>r.id);
+  assert.equal(new Set(ids).size,ids.length,'unique reference list');
+  const used=new Set();
+  for(const chapter of expected.chapters){
+    const citations=expected.paragraphRefs[chapter.id];
+    assert.equal(citations.length,chapter.paragraphs.length);
+    for(const id of [...citations.flat(),...expected.figureRefs[chapter.id]]){
+      assert.ok(ids.includes(id),'reference '+id+' resolves');
+      used.add(id);
+    }
+  }
+  assert.deepEqual([...used].sort(),[...ids].sort(),'no orphan references');
+
   // The synthesis is intentionally continuous and shares the introduction
   // and original stock evidence with the web essay.
   const prose=doc.blocks.flatMap(b=>b.cards||[]).find(c=>c.paragraphs?.includes(expected.home[0]));

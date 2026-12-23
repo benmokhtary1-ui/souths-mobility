@@ -11,7 +11,7 @@ import { visa2026, visaSource } from '../data/visa2026.js';
 import { countryRecAffiliations } from '../data/recMembers.js';
 import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
-import { methodConventions } from '../data/methodConventions.js';
+import { methodConventions, methodNarrative } from '../data/methodConventions.js';
 import {openingNote} from '../data/openingNote.js';
 import {BILATERAL_META} from '../data/bilateralCorridors.js';
 import {corridorCases} from '../data/corridorCases.js';
@@ -91,7 +91,7 @@ export function buildReport(input,language) {
     ];
     cards(l('Le projet et sa démarche','The project and its approach'),[{title:l('Note de cadrage','Framing note'),paragraphs:summary}]);
     // All citations from the essay remain accessible in the synthesis.
-    for(const ref of [...note.orientationRefs,...note.chapters.flatMap(c=>c.refs)]){
+    for(const ref of note.referenceList){
       if(!doc.sources.some(r=>r[0]===ref.label && r[1]===ref.url))doc.sources.push([ref.label,ref.url]);
     }
     doc.sources.push([l('Lire la note intégrale sur le Hub','Read the full note on the Hub'),doc.url]);
@@ -293,6 +293,7 @@ export function buildReport(input,language) {
       {title:l('Vérifier et citer','Verify and cite'),body:l('Pour réutiliser les données, mentionner le producteur, la série et l’année observée. Préciser le calcul de la plateforme lorsque le chiffre est dérivé.','When reusing data, cite the producer, series and observation year. Identify calculations made by the platform for derived figures.')},
       {title:l('Origine du projet','Research background'),body:l('Ce projet s’inscrit dans le prolongement des recherches doctorales de Yassine Ben Mokhtar à l’Université internationale de Rabat sur la gouvernance migratoire africaine.','The project builds on Yassine Ben Mokhtar’s doctoral research at the International University of Rabat on African migration governance.')}
     ]);
+    if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('De la source à la comparaison','From source to comparison'),paragraphs:[t(methodNarrative[0]),l('Les dénominateurs et millésimes sont conservés. Une valeur manquante reste manquante ; une corrélation n’établit pas une causalité. Les textes, signatures, dépôts et règles nationales sont distingués de l’exercice effectif des droits. Les sources et calculs restent traçables.','Denominators and reference years are retained. Missing values remain missing; correlation does not establish causation. Instruments, signatures, deposits and national rules are distinguished from effective access to rights. Sources and calculations remain traceable.')]}]);
     cards(l('Conventions de lecture','Reading guide'),(about?methodConventions.slice(0,2):methodConventions).map(m=>({title:t(m.label),body:t(m.detail),note:t(m.value)})));
     cite('stock','visa','idp','hcr','au');
   } else if(id==='country'){
