@@ -117,3 +117,11 @@
     grid-template-rows:auto auto auto!important;justify-items:center;
   }
 }
+@media screen {
+  #contenu .identity-work-link {display:inline-flex;align-items:center;gap:.2rem;color:var(--accent-deep);text-decoration:underline;text-underline-offset:.15em;font-size:var(--compact-size);font-weight:650}
+  #contenu .identity-access-note {color:var(--ink-mute);font-size:var(--compact-size);line-height:1.35}
+}
+@media screen {
+  #contenu .identity-media-excerpt {margin:.25rem 0 0}
+  #contenu .identity-media-row .identity-access-note {display:block;margin-top:.2rem}
+}
