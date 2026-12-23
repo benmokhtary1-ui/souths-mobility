@@ -1,103 +1,109 @@
-import React, {useId} from 'react';
-import {ArrowRight} from 'lucide-react';
+import React from 'react';
+import {ArrowRight, ArrowDown} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
-import {africaCountryPaths} from './africaMapPaths.js';
 import {openingNote} from './data/openingNote.js';
+import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
+import {scopeCountries} from './data/atlasScope.js';
+import {voices} from './data/africanEvidence.js';
+import {censusQuestionDepth, base2010} from './data/measurement.js';
 import Sources from './Sources.jsx';
 import './opening.css';
 
-// A decorative interpretation of the Hub emblem. No national borders,
-// origin/destination pairs or implied volumes. The Atlas carries the data.
-const coast = Object.values(africaCountryPaths).join(' ');
-export function OpeningArt() {
-  const id='current'+useId().replace(/[^a-z0-9]/gi,'');
-  const paint=name=>'url(#'+id+name+')';
-  const threads=Array.from({length:31},(_,i)=>
-    'M-550 '+(180+i*10)+' C-60 '+(445-i*6)+' 30 '+(65+i*8)+' 236 '+(188+i*2)+
-    ' S490 '+(413-i*13)+' 820 '+(52+i*8)).join(' ');
-  return <svg className="opening-art" aria-hidden="true" focusable="false" viewBox="0 0 500 382" fill="none">
-    <defs>
-      <linearGradient id={id+'land'} x1="0" y1="0" x2="0.85" y2="1">
-        <stop stopColor="#e1ffdc"/><stop offset=".39" stopColor="#8cebb9"/>
-        <stop offset=".7" stopColor="#43bf8c"/><stop offset="1" stopColor="#14654e"/>
-      </linearGradient>
-      <linearGradient id={id+'fibre'}>
-        <stop stopColor="#affcd1" stopOpacity="0"/><stop offset=".31" stopColor="#affcd1" stopOpacity="0"/>
-        <stop offset=".5" stopColor="#91ebba"/><stop offset=".78" stopColor="#ceffce"/><stop offset="1" stopColor="#ceffce" stopOpacity="0"/>
-      </linearGradient>
-      <radialGradient id={id+'sun'}>
-        <stop stopColor="#ffdfa1" stopOpacity=".7"/><stop offset="1" stopColor="#ffc96e" stopOpacity="0"/>
-      </radialGradient>
-      <pattern id={id+'grain'} width="4" height="4" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r=".83" fill="#0a3d34"/>
-      </pattern>
-      <clipPath id={id+'cut'}><path transform="translate(130 41) scale(.225)" d={coast}/></clipPath>
-    </defs>
-    <g stroke={paint('fibre')} strokeWidth=".65" opacity=".34">
-      <path d={threads}/>
-    </g>
-    <g transform="translate(250 191)">
-      <circle r="187" stroke="#affcd1" strokeOpacity=".2" strokeDasharray="1 5.12" strokeWidth="3"/>
-      <circle r="160" stroke="#affcd1" strokeOpacity=".17"/>
-      <path d="M149 86 A172 172 0 1 1 149 -86" stroke={paint('land')} strokeWidth="1.6"/>
-      <path d="M160 71l-2 22-9-8-12-2Z M160 -71l-2-22-9 8-12 2Z" fill="#a6f2cd"/>
-      <circle className="opening-glow" cx="172" r="36" fill={paint('sun')}/>
-      <circle cx="172" r="8" fill="#ffe0a0"/>
-      <circle cx="172" r="15" stroke="#ffe0a0" strokeOpacity=".65"/>
-    </g>
-    <g clipPath={paint('cut')}>
-      <rect x="130" y="40" width="231" height="314" fill={paint('land')}/>
-      <rect x="130" y="40" width="231" height="314" fill={paint('grain')} opacity=".36"/>
-      <path d={threads} stroke="#e6ffda" strokeWidth=".95" opacity=".7"/>
-    </g>
-    <path className="opening-trail" d="M-95 290 C125 220 65 125 236 212 S550 101 682 84" stroke={paint('fibre')} strokeWidth="2.5" pathLength="100" strokeDasharray="1 99" strokeLinecap="round"/>
-  </svg>;
+const format=(value,lang,maximumFractionDigits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits}).format(value);
+const percent=(value,lang)=>format(value,lang)+(lang==='fr'?' %':'%');
+const million=(value,lang)=>format(value/1e6,lang)+(lang==='fr'?' M':'m');
+const countryScope=scopeCountries('all');
+const deposits=key=>countryScope.filter(c=>c.au_treaties[key]).length;
+
+// The hero is a measured stock distribution, not a map of inferred flows.
+export function OpeningArt({lang='fr'}) {
+  const L=faireL(lang);
+  return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
+    <figcaption><span className="opening-data-label">{L('UNE AFRIQUE EN MOUVEMENT','AFRICA IN MOTION')}</span><span>{intra.annee} · UN DESA</span></figcaption>
+    <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
+    <p>{L('des migrants internationaux originaires des 54 pays étudiés vivent dans un autre de ces pays.','of international migrants from the 54 countries studied live in another of those countries.')}</p>
+    <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
+    <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans le périmètre africain','within the African scope')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors de ce périmètre','outside this scope')}</span></div></div>
+    <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · matrice origine–résidence · stock, non flux','AMH calculation · origin–residence matrix · stock, not flows')} ↗</a>
+  </figure>;
+}
+
+function EvidenceFigure({id,lang}) {
+  const L=faireL(lang);
+  if(id==='geography') return <figure className="chapter-figure">
+    <figcaption>{L('Une majorité intra-africaine','A majority within Africa')} <span>2015–2024</span></figcaption>
+    <div className="proof-rows">{intra.serie.map(r=><div className="proof-row" key={r.annee}>
+      <div className="proof-row-label"><b>{r.annee}</b><strong>{percent(r.part,lang)}</strong></div>
+      <div className="proof-track proof-track--split" aria-hidden="true"><i style={{width:r.part+'%'}}/><i style={{width:(100-r.part)+'%'}}/></div>
+      <small>{million(r.intra,lang)} / {million(r.partants,lang)}</small>
+    </div>)}</div>
+    <div className="proof-key"><span>{L('Dans les 54 pays étudiés','Within the 54-country scope')}</span><span>{L('Hors de ce périmètre','Outside this scope')}</span></div>
+    <p className="proof-limit">{L('Stocks de personnes à trois dates. Les passages répétés et les mobilités de courte durée ne sont pas mesurés.','Stocks of people at three dates. Repeated crossings and short-term mobility are not measured.')}</p>
+  </figure>;
+  if(id==='rights') return <figure className="chapter-figure">
+    <figcaption>{L('Un patrimoine normatif africain','An African normative legacy')} <span>1969–2009</span></figcaption>
+    <div className="proof-timeline"><div><b>1969</b><span>{L('Convention de l’OUA sur les réfugiés','OAU Refugee Convention')}</span><small>{L('Protection transfrontalière élargie','Broader cross-border protection')}</small></div><div><b>2009</b><span>{L('Convention de Kampala','Kampala Convention')}</span><small>{L('Protection des déplacés internes','Protection of internally displaced persons')}</small></div></div>
+    <div className="proof-row"><div className="proof-row-label"><span>{L('Dépôts recensés pour Kampala','Recorded Kampala deposits')}</span><strong>{deposits('kampala')}/{countryScope.length}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:deposits('kampala')/countryScope.length*100+'%'}}/></div><small>{L('Liste UA du 8 juillet 2024','AU list dated 8 July 2024')}</small></div>
+    <p className="proof-limit">{L('Le dépôt documente un engagement juridique, pas l’accès effectif à la protection.','A deposit documents a legal commitment, not effective access to protection.')}</p>
+  </figure>;
+  if(id==='integration') return <figure className="chapter-figure">
+    <figcaption>{L('L’ambition et l’expérience','Ambition and experience')} <span>2024–2025</span></figcaption>
+    <div className="proof-rows">
+      {[[L('Soutiennent la libre circulation régionale','Support regional free movement'),56],[L('Jugent difficile le passage pour travailler ou commercer','Find crossing for work or trade difficult'),63]].map(([label,value])=><div className="proof-row" key={label}><div className="proof-row-label"><span>{label}</span><strong>{percent(value,lang)}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:value+'%'}}/></div></div>)}
+      <small>Afrobarometer · {Object.keys(voices).length} {L('pays','countries')}</small>
+    </div>
+    <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts','Free Movement Protocol · deposits')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
+    <p className="proof-limit">{L('Deux questions d’enquête distinctes ; aucune inférence individuelle. Les accords régionaux peuvent déjà conférer des droits.','Two distinct survey questions; no individual-level inference. Regional agreements may already confer rights.')}</p>
+  </figure>;
+  const rows=censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key));
+  return <figure className="chapter-figure">
+    <figcaption>{L('Ce que les recensements demandent','What censuses ask')} <span>{base2010} {L('dossiers · cycle 2010','records · 2010 round')}</span></figcaption>
+    <div className="proof-rows">{rows.map(r=><div className="proof-row" key={r.key}><div className="proof-row-label"><span>{r.label[lang]||r.label.fr}</span><strong>{r.states}/{base2010}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:r.pctRound+'%'}}/></div></div>)}</div>
+    <small>{L('Compilation Y. Ben Mokhtar (2024) d’après l’UNSD · calcul AMH','Y. Ben Mokhtar compilation (2024) from UNSD · AMH calculation')}</small>
+    <p className="proof-limit">{L('Une question présente ne prouve ni l’exhaustivité des réponses ni la qualité du codage.','The presence of a question establishes neither response completeness nor coding quality.')}</p>
+  </figure>;
 }
 
 export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const L=faireL(lang);
   const note=openingNote(lang);
-  const links={
-    geography:[
-      [L('Explorer les corridors','Explore migration corridors'),()=>go('mobilites')],
-      [L('Consulter les recensements','Explore censuses'),()=>go('sources')]
-    ],
-    rights:[
-      [L('Consulter les textes africains','Read the African instruments'),()=>go('governance')]
-    ],
-    integration:[
-      [L('Le soutien à la libre circulation','Support for free movement'),()=>atlas('opinion')],
-      [L('Les difficultés de passage','Difficulties crossing borders'),()=>atlas('frontieres')]
-    ],
-    knowledge:[
-      [L('Méthode et grille de collecte','Methods and data collection template'),method],
-      [L('Vérifier une affirmation','Check a claim'),()=>go('evidence')]
-    ]
+  const sectionNames={geography:L('Géographie','Geography'),rights:L('Normes','Norms'),integration:L('Pratiques','Practice'),knowledge:L('Connaissances','Knowledge')};
+  const leads={
+    geography:L('Les circulations africaines dessinent des espaces sociaux et économiques que les frontières politiques ne suffisent pas à décrire. Elles invitent à penser l’intégration à partir de ces réalités.','African mobility shapes social and economic spaces that national boundaries cannot fully describe. It invites us to understand integration through these realities.'),
+    rights:L('Les institutions africaines ont élaboré des instruments de protection qui répondent à des réalités propres au continent. Leur portée dépend aussi du droit national et de l’accès aux droits.','African institutions have developed protection instruments addressing the continent’s own realities. Their reach also depends on national law and access to rights.'),
+    integration:L('L’intégration avance par des engagements communs dont les États négocient, traduisent ou parfois suspendent la portée. Elle demeure inégale et se manifeste jusque dans les décisions administratives.','Integration advances through shared commitments whose reach states negotiate, translate or sometimes suspend. It remains uneven, taking shape in everyday administrative decisions.'),
+    knowledge:L('Les données participent à la définition des priorités migratoires. La capacité de l’Afrique à produire ses propres catégories compte, autant que les conditions de leur collecte, de leur financement et de leur usage.','Data help shape migration priorities. Africa’s capacity to develop its own categories matters, as do the conditions under which data are collected, funded and used.')
   };
-  const jump=([label,action])=><button key={label} type="button" className="essay-jump" onClick={action}>
-    {label}<ArrowRight size={16} aria-hidden="true"/>
-  </button>;
+  const links={
+    geography:[[L('Explorer les corridors','Explore migration corridors'),()=>go('mobilites')],[L('Consulter les recensements','Explore censuses'),()=>go('sources')]],
+    rights:[[L('Consulter les textes africains','Read the African instruments'),()=>go('governance')]],
+    integration:[[L('Le soutien à la libre circulation','Support for free movement'),()=>atlas('opinion')],[L('Les difficultés de passage','Difficulties crossing borders'),()=>atlas('frontieres')]],
+    knowledge:[[L('Sources et recensements','Sources and censuses'),()=>go('sources')],[L('Vérifier une affirmation','Check a claim'),()=>go('evidence')]]
+  };
+  const jump=([label,action])=><button key={label} type="button" className="essay-jump" onClick={action}>{label}<ArrowRight size={16} aria-hidden="true"/></button>;
   return <article id="note" className="home-essay" aria-labelledby="opening-title" tabIndex={-1}>
+    <nav className="opening-index" aria-label={L('Quatre actes de la note','Four chapters of the opening note')}>
+      {note.chapters.map(({id},i)=><a key={id} href={'#story-'+id}><span>0{i+1}</span><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></a>)}
+    </nav>
     <div className="essay-start">
-      <div>
-        <span className="essay-kicker">{note.label}</span>
-        <h2 id="opening-title">{note.title}</h2>
-        {exportsBar}
-      </div>
-      <p>{note.lead}</p>
+      <div><span className="essay-kicker">{note.label}</span><h2 id="opening-title">{note.title}</h2>{exportsBar}</div><p>{note.lead}</p>
     </div>
-    {note.chapters.map(({id,title,paragraphs,refs})=>
-      <section key={id} className="essay-chapter">
-        <div className="essay-margin">
-          <h2>{title}</h2>
-          <div className="essay-actions print:hidden">
-            {links[id].map(jump)}
-          </div>
-        </div>
-        <div className="essay-text">
-          {paragraphs.map(p=><p key={p}>{p}</p>)}
-          <Sources lang={lang} items={refs}/>
-        </div>
-      </section>)}
+    {note.chapters.map(({id,title,paragraphs,refs},i)=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" aria-labelledby={'story-title-'+id}>
+      <div className="narrative-copy">
+        <span className="chapter-no">0{i+1} / 04 <i/> {sectionNames[id]}</span>
+        <h2 id={'story-title-'+id}>{title}</h2>
+        <p className="chapter-lead">{leads[id]}</p>
+        {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
+        <div className="essay-actions print:hidden">{links[id].map(jump)}</div>
+      </div>
+      <EvidenceFigure id={id} lang={lang}/>
+      <div className="narrative-detail"><Sources lang={lang} items={refs}/><details className="chapter-reading"><summary>{L('Lire l’analyse complète','Read the full analysis')}</summary><div>{paragraphs.map(p=><p key={p}>{p}</p>)}</div></details></div>
+    </section>)}
+    <section className="opening-next" aria-label={L('Poursuivre','Explore further')}>
+      <div><h2>{L('À vous d’explorer.','Explore for yourself.')}</h2><p>{L('Quatre preuves ouvrent le débat. Les données, les textes et leurs méthodes permettent d’aller plus loin.','Four pieces of evidence open the debate. The data, texts and methods allow you to go further.')}</p></div>
+      <div className="opening-next-grid">
+        {[[L('Comprendre','Understand'),L('Lire les mobilités et les engagements.','Read about mobility and commitments.'),()=>go('mobilites')],[L('Explorer','Explore'),L('Comparer pays, régions et indicateurs.','Compare countries, regions and indicators.'),()=>atlas('accueil')],[L('Citer','Cite'),L('Retrouver les sources et les calculs.','Find sources and calculations.'),method]].map(([label,desc,action])=><button type="button" key={label} onClick={action}><strong>{label}<ArrowRight size={18} aria-hidden="true"/></strong><span>{desc}</span></button>)}
+      </div>
+    </section>
   </article>;
 }
