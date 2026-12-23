@@ -460,3 +460,20 @@
   .metric-view[data-inactive=true] {display:block!important}
   .chart-select,.evidence-deck,.evidence-dossier-toolbar {display:none!important}
 }
+
+/* Prioritise the first answer, not the interface that precedes it. */
+@media screen {
+  html body main#contenu[data-section=evidence] .page-bandeau:not(.hub-front) {
+    padding:clamp(.85rem,1.4vw,1.15rem) clamp(1rem,2.5vw,1.8rem)!important;
+  }
+  html body main#contenu[data-section=evidence] .page-bandeau h1 {font-size:calc(clamp(1.55rem,2.1vw,1.95rem)*var(--corps,1))!important;margin-block:.3rem!important}
+  html body main#contenu[data-section=evidence] .page-bandeau .relative>p {max-width:100%!important;font-size:var(--compact-size)!important;margin-top:.25rem!important}
+  html body #contenu[data-section] #claim-query {padding-inline-start:2.2rem!important}
+  #contenu .claim-scope {font-size:var(--compact-size)!important;color:var(--ink-mute);line-height:1.4!important;margin-block:0 .55rem!important}
+  #contenu .claim-selects {padding-block:.45rem}
+  #contenu .evidence-dossier-toolbar .deck-jump {margin:0 auto 0 .6rem}
+  #contenu #evidence-deck {scroll-margin-block-start:var(--hub-chrome-offset)}
+  #contenu .section-reading-depth {width:100%;max-width:68rem;margin:clamp(1rem,2vw,1.5rem) auto 0}
+  #contenu .reading-addendum {display:grid;gap:.6rem;color:var(--ink-soft);max-width:75ch}
+  #contenu .reading-addendum p {margin:0!important;line-height:1.55}
+}

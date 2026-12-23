@@ -2,8 +2,8 @@
 // Longer interpretations stay with their evidence in the sections below.
 const intros = {
   home: [
-    ['African Mobility Hub','Penser les mobilités','depuis l’Afrique','Des données, des enquêtes et des textes en accès libre pour comprendre les migrations dans 54 pays africains et les liens du continent avec ses diasporas.'],
-    ['African Mobility Hub','An African perspective','on mobility','Explore open data, surveys and legal texts on migration across 54 African countries and the continent’s ties with its diasporas.'],
+    ['African Mobility Hub','Penser les mobilités','depuis l’Afrique','Des données, des textes et des analyses en accès libre, ancrés dans les réalités de 54 pays africains, pour éclairer le débat et la décision publique.'],
+    ['African Mobility Hub','An African perspective','on mobility','Open data, legal texts and analysis grounded in the realities of 54 African countries, to inform public debate and decision-making.'],
     ['African Mobility Hub']],
   atlas: [
     ['Atlas','Comment les mobilités','varient-elles selon les pays ?','Choisissez une question, puis un pays pour consulter sa fiche.'],

@@ -1852,7 +1852,7 @@ const CarteFeuillet = ({ objet: fiche, index, x, pas, carte, centre, actif, lang
 // d'un `id` et le composant qui sait les dessiner. Toute la mecanique —
 // mesure du pas, projection de l'elan, ressort de calage — vit ici, et ici
 // seulement.
-const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, aria, className = '' }) => {
+const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, onOpen, etiquette, aria, className = '' }) => {
   const L = faireL(lang);
   const fenetreRef = useRef(null);
   const carteRef = useRef(null);
@@ -1964,7 +1964,7 @@ const Carrousel = ({ items, carte: Carte, lang, choisie, onChoisir, etiquette, a
                 objet={o} index={i} x={x} pas={mesure.pas} carte={mesure.carte} centre={mesure.centre} total={total}
                 actif={o.id === choisie} lang={lang} reduit={reduit}
                 onCentrer={(j) => { if (j!==pos) aller(j); }}
-                onOuvrir={(j) => { aller(j); onChoisir(items[j].id); }}
+                onOuvrir={(j) => { aller(j); onChoisir(items[j].id); onOpen?.(); }}
               />
             </div>
           ))}
@@ -2387,6 +2387,7 @@ function ProjectContact({className,style,compact=false}){
 function SectionReading({view,lang,scope}){
   const note=readingFor(view,lang,scope);
   if(!note)return null;
+  if(view!=='atlas')return <div className="section-reading-depth"><EditorialDepth title={tr({fr:'À approfondir · ',en:'Explore further · '},lang)+note.title}><div className="reading-addendum"><p>{note.body}</p><p>{note.question}</p><Sources lang={lang} items={note.refs}/></div></EditorialDepth></div>;
   return <section className="section-reading" aria-labelledby="reading-title">
     <h2 id="reading-title">{note.title}</h2>
     <div>
@@ -5574,7 +5575,7 @@ const DataSwitch = ({lang,mode,go}) => (
   <nav className="bascule-groupe section-switch flex flex-wrap gap-2 print:hidden" aria-label={tr({fr:'Données',en:'Data'},lang)}>
     {Object.entries({
       evidence:{fr:'Vérifier une affirmation',en:'Check a claim'},
-      sources:{fr:'Sources et méthodes',en:'Sources and methods'},
+      sources:{fr:'Sources et couverture',en:'Sources and coverage'},
       data:{fr:'Comparateur',en:'Compare indicators'}
     }).map(([k,label],i)=><button type="button" key={k} className="couche-btn" data-actif={mode===k?'true':'false'}
       aria-pressed={mode===k} onClick={()=>go(k)}><span className="story-step" aria-hidden="true">0{i+1}</span>{tr(label,lang)}</button>)}
@@ -5644,6 +5645,8 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
     "🔴": L('Non étayé / contredit', 'Not substantiated / contradicted')
   }[level] || level);
 
+  const revealDossier=()=>requestAnimationFrame(()=>{const el=document.getElementById('evidence-dossier');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});});
+  const revealDeck=()=>{const el=document.getElementById('evidence-deck');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});};
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
@@ -5668,11 +5671,8 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
           s annonce toute seule ; il a disparu, et la barre a
           rejoint ce qu elle filtre. */}
       <div className="claim-workspace">
-        <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">{L("Les affirmations, une par une", "The claims, one by one")}</h2>
-        <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-4" lang={lang}>{L(
-            "L’auteur a formulé les affirmations pour les confronter aux sources. Leur présence ici ne mesure pas leur popularité. Le verdict décrit le rapport entre l’affirmation et les données examinées.",
-            "The author formulated these claims to test them against sources. Their inclusion says nothing about how widely they are held. The verdict describes how the claim relates to the evidence examined."
-          )}</Prose>
+        <h2 className="sr-only">{L('Les affirmations, une par une','The claims, one by one')}</h2>
+        <p className="claim-scope">{L('Sélection éditoriale, non mesure de la fréquence des affirmations. Les verdicts portent sur les données examinées.','Editorial selection, not a measure of how widely claims are held. Verdicts refer to the evidence examined.')}</p>
       <div className="claim-filters bg-white border border-slate-200 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center gap-3 px-3 py-2.5 border-b border-slate-100">
           <div className="relative flex-1">
@@ -5735,6 +5735,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
           {selected ? <>
             <div className="evidence-dossier-toolbar">
               <span aria-live="polite">{L('Dossier','Claim')} {results.findIndex(r=>r.id===selected.id)+1} / {results.length}</span>
+              {results.length>1&&<button type="button" className="story-jump deck-jump" onClick={revealDeck}>{L('Feuilleter les dossiers','Browse claims')} <ArrowRight size={16} aria-hidden="true"/></button>}
               {results.length>1 && <div className="evidence-dossier-arrows">
                 <button type="button" className="couche-btn" aria-label={L('Affirmation précédente','Previous claim')} onClick={()=>setSelectedId(results[(results.findIndex(r=>r.id===selected.id)-1+results.length)%results.length].id)}><ChevronLeft size={18} aria-hidden="true"/></button>
                 <button type="button" className="couche-btn" aria-label={L('Affirmation suivante','Next claim')} onClick={()=>setSelectedId(results[(results.findIndex(r=>r.id===selected.id)+1)%results.length].id)}><ChevronRight size={18} aria-hidden="true"/></button>
@@ -5745,11 +5746,11 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
             </div>
           </> : <div className="etat-vide"><Prose lang={lang}>{L('Sélectionnez une affirmation pour lire son analyse.','Select a claim to read its analysis.')}</Prose></div>}
         </div>
-        {results.length>1 && <div className="evidence-deck print:hidden">
+        {results.length>1 && <div className="evidence-deck print:hidden" id="evidence-deck" tabIndex={-1}>
           <h2>{L('Explorer les autres affirmations','Explore other claims')}</h2>
-          <Carrousel items={results} carte={CarteFeuillet} lang={lang} choisie={selectedId} onChoisir={setSelectedId}
+          <Carrousel items={results} carte={CarteFeuillet} lang={lang} choisie={selectedId} onChoisir={setSelectedId} onOpen={revealDossier}
             etiquette={L('Feuilleter les dossiers','Browse claims')} aria={L(results.length+' affirmations',results.length+' claims')}/>
-          <button type="button" className="story-jump" onClick={()=>{const el=document.getElementById('evidence-dossier');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});}}>
+          <button type="button" className="story-jump" onClick={revealDossier}>
             {L('Lire le dossier sélectionné','Read the selected claim')} <ArrowRight size={16} aria-hidden="true"/>
           </button>
         </div>}
@@ -8668,7 +8669,7 @@ const LibraryCard = ({ item, lang, essential = false }) => {
   );
 };
 
-const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
+const TabLibrary = ({ text, lang, exportLibraryCSV, children, entry=null }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
   // La bibliotheque n’avait qu’un axe de filtre : la famille. Elle porte pourtant
@@ -8677,7 +8678,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
   // pas en listes deroulantes qui cachent ce qu’elles proposent.
   const [filtreType, setFiltreType] = useState('tous');
   const [filtrePeriode, setFiltrePeriode] = useState('toutes');
-  const [seulementEssentielles, setSeulementEssentielles] = useState(false);
+  const [seulementEssentielles, setSeulementEssentielles] = useState(!entry);
 
   const FAMILLES_TYPE = {
     donnees:   { fr: 'Données', en: 'Data',        types: ['Base de données', 'Norme statistique', 'Enquête'] },
@@ -8763,14 +8764,14 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
             aria-label={tr({ fr: 'Rechercher dans la bibliothèque', en: 'Search the library' }, lang)}
             placeholder={tr({ fr: "Rechercher une source, un auteur, un mot-clé…", en: "Search a source, author, keyword…" }, lang)}
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {setSearchTerm(e.target.value);if(e.target.value.trim())setSeulementEssentielles(false);}}
             className="w-full bg-slate-50 border border-slate-200 text-sm rounded-lg ps-10 pe-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-shadow"
           />
         </div>
         <div className="bascule-groupe flex flex-wrap gap-2">
           <button
-            onClick={() => setActiveFilter('all')}
-            data-actif={activeFilter === 'all' ? 'true' : 'false'}
+            onClick={() => {setActiveFilter('all');setSeulementEssentielles(false);}}
+            data-actif={activeFilter === 'all' && !seulementEssentielles ? 'true' : 'false'}
             className="bascule transition-all border"
           >
             {tr({ fr: 'Tout voir', en: 'View All' }, lang)} ({totalDocs})
@@ -8778,8 +8779,8 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
           {libraryData.map((section, idx) => (
             <button
               key={idx}
-              onClick={() => setActiveFilter(String(idx))}
-              data-actif={activeFilter === String(idx) ? 'true' : 'false'}
+              onClick={() => {setActiveFilter(String(idx));setSeulementEssentielles(false);}}
+              data-actif={activeFilter === String(idx) && !seulementEssentielles ? 'true' : 'false'}
               className="bascule transition-all border"
             >
               {tr(section.section, lang)} ({section.items.length})
@@ -8804,7 +8805,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
               {tr({ fr: 'Tous', en: 'All' }, lang)}
             </button>
             {Object.entries(FAMILLES_TYPE).map(([cle, f]) => (
-              <button key={cle} type="button" onClick={() => setFiltreType(cle)} aria-pressed={filtreType === cle}
+              <button key={cle} type="button" onClick={() => {setFiltreType(cle);setSeulementEssentielles(false);}} aria-pressed={filtreType === cle}
                       className="bascule border transition-all">
                 {tr(f, lang)}
               </button>
@@ -8822,7 +8823,7 @@ const TabLibrary = ({ text, lang, exportLibraryCSV, children }) => {
               {tr({ fr: 'Toutes', en: 'All' }, lang)}
             </button>
             {Object.entries(PERIODES).map(([cle, f]) => (
-              <button key={cle} type="button" onClick={() => setFiltrePeriode(cle)} aria-pressed={filtrePeriode === cle}
+              <button key={cle} type="button" onClick={() => {setFiltrePeriode(cle);setSeulementEssentielles(false);}} aria-pressed={filtrePeriode === cle}
                       className="bascule border transition-all">
                 {tr(f, lang)}
               </button>
@@ -11293,7 +11294,7 @@ export default function App() {
               if (['about','methodology'].includes(activeResourceTab))
                 return <TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'}>{resourceSwitch}</TabAbout>;
               return activeResourceTab === 'library'
-                ? <TabLibrary key={lookup?.serial} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</TabLibrary>
+                ? <TabLibrary key={lookup?.serial} entry={lookup?.view==='library'?lookup:null} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</TabLibrary>
                 : <TabGlossary key={lookup?.serial} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</TabGlossary>;
             })()}
           </div>
