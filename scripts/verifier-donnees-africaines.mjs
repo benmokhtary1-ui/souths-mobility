@@ -76,3 +76,20 @@ for(const lang of ['fr','en']){
   }
 }
 console.log('Census denominators, Ghana tables, labour series and bilingual data exports verified.');
+
+// Exported observations remain independently interpretable after download.
+const {nationalProvenance,exportSources,treatyProvenance}=await import('../src/data/exportMetadata.js');
+const {treatyLists}=await import('../src/data/treatyLists.js');
+for(const country of all) {
+  const meta=nationalProvenance(country);
+  assert.equal(meta.migrant_stock_reference_year,2024);
+  assert.equal(meta.migrant_stock_unit,'persons');
+  for(const field of ['migrant_stock_source_url','idp_source_url','refugees_source_url','avoi_source_url','ilo_source_url','remittances_source_url'])assert.match(meta[field],/^https:\/\//);
+  for(const [key,list] of Object.entries(treatyLists)){
+    assert.equal(meta['au_'+key+'_source_url'],list.url);
+    assert.equal(meta['au_'+key+'_list_as_of'],list.asOf);
+    assert.equal(meta['au_'+key+'_deposit_date'],list.records[country.iso2]&&list.records[country.iso2]!=='signed'?list.records[country.iso2]:null);
+  }
+}
+assert.match(exportSources.census,/unstats\.un\.org/);
+console.log('Métadonnées et listes de statut des 54 pays vérifiées.');

@@ -144,8 +144,8 @@ export const glossaryData = [
       {
         term: "Personne déplacée interne (PDI)",
         en_term: "Internally Displaced Person (IDP)",
-        fr: "Selon la Convention de Kampala (2009, Art. 1) : personne ou groupe forcé de fuir son foyer (conflit, violences, catastrophes) sans avoir franchi de frontière internationale. Ne relève donc pas des statistiques de migration internationale.",
-        en: "Under the Kampala Convention (2009, Art. 1): persons or groups forced to flee their homes (conflict, violence, disasters) without crossing an internationally recognized State border. They are not counted in international migration statistics.",
+        fr: "Selon la Convention de Kampala (2009, Art. 1) : personne ou groupe forcé de fuir son foyer (conflit, violences, catastrophes) sans avoir franchi de frontière internationale. Le déplacement interne ne constitue pas en lui-même une migration internationale ; une personne déplacée peut néanmoins figurer dans le stock de migrants internationaux en raison de son parcours antérieur.",
+        en: "Under the Kampala Convention (2009, Art. 1): persons or groups forced to flee their homes (conflict, violence, disasters) without crossing an internationally recognized State border. Internal displacement is not itself international migration; a displaced person may nevertheless appear in the international migrant stock due to an earlier migration history.",
         source: { fr: "Convention de Kampala (2009), art. 1", en: "Kampala Convention (2009), Art. 1", url: "https://au.int/en/treaties/african-union-convention-protection-and-assistance-internally-displaced-persons-africa" }
       },
       {
@@ -609,22 +609,22 @@ export const glossaryData = [
       {
         term: "CER",
         en_term: "REC",
-        fr: "Communauté économique régionale. Huit CER sont reconnues par l’Union africaine comme les blocs constitutifs de l’intégration continentale. Elles sont, en matière de mobilité, l’échelon où la libre circulation s’exerce réellement : plusieurs ont ouvert leurs frontières intérieures bien avant que le protocole continental n’existe.",
-        en: "Regional Economic Community. Eight RECs are recognised by the African Union as the building blocs of continental integration. On mobility they are the level at which free movement actually operates: several opened their internal borders long before the continental protocol existed.",
+        fr: "Communauté économique régionale. Huit CER sont reconnues par l’Union africaine comme les blocs constitutifs de l’intégration continentale. Plusieurs CER ont adopté des cadres de libre circulation avant le protocole continental. Leur champ d’application et leur mise en œuvre varient selon les instruments et les États.",
+        en: "Regional Economic Community. Eight RECs are recognised by the African Union as the building blocs of continental integration. Several RECs adopted free movement frameworks before the continental protocol. Their scope and implementation vary according to the instruments and states concerned.",
         source: { fr: "Union africaine", en: "African Union", url: "https://au.int/" }
       },
       {
         term: "ZLECAf",
         en_term: "AfCFTA",
-        fr: "Zone de libre-échange continentale africaine. Accord commercial continental dont la mise en œuvre suppose une mobilité des personnes que le protocole sur la libre circulation n’a pas encore rendue effective. Marchandises et personnes forment ainsi deux chantiers volontairement dissociés.",
-        en: "African Continental Free Trade Area. A continental trade agreement whose implementation presupposes a mobility of persons that the free movement protocol has not yet made effective — making the movement of goods and of people two deliberately decoupled projects.",
-        source: { fr: "Union africaine", en: "African Union", url: "https://au.int/en/agenda2063/flagship-projects" }
+        fr: "Zone de libre-échange continentale africaine. Accord commercial visant la libéralisation progressive des échanges de biens et de services conformément aux concessions et règles convenues. Ses objectifs incluent la facilitation de la circulation des personnes, mais les conditions de séjour et de travail relèvent de cadres distincts.",
+        en: "African Continental Free Trade Area. A trade agreement aiming at progressive liberalisation of trade in goods and services under agreed concessions and rules. Its objectives include facilitating movement of persons, while residence and employment conditions are governed by separate frameworks.",
+        source: { fr: "Union africaine", en: "African Union", url: "https://au.int/en/treaties/agreement-establishing-african-continental-free-trade-area" }
       },
       {
         term: "GCR",
         en_term: "GCR",
-        fr: "Pacte mondial sur les réfugiés, affirmé par l’Assemblée générale des Nations unies en 2018. Instrument non contraignant organisé autour du partage équitable des charges et des responsabilités. Il est postérieur d’un demi-siècle à la Convention de l’OUA, qui portait déjà l’essentiel de ses principes en droit contraignant.",
-        en: "Global Compact on Refugees, affirmed by the UN General Assembly in 2018. A non-binding instrument organised around equitable sharing of burdens and responsibilities. It postdates by half a century the OAU Convention, which already carried most of its principles in binding law.",
+        fr: "Pacte mondial sur les réfugiés, affirmé par l’Assemblée générale des Nations unies en 2018. Instrument non contraignant organisé autour du partage équitable des charges et des responsabilités. La Convention de l’OUA de 1969 est un traité régional contraignant pour ses États parties, dont le champ juridique est distinct de celui du Pacte.",
+        en: "Global Compact on Refugees, affirmed by the UN General Assembly in 2018. A non-binding instrument organised around equitable sharing of burdens and responsibilities. The 1969 OAU Convention is a regional treaty binding on its parties, with a legal scope distinct from the Compact.",
         source: { fr: "Nations unies / HCR", en: "United Nations / UNHCR", url: "https://globalcompactrefugees.org/" }
       },
       {
