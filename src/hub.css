@@ -838,11 +838,3 @@
 @media screen and (min-width:1280px) {
   #contenu .collection-grid.directory { --columns:4 }
 }
-
-/* Le canevas cartographique privilégie la lisibilité des classes, sans modifier les tracés. */
-@media screen {
-  #contenu .carte-continent > svg[data-cadre] { background:#e7efeb; box-shadow:inset 0 0 0 1px #aabaaf; }
-  #contenu .carte-continent > svg .choro-pays { stroke:#557368; stroke-width:1.6; }
-  #contenu .carte-continent > svg :is(.choro-pays[data-current=true],.choro-pays:focus-visible,.choro-pays:not(.choro-hors):hover) { stroke:#a66d24; stroke-width:4; filter:drop-shadow(0 0 2px #f9e5b2); }
-  :root[data-theme="nuit"] #contenu .carte-continent > svg[data-cadre] { background:#d2ded8; }
-}

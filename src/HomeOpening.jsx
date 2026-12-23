@@ -1,5 +1,5 @@
 import React from 'react';
-import {ArrowRight, ArrowDown} from 'lucide-react';
+import {ArrowRight, ArrowDown, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
@@ -24,7 +24,7 @@ export function OpeningArt({lang='fr'}) {
     <p>{L('des migrants internationaux originaires des 54 pays étudiés vivent dans un autre de ces pays.','of international migrants from the 54 countries studied live in another of those countries.')}</p>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
     <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans le périmètre africain','within the African scope')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors de ce périmètre','outside this scope')}</span></div></div>
-    <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · matrice origine–résidence · stock, non flux','AMH calculation · origin–residence matrix · stock, not flows')} ↗</a>
+    <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · matrice origine–résidence · stock, non flux','AMH calculation · origin–residence matrix · stock, not flows')} <ExternalLink size={13} aria-hidden="true"/></a>
   </figure>;
 }
 
