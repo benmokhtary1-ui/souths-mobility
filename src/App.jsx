@@ -5797,7 +5797,7 @@ const AnchoringMatrix = ({ lang }) => {
             </div>
   
             <div className="overflow-x-auto border border-slate-200">
-              <table className="w-full text-[12px]">
+              <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
                   {L('Dépôts pour les six instruments continentaux, pays par pays. Sélectionnez un en-tête pour trier.',
                      'Deposits for the six continental instruments, country by country. Click a header to sort.')}
@@ -7980,7 +7980,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             {/* VUE : TABLEAU */}
             {matrixView === 'table' && (
-              <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden animate-in fade-in">
+              <div className="min-w-0 animate-in fade-in">
                 <div className="overflow-x-auto">
                   <table className="w-full text-start">
                     {/* La légende nomme ce que le tableau montre. Elle est aussi son
