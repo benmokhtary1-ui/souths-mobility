@@ -965,3 +965,38 @@
   @keyframes atlas-reading-enter {from{opacity:.95;transform:translateY(4px)}to{opacity:1;transform:none}}
   #contenu .bilateral-share-track i{transition:width .25s ease}
 }
+
+/* The class key must precede the drawing. Definitions and sources follow it.
+   Highlight both comparison countries without changing quantitative fills. */
+@media screen {
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent{
+    grid-template-rows:auto auto auto!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>.atlas-legend{
+    grid-area:1 / 1 / 2 / 2!important;border-block-start:0!important;border-block-end:1px solid var(--proof-rule)!important;
+    padding:.45rem .65rem!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre]{
+    grid-area:2 / 1 / 3 / 2!important;height:clamp(24rem,62vh,40rem)!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre=region]{height:clamp(22rem,56vh,35rem)!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel{grid-area:1 / 2 / 4 / 3!important}
+  #contenu[data-section=atlas] .atlas-map-note{grid-area:3 / 1 / 4 / 2;min-width:0;border-block-start:1px solid var(--proof-rule);padding:.6rem .8rem}
+  #contenu[data-section=atlas] .atlas-map-note .atlas-definition{font-size:var(--compact-size)!important;color:var(--ink-soft);margin:0!important;line-height:1.4!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .choro-pays[data-duo=first]{stroke:#0c6f53!important;stroke-width:4.5!important;stroke-dasharray:5 2;filter:drop-shadow(0 0 1px #eefff2)!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .choro-pays[data-duo=second]{stroke:#9a5b20!important;stroke-width:4.5!important;stroke-dasharray:none;filter:drop-shadow(0 0 1px #fff1d9)!important}
+  #contenu .atlas-duo .duo-nom{border-inline-start:2px dashed var(--accent-deep);padding-inline-start:.45rem;font-size:calc(1.05rem*var(--corps,1))!important}
+  #contenu .atlas-duo .duo-nom[data-duo=second]{border-inline-start:2px solid var(--journey-bronze)}
+  #contenu .atlas-duo .duo-ligne dd b{font-size:calc(1.03rem*var(--corps,1));font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+  #contenu .atlas-duo>p{text-align:start!important}
+  #contenu .atlas-panel-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .7rem;margin:.4rem 0}
+  html body #contenu .atlas-panel-actions .panneau-fiche{margin:0!important;width:auto!important;min-height:44px;padding:.4rem .85rem!important;font-size:var(--compact-size)!important;letter-spacing:normal!important;text-transform:none!important;}
+}
+@media screen and (max-width:900px){
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent{grid-template-rows:auto auto auto auto!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>.atlas-legend{grid-area:1 / 1!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre]{grid-area:2 / 1!important;height:clamp(22rem,111vw,37rem)!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre=region]{height:clamp(17rem,85vw,28rem)!important}
+  #contenu[data-section=atlas] .atlas-map-note{grid-area:3 / 1!important}
+  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel{grid-area:4 / 1!important}
+}

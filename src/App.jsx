@@ -3556,6 +3556,58 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
     <div className="carte-continent grid lg:grid-cols-[1fr_15rem] gap-4 items-start"
          ref={cadre}
          data-brossage={classeActive !== null ? 'true' : 'false'}>
+      {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
+          nomment une par une — les confondre ferait passer un statut pour
+          une grandeur. */}
+      <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label={tr(indicator.label,lang)}>
+        <span className="surtitre" style={{ color: 'var(--label)' }}>
+          {categoriel?L("Catégories de la carte","Map categories"):L("Classes de la carte","Map classes")}
+        </span>
+        {categoriel ? (
+          indicator.categories.map(c => (
+            <button key={c.key} {...brosser(String(c.key))}>
+              <span className="w-3.5 h-2.5 rounded-[1px] shrink-0" style={{ background: c.color }} />
+              <span className="text-[11px]" style={{ color: 'var(--ink-soft)' }}>{tr(c.label, lang)}</span>
+              {comptes[String(c.key)] > 0 && <em className="choro-compte">{comptes[String(c.key)]}</em>}
+            </button>
+          ))
+        ) : (
+          <>
+            <span className="atlas-bins">
+              {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
+                <button key={i} {...brosser(String(i))}
+                      title={scaleLabel(buckets,i,fmt)}
+                      aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
+                  <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
+                    <em className="choro-compte">{comptes[String(i)] || 0}</em>
+                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(buckets.length-1,i)],lang)}</bdi>}
+                </button>
+              ))}
+            </span>
+            <span className="text-[11px] font-semibold" style={{ color: 'var(--label)' }}>
+              {L('faible → élevé', 'low → high')}
+            </span>
+          </>
+        )}
+        {/* Ce que le brossage vient de répondre, dit en toutes lettres : sans cela,
+            l'utilisateur voit la carte s'éteindre sans savoir ce qu'il a demandé. */}
+        {classeActive !== null && (
+          <span className="choro-brosse-dit">
+            {L(`${comptes[classeActive] || 0} pays dans cette classe`,
+               `${comptes[classeActive] || 0} countries in this class`)}
+            {classeEpinglee !== null && (
+              <button type="button" className="choro-liberer"
+                      onClick={() => setClasseEpinglee(null)}>
+                {L('Afficher tous les pays', 'show all')}
+              </button>
+            )}
+          </span>
+        )}
+        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
+          <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
+          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
+        </span>}
+      </div>
       <svg {...camera} preserveAspectRatio="xMidYMid meet" data-quantitative={!categoriel}
            className="w-full h-auto block"
            data-cadre={region ? 'region' : 'continent'}
@@ -3572,7 +3624,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           const nom = tr(countryById[id]?.name, lang) || id;
           return (
             <path
-                key={id} data-current={isLu || isSel}
+                key={id} data-current={isLu || isSel} data-duo={enDuo?(duo[0]===id?'first':duo[1]===id?'second':undefined):undefined}
               data-country-id={hors||petit?undefined:id}
               d={d}
               fill={hors ? CHORO_NODATA : colorFor(v)}
@@ -3615,7 +3667,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           const nom = tr(countryById[id]?.name, lang) || id;
           return (
             <circle
-              key={'amorce-' + id} data-country-id={id}
+              key={'amorce-' + id} data-country-id={id} data-duo={enDuo?(duo[0]===id?'first':duo[1]===id?'second':undefined):undefined}
               cx={cx} cy={cy} r={isSel || isLu ? 11 : 8.5}
               fill={colorFor(v)}
               stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#FFFFFF'}
@@ -3670,65 +3722,14 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         </span>
       )}
 
-      {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
-          nomment une par une — les confondre ferait passer un statut pour
-          une grandeur. */}
-      <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span className="surtitre" style={{ color: 'var(--label)' }}>
-          {tr(indicator.label, lang)}
-        </span>
-        {categoriel ? (
-          indicator.categories.map(c => (
-            <button key={c.key} {...brosser(String(c.key))}>
-              <span className="w-3.5 h-2.5 rounded-[1px] shrink-0" style={{ background: c.color }} />
-              <span className="text-[11px]" style={{ color: 'var(--ink-soft)' }}>{tr(c.label, lang)}</span>
-              {comptes[String(c.key)] > 0 && <em className="choro-compte">{comptes[String(c.key)]}</em>}
-            </button>
-          ))
-        ) : (
-          <>
-            <span className="atlas-bins">
-              {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
-                <button key={i} {...brosser(String(i))}
-                      title={scaleLabel(buckets,i,fmt)}
-                      aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
-                  <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
-                    <em className="choro-compte">{comptes[String(i)] || 0}</em>
-                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(buckets.length-1,i)],lang)}</bdi>}
-                </button>
-              ))}
-            </span>
-            <span className="text-[11px] font-semibold" style={{ color: 'var(--label)' }}>
-              {L('faible → élevé', 'low → high')}
-            </span>
-          </>
-        )}
-        {/* Ce que le brossage vient de répondre, dit en toutes lettres : sans cela,
-            l'utilisateur voit la carte s'éteindre sans savoir ce qu'il a demandé. */}
-        {classeActive !== null && (
-          <span className="choro-brosse-dit">
-            {L(`${comptes[classeActive] || 0} pays dans cette classe`,
-               `${comptes[classeActive] || 0} countries in this class`)}
-            {classeEpinglee !== null && (
-              <button type="button" className="choro-liberer"
-                      onClick={() => setClasseEpinglee(null)}>
-                {L('Afficher tous les pays', 'show all')}
-              </button>
-            )}
-          </span>
-        )}
-        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
-          <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
-          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
-        </span>}
-        <p className="atlas-definition">{tr(indicator.plain,lang)}</p>
-      </div>
+      <div className="atlas-map-note"><p className="atlas-definition">{tr(indicator.plain,lang)}</p></div>
+
       <div className="atlas-reading-panel">
         {enDuo ? <aside className="atlas-insight atlas-duo" aria-live="polite" aria-label={L('Comparaison de deux pays','Two-country comparison')}>
           <div className="atlas-insight-head"><h3>{L('Deux pays, mêmes mesures','Two countries, same measures')}</h3>
             <button type="button" className="panneau-fermer" aria-label={L('Fermer la comparaison','Close comparison')} onClick={()=>setDuo([])}><X size={17}/></button>
           </div>
-          <div className="duo-tete">{duo.map(id=><span key={id} className="duo-nom">{tr(countryById[id]?.name,lang)}</span>)}</div>
+          <div className="duo-tete">{duo.map((id,i)=><span key={id} data-duo={i===0?'first':'second'} className="duo-nom">{tr(countryById[id]?.name,lang)}</span>)}</div>
           <dl className="duo-corps">{lignesDe(duo[0]).map((ra,i)=>{
             const rb=lignesDe(duo[1])[i],a=ra.brut,b=rb?.brut;
             const both=Number.isFinite(a)&&Number.isFinite(b);
@@ -4298,6 +4299,16 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         </div>
       )}
       {rank&&<small className="atlas-pair-note">{L('Rangs sur les pays renseignés pour les deux mesures (rang moyen en cas d’égalité).','Ranks among countries reporting both measures (mean rank for ties).')}</small>}
+      <div className="atlas-panel-actions">
+      {onCompare&&<button type="button" className="atlas-insight-link" onClick={compareFirst?onCancelCompare:onCompare}>
+        {compareFirst?L('Annuler la comparaison','Cancel comparison'):L('Comparer avec un autre pays','Compare with another country')} {compareFirst?<X size={14}/>:<ArrowRight size={14}/>}
+      </button>}
+      <button type="button" onClick={() => onFiche(pays.id)} className="panneau-fiche" aria-label={L('Ouvrir la fiche complète','Open the full profile')}>
+        {L('Fiche pays','Country profile')}
+        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
+      </div>
+      {compareFirst&&<p className="atlas-pair-note" role="status">{L('Choisissez un second pays sur la carte ou dans le classement.','Choose a second country on the map or in the ranking.')}</p>}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mt-4">
         {releve.map((r, i) => (
           <div key={i}>
@@ -4332,14 +4343,6 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         )}
       </div>
 
-      {onCompare&&<button type="button" className="atlas-insight-link" onClick={compareFirst?onCancelCompare:onCompare}>
-        {compareFirst?L('Annuler la comparaison','Cancel comparison'):L('Comparer avec un autre pays','Compare with another country')} {compareFirst?<X size={14}/>:<ArrowRight size={14}/>}
-      </button>}
-      {compareFirst&&<p className="atlas-pair-note" role="status">{L('Choisissez un second pays sur la carte ou dans le classement.','Choose a second country on the map or in the ranking.')}</p>}
-      <button type="button" onClick={() => onFiche(pays.id)} className="panneau-fiche">
-        {L('Ouvrir la fiche complète', 'Open the full profile')}
-        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-      </button>
     </aside>
   );
 };
