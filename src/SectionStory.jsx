@@ -144,7 +144,7 @@ export function DataStory({lang,mode}){
     },
     data:{
       kicker:L('COMPARER','COMPARE'),title:L('Qu’est-ce qui varie ensemble ?','What varies together?'),
-      lead:L('Le comparateur confronte deux indicateurs dans les pays où ils sont tous les deux disponibles. Retrouvez ensuite la couverture des séries et les réponses des habitants sous le graphique.','The comparison tool relates two indicators in countries with both values available. Series coverage and survey responses remain available below the chart.'),
+      lead:L('Lisez d’abord la couverture des séries et les réponses des habitants ; le comparateur confronte ensuite deux indicateurs dans les seuls pays où ils sont tous les deux disponibles.','First examine series coverage and residents’ responses; the comparison tool then relates two indicators only in countries with both values available.'),
       proofs:[{value:L('1 pays = 1 point','1 country = 1 dot'),label:L('Corrélation de Spearman : comparaison des rangs','Spearman correlation: comparing ranks'),detail:L('Les pays ne sont pas pondérés par leur population.','Countries are not population-weighted.')}],
       limit:L('Une association ne prouve pas une cause. Vérifiez les années, les unités et les exclusions avant d’interpréter le résultat.','Association does not establish causation. Check years, units and exclusions before interpreting results.'),
       refs:[{label:L('Méthode AMH · voir sous le graphique','AMH method · see below the chart')}],

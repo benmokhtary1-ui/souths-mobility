@@ -900,7 +900,7 @@ const ardoise = (t) => t
 
 const useAncresDeCitation = (lang, tab) => {
   useEffect(() => {
-    const main = document.querySelector('main');
+    const main = document.getElementById('contenu');
     if (!main) return;
 
     const poser = () => {
@@ -6480,9 +6480,7 @@ const TabForced = ({ text, lang, children }) => {
         <Sources lang={lang} items={[{"label":"UNHCR — Mid-Year Trends 2026","url":"https://www.unhcr.org/media/mid-year-trends-2026"},{"label":"UNHCR — Global Trends 2025","url":"https://www.unhcr.org/media/global-trends-report-2025"}]} />
       </section>
 
-      <div className="flex justify-end print:hidden">
-        <CsvButton atEnd onClick={exportCSV} label={L('Mobilités contraintes (CSV)', 'Forced mobility (CSV)')} />
-      </div>
+              <CsvButton atEnd onClick={exportCSV} label={L('Mobilités contraintes (CSV)', 'Forced mobility (CSV)')} />
 
       {/* Releve de tete */}
       <Reveal>
@@ -6917,9 +6915,7 @@ const TabLabour = ({ text, lang, children }) => {
       {children}
       <AtlasJump lang={lang} layer="argent"/>
 
-      <div className="flex justify-end print:hidden">
-        <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
-      </div>
+              <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
 
       <LabourTrend lang={lang} exportRows={exportRows} />
       <Prose lang={lang}>{L('En 2022, les 15–35 ans représentent 6,1 millions de ces actifs. Pour mesurer leur accès à l’emploi, il faudrait distinguer les personnes occupées des personnes au chômage et rapporter chaque effectif à la population pertinente du même âge.','In 2022, 6.1 million of these labour force participants were aged 15–35. Measuring access to employment requires separating employment from unemployment and identifying the relevant population in that age group.')}</Prose>
@@ -8994,7 +8990,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         lang={lang}
         title={mode==='data'?L('Que peut-on','What can we'):text.headers.data.title}
         highlight={mode==='data'?L('comparer ?','compare?'):text.headers.data.highlight}
-        desc={mode==='data'?L('Choisissez deux indicateurs, examinez les pays comparables, puis vérifiez les réponses d’enquête et la couverture des séries.','Choose two indicators, examine comparable countries, then check survey responses and series coverage.'):text.headers.data.desc}
+        desc={mode==='data'?L('Examinez d’abord la couverture des séries et les réponses d’enquête, puis comparez deux indicateurs sur les pays documentés.','First examine the coverage of the series and survey responses, then compare two indicators across the countries covered.'):text.headers.data.desc}
         icon={Database}
       />
 
@@ -9002,11 +8998,11 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <DataStory lang={lang} mode={mode}/>
       {mode==='data' ? <>
 
-      <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <Coverage lang={lang} exportRows={exportRows}/>
       <EditorialDepth continuous title={L('La mobilité vue par les habitants · enquête Afrobarometer','Mobility through residents’ eyes · Afrobarometer survey')}>
         <SurveyPanel lang={lang} exportRows={exportRows}/>
       </EditorialDepth>
+      <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       </> : <>
       <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
 
@@ -9668,52 +9664,70 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
 );
 
 // Publications et interventions médiatiques de l’auteur (source : CV, août 2026).
+// Links are verified at the level actually available: article, open text,
+// publisher table of contents, or a clearly labelled institutional summary.
 const authorPublications = [
   {
-    ref: "Ben Mokhtar, Y. « Charting New COURSES in the Southern Mediterranean: Governance Approach to Environmental and Climate-Induced Mobility ». Papier de travail, projet Go Green, septembre 2024.",
+    ref: "Ben Mokhtar, Y. « Charting New COURSES in the Southern Mediterranean: Governance Approach to Environmental and Climate-Induced Mobility ». Papier de travail, projet Go Green, septembre 2024.",
+    refEn:"Ben Mokhtar, Y. “Charting New COURSES in the Southern Mediterranean: Governance Approach to Environmental and Climate-Induced Mobility”. Go Green project working paper, September 2024.",
     kind: { fr: "Papier de travail", en: "Working paper" },
     year: 2024,
-    url: null
+    url: "https://site.unibo.it/gogreen-trans-mediterranean-challenges-climate-change/en/people/",
+    linkLabel:{fr:"Projet Go Green",en:"Go Green project"},
+    accessNote:{fr:"Page du projet, texte du papier non identifié en accès public.",en:"Project page; no public full-text link identified."}
   },
   {
-    ref: "Ben Mokhtar, Y. « Dynamiques migratoires africaines : enjeux, défis et perspectives de gouvernance ». Afrique(s) en mouvement 6, no 2 (2023) : 104-107.",
-    kind: { fr: "Article de revue à comité de lecture", en: "Peer-reviewed journal article" },
+    ref: "Ben Mokhtar, Y. « Dynamiques migratoires africaines : enjeux, défis et perspectives de gouvernance ». Afrique(s) en mouvement, 2023/2 (n° 6), p. 104–107.",
+    kind: { fr: "Recension publiée dans une revue", en: "Published review article" },
     year: 2023,
-    url: "https://doi.org/10.3917/aem.006.0104"
+    url: "https://doi.org/10.3917/aem.006.0104",
+    linkLabel:{fr:"DOI",en:"DOI"},
+    extraUrl:"https://www.academia.edu/144616679/Dynamiques_migratoires_africaines_Enjeux_d%C3%A9fis_et_perspectives_de_gouvernance",
+    extraLabel:{fr:"Texte disponible",en:"Available text"}
   },
   {
-    ref: "Ben Mokhtar, Y. « Post-August 2022 shifts: Examining the evolution of governance for the Moroccans of the world ». In Transformation Issues in Current Arab Societies, dir. M. Younes et F. Bendridi, 29-72. AlphaDoc, 2025.",
-    kind: { fr: "Chapitre d’ouvrage à comité de lecture", en: "Peer-reviewed book chapter" },
+    ref: "Ben Mokhtar, Y. « Post-August 2022 shifts: Examining the evolution of governance for the Moroccans of the world ». In Transformation Issues in Current Arab Societies, dir. M. Younes et F. Bendridi, p. 29–72. Alpha Documentation, 2025.",
+    kind: { fr: "Chapitre d’ouvrage", en: "Book chapter" },
     year: 2025,
-    url: null
+    url: "https://www.researchgate.net/publication/396865114_POST-AUGUST_2022_SHIFTS_EXAMINING_THE_EVOLUTION_OF_GOVERNANCE_FOR_THE_MOROCCANS_OF_THE_WORLD",
+    linkLabel:{fr:"Chapitre intégral",en:"Full chapter"}
   },
   {
-    ref: "Ben Mokhtar, Y. « Un “modèle” africain ? Gouverner les mobilités en Afrique, entre ambitions continentales et prises administratives ». In ouvrage collectif dir. Chadia Arab et Leila Bouasria. En Toutes Lettres, 2026.",
-    kind: { fr: "Chapitre d’ouvrage à comité de lecture", en: "Peer-reviewed book chapter" },
+    ref: "Ben Mokhtar, Y. « Un “modèle” africain ? Gouverner les mobilités en Afrique, entre ambitions continentales et prises administratives ». In ouvrage collectif dir. Chadia Arab et Leila Bouasria. En Toutes Lettres, 2026.",
+    refEn:"Ben Mokhtar, Y. « Un “modèle” africain ? Gouverner les mobilités en Afrique, entre ambitions continentales et prises administratives ». In collective volume eds. Chadia Arab and Leila Bouasria. En Toutes Lettres, 2026.",
+    kind: { fr: "Chapitre d’ouvrage", en: "Book chapter" },
     year: 2026,
-    url: null
+    url: null,
+    accessNote:{fr:"Notice publique non identifiée.",en:"Public bibliographic record not identified."}
   },
   {
-    ref: "Ben Mokhtar, Y. « Promises on Paper, Precarity in Practice: (Un)governing Undocumented Migrant Workers in Africa ». In Making Human Rights a Reality for Undocumented and Precarious Migrant Workers, dir. J. Dez et Y. Arbaoui. Amsterdam University Press, à paraître 2026.",
-    kind: { fr: "Chapitre d’ouvrage à comité de lecture (à paraître)", en: "Peer-reviewed book chapter (forthcoming)" },
-    year: 2026,
-    url: null
+    ref: "Ben Mokhtar, Y. « Promises on Paper, Precarity in Practice: (Un)governing Undocumented Migrant Workers in Africa ». Chapitre 3, in Making Human Rights a Reality for Undocumented and Precarious Migrant Workers, dir. J. Dez et Y. Arbaoui. CEU Press (Amsterdam University Press), parution annoncée le 26 février 2027.",
+    refEn:"Ben Mokhtar, Y. “Promises on Paper, Precarity in Practice: (Un)governing Undocumented Migrant Workers in Africa”. Chapter 3, in Making Human Rights a Reality for Undocumented and Precarious Migrant Workers, eds. J. Dez and Y. Arbaoui. CEU Press (Amsterdam University Press), scheduled for 26 February 2027.",
+    kind: { fr: "Chapitre d’ouvrage (à paraître)", en: "Book chapter (forthcoming)" },
+    year: 2027,
+    url: "https://www.aup.nl/en/book/9789048572625/making-human-rights-a-reality-for-undocumented-and-precarious-migrant-workers#toc",
+    linkLabel:{fr:"Sommaire officiel · chapitre 3",en:"Official contents · chapter 3"}
   },
   {
-    ref: "El Asri, F., S. Jorio, Y. Ben Mokhtar et al. Ethnographic Study on the Return of Moroccan Global Talents. CCME / UIR, à paraître 2026.",
-    kind: { fr: "Étude collective (à paraître)", en: "Collaborative study (forthcoming)" },
-    year: 2026,
-    url: null
+    ref: "Y. Ben Mokhtar, contribution à l’étude collective CCME/UIR, « Dynamiques et ressorts du retour des compétences marocaines du monde. Un focus ethnographique sur le milieu universitaire et le monde de l’entrepreneuriat ». Résumé présenté le 21 octobre 2025.",
+    refEn:"Y. Ben Mokhtar, contribution to the CCME/UIR collaborative study, “Dynamiques et ressorts du retour des compétences marocaines du monde. Un focus ethnographique sur le milieu universitaire et le monde de l’entrepreneuriat”. Executive summary presented on 21 October 2025.",
+    kind: { fr: "Contribution à une étude collective", en: "Contribution to a collaborative study" },
+    year: 2025,
+    url: "https://www.ccme.org.ma/wp-content/uploads/2025/10/CCME-UIR_Seminaire-competences-MDM-et-presentation-de-2-etudes.pdf#page=6",
+    linkLabel:{fr:"Résumé exécutif officiel",en:"Official executive summary"},
+    accessNote:{fr:"Résumé institutionnel ; rapport intégral non identifié en accès public.",en:"Institutional summary; no public full-report link identified."}
   },
 ];
 
 const authorMedia = [
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2026,
-    title: { fr: "Gouvernance migratoire : le symposium ATLAS et l’approche humaniste du Maroc", en: "Migration governance: the ATLAS symposium and Morocco’s human-centred approach" },
+    title: { fr: "Comment les médias façonnent notre regard sur les migrations ? (Symposium ATLAS)", en: "How do the media shape our view of migration? (ATLAS symposium)" },
     date: { fr: "18 nov. 2026", en: "18 Nov. 2026" },
     role: { fr: "Expert invité", en: "Guest expert" },
-    url: "https://www.medi1news.com/fr/article/416404.html"
+    url: "https://www.youtube.com/watch?v=4cC8oc77YBA",
+    extraUrl:"https://m.medi1tv.ma/fr/reportage/416312/Le-Symposium-international-ATLAS-au-c%C5%93ur-de-la-r%C3%A9novation-du-partenariat-euro-africain-en-mati%C3%A8re-de-gestion-des-flux-migratoires-retour-sur-l-approche-humaniste-du-Maroc-avec-l-expert-Yassine-Ben-Mokhtar",
+    extraLabel:{fr:"Page du reportage (Medi1)",en:"Broadcaster’s report page"}
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2026,
@@ -9726,55 +9740,64 @@ const authorMedia = [
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2026,
     title: { fr: "L’Espagne à contre-courant de la politique migratoire de l’UE", en: "Spain against the grain of EU migration policy" },
     date: { fr: "31 janv. 2026", en: "31 Jan. 2026" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=Z0yKedfxu5o"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2025,
     title: { fr: "Migration dans le monde en 2025 et politique du Maroc", en: "Global migration in 2025 and Morocco’s policy" },
     date: { fr: "30 déc. 2025", en: "30 Dec. 2025" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=BJTxZdKbvYU"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2025,
     title: { fr: "Vers une migration sélective en Europe ?", en: "Towards selective migration in Europe?" },
     date: { fr: "22 nov. 2025", en: "22 Nov. 2025" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=JTi6NotyRkg"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2025,
-    title: { fr: "Le Maroc, premier contributeur au Fonds de résilience pour la migration de l’ONU", en: "Morocco, lead contributor to the UN migration resilience fund" },
+    title: { fr: "Le Maroc, premier contributeur au Fonds de résilience de l’OIM", en: "Morocco, leading contributor to the IOM resilience fund" },
     date: { fr: "2 août 2025", en: "2 Aug. 2025" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=AnJ8Nr0zMTE"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2025,
     title: { fr: "La gouvernance humanisée des frontières", en: "Humanised border governance" },
     date: { fr: "31 janv. 2025", en: "31 Jan. 2025" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=8ECCp6jcd-M"
   },
   {
     outlet: "Medi1 Podcast — Destination Afrique", kind: 'podcast', year: 2025,
     title: { fr: "Retour de Donald Trump : quel impact pour le Maroc et l’Afrique ?", en: "Trump’s return: what impact for Morocco and Africa?" },
     date: { fr: "24 janv. 2025", en: "24 Jan. 2025" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.medi1podcast.com/ar/episode.aspx?em_id=846&id=215753"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2025,
     title: { fr: "USA : le bilan des politiques migratoires de Trump", en: "USA: assessing Trump’s migration policies" },
     date: { fr: "20 janv. 2025", en: "20 Jan. 2025" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=3YLgawJTnyg"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2024,
     title: { fr: "Journée internationale des migrants : état des lieux", en: "International Migrants Day: state of play" },
     date: { fr: "18 déc. 2024", en: "18 Dec. 2024" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=iicIp8lRARE"
   },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2024,
     title: { fr: "Lutte contre les migrations clandestines : la visite de Sánchez en Afrique", en: "Countering irregular migration: Sánchez’s Africa visit" },
     date: { fr: "27 août 2024", en: "27 Aug. 2024" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=mtvg7WXjvpw"
   },
   {
     outlet: "TelQuel", kind: 'press', year: 2023,
@@ -9787,7 +9810,8 @@ const authorMedia = [
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2023,
     title: { fr: "Migrations en Afrique, défis et opportunités", en: "Migration in Africa: challenges and opportunities" },
     date: { fr: "21 déc. 2023", en: "21 Dec. 2023" },
-    role: { fr: "Expert invité", en: "Guest expert" }
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.youtube.com/watch?v=bwjVb3sWJUI"
   },
 ];
 
@@ -9971,15 +9995,17 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
             {pub.year}
             </span>
             <div className="min-w-0">
-            <p className="text-xs text-slate-700 leading-relaxed">{pub.ref}</p>
+            <p className="text-xs text-slate-700 leading-relaxed">{lang==='en'&&pub.refEn?pub.refEn:pub.ref}</p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
             <span className="surtitre">{tr(pub.kind, lang)}</span>
             {pub.url && (
             <a href={pub.url} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-blue-700 hover:underline">
-            DOI <ExternalLink className="w-2.5 h-2.5" />
+            {tr(pub.linkLabel||{fr:'Consulter',en:'View'},lang)} <ExternalLink className="w-2.5 h-2.5" />
             </a>
             )}
+            {pub.extraUrl&&<a href={pub.extraUrl} target="_blank" rel="noopener noreferrer" className="identity-work-link">{tr(pub.extraLabel,lang)} <ExternalLink size={12} aria-hidden="true"/></a>}
+            {pub.accessNote&&<span className="identity-access-note">{tr(pub.accessNote,lang)}</span>}
             </div>
             </div>
             </li>
@@ -10011,16 +10037,17 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
             <a href={m.url} target="_blank" rel="noopener noreferrer"
             className="text-xs text-slate-700 leading-relaxed hover:text-rose-800 hover:underline inline-flex items-start gap-1.5">
             {tr(m.title, lang)}
-            {m.kind==='tv'||/youtu\.?be/.test(m.url)
+            {m.kind==='tv'||m.kind==='podcast'||/youtu\.?be/.test(m.url)
               ? <span className="surtitre not-italic inline-flex items-center gap-1 shrink-0 mt-0.5" style={{ color: 'var(--accent-deep)' }}>
                   <PlayCircle className="w-3 h-3" aria-hidden="true" />
-                  {tr({ fr: 'Voir', en: 'Watch' }, lang)}
+                  {m.kind==='podcast'?L('Écouter','Listen'):L('Voir','Watch')}
                 </span>
               : <ExternalLink className="w-2.5 h-2.5 shrink-0 mt-1" />}
             </a>
             ) : (
-            <Prose className="text-xs text-slate-700 leading-relaxed group-hover:text-slate-900 transition-colors" lang={lang}>{tr(m.title, lang)}</Prose>
+            <><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(m.title, lang)}</Prose><span className="identity-access-note">{L('Lien public non identifié','Public link not identified')}</span></>
             )}
+            {m.extraUrl&&<div className="identity-media-excerpt"><a className="identity-work-link" href={m.extraUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} aria-hidden="true"/>{tr(m.extraLabel,lang)}</a></div>}
             </li>
             );
             })}
@@ -10224,13 +10251,26 @@ export default function App() {
 
   // Chaque analyse devient citable : un identifiant tiré de son titre, et un
   // pied-de-mouche qui copie le lien. Voir useAncresDeCitation.
-  useAncresDeCitation(lang, activeTab);
   
   const [activeSubRegion, setActiveSubRegion] = useState(depart.region || 'all');
   const [activeSubTab, setActiveSubTab] = useState(depart.country?.id || 'perspective');
   const [searchTerm, setSearchTerm] = useState('');
   
-  const [showModal, setShowModal] = useState(!!depart.country);
+  // Keep the established URL/state contract, but read a country as a true
+  // document rather than an overlay. Keep the map mounted for a seamless return.
+  const [showModal, setCountryPage] = useState(!!depart.country);
+  const profileOpen = useRef(!!depart.country);
+  const profileReturn = useRef(null);
+  const setShowModal = useCallback(next => {
+    if(next && !profileOpen.current) {
+      const map = document.getElementById('contenu');
+      profileReturn.current = map?.dataset.section==='atlas'
+        ? {y:window.scrollY, focus:document.activeElement} : null;
+    }
+    profileOpen.current=next;
+    setCountryPage(next);
+  }, []);
+  useAncresDeCitation(lang, showModal ? `atlas/${activeSubTab}` : activeTab);
 
   // LA FICHE PAYS SE LIT D UN SEUL TENANT.
   // `modalView` designait l onglet visible, c est-a-dire les trois quarts du
@@ -10243,64 +10283,38 @@ export default function App() {
 
   const allerAuMouvement = useCallback((cle) => {
     const cible = document.getElementById(`fiche-${cle}`);
-    const boite = corpsFiche.current;
-    if (!cible || !boite) return;
-    // `scrollIntoView` remonterait la page entiere derriere la fiche : on
-    // deplace le defileur lui-meme.
-    //
-    // Et la position se calcule sur les rectangles, pas sur `offsetTop` :
-    // celui-ci compte depuis le premier ancetre POSITIONNE, qui n est pas le
-    // defileur ici mais la couche fixe du dialogue. Mesure faite, un clic sur
-    // « Engagement » deposait la section a 1 149 px au-dessus du haut — la
-    // fiche filait en butee de fin.
-    const haut = cible.getBoundingClientRect().top - boite.getBoundingClientRect().top + boite.scrollTop;
-    // L AFFECTATION PLUTOT QUE `scrollTo`. Mesure faite dans le volet de rendu :
-    // `scrollTo({ behavior: 'smooth' })` n y deplace RIEN — pas seulement sans
-    // animation, sans effet du tout — quand une affectation de `scrollTop`
-    // aboutit toujours. Un sommaire qui ne conduit nulle part n est pas un
-    // sommaire, et la justesse ne doit pas dependre d une option d animation.
-    // Le glissement passe donc par `scroll-behavior` en CSS, ou son absence
-    // degrade en saut immediat au lieu de ne rien faire — et ou le reglage
-    // systeme « reduire les animations » l eteint sans que le code s en mele.
-    boite.scrollTop = cle === 'm1' ? 0 : haut;
+    if (!cible || !corpsFiche.current) return;
+    cible.scrollIntoView({block:'start',behavior:'instant'});
     cible.querySelector('h3')?.focus({preventScroll:true});
     setMouvementLu(cle);
   }, []);
 
-  // POURQUOI UN ÉCOUTEUR DE DÉFILEMENT ET NON UN IntersectionObserver.
-  // L observateur etait ecrit, pose sur les cinq sections, avec le defileur
-  // pour racine. Il n a jamais emis un seul appel — pas meme l appel initial
-  // que la specification garantit. Un temoin monte a la main dans la page a
-  // donne le meme silence, ce qui ecarte une faute de branchement : c est le
-  // rendu sans composition de ce volet qui ne le declenche pas.
-  //
-  // Il marcherait peut-etre dans un vrai navigateur. Je n en sais rien, et
-  // c est precisement la raison de ne pas l expedier : un mecanisme que je ne
-  // peux pas mesurer ici n a rien a faire en production. Le calcul de position
-  // fait la meme chose, se verifie d un relevé, et ne coute rien — un profil
-  // porte cinq sections, pas cinq cents.
+  // The document now has a single scroll container. Track the active chapter
+  // against the viewport, not the former scrollable modal body.
   useEffect(() => {
-    const boite = corpsFiche.current;
-    if (!showModal || !boite) return;
-    const sections = [...boite.querySelectorAll('[data-mvt]')];
-    if (!sections.length) return;
-
-    // La ligne de lecture est au tiers superieur du defileur : on retient la
-    // derniere section dont le haut est passe au-dessus d elle.
-    const relever = () => {
-      const ligne = boite.getBoundingClientRect().top + boite.clientHeight / 3;
-      let courante = sections[0];
-      for (const s of sections) {
-        if (s.getBoundingClientRect().top <= ligne) courante = s;
-      }
-      const atEnd = boite.scrollHeight > boite.clientHeight && boite.scrollTop + boite.clientHeight >= boite.scrollHeight - 2;
-      setMouvementLu(atEnd ? sections.at(-1).dataset.mvt : courante.dataset.mvt);
+    const boite=corpsFiche.current;
+    if(!showModal||!boite)return;
+    const sections=[...boite.querySelectorAll('[data-mvt]')];
+    if(!sections.length)return;
+    let frame=0;
+    const relever=()=>{
+      if(frame)return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        const nav=document.querySelector('nav.nav-chrome')?.getBoundingClientRect();
+        const sommaire=boite.previousElementSibling;
+        const sticky=sommaire&&getComputedStyle(sommaire).position==='sticky'?sommaire.getBoundingClientRect().bottom:0;
+        const ligne=Math.max(window.innerHeight*.36,(nav?.bottom||0)+8,sticky+8);
+        let courante=sections[0];
+        for(const section of sections)if(section.getBoundingClientRect().top<=ligne)courante=section;
+        setMouvementLu(courante.dataset.mvt);
+      });
     };
-
     relever();
-    boite.addEventListener('scroll', relever, { passive: true });
-    return () => boite.removeEventListener('scroll', relever);
-  }, [showModal, activeSubTab, lang]);
+    window.addEventListener('scroll',relever,{passive:true});
+    window.addEventListener('resize',relever);
+    return()=>{window.removeEventListener('scroll',relever);window.removeEventListener('resize',relever);cancelAnimationFrame(frame);};
+  },[showModal,activeSubTab,lang]);
 
   const [expandedIndicator, setExpandedIndicator] = useState(null);
   // La Gouvernance ouvre sur l’Union africaine, pas sur l’Agenda 2030.
@@ -10313,28 +10327,26 @@ export default function App() {
   const [voletMobilites, setVoletMobilites] = useState(depart.tab==='mobilites' && depart.view || 'contraintes');
 
 
-  // La fiche pays laissait le site défiler derrière elle : en la refermant, on
-  // se retrouvait là où le doigt avait emmené l’arrière-plan — souvent tout en
-  // bas, très loin du pays qu’on venait de quitter.
-  //
-  // On fige le corps le temps de la lecture et on restitue la position exacte à
-  // la fermeture. `position: fixed` plutôt que `overflow: hidden` : lui seul
-  // arrête aussi le défilement tactile sur iOS, où le second n’a aucun effet.
-  useEffect(() => {
-    if (!showModal) return;
-    const y = window.scrollY;
-    const corps = document.body;
-    const memo = { position: corps.style.position, top: corps.style.top, width: corps.style.width };
-    corps.style.position = 'fixed';
-    corps.style.top = `-${y}px`;
-    corps.style.width = '100%';
-    return () => {
-      corps.style.position = memo.position;
-      corps.style.top = memo.top;
-      corps.style.width = memo.width;
-      window.scrollTo({ top: y, behavior: 'instant' });
-    };
-  }, [showModal]);
+  // An actual page scrolls normally, with no fixed body, backdrop or focus trap.
+  // Restore the previous map viewport only when the reader actually returns to it.
+  const previousProfile=useRef({open:false,id:null});
+  useLayoutEffect(()=>{
+    const previous=previousProfile.current;
+    previousProfile.current={open:showModal,id:activeSubTab};
+    if(showModal && (!previous.open||previous.id!==activeSubTab)) {
+      window.scrollTo({top:0,behavior:'instant'});
+      setMouvementLu('m1');
+      document.getElementById('country-name')?.focus({preventScroll:true});
+    } else if(!showModal&&previous.open) {
+      const origin=profileReturn.current;
+      profileReturn.current=null;
+      if(activeTab==='atlas') {
+        window.scrollTo({top:origin?.y||0,behavior:'instant'});
+        if(origin?.focus?.isConnected&&origin.focus.getClientRects().length)origin.focus.focus({preventScroll:true});
+        else document.getElementById('contenu')?.focus({preventScroll:true});
+      }
+    }
+  },[showModal,activeSubTab,activeTab]);
 
   // Changer de section remplace tout le contenu d’un coup : le lecteur perd le
   // fil de ce qui vient d’arriver. L’API de transition de vue enchaine les deux
@@ -10345,7 +10357,7 @@ export default function App() {
   const [coucheAtlas, setCoucheAtlas] = useState(depart.tab==='atlas' && depart.couche || 'accueil');
 
   const allerVers = useCallback((tab) => {
-    const appliquer = () => { if(tab!=='atlas')setShowModal(false); setActiveTab(tab); };
+    const appliquer = () => { setShowModal(false); setActiveTab(tab); };
     if (typeof document === 'undefined' || !document.startViewTransition || prefersReducedMotion()) {
       appliquer();
       return;
@@ -10362,7 +10374,7 @@ export default function App() {
     vt.ready?.catch(tairel);
     vt.finished?.catch(tairel);
     vt.updateCallbackDone?.catch(tairel);
-  }, []);
+  }, [setShowModal]);
 
   // Ouvrir l’Atlas SUR une question, pas devant un choix. C’est ce que
   // l’audit appelle un lien profond : le visiteur arrive sur une réponse.
@@ -10437,7 +10449,7 @@ export default function App() {
     };
     window.addEventListener('popstate', surRetour);
     return () => window.removeEventListener('popstate', surRetour);
-  }, []);
+  }, [setShowModal]);
 
   const previousSection=useRef(activeTab);
   useEffect(()=>{
@@ -10466,31 +10478,6 @@ export default function App() {
     });
     return ()=>cancelAnimationFrame(frame);
   },[lookup,activeTab,activeResourceTab]);
-
-  useEffect(() => {
-    if (!showModal) return;
-    const modal = corpsFiche.current?.closest('[role="dialog"]');
-    if (!modal) return;
-    const origin = document.activeElement;
-    modal.querySelector('.profile-close')?.focus({preventScroll:true});
-    const handle = e => {
-      if (document.querySelector('dialog[open]')) return;
-      if (e.key === 'Escape') { e.stopPropagation(); setShowModal(false); return; }
-      if (e.key !== 'Tab') return;
-      const elements = [...modal.querySelectorAll('a[href], button:not([disabled]), select, summary, [tabindex="0"]')].filter(el => el.getClientRects().length);
-      const first = elements[0], last = elements.at(-1);
-      if (!first) return;
-      const outside = !modal.contains(document.activeElement);
-      if (outside || (e.shiftKey ? document.activeElement === first : document.activeElement === last)) {
-        e.preventDefault(); (e.shiftKey ? last : first).focus();
-      }
-    };
-    document.addEventListener('keydown',handle,true);
-    return () => {
-      document.removeEventListener('keydown',handle,true);
-      if (origin?.isConnected) origin.focus({preventScroll:true});
-    };
-  },[showModal]);
 
   // Un repli a chaque niveau : une langue partiellement traduite affiche du
   // francais la ou il manque, au lieu de faire tomber la page.
@@ -10849,7 +10836,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} page={activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');if(id!=='atlas')setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav items={navigation} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Sources et couverture',en:'Sources and coverage'},lang):
@@ -10864,7 +10851,7 @@ export default function App() {
       </nav>
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
-      <main id="contenu" tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
+      <main id={showModal?'atlas-context':'contenu'} hidden={showModal} tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
         <PageExports lang={lang} section={activeTab}><JourneyContext.Provider value={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
         {activeTab === 'atlas' && (
           <TabAtlas
@@ -10944,17 +10931,12 @@ export default function App() {
       {showModal && <PdfCountryDossier siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} />}
 
       {showModal && (
-        <div
-          role="dialog" aria-modal="true" aria-labelledby="country-name" onClick={() => setShowModal(false)}
-          /* .reader : le rapport pays est monte hors de <main>. Sans cette classe,
-             il echappe a toute la couche de lisibilite de theme.css (plancher de
-             corps, promotion des gris faibles, justification limitee aux paragraphes). */
-          className="reader fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-5 bg-[#0f172a]/90 backdrop-blur-sm animate-in fade-in duration-300 print:hidden"
-        >
-          <div 
-            onClick={(e) => e.stopPropagation()} 
-            className="fiche-boite bg-slate-50 rounded-xl w-full max-w-5xl max-h-[95vh] overflow-hidden shadow-2xl flex flex-col border border-slate-700 print:shadow-none print:border-none print:max-h-none print:rounded-none"
-          >
+        <main id="contenu" tabIndex={-1} aria-labelledby="country-name" data-section="atlas"
+          className="reader profile-page print:hidden">
+          <button type="button" className="profile-return" onClick={()=>setShowModal(false)}>
+            <ChevronLeft size={19} aria-hidden="true"/>{tr({fr:'Revenir à l’Atlas',en:'Back to the Atlas'},lang)}
+          </button>
+          <article className="fiche-boite w-full">
             {/* L EN-TÊTE MESURAIT 200 px SUR UNE FICHE DE 855.
                 Avec le pied de page, un tiers de la fenêtre partait en chrome et
                 il ne restait que 522 px pour le contenu — chaque onglet demandait
@@ -10993,7 +10975,7 @@ export default function App() {
                     une rangee, soit plus que ce que l etiquette faisait
                     economiser. La gouttiere verticale, elle, reste a 16. */}
                 <div className="min-w-0">
-                  <h2 id="country-name" className="font-serif font-bold">{display.name}</h2>
+                  <h1 id="country-name" tabIndex={-1} className="font-serif font-bold">{display.name}</h1>
                   {/* L etiquette ne parait que lorsqu elle apprend quelque chose.
                       Sous le nom d un pays elle disait « Fiche de donnees brutes »
                       -- on venait de cliquer ce pays pour ouvrir sa fiche, et le
@@ -11009,7 +10991,6 @@ export default function App() {
                 </div>
               </div>
                 
-              <button type="button" onClick={() => setShowModal(false)} aria-label={tr({fr:'Fermer la fiche',en:'Close profile'},lang)} className="absolute profile-close"><X size={20} aria-hidden="true" /></button>
             </div>
             <nav className="profile-tabs" aria-label={tr({fr:'Sommaire de la fiche',en:'Profile contents'},lang)}>
               {MOUVEMENTS_FICHE.map(m => <button key={m.cle} type="button" aria-controls={'fiche-'+m.cle}
@@ -11022,7 +11003,7 @@ export default function App() {
                 items={MOUVEMENTS_FICHE.map(m=>({key:m.cle,label:tr(m.title,lang)}))}
                 counter={(MOUVEMENTS_FICHE.findIndex(m=>m.cle===mouvementLu)+1)+' / '+MOUVEMENTS_FICHE.length}/>
             </nav>
-            <div key={display.id || 'region'} data-reading={mouvementLu} ref={corpsFiche} className="fiche-corps overflow-y-auto print:overflow-visible">
+            <div key={display.id || 'region'} data-reading={mouvementLu} ref={corpsFiche} className="fiche-corps">
 
               {/* 01 — CE QUI BOUGE ------------------------------------------ */}
               <section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
@@ -11311,8 +11292,8 @@ export default function App() {
                 </button>
               </div>
             </div>
-          </div>
-        </div>
+          </article>
+        </main>
       )}
 
       {/* Le vide avant le pied faisait deux cents pixels — quatre-vingts de

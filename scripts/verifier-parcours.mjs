@@ -21,3 +21,18 @@ for(const lang of ['fr','en']){
 assert.equal(readCorridor('?pair=999-999&year=2024'),null);
 assert.equal(readCorridor('?pair=12-24&year=2026'),null);
 console.log('4 étapes, 79 affirmations et 2 862 couples × 8 millésimes · liens FR/EN vérifiés.');
+
+// User-requested reading order: the evidence needed to interpret the chart
+// precedes the comparison itself. No implicit reorder through rendering.
+const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+const dataView=app.split('const TabDataStats =')[1].split('const DispersionMillesimes =')[0];
+const coverage=dataView.indexOf('<Coverage lang={lang}'),survey=dataView.indexOf('<SurveyPanel lang={lang}'),comparison=dataView.indexOf('<EvidenceLab lang={lang}');
+assert.ok(coverage>=0 && coverage<survey && survey<comparison,'coverage → survey → comparator');
+const media=app.split('const authorMedia = [')[1].split('const mediaKindStyle')[0];
+const appearances=[...media.matchAll(/\brole: \{/g)].length;
+assert.ok(appearances>=13);
+assert.equal([...media.matchAll(/\burl: "https:\/\//g)].length,appearances,'all media records have a direct link');
+assert.ok(media.includes('watch?v=4cC8oc77YBA')&&!media.includes('416404.html')&&!media.includes('416463.html'),'official ATLAS video rather than stale article routes');
+console.log('Ordre du comparateur et treize liens médias contrôlés.');
+
+assert.ok(app.includes('className="reader profile-page print:hidden"')&&!app.includes('reader fixed inset-0'),'country dossier has document page, no modal panel');

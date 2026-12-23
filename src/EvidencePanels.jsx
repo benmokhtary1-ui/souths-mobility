@@ -64,9 +64,8 @@ export function SurveyPanel({lang,iso,exportRows}) {
     {row && <small>{L('Adultes interrogés en 2024–2025. Les petites différences peuvent relever de l’incertitude d’échantillonnage. Ces réponses ne permettent pas de compter les départs.','Adults surveyed in 2024–2025. Small gaps may reflect sampling uncertainty. Responses cannot be used to count departures.')}</small>}
     {iso && fieldSources.filter(s=>s[0]===iso).map(s=><p key={iso}>{link(s[3],s[1])} · {lang==="en"?s[5]:s[4]}</p>)}
     <Sources lang={lang} items={[{url:voicesURL+'#page=15',label:'Afrobarometer · African Insights 2026 · fig. 7–11'}]}/>
-    <div className="evidence-links">
     {exportRows && <PageExport><button type="button" onClick={()=>exportRows('Afrobarometer_R10.csv',countries.map(c=>({iso2:c.iso2,country:name(c,lang),surveyed:!!voices[c.iso2],period:'2024-2025',...surveyCSV(c.iso2),source:voicesURL})))}>
-      {L('Enquête · CSV','Survey · CSV')}</button></PageExport>}</div>
+      {L('Enquête · CSV','Survey · CSV')}</button></PageExport>}
     {!iso && <div className="evidence-inline-note"><strong>{L('Lecture des sept colonnes','Reading the seven columns')}</strong>
       <p>{L('Les colonnes support et limit opposent libre circulation et limitation des passages. Easy et difficult regroupent les réponses faciles et difficiles, y compris les extrêmes. Lot, some et little indiquent combien les personnes ont pensé à émigrer. Chaque chiffre est un pourcentage publié, arrondi séparément. Les réponses résiduelles sont exclues des colonnes. Les 16 lignes vides signalent une absence de couverture.','Support and limit are preferences on regional movement. Easy and difficult include very easy and very difficult. Lot, some and little measure how much people have thought about emigrating. Each percentage is rounded separately. Other answers are omitted. Empty fields mark the 16 countries outside the survey.')}</p>
     </div>}
@@ -111,9 +110,7 @@ export function LabourTrend({lang,exportRows}){
     </div>
     <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme. Une personne peut relever de plusieurs communautés régionales. Additionner leurs effectifs la compterait plusieurs fois.','Revised fourth-edition series, in millions. Rounding can affect sums. Memberships overlap, so adding regional community totals can count people more than once.')}</small>
     <Sources lang={lang} items={[{url:labourURL+'#page=47',label:'UA · JLMP · 2022 · fig. 3.6–3.7'}]}/>
-    <div className="evidence-links">
-      <PageExport><button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button></PageExport>
-    </div>
+    <PageExport><button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button></PageExport>
   </section>;
 }
 
@@ -227,9 +224,7 @@ export function FieldNotes({lang,topic,exportRows}){
     </dl>
     <small>{L('Le fichier détaille les passages par sexe, en milliers. Les totaux publiés sont arrondis séparément. La valeur des exportations informelles, estimée à 610,1 millions de dollars en 2024, ne renseigne pas sur le nombre de commerçantes et commerçants.','The file breaks down crossings by sex in thousands. Totals are independently rounded. Informal exports worth an estimated USD 610.1 million in 2024 do not tell us how many traders crossed.')}</small>
     <Sources lang={lang} items={[{url:ugandaURL+'#page=100',label:'UBOS · PISCES · 6.3'},{url:ugandaURL+'#page=122',label:'UBOS · 8.2'}]}/>
-    <div className="evidence-links">
-      <PageExport><button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button></PageExport>
-    </div>
+    <PageExport><button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button></PageExport>
   </section>;
   if(topic==='climate')return <section className="evidence-panel">
     <h2>{L('Quand se déplacer fait partie du métier','When movement is part of a livelihood')}</h2>
@@ -277,12 +272,10 @@ export function Ghana({lang,exportRows}){
     </dl>
     <small>{L('Ces tableaux ne disent pas combien de personnes sont parties étudier dans un autre pays de la CEDEAO. Il faudrait croiser motif et destination à âge identique. Les arrondis peuvent porter le total au-delà de 100 %.','These tables cannot tell us how many people left to study in another ECOWAS country. That requires a joint breakdown of reason and destination for the same ages. Rounding can raise the total above 100%.')}</small>
     <Sources lang={lang} items={[{url:ghanaURL,label:'Ghana Statistical Service · Ghana in Numbers · 2021 PHC'}]}/>
-    <div className="evidence-links">
-      <PageExport><button type="button" onClick={()=>exportRows('GSS_Ghana_2021.csv',ghanaSeries.flatMap(s=>s.rows.map(([fr,en,pct])=>({
+    <PageExport><button type="button" onClick={()=>exportRows('GSS_Ghana_2021.csv',ghanaSeries.flatMap(s=>s.rows.map(([fr,en,pct])=>({
         origin:'GH',year:2021,series:s.key,population:'census-recorded emigrants',ages:s.key==='reason'?'15+':'all',
         category_fr:fr,category_en:en,pct,source:ghanaURL
       }))))}>{L('Les deux tableaux · CSV','Both tables · CSV')}</button></PageExport>
-    </div>
   </section>;
 }
 

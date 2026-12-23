@@ -881,3 +881,38 @@
 @media (prefers-reduced-motion:reduce) {
   #contenu[data-section=evidence] :is(.claim-carousel-current,.claim-carousel-meter>span,.claim-neighbor,.claim-filter-disclosure>summary svg) {animation:none!important;transition:none!important}
 }
+
+/* A country dossier is a proper reading page. Preserve the profile's existing
+   visual language, but let the document and its global navigation do the work. */
+@media screen {
+  #atlas-context[hidden] {display:none!important}
+  html body main#contenu.reader.profile-page {
+    width:min(100%,68rem);margin:0 auto;padding:clamp(.8rem,2vw,1.4rem) clamp(.75rem,2.3vw,1.6rem) 1rem!important;
+  }
+  html body .profile-page .profile-return {
+    display:inline-flex;align-items:center;gap:.3rem;min-height:44px;
+    padding:.35rem .7rem;margin:0 0 .65rem;color:var(--accent-deep);font-weight:650;
+    text-decoration:underline;text-underline-offset:.2em;background:var(--accent-lavis);border:1px solid var(--rule);border-radius:.6rem;
+  }
+  html body .profile-page .fiche-boite {
+    display:block;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+    border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:transparent!important;
+  }
+  html body .profile-page .fiche-boite .fiche-tete {
+    padding:clamp(1.05rem,2.7vw,1.9rem)!important;min-height:0!important;border-radius:var(--hub-radius) var(--hub-radius) 0 0;
+  }
+  html body .profile-page .fiche-boite #country-name {color:#fff!important;font-size:calc(clamp(1.8rem,3.5vw,2.85rem)*var(--corps,1))!important;line-height:1.12!important;}
+  html body .profile-page .fiche-boite #country-name:focus:not(:focus-visible) {outline:none;}
+  html body .profile-page .fiche-corps {height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto;background:transparent!important;}
+  html body .profile-page .fiche-corps::before {display:none!important;}
+  html body .profile-page .profile-tabs {position:sticky;top:var(--hub-chrome-offset);z-index:8;padding:.35rem .65rem;border-block-end:1px solid var(--rule);box-shadow:0 4px 10px -7px #102b2666;}
+  html body .profile-page .profile-tabs button {min-height:44px;}
+  .profile-page .fiche-mvt {scroll-margin-top:calc(var(--hub-chrome-offset) + 4.6rem);}
+  html body .profile-page .fiche-pied {margin-top:.8rem;border-radius:var(--hub-radius);}
+}
+@media screen and (max-width:850px) {
+  html body .profile-page .profile-tabs {position:static;box-shadow:none;}
+  .profile-page .fiche-mvt {scroll-margin-top:calc(var(--hub-chrome-offset) + 1rem);}
+  html body .profile-page .fiche-boite .fiche-tete {padding:1rem!important;}
+  html body .profile-page .fiche-boite #country-name {font-size:calc(clamp(1.6rem,6vw,2.2rem)*var(--corps,1))!important;}
+}
