@@ -292,3 +292,25 @@
     max-width:var(--reading-column);width:100%;margin-inline:auto;
   }
 }
+
+/* The closing apparatus belongs to the same plate as the analysis. Keep
+   the source/citation text narrow and centred; wide result tables stay wide. */
+@media screen {
+  html body main#contenu[data-section] :is(.page-downloads,.next-reading) {
+    width:100%;max-width:var(--reading-column,54rem)!important;
+    margin-inline:auto!important;
+  }
+  html body main#contenu[data-section] .page-downloads h2 {
+    font-size:1.12rem!important;line-height:1.3!important;margin:0 0 .5rem!important;
+  }
+  html body main#contenu[data-section] .page-downloads .download-actions {justify-content:flex-start}
+  html body main#contenu[data-section] .next-reading {margin-block:.65rem 0;padding-block:.25rem}
+  html body main#contenu[data-section] .library-citation {
+    width:100%;max-width:var(--reading-column,54rem)!important;
+    margin-inline:auto!important;padding-inline:0!important;
+  }
+  html body main#contenu[data-section] .library-citation :is(h2,p,.provenance) {
+    width:100%;max-width:none!important;margin-inline:0!important;
+  }
+  html body main#contenu[data-section] .aparte.aparte--reserve.flex > p {flex:1 1 0;min-width:0;max-width:none!important}
+}

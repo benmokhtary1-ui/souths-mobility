@@ -36,3 +36,12 @@ assert.ok(media.includes('watch?v=4cC8oc77YBA')&&!media.includes('416404.html')&
 console.log('Ordre du comparateur et treize liens médias contrôlés.');
 
 assert.ok(app.includes('className="reader profile-page print:hidden"')&&!app.includes('reader fixed inset-0'),'country dossier has document page, no modal panel');
+
+// Global search must expose all public reading views, in either language.
+const {SEARCH_PAGES}=await import('../src/data/searchPages.js');
+const pageKeys=SEARCH_PAGES.map(p=>[p.tab,p.view||''].join('/'));
+assert.equal(new Set(pageKeys).size,19,'unique reading destinations');
+assert.deepEqual(new Set(pageKeys),new Set(['home/','evidence/','sources/','data/','atlas/','mobilites/corridors','mobilites/travail','mobilites/contraintes','mobilites/climat','governance/au','governance/recs','governance/matrix','governance/sdgs','governance/gcm','governance/gcr','about/about','about/methodology','about/library','about/glossary']));
+assert.ok(SEARCH_PAGES.every(p=>p.title.fr&&p.title.en&&p.keywords.length>10),'bilingual search');
+assert.ok(app.includes('SEARCH_PAGES.forEach')&&app.includes('if(page){'),'reading pages are searchable and navigable');
+console.log('19 destinations éditoriales accessibles par la recherche globale.');
