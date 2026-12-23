@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const RACINE = 'C:/Users/bmkhy/datahub/src';
+const RACINE = path.resolve(__dirname,'../src');
 const fichiers = [];
 (function marcher(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {

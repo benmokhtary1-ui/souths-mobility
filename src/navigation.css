@@ -240,3 +240,52 @@ html body #contenu .rec-profile .browse-community {
 @media screen and (max-width:360px){
   #contenu .rec-bars button {padding-inline:.32rem;grid-template-columns:4.4em minmax(0,1fr) 3.32em auto;font-size:.88rem}
 }
+
+/* Focus and touch ergonomics: the selected item must stay visible under the
+   sticky chrome; a legend entry remains an actual target, not a tiny swatch. */
+@media screen {
+  .skip-link {position:fixed;transition:none}
+  .skip-link:focus {top:0}
+  html body main#contenu[data-section] .panneau-pays {
+    scroll-margin-block-start:var(--hub-chrome-offset, 9rem);
+  }
+  html body main#contenu[data-section] .panneau-pays:focus-visible {
+    outline:3px solid #b37931;outline-offset:3px;
+  }
+  html body main#contenu[data-section] .atlas-legend .atlas-bins button {
+    min-width:44px;min-height:44px;
+  }
+  html body main#contenu[data-section] .atlas-legend .atlas-bins button:focus-visible {
+    outline:2px solid #b37931;outline-offset:2px;
+  }
+  .mobility-sheet .sheet-search:focus-within {
+    outline:2px solid var(--sheet-mark);outline-offset:2px;
+  }
+  nav.nav-chrome .search-bar:focus-within {outline:2px solid var(--accent-deep);outline-offset:-2px}
+}
+@media screen and (max-width:850px) {
+  .nav-chrome .recherche-panneau .recherche-filtres button {min-height:44px}
+  html body main#contenu[data-section] .atlas-legend .atlas-bins button {
+    flex:1 1 3.1rem;min-width:44px;
+  }
+  html body main#contenu[data-section] .panneau-pays :is(.panneau-fermer,.atlas-neighbours button,.panneau-fiche) {
+    min-height:44px;min-width:44px;
+  }
+}
+@media screen and (max-height:500px) {
+  html body main#contenu[data-section] .panneau-pays {scroll-margin-block-start:1rem}
+}
+
+/* Keep a visible key-line in both themes: the lightest and darkest bins are
+   intentionally part of the quantitative palette, so do not change the fills. */
+@media screen {
+  html body main#contenu[data-section] .atlas-legend .atlas-bins button>span:first-child {
+    border:1px solid var(--ink-soft);
+    box-sizing:border-box;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  ::view-transition {pointer-events:none}
+  ::view-transition-old(page) {animation-duration:120ms}
+  ::view-transition-new(page) {animation-duration:210ms}
+}

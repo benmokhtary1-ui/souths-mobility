@@ -54,11 +54,11 @@ export const AFRICA_POINTS = {
 
 // Les cinq cadrages régionaux, en unités de la carte.
 export const AFRICA_CADRES_REGIONS = {
-  af_med: [70, -25, 709, 423],
-  af_west: [-29, 169, 548, 401],
-  af_central: [361, 193, 346, 756],
-  af_east: [545, 209, 492, 868],
-  af_south: [424, 725, 401, 663],
+  af_med: [77, -26, 702, 418],
+  af_west: [-31, 173, 554, 393],
+  af_central: [338, 194, 388, 683],
+  af_east: [540, 207, 522, 880],
+  af_south: [422, 668, 411, 737],
 };
 
 // Les douze cadrages des planches de l'Atlas, en unités de la carte.

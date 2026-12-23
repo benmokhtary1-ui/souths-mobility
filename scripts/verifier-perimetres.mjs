@@ -4,6 +4,7 @@ import {scopeCountries,regionSummary,regionLabels,countryMatches} from '../src/d
 import {countryData} from '../src/data/countries.js';
 import {buildReport,reportURL} from '../src/pdf/reports.js';
 import {renderReport} from '../src/pdf/renderReport.js';
+import {openingNote} from '../src/data/openingNote.js';
 
 const all=scopeCountries('all');
 assert.equal(all.length,54);
@@ -61,7 +62,10 @@ assert.equal(reportURL(new URL('https://example.test/ar/atlas/maroc?couche=ouvre
   'https://souths-mobility.vercel.app/fr/atlas/maroc?couche=ouvre');
 for(const lang of ACTIVES){
   const doc=buildReport({id:'home'},lang);
-  const chapters=doc.blocks.slice(0,2).flatMap(b=>b.cards);
+  const expected=openingNote(lang);
+  const chapterTitles=new Set(expected.chapters.map(c=>c.title));
+  const chapters=doc.blocks.flatMap(b=>b.cards||[]).filter(c=>chapterTitles.has(c.title));
+  assert.ok(doc.blocks.flatMap(b=>b.cards||[]).some(c=>c.paragraphs?.length===3&&c.refs?.length===expected.orientationRefs.length));
   assert.equal(chapters.length,4);
   const pdf=await renderReport(doc).text();
   for(const chapter of chapters){

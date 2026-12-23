@@ -28,8 +28,8 @@ export function CorridorCases({lang}){
         <h3 id={id+'-case'}>{tr(story.title,lang)}</h3>
         <div className="case-metric"><strong>{tr(story.value,lang)}</strong><span>{tr(story.unit,lang)}</span><small>{tr(story.date,lang)}</small></div>
         <p>{tr(story.body,lang)}</p>
-        <p className="case-limit"><b>{L('Limite de mesure : ','Measurement limit: ')}</b>{tr(story.limit,lang)}</p>
-        <p className="case-policy"><b>{L('Question pour l’action publique : ','Public policy question: ')}</b>{tr(story.policy,lang)}</p>
+        <p className="case-limit"><b>{L('Limite de mesure : ','Measurement limit: ')}</b>{tr(story.limit,lang)}</p>
+        <p className="case-policy"><b>{L('Question pour l’action publique : ','Public policy question: ')}</b>{tr(story.policy,lang)}</p>
         <Sources lang={lang} items={[{label:story.citation,url:story.url}]}/>
       </div>
     </article>

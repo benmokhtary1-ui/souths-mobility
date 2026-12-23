@@ -1,100 +1,98 @@
-// Indice Ibrahim de la gouvernance africaine (IIAG), Mo Ibrahim Foundation.
-// Rang global 2023, extrait du rapport 2024 de l’indice (54 pays).
-// L’IIAG est biennal et agrege 96 indicateurs sous quatre categories ; on ne
-// retient ici que le rang global, seule grandeur necessaire au croisement.
-//
-// Reserve : deux pays partagent le rang 24 et deux le rang 26 dans la source.
-
+// Mo Ibrahim Foundation. 2026 Ibrahim Index of African Governance (IIAG).
+// 2025 Overall Governance rank, report Key Findings, p. 13 (December 2026).
+// 96 indicators classified under four categories; edition covers 2016–2025.
+// Ranks 7, 30, 33 and 38 are shared. Preserve the publisher's tied ranks.
+// This rank is ordinal, not a cardinal governance score.
 export const iiagRank = {
  "ao": {
-  "iiag": 36
+  "iiag": 37
  },
  "bf": {
-  "iiag": 24
+  "iiag": 26
  },
  "bi": {
   "iiag": 43
  },
  "bj": {
-  "iiag": 13
+  "iiag": 12
  },
  "bw": {
-  "iiag": 5
+  "iiag": 4
  },
  "cd": {
   "iiag": 48
  },
  "cf": {
-  "iiag": 49
+  "iiag": 50
  },
  "cg": {
-  "iiag": 45
+  "iiag": 44
  },
  "ci": {
-  "iiag": 16
+  "iiag": 17
  },
  "cm": {
-  "iiag": 39
+  "iiag": 40
  },
  "cv": {
   "iiag": 3
  },
  "dj": {
-  "iiag": 38
+  "iiag": 35
  },
  "dz": {
-  "iiag": 18
+  "iiag": 19
  },
  "eg": {
-  "iiag": 24
+  "iiag": 25
  },
  "er": {
-  "iiag": 52
+  "iiag": 51
  },
  "et": {
-  "iiag": 29
+  "iiag": 30
  },
  "ga": {
-  "iiag": 32
+  "iiag": 24
  },
  "gh": {
-  "iiag": 7
+  "iiag": 9
  },
  "gm": {
-  "iiag": 20
+  "iiag": 21
  },
  "gn": {
   "iiag": 42
  },
  "gq": {
-  "iiag": 50
+  "iiag": 49
  },
  "gw": {
-  "iiag": 44
+  "iiag": 45
  },
  "ke": {
   "iiag": 10
  },
  "km": {
-  "iiag": 40
+  "iiag": 36
  },
  "lr": {
-  "iiag": 26
+  "iiag": 27
  },
  "ls": {
-  "iiag": 21
+  "iiag": 16
  },
  "ly": {
   "iiag": 46
  },
  "ma": {
-  "iiag": 8
+  "iiag": 7
  },
  "mg": {
-  "iiag": 34
+  "iiag": 38
  },
  "ml": {
-  "iiag": 37
+  "iiag": 33
  },
  "mr": {
   "iiag": 41
@@ -103,19 +101,19 @@ export const iiagRank = {
   "iiag": 2
  },
  "mw": {
-  "iiag": 19
+  "iiag": 20
  },
  "mz": {
-  "iiag": 28
+  "iiag": 29
  },
  "na": {
   "iiag": 6
  },
  "ne": {
-  "iiag": 30
+  "iiag": 33
  },
  "ng": {
-  "iiag": 33
+  "iiag": 38
  },
  "rw": {
   "iiag": 14
@@ -124,13 +122,13 @@ export const iiagRank = {
   "iiag": 1
  },
  "sd": {
-  "iiag": 51
+  "iiag": 52
  },
  "sl": {
   "iiag": 23
  },
  "sn": {
-  "iiag": 11
+  "iiag": 7
  },
  "so": {
   "iiag": 53
@@ -139,10 +137,10 @@ export const iiagRank = {
   "iiag": 54
  },
  "st": {
-  "iiag": 12
+  "iiag": 13
  },
  "sz": {
-  "iiag": 35
+  "iiag": 32
  },
  "td": {
   "iiag": 47
@@ -151,29 +149,31 @@ export const iiagRank = {
   "iiag": 22
  },
  "tn": {
-  "iiag": 9
+  "iiag": 11
  },
  "tz": {
-  "iiag": 15
+  "iiag": 18
  },
  "ug": {
-  "iiag": 26
+  "iiag": 28
  },
  "za": {
-  "iiag": 4
+  "iiag": 5
  },
  "zm": {
-  "iiag": 17
+  "iiag": 15
  },
  "zw": {
-  "iiag": 31
+  "iiag": 30
  }
 };
-
 export const IIAG_SOURCE = {
   label: {
-    fr: 'Mo Ibrahim Foundation — Indice Ibrahim de la gouvernance africaine, rapport 2024 (rang global 2023)',
-    en: 'Mo Ibrahim Foundation — Ibrahim Index of African Governance, 2024 report (2023 overall rank)',
+    fr: 'Mo Ibrahim Foundation — Indice Ibrahim de la gouvernance africaine, édition 2026 (rang global 2025)',
+    en: 'Mo Ibrahim Foundation — Ibrahim Index of African Governance, 2026 edition (2025 overall rank)',
   },
-  url: 'https://mo.ibrahim.foundation/our-research/iiag',
+  url: 'https://mo.ibrahim.foundation/sites/default/files/2026-10/2026-IIAG-key-findings_EN.pdf#page=13',
+  year: 2025,
+  edition: 2026,
+  portal: 'https://iiag.online/',
 };

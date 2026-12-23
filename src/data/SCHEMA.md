@@ -22,20 +22,22 @@ le Zimbabwe au Sud.
 
 | Champ | Contenu | Source | Réserve |
 |---|---|---|---|
-| `id` | identifiant numérique stable | interne | sert de clé d'URL |
+| `id` | code numérique ONU M49 du pays, conservé comme chaîne | UN DESA | sert aussi de clé d'URL |
 | `iso2` | code pays à deux lettres, minuscules | ISO 3166-1 | clé de jointure avec les autres modules |
 | `name` | `{ fr, en }` | — | jamais une chaîne simple |
-| `stock` | personnes nées à l'étranger résidant dans le pays | UN DESA, *International Migrant Stock* 2024 | une photo, pas un flux |
+| `stock` | stock estimé de migrants internationaux résidant dans le pays | UN DESA, *International Migrant Stock* 2024, Destination, table 1 | une photo, pas un flux ; pays de naissance, ou citoyenneté si nécessaire |
 | `female` | part des femmes parmi ces personnes, en % | UN DESA 2024 | |
-| `evolution` | part des migrants dans la population nationale, en % | UN DESA 2024 | |
+| `evolution` | stock de migrants internationaux en % de la population nationale | UN DESA 2024, Destination, table 3, les deux sexes | arrondi à une décimale |
 | `avoi` | ouverture des visas, note sur 100 | BAD & CUA, *Africa Visa Openness Report* 2026 | `visa2026.js`, annexe 2, score × 100. `avoi_2024` conserve la valeur historique arrondie. |
-| `remittances` | transferts de la diaspora, en % du PIB | Banque mondiale, *Remittances Data* 2024 | |
-| `idp_conflict` | déplacés internes par conflit | IDMC, *GRID* 2026, fin 2025 | ne franchissent aucune frontière |
-| `idp_disaster` | déplacés internes par catastrophe | IDMC, *GRID* 2026, fin 2025 | |
+| `remittances` | transferts personnels reçus en % du PIB | Banque mondiale, WDI, BX.TRF.PWKR.DT.GD.ZS (extrait 2026-07-13) | année dans `remittances_year` ; absence = null |
+| `idp_conflict` | personnes déplacées internes par conflit/violence, stock au 31 décembre 2025 | IDMC, GIDD/GRID 2026, `1_Displacement_data`, colonne D (valeurs arrondies) | couverture : 19/54 ; case vide = null, pas zéro |
+| `idp_disaster` | personnes déplacées internes par catastrophe, stock au 31 décembre 2025 | IDMC, GIDD/GRID 2026, `1_Displacement_data`, colonne J (valeurs arrondies) | couverture : 33/54 ; case vide = null, pas zéro |
 | `refugees_hosted` | réfugiés accueillis | HCR, *Refugee Data Finder* 2024 | |
 | `normlex` | conventions OIT ratifiées, par catégorie | OIT, base NORMLEX | `total` inclut les conventions techniques |
 | `au_treaties` | dépôt enregistré pour chacun des six instruments | `treatyLists.js`, sources et dates propres à chaque liste | base du score d'ancrage |
 | `history` | série `{ year, value }` | UN DESA | effectifs |
+
+Les chiffres IDMC portent sur les stocks en fin d’année, pas sur les mouvements enregistrés durant l’année. Les totaux sont des sommes des chiffres renseignés (28 995 700 pour les conflits et 2 756 304 pour les catastrophes), non des estimations exhaustives des 54 pays, et les couvertures diffèrent. Le rapprochement de deux indicateurs doit exclure les cellules non renseignées. Vérification reproductible directement sur les deux classeurs sources : `python scripts/verifier-pays-sources.py` (dépendance openpyxl).
 
 Les dates ISO dans `records` sont les dates de dépôt. `signed` indique une signature sans dépôt enregistré et `null` l’absence de mention dans cette édition. La situation peut avoir évolué depuis. Le champ CSV historique `au_treaties_ratified` énumère les dépôts recensés.
 
@@ -87,7 +89,7 @@ privé — et **le défaut ne se voit qu'à l'exécution, jamais au build**.
 |---|---|---|
 | `../censusData.js` | recensements 1970-2030, 54 pays | compilation de l'auteur d'après UNSD et UN DESA, statuts vérifiés en août 2026 sur les instituts nationaux |
 | `../unhcrData.js` | réfugiés, demandeurs, déplacés, apatrides — 52 pays, 2014 et 2024 | HCR, *Refugee Data Finder* |
-| `../iiagData.js` | rang de gouvernance 2023, 54 pays | Mo Ibrahim Foundation, IIAG |
+| `../iiagData.js` | rang ordinal de gouvernance globale 2025, 54 pays | Mo Ibrahim Foundation, IIAG 2026, *Key Findings*, p. 13 ; rangs ex æquo conservés |
 | `../narrativesData.js` | 79 affirmations évaluées | synthèses éditoriales avec références et limites |
 | `../africaMapPaths.js` | tracés SVG des 54 pays | — |
 

@@ -185,13 +185,14 @@ export function buildReport(input,language) {
     const forced=id==='forced';
     const rows=forced || !input.filter || input.filter==='tous' ? all : all.filter(c=>items.some(p=>p.id===c.id));
     header(forced?l('Refuge et asile','Refuge and asylum'):l('Déplacements internes','Internal displacement'),size(rows.length,'pays','countries')+'   /   '+(forced?'HCR · UNHCR   /   2014 – 2024':'IDMC   /   GRID 2026'),
-      forced?l('Effectifs par pays d’accueil. Les demandes d’asile en cours sont indiquées séparément. Le tiret indique une observation manquante.','Counts by host country. Pending asylum claims appear separately. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements survenus pendant l’année.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. These figures do not measure movements during the year.'));
+      forced?l('Effectifs par pays d’accueil. Les demandes d’asile en cours sont indiquées séparément. Le tiret indique une observation manquante.','Counts by host country. Pending asylum claims appear separately. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements survenus pendant l’année. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. These figures do not measure movements during the year. A dash indicates an unreported source value, not zero.'));
     if(forced){
       table(l('Protection internationale','International protection'),[[country,152],[l('Réfugiés 2014','Refugees 2014'),107],[l('Réfugiés 2024','Refugees 2024'),115],[l('Demandeurs 2024','Applicants 2024'),143]],ordered(all).map(c=>{
         const r=unhcrByCountry[c.iso2];return [name(c),num(r?.[2014]?.refugees),num(r?.[2024]?.refugees),num(r?.[2024]?.asylum)];
       }));cite('hcr');
+      table(l('Déplacements internes · fin 2025','Internal displacement · end of 2025'),[[country,237],[l('Conflits','Conflict'),140],[l('Catastrophes','Disasters'),140]],ordered(all).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster)]));cite('idp');
     }else{
-      const max=Math.max(0,...rows.map(c=>c.idp_disaster||0));
+      const max=Math.max(0,...rows.filter(c=>valid(c.idp_disaster)).map(c=>Number(c.idp_disaster)));
       table(l('Personnes déplacées à la fin de 2025','People displaced at end 2025'),[[country,151],[l('Conflits','Conflict'),103],[l('Catastrophes','Disasters'),106],[l('Catastrophes · échelle','Disasters · scale')+' '+num(max),157]],ordered(rows).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster),bar(c.idp_disaster,max)]));cite('idp');
     }
   } else if(id==='labour'){
@@ -216,7 +217,7 @@ export function buildReport(input,language) {
     header(l('Vérification des affirmations','Evidence check'),size(items.length,'affirmations','claims'),l('Chaque notice distingue l’affirmation examinée, le verdict éditorial et les limites des données. La robustesse des preuves n’est pas évaluée séparément.','Each entry separates the claim, the editorial verdict and the limits of the evidence. Evidence strength is not assessed separately.'));
     cards(l('Résultats et références','Results and references'),items.map((f,i)=>({
       title:(i+1)+'. '+t(f.narrative),body:t(f.verdict)+'   /   '+t(f.reality),
-      note:[t(f.limits),...[t(f.sources)].flat()].filter(Boolean).join('   ·   ')
+      note:[t(f.limits),...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),refs:f.source_links||[]
     })));
   } else if(id==='library'||id==='glossary'){
     const lib=id==='library';

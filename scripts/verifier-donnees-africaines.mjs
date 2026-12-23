@@ -2,11 +2,29 @@ import assert from 'node:assert/strict';
 import {countryData} from '../src/data/countries.js';
 import {voices,surveyKeys,diagnostic,labourSeries,ugandaBorders,median,spearman} from '../src/data/africanEvidence.js';
 import {unhcrByCountry} from '../src/unhcrData.js';
+import {iiagRank,IIAG_SOURCE} from '../src/iiagData.js';
 import {buildReport} from '../src/pdf/reports.js';
 
 const all=Object.values(countryData).flat();
 const surveyed=all.filter(c=>voices[c.iso2]);
 assert.equal(all.length,54);
+// IIAG 2026, Key Findings p.13: 2025 overall ranks, with official ties.
+assert.equal(IIAG_SOURCE.year,2025);
+assert.equal(IIAG_SOURCE.edition,2026);
+assert.equal(Object.keys(iiagRank).length,54);
+assert.ok(all.every(c=>iiagRank[c.iso2]));
+assert.deepEqual(Object.values(iiagRank).map(c=>c.iiag).sort((a,b)=>a-b),Array.from({length:54},(_,i)=>({8:7,31:30,34:33,39:38}[i+1]??i+1)));
+
+// Source coverage, not inferred zeros: verified against the GIDD workbook by
+// scripts/verifier-pays-sources.py. Keep this invariant in the Node checks too.
+assert.equal(all.filter(c=>Number.isFinite(c.idp_conflict)).length,19);
+assert.equal(all.filter(c=>Number.isFinite(c.idp_disaster)).length,33);
+assert.equal(all.filter(c=>c.idp_conflict===null).length,35);
+assert.equal(all.filter(c=>c.idp_disaster===null).length,21);
+assert.equal(all.find(c=>c.iso2==='cg').idp_disaster,8);
+assert.equal(all.reduce((sum,c)=>sum+(c.idp_conflict??0),0),28995700);
+assert.equal(all.reduce((sum,c)=>sum+(c.idp_disaster??0),0),2756304);
+
 assert.equal(surveyed.length,38);
 assert.equal(Object.keys(voices).length,38);
 for(const row of Object.values(voices)){
