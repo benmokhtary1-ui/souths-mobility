@@ -10,7 +10,7 @@ export function CorridorCases({lang}){
   const [current,setCurrent]=useState(corridorCases[0].id);
   const id=useId();
   const story=corridorCases.find(c=>c.id===current);
-  return <section className="corridor-cases" aria-labelledby={id}>
+  return <section id="corridor-cases" tabIndex={-1} className="corridor-cases" aria-labelledby={id}>
     <header><span className="story-kicker">{L('Au-delà des stocks','Beyond migration stocks')}</span>
       <h2 id={id}>{L('Sept réalités de mobilité, sept façons de les documenter','Seven mobility realities, seven ways to document them')}</h2>
       <p>{L('Se déplacer pour travailler, commercer, protéger sa famille ou conduire un troupeau ne relève pas des mêmes instruments d’observation. Les exemples suivants mêlent volontairement les situations, jamais les unités de compte.','Travelling for work, trade, family protection or livestock grazing requires different observation tools. These examples deliberately span situations, but never combine their counting units.')}</p>

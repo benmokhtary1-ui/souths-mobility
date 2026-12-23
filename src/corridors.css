@@ -34,3 +34,12 @@
  #contenu .corridor-maps .atlas-routes {min-width:0}
  #contenu .corridor-maps .atlas-jump {max-width:100%}
 }
+@media screen {
+ #contenu .case-controls {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+ #contenu .case-controls button {width:100%;min-width:0}
+ #contenu .case-jump {display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--accent-deep);font-weight:650;padding-inline:.5rem}
+}
+@media screen and (max-width:760px){
+ #contenu .case-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contenu .corridor-map-modes .case-jump {min-width:0;justify-content:center}
+}

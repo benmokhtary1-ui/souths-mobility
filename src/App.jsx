@@ -4862,10 +4862,11 @@ function AtlasRoutes({lang,go}){
   const L=faireL(lang);
   const [filter,setFilter]=useState('intra');
   const [running,play]=useState(false);
-  return <section className="corridor-maps">
+  return <section id="corridor-maps" tabIndex={-1} className="corridor-maps">
     <nav className="chart-select corridor-map-modes" aria-label={L('Objet de la carte','Map subject')}>
       {[[ 'intra',L('Stocks bilatéraux','Bilateral stocks')],['deplacement',L('Destinations de protection','Protection destinations')],['routes',L('Routes observées','Monitored routes')]].map(([key,label])=>
         <button key={key} type="button" className="couche-btn" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}>{label}</button>)}
+      {!go&&<a className="case-jump" href="#corridor-cases">{L('Voir les études de cas','See case studies')}<ArrowRight size={16} aria-hidden="true"/></a>}
     </nav>
     {filter==='intra'?<BilateralExplorer lang={lang}/>:<div className="atlas-routes">
       <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
