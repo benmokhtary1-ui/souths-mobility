@@ -17,7 +17,7 @@ export function JourneyMarker({lang}){
 export function ReadingJourney({lang}){
   const L=faireL(lang);
   return <nav id="parcours" className="reading-journey print:hidden" aria-label={L('Parcours de lecture suggéré','Suggested reading journey')}>
-    <div className="journey-heading"><h2>{L('Le parcours du Hub','The Hub’s reading journey')}</h2><p>{L('Quatre étapes, quatre questions, chacune accessible directement.','Four steps, four questions, each directly accessible.')}</p></div>
+    <div className="journey-heading"><h2>{L('Parcours de consultation','Reading sequence')}</h2></div>
     <ol>{JOURNEY_STEPS.map((s,i)=>{const step=s[lang]||s.fr;return <li key={s.key}>
       <a href={step.path}><span className="journey-number">{String(i+1).padStart(2,'0')}</span><span className="journey-label"><strong>{step.verb} <span className="journey-subject">· {step.subject}</span></strong><small>{step.text}</small></span><ArrowRight size={16} aria-hidden="true"/></a>
     </li>})}</ol>
@@ -32,7 +32,7 @@ export function NextReading({lang,tab}){
   const last=current===JOURNEY_STEPS.length-1;
   return <nav aria-label={L('Navigation du parcours','Journey navigation')} className="next-reading print:hidden">
     <a href={d.path} className="journey-next">
-      <span><small>{last?L('Après le parcours','After the journey'):L('Étape suivante','Next step')+' '+String(current+2).padStart(2,'0')+'/'+JOURNEY_STEPS.length}</small>
+      <span><small>{last?L('Projet et méthode','Project and method'):L('Étape suivante','Next step')+' '+String(current+2).padStart(2,'0')+'/'+JOURNEY_STEPS.length}</small>
       <strong>{d.verb} · {d.subject}</strong></span><ArrowRight size={18} aria-hidden="true"/>
     </a>
   </nav>;

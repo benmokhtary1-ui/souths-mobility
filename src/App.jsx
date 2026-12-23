@@ -1,3 +1,4 @@
+import {editorialAnchors} from './data/editorialAnchors.js';
 import {authorThesis} from './data/authorThesis.js';
 import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './ReadingJourney.jsx';
 import PermanentLink from './PermanentLink.jsx';
@@ -307,8 +308,8 @@ const PLAIN_TERMS = {
   },
   externalisation: {
     label: { fr: 'externalisation des frontières', en: 'border externalisation' },
-    fr: "Quand un État fait contrôler sa frontière loin de chez lui : en finançant et équipant les forces d’un pays tiers, en y postant des agents de liaison, ou en liant son aide à la coopération migratoire. La frontière se déplace ; le contrôle reste.",
-    en: 'When a state has its border policed far from home: by funding and equipping a third country’s forces, posting liaison officers there, or tying its aid to migration cooperation. The border moves; the control stays.',
+    fr: "Quand un État fait contrôler sa frontière loin de chez lui : en finançant et équipant les forces d’un pays tiers, en y postant des agents de liaison, ou en liant son aide à la coopération migratoire.",
+    en: 'When a state has its border policed far from home: by funding and equipping a third country’s forces, posting liaison officers there, or tying its aid to migration cooperation.',
   },
   diaspora: {
     label: { fr: 'diaspora', en: 'diaspora' },
@@ -399,8 +400,8 @@ const PLAIN_TERMS = {
   },
   entredeux: {
     label: { fr: "entre-deux national", en: "national in-between" },
-    fr: "L’espace où l’État se tient entre ce qu’il a signé au niveau continental et ce qu’il applique chez lui. Le régime s’y fait et s’y défait (Ben Mokhtar, 2026).",
-    en: "The space where a state stands between what it has signed continentally and what it applies at home. The regime is made and unmade there (Ben Mokhtar, 2026).",
+    fr: "Échelle d’analyse de la traduction des engagements continentaux et régionaux dans les règles, les procédures et les pratiques nationales (Ben Mokhtar, 2026).",
+    en: "Analytical scale for examining the translation of continental and regional commitments into national rules, procedures and practices (Ben Mokhtar, 2026).",
   },
   retour: {
     label: { fr: "retour volontaire ou forcé", en: "voluntary or forced return" },
@@ -658,7 +659,7 @@ const Terme = ({ k, lang = 'fr', children }) => {
           className="terme-pop"
           style={{ left: box.left, width: box.w, top: box.top }}
         >
-          <span className="terme-pop-lbl">{tr({ fr: 'En clair', en: 'In plain terms' }, lang)}</span>
+          <span className="terme-pop-lbl">{tr({ fr: 'Définition', en: 'Definition' }, lang)}</span>
           <span className="terme-pop-txt">{tr(entry, lang) || entry.fr}</span>
           {/* Une notion empruntee a un auteur se cite la ou elle est expliquee,
               pas seulement dans la bibliographie. */}
@@ -816,7 +817,7 @@ const PrefsLecture = ({ lang }) => {
 // seule : qui s’arrete la doit avoir compris l’essentiel.
 const EnClair = ({ lang = 'fr', fr, en, tone = 'accent' }) => (
   <p className={`en-clair en-clair--${tone}`}>
-    <span className="en-clair-lbl">{tr({ fr: 'En clair', en: 'In plain terms' }, lang)}</span>
+    <span className="en-clair-lbl">{tr({ fr: 'Définition', en: 'Definition' }, lang)}</span>
     <span className="en-clair-txt">{tr({ fr: fr, en: en }, lang)}</span>
   </p>
 );
@@ -1002,7 +1003,7 @@ const useAncresDeCitation = (lang, tab) => {
     const aller = () => {
       const id = decodeRoute(location.hash.slice(1));
       if (!id) return;
-      const cible = document.getElementById(id);
+      const cible = document.getElementById(id) || (Object.hasOwn(editorialAnchors,id)?document.getElementById(editorialAnchors[id]):null);
       if (!cible) return;
       for(let node=cible;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
       if(cible.matches('[id^="term-"],[id^="source-"]')){
@@ -3012,7 +3013,7 @@ const t = {
         method_title: "Ingénierie & source des données" 
       },
       // Le champ `plain` de chaque section n’est plus rendu : le bloc
-      // « En clair » a été retiré du bandeau (il redisait le descriptif, ou
+      // « Définition » a été retiré du bandeau (il redisait le descriptif, ou
       // définissait un mot que les « Repères » définissent déjà). Les textes
       // restent ici, traduits, tant qu’on n’a pas décidé de les supprimer.
       headers: {
@@ -3054,7 +3055,7 @@ const t = {
         governance: {
           badge: "Gouvernance & Cadres Stratégiques",
           title: "L’Afrique s’est dotée de ses propres instruments, souvent avant la norme mondiale.",
-          highlight: "Reste ce que les États en font.",
+          highlight: "Mise en œuvre nationale.",
           desc: "Six instruments continentaux et {etats} pays. La matrice compare les dépôts enregistrés par l’Union africaine.",
           plain: "Qui fixe les règles de circulation en Afrique — l’Union africaine, les blocs régionaux, ou chaque État ? Cette section montre les règles écrites, puis lesquelles s’appliquent réellement."
         },
@@ -3067,15 +3068,15 @@ const t = {
         },
         labour: {
           badge: "Travail & compétences",
-          title: "La mobilité africaine est d’abord",
-          highlight: "une mobilité de travail.",
+          title: "Migration",
+          highlight: "de travail.",
           desc: "La rubrique présente les statistiques de migration de travail en Afrique et les ratifications des instruments de l’OIT par pays.",
           plain: "Les mobilités de travail participent aux économies africaines. Cette section présente la population active migrante et les engagements en matière de droits du travail."
         },
         forced: {
           badge: "Déplacement forcé & protection",
-          title: "La mobilité qui ne franchit aucune frontière",
-          highlight: "et que les statistiques migratoires excluent.",
+          title: "Déplacements internes",
+          highlight: "et protection internationale.",
           desc: "Déplacements internes, refuge et apatridie relèvent de définitions et de mesures distinctes. Les cadres africains de protection s’articulent aux instruments internationaux et aux pratiques nationales.",
           plain: "Les déplacements peuvent se produire à l’intérieur d’un pays ou au-delà d’une frontière. Les premiers échappent aux stocks de migration internationale, mais sont documentés notamment par IDMC et le HCR selon leurs périmètres."
         },
@@ -3165,13 +3166,13 @@ const t = {
         intro_p2: "Les cartes, les fiches pays et les tableaux permettent de passer d’une comparaison continentale à l’examen d’un pays.",
         intro_p3: "Les sources couvrent la démographie, le travail, les transferts de fonds, la protection, les politiques publiques et le droit.",
         
-        research_title: "Pourquoi réunir ces sources ?",
+        research_title: "Harmonisation des sources",
         research_p1: "Les instituts nationaux, les organisations régionales et les agences internationales publient leurs résultats selon des calendriers différents.",
         research_p2: "Deux séries consacrées au même pays peuvent retenir des populations différentes. Une enquête peut distinguer les résidents selon le lieu de naissance, une autre selon la nationalité.",
         research_p3: "Le Hub indique les définitions retenues et les limites des rapprochements entre séries.",
         research_p4: "Les calculs et les choix de classement du Hub relèvent de sa responsabilité éditoriale.",
 
-        data_title: "Qui produit les données ?",
+        data_title: "Producteurs de données",
         data_p1: "Les instituts nationaux recensent les résidents. Les administrations enregistrent les titres délivrés. Les enquêtes recueillent les expériences et les intentions des personnes interrogées. Chaque source répond à une question différente.",
         data_list: [
           { name: "Commission de l’Union africaine (CUA)", url: "https://au.int/fr", logo: "au" },
@@ -3195,7 +3196,7 @@ const t = {
         data_p2: "Chaque jeu de données conserve sa source d’origine. Lorsque plusieurs institutions proposent des estimations différentes, ces divergences sont signalées et replacées dans leur contexte méthodologique. Les limites des données sont indiquées autant que possible afin de favoriser une lecture critique et éclairée.",
         data_p3: "Aucune statistique officielle n’est produite ici : la plateforme agit comme une infrastructure de consolidation, de contextualisation et de diffusion des connaissances.",
 
-        south_title: "Ce que les bases internationales voient mal",
+        south_title: "Lacunes de couverture statistique",
         south_p1: "Les grandes bases internationales couvrent inégalement le continent : ce qui relie l’Afrique au reste du monde y est mieux suivi que ce qui la relie à elle-même. La plateforme documente en priorité ce second versant :",
         south_list: [
           "Les migrations intra-africaines",
@@ -3210,7 +3211,7 @@ const t = {
         ],
         south_p2: "À plus long terme, cette approche a vocation à être progressivement étendue à d’autres régions du monde, notamment l’Amérique latine, les Caraïbes et l’Asie.",
 
-        evolution_title: "Ce qui existe, ce qui reste à construire",
+        evolution_title: "État du projet",
         evolution_p1: "Le projet évolue, enrichi au fil de la recherche. Plutôt que d’annoncer une feuille de route indistincte, la plateforme distingue ici ce qui est effectivement disponible de ce qui reste à construire.",
         evolution_done: [
           "Un observatoire des narratifs, confrontant les affirmations courantes aux données",
@@ -3230,13 +3231,13 @@ const t = {
         ],
         evolution_p2: "L’objectif est de construire progressivement une infrastructure de référence pour l’étude des mobilités humaines africaines.",
 
-        founder_title: "Qui porte ce projet",
+        founder_title: "Auteur du projet",
         founder_p1: "Yassine Ben Mokhtar, docteur en science politique et chercheur en relations internationales, a fondé African Mobility Hub.",
         founder_p2: "Ses recherches portent sur la gouvernance des migrations en Afrique et les relations entre institutions continentales, régionales et nationales.",
         founder_p3: "Ses travaux sont présentés séparément des publications des organismes producteurs de données.",
         founder_p4: "Les analyses, interprétations et éventuelles erreurs relèvent de la seule responsabilité de son auteur et n’engagent aucune institution avec laquelle il a collaboré.",
 
-        collab_title: "Contribuer, signaler, écrire",
+        collab_title: "Collaboration et contact",
         collab_p1: "Les collaborations académiques, institutionnelles et techniques sont bienvenues, qu’il s’agisse de jeux de données, de publications, de visualisations, de corrections, de projets communs ou de partenariats.",
         contact_p: "Pour toute question, proposition de collaboration ou contribution au projet :",
         disclaimer: "African Mobility Hub est un projet indépendant en développement actif. Les contenus, fonctionnalités et jeux de données sont régulièrement enrichis afin d’améliorer la couverture, la qualité et l’accessibilité des informations disponibles.",
@@ -3304,7 +3305,7 @@ const t = {
         method_title: "Engineering & Data Sourcing" 
       },
       // Le champ `plain` de chaque section n’est plus rendu : le bloc
-      // « En clair » a été retiré du bandeau (il redisait le descriptif, ou
+      // « Définition » a été retiré du bandeau (il redisait le descriptif, ou
       // définissait un mot que les « Repères » définissent déjà). Les textes
       // restent ici, traduits, tant qu’on n’a pas décidé de les supprimer.
       headers: {
@@ -3346,7 +3347,7 @@ const t = {
         governance: {
           badge: "Governance & Strategic Frameworks",
           title: "Africa built its own instruments, often ahead of the global norm.",
-          highlight: "What states do with them is another matter.",
+          highlight: "National implementation.",
           desc: "Six continental instruments and {etats} countries. The matrix compares deposits recorded by the African Union.",
           plain: "Who sets the rules of movement in Africa — the African Union, the regional blocs, or each state? This section shows the rules on paper, then which ones actually apply."
         },
@@ -3359,15 +3360,15 @@ const t = {
         },
         labour: {
           badge: "Labour & skills",
-          title: "African mobility is first and foremost",
-          highlight: "a mobility of labour.",
+          title: "Labour",
+          highlight: "migration.",
           desc: "Explore labour migration statistics in Africa and ratifications of ILO instruments by country.",
           plain: "Labour mobility contributes to African economies. This section presents migrant labour-force data and commitments on labour rights."
         },
         forced: {
           badge: "Forced displacement & protection",
-          title: "The mobility that crosses no border",
-          highlight: "and that migration statistics leave out.",
+          title: "Internal displacement",
+          highlight: "and international protection.",
           desc: "Internal displacement, refuge and statelessness involve distinct definitions and measurements. African protection frameworks interact with international instruments and national practice.",
           plain: "Displacement can take place within a country or across a border. The former is excluded from international migrant stocks but is documented by IDMC and UNHCR within their respective scopes."
         },
@@ -3457,13 +3458,13 @@ const t = {
         intro_p2: "Maps, profiles and tables let readers move from comparisons across Africa to individual countries.",
         intro_p3: "Sources cover demography, labour, remittances, protection, public policy and law.",
         
-        research_title: "Why bring these sources together?",
+        research_title: "Source harmonisation",
         research_p1: "National statistical offices, regional bodies and international agencies publish on different schedules.",
         research_p2: "Two series for the same country may cover different populations. One survey may classify residents by birthplace, another by citizenship.",
         research_p3: "The Hub documents definitions and limits to comparisons between series.",
         research_p4: "The Hub is responsible for its calculations and classifications.",
 
-        data_title: "Who produces the data?",
+        data_title: "Data producers",
         data_p1: "National statistical offices count residents. Administrative records track permits issued. Surveys capture respondents’ experiences and intentions. Each source answers a different question.",
         data_list: [
           { name: "African Union Commission (AUC)", url: "https://au.int/en", logo: "au" },
@@ -3487,7 +3488,7 @@ const t = {
         data_p2: "Each dataset retains its original source. When multiple institutions provide different estimates, these divergences are noted and placed within their methodological context. Data limitations are indicated as much as possible to encourage critical and informed reading.",
         data_p3: "No official statistics are produced here: the platform acts as an infrastructure for consolidation, contextualization, and knowledge dissemination.",
 
-        south_title: "What international databases see poorly",
+        south_title: "Statistical coverage gaps",
         south_p1: "The major international databases cover the continent unevenly: what links Africa to the rest of the world is better tracked than what links it to itself. The platform documents that second side first:",
         south_list: [
           "Intra-African migrations",
@@ -3502,7 +3503,7 @@ const t = {
         ],
         south_p2: "In the longer term, this approach is intended to be progressively extended to other regions of the world, notably Latin America, the Caribbean, and Asia.",
 
-        evolution_title: "What exists, what remains to be built",
+        evolution_title: "Project status",
         evolution_p1: "The project evolves, enriched as the research advances. Rather than announcing an undifferentiated roadmap, the platform distinguishes here between what is actually available and what remains to be built.",
         evolution_done: [
           "A narratives observatory testing common claims against the data",
@@ -3522,13 +3523,13 @@ const t = {
         ],
         evolution_p2: "The goal is to progressively build a benchmark infrastructure for the study of African human mobility.",
 
-        founder_title: "Who carries this project",
+        founder_title: "Project author",
         founder_p1: "African Mobility Hub was founded by Yassine Ben Mokhtar, a researcher in international relations with a doctorate in political science.",
         founder_p2: "His research examines migration governance in Africa and relations between continental, regional and national institutions.",
         founder_p3: "His research is presented separately from publications by data providers.",
         founder_p4: "Analyses, interpretations, and any potential errors are the sole responsibility of the author and do not commit any institution with which he has collaborated.",
 
-        collab_title: "Contribute, report, write",
+        collab_title: "Collaboration and contact",
         collab_p1: "Academic, institutional and technical collaborations are welcome — datasets, publications, visualizations, corrections, joint projects or partnerships alike.",
         contact_p: "For any questions, collaboration proposals, or contributions to the project:",
         disclaimer: "African Mobility Hub is an independent project in active development. Content, features, and datasets are regularly enriched to improve the coverage, quality, and accessibility of available information.",
@@ -4437,32 +4438,32 @@ const RechercheGlobale = ({ lang, aller }) => {
 const COUCHES_ATLAS = [
   // Sans `mene` : la carte, le panneau et la vue d’ensemble repondent ici meme.
   { cle: 'accueil', ind: () => mapIndicators.find(i => i.key === 'evolution'),
-    question:{fr:'Quelle part de la population est migrante ?',en:'What share of the population are migrants?'} },
-  { cle:'effectif', ind:() => mapIndicators.find(i=>i.key==='stock'), question:{fr:'Combien de migrants résident dans chaque pays ?',en:'How many migrants live in each country?'} },
+    question:{fr:'Migrants internationaux : part de la population',en:'International migrants: share of population'} },
+  { cle:'effectif', ind:() => mapIndicators.find(i=>i.key==='stock'), question:{fr:'Migrants internationaux : effectifs',en:'International migrant stocks'} },
 
   { cle: 'ouvre', ind: () => mapIndicators.find(i => i.key === 'avoi'), mene: 'governance', sousOnglet: 'recs',
-    question: { fr: 'Où les formalités de visa sont-elles les plus souples ?', en: 'Where are visa requirements least restrictive?' } },
+    question: { fr: 'Ouverture des visas', en: 'Visa openness' } },
   { cle: 'deplace', ind: () => mapIndicators.find(i => i.key === 'idp_conflict'), mene: 'mobilites', volet: 'contraintes',
-    question: { fr: 'Où les conflits déplacent-ils des personnes à l’intérieur de leur pays ?', en: 'Who flees without crossing a border?' } },
+    question: { fr: 'Déplacements internes liés aux conflits', en: 'Internal displacement due to conflict' } },
   // La mobilite climatique, deja mesuree : elle manquait a la carte alors que
   // la base la porte pays par pays.
   { cle: 'climat', ind: () => mapIndicators.find(i => i.key === 'idp_disaster'), mene: 'mobilites', volet: 'climat',
-    question:{fr:'Où recense-t-on des déplacements internes liés aux catastrophes ?',en:'Where is disaster displacement recorded?'} },
+    question:{fr:'Déplacements internes liés aux catastrophes',en:'Internal displacement due to disasters'} },
   // Qui porte la charge de la protection : la reponse dement le recit du
   // fardeau europeen mieux qu’un paragraphe.
   { cle: 'refugies', ind: () => mapIndicators.find(i => i.key === 'refugees_hosted'), mene: 'mobilites', volet: 'contraintes',
-    question: { fr: 'Qui héberge les réfugiés ?', en: 'Who hosts the refugees?' } },
+    question: { fr: 'Réfugiés accueillis', en: 'Refugees hosted' } },
   { cle: 'argent', ind: () => mapIndicators.find(i => i.key === 'remittances'), mene: 'mobilites', volet: 'travail',
-    question: { fr: "Quelle part du PIB représentent les transferts reçus ?", en: 'How large are remittances relative to GDP?' } },
+    question: { fr: "Transferts de fonds reçus (% du PIB)", en: 'Remittances received (% of GDP)' } },
   { cle: 'femmes', ind: () => mapIndicators.find(i => i.key === 'female'), mene: 'mobilites', volet: 'travail',
-    question:{fr:'Quelle est la part des femmes parmi les migrants ?',en:'What share of migrants are women?'} },
+    question:{fr:'Part des femmes parmi les migrants',en:'Share of women among migrants'} },
   { cle: 'ratifie', ind: () => CARTE_ANCRAGE, mene: 'governance', sousOnglet: 'au',
-    question:{fr:'Pour combien de textes chaque pays a-t-il déposé un instrument ?',en:'How many deposits are recorded for each country?'},
+    question:{fr:'Dépôts d’instruments de ratification ou d’adhésion',en:'Deposits of instruments of ratification or accession'},
     plain: { fr: "Nombre de dépôts enregistrés pour chaque pays parmi les six textes retenus.",
              en: 'Number of deposits recorded for each country across the six selected instruments.' },
     hint: { fr: "Décompte établi sur les listes officielles de statut de l’Union africaine.", en: 'Counted from the African Union’s official status lists.' } },
   { cle: 'compte', ind: () => CARTE_RECENSEMENT, mene: 'sources',
-    question: { fr: 'Où en sont les recensements ?', en: 'Who counts its people?' },
+    question: { fr: 'État des recensements', en: 'Census status' },
     plain: { fr: "Où en est chaque pays de son recensement. Une date annoncée puis reportée ne compte pas comme un recensement réalisé.",
              en: 'Where each country stands on its census. A date announced then postponed does not count as a census held.' },
     hint: { fr: 'Compilation de l’auteur d’après UNSD et UN DESA, statuts vérifiés en 2026 sur les instituts nationaux.', en: 'Compiled by the author from UNSD and UN DESA, statuses verified in 2026 against national institutes.' } },
@@ -4919,7 +4920,7 @@ function AtlasRoutes({lang,go}){
   return <section id="corridor-maps" tabIndex={-1} className="corridor-maps">
     <aside className="coverage-disclaimer" aria-labelledby="corridor-coverage-title">
       <span className="surtitre">{L('Périmètre de la connaissance','Scope of the evidence')}</span>
-      <h2 id="corridor-coverage-title">{L('Des mobilités bien plus vastes que ce que montrent les cartes','Mobility extends far beyond these maps')}</h2>
+      <h2 id="corridor-coverage-title">{L('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data')}</h2>
       <p>{tr(corridorCaveat,lang)}</p>
       <Sources lang={lang} items={corridorReferences}/>
     </aside>
@@ -5119,7 +5120,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest"
             style={{ color: 'var(--accent-deep)' }}
           >
-            {community ? L('Fiche de la communauté','Community profile')+' · '+tr(recNames[community.id],lang) : L('Approfondir cette question', 'Go deeper on this question')}
+            {community ? L('Fiche de la communauté','Community profile')+' · '+tr(recNames[community.id],lang) : L('Analyse thématique', 'Thematic analysis')}
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         )}
@@ -5134,8 +5135,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       <Reperes
         lang={lang}
         chapo={{ fr: "Comment lire cette section", en: 'How to read this section' }}
-        titre={{ fr: "Ce que contient une fiche pays, et d’où vient chaque ligne",
-                 en: 'What a country profile holds, and where each line comes from' }}
+        titre={{ fr: "Indicateurs et sources des fiches pays",
+                 en: 'Country profile indicators and sources' }}
         chapeau={{
           fr: "Choisissez un pays pour consulter ses données ou une région pour voir comment les résultats de plusieurs pays se combinent.",
           en: "Choose a country to see its figures or a region to see how national observations are combined.",
@@ -5148,13 +5149,13 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         ]}
         colonnes={[
           { fr: "Famille d’indicateurs", en: 'Family of indicators' },
-          { fr: 'Qui la produit', en: 'Who produces it' },
-          { fr: 'Ce qu’il faut en savoir', en: 'What to know about it' },
+          { fr: 'Source statistique', en: 'Statistical source' },
+          { fr: 'Précisions méthodologiques', en: 'Methodological notes' },
         ]}
         lignes={[
           { source: { fr: 'Démographie', en: 'Demography' },
             mesure: { fr: 'UN DESA, révision 2024.', en: 'UN DESA, 2024 revision.' },
-            angle: { fr: "Photographie à une date : additionner deux années ne donne pas un flux.", en: 'A snapshot at a date: adding two years does not produce a flow.' } },
+            angle: { fr: "Effectif à une date donnée ; les stocks de deux années ne s’additionnent pas pour calculer un flux.", en: 'A count at a reference date; stocks from two years cannot be added to calculate a flow.' } },
           { source: { fr: 'Mobilité contrainte', en: 'Forced mobility' },
             mesure: { fr: 'IDMC et HCR.', en: 'IDMC and UNHCR.' },
             angle: { fr: "Deux périmètres de suivi distincts : les deux séries sont affichées plutôt qu’harmonisées.", en: 'Two distinct monitoring perimeters: both series are shown rather than reconciled.' } },
@@ -5163,7 +5164,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             angle: {fr:"Transferts personnels et rémunération des salariés, en part du PIB.",en:"Personal transfers and compensation of employees as a share of GDP."} },
           { source: { fr: 'Droit', en: 'Law' },
             mesure: { fr: "Listes officielles de statut de l’Union africaine.", en: 'Official African Union status lists.' },
-            angle: { fr: "Le dépôt compte, pas la signature.", en: 'The deposit counts, not the signature.' } },
+            angle: { fr: "La matrice comptabilise les dépôts, distincts des signatures.", en: 'The matrix counts deposits separately from signatures.' } },
         ]}
         pied={{
           fr: "Les 54 fiches pays indiquent les années disponibles. Pour comparer deux valeurs, vérifiez aussi leur unité et leur population de référence.",
@@ -5219,7 +5220,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
 
         {display.distribution && (
           <div className="px-6 md:px-8 py-4 border-t border-slate-100">
-            <p className="mb-2">{L('Où vivent les migrants internationaux originaires des 54 pays ?', 'Where do international migrants from the 54 countries live?')}</p>
+            <p className="mb-2">{L('Répartition géographique des migrants originaires des 54 pays', 'Geographical distribution of migrants from the 54 countries')}</p>
             <div className="flex flex-wrap justify-between gap-2 text-[11px] font-bold mb-2">
               <span style={{ color: 'var(--accent-deep)' }}>
                 {tr(display.distribution[0].label, lang)} ({pourCent(display.distribution[0].value,lang)})
@@ -5557,7 +5558,7 @@ function EvidenceCarousel({items,selected,choose,lang}) {
       if(dest==null)return;e.preventDefault();move(dest);
     }}>
     <div className="claim-carousel-top">
-      <span>{L('À l’épreuve des faits','Testing the evidence')}</span>
+      <span>{L('Affirmations examinées','Claims assessed')}</span>
       <span role="status" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
     </div>
     <div className="claim-carousel-track" data-single={items.length===1}>
@@ -5742,8 +5743,8 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId,
 
       <Reperes
         lang={lang}
-        titre={{ fr: "Lire l’appréciation éditoriale",
-                 en: 'Reading the editorial assessment' }}
+        titre={{ fr: "Critères d’appréciation des affirmations",
+                 en: 'Claim assessment criteria' }}
         chapeau={{
           fr: "Chaque fiche confronte une affirmation aux données examinées. Le verdict indique ce que ces données permettent d’en dire. La robustesse des preuves n’est pas cotée séparément : consultez les sources et les limites de chaque fiche.",
           en: 'Each entry tests a claim against the evidence examined. The verdict describes what the evidence supports. Evidence strength is not rated separately: consult the sources and limitations in each entry.'
@@ -5883,7 +5884,7 @@ const GovernanceCross = ({ lang }) => {
             {L('Pays comparables','Comparable countries')} · {d.pts.length} / 54
           </span>
           <h4 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L('Gouvernance, dépôts de traités et visas évoluent-ils dans le même ordre ?', 'Do governance, treaty deposits and visa openness rank countries in the same order?')}
+            {L('Comparaison des indices de gouvernance, des dépôts de traités et de l’ouverture des visas', 'Comparison of governance, treaty deposits and visa openness')}
           </h4>
         </div>
   
@@ -6108,8 +6109,8 @@ const AnchoringMatrix = ({ lang }) => {
             {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
           </span>
           <h3 data-chapter="" className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L("Quels traités les États ont-ils rejoints ?",
-               'Which treaties have states joined?')}
+            {L("Participation des États aux traités",
+               'State participation in treaties')}
           </h3>
         </div>
   
@@ -6548,7 +6549,7 @@ const TabForced = ({ text, lang, children }) => {
       {/* Classements */}
       <Reveal delay={30} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-                 {tr({"fr": "Où se concentrent les besoins de protection ?", "en": "Where are protection needs concentrated?"},lang)}
+                 {tr({"fr": "Répartition géographique des populations concernées", "en": "Geographical distribution of the populations concerned"},lang)}
         </h2>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
             "Calculé sur les pays renseignés par les sources de la plateforme. Les stocks disponibles de déplacement lié aux conflits sont très concentrés ; l’absence de valeur source ne représente pas zéro.",
@@ -6638,7 +6639,7 @@ const TabForced = ({ text, lang, children }) => {
       {/* Solutions durables */}
       <Reveal delay={50} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-                 {tr({"fr": "Quelles solutions durables pour les personnes déplacées ?", "en": "What durable solutions are available to displaced people?"},lang)}
+                 {tr({"fr": "Solutions durables pour les personnes déplacées", "en": "Durable solutions for displaced people"},lang)}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
           {[
@@ -6736,11 +6737,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
       {volet === 'climat' ? (
         <Reperes
           lang={lang}
-          titre={{ fr: "Climat, environnement, immobilité : trois mots que les politiques confondent",
-                   en: 'Climate, environment, immobility: three words policy conflates' }}
+          titre={{ fr: "Mobilités environnementales : distinctions conceptuelles",
+                   en: 'Environmental mobility: conceptual distinctions' }}
           chapeau={{
-            fr: "Le climat n’est pas l’environnement, et rester n’est pas toujours choisir. Ces trois distinctions commandent la réponse publique : elles départagent ce qui se corrige localement de ce qui se négocie mondialement, et ce qui relève du départ de ce qui relève de l’impossibilité de partir.",
-            en: 'Climate is not the environment, and staying is not always choosing. These three distinctions drive the public response: they separate what can be corrected locally from what must be negotiated globally, and departure from the impossibility of departure.',
+            fr: "L’analyse distingue les facteurs climatiques des facteurs environnementaux plus larges, ainsi que les formes volontaires et contraintes d’immobilité. Les réponses publiques peuvent relever de l’aménagement local ou de la coopération internationale.",
+            en: 'The analysis distinguishes climatic factors from wider environmental factors, as well as voluntary and involuntary immobility. Public responses can involve local planning or international cooperation.',
           }}
           notions={[
             { mot: { fr: 'Climat', en: 'Climate' },
@@ -6786,25 +6787,25 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
       ) : volet === 'travail' ? (
         <Reperes
           lang={lang}
-          titre={{ fr: "Ce qui fait d’un départ une migration de travail",
-                   en: 'What makes a departure a labour migration' }}
+          titre={{ fr: "Migration de travail : définitions et droits",
+                   en: 'Labour migration: definitions and rights' }}
           chapeau={{
-            fr: "Ce volet mesure des personnes employées hors de leur pays, et l’écart entre le droit qui les protège sur le papier et celui qu’elles peuvent effectivement invoquer. Cet écart ne se lit qu’à condition de distinguer quatre notions que l’usage courant confond, et dont chacune commande une partie du raisonnement.",
-            en: 'This section measures people employed outside their own country, and the gap between the rights that protect them on paper and those they can actually invoke. That gap can be read only by distinguishing four notions that common usage runs together, each of which governs one part of the argument.'
+            fr: "Ce volet présente les statistiques de la population active migrante et les engagements conventionnels en matière de protection des travailleurs. Leur application effective nécessite des observations complémentaires.",
+            en: 'This section presents statistics on the migrant labour force and treaty commitments to worker protection. Assessing their implementation requires additional evidence.'
           }}
           notions={[
             { mot: { fr: 'Travailleur migrant', en: 'Migrant worker' },
               sens: { fr: "Pour l’OIT, la définition varie selon l’instrument : les conventions n° 97 et n° 143 visent notamment les personnes se déplaçant entre pays pour occuper un emploi salarié. La première partie de la n° 143 prévoit aussi des protections en situation irrégulière, tandis que sa deuxième partie traite notamment des travailleurs légalement présents.",
                       en: 'For the ILO, the definition depends on the instrument: Conventions No. 97 and No. 143 concern, in particular, people moving across countries for paid employment other than self-employment. Part I of No. 143 also addresses protections for workers in an irregular situation, while Part II concerns workers lawfully present.' } },
             { mot: { fr: 'Emploi informel', en: 'Informal employment' },
-              sens: { fr: "Un emploi sans contrat écrit, sans couverture sociale, ou dans une unité non enregistrée. C’est là que se trouve l’essentiel de l’emploi africain — et c’est ce que les enquêtes atteignent le plus mal, migrants compris.",
-                      en: 'Work without a written contract, without social coverage, or in an unregistered unit. This is where most African employment sits — and what surveys reach least well, migrants included.' } },
+              sens: { fr: "Un emploi sans contrat écrit, sans couverture sociale, ou dans une unité non enregistrée. L’emploi informel représente une part importante de l’emploi en Afrique et demeure difficile à documenter, notamment pour les travailleurs migrants.",
+                      en: 'Work without a written contract, without social coverage, or in an unregistered unit. Informal work accounts for a large share of employment in Africa and remains difficult to document, particularly among migrant workers.' } },
             { mot: { fr: 'Convention ratifiée', en: 'Ratified convention' },
               sens: { fr: "La ratification d’une convention de l’OIT, enregistrée dans NORMLEX, exprime le consentement de l’État à être lié par cet instrument. Les obligations conventionnelles s’appliquent selon ses conditions d’entrée en vigueur. La ratification ne démontre ni l’application effective de ces droits ni leur opposabilité en droit interne ; ce volet mesure l’engagement conventionnel.",
                       en: 'Ratification of an ILO convention, recorded in NORMLEX, expresses a state’s consent to be bound by the instrument. Treaty obligations apply in accordance with its entry-into-force provisions. Ratification proves neither the effective implementation of these rights nor their domestic enforceability; this section measures formal treaty commitments.' } },
             { mot: { fr: 'Gaspillage de compétences', en: 'Brain waste' },
-              sens: { fr: "Un migrant hautement qualifié occupant un emploi sans rapport avec ses diplômes, faute de reconnaissance de ses qualifications. La perte est double : pour la personne, et pour les deux pays.",
-                      en: 'A highly qualified migrant holding a job unrelated to their credentials, for want of recognition of their qualifications. The loss is twofold: for the person, and for both countries.' } },
+              sens: { fr: "Un migrant hautement qualifié occupant un emploi sans rapport avec ses diplômes, faute de reconnaissance de ses qualifications. Cette inadéquation peut limiter l’emploi des qualifications dans les pays d’origine et de destination.",
+                      en: 'A highly qualified migrant holding a job unrelated to their credentials, for want of recognition of their qualifications. This mismatch can limit the use of qualifications in origin and destination countries.' } },
           ]}
           pied={{
             fr: "Sources : OIT, conventions n° 97 et n° 143 et base NORMLEX ; Glossaire de la plateforme pour le gaspillage de compétences.",
@@ -6814,11 +6815,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
       ) : volet === 'corridors' ? null : (
       <Reperes
         lang={lang}
-        titre={{ fr: "Déplacé, réfugié, apatride, travailleur migrant : quatre statuts distincts",
-                 en: 'Displaced, refugee, stateless, migrant worker: four distinct statuses' }}
+        titre={{ fr: "Catégories juridiques et statistiques",
+                 en: 'Legal and statistical categories' }}
         chapeau={{
-          fr: "Où la personne a-t-elle cherché protection ? Le franchissement d’une frontière internationale distingue le déplacement interne de la recherche d’asile à l’étranger.",
-          en: "Where did the person seek protection? Crossing an international border distinguishes seeking asylum abroad from internal displacement.",
+          fr: "Le franchissement d’une frontière internationale distingue le déplacement interne de la recherche d’asile à l’étranger.",
+          en: "Crossing an international border distinguishes seeking asylum abroad from internal displacement.",
         }}
         notions={[
           { mot: { fr: 'Déplacé interne', en: 'Internally displaced person' },
@@ -6846,27 +6847,27 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             sens: { fr: "Aucun État ne le reconnaît comme son ressortissant, au sens de la Convention de 1954 que la Déclaration d’Abidjan (2015) engage l’Afrique de l’Ouest à mettre en œuvre. Sans nationalité, souvent sans papiers, il n’apparaît que là où un État accepte de le recenser.",
                     en: 'No state recognises them as a national, in the sense of the 1954 Convention which the Abidjan Declaration (2015) commits West Africa to implementing. Without nationality, often without papers, they appear only where a state agrees to count them.' } },
           { mot: { fr: 'Travailleur migrant', en: 'Migrant worker' },
-            sens: { fr: "Exerce une activité rémunérée dans un État dont il n’a pas la nationalité. Le mot dit un statut d’emploi, pas une durée ni un motif de départ.",
-                    en: 'Holds paid work in a state of which they are not a national. The word states an employment status, not a duration or a reason for leaving.' } },
+            sens: { fr: "Exerce une activité rémunérée dans un État dont il n’a pas la nationalité. Cette catégorie ne précise ni la durée ni le motif du déplacement.",
+                    en: 'Holds paid work in a state of which they are not a national. This category does not specify duration or reason for moving.' } },
         ]}
         colonnes={[
-          { fr: 'Qui compte', en: 'Who counts' },
-          { fr: 'Ce qu’il compte', en: 'What it counts' },
-          { fr: 'Ce qui lui échappe', en: 'What escapes it' },
+          { fr: 'Producteur de données', en: 'Data producer' },
+          { fr: 'Population ou mesure', en: 'Population or measure' },
+          { fr: 'Limites de couverture', en: 'Coverage limitations' },
         ]}
         lignes={[
           { source: { fr: 'HCR', en: 'UNHCR' },
             mesure: { fr: "Réfugiés, demandeurs d’asile, apatrides recensés, et une part des personnes déplacées internes.", en: 'Refugees, asylum seekers, recorded stateless people, and part of the internally displaced.' },
-            angle: { fr: "Ceux qui ne se présentent jamais à un guichet.", en: 'Those who never present themselves at a counter.' } },
+            angle: { fr: "Personnes non enregistrées par les dispositifs couverts.", en: 'People not recorded by the systems covered.' } },
           { source: { fr: 'IDMC', en: 'IDMC' },
             mesure: { fr: "Déplacés internes chaque année, par conflit et par catastrophe, séparément.", en: 'Internally displaced each year, by conflict and by disaster, separately.' },
-            angle: { fr: "Ce que devient un retour : le déplacé rentré sort du décompte sans qu’on sache ce qu’il a retrouvé.", en: 'What return amounts to: someone who goes home leaves the count with no record of what they found.' } },
+            angle: { fr: "Conditions de réinstallation et accès aux services après le retour.", en: 'Resettlement conditions and access to services following return.' } },
           { source: { fr: 'OIT', en: 'ILO' },
             mesure: { fr: "Travailleurs migrants, par branche et par sexe.", en: 'Migrant workers, by sector and by sex.' },
             angle: { fr: "Le travail informel, où se trouve l’essentiel de l’emploi africain.", en: 'Informal work, where most African employment sits.' } },
           { source: { fr: 'Banque mondiale', en: 'World Bank' },
             mesure: { fr: "Transferts de fonds passés par un canal déclaré.", en: 'Remittances sent through a declared channel.' },
-            angle: { fr: "Les envois de la main à la main, que personne n’enregistre.", en: 'Hand-to-hand transfers, which no one records.' } },
+            angle: { fr: "Transferts informels en espèces non couverts par la série.", en: 'Informal cash transfers outside the series’ coverage.' } },
         ]}
         pied={{
           fr: "Une même personne peut changer de statut au cours de son parcours. Additionner les effectifs de plusieurs dates risque de la compter plusieurs fois.",
@@ -6965,8 +6966,8 @@ const TabLabour = ({ text, lang, children }) => {
           lang={lang}
           kicker={L("Le volet travail", "The labour dimension")}
           title={L(
-            "Pourquoi deux éditions donnent-elles des chiffres différents ?",
-            "Why do editions give different figures?"
+            "Comparabilité des éditions statistiques",
+            "Comparability across statistical editions"
           )}
           sources={[
             { label: L(
@@ -7043,7 +7044,7 @@ const TabLabour = ({ text, lang, children }) => {
                 "The 4th edition draws the link itself: the rise in migrant worker numbers \"might be linked to relaxed migration restrictions and to the implementation of free movement provisions between African countries\".\n\nIt gives one measured case — within the East African Community, migrant workers rise from 1.14 million in 2008 to 2.69 million in 2019. And it notes that West, East and Southern Africa, where the ECOWAS, EAC and SADC protocols operate, concentrate 77.3% of the continent’s international migrants."
               )}</Prose>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start mt-3" lang={lang}>{L(
-                "Sur le périmètre des 54 pays documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent aussi des cadres régionaux et nationaux.",
+                "Sur le périmètre des 54 pays documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent également des cadres régionaux et nationaux.",
                 "Within the Hub’s 54-country scope, the official lists record 48 deposits for the AfCFTA agreement (22 May 2026), compared with four for the Protocol on Free Movement of Persons (8 August 2023). Across the African Union’s institutional membership, the AfCFTA has 49 deposits out of 55. The contrast reflects a gap in formal treaty commitments. Migrant workers’ rights and mobility practices also depend on regional and national frameworks."
               )}</Prose>
             <Sources lang={lang} items={[
@@ -7075,8 +7076,8 @@ const TabLabour = ({ text, lang, children }) => {
                 {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
               </span>
               <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-                {L("Quels instruments de l’OIT les pays ont-ils ratifiés ?",
-                   'Which ILO instruments have countries ratified?')}
+                {L("Ratification des instruments de l’OIT par pays",
+                   'Ratification of ILO instruments by country')}
               </h3>
             </div>
   
@@ -7307,7 +7308,7 @@ const TabClimat = ({ text, lang, children }) => {
         <AfricanCounterpoint
           lang={lang}
           kicker={L('Environnement et mobilités','Environment and mobility')}
-          title={L('Pourquoi les réponses varient-elles face au même aléa ?', 'Why do responses to the same hazard differ?')}
+          title={L('Facteurs de vulnérabilité et d’adaptation', 'Vulnerability and adaptation factors')}
           sources={[
             {label:L('GIEC (2022), groupe II, chapitre 9, Afrique','IPCC (2022), Working Group II, Chapter 9, Africa'),url:'https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/'},
             'Black et al. (2011). The effect of environmental change on human migration. Global Environmental Change, 21, S3–S11.',
@@ -7355,8 +7356,8 @@ const TabCorridors = ({ text, lang, children }) => {
       <AtlasRoutes lang={lang}/>
       <Reperes
         lang={lang}
-        titre={{ fr: "Un corridor, une route : deux objets qu’on confond",
-                 en: 'A corridor and a route: two objects that get confused' }}
+        titre={{ fr: "Corridors, routes et stocks bilatéraux",
+                 en: 'Corridors, routes and bilateral stocks' }}
         chapeau={{
           fr: "Un corridor est un espace de relations et de mobilités. Sa composante résidentielle peut être approchée par les stocks bilatéraux ; les trajets et circulations demandent d’autres observations.",
           en: 'A corridor is a space of relationships and mobilities. Its residential component can be approximated through bilateral stocks; journeys and circulation require other observations.'
@@ -7393,7 +7394,7 @@ const TabCorridors = ({ text, lang, children }) => {
       <AfricanCounterpoint
         lang={lang}
         kicker={L("Corridors", "Corridors")}
-        title={L("Que mesure une carte des migrations ?", "What does a migration map measure?")}
+        title={L("Stocks migratoires et limites de la cartographie", "Migrant stocks and limitations of mapping")}
 
         /* Sans liste de sources ici : le bloc complet, avec ses liens et sa
            réserve de millésime, suit immédiatement. Deux encadrés « Sources »
@@ -7435,13 +7436,13 @@ const TabCorridors = ({ text, lang, children }) => {
       {/* Ce que valent 64 % : la meme mesure, pour toutes les regions. La
           publication d'UN DESA la donne region par region ; on la pose sans
           trier, et l'ordre place l'Europe devant l'Afrique. */}
-      <EditorialDepth continuous title={L('Mettre les mobilités africaines en perspective mondiale','African mobility in global perspective')}>
+      <EditorialDepth continuous title={L('Les mobilités africaines dans le contexte mondial','African mobility in the global context')}>
 <BandeChiffres lang={lang} chiffres={[
         { valeur: '≈ 25', unite: { fr: 'millions', en: 'million' },
           quoi: { fr: 'd’Africains vivent dans un autre pays africain', en: 'Africans live in another African country' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
         { valeur: '+ 17', unite: { fr: '%', en: '%' },
-          quoi: { fr: 'de plus qu’en 2020 — et la part intra-africaine monte : 51,9 % en 2015, 53,0 % en 2020, 54,4 % en 2024',
+          quoi: { fr: 'de plus qu’en 2020. La part intra-africaine est passée de 51,9 % en 2015 à 53,0 % en 2020 et 54,4 % en 2024',
                   en: 'more than in 2020 — and the intra-African share is rising: 51.9% in 2015, 53.0% in 2020, 54.4% in 2024' },
           source: { fr: 'Calcul sur la matrice bilatérale d’UN DESA, 2024', en: 'Computed from UN DESA’s bilateral matrix, 2024' } },
         { valeur: '45,7', unite: { fr: 'millions', en: 'million' },
@@ -7775,8 +7776,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
         {activeSdgzTab === 'au' && <Reperes
         lang={lang}
-        titre={{ fr: "Signer, ratifier, déposer : ce qui engage réellement un État",
-                 en: 'Signing, ratifying, depositing: what actually binds a state' }}
+        titre={{ fr: "Signature, ratification, dépôt et entrée en vigueur",
+                 en: 'Signature, ratification, deposit and entry into force' }}
         chapeau={{
           fr: "La matrice compte les dépôts enregistrés par l’Union africaine. Pour savoir si un traité lie un État à une date donnée, il faut aussi vérifier ses clauses d’entrée en vigueur.",
           en: "The matrix counts deposits recorded by the African Union. Determining whether a treaty binds a state on a given date also requires checking its entry into force provisions."
@@ -7796,9 +7797,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     en: 'Conditions and time limits vary by treaty. A state joining later may be bound from a different date.' } },
         ]}
         colonnes={[
-          { fr: 'Famille de norme', en: 'Family of norm' },
-          { fr: 'Qui elle lie', en: 'Whom it binds' },
-          { fr: 'Sa limite', en: 'Its limit' },
+          { fr: 'Type d’instrument', en: 'Type of instrument' },
+          { fr: 'Champ d’application', en: 'Scope of application' },
+          { fr: 'Portée et limites juridiques', en: 'Legal scope and limitations' },
         ]}
         lignes={[
           { source: { fr: 'Traité continental', en: 'Continental treaty' },
@@ -7834,8 +7835,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </a>
             </div>
             <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-              {tr({ fr: "Les six cibles de l’Agenda 2030 qui engagent les mobilités",
-                    en: 'The six Agenda 2030 targets that bear on mobility' }, lang)}
+              {tr({ fr: "Cibles de l’Agenda 2030 relatives aux mobilités",
+                    en: 'Agenda 2030 targets related to mobility' }, lang)}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {text.sdg_section.sdg_points.map((pt, idx) => (
@@ -7901,7 +7902,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               lang={lang}
               accent="var(--accent-2)"
               kicker={tr({ fr: "Clef de lecture", en: "How to read it" }, lang)}
-              title={tr({"fr": "Quelle est la portée juridique du Pacte ?", "en": "What is the legal status of the Compact?"},lang)}
+              title={tr({"fr": "Portée juridique du Pacte", "en": "Legal status of the Compact"},lang)}
               sources={[
                 { label: tr({ fr: "Pacte mondial pour des migrations sûres, ordonnées et régulières — document final (par. 15 et 49)", en: "Global Compact for Safe, Orderly and Regular Migration — final outcome document (paras. 15 and 49)" }, lang),
                   url: "https://documents.un.org/doc/undoc/gen/n18/451/98/pdf/n1845198.pdf" },
@@ -7995,7 +7996,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   url: "https://au.int/en/pressreleases/20240828/senior-officers-validate-action-plan-gcm-implementation-africa" },
               ]}
             >
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Un an avant l’adoption du Pacte de Marrakech, l’Union africaine se dote d’une Position africaine commune. Élaborée en octobre 2017 sous le mot d’ordre « One Africa, One Voice, One Message », elle est portée devant les sessions ordinaires de 2018 du Conseil exécutif et de la Conférence. Le geste compte autant que le contenu : il s’agit de négocier un instrument mondial en bloc, avec une doctrine préalable, plutôt que d’y réagir État par État.", en: "A year before the Marrakech Compact was adopted, the African Union produced a Common African Position (CAP). It was drafted in October 2017 under the motto \"One Africa, One Voice, One Message\", and brought before the 2018 ordinary sessions of the Executive Council and the Assembly. The gesture matters as much as the content: it means negotiating a global instrument as a bloc, with a doctrine agreed beforehand, rather than reacting to it state by state." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Un an avant l’adoption du Pacte de Marrakech, l’Union africaine se dote d’une Position africaine commune. Élaborée en octobre 2017 sous le mot d’ordre « One Africa, One Voice, One Message », elle est portée devant les sessions ordinaires de 2018 du Conseil exécutif et de la Conférence. Cette position commune visait à coordonner les négociations des États africains sur le futur instrument mondial.", en: "A year before the Marrakech Compact was adopted, the African Union produced a Common African Position (CAP). It was drafted in October 2017 under the motto \"One Africa, One Voice, One Message\", and brought before the 2018 ordinary sessions of the Executive Council and the Assembly. The common position was intended to coordinate African states’ negotiations on the future global instrument." }, lang)}</Prose>
 
               <div className="aparte">
                 <Prose className="text-[13px] text-slate-600 leading-relaxed" lang={lang}>{tr({ fr: "« L’adoption d’une Position africaine commune sur le Pacte mondial sur les migrations sera guidée par le fait que la mobilité humaine et la libre circulation de toutes les personnes à l’intérieur du continent constituent l’un des piliers d’une Afrique intégrée. » (PAC, § 1.6)", en: "\"The adoption of a Common African Position on the Global Compact on Migration will be guided by the fact that human mobility and free movement of all persons within the continent constitute one of the pillars of an integrated Africa.\" (CAP, § 1.6)" }, lang)}</Prose>
@@ -8031,7 +8032,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 </ol>
               </div>
 
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Ces six domaines épousent délibérément l’architecture thématique du Pacte mondial : plutôt que de bâtir un cadre concurrent, l’Afrique occupe celui qui se négocie et y inscrit ses propres priorités. Ce qui a suivi relève de la mécanique bureaucratique plus que de la déclaration, et c’est là qu’il faut le chercher : une revue régionale africaine de la mise en œuvre du Pacte est conduite en 2021, un plan d’action continental est validé au niveau des hauts fonctionnaires en août 2024, puis adopté par le CTS-MRIDP à sa cinquième session en novembre 2025.", en: "These six domains deliberately mirror the thematic architecture of the Global Compact: rather than build a competing framework, Africa occupies the one under negotiation and writes its own priorities into it. What followed belongs to bureaucratic machinery more than to declarations, and that is where it must be looked for: an African regional review of implementation was held in 2021, a continental action plan was validated at senior-official level in August 2024, then adopted by the STC-MRIDP at its fifth session in November 2025." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Ces six domaines correspondent à la structure thématique du Pacte mondial et y inscrivent les priorités africaines. La mise en œuvre s’est poursuivie par une revue régionale africaine en 2021, la validation d’un plan d’action continental au niveau des hauts fonctionnaires en août 2024, puis son adoption par le CTS-MRIDP lors de sa cinquième session en novembre 2025.", en: "These six areas correspond to the Global Compact’s thematic structure and reflect African priorities. Implementation continued with an African regional review in 2021, validation of a continental action plan by senior officials in August 2024 and its adoption by the STC-MRIDP at its fifth session in November 2025." }, lang)}</Prose>
             </AfricanCounterpoint>
           </div>
         )}
@@ -8045,8 +8046,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </a>
             </div>
             <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-              {tr({ fr: "Les quatre objectifs du Pacte, et qui en porte la charge",
-                    en: 'The Compact’s four objectives, and who carries the load' }, lang)}
+              {tr({ fr: "Objectifs du Pacte et responsabilités des pays d’accueil",
+                    en: 'Compact objectives and responsibilities of host countries' }, lang)}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {text.sdg_section.gcr_objectifs.map((obj, idx) => (
@@ -8156,11 +8157,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <AtlasJump lang={lang} layer="ratifie"/>
               <AnchoringMatrix lang={lang} />
               <GovernanceCross lang={lang}/>
-              <EditorialDepth continuous title={L("De la norme à la mise en œuvre : institutions et programmes","From norms to implementation: institutions and programmes")}>
+              <EditorialDepth continuous title={L("Institutions et programmes de mise en œuvre","Implementation institutions and programmes")}>
 <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                 <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
-                 {tr({"fr": "Quels organes suivent les politiques migratoires ?", "en": "Which bodies monitor migration policy?"},lang)}
+                 {tr({"fr": "Institutions chargées du suivi des politiques migratoires", "en": "Institutions responsible for migration policy monitoring"},lang)}
                 </h3>
                 <div className="space-y-4">
                   <div className="bg-emerald-50/50 rounded-lg border border-emerald-100 overflow-hidden">
@@ -8262,7 +8263,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 <div className="flex items-start gap-4 mb-5">
                   <Briefcase className="w-6 h-6 text-teal-700 shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-teal-900">{tr({ fr: "Partenariats de compétences en action", en: "Global Skills Partnerships in Action" }, lang)}</h3>
+                    <h3 className="font-bold text-teal-900">{tr({ fr: "Partenariats de compétences", en: "Skills partnerships" }, lang)}</h3>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Au-delà des cadres continentaux, des accords bilatéraux appliquent déjà le modèle du « partenariat de compétences » entre États africains et européens. La formation y est financée conjointement avant le départ, de sorte que le pays d’origine reçoit une part de la valeur créée par la qualification, au lieu de la perdre entièrement au moment du départ. Le dispositif n’en est plus au stade de la proposition : il est documenté sur des promotions achevées.", en: "Beyond continental frameworks, bilateral agreements are already applying the \"skills partnership\" model between African and European states. Training is jointly funded before departure, so that the country of origin receives a share of the value the qualification creates instead of losing all of it at the moment of departure. The arrangement is no longer at the proposal stage: it is documented on completed cohorts." }, lang)}</Prose>
                   </div>
                 </div>
@@ -8356,7 +8357,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
         {activeSdgzTab === 'recs' && <div className="rec-analysis">
           <section className="rec-chart">
-            <h2>{L('Comment comparer les huit communautés régionales ?', 'How do the eight regional communities compare?')}</h2>
+            <h2>{L('Comparaison des communautés économiques régionales', 'Comparison of regional economic communities')}</h2>
             <p>{L('L’indice d’ouverture des visas (AVOI) mesure les conditions d’entrée des ressortissants des 53 autres pays africains. La moyenne d’une communauté porte sur cet ensemble de voyageurs. Elle ne mesure ni la réciprocité entre ses membres ni le droit de séjour ou de travail.',
               'The Africa Visa Openness Index (AVOI) measures entry requirements for nationals of the other 53 African countries. A community’s average covers all these travellers. It does not measure reciprocity among its members or rights to stay or work.')}</p>
             <h3>{L('Ouverture des visas','Visa openness')} · AVOI 2026</h3>
@@ -8387,7 +8388,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 {tr({fr:'54 pays · Entrée et séjour',en:'54 countries · Entry and stay'},lang)}
               </span>
               <h2 className="font-serif font-bold text-2xl md:text-3xl mb-4 leading-tight">
-                {tr({fr:'Combien de temps peut-on rester ?',en:'How long can a visitor stay?'},lang)}
+                {tr({fr:'Durées de séjour autorisées',en:'Permitted duration of stay'},lang)}
               </h2>
               <Prose className="text-slate-300 text-sm md:text-base leading-relaxed max-w-4xl" lang={lang}>{tr({fr:'La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.',en:'Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.'},lang)}</Prose>
             </div>
@@ -9045,8 +9046,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         badge={text.headers.data.badge}
         plate={"Pl. IV"}
         lang={lang}
-        title={mode==='data'?L('Que peut-on','What can we'):text.headers.data.title}
-        highlight={mode==='data'?L('comparer ?','compare?'):text.headers.data.highlight}
+        title={mode==='data'?L('Comparaison des','Comparison of'):text.headers.data.title}
+        highlight={mode==='data'?L('indicateurs','indicators'):text.headers.data.highlight}
         desc={mode==='data'?L('Examinez d’abord la couverture des séries et les réponses d’enquête, puis comparez deux indicateurs sur les pays documentés.','First examine the coverage of the series and survey responses, then compare two indicators across the countries covered.'):text.headers.data.desc}
         icon={Database}
       />
@@ -9056,7 +9057,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       {mode==='data' ? <>
 
       <Coverage lang={lang} exportRows={exportRows}/>
-      <EditorialDepth continuous title={L('La mobilité vue par les habitants · enquête Afrobarometer','Mobility through residents’ eyes · Afrobarometer survey')}>
+      <EditorialDepth continuous title={L('Perceptions des mobilités · enquête Afrobarometer','Perceptions of mobility · Afrobarometer survey')}>
         <SurveyPanel lang={lang} exportRows={exportRows}/>
       </EditorialDepth>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
@@ -9069,11 +9070,11 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           recensement, et ce qu’il rate, lit des nombres sans grammaire. */}
       <Reperes
         lang={lang}
-        titre={{ fr: "Comment se fabrique un chiffre sur les migrations",
-                 en: 'How a migration figure is made' }}
+        titre={{ fr: "Sources et méthodes de mesure des migrations",
+                 en: 'Sources and methods for measuring migration' }}
         chapeau={{
-          fr: "Aucune institution ne dénombre directement les migrants du monde : les agrégats internationaux combinent des observations nationales, des données institutionnelles et des estimations selon des méthodes propres à chaque série. Or ces instruments ne sont pas équivalents. Un recensement, un registre de séjour, une enquête auprès des ménages et un poste-frontière ne saisissent ni la même population, ni la même période, ni le même événement. Identifier celui dont un chiffre provient est donc l’opération à conduire avant toute interprétation, et elle commande la lecture de ce qui suit.",
-          en: 'No institution counts the world’s migrants directly: international aggregates combine national observations, institutional data and estimates under methods specific to each series. Those instruments are not equivalent. A census, a residence register, a household survey and a border post capture neither the same population, nor the same period, nor the same event. Identifying which one a figure comes from is therefore the operation to carry out before any interpretation, and it governs how everything below reads.'
+          fr: "Aucune institution ne dénombre directement les migrants du monde : les agrégats internationaux combinent des observations nationales, des données institutionnelles et des estimations selon des méthodes propres à chaque série. Or ces instruments ne sont pas équivalents. Un recensement, un registre de séjour, une enquête auprès des ménages et un poste-frontière ne saisissent ni la même population, ni la même période, ni le même événement. L’interprétation suppose d’identifier la source et son périmètre.",
+          en: 'No institution counts the world’s migrants directly: international aggregates combine national observations, institutional data and estimates under methods specific to each series. Those instruments are not equivalent. A census, a residence register, a household survey and a border post capture neither the same population, nor the same period, nor the same event. Interpretation requires identification of the source and its coverage.'
         }}
         notions={[
           { mot: { fr: 'Stock', en: 'Stock' },
@@ -9083,16 +9084,16 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
             sens: { fr: "Un flux migratoire international compte les changements de pays de résidence sur une période. Les registres de passage peuvent compter plusieurs voyages sans déménagement.",
                     en: "International migration flows count changes of country of residence during a period. Border records can count repeated trips without relocation." } },
           { mot: { fr: 'Millésime', en: 'Vintage' },
-            sens: { fr: "L’année à laquelle la mesure se rapporte, qui n’est pas celle de sa publication : un rapport paru en 2024 peut porter des stocks établis en 2020. Un chiffre cité sans son millésime ne peut donc être ni comparé à un autre, ni rapporté à un événement daté.",
-                    en: 'The year the measurement refers to, which is not the year of publication: a report issued in 2024 may carry stocks established in 2020. A figure quoted without its vintage can therefore be neither compared with another nor related to a dated event.' } },
+            sens: { fr: "Année de référence de la mesure, distincte de l’année de publication. Un rapport paru en 2024 peut présenter des stocks établis en 2020 ; les comparaisons doivent tenir compte de la période de référence.",
+                    en: 'Reference year of the measurement, distinct from the publication year. A report issued in 2024 may contain stocks established in 2020; comparisons must account for the reference period.' } },
           { mot: { fr: 'Compilateur', en: 'Compiler' },
-            sens: { fr: "L’organisation qui rassemble et harmonise les mesures nationales — UN DESA, HCR, IDMC, OIT, Banque mondiale. Elle ne produit pas la mesure : elle réunit ce que les États déclarent, dans l’état où ils le déclarent. Les lacunes des appareils nationaux se retrouvent donc, telles quelles, dans l’agrégat mondial.",
-                    en: 'The body that gathers and harmonises national measurements — UN DESA, UNHCR, IDMC, ILO, the World Bank. It does not produce the measurement: it assembles what states declare, in the state in which they declare it. The gaps in national systems therefore carry over, unchanged, into the global aggregate.' } },
+            sens: { fr: "Organisme qui rassemble, harmonise ou estime des données issues de sources nationales et institutionnelles, selon les méthodes propres à la série. La couverture et la comparabilité dépendent des observations disponibles et des traitements appliqués.",
+                    en: 'Organisation that compiles, harmonises or estimates data from national and institutional sources using methods specific to the series. Coverage and comparability depend on the observations available and the processing applied.' } },
         ]}
         colonnes={[
           { fr: 'Source', en: 'Source' },
-          { fr: 'Ce qu’elle voit', en: 'What it sees' },
-          { fr: 'Ce qu’elle manque', en: 'What it misses' },
+          { fr: 'Informations recueillies', en: 'Information collected' },
+          { fr: 'Limites de couverture', en: 'Coverage limitations' },
         ]}
         lignes={[
           { source: { fr: 'Recensement', en: 'Census' },
@@ -9113,7 +9114,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           en: "Check year, population and territory. The share among 47 questionnaires differs from coverage relative to all 54 countries on the platform."
         }}
       >
-        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Comment lire le rapport 2026 de l’OIM ?","en":"Reading the World Migration Report 2026"},lang)}</h2>
+        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Rapport 2026 de l’OIM : périmètre et données","en":"Scope and data of the World Migration Report 2026"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
         <Sources lang={lang} items={[{label:"UNSD · Measuring international migration · annexe 3",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"},{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
             </Reperes>
@@ -9133,7 +9134,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
       <Reveal className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Quelles dates retient-on pour le cycle 2010 ?', 'Which dates are included in the 2010 round?')}
+          {L('Période de référence du cycle 2010', 'Reference period for the 2010 census round')}
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
           <Prose lang={lang}>{L(
@@ -9214,8 +9215,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           accent="var(--accent-2)"
           kicker={L("La norme de référence", "The reference standard")}
           title={L(
-          "Quels critères définissent un recensement ?",
-          "What defines a census?"
+          "Critères de définition du recensement",
+          "Criteria for defining a census"
           )}
           sources={[
             { label: L(
@@ -9311,21 +9312,21 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         accent="var(--bad)"
         kicker={L("Questionnaires", "Questionnaires")}
         thesis={L(
-          "Quelles questions sur la migration figurent dans les recensements ?",
-          "Which migration questions appear in censuses?"
+          "Variables migratoires dans les questionnaires de recensement",
+          "Migration variables in census questionnaires"
         )}
       />
 
       <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
           <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900">
-            {L("Quelles questions les recensements posent-ils ?", "What do censuses ask?")}
+            {L("Couverture des variables migratoires", "Coverage of migration variables")}
           </h2>
-          <CsvButton atEnd onClick={exportCensusCSV} label={L("Profondeur des questions (CSV)", "Question depth (CSV)")} />
+          <CsvButton atEnd onClick={exportCensusCSV} label={L("Variables migratoires (CSV)", "Migration variables (CSV)")} />
         </div>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
-            "Part des 47 recensements africains du cycle 2010 comportant chaque question migratoire. La citoyenneté et le pays de naissance sont presque systématiques ; le motif du départ et la date d’arrivée disparaissent presque entièrement.",
-            "Share of the 47 African censuses in the 2010 round including each migration question. Citizenship and country of birth are near-systematic; reason for leaving and date of arrival almost entirely vanish."
+            "Part des 47 recensements africains rattachés au cycle 2010 comportant chaque variable migratoire. La citoyenneté et le pays de naissance sont fréquemment renseignés ; le motif de la migration et la date d’arrivée le sont beaucoup moins.",
+            "Share of the 47 African censuses assigned to the 2010 round including each migration variable. Citizenship and country of birth are frequently covered; reasons for migration and date of arrival are much less frequently included."
           )}</Prose>
 
         <div className="mb-8">
@@ -9368,7 +9369,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <p className="surtitre">
-            {L("Profondeur des questions migratoires (cycle 2010)", "Depth of migration questions (2010 round)")}
+            {L("Variables migratoires des recensements (cycle 2010)", "Census migration variables (2010 round)")}
           </p>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold" style={{ color: 'var(--accent-2)' }}>
             <span className="inline-block w-2 h-2" style={{ backgroundColor: 'var(--accent-2)' }} />
@@ -9416,8 +9417,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         accent="var(--ok)"
         kicker={L("Comparabilité", "Comparability")}
         thesis={L(
-          "Comment comparer des statistiques produites dans différents pays ?",
-          "How can statistics from different countries be compared?"
+          "Comparabilité internationale des statistiques",
+          "International comparability of statistics"
         )}
       />
 
@@ -9580,7 +9581,7 @@ const TabGlossary = ({ lang, text, exportGlossaryCSV, children }) => {
                   {t.stakes && (
                     <div className="aparte mt-3">
                       <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
-                        {tr({ fr: "Ce que la définition change", en: "What the definition changes" }, lang)}
+                        {tr({ fr: "Portée de la définition", en: "Implications of the definition" }, lang)}
                       </p>
                       <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(t.stakes, lang)}</Prose>
                     </div>
@@ -9960,7 +9961,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
       <section ref={methodRef} id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
           <span className="essay-kicker">{L('Méthode et sources','Methods and sources')}</span>
-          <h2>{L('De la connaissance à la preuve','From knowledge to evidence')}</h2>
+          <h2>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h2>
           <p className="project-lead">{L('La méthode prolonge le cadre intellectuel du projet. Elle rend les comparaisons discutables, les chiffres vérifiables et leurs limites explicites.','The method extends the project’s intellectual framing, making comparisons open to scrutiny, figures verifiable and their limits explicit.')}</p>
         </header>
         <div className="method-coverage"><p>{tr(coverageCaveat,lang)}</p><Sources lang={lang} items={[coverageReference]}/></div>

@@ -103,7 +103,7 @@ export default function BilateralExplorer({lang='fr'}) {
   return <section className="bilateral-explorer" aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
       <span className="surtitre">{L('Atlas des liens bilatéraux','Atlas of bilateral links')}</span>
-      <h2>{L('Où vivent les migrants originaires d’un autre pays africain ?','Where do migrants originating in another African country live?')}</h2>
+      <h2>{L('Stocks bilatéraux de migrants intra-africains','Bilateral stocks of intra-African migrants')}</h2>
       <p>{L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
     </header>
     <div className="bilateral-controls print:hidden">

@@ -121,7 +121,7 @@ export function ProjectAnalysis({lang,exportsBar}){
       <p className="framing-outlook">{L('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar,','The project builds in part on Yassine Ben Mokhtar’s doctoral research,')} <cite>Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national</cite> {L('(Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','(International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')}</p>
     </div>
     <section className="framing-evidence-block" aria-labelledby="framing-evidence-title">
-      <header><span className="essay-kicker">{L('Quatre regards complémentaires','Four complementary perspectives')}</span><h2 id="framing-evidence-title">{L('Le cadre à l’épreuve des faits','Testing the framing against evidence')}</h2></header>
+      <header><h2 id="framing-evidence-title">{L('Repères empiriques et institutionnels','Empirical and institutional evidence')}</h2></header>
       <div className="framing-evidence">
         {note.chapters.map(({id})=><div className="framing-evidence-item" key={id}><EvidenceFigure id={id} lang={lang}/><div className="framing-figure-ref">{L('Source','Source')}{cite(note.figureRefs[id])}</div></div>)}
       </div>

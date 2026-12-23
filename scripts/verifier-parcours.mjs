@@ -74,3 +74,22 @@ assert.ok(app.includes('const authorPublications = [\n  authorThesis,'));
 assert.ok(app.includes('Number(Boolean(b.featured))-Number(Boolean(a.featured))'));
 assert.ok(app.includes('const previousSection=useRef(readingPage)'));
 console.log('Thèse non publique : notice cohérente, titre de référence et accès contrôlés.');
+
+// The entry points use descriptive labels, not rhetorical announcement copy.
+// Official media titles and the actual claims being assessed are untouched.
+const {sectionIntro}=await import('../src/editorial.js');
+for(const lang of ['fr','en']) {
+  for(const key of ['atlas','evidence','data','forced','labour','climat','corridors','governance','library','glossary','methodology']){
+    const intro=sectionIntro(key,lang);
+    assert.ok(intro.title&&intro.highlight&&intro.desc);
+    assert.doesNotMatch(intro.title+' '+intro.highlight,/\?/);
+  }
+}
+const journey=readFileSync(new URL('../src/ReadingJourney.jsx',import.meta.url),'utf8');
+assert.ok(!journey.includes('Quatre étapes, quatre questions')&&!journey.includes('Four steps, four questions'));
+assert.ok(!app.includes('Qui elle lie')&&!app.includes('Whom it binds'));
+assert.ok(app.includes('Champ d’application')&&app.includes('Scope of application'));
+const {editorialAnchors}=await import('../src/data/editorialAnchors.js');
+assert.equal(editorialAnchors['qui-porte-ce-projet'],'auteur-du-projet','legacy heading fragment');
+assert.equal(editorialAnchors['qui-produit-les-donnees'],'producteurs-de-donnees');
+console.log('Intitulés descriptifs FR/EN et compatibilité des anciens repères contrôlés.');
