@@ -16,3 +16,14 @@ assert.ok(app.includes('!popRef.current?.contains(e.target)'), 'pointer events m
 assert.ok(app.includes('aria-controls={open && box ? popId : undefined}'));
 assert.ok(app.includes('ouvert ? construireIndex(lang) : []'));
 console.log('Glossaire : frontières de mots, pluriels, positions exactes, deux notions distinctes au maximum, accès aux sources.');
+const {PLAIN_TERMS}=await import('../src/data/plainTerms.js');
+for(const [key,term] of Object.entries(PLAIN_TERMS)){
+  assert.ok(term.fr&&term.en&&term.label.fr&&term.label.en,key);
+  if(term.source)assert.ok(/^https:\/\//.test(term.source.url),key);
+}
+assert.match(PLAIN_TERMS.pdi.fr,/déjà migré entre États/);
+assert.match(PLAIN_TERMS.pdi.en,/previously migrated between states/);
+assert.match(PLAIN_TERMS.residence.fr,/conditions et la durée/);
+assert.match(PLAIN_TERMS.apd.en,/Concessional public financing/);
+assert.ok(PLAIN_TERMS.cedeao.source.url.includes('treaties.un.org'));
+console.log('Définitions contextuelles : cohérence bilingue et références juridiques directes.');
