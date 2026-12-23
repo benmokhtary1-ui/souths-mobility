@@ -63,6 +63,7 @@ import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
 import './system.css';
 import './flow.css';
+import './harmony.css'; // shared final visual grammar
 import Sources from './Sources.jsx';
 import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
 import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
@@ -4643,7 +4644,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             aria-label={L('Chercher un pays sur la carte', 'Search for a country on the map')}
             placeholder={L('Chercher un pays…', 'Search a country…')}
             className="w-full text-[13px] ps-9 pe-3 py-2 border"
-            style={{ backgroundColor: 'var(--paper-raised)', borderColor: 'var(--rule)', borderRadius: 999 }}
+            
           />
           {searchTerm.trim().length>=2 && !suggestions.length && <p className="atlas-no-match" role="status">
             {L('Aucun pays trouvé dans cette zone.','No country found in this area.')}
@@ -5283,7 +5284,6 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
               aria-label={L('Rechercher parmi les affirmations v\u00e9rifi\u00e9es', 'Search the fact-checked claims')}
               placeholder={L("Rechercher une affirmation, une donn\u00e9e, un th\u00e8me\u2026", "Search a claim, a figure, a theme\u2026")}
               className="w-full ps-9 pe-3 py-2.5 text-sm bg-transparent border border-slate-200 focus:outline-none"
-              style={{ borderRadius: 999 }}
             />
           </div>
           <span className="claim-filter-count" role="status" aria-label={L('Affirmations correspondantes','Matching claims')}>{results.length}/{evidenceCheckData.length}</span>
@@ -6240,13 +6240,13 @@ const TabForced = ({ text, lang, children }) => {
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
                  {tr({"fr": "Solutions durables pour les personnes déplacées", "en": "Durable solutions for displaced people"},lang)}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
+        <div className="editorial-columns">
           {[
             { t: L('Rapatriement volontaire', 'Voluntary repatriation'), d: L("Le retour au pays d’origine, librement consenti et dans la sécurité. Suppose que la cause du départ ait cessé — condition rarement réunie dans les situations prolongées.", 'Return to the country of origin, freely consented and in safety. Presupposes that the cause of flight has ceased — a condition rarely met in protracted situations.') },
             { t: L('Intégration locale', 'Local integration'), d: L("L’installation durable dans le pays d’asile, avec accès à un statut, au travail et aux services. Fréquente dans les faits, rarement consacrée par le droit.", 'Durable settlement in the country of asylum, with access to status, work and services. Common in fact, seldom enshrined in law.') },
             { t: L('Réinstallation', 'Resettlement'), d: L("Le transfert vers un pays tiers. Les places offertes chaque année couvrent une fraction des besoins : un dispositif de protection ciblée.", 'Transfer to a third country. The places offered each year cover a fraction of the need: a targeted protection mechanism.') },
           ].map((x, i) => (
-            <div key={i} className="border border-slate-200 p-5 lift">
+            <div key={i} className="editorial-column">
               <span className="block font-serif font-bold text-slate-900 mb-2">{x.t}</span>
               <p className="text-xs text-slate-600 leading-relaxed text-start">{x.d}</p>
             </div>
@@ -6838,7 +6838,7 @@ const TabClimat = ({ text, lang, children }) => {
       <FieldNotes lang={lang} topic="climate"/>
 
       {/* Les trois chiffres qui cadrent le volet. */}
-      <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
+      <Reveal className="editorial-columns">
         {[
           { v: formatNumber(totalCata, lang), l: L('Déplacés par une catastrophe', 'Displaced by disaster'),
             s:L('fin 2025 · IDMC · '+coverageCata+'/'+pays.length+' pays renseignés','end of 2025 · IDMC · '+coverageCata+'/'+pays.length+' countries reported') },
@@ -6847,7 +6847,7 @@ const TabClimat = ({ text, lang, children }) => {
           { v: nbDomine + '/' + nbComparables, l: L('Pays où les déplacements liés aux catastrophes sont plus nombreux', 'Countries with more disaster-related displacement'),
             s:L('parmi les pays renseignés pour les deux causes','among countries with both causes reported') },
         ].map((k, i) => (
-          <div key={i} className="bg-white border border-slate-200 p-5 lift">
+          <div key={i} className="editorial-column editorial-column--metric">
             <span className="num block font-serif font-bold text-slate-900 text-2xl">{k.v}</span>
             <span className="block text-xs font-bold text-slate-700 mt-1">{k.l}</span>
             <span className="block text-[11px] mt-1" style={{ color: 'var(--label)' }}>{k.s}</span>
@@ -6913,14 +6913,14 @@ const TabClimat = ({ text, lang, children }) => {
             'Une sécheresse peut réduire les revenus agricoles, inciter une partie du ménage à chercher du travail ailleurs ou priver la famille des moyens de partir. Les effets dépendent notamment des ressources, des réseaux et de l’accès aux services.',
             'Drought can reduce farm income, lead a household member to seek work elsewhere or leave a family unable to afford a move. Outcomes depend in part on assets, networks and access to services.'
           )}</Prose>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
+          <div className="editorial-columns">
             {[
               {t:L('Déplacement','Displacement'),d:L('Après une inondation, distinguer les évacuations immédiates des situations qui se prolongent après la décrue.','After flooding, distinguish immediate evacuations from displacement that persists after waters recede.')},
               {t:L('Mobilité saisonnière','Seasonal mobility'),d:L('Dans les espaces pastoraux, les itinéraires varient avec l’eau, les pâturages et les conditions d’accès aux terres.','In pastoral areas, routes vary with water, pasture and access to land.')},
               {t:L('Immobilité','Immobility'),d:L('Rester peut relever d’un choix ou de contraintes de coût, de santé ou de sécurité.','Staying may reflect a preference or constraints such as cost, health or safety.')},
 
             ].map((x, i) => (
-              <div key={i} className="border border-slate-200 p-5 lift">
+              <div key={i} className="editorial-column">
                 <span className="block font-serif font-bold text-slate-900 mb-2">{x.t}</span>
                 <p className="text-xs text-slate-600 leading-relaxed text-start">{x.d}</p>
               </div>
@@ -7734,20 +7734,20 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <AnchoringMatrix lang={lang} />
               <GovernanceCross lang={lang}/>
               <EditorialDepth continuous title={L("Institutions et programmes de mise en œuvre","Implementation institutions and programmes")}>
-<div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
+<div className="institution-register">
                 <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
                  {tr({"fr": "Institutions chargées du suivi des politiques migratoires", "en": "Institutions responsible for migration policy monitoring"},lang)}
                 </h3>
-                <div className="space-y-4">
-                  <div className="bg-emerald-50/50 rounded-lg border border-emerald-100 overflow-hidden">
-                    <div className="px-6 pt-6 pb-2">
+                <div className="institution-groups">
+                  <div className="institution-group">
+                    <div className="institution-group-heading">
                       <div className="flex items-start justify-between gap-4 flex-wrap">
                         <h4 className="font-bold text-emerald-900">
                           {tr({ fr: "Comité technique spécialisé sur la migration, les réfugiés et les personnes déplacées (STC-MRIDPs)", en: "Specialized Technical Committee on Migration, Refugees & IDPs (STC-MRIDPs)" }, lang)}
                         </h4>
                         <span className="flex items-center gap-2 shrink-0">
-                          <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-sm uppercase tracking-widest">
+                          <span className="institution-count">
                             {tr({ fr: "5 sessions depuis 2015", en: "5 sessions since 2015" }, lang)}
                           </span>
                         </span>
@@ -7755,31 +7755,31 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     </div>
                     {/* Le paragraphe reste hors du bouton : ses termes de glossaire
                         sont eux-memes cliquables. */}
-                    <div className="px-6 pb-6"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
+                    <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
                     </div>
 
-                      <div className="px-6 pb-6 pt-2 border-t border-emerald-100 space-y-3 animate-in fade-in duration-300">
+                      <ul className="institution-sessions">
                         {stcSessions.map((s, idx) => (
-                          <div key={idx} className="bg-white p-4 rounded-lg border border-slate-200">
+                          <li key={idx} className="institution-session">
                             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
                               <span className="font-bold text-slate-900 text-xs">{tr(s.num, lang)} — {tr(s.date, lang)}</span>
                               <span className="surtitre">{tr(s.format, lang)}</span>
                             </div>
-                            <Prose className="text-xs text-emerald-700 font-bold mb-1.5" lang={lang}>{tr(s.focus, lang)}</Prose>
+                            <Prose className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
                             <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
                   </div>
-                  <div className="bg-amber-50/50 rounded-lg border border-amber-100 overflow-hidden">
-                    <div className="px-6 pt-6 pb-2">
+                  <div className="institution-group">
+                    <div className="institution-group-heading">
                       <div className="flex items-start justify-between gap-4 flex-wrap">
                         <h4 className="font-bold text-amber-900">
                           {tr({ fr: "Forum panafricain sur la migration (PAFoM)", en: "Pan-African Forum on Migration (PAFoM)" }, lang)}
                         </h4>
                         <span className="flex items-center gap-2 shrink-0">
-                          <span className="text-[9px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-sm uppercase tracking-widest">
+                          <span className="institution-count">
                             {tr({ fr: "9 sessions depuis 2015", en: "9 sessions since 2015" }, lang)}
                           </span>
                         </span>
@@ -7787,20 +7787,20 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     </div>
                     {/* Le paragraphe reste hors du bouton : ses termes de glossaire
                         sont eux-memes cliquables. */}
-                    <div className="px-6 pb-6"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Créé en 2006 par la décision EX.CL/276(IX) du Conseil exécutif, le PAFoM est le processus consultatif continental de référence. Il s’est réuni pour la première fois à Accra en 2015. Il rassemble les États membres de l’UA, les CER, les processus régionaux de Rabat et de Khartoum et les agences onusiennes, pour façonner les politiques migratoires africaines.", en: "Created by Executive Council Decision EX.CL/276(IX) in 2006, PAFoM is the continent’s flagship consultative process; it first convened in Accra in 2015. It brings together AU member states, RECs, regional processes such as Rabat and Khartoum, and UN agencies to shape African migration policy." }, lang)}</Prose>
+                    <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Créé en 2006 par la décision EX.CL/276(IX) du Conseil exécutif, le PAFoM est le processus consultatif continental de référence. Il s’est réuni pour la première fois à Accra en 2015. Il rassemble les États membres de l’UA, les CER, les processus régionaux de Rabat et de Khartoum et les agences onusiennes, pour façonner les politiques migratoires africaines.", en: "Created by Executive Council Decision EX.CL/276(IX) in 2006, PAFoM is the continent’s flagship consultative process; it first convened in Accra in 2015. It brings together AU member states, RECs, regional processes such as Rabat and Khartoum, and UN agencies to shape African migration policy." }, lang)}</Prose>
                     </div>
 
-                      <div className="px-6 pb-6 pt-2 border-t border-amber-100 space-y-3 animate-in fade-in duration-300">
+                      <ul className="institution-sessions">
                         {pafomSessions.map((s, idx) => (
-                          <div key={idx} className="bg-white p-4 rounded-lg border border-slate-200">
+                          <li key={idx} className="institution-session">
                             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
                               <span className="font-bold text-slate-900 text-xs">{s.num} — {tr(s.date, lang)}</span>
                             </div>
-                            <Prose className="text-xs text-amber-700 font-bold mb-1.5" lang={lang}>{tr(s.focus, lang)}</Prose>
+                            <Prose className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
                             <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
                   </div>
                 </div>
@@ -7816,7 +7816,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </h3>
 
               {/* JLMP */}
-              <div className="inset-note bg-blue-50 p-6 md:p-7 rounded-xl border border-blue-200 shadow-sm">
+              <div className="programme-register">
                 <div className="flex items-start gap-4 mb-5">
                   <Activity className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
                   <div>
@@ -7824,7 +7824,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <Prose className="text-sm" lang={lang}>{tr({"fr": "La Commission de l’Union africaine, l’OIT, l’OIM et la CEA travaillent ensemble sur la reconnaissance des compétences, la portabilité des droits à la sécurité sociale, le recrutement équitable et la protection des travailleurs migrants.", "en": "The African Union Commission, ILO, IOM and ECA work together on skills recognition, portability of social security rights, fair recruitment and the protection of migrant workers."},lang)}</Prose>
                   </div>
                 </div>
-                <div className="bg-white/70 p-4 rounded-lg border border-blue-100">
+                <div className="programme-detail">
                   <span className="surtitre text-blue-600">{tr({ fr: "Trois phases, et une évaluation indépendante entre les deux dernières", en: "Three phases, and an independent evaluation between the last two" }, lang)}</span>
                   <Prose className="text-xs text-blue-900 leading-relaxed" lang={lang}>{tr({ fr: "Déploiement ciblé dans cinq États membres — Cameroun, Côte d’Ivoire, Éthiopie, Malawi, Maroc — et deux CER partenaires, la CEEAC et le COMESA. JLMP Action s’est achevée en décembre 2024, JLMP Lead en juin 2025 ; les deux ont fait l’objet d’une évaluation indépendante conjointe portant sur juin 2021 – juin 2025. Le déploiement, lui, était un choix pilote, financé par la SIDA depuis la phase « JLMP Priority » en 2018.\n\nUne troisième phase a été lancée le 30 avril 2026 à Addis-Abeba, dotée de 16 millions de dollars et portée par la Commission de l’Union africaine avec l’OIM, l’OIT et la GIZ.", en: "Targeted rollout in five member states — Cameroon, Côte d’Ivoire, Ethiopia, Malawi, Morocco — and two partner RECs, ECCAS and COMESA. JLMP Action closed in December 2024, JLMP Lead in June 2025; both were covered by a joint independent evaluation running from June 2021 to June 2025. The rollout itself was a pilot approach, funded by SIDA since the \"JLMP Priority\" phase in 2018.\n\nA third phase was launched on 30 April 2026 in Addis Ababa, endowed with USD 16 million and carried by the African Union Commission with IOM, ILO and GIZ." }, lang)}</Prose>
                 </div>
@@ -7835,7 +7835,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   séparés par un filet. Les organes de pilotage et les agences,
                   eux, restent des blocs à part — tout fondre en un seul pavé
                   reviendrait à remplacer le morcellement par l’entassement. */}
-              <div className="mt-8 pt-8 border-t" style={{ borderColor: 'color-mix(in oklab, var(--accent) 26%, var(--paper))' }}>
+              <div className="programme-partnerships">
                 <div className="flex items-start gap-4 mb-5">
                   <Briefcase className="w-6 h-6 text-teal-700 shrink-0 mt-1" />
                   <div>
@@ -7843,16 +7843,16 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Au-delà des cadres continentaux, des accords bilatéraux appliquent déjà le modèle du « partenariat de compétences » entre États africains et européens. La formation y est financée conjointement avant le départ, de sorte que le pays d’origine reçoit une part de la valeur créée par la qualification, au lieu de la perdre entièrement au moment du départ. Le dispositif n’en est plus au stade de la proposition : il est documenté sur des promotions achevées.", en: "Beyond continental frameworks, bilateral agreements are already applying the \"skills partnership\" model between African and European states. Training is jointly funded before departure, so that the country of origin receives a share of the value the qualification creates instead of losing all of it at the moment of departure. The arrangement is no longer at the proposal stage: it is documented on completed cohorts." }, lang)}</Prose>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
+                <div className="editorial-columns">
+                  <div className="editorial-column">
                     <span className="surtitre surtitre--accent">{tr({ fr: "PALIM — Maroc ↔ Belgique (depuis 2019)", en: "PALIM — Morocco ↔ Belgium (since 2019)" }, lang)}</span>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "120 diplômés formés aux métiers du numérique, dont 40 sont partis travailler en Flandre et 80 sont restés au Maroc. Cette répartition décrit la mise en œuvre du dispositif ; elle ne mesure pas son impact économique ou professionnel.", en: "120 graduates trained in digital occupations, of whom 40 went to work in Flanders and 80 stayed in Morocco. This split describes programme delivery; it does not measure economic or employment impact." }, lang)}</Prose>
                   </div>
-                  <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
+                  <div className="editorial-column">
                     <span className="surtitre surtitre--accent">{tr({ fr: "THAMM / THAMM Plus (2019-2027)", en: "THAMM / THAMM Plus (2019-2027)" }, lang)}</span>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Développement de compétences en Égypte, au Maroc et en Tunisie, avec des passerelles de mobilité vers la Belgique, la France et l’Allemagne.", en: "Skills development in Egypt, Morocco, and Tunisia, with mobility pathways to Belgium, France, and Germany." }, lang)}</Prose>
                   </div>
-                  <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
+                  <div className="editorial-column">
                     <span className="surtitre surtitre--accent">{tr({ fr: "Sénégal / Ghana ↔ Allemagne (dès 2026)", en: "Senegal / Ghana ↔ Germany (from 2026)" }, lang)}</span>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Formation professionnelle dans le secteur du bâtiment, avec un premier départ de candidats prévu durant l’été 2026.", en: "Vocational training in the construction sector, with the first candidates' departure planned for summer 2026." }, lang)}</Prose>
                   </div>
@@ -7861,8 +7861,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </div>
 
               {/* Agences et Infrastructures */}
-              <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-                <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
+              <div className="institution-agencies">
+                <h3 className="flex items-center gap-2">
                   <Database className="w-5 h-5 me-2 text-indigo-700" />
                   {tr({fr:"Institutions africaines chargées des migrations et des statistiques",en:"African institutions working on migration and statistics"},lang)}
                 </h3>

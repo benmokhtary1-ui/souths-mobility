@@ -1,0 +1,288 @@
+/* AMH — shared visual grammar. This layer contains component-level
+   standards, not page-specific decorations. Data and status hues, terrain
+   maps, institutional logos and the reading note retain their meaning. */
+@media screen {
+  :root {
+    --amh-control-height:44px;
+    --amh-control-radius:.65rem;
+    --amh-panel-radius:.75rem;
+    --amh-search-wash:#f7f0e5;
+    --amh-search-rule:#9f835f;
+    --amh-search-ink:#765025;
+    --amh-heading-line:1.25;
+    --amh-label-line:1.35;
+    --amh-prose-line:1.55;
+    --amh-section-gap:clamp(.9rem,2vw,1.35rem);
+    --amh-item-gap:.65rem;
+    --amh-row-gap:.4rem;
+    --amh-reading-width:68rem;
+  }
+  :root[data-theme=nuit] {
+    --amh-search-wash:#302b25;
+    --amh-search-rule:#b28b58;
+    --amh-search-ink:#ffcf92;
+  }
+  html body :is(#contenu[data-section],.reader,.nav-chrome,.mobility-sheet,footer) {
+    --rule-strong:#aabeb3;
+    --amh-title-size:calc(clamp(1.75rem,2.7vw,2.35rem)*var(--corps,1));
+    --amh-h2:calc(clamp(1.3rem,1.8vw,1.6rem)*var(--corps,1));
+    --amh-h3:calc(1.16rem*var(--corps,1));
+    --amh-h4:var(--body-size,1rem);
+    --amh-small:var(--reference-size,.875rem);
+  }
+  html[data-theme=nuit] body :is(#contenu[data-section],.reader,.nav-chrome,.mobility-sheet,footer) {--rule-strong:#547269}
+
+  /* Same type scale and rhythm for headings at the same reading level.
+     The homepage opening and project note may retain their editorial scale. */
+  html body main#contenu[data-section] .page-bandeau:not(.hub-front) h1,
+  html body main#contenu[data-section] :is(.library-heading,.glossary-heading) h1 {
+    font-size:var(--amh-title-size)!important;line-height:1.15!important;
+    letter-spacing:-.028em!important;font-weight:700!important;
+  }
+  html body :is(main#contenu[data-section],.reader) h2:not(.sr-only,.surtitre,#country-name):not(.home-essay h2,.project-intro-heading h2,.hub-identity-heading h2) {
+    font-size:var(--amh-h2)!important;line-height:var(--amh-heading-line)!important;
+  }
+  html body :is(main#contenu[data-section],.reader) h3:not(.surtitre,.sr-only):not(.brand-study h3) {
+    font-size:var(--amh-h3)!important;line-height:var(--amh-heading-line)!important;
+  }
+  html body :is(main#contenu[data-section],.reader) h4:not(.sr-only) {
+    font-size:var(--amh-h4)!important;line-height:var(--amh-heading-line)!important;
+  }
+  html body main#contenu[data-section] :is(.objective-list,.sdg-target,.treaty-register,.institution-register) :is(h3,h4) {
+    letter-spacing:-.01em!important;margin-block:0 .35rem!important;
+  }
+  html body :is(main#contenu[data-section],.reader) :is(.surtitre,.kpi-label,.rang-bornes .surtitre,.provenance-lbl,.table-titre,.library-search-label) {
+    font-size:var(--amh-small)!important;font-weight:600!important;
+    font-style:normal!important;line-height:var(--amh-label-line)!important;
+    letter-spacing:normal!important;text-transform:none!important;
+  }
+  html body :is(main#contenu[data-section],.reader) :is(cite,em):not(.choro-compte,.tri-compte) {
+    font-style:italic!important;font-family:var(--hub-type)!important;
+  }
+  html body :is(main#contenu[data-section],.reader) :is(.choro-compte,.tri-compte,.num,.bande-chiffre-n,bdi,table :is(th,td)) {
+    font-variant-numeric:tabular-nums;font-style:normal!important;
+  }
+  html body :is(main#contenu[data-section],.reader) svg[role=img] text {font-family:var(--hub-type)!important}
+
+  /* Every actual search field uses the library/glossary's warm wash. Neutral
+     select controls remain white/jade so a typed search remains recognisable. */
+  html body main#contenu[data-section] input[type=search] {
+    background:var(--amh-search-wash)!important;
+    border:1px solid var(--amh-search-rule)!important;
+    border-radius:var(--amh-control-radius)!important;
+    color:var(--ink)!important;
+    min-height:var(--amh-control-height)!important;
+    font-size:var(--body-size)!important;line-height:1.35!important;
+    max-width:100%;min-width:0;
+  }
+  html body main#contenu[data-section] input[type=search]::placeholder {color:var(--ink-mute);opacity:1}
+  html body main#contenu[data-section] input[type=search]:focus-visible {
+    outline:2px solid var(--journey-bronze-ink)!important;outline-offset:2px;
+    border-color:var(--journey-bronze-ink)!important;
+  }
+  html body main#contenu[data-section] :is(.library-search-input,.atlas-search,.claim-search-row) svg:has(+input[type=search]) {
+    color:var(--amh-search-ink)!important;
+  }
+  html body main#contenu[data-section] :is(.library-search-input,.atlas-search,.claim-search-row) input[type=search] {padding-inline-start:2.65rem!important}
+  html body main#contenu[data-section] .library-search-input svg {color:var(--amh-search-ink)!important}
+  html body main#contenu[data-section] :is(select,input[type=search]):not(.visa-picker select) {
+    min-height:var(--amh-control-height)!important;max-width:100%;border-radius:var(--amh-control-radius)!important;
+  }
+  html body main#contenu[data-section] select:not(.visa-picker select) {border-color:var(--rule-strong)!important}
+  html body .nav-chrome .search-bar,html body .mobility-sheet .sheet-search {
+    background:var(--amh-search-wash)!important;border:1px solid var(--amh-search-rule)!important;
+    color:var(--ink,#10262d)!important;border-radius:var(--amh-control-radius)!important;
+  }
+  html body .nav-chrome .search-bar input,html body .mobility-sheet .sheet-search input {
+    background:transparent!important;color:inherit!important;font-size:1rem!important;
+    min-height:var(--amh-control-height)!important;border:0!important;
+  }
+  html body .nav-chrome .search-bar:focus-within,html body .mobility-sheet .sheet-search:focus-within {
+    outline:2px solid var(--journey-bronze-ink)!important;outline-offset:1px;
+  }
+  html body .nav-chrome .search-bar button {background:transparent!important;border-color:var(--amh-search-rule)!important}
+  html body .mobility-sheet .sheet-search {color:var(--amh-search-ink)!important}
+
+  /* Four section navigators, one geometry. Their only varying parameter is
+     the number of views, not a different colour or border for each page. */
+  html body main#contenu[data-section] nav.section-switch {
+    --amh-tabs:3;
+    display:grid!important;grid-template-columns:repeat(var(--amh-tabs),minmax(0,1fr))!important;
+    width:100%!important;max-width:var(--amh-reading-width)!important;margin-inline:auto!important;
+    gap:.3rem!important;padding:0!important;border:0!important;box-shadow:none!important;
+    background:transparent!important;align-items:stretch;justify-content:center!important;
+  }
+  html body main#contenu[data-section] nav.section-switch.resource-subnav,
+  html body main#contenu:is([data-section=evidence],[data-section=data],[data-section=sources]) nav.section-switch {max-width:54rem!important}
+  html body main#contenu[data-section] nav.section-switch.mobility-subnav {--amh-tabs:4}
+  html body main#contenu[data-section] nav.section-switch.governance-subnav {--amh-tabs:6}
+  html body main#contenu[data-section] nav.section-switch>button {
+    display:flex!important;align-items:center!important;justify-content:center!important;grid-column:auto!important;
+    min-width:0!important;min-height:var(--amh-control-height)!important;height:100%;width:100%!important;
+    padding:.45rem .45rem!important;font-size:var(--compact-size)!important;line-height:1.28!important;
+    font-weight:600!important;letter-spacing:normal!important;text-transform:none!important;
+    color:var(--ink-soft)!important;background:var(--paper-raised)!important;
+    border:1px solid var(--rule-strong)!important;border-radius:var(--amh-control-radius)!important;
+    box-shadow:none!important;text-align:center!important;white-space:normal;overflow-wrap:anywhere;
+  }
+  html body main#contenu[data-section] nav.section-switch>button[aria-pressed=true] {
+    background:var(--accent-soft)!important;color:var(--accent-deep)!important;
+    border-color:var(--accent)!important;box-shadow:inset 0 -2px 0 var(--accent)!important;font-weight:700!important;
+  }
+  html body main#contenu[data-section] nav.section-switch>button:not([aria-pressed=true]):hover {
+    background:var(--accent-lavis)!important;color:var(--accent-deep)!important;
+  }
+  html body :is(main#contenu[data-section],.reader) :is(.bascule,.couche-btn:not(.couche-btn--sombre),.barre-section-csv,.barre-section-pdf,.evidence-export,.filter-clear) {
+    border-radius:var(--amh-control-radius)!important;min-height:var(--amh-control-height);
+    letter-spacing:normal!important;font-weight:600!important;line-height:var(--amh-label-line)!important;
+  }
+  html body main#contenu[data-section] .page-downloads button {border-radius:var(--amh-control-radius)!important}
+
+  /* Flat editorial surfaces: one visible grouping, not a stack of boxes.
+     Map frames, claim assessments and semantic warnings are excluded. */
+  html body main#contenu[data-section] :is(.institution-register,.institution-agencies,.programme-register) {
+    width:100%;min-width:0;max-width:var(--amh-reading-width);margin-inline:auto!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    border-radius:0!important;padding:.25rem 0!important;display:grid;gap:var(--amh-item-gap);
+  }
+  html body main#contenu[data-section] :is(.institution-register,.institution-agencies,.programme-register)>h3 {
+    margin:0!important;padding:0!important;border:0!important;
+  }
+  html body main#contenu[data-section] :is(.institution-register,.institution-agencies,.programme-register)>h3 svg,
+  html body main#contenu[data-section] .programme-register h3 svg {
+    color:var(--journey-bronze-ink)!important;
+  }
+  #contenu .institution-groups {display:grid;gap:var(--amh-section-gap)}
+  #contenu .institution-group {
+    min-width:0;border-block-start:1px solid var(--rule-strong);padding-block:.7rem 0;
+  }
+  #contenu .institution-group-heading {display:grid;gap:.3rem;margin-bottom:.4rem}
+  html body main#contenu[data-section] .institution-group-heading h4 {color:var(--accent-deep)!important}
+  html body main#contenu[data-section] .institution-group-intro p {
+    line-height:var(--amh-prose-line)!important;font-size:var(--body-size)!important;margin:0!important;
+  }
+  #contenu .institution-count {
+    font-size:var(--amh-small);line-height:var(--amh-label-line);
+    color:var(--journey-bronze-ink);font-weight:650;white-space:nowrap;
+  }
+  #contenu .institution-sessions {
+    list-style:none;padding:0!important;margin:.55rem 0 0!important;max-width:none!important;
+    width:100%;background:var(--paper-raised);border-block-start:1px solid var(--rule);
+  }
+  html body main#contenu[data-section] .institution-session {
+    display:grid;grid-template-columns:minmax(11rem,.75fr) minmax(0,1.75fr);
+    gap:.2rem .9rem;padding:.48rem .45rem!important;margin:0!important;
+    min-width:0;border:0!important;border-block-end:1px solid var(--rule)!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  #contenu .institution-session>div:first-child {grid-column:1;grid-row:1/3;display:grid;gap:.15rem;align-content:start;margin:0!important}
+  #contenu .institution-session>p,#contenu .institution-session>div:not(:first-child) {grid-column:2;margin:0!important}
+  html body main#contenu[data-section] .institution-focus {color:var(--accent-deep)!important;font-size:var(--compact-size)!important;line-height:var(--amh-label-line)!important;font-weight:650!important}
+  html body main#contenu[data-section] .programme-detail {
+    padding:.55rem .7rem!important;border:0;border-inline-start:2px solid var(--accent-filet);background:var(--accent-lavis);
+  }
+  #contenu .programme-partnerships {border-block-start:1px solid var(--rule);padding-block-start:.75rem;margin-block-start:.25rem}
+  html body main#contenu[data-section] .programme-register :is(.flex.items-start,.programme-partnerships>.flex) {gap:.65rem!important;margin-block-end:.55rem!important}
+  html body main#contenu[data-section] .programme-register :is(.flex.items-start,.programme-partnerships>.flex)>svg {color:var(--journey-bronze-ink)!important}
+  html body main#contenu[data-section] .institution-agencies .agency-directory {
+    border:0!important;border-block-start:1px solid var(--rule-strong)!important;
+    border-radius:0!important;background:none!important;
+  }
+
+  /* Comparable triads use an open ledger: one jade plate for figures,
+     distinct paragraph columns with fine dividers for concepts. */
+  #contenu .editorial-columns {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;min-width:0;width:100%;
+    border-block:1px solid var(--rule);margin-block:.55rem;
+  }
+  html body main#contenu[data-section] .editorial-columns:has(.editorial-column--metric) {background:var(--accent-lavis)}
+  html body main#contenu[data-section] .editorial-column {
+    min-width:0;padding:.7rem .85rem!important;border:0!important;box-shadow:none!important;
+    border-radius:0!important;background:transparent!important;
+  }
+  html body main#contenu[data-section] .editorial-column+.editorial-column {border-inline-start:1px solid var(--rule)!important}
+  html body main#contenu[data-section] .editorial-column>p {font-size:var(--compact-size)!important;line-height:var(--amh-prose-line)!important;margin:0!important}
+  html body main#contenu[data-section] .editorial-column>span:first-child:not(.num) {color:var(--accent-deep)!important;font-weight:650!important;margin-block:0 .3rem!important}
+  html body main#contenu[data-section] .editorial-column--metric .num {
+    color:var(--accent-deep)!important;line-height:1.15!important;font-size:calc(1.6rem*var(--corps,1))!important;
+    font-weight:700!important;margin-bottom:.22rem!important;
+  }
+
+  /* Reading rhythm: a chapter break is a single horizontal rule, a paragraph
+     break is spacing. Contextual notes never acquire another nested frame. */
+  html body main#contenu[data-section] .space-y-8.animate-in:has(>header.page-bandeau) {
+    gap:var(--amh-section-gap)!important;
+  }
+  html body main#contenu[data-section] :is(.depth-content,.method-content,.editorial-continuous .depth-content) {
+    gap:var(--amh-section-gap)!important;
+  }
+  html body main#contenu[data-section] :is(.reading-orientation,.editorial-continuous) {
+    border-block-start:1px solid var(--rule)!important;padding-block:var(--amh-item-gap)!important;
+  }
+  html body main#contenu[data-section] .african-counterpoint {
+    background:transparent!important;border:0!important;
+    border-block-start:1px solid var(--rule-strong)!important;border-radius:0!important;box-shadow:none!important;
+  }
+  html body main#contenu[data-section] .african-counterpoint .counterpoint-heading {
+    border:0!important;padding:.15rem 0 .5rem!important;margin:0!important;
+  }
+  html body main#contenu[data-section] .african-counterpoint .counterpoint-body {
+    padding:.15rem 0!important;gap:var(--amh-item-gap)!important;
+  }
+  html body main#contenu[data-section] .aparte:not(.aparte--reserve,.aparte--contre) {
+    border:0!important;border-inline-start:2px solid var(--accent-filet)!important;
+    border-radius:0!important;background:var(--accent-lavis)!important;
+    box-shadow:none!important;padding:.55rem .75rem!important;
+  }
+  html body main#contenu[data-section] .suite-alineas>p+p {
+    margin-block-start:var(--amh-row-gap)!important;
+  }
+  html body main#contenu[data-section] .section-story .story-copy>p+p {
+    margin-block-start:var(--amh-item-gap)!important;
+  }
+  html body main#contenu[data-section] :is(.chart-select,.claim-selects,.library-filter-fields,.bilateral-controls) {
+    gap:.5rem!important;
+  }
+  html body main#contenu[data-section] :is(.chart-select,.claim-selects,.library-filter-fields,.bilateral-controls) :is(label>span,label>strong) {
+    font-size:var(--amh-small)!important;line-height:var(--amh-label-line)!important;font-weight:600!important;
+  }
+
+  /* Citations and notes are a quiet, uniform reference line. */
+  html body :is(main#contenu[data-section],.reader) .provenance {
+    border-color:var(--rule)!important;gap:.3rem .6rem!important;
+  }
+  html body :is(main#contenu[data-section],.reader) .provenance a {
+    color:var(--accent-deep)!important;text-underline-offset:.16em;text-decoration-thickness:1px;
+  }
+  html body :is(main#contenu[data-section],.reader) :is(.note-source,.provenance-note,.treaty-caption,.story-limit,.bilateral-limit,.fiche-note) {
+    font-size:var(--amh-small)!important;line-height:1.45!important;
+  }
+  html body :is(main#contenu[data-section],.reader) :is(.surface,.evidence-panel,.fiche-bloc,.fiche-sous,.aparte,.hub-card,.carte-constat,.agency-directory,.reader-panel) {
+    border-radius:var(--amh-panel-radius)!important;
+  }
+  /* Buttons must have a clear purpose; noninteractive rows don't need the
+     same floating shape. Preserve the prominent evidence carousel and map. */
+  html body main#contenu[data-section] :is(.institution-session,.editorial-column,.library-result,.term-card) {
+    transition:background-color .15s ease,border-color .15s ease;
+  }
+}
+@media screen and (max-width:850px) {
+  html body main#contenu[data-section] nav.section-switch.governance-subnav {--amh-tabs:3}
+  html body main#contenu[data-section] nav.section-switch.mobility-subnav {--amh-tabs:2}
+}
+@media screen and (max-width:640px) {
+  :root {--amh-section-gap:.8rem}
+  html body main#contenu[data-section] nav.section-switch.governance-subnav {--amh-tabs:2}
+  html body main#contenu[data-section] nav.section-switch>button {padding:.35rem .25rem!important;font-size:.85rem!important}
+  #contenu .editorial-columns {grid-template-columns:minmax(0,1fr)}
+  html body main#contenu[data-section] .editorial-column {padding:.55rem .6rem!important}
+  html body main#contenu[data-section] .editorial-column+.editorial-column {border-inline-start:0!important;border-block-start:1px solid var(--rule)!important}
+  html body main#contenu[data-section] .institution-session {
+    grid-template-columns:minmax(0,1fr);gap:.2rem;padding:.48rem .2rem!important;
+  }
+  #contenu .institution-session>div:first-child {grid-column:1;grid-row:auto;display:flex;flex-wrap:wrap;gap:.2rem .55rem}
+  #contenu .institution-session>p,#contenu .institution-session>div:not(:first-child) {grid-column:1}
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  html body main#contenu[data-section] :is(.institution-session,.editorial-column,.library-result,.term-card) {transition:none}
+}

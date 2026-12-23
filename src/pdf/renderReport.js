@@ -1,6 +1,7 @@
 import {paintAtlas} from './atlasMap.js';
 import {africaCountryPaths} from '../africaMapPaths.js';
-// A4 vector pages. Only the three built-in Latin fonts and HTTPS links are used.
+// A4 vector pages. The built-in Helvetica family and HTTPS links are used;
+// the palette and horizontal table rules follow the web visual standard.
 // Object offsets and stream lengths are byte counts: all PDF syntax stays ASCII.
 const WIN = '€_‚ƒ„…†‡ˆ‰Š‹Œ_Ž__‘’“”•–—˜™š›œ_žŸ';
 const clean = value => String(value ?? '').normalize('NFC')
@@ -19,9 +20,9 @@ function literal(s) {
 }
 const rgb = hex => hex.match(/../g).map(n=>(parseInt(n,16)/255).toFixed(3)).join(' ');
 const W=595, H=842, X=39, width=W-X*2, bottom=773;
-const ink='112F3E', teal='086C67', gold='C48B40', soft='ECF4F2', muted='44616B', line='CADBD9', white='FFFFFF';
+const ink='10262D', teal='116447', gold='B2773C', soft='EDF8F2', muted='465D60', line='D7E2DC', white='FFFFFF';
 const base='https://souths-mobility.vercel.app/';
-const fonts=['Helvetica','Helvetica-Bold','Times-Bold'];
+const fonts=['Helvetica','Helvetica-Bold','Helvetica-Bold'];
 
 // The website's own emblem (BrandMark / favicon.svg): same opening, arrows,
 // point and continental paths. Dark-mode palette from theme.css (OKLab mixes).
@@ -109,7 +110,7 @@ export function renderReport(doc, tightFlow=false) {
     for(const ch of clean(s)){
       const code=ch.charCodeAt(0);
       const idx=(code<=255 ? code : 128+WIN.indexOf(ch))-32;
-      sum+=widths[font-1][idx]||1000;
+      sum+=widths[font===3?1:font-1][idx]||1000;
     }
     return sum*size/1000;
   };
@@ -145,7 +146,7 @@ export function renderReport(doc, tightFlow=false) {
   const start=()=>{
     page={ops:[],links:[]};pages.push(page);
     const first=pages.length===1;
-    rect(0,0,W,first?114:62,'0C0E12');
+    rect(0,0,W,first?114:62,'0B2230');
     rect(0,0,6,first?114:62,gold);
     page.ops.push('q .31 0 0 .31 37 '+(H-46)+' cm /Brand Do Q');
     text('African Mobility Hub',74,36,15,3,white,171);
@@ -254,13 +255,15 @@ export function renderReport(doc, tightFlow=false) {
   for(const block of doc.blocks){
     if(block.rows?.length){
       const {cols,rows}=block;
+      const numericColumns=cols.map((_,j)=>j>0&&rows.every(r=>r[j]==null||/^[\d\s.,%/–—:+-]+$/.test(String(r[j]))));
       // Long country tables retain the original 9.2-point type, with a
       // slightly tighter line rhythm. Small analytical tables stay generous.
-      const rowHeight=rows.length>25?(tightFlow?17:17.5):20;
+      const rowHeight=rows.length>25?(tightFlow?16.5:17):18.5;
       const head=()=>{
         heading(block.title,22+Math.min(3,rows.length)*rowHeight);
-        rect(X,y,width,21,ink);
-        let x=X;for(const [label,w] of cols){text(label,x+6,y+14,8.6,2,white,w-12);x+=w;}y+=21;
+        rect(X,y,width,21,soft);
+        rect(X,y+20.4,width,.6,line);
+        let x=X;for(const [j,[label,w]] of cols.entries()){const labelWidth=Math.min(w-10,measure(label,8.6,2));text(label,numericColumns[j]?x+w-5-labelWidth:x+5,y+14,8.6,2,teal,w-10);x+=w;}y+=21;
       };
       head();
       rows.forEach((row,i)=>{
@@ -269,15 +272,19 @@ export function renderReport(doc, tightFlow=false) {
           if(guide){start();guide();page.plotGuide=guide;}
           head();
         }
-        if(i%2===0)rect(X,y,width,rowHeight,'F1F6F5');
+        rect(X,y+rowHeight-.4,width,.4,line);
         let x=X;
         cols.forEach(([,w],j)=>{
           const value=row[j];
           if(typeof value==='object' && value){
             const bar=Math.max(0,Math.min(1,value.bar));
-            rect(x+6,y+(rowHeight-5)/2,w-12,5,'D7E5E3');
-            if(bar>0)rect(x+6,y+(rowHeight-5)/2,(w-12)*bar,5,teal);
-          }else text(value??'–',x+6,y+rowHeight/2+3.5,9.2,j===0?2:1,j===0?ink:muted,w-12);
+            rect(x+5,y+(rowHeight-5)/2,w-10,5,line);
+            if(bar>0)rect(x+5,y+(rowHeight-5)/2,(w-10)*bar,5,teal);
+          }else {
+            const v=value??'–', f=j===0?2:1, wText=Math.min(w-10,measure(v,9.2,f));
+            const numeric=numericColumns[j];
+            text(v,numeric?x+w-5-wText:x+5,y+rowHeight/2+3.3,9.2,f,j===0?ink:muted,w-10);
+          }
           x+=w;
         });y+=rowHeight;
       });
