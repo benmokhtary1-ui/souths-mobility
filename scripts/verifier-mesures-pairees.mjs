@@ -1,3 +1,5 @@
+import {remittanceContext} from '../src/data/remittanceContext.js';
+import {openingNote} from '../src/data/openingNote.js';
 import assert from 'node:assert/strict';
 import {scopeCountries,regionSummary} from '../src/data/atlasScope.js';
 import {PAIRED_LAYERS,pairedLeader,pairedValue,per100k,usdAt,USD_RELEASE,POP_RELEASE} from '../src/data/pairedIndicators.js';
@@ -43,3 +45,23 @@ for(const c of corridorCsvRows()){
   assert.equal(a===null,c.stock_2024===null);
 }
 console.log('12 indicateurs appariés; 24 PDF; 54 populations, stocks féminins exacts et 2 862 parts bilatérales; couverture commune WDI, zéros et valeurs manquantes vérifiés.');
+
+for(const lang of ['fr','en']){
+  const ctx=remittanceContext(lang);
+  assert.deepEqual(ctx.coverage.map(r=>r.both),[41,31]);
+  assert.equal(ctx.differingLatest,1);
+  assert.equal(ctx.distribution.reduce((n,r)=>n+r.shares,0),54);
+  assert.equal(ctx.distribution.reduce((n,r)=>n+r.amounts,0),54);
+  const ss=all.find(c=>c.iso2==='ss');
+  assert.deepEqual([ss.remittances_year,ss.remittances_usd_year],[2015,2023]);
+  assert.ok(ctx.vintage.includes('2015')&&ctx.vintage.includes('2023'));
+  const note=openingNote(lang);
+  assert.ok(note.chapters.some(ch=>ch.paragraphs.includes(ctx.example)));
+  for(const id of ['home','method','labour']){
+    const report=buildReport({id},lang);
+    assert.ok(report.sources.some(r=>r[1].endsWith('BX.TRF.PWKR.CD.DT')) || report.blocks.some(b=>b.cards?.some(c=>c.refs?.some(r=>r.url.endsWith('BX.TRF.PWKR.CD.DT')))));
+    const pdf=await renderReport(report).text();
+    if(id!=='labour')assert.ok(Number(pdf.match(/\/Type \/Pages \/Count (\d+) /)[1])<=2);
+  }
+}
+console.log('Note, méthode et économie : deux séries WDI, couverture commune et millésimes distincts vérifiés en FR/EN.');

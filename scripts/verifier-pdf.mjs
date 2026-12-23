@@ -1,3 +1,4 @@
+import {openingNote} from '../src/data/openingNote.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildReport, downloadReport } from '../src/pdf/reports.js';
@@ -76,7 +77,9 @@ for(const lang of ['fr','en']){
     if(input.id==='home') {
       assert.equal(pageCount,2);
       assert.ok(report.url.endsWith(lang==='fr'?'/fr/a-propos/note-de-projet#note':'/en/about/project-note#note'));
-      assert.equal(report.sources.length,17);
+      assert.equal(report.sources.length,openingNote(lang).referenceList.length+1);
+      assert.ok(report.sources.some(r=>r[1].endsWith('BX.TRF.PWKR.CD.DT')));
+      assert.ok(report.sources.some(r=>r[1].endsWith('BX.TRF.PWKR.DT.GD.ZS')));
       assert.ok(report.sources.some(r=>r[1]===report.url));
       assert.ok(s.includes('/Author (Yassine Ben Mokhtar)'));
       assert.match(s,/\/Title <FEFF[0-9A-F]+>/,'Unicode PDF metadata');

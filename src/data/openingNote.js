@@ -5,8 +5,11 @@ import {treatyLists} from './treatyLists.js';
 import {scopeCountries} from './atlasScope.js';
 import {voices,labourURL,labourSeries} from './africanEvidence.js';
 import {coverageCaveat,coverageReference} from './knowledgeLimits.js';
+import {remittanceContext,remittanceReferences} from './remittanceContext.js';
 
 const references = {
+  cashShare:[['Banque mondiale · WDI · Transferts reçus (% PIB), 2024','World Bank · WDI · Remittances received (% GDP), 2024'],remittanceReferences[0].url],
+  cashAmount:[['Banque mondiale · WDI · Transferts reçus (USD courants), 2024','World Bank · WDI · Remittances received (current USD), 2024'],remittanceReferences[1].url],
   coverage:[coverageReference.label,coverageReference.url],
   stockMethod: ['UN DESA · International Migrant Stock 2024 · methodology','https://www.un.org/development/desa/pd/content/international-migrant-stock'],
   hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
@@ -74,7 +77,7 @@ export function openingNote(language='fr') {
       home:[
         'African Mobility Hub est une initiative indépendante de recherche et de données ouvertes qui propose de saisir les mobilités humaines depuis les réalités africaines. Les circulations de travail, de commerce, d’étude, de famille ou de protection participent depuis longtemps à la formation des sociétés et des territoires du continent. Leur diversité historique, sociale, politique et environnementale appelle des connaissances et des réponses adaptées.',
         `En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays (${pct} %). Cette géographie invite à resituer les débats sur la migration au-delà des seules relations avec l’Europe. Les réalités de vulnérabilité et de violence aux frontières demeurent essentielles. Il importe tout autant de reconnaître la capacité des sociétés et des institutions africaines à produire leurs propres savoirs, catégories et instruments d’action, ainsi que les contraintes qui en limitent la portée.`,
-        'Le Hub met à disposition des décideurs publics, chercheurs, enseignants, étudiants et citoyens un espace où les données peuvent être vérifiées, contextualisées et rapprochées du droit et des pratiques. Pensé comme un outil d’aide à la compréhension et à la décision, il vise à faire circuler la connaissance et à nourrir des politiques publiques plus attentives à la diversité des expériences africaines.'
+        'Le Hub met ces connaissances à la disposition des décideurs publics, chercheurs, enseignants, étudiants et citoyens. Le rapprochement des observations, des normes et des pratiques doit permettre de mieux définir les problèmes publics, de situer les écarts entre territoires et d’éclairer des réponses adaptées aux réalités africaines.'
       ],
       orientation:[
         'African Mobility Hub propose de documenter les réalités, les catégories et les données sur lesquelles peuvent s’appuyer les politiques publiques de mobilité en Afrique. Dans les espaces médiatiques et diplomatiques, la question migratoire est souvent ramenée à ses manifestations les plus spectaculaires, aux frontières des pays de destination ou aux rapports entre l’Afrique et l’Europe. Cette focale laisse dans l’ombre une part considérable des mobilités du continent et les réponses que les institutions africaines élaborent à leur égard.',
@@ -84,8 +87,8 @@ export function openingNote(language='fr') {
         {
           id:'geography',title:'Une géographie des mobilités à restituer',
           paragraphs:[
-            `La géographie fournit un premier point d’appui. En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays, soit ${pct} %. En 2015, ils étaient ${before} millions (${priorPct} %). Ces stocks de résidents, issus de la matrice origine–destination de l’ONU, ne renseignent ni les déplacements à l’intérieur des pays ni les passages répétés. Une part importante de la vie transfrontalière demeure donc hors de ce décompte.`,
-            'Cette géographie permet de soumettre les représentations de la migration à des grandeurs observables. Le terme d’« invasion », par exemple, ne précise ni une population, ni une période, ni une unité de mesure. Les risques d’un parcours, le nombre d’arrivées, les personnes déjà établies et les besoins de protection renvoient à des problèmes publics distincts, dont les migrations entre pays africains constituent une dimension centrale.'
+            `La géographie fournit un premier point d’appui. En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays, soit ${pct} %. En 2015, ils étaient ${before} millions (${priorPct} %). Ces estimations de stocks de résidents, issues de la matrice origine–destination d’UN DESA, ne renseignent ni les déplacements à l’intérieur des pays ni les passages répétés. Une part importante de la vie transfrontalière demeure donc hors de ce décompte.`,
+            'La place des migrations entre pays africains invite à distinguer les enjeux de circulation, d’installation et de protection. Dans les débats publics, le terme d’« invasion » agrège des situations dont les unités de mesure, les temporalités et les implications politiques diffèrent. Les risques d’un parcours, les personnes déjà établies et les besoins de protection appellent des réponses publiques distinctes.'
           ]
         },
         {
@@ -120,7 +123,7 @@ export function openingNote(language='fr') {
       home:[
         'African Mobility Hub is an independent research and open-data initiative that approaches human mobility from African realities. Movement for work, trade, study, family and protection has long shaped societies and territories across the continent. Their historical, social, political and environmental diversity calls for knowledge and responses grounded in context.',
         `In ${year}, ${within} million of the ${total} million international migrants originating in the 54 countries studied lived in another of those countries (${pct}%). This geography invites us to place migration debates in a wider context than relations with Europe alone. Vulnerability and violence at borders remain essential concerns. Equally important is recognising the ability of African societies and institutions to produce their own knowledge, categories and policy instruments, as well as the constraints on their reach.`,
-        'The Hub provides public decision-makers, researchers, educators, students and citizens with a space to verify and contextualise data and relate them to law and practice. Designed to support understanding and decision-making, it seeks to circulate knowledge and inform public policies attentive to the diversity of African experiences.'
+        'The Hub makes this knowledge available to public decision-makers, researchers, educators, students and citizens. Relating observations, legal norms and practice helps define public policy problems, situate territorial differences and inform responses grounded in African realities.'
       ],
       orientation:[
         'African Mobility Hub documents the realities, categories and evidence on which public mobility policies in Africa can draw. In media and diplomatic arenas, migration is often reduced to its most visible manifestations, destination-country borders or relations between Africa and Europe. This focus obscures much of the continent’s mobility and the responses African institutions develop.',
@@ -131,7 +134,7 @@ export function openingNote(language='fr') {
           id:'geography',title:'Recovering the geography of mobility',
           paragraphs:[
             `Geography offers a first point of reference. In ${year}, ${within} million of the ${total} million international migrants from the 54 countries studied lived in another of those countries: ${pct}%. In 2015, the figures were ${before} million (${priorPct}%). These resident stocks, drawn from the UN origin–destination matrix, do not measure movement within countries or repeated border crossings. A significant part of cross-border life lies outside this count.`,
-            'This geography allows representations of migration to be tested against observable quantities. The term “invasion”, for instance, specifies neither a population, a period nor a unit of measurement. Risks along a journey, arrivals, established residents and protection needs are distinct public policy questions, in which migration between African countries is a central dimension.'
+            'The place of migration between African countries makes it important to distinguish circulation, settlement and protection. In public debates the term “invasion” conflates situations with different units of measure, timeframes and political implications. Risks along a journey, established residents and protection needs call for distinct public responses.'
           ]
         },
         {
@@ -161,16 +164,18 @@ export function openingNote(language='fr') {
     }
   };
   const sources={
-    geography:refs('stock'),rights:refs('refugees','kampala','status'),
+    geography:refs('stock','cashShare','cashAmount'),rights:refs('refugees','kampala','status'),
     integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census')
   };
   const note=texts[lang];
+  const economy=remittanceContext(lang);
   // Keep the limits in the continuous essay and its short PDF, rather
   // than relegating them to an expandable methodological footnote.
+  note.chapters.find(c=>c.id==='geography').paragraphs.push(economy.example);
   note.chapters.find(c=>c.id==='knowledge').paragraphs.splice(2,0,coverageCaveat[lang]);
   // One citation map for both languages, ordered by first use in the text.
   const paragraphRefs={
-    geography:[['stock'],[]],
+    geography:[['stock'],[],['cashShare','cashAmount']],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
     knowledge:[['hcp','ghana','stockMethod'],['observatory','jlmp'],['coverage'],[]]

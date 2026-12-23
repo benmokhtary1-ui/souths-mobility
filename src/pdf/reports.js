@@ -1,3 +1,4 @@
+import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from '../data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
@@ -91,7 +92,7 @@ export function buildReport(input,language) {
     const summary=[
       note.home[0],note.chapters[0].paragraphs[0],
       l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances. Les estimations sont une pratique mondiale : l’ONU a intégralement réévalué 60 des 233 pays et territoires en 2024.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production. Estimation is a global practice: the UN fully reassessed 60 of 233 countries and areas in 2024.'),
-      l('Le Hub confronte les affirmations aux sources et relie les données aux cadres juridiques et aux pratiques. Les définitions, unités, années et dénominateurs sont conservés ; les lacunes restent visibles. Les engagements juridiques sont distingués de leur effectivité. Les résultats éclairent la décision publique sans présumer de la causalité ni idéaliser le continent.','The Hub tests claims against sources and relates data to legal frameworks and practice. Definitions, units, reference years and denominators are retained; gaps remain visible. Legal commitments are distinguished from their implementation. Results inform public decisions without assuming causation or idealising the continent.'),
+      remittanceContext(lang).compact,
       t(coverageCaveat),note.home[2],
     ];
     cards(l('Le projet et sa démarche','The project and its approach'),[{title:l('Note de cadrage','Framing note'),paragraphs:summary}]);
@@ -209,6 +210,7 @@ export function buildReport(input,language) {
     doc.lead+=' '+l('La troisième édition estimait 14,5 millions de migrants internationaux actifs en 2019 ; la quatrième a révisé cet effectif à 12,9 millions. Dans la série révisée, il atteint 13,1 millions en 2022. Comparer les estimations de deux éditions différentes confondrait évolution et révision.','The third edition estimated 14.5 million international migrants in the labour force in 2019; the fourth revised the figure to 12.9 million. In the revised series, it reaches 13.1 million in 2022. Comparing estimates from different editions would mix change over time with revision.');
     doc.sources.push(['AU · Labour Migration Statistics in Africa · 3rd edition','https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf']);
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
+    cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact,refs:remittanceReferences}]);
   } else if(id==='corridors'){
     const coverage=BILATERAL_META.coverage[2024];
     header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA 2024',l('Les trente principaux stocks bilatéraux estimés en 2024, sélectionnés dans la matrice origine–destination. Les stocks ne représentent ni les trajets ni les départs annuels.','The thirty largest estimated bilateral stocks in 2024, selected from the origin–destination matrix. Stocks represent neither journeys nor annual departures.'));
@@ -327,10 +329,21 @@ export function buildReport(input,language) {
       {title:l('Vérifier et citer','Verify and cite'),body:l('Pour réutiliser les données, mentionner le producteur, la série et l’année observée. Préciser le calcul de la plateforme lorsque le chiffre est dérivé.','When reusing data, cite the producer, series and observation year. Identify calculations made by the platform for derived figures.')},
       {title:l('Origine du projet','Research background'),body:en?authorThesis.refEn:authorThesis.ref,note:t(authorThesis.accessNote)}
     ]);
-    if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('Sources et comparabilité','Sources and comparability'),paragraphs:[t(methodNarrative[0]),readingFor('methodology',lang).body+' '+readingFor('methodology',lang).question,l('Les dénominateurs et millésimes sont conservés. Une valeur manquante reste manquante ; une corrélation n’établit pas une causalité. Les textes, signatures, dépôts et règles nationales sont distingués de l’exercice effectif des droits. Les sources et calculs restent traçables.','Denominators and reference years are retained. Missing values remain missing; correlation does not establish causation. Instruments, signatures, deposits and national rules are distinguished from effective access to rights. Sources and calculations remain traceable.')]}]);
+    if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('Sources et comparabilité','Sources and comparability'),paragraphs:[
+      t(methodNarrative[0]),t(methodNarrative[1]),
+      remittanceContext(lang).vintage
+    ]}]);
     cards(l('Portée du Hub','Scope of the Hub'),[{title:l('Une sélection de connaissances','A selection of knowledge'),body:t(coverageCaveat),refs:[coverageReference]}]);
-    cards(l('Conventions de lecture','Reading guide'),(about?methodConventions.slice(0,2):methodConventions).map(m=>({title:t(m.label),body:t(m.detail),note:t(m.value)})));
+    // The online method contains the full conventions. Its printable edition
+    // regroups them rather than repeating the same instructions ten times.
+    const compactConventions=about?methodConventions.slice(0,2):[
+      {label:l('Périmètre et définitions','Perimeter and definitions'),detail:l('54 pays documentés dans cinq régions, contre 55 membres de l’UA. Projection Eckert IV ; les libellés issus des sources sont réconciliés par alias. Le sens juridique, statistique ou de recherche dépend de la définition du producteur. Une appartenance à plusieurs CER reste visible.','54 countries in five regions versus 55 AU members. Eckert IV projection; source names are reconciled by aliases. Legal, statistical and research meanings depend on the producer’s definition. Overlapping REC membership remains visible.')},
+      {label:l('Mesures et millésimes','Measures and reference years'),detail:l('AVOI sur 100 pour les pays, sur 1 pour les CER. Stocks, flux, parts et taux ne sont pas interchangeables. Une valeur manquante reste manquante. Une corrélation ne démontre pas une causalité.','AVOI out of 100 for countries and out of 1 for RECs. Stocks, flows, shares and rates are not interchangeable. Missing data stay missing. Correlation does not establish causation.')},
+      {label:l('Droit, vérification et construction des indicateurs','Law, verification and indicator design'),detail:l('Signature, dépôt, entrée en vigueur et application sont distincts. Le protocole de 2018 exige quinze dépôts. Les affirmations sont formulées par l’auteur sans mesurer leur fréquence ; les douze pistes d’indicateurs sont des propositions de recherche.','Signature, deposit, entry into force and implementation are distinct. The 2018 protocol requires fifteen deposits. Claims are authored without measuring their frequency; the twelve indicator proposals are research proposals.')}
+    ];
+    cards(l('Conventions de lecture','Reading guide'),compactConventions.map(m=>({title:t(m.label),body:t(m.detail),note:m.value?t(m.value):undefined})));
     cite('stock','visa','idp','hcr','au');
+    doc.sources.push(...remittanceReferences.map(r=>[r.label,r.url]));
   } else if(id==='country'){
     const c=all.find(c=>c.iso2===input.iso);
     const v=visa2026[c.iso2];

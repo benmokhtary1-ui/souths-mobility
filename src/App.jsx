@@ -1,3 +1,4 @@
+import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
@@ -6576,8 +6577,8 @@ const TabLabour = ({ text, lang, children }) => {
       {children}
       <div className="max-w-4xl mx-auto text-sm leading-relaxed">
         <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
-        <p>{L('En 2024, dans les 41 pays disposant des deux mesures, la Gambie arrive en tête en part du PIB (21,2 %), avec 529 millions USD reçus. En montant, l’Égypte (29,56 milliards USD), le Nigeria (22,13 milliards) et le Maroc (12,51 milliards) occupent les premières places. Le volume renseigne sur les sommes reçues ; le ratio au PIB aide à situer leur poids économique. Les dollars sont courants, les valeurs manquantes ne sont pas des zéros.','In 2024, among the 41 countries with both measures, The Gambia leads as a share of GDP (21.2%), receiving USD 529 million. Egypt (USD 29.56 billion), Nigeria (22.13 billion) and Morocco (12.51 billion) lead by amount. Volumes show sums received; GDP shares indicate economic weight. Dollars are current, and missing values are not zeroes.')}</p>
-        <Sources lang={lang} items={[{label:'World Bank · BX.TRF.PWKR.DT.GD.ZS',url:REMITTANCE_SOURCE.url},USD_SOURCE]}/>
+        <p>{remittanceContext(lang).example}</p>
+        <Sources lang={lang} items={remittanceReferences}/>
         <div className="flex flex-wrap justify-center gap-3"><AtlasJump lang={lang} layer="argent"/><AtlasJump lang={lang} layer="argent-usd"/></div>
       </div>
 
@@ -9177,67 +9178,18 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
 // Les comptes sont calculés au rendu depuis la base. Aucun n'est écrit en clair.
 const DispersionMillesimes = ({ lang }) => {
   const L = faireL(lang);
-  const d = useMemo(() => {
-    const pays = Object.values(countryData).flat();
-    const par = new Map();
-    let sans = 0;
-    for (const c of pays) {
-      const a = c.remittances_year;
-      if (a == null) { sans += 1; continue; }
-      par.set(a, (par.get(a) || 0) + 1);
-    }
-    const rangs = [...par.entries()].sort((a, b) => b[0] - a[0]);
-    const annees = rangs.map(([a]) => a);
-    return {
-      rangs, sans, total: pays.length,
-      recent: annees[0], ancien: annees[annees.length - 1],
-      domine: rangs.reduce((m, r) => (r[1] > m[1] ? r : m), rangs[0]),
-    };
-  }, []);
-
-  const lignes = [
-    ...d.rangs.map(([an, n]) => ({ cle: an, nom: String(an), n, manque: false })),
-    ...(d.sans ? [{ cle: 'sans', nom: L('aucune valeur depuis 2015', 'no value since 2015'), n: d.sans, manque: true }] : []),
-  ];
-
+  const context=remittanceContext(lang);
   return (
     <div className="method-vintage-example" role="group" aria-labelledby="vintage-example-title">
-      <h4 id="vintage-example-title">{L('Exemple : les transferts de fonds reçus','Example: remittances received')}</h4>
-      <Prose className="method-vintage-lead" lang={lang}>{L(
-        `Les dernières valeurs disponibles ne portent pas sur la même année. Depuis 2015, les dates de dernière observation s’étendent de ${d.ancien} à ${d.recent} selon le pays. L’année la plus fréquente est ${d.domine[0]} (${d.domine[1]} pays sur ${d.total}). Pour ${d.sans} pays, aucune valeur n’est renseignée depuis 2015. Les comparaisons du Hub retiennent les observations de 2024, sans remplacer les absences par zéro.`,
-        `Latest observations refer to different years. Since 2015, the most recent observations range from ${d.ancien} to ${d.recent}. The most common year is ${d.domine[0]} (${d.domine[1]} of ${d.total} countries). There are no observations since 2015 for ${d.sans} countries. Hub comparisons use the 2024 observations, without treating missing values as zero.`
-      )}</Prose>
-
-      <div className="method-vintage-label">
-        <span className="surtitre">{L('Année de référence déclarée', 'Declared reference year')}</span>
-        <span className="surtitre">{L(`sur ${d.total} États`, `out of ${d.total} states`)}</span>
-      </div>
-
-      <div className="method-vintage-rows">
-        {lignes.map((r, idx) => (
-          <div key={r.cle} className="vintage-row flex items-center gap-3">
-            <span className="text-[13px] font-semibold w-40 shrink-0 leading-snug tabular-nums"
-                  style={{ color: r.manque ? 'var(--bad)' : 'var(--ink)' }}>{r.nom}</span>
-            <div className="flex-1 h-4 overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-              <div
-                className={`h-full bar-fill bar-fill--d${Math.min(5, idx + 1)}`}
-                style={{
-                  width: `${Math.max(1.2, (r.n / d.total) * 100)}%`,
-                  backgroundColor: r.manque ? 'var(--bad)' : 'var(--accent)',
-                }}
-              />
-            </div>
-            <span className="text-[13px] font-bold w-16 text-end shrink-0 tabular-nums"
-                  style={{ color: r.manque ? 'var(--bad)' : 'var(--ink)' }}>
-              {r.n}/{d.total}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <Sources lang={lang} items={[{label:L('Banque mondiale · Transferts personnels reçus (% du PIB)','World Bank · Personal remittances received (% of GDP)'),
-        url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}]}
-        note={L('Répartition calculée à partir des années indiquées dans les fiches pays, sans interpolation.','Distribution calculated from the years in the country profiles, without interpolation.')}/>
+      <h4 id="vintage-example-title">{L('Transferts reçus : années et couverture','Remittances received: reference years and coverage')}</h4>
+      <Prose className="method-vintage-lead" lang={lang}>{context.vintage}</Prose>
+      <table className="method-vintage-table">
+        <caption>{L('Dernière observation disponible depuis 2015, nombre de pays','Latest available observation since 2015, number of countries')}</caption>
+        <thead><tr><th scope="col">{L('Millésime','Reference year')}</th><th scope="col">{L('% du PIB','% of GDP')}</th><th scope="col">{L('USD courants','Current USD')}</th></tr></thead>
+        <tbody>{context.distribution.map(r=><tr key={r.year}><th scope="row">{r.year==='none'?L('Non renseigné','Not reported'):r.year}</th><td>{r.shares}</td><td>{r.amounts}</td></tr>)}</tbody>
+        <tfoot><tr><th scope="row">{L('Total des pays','Total countries')}</th><td>{context.total}</td><td>{context.total}</td></tr></tfoot>
+      </table>
+      <Sources lang={lang} items={remittanceReferences}/>
     </div>
   );
 };
