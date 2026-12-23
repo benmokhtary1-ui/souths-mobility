@@ -141,3 +141,10 @@ for(const selector of ['.story-evidence','.chapter-figure','.claim-result--plate
 assert.ok(flow.includes('@media screen and (prefers-reduced-motion:no-preference)'));
 assert.ok(panels.includes('Chaque pays pèse autant'));
 console.log('Planche de preuves : énoncé, résultat, sources, défilement et impression sans doublon.');
+
+const atlas=app.split('const AfricaChoropleth =')[1].split('const')[0];
+assert.ok(app.includes('atlas-reading-scene')&&app.includes('atlas-reading-panel'));
+assert.ok(app.includes('pairedRanksFor(scope')&&app.includes('compareFirst:duo[0]'));
+assert.ok(app.indexOf('<ClassementCouche')<app.indexOf('Indicateurs et sources des fiches pays'));
+assert.ok(flow.includes('.atlas-reading-panel>aside{display:block!important}'));
+console.log('Atlas : carte stable, comparaison de pays, légende visible et classement avant méthode.');

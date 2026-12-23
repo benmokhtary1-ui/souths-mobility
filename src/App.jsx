@@ -1,4 +1,4 @@
-import {atlasComparisonPath} from './data/comparisons.js';
+import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
@@ -3400,7 +3400,7 @@ const hauteurDuCadre = (region) => {
   return Math.round(Math.min(470, Math.max(240, Math.sqrt(AIRE_CARTE / r))));
 };
 
-const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = false, region = null }) => {
+const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = false, region = null, selectedPanel, overview, pairInfo }) => {
   const categoriel = Array.isArray(indicator.categories);
   const camera = useMapCamera((region && CADRES_REGIONS[region]) ? CADRES_REGIONS[region].join(' ') : AFRICA_VIEWBOX);
   const { buckets, valueOf } = useMemo(() => {
@@ -3473,7 +3473,6 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   };
 
   const lu = survole || selectedId;
-  const paysLu = lu ? countryById[lu] : null;
   const L = faireL(lang);
 
   // Le rang du pays lu sur la couche courante.
@@ -3481,19 +3480,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   // Un chiffre seul ne situe pas : « 0,6 % » ne dit rien tant qu’on ignore si
   // c’est beaucoup. Le rang le dit d’un coup, et il change avec la couche —
   // c’est l’interaction qui produit l’information, pas un ornement pose dessus.
-  const rangs = useMemo(() => {
-    if (categoriel) return null;
-    const paires = Object.keys(countryById)
-      .map(id => [id, valueOf(id)])
-      .filter(([, v]) => Number.isFinite(v))
-      .sort((a, b) => b[1] - a[1]);
-    const table = {};
-    paires.forEach(([id], i) => { table[id] = i + 1; });
-    return { table, total: paires.length };
-  }, [valueOf, categoriel]);
-
-  const rangDe = (id) => (rangs && rangs.table[id]) || null;
-
+  const scope=region?countryData[region]||[]:Object.values(countryData).flat();
   // LA COMPARAISON À DEUX.
   //
   // Un atlas de cinquante-quatre États n'ouvre qu'une fiche à la fois, et le geste
@@ -3506,8 +3493,19 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   // qu'on vient chercher, n'a de sens qu'entre deux termes.
   const [duo, setDuo] = useState([]);
   const enDuo = duo.length === 2;
-  const ajouterAuDuo = (id) => setDuo(d =>
-    d.includes(id) ? d.filter(x => x !== id) : (d.length >= 2 ? [d[1], id] : [...d, id]));
+  const ajouterAuDuo = (id) => setDuo(d=>d.includes(id)?[]:[id]);
+  useEffect(()=>{setDuo([]);setClasseEpinglee(null);setClasseSurvolee(null);},[region]);
+  const selectOnMap=id=>{
+    if(duo.length===1&&duo[0]!==id)setDuo([duo[0],id]);
+    else if(duo.length===2)setDuo([]);
+    onSelect?.(id);
+  };
+  useEffect(()=>{
+    // A ranked list or country search also chooses the second country.
+    if(!selectedId&&duo.length)setDuo([]);
+    else if(duo.length===1&&selectedId&&selectedId!==duo[0])setDuo([duo[0],selectedId]);
+    else if(duo.length===2&&selectedId!==duo[1])setDuo([]);
+  },[selectedId,duo]);
 
   // À quelle classe appartient un pays, et combien sont-ils par classe.
   // On calcule sur les pays DU CADRE : sur une carte de sous-région, compter le
@@ -3547,19 +3545,12 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   // Les mêmes quatre lignes pour un pays, quel qu'il soit : le relevé simple les
   // affiche pour celui qu'on pointe, la comparaison pour chacun des deux.
   const lignesDe = (id) => {
-    const c = countryById[id];
-    if (!c) return [];
-    return [
-      { l: tr(indicator.label, lang), v: fmt(valueOf(id)), brut: valueOf(id), fort: true,
-        rang: rangDe(id), surTotal: rangs?.total },
-      { l: L('Migrants internationaux', 'International migrants'), v: formatNumber(c.stock, lang),
-        brut: parseFloat(String(c.stock).replace(/[^0-9.]/g, '')) },
-      { l: L('Ouverture des visas', 'Visa openness'), v: c.avoi == null ? '—' : `${formatNumber(c.avoi,lang)}/100`, brut: c.avoi },
-      { l: L('Femmes parmi les migrants','Women among migrants'), v: pourCent(c.female,lang), brut:toNumber(c.female) },
-    ].filter((_,i)=>!i || ['','stock','avoi','female'][i]!==indicator.key);
+    const c=countryById[id];if(!c)return [];
+    const rows=[{l:tr(indicator.label,lang),v:fmt(valueOf(id)),brut:valueOf(id),unit:indicator.unit}];
+    const other=pairInfo?.compInfo;
+    if(other){const v=pairedValue(c,other.key);rows.push({l:tr(other.label,lang),v:v==null?'—':formatNumber(v,lang)+(other.unit?' '+other.unit:''),brut:v,unit:other.unit});}
+    return rows;
   };
-
-  const releve = paysLu ? lignesDe(lu) : [];
 
   return (
     <div className="carte-continent grid lg:grid-cols-[1fr_15rem] gap-4 items-start"
@@ -3597,9 +3588,9 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
               onMouseEnter={hors ? undefined : () => setSurvole(id)}
               onFocus={hors ? undefined : () => setSurvole(id)}
               onBlur={hors ? undefined : () => setSurvole(null)}
-              onClick={hors ? undefined : () => onSelect && onSelect(id)}
+              onClick={hors ? undefined : () => selectOnMap(id)}
               onKeyDown={hors ? undefined : (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect && onSelect(id); }
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOnMap(id); }
               }}
             />
           );
@@ -3637,9 +3628,9 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
               onMouseEnter={() => setSurvole(id)}
               onFocus={() => setSurvole(id)}
               onBlur={() => setSurvole(null)}
-              onClick={() => onSelect && onSelect(id)}
+              onClick={() => selectOnMap(id)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect && onSelect(id); }
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOnMap(id); }
               }}
             />
           );
@@ -3660,7 +3651,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
               aria-hidden="true" role="presentation"
               onMouseEnter={() => setSurvole(id)}
               onMouseMove={(e) => suivre(e, id)}
-              onClick={() => onSelect && onSelect(id)}
+              onClick={() => selectOnMap(id)}
             />
           );
         })}
@@ -3678,93 +3669,6 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           <i>{fmt(valueOf(sonde.id))}</i>
         </span>
       )}
-
-      {/* Relevé : ce que la carte sait du pays pointé, sans attendre ni cliquer. */}
-      <aside data-compare={enDuo} className="border p-4" style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--paper-raised)' }}
-             aria-live="polite">
-        {/* LA COMPARAISON. Deux colonnes, les mêmes quatre lignes, et l'écart —
-            qui est ce qu'on vient chercher. Elle prend la place du relevé simple
-            plutôt que de s'ajouter à côté : deux panneaux qui disent la même chose
-            à deux endroits, c'est ce qu'on passe ses journées à supprimer. */}
-        {enDuo ? (
-          <>
-            <div className="flex items-baseline justify-between gap-2 mb-3">
-              <span className="surtitre">
-                {L('Comparaison', 'Comparison')}
-              </span>
-              <button type="button" className="duo-fermer" onClick={() => setDuo([])}>
-                {L('fermer', 'close')}
-              </button>
-            </div>
-            <div className="duo-tete">
-              {duo.map(id => (
-                <span key={id} className="duo-nom">{tr(countryById[id]?.name, lang) || id}</span>
-              ))}
-            </div>
-            <dl className="duo-corps">
-              {lignesDe(duo[0]).map((ra, k) => {
-                const rb = lignesDe(duo[1])[k];
-                const a = ra.brut, b = rb ? rb.brut : null;
-                const chiffres = Number.isFinite(a) && Number.isFinite(b);
-                return (
-                  <div key={k} className="duo-ligne">
-                    <dt>{ra.l}</dt>
-                    <dd>
-                      <b className={chiffres && a > b ? 'duo-fort' : undefined}>{ra.v}</b>
-                      <b className={chiffres && b > a ? 'duo-fort' : undefined}>{rb ? rb.v : ''}</b>
-                    </dd>
-                    {chiffres && a !== b && (
-                      <span className="duo-ecart">
-                        {L('écart', 'gap')} {formatNumber(Math.round(Math.abs(a - b) * 10) / 10, lang)}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </dl>
-          </>
-        ) : paysLu ? (
-          <>
-            <h4 className="font-serif font-bold text-lg leading-tight text-slate-900">
-              {tr(paysLu.name, lang) || ''}
-            </h4>
-            <dl className="mt-3 space-y-2.5">
-              {releve.map((r, i) => (
-                <div key={i}>
-                  <dt className="text-[11px] leading-snug" style={{ color: 'var(--label)' }}>{r.l}</dt>
-                  <dd className={`font-serif font-bold tabular-nums leading-none ${r.fort ? 'text-xl' : 'text-[15px]'}`}
-                      style={{ color: r.fort ? 'var(--accent-deep)' : 'var(--ink)' }}>
-                    {r.v}
-                  </dd>
-                  {/* Le rang situe le chiffre. « 0,6 % » ne dit rien tant qu’on
-                      ignore si c’est beaucoup ; « 51e sur 54 » le dit. */}
-                  {r.rang && (
-                    <span className="block mt-1 text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
-                      {r.rang}<sup>{r.rang === 1 ? (lang === 'en' ? 'st' : 'er') : (lang === 'en' ? 'e' : 'e')}</sup>
-                      {' '}{L('sur', 'of')} {r.surTotal}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </dl>
-            {/* Le geste qui appelle la comparaison. Il vit dans le relevé parce
-                que c'est là qu'on lit déjà le pays : on n'a pas à le chercher
-                ailleurs pour dire « celui-là aussi ». */}
-            <button type="button" className="duo-appel" onClick={() => ajouterAuDuo(lu)}>
-              {duo.includes(lu)
-                ? L('Retirer de la comparaison', 'Remove from comparison')
-                : duo.length === 1
-                  ? L('Comparer avec ce pays', 'Compare with this country')
-                  : L('Comparer ce pays', 'Compare this country')}
-              {duo.length === 1 && !duo.includes(lu) && (
-                <em className="duo-attente">{tr(countryById[duo[0]]?.name, lang)}</em>
-              )}
-            </button>
-          </>
-        ) : (
-          <Prose className="text-[13px] leading-relaxed" style={{ color: 'var(--label)' }} lang={lang}>{L('Sélectionnez un pays sur la carte ou dans la liste pour lire ses chiffres.', 'Select a country on the map or in the list to see its figures.')}</Prose>
-        )}
-      </aside>
 
       {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
           nomment une par une — les confondre ferait passer un statut pour
@@ -3790,7 +3694,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
                       aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
                   <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
                     <em className="choro-compte">{comptes[String(i)] || 0}</em>
-                    {['evolution','avoi'].includes(indicator.key) && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(3,i)],lang)}{indicator.unit === '%' ? '%' : ''}</bdi>}
+                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(buckets.length-1,i)],lang)}</bdi>}
                 </button>
               ))}
             </span>
@@ -3815,9 +3719,26 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         )}
         {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
           <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
-          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')}</span>
+          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
         </span>}
         <p className="atlas-definition">{tr(indicator.plain,lang)}</p>
+      </div>
+      <div className="atlas-reading-panel">
+        {enDuo ? <aside className="atlas-insight atlas-duo" aria-live="polite" aria-label={L('Comparaison de deux pays','Two-country comparison')}>
+          <div className="atlas-insight-head"><h3>{L('Deux pays, mêmes mesures','Two countries, same measures')}</h3>
+            <button type="button" className="panneau-fermer" aria-label={L('Fermer la comparaison','Close comparison')} onClick={()=>setDuo([])}><X size={17}/></button>
+          </div>
+          <div className="duo-tete">{duo.map(id=><span key={id} className="duo-nom">{tr(countryById[id]?.name,lang)}</span>)}</div>
+          <dl className="duo-corps">{lignesDe(duo[0]).map((ra,i)=>{
+            const rb=lignesDe(duo[1])[i],a=ra.brut,b=rb?.brut;
+            const both=Number.isFinite(a)&&Number.isFinite(b);
+            const unit=ra.unit==='%'?L('points de pourcentage','percentage points'):ra.unit;
+            return <div key={ra.l} className="duo-ligne"><dt>{ra.l}</dt><dd><b>{ra.v}</b><b>{rb?.v||'—'}</b></dd>
+              {both&&<small className="duo-ecart">{L('Écart absolu','Absolute gap')} · {formatNumber(Math.abs(a-b),lang)} {unit}</small>}
+            </div>;
+          })}</dl>
+          <p className="text-sm">{L('Les unités et millésimes restent ceux de la couche sélectionnée.','Units and reference years are those of the selected layer.')}</p>
+        </aside>:selectedPanel?React.cloneElement(selectedPanel,{onCompare:()=>ajouterAuDuo(selectedId),compareFirst:duo[0],onCancelCompare:()=>setDuo([])}):overview}
       </div>
     </div>
   );
@@ -4252,7 +4173,36 @@ const Chapitre = ({children}) => <div className="chapitre"><div className="chapi
 // on perdait le continent des yeux, donc le contexte, et il fallait revenir en
 // arriere pour comparer. Le panneau s’ouvre a cote, la carte se resserre, le
 // pays reste eclaire. La fiche complete demeure a un clic, pour qui la veut.
-const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse, pairInfo, onLayer }) => {
+function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
+  const L=faireL(lang),categorical=Array.isArray(indicateur.categories);
+  const valid=scope.filter(c=>categorical?indicateur.categories.some(k=>k.key===indicateur.get(c)):Number.isFinite(indicateur.get(c)));
+  const p=PAIRED_LAYERS[couche.cle],other=p&&PAIRED_LAYERS[p.comp],contrast=p&&pairedLeader(scope,couche.cle);
+  const top=!categorical?[...valid].sort((a,b)=>indicateur.get(b)-indicateur.get(a)):[],first=top[0];
+  const n=contrast?.n||valid.length;
+  const unit=(v,m)=>formatNumber(v,lang)+(m.unit?' '+m.unit:'');
+  return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
+    <span className="surtitre">{region?tr(regionLabels[region],lang):L('Toute l’Afrique','All Africa')}</span>
+    <h2>{tr(couche.question,lang)}</h2>
+    <p className="atlas-insight-coverage"><b>{valid.length} / {scope.length}</b> {L('pays renseignés','countries reporting')}</p>
+    {contrast?<div className="atlas-insight-pair">
+      <div><span className="surtitre">{L('Premier pour cette mesure','Highest on this measure')}</span>
+        <button type="button" onClick={()=>onChoisir(contrast.active.country.id)}><b>{tr(contrast.active.country.name,lang)}</b><strong>{unit(contrast.active.a,p)}</strong></button>
+        {contrast.activeTies>1&&<small>{contrast.activeTies} {L('pays ex æquo','countries tied')}</small>}</div>
+      <div><span className="surtitre">{tr(other.label,lang)}</span>
+        <button type="button" onClick={()=>onChoisir(contrast.other.country.id)}><b>{tr(contrast.other.country.name,lang)}</b><strong>{unit(contrast.other.b,other)}</strong></button>
+        {contrast.otherTies>1&&<small>{contrast.otherTies} {L('pays ex æquo','countries tied')}</small>}</div>
+      <small>{L('Premiers sur les','Leaders among the')} {n} {L('pays renseignés pour les deux indicateurs.','countries reporting both measures.')}</small>
+      <button className="atlas-insight-link" onClick={()=>onLayer(p.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')} <ArrowRight size={14}/></button>
+    </div>:first?<div className="atlas-insight-pair"><span className="surtitre">{L('Valeur la plus élevée','Highest value')}</span>
+      <button type="button" onClick={()=>onChoisir(first.id)}><b>{tr(first.name,lang)}</b><strong>{unit(indicateur.get(first),indicateur)}</strong></button>
+      {top.filter(c=>indicateur.get(c)===indicateur.get(first)).length>1&&<small>{top.filter(c=>indicateur.get(c)===indicateur.get(first)).length} {L('pays ex æquo','countries tied')}</small>}
+    </div>:null}
+    <p>{L('Sélectionnez un pays sur la carte, dans la recherche ou le classement pour explorer ses données.','Select a country on the map, in search or in the ranking to explore its data.')}</p>
+    {p&&<a className="atlas-insight-link" href={atlasComparisonPath(lang,couche.cle,region)}>{L('Comparer les deux classements','Compare the two rankings')} <ArrowRight size={14}/></a>}
+  </aside>;
+}
+
+const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse, pairInfo, onLayer, scope, onCompare, compareFirst, onCancelCompare }) => {
   const L = faireL(lang);
   const ref = useRef(null);
 
@@ -4284,6 +4234,10 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
     : null;
   // La valeur de la couche en cours vient en tete : c’est la question posee.
   const valeurCouche = indicateur?.get ? indicateur.get(pays) : null;
+  const paired=pairInfo?pairedRanksFor(scope,pairByKey(indicateur.key)?.layer):null;
+  const comp=pairInfo&&PAIRED_LAYERS[pairInfo.comp];
+  const rank=paired?.ranks[pays.iso2];
+  const rankLabel=v=>L('Rang','Rank')+' '+formatNumber(v,lang)+' / '+paired.count;
   const lisible = (v) => (v === null || v === undefined || Number.isNaN(v) ? '—' : formatNumber(v, lang));
 
   // Le releve ne repete pas la valeur mise en avant : lire deux fois le meme
@@ -4334,12 +4288,16 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
               ? (tr(indicateur.categories.find(c => c.key === valeurCouche)?.label, lang) || '—')
               : Number.isFinite(valeurCouche) ? <>{lisible(valeurCouche)}<span className="text-base font-semibold"> {indicateur.unit}</span></> : L('Non renseigné','Not reported')}
           </span>
+          {rank&&<small>{rankLabel(rank.x)}</small>}
+          {comp&&<button type="button" className="atlas-paired-value" onClick={()=>onLayer(pairInfo.comp)}
+            aria-label={L('Afficher','Show')+' '+tr(comp.label,lang)}>
+            <span>{tr(comp.label,lang)} <ArrowRight size={14} aria-hidden="true"/></span>
+            <b>{lisible(pairedValue(pays,comp.key))} {comp.unit}</b>
+            {rank&&<small>{rankLabel(rank.y)}</small>}
+          </button>}
         </div>
       )}
-
-      {pairInfo && <button type="button" className="text-sm text-left font-semibold underline py-3" style={{color:'var(--accent-deep)'}} onClick={()=>onLayer(pairInfo.comp)}>
-        {tr(PAIRED_LAYERS[pairInfo.comp].label,lang)} : {lisible(pairedValue(pays,PAIRED_LAYERS[pairInfo.comp].key))} {PAIRED_LAYERS[pairInfo.comp].unit}
-      </button>}
+      {rank&&<small className="atlas-pair-note">{L('Rangs sur les pays renseignés pour les deux mesures (rang moyen en cas d’égalité).','Ranks among countries reporting both measures (mean rank for ties).')}</small>}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mt-4">
         {releve.map((r, i) => (
           <div key={i}>
@@ -4374,6 +4332,10 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         )}
       </div>
 
+      {onCompare&&<button type="button" className="atlas-insight-link" onClick={compareFirst?onCancelCompare:onCompare}>
+        {compareFirst?L('Annuler la comparaison','Cancel comparison'):L('Comparer avec un autre pays','Compare with another country')} {compareFirst?<X size={14}/>:<ArrowRight size={14}/>}
+      </button>}
+      {compareFirst&&<p className="atlas-pair-note" role="status">{L('Choisissez un second pays sur la carte ou dans le classement.','Choose a second country on the map or in the ranking.')}</p>}
       <button type="button" onClick={() => onFiche(pays.id)} className="panneau-fiche">
         {L('Ouvrir la fiche complète', 'Open the full profile')}
         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -4390,7 +4352,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
 //
 // Il se recompose a chaque changement de couche : c’est ce qui donne au bouton
 // de question une consequence visible, au-dela du repeignage de la carte.
-const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection, pairInfo, onComplement }) => {
+const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection, pairInfo }) => {
   const L = faireL(lang);
   const categoriel = Array.isArray(indicateur?.categories);
   const rankingTitle=L('Classement des pays : ','Country ranking: ')+(metricLabel||tr(indicateur?.label,lang));
@@ -4422,10 +4384,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
   const fmt = v => formatNumber(v,lang)+(indicateur.unit?' '+indicateur.unit:'');
   const scope = region ? countryData[region] || [] : Object.values(countryData).flat();
   const omitted = scope.filter(c=>!Number.isFinite(indicateur.get(c)));
-  const contrast=pairInfo && pairedLeader(scope,pairInfo.layer);
-  const other=pairInfo?.compInfo;
   const pairLink=pairInfo&&atlasComparisonPath(lang,pairInfo.layer,region,scope.find(c=>String(c.id)===String(selection))?.iso2);
-  const leader=(r,val,m,ties)=>tr(r.country.name,lang)+' · '+formatNumber(r[val],lang)+(m.unit?' '+m.unit:'')+(ties>1?' ('+ties+' '+L('ex æquo','tied')+')':'');
 
   const Ligne = ({ r }) => (
     <li>
@@ -4457,7 +4416,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
       </div>
       <div className="px-6 md:px-8 pb-4 text-sm">
         <p>{L('Couverture','Coverage')} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values')} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
-        {contrast && <p className="mt-2 leading-relaxed">{L('Parmi les','Among the')} {contrast.n} {L('pays renseignés dans les deux séries','countries with both measures')}, {L('les premiers sont','the leaders are')} <strong>{leader(contrast.active,'a',pairInfo,contrast.activeTies)}</strong> {L('et','and')} <strong>{leader(contrast.other,'b',other,contrast.otherTies)}</strong> {L('selon l’unité retenue.','depending on the chosen unit.')} <button className="underline font-semibold py-2" type="button" onClick={()=>onComplement(pairInfo.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')}</button>{pairLink&&<> · <a className="underline font-semibold" href={pairLink}>{L('Comparer les deux classements','Compare the two rankings')}</a></>}</p>}
+        {pairLink&&<p className="mt-2"><a className="underline font-semibold" href={pairLink}>{L('Comparer les deux classements','Compare the two rankings')}</a></p>}
         {omitted.length>0 && <details className="hub-disclosure">
           <summary>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</summary>
           <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
@@ -4712,28 +4671,18 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           lieu de quitter l’ecran : le continent reste sous les yeux, le pays
           choisi reste eclaire, et la comparaison d’un pays a l’autre se fait
           sans aller-retour. */}
-      <div className="atlas-scene" data-panneau={paysOuvert ? 'ouvert' : 'ferme'}>
+      <div className="atlas-scene atlas-reading-scene" data-panneau={paysOuvert ? 'ouvert' : 'ferme'}>
         <div className="atlas-carte">
           <AfricaChoropleth key={couche.cle}
             indicator={{ ...indicateur, plain, hint }}
-            lang={lang}
-            region={cadre}
-            selectedId={paysOuvert}
+            lang={lang} region={cadre} selectedId={paysOuvert}
             onSelect={(id)=>id===paysOuvert ? closePanel() : browseCountry(id)}
-
+            pairInfo={pairByKey(indicateur.key)}
+            overview={<AtlasInsight lang={lang} scope={scope} region={cadre} indicateur={indicateur} couche={couche} onChoisir={browseCountry} onLayer={chooseLayer}/>}
+            selectedPanel={paysOuvert&&countryById[paysOuvert]?<PanneauPays pays={countryById[paysOuvert]} lang={lang} text={text} indicateur={indicateur}
+              onBrowse={browseCountry} onFermer={closePanel} pairInfo={PAIRED_LAYERS[couche.cle]} onLayer={chooseLayer} onFiche={ouvrirPays} scope={scope}/>:null}
           />
         </div>
-        {paysOuvert && countryById[paysOuvert] && (
-          <PanneauPays
-            pays={countryById[paysOuvert]}
-            lang={lang}
-            text={text}
-            indicateur={indicateur}
-            onBrowse={browseCountry} onFermer={closePanel}
-            pairInfo={PAIRED_LAYERS[couche.cle]} onLayer={chooseLayer}
-            onFiche={ouvrirPays}
-          />
-        )}
       </div>
 
       {/* Ce que la couche montre, d’ou elle le tient, et par ou continuer.
@@ -4782,6 +4731,23 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         <CsvButton onClick={exportCountriesCSV} label={L('Données nationales (CSV)','Country data (CSV)')}/>}
       </BarreSection>}
       {!routes && <>
+      {/* Le palmares de la couche courante.
+
+          Une carte repond « ou », un classement repond « qui » — et la question
+          posee en haut de page commence par « qui ». Les cinq premiers et les
+          trois derniers, cliquables : la reponse devient un chemin vers le pays
+          plutot qu’une image a contempler. Il se recompose a chaque changement
+          de couche, ce qui donne au bouton une consequence visible. */}
+      <ClassementCouche
+        lang={lang}
+        indicateur={indicateur}
+        metricLabel={tr(couche.question,lang)}
+        pairInfo={pairByKey(indicateur.key)}
+        region={cadre}
+        onChoisir={browseCountry}
+        selection={paysOuvert}
+      />
+
       <Reperes
         lang={lang}
         chapo={{ fr: "Comment lire cette section", en: 'How to read this section' }}
@@ -4820,22 +4786,6 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           fr: "Les fiches pays indiquent les années disponibles. Les comparaisons entre cartes doivent retenir les pays renseignés dans les deux séries et tenir compte des unités et populations de référence.",
           en: "Country profiles show observation years. Map comparisons should retain countries reported in both series and account for units and reference populations.",
         }}
-      />
-      {/* Le palmares de la couche courante.
-
-          Une carte repond « ou », un classement repond « qui » — et la question
-          posee en haut de page commence par « qui ». Les cinq premiers et les
-          trois derniers, cliquables : la reponse devient un chemin vers le pays
-          plutot qu’une image a contempler. Il se recompose a chaque changement
-          de couche, ce qui donne au bouton une consequence visible. */}
-      <ClassementCouche
-        lang={lang}
-        indicateur={indicateur}
-        metricLabel={tr(couche.question,lang)}
-        pairInfo={pairByKey(indicateur.key)} onComplement={chooseLayer}
-        region={cadre}
-        onChoisir={browseCountry}
-        selection={paysOuvert}
       />
 
       {/* L’ensemble, sous le detail. La carte repond pays par pays ; ce releve
