@@ -45,3 +45,18 @@ assert.deepEqual(new Set(pageKeys),new Set(['home/','evidence/','sources/','data
 assert.ok(SEARCH_PAGES.every(p=>p.title.fr&&p.title.en&&p.keywords.length>10),'bilingual search');
 assert.ok(app.includes('SEARCH_PAGES.forEach')&&app.includes('if(page){'),'reading pages are searchable and navigable');
 console.log('19 destinations éditoriales accessibles par la recherche globale.');
+
+
+// All 164 resources have distinct, language-independent fragments.
+const {resourceAnchor}=await import('../src/data/deepLinks.js');
+const {libraryData}=await import('../src/data/library.js');
+const {glossaryData}=await import('../src/data/glossary.js');
+const ids=[...libraryData.flatMap(s=>s.items.map(item=>resourceAnchor('library',item.title))),
+  ...glossaryData.flatMap(s=>s.terms.map(term=>resourceAnchor('glossary',term.term)))];
+assert.equal(new Set(ids).size,ids.length,'all resource fragments are unique');
+assert.ok(ids.every(id=>/^(term|source)-[a-z0-9-]+$/.test(id)));
+assert.equal(resourceAnchor('glossary','Convention de Kampala (2009)'),'term-convention-de-kampala-2009');
+assert.ok(app.includes("id={resourceAnchor('glossary',t.term)}")&&app.includes("id={resourceAnchor('library',item.title)}"));
+const navigation=readFileSync(new URL('../src/HubNavigation.jsx',import.meta.url),'utf8');
+assert.ok(navigation.includes('href={hrefFor(id)}')&&navigation.includes('e.metaKey||e.ctrlKey'));
+console.log(ids.length+' références et définitions : ancres partageables, navigation principale par liens natifs.');
