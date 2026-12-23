@@ -5374,7 +5374,7 @@ function AtlasPreview({ lang, openCountry, intro }) {
   return <>
     {intro}
     <div className="opening-view print:hidden">
-      {!expanded && <OpeningArt/>}
+      {!expanded && <OpeningArt lang={lang}/>}
       <button type="button" className="opening-switch" aria-expanded={expanded} aria-controls="home-comparison"
         onClick={() => {tour.exit(); expand(!expanded);}}>
         {expanded ? <X size={17} aria-hidden="true"/> : <BarChart3 size={17} aria-hidden="true"/>}
