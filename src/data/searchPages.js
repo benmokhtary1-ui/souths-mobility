@@ -1,0 +1,26 @@
+// The global search also leads to analyses, not only to countries,
+// checked claims, definitions and references. Bilingual aliases are
+// deliberate: a French query can find a page while the Hub is in English.
+export const SEARCH_PAGES = [
+  ['home',null,'Accueil · note de projet','Home · project note','présentation projet parcours accueil introduction','project overview introduction journey home'],
+  ['evidence',null,'Vérification des affirmations','Evidence check','preuves vérification fact check discours médias affirmation verdict infox','evidence claims facts misinformation media verdict'],
+  ['sources',null,'Sources et couverture','Sources and coverage','recensement questionnaire capacité statistique enquête données sources shasa','census questionnaire statistical coverage survey data methods shasa'],
+  ['data',null,'Comparateur d’indicateurs','Indicator comparison','comparateur corrélation population graphique taux comparer indicateurs','comparison correlation population chart rates compare indicators'],
+  ['atlas',null,'Atlas des mobilités africaines','Atlas of African mobility','carte cartographie atlas pays région géographie classement visa réfugiés','map cartography atlas country region geography rankings visas refugees'],
+  ['mobilites','corridors','Territoires et corridors','Places and corridors','corridors routes flux stocks bilatéraux transhumance circulation mobilité interne','corridors routes flows bilateral stocks transhumance internal mobility'],
+  ['mobilites','travail','Migration de travail','Labour migration','travail emploi salaire compétences travailleurs emploi portabilité transferts fonds','labour labor work employment wages skills workers portability remittances'],
+  ['mobilites','contraintes','Mobilités contraintes','Forced mobility','déplacement forcé réfugiés asile protection apatridie pdi','forced displacement refugees asylum protection statelessness idps'],
+  ['mobilites','climat','Climat et catastrophes','Climate and disasters','climat environnement catastrophe mobilité climatique immobilité adaptation','climate environment disasters climate mobility immobility adaptation'],
+  ['governance','au','Union africaine · textes et institutions','African Union · instruments and institutions','UA gouvernance traité abuja kampala zlecaf agenda 2063 libre circulation OAM STATAFRIC JLMP ratification','AU governance treaty abuja kampala afcfta agenda 2063 free movement AMO stat africa jlmp ratification'],
+  ['governance','recs','Communautés économiques régionales (CER)','Regional economic communities (RECs)','CER CEDEAO CAE COMESA SADC IGAD CEEAC UMA CEN-SAD communautés régionales visa','REC ECOWAS EAC COMESA SADC IGAD ECCAS AMU CEN-SAD regional communities visas'],
+  ['governance','matrix','Entrée et séjour','Entry and stay','visa séjour résidence travail réglementation frontière droits matrice AVOI','visa stay residence work regulation border rights matrix AVOI'],
+  ['governance','sdgs','Objectifs de développement durable (ODD)','Sustainable Development Goals (SDGs)','ODD agenda 2030 objectifs développement durable recrutement transferts','SDG SDGs agenda 2030 sustainable development goals recruitment remittances'],
+  ['governance','gcm','Pacte mondial sur les migrations','Global Compact for Migration','GCM pacte migrations marrakech position africaine commune','GCM compact migration marrakech common african position'],
+  ['governance','gcr','Pacte mondial sur les réfugiés','Global Compact on Refugees','GCR pacte réfugiés partage responsabilité protection','GCR compact refugees responsibility sharing protection'],
+  ['about','about','Compter depuis l’Afrique · note de cadrage','Counting from Africa · project note','concept philosophie cadrage projet auteur Yassine Ben Mokhtar recherche','concept philosophy framing project author Yassine Ben Mokhtar research'],
+  ['about','methodology','Méthode et calculs','Method and calculations','méthodologie méthode sources définitions indicateurs calculs limites millésimes convention','methodology methods sources definitions indicators calculations limits dates conventions'],
+  ['about','library','Bibliothèque','Library','bibliothèque documentation rapports publications références sources bibliographie','library documents reports publications references sources bibliography'],
+  ['about','glossary','Glossaire','Glossary','glossaire vocabulaire termes définitions concepts','glossary vocabulary terms definitions concepts'],
+].map(([tab,view,fr,en,keywordsFr,keywordsEn])=>({
+  tab,view,title:{fr,en},keywords:keywordsFr+' '+keywordsEn
+}));

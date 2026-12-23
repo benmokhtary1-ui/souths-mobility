@@ -2,6 +2,7 @@ import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './Reading
 import PermanentLink from './PermanentLink.jsx';
 import {claimPath,readCorridor} from './data/deepLinks.js';
 import {journeyStage} from './data/readingJourney.js';
+import {SEARCH_PAGES} from './data/searchPages.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
@@ -4235,6 +4236,13 @@ const construireIndex = (lang) => {
   // on tape volontiers « Tchad » en lisant l’anglais, ou l’inverse.
   const D = (o) => (typeof o === 'string' ? o : `${o?.fr || ''} ${o?.en || ''}`);
 
+  SEARCH_PAGES.forEach(page=>fiches.push({
+    type:'page', titre:L(page.title),
+    contexte:tr({fr:'Page du Hub',en:'Hub page'},lang),
+    aller:{tab:page.tab,view:page.view,page:true},
+    mots:D(page.title)+' '+page.keywords,
+  }));
+
   const REGIONS=regionLabels;
   Object.entries(countryData).forEach(([region, pays]) => pays.forEach(c => fiches.push({
     type: 'pays',
@@ -4274,6 +4282,7 @@ const construireIndex = (lang) => {
 };
 
 const TYPES = {
+  page: {fr:'Page',en:'Page'},
   pays:        {fr:'Pays',en:'Country'},
   affirmation: {fr:'Affirmation',en:'Claim'},
   terme:       {fr:'Définition',en:'Definition'},
@@ -4299,7 +4308,7 @@ const RechercheGlobale = ({ lang, aller }) => {
       .filter(f => mots.every(m => f.cle.includes(m)))
       // Un titre qui commence par la recherche passe devant : c’est presque
       // toujours ce qu’on cherchait.
-      .map(f => ({ ...f, rang: sansAccents(f.titre).startsWith(mots[0]) ? 0 : 1 }))
+      .map(f => {const title=sansAccents(f.titre);return {...f,rang:title===t?0:title.startsWith(t)?1:mots.every(m=>title.includes(m))?2:3};})
       .sort((a, b) => a.rang - b.rang || a.titre.length - b.titre.length);
   }, [q, index]);
 
@@ -4351,7 +4360,7 @@ const RechercheGlobale = ({ lang, aller }) => {
             onChange={(e) => { setQ(e.target.value); setFiltre(null); setLimit(20); }}
             onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'&&vus.length){e.preventDefault();focusResult(0);}else if(e.key==='Enter'&&vus.length===1){e.preventDefault();chooseResult(vus[0]);}}}
             aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform')}
-            placeholder={L('Un pays, une affirmation, un mot, une source…', 'A country, a claim, a word, a source…')}
+            placeholder={L('Une page, un pays, une affirmation, une source…', 'A page, country, claim or source…')}
             className="recherche-champ"
           />
           <button type="button" aria-label={L('Fermer la recherche','Close search')}
@@ -8077,7 +8086,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                 <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <FileText className="w-5 h-5 me-2 text-emerald-700" />
-                 {tr({"fr": "Six textes sur l’intégration, la circulation et la protection", "en": "Six instruments on integration, movement and protection"},lang)}
+                 {tr({"fr": "Textes et cadres sur l’intégration, la circulation et la protection", "en": "Instruments and frameworks on integration, movement and protection"},lang)}
                 </h3>
                 <div className="space-y-4">
                   {auFrameworks.map((fw, idx) => (
@@ -10851,7 +10860,22 @@ export default function App() {
               <RechercheGlobale
                 lang={lang}
                 aller={(r) => {
-                  const {tab,id,view}=r.aller;
+                  const {tab,id,view,page}=r.aller;
+                  if(page){
+                    setLookup(null);setShowModal(false);setActiveTab(tab);
+                    if(tab==='atlas'){setActiveSubRegion('all');setSearchTerm('');setActiveSubTab('perspective');setCoucheAtlas('accueil');}
+                    if(tab==='mobilites')setVoletMobilites(view);
+                    if(tab==='governance'){setActiveSdgzTab(view);setExpandedRec(null);}
+                    if(tab==='about')setActiveResourceTab(view);
+                    if(tab==='evidence')setClaimId(evidenceCheckData[0]?.id);
+                    requestAnimationFrame(()=>{
+                      const target=view==='methodology'?document.getElementById('methode'):document.getElementById('contenu');
+                      if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
+                      if(view==='methodology')target?.scrollIntoView({block:'start'});
+                      else window.scrollTo({top:0,behavior:'instant'});
+                    });
+                    return;
+                  }
                   setActiveTab(tab);
                   if(tab==='atlas') {
                     setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); if(coucheAtlas==='corridors')setCoucheAtlas('accueil'); setShowModal(true);
