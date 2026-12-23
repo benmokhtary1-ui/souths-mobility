@@ -289,3 +289,8 @@ html body #contenu .rec-profile .browse-community {
   ::view-transition-old(page) {animation-duration:120ms}
   ::view-transition-new(page) {animation-duration:210ms}
 }
+@media screen and (max-width:640px) {
+  html body .nav-chrome .hub-sections {gap:.35rem;padding:.2rem .65rem .35rem}
+  html body .nav-chrome .hub-sections .browse-page {border-color:transparent;background:transparent;font-weight:500;padding-inline:.45rem}
+  html body .nav-chrome .hub-sections .browse-page bdi {display:none}
+}

@@ -93,20 +93,10 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
     <div className="essay-start mission-intro">
       <div><span className="essay-kicker">{note.label}</span><h2 id="opening-title">{note.title}</h2></div><p>{note.lead}</p>
     </div>
-    <div className="mission-arguments">
-      {note.orientation.map((para,i)=><section key={i}>
-        <h3>{[L('Une connaissance qui existe','Knowledge that exists'),L('Des réalités situées','Situated realities'),L('Des réponses propres aux contextes','Context-sensitive responses')][i]}</h3>
-        <p>{para}</p>
-      </section>)}
-      <Sources lang={lang} items={note.orientationRefs}/>
-    </div>
-    <div className="note-download print:hidden">
-      <p><strong>{L('Cette note d’ouverture en PDF','This opening note as a PDF')}</strong><span>{L('La synthèse de cette analyse et des quatre perspectives ci-dessous, avec leurs sources.','A concise version of this analysis and the four perspectives below, with their sources.')}</span></p>
-      {exportsBar}
-    </div>
+    {exportsBar}
     <div className="perspectives-intro">
       <h3>{L('Quatre perspectives, une même démonstration','Four perspectives, one argument')}</h3>
-      <p>{L('De la géographie des mobilités à leur gouvernance et à la production des savoirs. Choisissez une perspective ou lisez-les dans l’ordre.','From the geography of mobility to governance and knowledge production. Select a perspective or read them in sequence.')}</p>
+      <p>{L('Les réalités africaines, leurs normes, leurs pratiques et leurs savoirs.','African realities, their norms, practices and knowledge.')}</p>
     </div>
     <nav className="opening-index" aria-label={L('Quatre perspectives à explorer','Four perspectives to explore')}>
       {note.chapters.map(({id},i)=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><span>0{i+1}</span><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
@@ -117,10 +107,9 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
         <h2 id={'story-title-'+id} tabIndex={-1}>{title}</h2>
         <p className="chapter-lead">{leads[id]}</p>
         {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
-        <div className="essay-actions print:hidden">{links[id].map(jump)}</div>
       </div>
       <EvidenceFigure id={id} lang={lang}/>
-      <div className="narrative-detail"><Sources lang={lang} items={refs}/><details className="chapter-reading"><summary>{L('Lire l’analyse complète','Read the full analysis')}</summary><div>{paragraphs.map(p=><p key={p}>{p}</p>)}</div></details></div>
+      <div className="narrative-detail"><Sources lang={lang} items={refs}/><div className="essay-actions print:hidden">{links[id].slice(0,1).map(jump)}</div><details className="chapter-reading"><summary>{L('Lire l’analyse complète','Read the full analysis')}</summary><div>{paragraphs.map(p=><p key={p}>{p}</p>)}</div><div className="essay-actions print:hidden">{links[id].slice(1).map(jump)}</div></details></div>
     </section>)}
     <div className="perspective-continuation print:hidden">
       <span>{L('Perspective','Perspective')} {ids.indexOf(active)+1} / {ids.length}</span>
@@ -129,5 +118,15 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
         : <button type="button" onClick={()=>go('evidence')}>{L('Mettre les affirmations à l’épreuve','Examine the claims')}<ArrowRight size={17} aria-hidden="true"/></button>}
       <button type="button" onClick={method}>{L('Sources et méthode','Sources and method')}<ArrowRight size={16} aria-hidden="true"/></button>
     </div>
+    <details className="editorial-depth opening-context">
+      <summary>{L('Le cadre de lecture · connaître, comprendre, agir','The analytical approach · know, understand, act')}</summary>
+    <div className="mission-arguments">
+      {note.orientation.map((para,i)=><section key={i}>
+        <h3>{[L('Une connaissance qui existe','Knowledge that exists'),L('Des réalités situées','Situated realities'),L('Des réponses propres aux contextes','Context-sensitive responses')][i]}</h3>
+        <p>{para}</p>
+      </section>)}
+      <Sources lang={lang} items={note.orientationRefs}/>
+    </div>
+    </details>
   </article>;
 }

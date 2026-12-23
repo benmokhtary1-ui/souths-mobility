@@ -542,3 +542,62 @@
 @media screen and (pointer:coarse), screen and (max-width:640px) {
   html body :is(#contenu[data-section],.reader) table :is(button,select,input,summary,[role=button]) {min-height:44px}
 }
+
+/* Reading first. Every page has one export destination, after secondary material;
+   secondary editorial material uses a single quiet disclosure, not nested cards. */
+@media screen {
+  #contenu .page-downloads {margin:1.5rem 0 0;padding:1rem 0;border-top:1px solid var(--rule);scroll-margin-block-start:var(--hub-chrome-offset);min-width:0}
+  #contenu .page-downloads:has(.download-actions:empty) {display:none}
+  #contenu .page-downloads h2 {font-size:1.12rem!important;margin:0 0 .3rem!important;letter-spacing:0!important;line-height:1.3!important}
+  #contenu .page-downloads>p {margin:0 0 .65rem!important;font-size:var(--compact-size)!important;color:var(--ink-mute)!important}
+  #contenu .page-downloads .download-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-width:0}
+  html body #contenu .page-downloads :is(#section-exports,#method-exports,.barre-section) {display:contents!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+  html body #contenu .page-downloads button {display:inline-flex;align-items:center;justify-content:flex-start;gap:.45rem;min-height:44px;padding:.55rem .85rem!important;border:1px solid var(--rule-strong)!important;border-radius:.55rem!important;background:var(--paper-raised)!important;color:var(--accent-deep)!important;font-weight:600!important;font-size:var(--compact-size)!important;text-align:start;white-space:normal;box-shadow:none!important;max-width:100%}
+  html body #contenu .page-downloads button.barre-section-pdf {order:-1;background:var(--accent-deep)!important;color:var(--paper-raised)!important;border-color:var(--accent-deep)!important}
+  html body #contenu .page-downloads button:not(.barre-section-pdf):hover {background:var(--accent-lavis)!important}
+  #contenu .evidence-links:empty {display:none}
+  html body #contenu .claim-filter-details {border:0!important;border-radius:0!important;background:none!important;margin:0!important;padding:0!important}
+  html body #contenu .claim-filter-details>summary {min-height:44px;padding:.45rem .8rem!important;font-size:var(--compact-size)!important;border:0!important}
+  #contenu .evidence-inline-note,#contenu .coverage-missing {color:var(--ink-mute);font-size:var(--reference-size);line-height:1.5}
+  #contenu .evidence-inline-note {margin-block:.55rem 0;padding-top:.5rem;border-top:1px solid var(--rule)}
+  #contenu .coverage-missing strong {font-weight:600}
+  html body :is(#contenu[data-section],.reader) .provenance {gap:.4rem .6rem;padding-block:.4rem 0;margin-block:.6rem 0}
+  html body :is(#contenu[data-section],.reader) .source-list .provenance-item+.provenance-item {margin-top:.18rem}
+  html body #contenu[data-section] .method-source-section>h2 {margin:.55rem 0!important}
+}
+@media screen and (max-width:640px) {
+  /* Phone layout: fewer outlined panels, more continuous reading, no cramped
+     nested borders or repeated intermediate download prompts. */
+  html body main#contenu[data-section] .space-y-8.animate-in:has(>header.page-bandeau) {gap:.8rem!important}
+  html body #contenu[data-section] :is(.editorial-depth,.hub-guide,.hub-disclosure):not(.regional-corridor-matrix) {
+    border:0!important;border-block-end:1px solid var(--rule)!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;padding:0!important;
+  }
+  html body #contenu[data-section] :is(.editorial-depth,.hub-guide,.hub-disclosure)>summary {
+    color:var(--ink)!important;min-height:44px;padding:.55rem .2rem!important;
+    font-size:.93rem!important;line-height:1.35!important;font-weight:600!important;
+  }
+  html body #contenu[data-section] :is(.depth-content,.guide-body) {padding:.45rem .15rem!important;gap:.7rem!important}
+  html body #contenu[data-section] .section-story {gap:.65rem;padding:.8rem 0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+  html body #contenu[data-section] .section-story .story-evidence {padding:.7rem!important;border-radius:.55rem!important}
+  html body #contenu[data-section] .section-switch {gap:0!important;border:0!important;border-block-end:1px solid var(--rule)!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+  html body #contenu[data-section] .section-switch>button {border:0!important;border-radius:0!important;min-height:44px;box-shadow:none!important;background:transparent!important;color:var(--ink-soft)!important;font-size:.85rem!important;line-height:1.28!important;padding:.4rem!important}
+  html body #contenu[data-section] .section-switch>button[aria-pressed=true] {color:var(--accent-deep)!important;background:var(--accent-lavis)!important;box-shadow:inset 0 -2px var(--accent-deep)!important;font-weight:700!important}
+  html body #contenu[data-section] .page-downloads .download-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
+  html body #contenu[data-section] .page-downloads button {width:100%;text-wrap:pretty;justify-content:flex-start!important}
+  html body #contenu[data-section] .provenance {grid-template-columns:minmax(0,1fr);gap:.2rem!important;padding-top:.4rem}
+  html body #contenu[data-section] .provenance .source-list {padding-inline-start:0;line-height:1.35}
+  html body #contenu[data-section] .provenance-lbl {font-size:.76rem!important}
+  html body #contenu[data-section=home] .opening-context .mission-arguments {gap:.7rem!important;padding:.35rem 0!important}
+  html body #contenu[data-section=home] .opening-context .mission-arguments>section+section {padding-top:.7rem}
+  html body #contenu[data-section=home] .opening-switch {min-height:44px;justify-self:start;border:0!important;background:transparent!important;padding-inline:0!important;text-decoration:underline;text-underline-offset:.22em}
+  html body #contenu[data-section=home] .chapter-figure {padding:.8rem!important}
+  html body #contenu[data-section=home] .home-essay section.narrative-chapter {gap:.65rem!important}
+  html body #contenu[data-section=home] .perspective-continuation>button:last-child {font-size:.85rem}
+}
+@media screen and (max-width:640px) {
+  html body #contenu[data-section] .source-list .provenance-item {display:inline!important;margin:0!important}
+  html body #contenu[data-section] .source-list .provenance-item+.provenance-item::before {content:' · ';color:var(--ink-mute)}
+  html body #contenu[data-section] .source-list .provenance-note {display:block;margin-top:.25rem}
+  #contenu .essay-actions:empty {display:none}
+}
