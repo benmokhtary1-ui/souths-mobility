@@ -41,6 +41,7 @@ function treatyLabel(key, iso2, lang) {
 }
 
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback, useId } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { sectionIntro, thresholds, interval, scaleLabel } from './editorial.js';
 import { flushSync } from 'react-dom';
 import { motion, animate, useMotionValue, useTransform } from 'framer-motion';
@@ -10928,6 +10929,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
