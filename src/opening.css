@@ -194,3 +194,38 @@
   html[data-theme=nuit] .proof-key span+span::before {background:#456359;}
   html[data-theme=nuit] .proof-timeline::before {background:var(--rule);}
 }
+
+/* Editorial mission first; let readers choose one evidence story rather than
+   facing four statistical blocks in succession. All chapter content remains
+   in the DOM and the print/PDF edition. */
+@media screen {
+  #contenu .mission-intro {margin-block:0!important;padding-block:1.2rem!important}
+  #contenu .mission-arguments {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.8rem);padding:clamp(1rem,2.5vw,1.7rem) .35rem;border-block-end:1px solid var(--rule)}
+  #contenu .mission-arguments>section {min-width:0;}
+  html body main#contenu[data-section=home] .mission-arguments h3 {font-size:calc(1.13rem * var(--corps,1))!important;margin-block:0 .55rem!important;color:var(--accent-deep)!important}
+  html body main#contenu[data-section=home] article.home-essay .mission-arguments p {font-size:var(--body-size)!important;line-height:1.55!important}
+  #contenu .mission-arguments>.provenance {grid-column:1/-1;margin:0!important}
+  #contenu .opening-index {margin:1rem 0 0;border:1px solid var(--rule);border-radius:.85rem;overflow:hidden;background:var(--paper-raised)}
+  #contenu .opening-index button {min-height:52px;display:flex;align-items:center;gap:.55rem;text-align:start;padding:.5rem .8rem;color:var(--ink);font-weight:600}
+  #contenu .opening-index button+button {border-inline-start:1px solid var(--rule)}
+  #contenu .opening-index button span {font-size:var(--reference-size);font-weight:400;opacity:.8}
+  #contenu .opening-index button svg {margin-inline-start:auto}
+  #contenu .opening-index button[aria-pressed=true] {background:var(--hub-green);color:#fff}
+  #contenu .opening-index button[aria-pressed=true] svg {color:#fff}
+  #contenu .opening-index button:not([aria-pressed=true]):hover {background:var(--accent-lavis)}
+  html body main#contenu[data-section=home] .home-essay .narrative-chapter[data-inactive=true] {display:none!important}
+  html body main#contenu[data-section=home] article.home-essay .narrative-chapter {padding-block:clamp(1.2rem,2.6vw,2rem)!important}
+  #contenu .opening-next-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media screen and (max-width:850px) {
+  #contenu .mission-arguments {grid-template-columns:minmax(0,1fr);gap:1rem}
+  #contenu .mission-arguments>section+section {margin-top:0;border-top:1px solid var(--rule);padding-top:1rem}
+  #contenu .opening-index,#contenu .opening-next-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #contenu .opening-index button:nth-child(n+3) {border-top:1px solid var(--rule)}
+  #contenu .opening-index button:nth-child(3) {border-inline-start:0}
+}
+@media print {
+  .home-essay .opening-index {display:none!important}
+  .home-essay .narrative-chapter[data-inactive=true] {display:block!important}
+  .mission-arguments>section {margin-block:.65em}
+}

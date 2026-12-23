@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect,useState} from 'react';
 import {ArrowRight, ArrowDown, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
@@ -67,6 +67,14 @@ function EvidenceFigure({id,lang}) {
 export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const L=faireL(lang);
   const note=openingNote(lang);
+  const ids=note.chapters.map(c=>c.id);
+  const fromHash=()=>typeof window!=='undefined'&&window.location.hash.startsWith('#story-')?window.location.hash.slice(7):'';
+  const [active,setActive]=useState(()=>ids.includes(fromHash())?fromHash():'geography');
+  useEffect(()=>{
+    const onHash=()=>{const id=fromHash();if(['geography','rights','integration','knowledge'].includes(id))setActive(id);};
+    window.addEventListener('hashchange',onHash);
+    return()=>window.removeEventListener('hashchange',onHash);
+  },[]);
   const sectionNames={geography:L('Géographie','Geography'),rights:L('Normes','Norms'),integration:L('Pratiques','Practice'),knowledge:L('Connaissances','Knowledge')};
   const leads={
     geography:L('Les circulations africaines dessinent des espaces sociaux et économiques que les frontières politiques ne suffisent pas à décrire. Elles invitent à penser l’intégration à partir de ces réalités.','African mobility shapes social and economic spaces that national boundaries cannot fully describe. It invites us to understand integration through these realities.'),
@@ -82,13 +90,20 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
   };
   const jump=([label,action])=><button key={label} type="button" className="essay-jump" onClick={action}>{label}<ArrowRight size={16} aria-hidden="true"/></button>;
   return <article id="note" className="home-essay" aria-labelledby="opening-title" tabIndex={-1}>
-    <nav className="opening-index" aria-label={L('Quatre actes de la note','Four chapters of the opening note')}>
-      {note.chapters.map(({id},i)=><a key={id} href={'#story-'+id}><span>0{i+1}</span><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></a>)}
-    </nav>
-    <div className="essay-start">
+    <div className="essay-start mission-intro">
       <div><span className="essay-kicker">{note.label}</span><h2 id="opening-title">{note.title}</h2>{exportsBar}</div><p>{note.lead}</p>
     </div>
-    {note.chapters.map(({id,title,paragraphs,refs},i)=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" aria-labelledby={'story-title-'+id}>
+    <div className="mission-arguments">
+      {note.orientation.map((para,i)=><section key={i}>
+        <h3>{[L('Une connaissance qui existe','Knowledge that exists'),L('Des réalités situées','Situated realities'),L('Des réponses propres aux contextes','Context-sensitive responses')][i]}</h3>
+        <p>{para}</p>
+      </section>)}
+      <Sources lang={lang} items={note.orientationRefs}/>
+    </div>
+    <nav className="opening-index" aria-label={L('Quatre perspectives à explorer','Four perspectives to explore')}>
+      {note.chapters.map(({id},i)=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><span>0{i+1}</span><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
+    </nav>
+    {note.chapters.map(({id,title,paragraphs,refs},i)=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" data-inactive={active!==id?'true':'false'} aria-labelledby={'story-title-'+id}>
       <div className="narrative-copy">
         <span className="chapter-no">0{i+1} / 04 <i/> {sectionNames[id]}</span>
         <h2 id={'story-title-'+id}>{title}</h2>
@@ -102,7 +117,7 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
     <section className="opening-next" aria-label={L('Poursuivre','Explore further')}>
       <div><h2>{L('À vous d’explorer.','Explore for yourself.')}</h2><p>{L('Quatre preuves ouvrent le débat. Les données, les textes et leurs méthodes permettent d’aller plus loin.','Four pieces of evidence open the debate. The data, texts and methods allow you to go further.')}</p></div>
       <div className="opening-next-grid">
-        {[[L('Comprendre','Understand'),L('Lire les mobilités et les engagements.','Read about mobility and commitments.'),()=>go('mobilites')],[L('Explorer','Explore'),L('Comparer pays, régions et indicateurs.','Compare countries, regions and indicators.'),()=>atlas('accueil')],[L('Citer','Cite'),L('Retrouver les sources et les calculs.','Find sources and calculations.'),method]].map(([label,desc,action])=><button type="button" key={label} onClick={action}><strong>{label}<ArrowRight size={18} aria-hidden="true"/></strong><span>{desc}</span></button>)}
+        {[[L('Vérifier','Verify'),L('Éprouver les affirmations avec des sources.','Test claims against sources.'),()=>go('evidence')],[L('Comprendre','Understand'),L('Lire les mobilités et les engagements.','Read about mobility and commitments.'),()=>go('mobilites')],[L('Explorer','Explore'),L('Comparer pays, régions et indicateurs.','Compare countries, regions and indicators.'),()=>atlas('accueil')],[L('Citer','Cite'),L('Retrouver les sources et les calculs.','Find sources and calculations.'),method]].map(([label,desc,action])=><button type="button" key={label} onClick={action}><strong>{label}<ArrowRight size={18} aria-hidden="true"/></strong><span>{desc}</span></button>)}
       </div>
     </section>
   </article>;
