@@ -32,7 +32,7 @@ export function NextReading({lang,tab}){
   const last=current===JOURNEY_STEPS.length-1;
   return <nav aria-label={L('Navigation du parcours','Journey navigation')} className="next-reading print:hidden">
     <a href={d.path} className="journey-next">
-      <span><small>{last?L('Projet et méthode','Project and method'):L('Étape suivante','Next step')+' '+String(current+2).padStart(2,'0')+'/'+JOURNEY_STEPS.length}</small>
+      <span>{!last&&<small>{L('Étape suivante','Next step')+' '+String(current+2).padStart(2,'0')+'/'+JOURNEY_STEPS.length}</small>}
       <strong>{d.verb} · {d.subject}</strong></span><ArrowRight size={18} aria-hidden="true"/>
     </a>
   </nav>;

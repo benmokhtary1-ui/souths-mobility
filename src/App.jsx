@@ -1021,8 +1021,8 @@ const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700',
 
   return (
     <div className="mt-5 pt-4 border-t border-slate-100 print:mt-3 print:pt-2 print:break-inside-avoid">
-      <div className="flex items-baseline justify-between gap-3 mb-2.5">
-        <span className="surtitre">{tr({ fr: 'Rang parmi les pays renseignés', en: 'Rank among reporting countries' }, lang)}</span>
+      <div className="rang-heading flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+        <span className="surtitre">{libelle} · {tr({ fr: 'rang parmi les pays renseignés', en: 'rank among reporting countries' }, lang)}</span>
         <span className={`text-sm font-serif font-bold tabular-nums ${encre}`}>
           {ordinal(rang, lang)} <span className="text-slate-400 text-xs font-sans font-semibold">/ {n}</span>
           {' '}<span className="ms-1 text-[11px] font-sans font-semibold text-slate-500">{cote}</span>
@@ -5058,10 +5058,10 @@ const TabHome = ({ text, lang }) => (
 // ---------------------------------------------------------------------------
 
 const EVIDENCE_TIERS = {
-  "🟢": { rank: 4, color: 'var(--tier-4)', Icon: CheckCircle2 },
-  "🟡": { rank: 3, color: 'var(--tier-3)', Icon: HelpCircle },
-  "🟠": { rank: 2, color: 'var(--tier-2)', Icon: AlertTriangle },
-  "🔴": { rank: 1, color: 'var(--tier-1)', Icon: XCircle },
+  "🟢": { rank: 4, color: 'var(--tier-4)', Icon: CheckCircle2, label:{fr:'Étayé',en:'Supported'} },
+  "🟡": { rank: 3, color: 'var(--tier-3)', Icon: HelpCircle, label:{fr:'À nuancer',en:'Needs qualifying'} },
+  "🟠": { rank: 2, color: 'var(--tier-2)', Icon: AlertTriangle, label:{fr:'Insuffisamment étayé / à préciser',en:'Insufficient support / needs clarification'} },
+  "🔴": { rank: 1, color: 'var(--tier-1)', Icon: XCircle, label:{fr:'Non étayé / contredit',en:'Not substantiated / contradicted'} },
 };
 const tierOf = (level) => EVIDENCE_TIERS[level] || { rank: 0, color: 'var(--ink-mute)', Icon: MinusCircle };
 
@@ -5270,12 +5270,7 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
   const selected = results.find(r => r.id === selectedId) || null;
   const tierFilters = ["🟢", "🟡", "🟠", "🔴"];
   const L = faireL(lang);
-  const tierName = (level) => ({
-    "🟢": L('Étayé', 'Supported'),
-    "🟡": L('À nuancer', 'Needs qualifying'),
-    "🟠": L('À préciser / insuffisamment étayé', 'Needs clarification / insufficient support'),
-    "🔴": L('Non étayé / contredit', 'Not substantiated / contradicted')
-  }[level] || level);
+  const tierName = level => tr(EVIDENCE_TIERS[level]?.label,lang)||level;
 
   const selectedIndex=results.findIndex(r=>r.id===selectedId);
   const following=results[selectedIndex+1];
@@ -5380,13 +5375,13 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
           en: 'Each entry tests a claim against the evidence examined. The verdict describes what the evidence supports. Evidence strength is not rated separately. Suggested explanations remain hypotheses.'
         }}
         notions={[
-          { mot: { fr: 'Étayé', en: 'Supported' },
+          { mot: EVIDENCE_TIERS['🟢'].label,
             sens: { fr: "Les éléments examinés étayent l’affirmation telle qu’elle est formulée.", en: 'The evidence examined supports the claim as formulated.' } },
-          { mot: { fr: 'À nuancer', en: 'Needs qualifying' },
+          { mot: EVIDENCE_TIERS['🟡'].label,
             sens: { fr: "Le fond tient, mais la formulation généralise, exagère ou omet une condition.", en: 'The substance holds, but the formulation generalises, overstates or drops a condition.' } },
-          { mot: { fr: 'Faiblement étayé', en: 'Weakly supported' },
+          { mot: EVIDENCE_TIERS['🟠'].label,
             sens: { fr: "Les données disponibles sont insuffisantes, ou la formulation doit être précisée pour pouvoir trancher.", en: 'The available evidence is insufficient, or the claim needs clarification before it can be assessed.' } },
-          { mot: { fr: 'Non étayé', en: 'Unsupported' },
+          { mot: EVIDENCE_TIERS['🔴'].label,
             sens: { fr: "Les résultats examinés ne soutiennent pas l’affirmation telle qu’elle est formulée. Selon la fiche, ils peuvent la contredire ou ne pas permettre de l’établir.", en: 'The results examined do not substantiate the claim as formulated. Depending on the entry, they may contradict it or fail to establish it.' } },
         ]}
 >
@@ -6572,7 +6567,23 @@ const TabLabour = ({ text, lang, children }) => {
 
       <LabourTrend lang={lang} exportRows={exportRows} />
       <Prose lang={lang}>{L('En 2022, les 15–35 ans représentent 6,1 millions de ces actifs. Pour mesurer leur accès à l’emploi, il faudrait distinguer les personnes occupées des personnes au chômage et rapporter chaque effectif à la population pertinente du même âge.','In 2022, 6.1 million of these labour force participants were aged 15–35. Measuring access to employment requires separating employment from unemployment and identifying the relevant population in that age group.')}</Prose>
-      <EditorialDepth title={L('Chiffres complémentaires et révisions des séries','Further figures and revisions to the series')}>      <Reveal>
+      <div className="inline-reading-note" id={L('comparabilite-des-editions-statistiques','comparability-across-statistical-editions')}>
+        <Prose className="text-start" lang={lang}>{L(
+            "La troisième édition estimait à 14,5 millions le nombre de migrants internationaux actifs en 2019. La quatrième révise cette même année à 12,9 millions. Dans cette série révisée, l’effectif atteint 13,1 millions en 2022. Comparer directement 14,5 et 13,1 millions confondrait évolution et révision.",
+            "The third edition estimated 14.5 million international migrants in the labour force in 2019. The fourth revised that same year to 12.9 million. This revised series reaches 13.1 million in 2022. Comparing 14.5 and 13.1 million directly would mix change over time with revision."
+            )}</Prose>
+        <Sources lang={lang} items={[
+            { label: L(
+                "Commission de l’UA, OIT, OIM & CEA — « Report on Labour Migration Statistics in Africa », 3e édition (données 2019), publiée le 18 novembre 2021",
+                "AU Commission, ILO, IOM & ECA — \"Report on Labour Migration Statistics in Africa\", 3rd edition (2019 data), published 18 November 2021"
+              ), url: "https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf" },
+            { label: L(
+                "Commission de l’Union africaine, OIT et OIM (programme JLMP, appui technique de Statistics Sweden) — « Report on Labour Migration Statistics in Africa », 4e édition (données 2022), lancée le 31 juillet 2026 au Comité technique spécialisé développement social, travail et emploi, à Windhoek.",
+                "African Union Commission, ILO and IOM (JLMP programme, technical support from Statistics Sweden) — Report on Labour Migration Statistics in Africa, 4th edition (2022 data), launched on 31 July 2026 at the Specialised Technical Committee on Social Development, Labour and Employment, in Windhoek."
+              ), url: "https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
+          ]}/>
+      </div>
+      <EditorialDepth title={L('Tableau comparatif et chiffres complémentaires','Comparative table and further figures')}>      <Reveal>
         <BandeChiffres lang={lang} className="stagger" chiffres={[
           { valeur: '64', unite: { fr: '%', en: '%' },
             quoi: { fr: 'des migrants en âge de travailler sont dans la population active', en: 'of working-age migrants are in the labour force' },
@@ -6587,29 +6598,7 @@ const TabLabour = ({ text, lang, children }) => {
       </Reveal>
       {/* Migration de travail : exploitation directe des deux dernieres editions. */}
 <Reveal delay={25}>
-        <AfricanCounterpoint
-          lang={lang}
-          kicker={L("Le volet travail", "The labour dimension")}
-          title={L(
-            "Comparabilité des éditions statistiques",
-            "Comparability across statistical editions"
-          )}
-          sources={[
-            { label: L(
-                "Commission de l’UA, OIT, OIM & CEA — « Report on Labour Migration Statistics in Africa », 3e édition (données 2019), publiée le 18 novembre 2021",
-                "AU Commission, ILO, IOM & ECA — \"Report on Labour Migration Statistics in Africa\", 3rd edition (2019 data), published 18 November 2021"
-              ), url: "https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf" },
-            { label: L(
-                "Commission de l’Union africaine, OIT et OIM (programme JLMP, appui technique de Statistics Sweden) — « Report on Labour Migration Statistics in Africa », 4e édition (données 2022), lancée le 31 juillet 2026 au Comité technique spécialisé développement social, travail et emploi, à Windhoek.",
-                "African Union Commission, ILO and IOM (JLMP programme, technical support from Statistics Sweden) — Report on Labour Migration Statistics in Africa, 4th edition (2022 data), launched on 31 July 2026 at the Specialised Technical Committee on Social Development, Labour and Employment, in Windhoek."
-              ), url: "https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
-          ]}
-        >
-          <Prose className="text-start" lang={lang}>{L(
-            "La troisième édition estimait à 14,5 millions le nombre de migrants internationaux actifs en 2019. La quatrième révise cette même année à 12,9 millions. Dans cette série révisée, l’effectif atteint 13,1 millions en 2022. Comparer directement 14,5 et 13,1 millions confondrait évolution et révision.",
-            "The third edition estimated 14.5 million international migrants in the labour force in 2019. The fourth revised that same year to 12.9 million. This revised series reaches 13.1 million in 2022. Comparing 14.5 and 13.1 million directly would mix change over time with revision."
-            )}</Prose>
-
+        <div className="labour-supplement">
           {/* Releve comparatif : uniquement les points effectivement publies. */}
           <div className="bg-white border border-slate-200 overflow-x-auto">
             <table className="w-full text-[13px]">
@@ -6688,7 +6677,7 @@ const TabLabour = ({ text, lang, children }) => {
               )}</Prose>
             <Sources lang={lang} items={[{label:"ILO · World Social Protection Report 2024–26 · Fig. 2.3a",url:"https://www.ilo.org/media/593496/download#page=71"}]}/>
           </div>
-        </AfricanCounterpoint>
+        </div>
       </Reveal>
 </EditorialDepth>
 
@@ -7006,37 +6995,8 @@ const TabCorridors = ({ text, lang, children }) => {
           fr: "Un stock décrit une population résidente à une date ; un suivi de flux documente les passages pendant une période. Les deux grandeurs se complètent mais ne s’additionnent pas.",
           en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
         }}
-      />
-      <CorridorCases lang={lang}/>
-      <EditorialDepth continuous title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
-        <FieldNotes lang={lang} topic="internal"/>
-        <Ghana lang={lang} exportRows={exportRows}/>
-        <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
-      </EditorialDepth>
-      <AtlasJump lang={lang} layer="corridors"/>
-
-
-
-      <AfricanCounterpoint
-        lang={lang}
-        kicker={L("Corridors", "Corridors")}
-        title={L("Stocks migratoires et limites de la cartographie", "Migrant stocks and limitations of mapping")}
-
-        /* Sans liste de sources ici : le bloc complet, avec ses liens et sa
-           réserve de millésime, suit immédiatement. Deux encadrés « Sources »
-           l’un sous l’autre ne sourcent pas deux fois, ils se répètent. */
       >
-        <Prose className="text-sm leading-relaxed text-start" lang={lang}>{L(
-          "Une personne née au Mali et recensée en Côte d’Ivoire relie les deux pays dans une matrice statistique. On ignore par quelles villes elle est passée et combien de fois elle a franchi la frontière.",
-          "A person born in Mali and counted in Côte d’Ivoire links the two countries in a statistical matrix. The record tells us neither which towns they passed through nor how often they crossed the border."
-        )}</Prose>
-        <Prose className="text-sm leading-relaxed text-start" lang={lang}>{L(
-          "Le nombre de passages enregistrés dépend de l’emplacement des points de suivi, des périodes couvertes et des itinéraires empruntés. Deux routes ne peuvent être comparées directement si les dispositifs d’observation diffèrent. L’étude de la mobilité commerciale requiert également des données sur les temps d’attente et les coûts des trajets.",
-          "Recorded crossings depend on monitoring locations, coverage periods and routes taken. Direct comparisons require comparable monitoring arrangements. Studying trade mobility also requires evidence on waiting times and journey costs."
-        )}</Prose>
-
-      </AfricanCounterpoint>
-
+        <Prose className="orientation-lead" lang={lang}>{L('Une personne née au Mali et recensée en Côte d’Ivoire relie les deux pays dans la matrice. Le stock ne dit pas par quelles villes elle est passée ni combien de fois elle a franchi la frontière. Pour comparer des passages observés, il faut aussi connaître les postes de suivi, les périodes et les itinéraires couverts. Les temps d’attente et les coûts éclairent notamment les circulations commerciales.','A person born in Mali and counted in Côte d’Ivoire links the two countries in the matrix. The stock tells us neither which towns they passed through nor how often they crossed the border. Comparing observed crossings also requires knowing the monitored posts, periods and routes covered. Waiting times and costs help explain trade mobility.')}</Prose>
       <Sources
         lang={lang}
         items={[
@@ -7053,11 +7013,17 @@ const TabCorridors = ({ text, lang, children }) => {
                      'MIDEQ — Burkina Faso – Côte d’Ivoire corridor, research programme'),
             url: 'https://www.mideq.org/en/migration-corridors/burkina-faso-cote-divoire/' },
         ]}
-        note={L(
-            "La carte des stocks utilise uniquement les millésimes de l’édition UN DESA 2024. Les études de cas conservent chacune leur période et unité. Un stock bilatéral ne reconstitue ni les étapes du voyage ni les retours.",
-            "The stock map uses only the UN DESA 2024 edition’s reference years. Case studies retain their own periods and units. Bilateral stocks cannot recover journey stages or returns."
-        )}
       />
+      </Reperes>
+      <CorridorCases lang={lang}/>
+      <EditorialDepth continuous title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
+        <FieldNotes lang={lang} topic="internal"/>
+        <Ghana lang={lang} exportRows={exportRows}/>
+        <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
+      </EditorialDepth>
+      <AtlasJump lang={lang} layer="corridors"/>
+
+
 
       {/* Ce que valent 64 % : la meme mesure, pour toutes les regions. La
           publication d'UN DESA la donne region par region ; on la pose sans
@@ -10513,7 +10479,7 @@ export default function App() {
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
       <main id={showModal?'atlas-context':'contenu'} hidden={showModal} tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
-        <PageExports lang={lang} section={activeTab}><JourneyContext.Provider value={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
+        <PageExports lang={lang}><JourneyContext.Provider value={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
         {activeTab === 'atlas' && (
           <TabAtlas
             lang={lang} text={text} allerVers={allerVers}
@@ -10567,8 +10533,8 @@ export default function App() {
           />
         )}
 
-        </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
         <NextReading lang={lang} tab={activeTab}/>
+        </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
             section en a un : sans cela, un tirage des « Corridors » se citait
             « Mobilités », et l’on ne retrouvait pas ce qu’on avait imprimé. */}

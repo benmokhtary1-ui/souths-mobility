@@ -104,3 +104,23 @@ assert.ok(readFileSync(new URL('../public/favicon.svg',import.meta.url),'utf8').
 assert.ok(readFileSync(new URL('../src/pdf/renderReport.js',import.meta.url),'utf8').includes('.04796 0 0 .04796 25.87444 21.12067 cm'));
 assert.ok(!readFileSync(new URL('../src/pdf/reports.js',import.meta.url),'utf8').includes("cards(l('Interprétation','Interpretation')"));
 console.log('Alignement optique du logo web/favicon/PDF et analyses intégrées au développement.');
+
+// Latest user's no-regression checks: the method is visible and downloads
+// close the reading; old anchors still resolve to the merged subjects.
+const pageExports=readFileSync(new URL('../src/PageExports.jsx',import.meta.url),'utf8');
+assert.ok(app.indexOf('<NextReading lang={lang} tab={activeTab}/>')<app.indexOf('</PageExports>'));
+assert.ok(pageExports.indexOf('{children}')<pageExports.indexOf('id="telechargements"'));
+const labour=app.split('const TabLabour =')[1].split('const TabClimat =')[0];
+assert.ok(labour.indexOf('14,5 millions')>labour.indexOf('<LabourTrend')&&labour.indexOf('14,5 millions')<labour.indexOf('<EditorialDepth'),'revisions explained with series');
+const corridors=app.split('const TabCorridors =')[1].split('function RecIdentityMark')[0];
+assert.ok(corridors.indexOf('Une personne née au Mali')<corridors.indexOf('</Reperes>'));
+assert.ok(!corridors.includes('title={L("Stocks migratoires et limites de la cartographie"'));
+assert.equal(editorialAnchors['stocks-migratoires-et-limites-de-la-cartographie'],'corridors-routes-et-stocks-bilateraux');
+const panels=readFileSync(new URL('../src/EvidencePanels.jsx',import.meta.url),'utf8');
+assert.ok(panels.indexOf('Chaque pays ayant les deux valeurs pèse autant')<panels.indexOf("<details><summary data-chapter=\"\">{L('Valeurs par pays'"),'comparison method outside folded values');
+assert.ok(app.includes("mot: EVIDENCE_TIERS['🟠'].label")&&app.includes('tr(EVIDENCE_TIERS[level]?.label,lang)'));
+assert.ok(app.includes('{libelle} · {tr({ fr: \'rang parmi les pays renseignés\''));
+assert.match(evidenceCheckData.find(f=>f.id==='015').limits.fr,/six des 47/);
+const reports=readFileSync(new URL('../src/pdf/reports.js',import.meta.url),'utf8');
+assert.ok(reports.includes('14,5 millions')&&reports.includes('12,9 millions'));
+console.log('Non-régression : ordre des téléchargements, révisions JLMP visibles, méthode du comparateur, réserves intégrées et portée des classements.');
