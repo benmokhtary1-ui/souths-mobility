@@ -491,7 +491,7 @@
   #contenu .framing-references ol {column-gap:2.3rem}
   #contenu .framing-evidence-item .chapter-figure figcaption {line-height:1.35;gap:.5rem}
   #contenu .framing-evidence-item .proof-limit {color:var(--ink-soft)!important}
-  #contenu .method-vintage-example {margin:.85rem 0 .25rem;padding:.85rem 1rem;background:color-mix(in srgb,var(--accent) 5%,var(--paper-raised));border-inline-start:2px solid var(--journey-bronze);min-width:0}
+  #contenu .method-vintage-example {margin:.85rem 0 .25rem;padding:.65rem 0 .25rem;border-block-start:1px solid var(--rule);min-width:0}
   #contenu .method-vintage-example h4 {font-size:var(--body-size)!important;font-weight:700;margin:0 0 .4rem!important;color:var(--ink)}
   #contenu .method-vintage-example .method-vintage-lead {font-size:var(--compact-size)!important;line-height:1.5!important;text-align:start!important;margin:0 0 .6rem!important}
   #contenu .method-vintage-label {display:flex;justify-content:space-between;gap:.5rem;margin:.25rem 0}
@@ -589,3 +589,10 @@
   #contenu .method-denominator {border-block-start:1px solid var(--rule);padding-block-start:.65rem;margin-block:.75rem}
   #contenu .method-denominator h4 {font-weight:650;font-size:var(--body-size);margin:0 0 .3rem}
 }
+
+/* Shared-method example: two aligned vintages, rather than separate long charts. */
+#contenu .method-vintage-table{width:100%;border-collapse:collapse;font-size:var(--compact-size);line-height:1.35;margin:.65rem 0 .3rem;table-layout:fixed}
+#contenu .method-vintage-table caption{text-align:start;color:var(--ink-soft);font-weight:600;margin:0 0 .35rem}
+#contenu .method-vintage-table th,#contenu .method-vintage-table td{padding:.3rem .45rem;border-bottom:1px solid var(--rule);text-align:end;font-variant-numeric:tabular-nums}
+#contenu .method-vintage-table :is(th,td):first-child{text-align:start;width:42%}
+#contenu .method-vintage-table tfoot{font-weight:700;color:var(--accent-deep)}

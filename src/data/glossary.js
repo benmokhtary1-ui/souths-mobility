@@ -366,8 +366,8 @@ export const glossaryData = [
       {
         term: "Transferts de fonds (Remittances)",
         en_term: "Remittances",
-        fr: "L’indicateur de la Banque mondiale additionne les transferts personnels entre ménages résidents et non résidents et la rémunération des salariés concernés, notamment les travailleurs frontaliers et saisonniers. La part du PIB rapporte ce montant à la production du pays bénéficiaire.",
-        en: "The World Bank indicator combines personal transfers between resident and non-resident households with compensation of employees, including cross-border and seasonal workers. The GDP share relates this amount to output in the recipient country.",
+        fr: "L’indicateur de la Banque mondiale additionne les transferts personnels entre ménages résidents et non résidents et la rémunération des salariés concernés, notamment les travailleurs frontaliers et saisonniers. Le montant en dollars courants renseigne le volume reçu ; la part du PIB rapporte ce montant à la production du pays bénéficiaire. Les deux séries peuvent avoir des millésimes différents.",
+        en: "The World Bank indicator combines personal transfers between resident and non-resident households with compensation of employees, including cross-border and seasonal workers. The current-dollar amount describes the volume received; the GDP share relates it to output in the recipient country. The two series can have different reference years.",
         source: {"fr": "Banque mondiale, BX.TRF.PWKR.DT.GD.ZS", "en": "World Bank, BX.TRF.PWKR.DT.GD.ZS", "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BX.TRF.PWKR.DT.GD.ZS"}
       },
       {
