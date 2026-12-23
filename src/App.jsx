@@ -5127,7 +5127,7 @@ const ClaimHeading = ({fiche,lang,printComplete=false}) => {
           </span>
         </div>
         <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900">{tr(fiche.narrative,lang)}</blockquote>
-        <p className="text-xs text-slate-500 mt-2">{L('Verdict éditorial. Robustesse de la preuve : non évaluée séparément.','Editorial verdict. Evidence strength: not assessed separately.')}</p>
+        <p className="text-xs text-slate-500 mt-2">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p>
         {!printComplete&&<PermanentLink key={fiche.id+lang} lang={lang} path={claimPath(lang,fiche.id)} label={L('Lien de cette affirmation','Link to this claim')}/>}
   </header>;
 };
@@ -5202,7 +5202,7 @@ function EvidenceCarousel({items,selected,choose,lang}) {
     const Arrow=isNext?ChevronRight:ChevronLeft;
     return <button type="button" className="claim-neighbor" data-side={isNext?'next':'previous'}
       disabled={!fiche} aria-label={label} onClick={()=>move(index+direction)}>
-      <span className="claim-neighbor-direction"><Arrow size={21} aria-hidden="true"/><span>{label}</span></span>
+      <span className="claim-neighbor-direction"><Arrow size={21} aria-hidden="true"/><span>{isNext?L('Suivante','Next'):L('Précédente','Previous')}</span></span>
       {fiche?<><span className="claim-neighbor-category">{tr(fiche.category,lang)}</span>
         <span className="claim-neighbor-title">{tr(fiche.narrative,lang)}</span></>:<span className="claim-neighbor-category">{(isNext?L('Fin de la sélection','End of selection'):L('Début de la sélection','Start of selection'))}</span>}
     </button>;
@@ -5214,10 +5214,12 @@ function EvidenceCarousel({items,selected,choose,lang}) {
       const dest={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:items.length-1}[e.key];
       if(dest==null)return;e.preventDefault();move(dest);
     }}>
-    <div className="claim-carousel-top">
-      <span>{L('Affirmations examinées','Claims assessed')}</span>
-      <span role="status" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
+    <div className="claim-carousel-top claim-carousel-nav" data-single={items.length===1}>
+      {items.length>1&&edge(previous,-1)}
+      <span role="status" className="claim-position" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
+      {items.length>1&&edge(next,1)}
     </div>
+    <div className="claim-carousel-meter" aria-hidden="true"><span style={{width:100*(index+1)/items.length+'%'}}/></div>
     <div className="claim-carousel-track" data-single={items.length===1}>
       <div className="claim-carousel-current" key={selected.id} data-direction={direction.current} data-result={selected.id} role="group" tabIndex={-1}
         aria-roledescription={L('diapositive','slide')} aria-label={L('Affirmation','Claim')+' '+(index+1)+' / '+items.length}
@@ -5228,9 +5230,7 @@ function EvidenceCarousel({items,selected,choose,lang}) {
         <ClaimResult fiche={selected} lang={lang} plate/>
         <div className="claim-plate-sources"><ClaimSources fiche={selected} lang={lang}/></div>
       </div>
-      {items.length>1&&<div className="claim-carousel-nav">{edge(previous,-1)}{edge(next,1)}</div>}
     </div>
-    <div className="claim-carousel-meter" aria-hidden="true"><span style={{width:100*(index+1)/items.length+'%'}}/></div>
   </section>;
 }
 

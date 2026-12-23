@@ -827,3 +827,45 @@
   @keyframes proof-enter {from{opacity:.94;translate:0 3px}to{opacity:1;translate:0 0}}
   @keyframes proof-measure {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 }
+
+/* Final pass: the text remains legible from the first animation frame. The
+   two navigation arrows are visible before the reader encounters the proof. */
+@media screen {
+  html body #contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav {
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6rem;
+    padding:0;align-items:center;
+  }
+  #contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav[data-single=true]{grid-template-columns:minmax(0,1fr)}
+  #contenu[data-section=evidence] .claim-carousel-top .claim-position{
+    text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;color:#dcebe1;letter-spacing:0;text-transform:none;
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav .claim-neighbor {
+    min-height:44px;padding:.28rem .45rem!important;
+  }
+  #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-title{max-width:100%}
+  #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-direction{font-size:.83rem}
+  #contenu[data-section=evidence] .claim-carousel-meter{margin:.25rem 0 .6rem}
+  html body #contenu[data-section=evidence] .claim-carousel-current :is(.claim-heading,.claim-result--plate){justify-content:flex-start;}
+  html body #contenu[data-section=evidence] .claim-carousel-current .claim-heading>p{
+    text-align:start!important;text-wrap:pretty;color:var(--ink-mute)!important;
+    font-size:var(--reference-size)!important;line-height:1.35!important;
+  }
+  html body #contenu[data-section] .story-proof strong{font-weight:700!important}
+  html body main#contenu[data-section=home] .opening-data{padding-block:.45rem!important}
+  #contenu[data-section=home] .opening-data-focus{margin:.65rem 0 .7rem!important}
+  #contenu[data-section=home] .opening-silhouette{max-height:10.8rem}
+}
+@media screen and (max-width:640px) {
+  #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-title{display:none}
+  #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-direction{font-size:.8rem}
+  #contenu[data-section=evidence] .claim-carousel-top .claim-position{font-size:.78rem}
+  html body #contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav{gap:.15rem}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html body #contenu :is(.hub-kicker,.page-bandeau h1,.scene-flux h1,.hub-front .relative > p) {
+    animation:proof-title-arrive .34s cubic-bezier(.2,.75,.2,1) both!important;
+    animation-delay:0s!important;
+  }
+  @keyframes proof-title-arrive {from{transform:translateY(4px);opacity:1}to{transform:none;opacity:1}}
+  html body #contenu[data-section=home] .opening-silhouette{animation:none!important}
+}
