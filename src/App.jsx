@@ -5611,8 +5611,8 @@ const DataSwitch = ({lang,mode,go}) => (
       evidence:{fr:'Vérifier une affirmation',en:'Check a claim'},
       sources:{fr:'Sources et couverture',en:'Sources and coverage'},
       data:{fr:'Comparateur',en:'Compare indicators'}
-    }).map(([k,label],i)=><button type="button" key={k} className="couche-btn" data-actif={mode===k?'true':'false'}
-      aria-pressed={mode===k} onClick={()=>go(k)}><span className="story-step" aria-hidden="true">0{i+1}</span>{tr(label,lang)}</button>)}
+    }).map(([k,label])=><button type="button" key={k} className="couche-btn" data-actif={mode===k?'true':'false'}
+      aria-pressed={mode===k} onClick={()=>go(k)}>{tr(label,lang)}</button>)}
   </nav>
 );
 const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {

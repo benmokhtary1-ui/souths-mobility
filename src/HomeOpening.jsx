@@ -95,15 +95,15 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
     </div>
     {exportsBar}
     <div className="perspectives-intro">
-      <h3>{L('Quatre perspectives, une même démonstration','Four perspectives, one argument')}</h3>
+      <h3>{L('La note en quatre angles','Four perspectives in this note')}</h3>
       <p>{L('Les réalités africaines, leurs normes, leurs pratiques et leurs savoirs.','African realities, their norms, practices and knowledge.')}</p>
     </div>
     <nav className="opening-index" aria-label={L('Quatre perspectives à explorer','Four perspectives to explore')}>
-      {note.chapters.map(({id},i)=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><span>0{i+1}</span><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
+      {note.chapters.map(({id},i)=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
     </nav>
     {note.chapters.map(({id,title,paragraphs,refs},i)=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" data-inactive={active!==id?'true':'false'} aria-labelledby={'story-title-'+id}>
       <div className="narrative-copy">
-        <span className="chapter-no">0{i+1} / 04 <i/> {sectionNames[id]}</span>
+        <span className="chapter-no">{sectionNames[id]}</span>
         <h2 id={'story-title-'+id} tabIndex={-1}>{title}</h2>
         <p className="chapter-lead">{leads[id]}</p>
         {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
