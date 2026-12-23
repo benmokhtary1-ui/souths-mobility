@@ -648,3 +648,28 @@
   #contenu .journey-next strong {font-size:.84rem}
   html body #contenu[data-section] header.page-bandeau:not(.hub-front) .journey-marker {display:inline-flex!important;margin-bottom:.15rem}
 }
+
+/* A coherent atlas material: deep green/black, bronze edges, dimensional
+   paper and light. Visual emphasis goes to proofs and interactive cards;
+   tables and narrative spacing keep their carefully calibrated density. */
+@media screen {
+  :root {--hub-stage:radial-gradient(ellipse at 83% 25%,#2b634b,transparent 68%),linear-gradient(120deg,#07120f,#102f25);--hub-proof-glow:0 15px 30px -25px #193e3270}
+  html body #contenu[data-section] .page-bandeau:not(.hub-front) {border:1px solid #698d705e;box-shadow:0 12px 30px -22px #061c158f;isolation:isolate;}
+  html body #contenu[data-section] .page-bandeau:not(.hub-front) .hub-orbits {
+    width:60%;height:100%;top:0;inset-inline-end:0;transform:none;border-radius:0;
+    background:linear-gradient(120deg,transparent 37%,#eed5a717 38%,transparent 58%),repeating-linear-gradient(120deg,transparent 0 50px,#c6f0d60d 51px 52px,transparent 53px 86px);
+    mask-image:linear-gradient(90deg,transparent,#000);opacity:.9;z-index:-1;
+  }
+  html body :is(#contenu[data-section],.reader) :is(.hub-card,.carte-constat,.story-evidence,.profile-compare) {
+    background:linear-gradient(150deg,var(--paper-raised),color-mix(in srgb,var(--paper-sunk) 65%,var(--paper-raised)))!important;
+    border:1px solid var(--rule)!important;border-top-color:color-mix(in srgb,var(--journey-bronze) 50%,var(--rule))!important;
+    box-shadow:var(--hub-proof-glow)!important;
+  }
+  html body #contenu[data-section] .story-evidence {border-inline-start:2px solid var(--journey-bronze)!important}
+  html body #contenu[data-section] :is(.hub-card,.atlas-jump):is(:hover,:focus-visible) {border-color:var(--accent)!important;background:var(--accent-lavis)!important;box-shadow:0 18px 30px -22px #173f3377!important}
+  html[data-theme=nuit] body :is(#contenu[data-section],.reader) :is(.hub-card,.carte-constat,.story-evidence,.profile-compare) {--hub-proof-glow:0 15px 30px -22px #0009}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html body #contenu[data-section] :is(.hub-card,.atlas-jump) {transition:translate .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out;}
+  html body #contenu[data-section] :is(.hub-card,.atlas-jump):hover {translate:0 -2px}
+}

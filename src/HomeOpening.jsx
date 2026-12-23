@@ -1,4 +1,4 @@
-import React, {useEffect,useState} from 'react';
+import React, {useEffect,useState,useId} from 'react';
 import {ArrowRight, ArrowDown, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
@@ -7,6 +7,7 @@ import {scopeCountries} from './data/atlasScope.js';
 import {voices} from './data/africanEvidence.js';
 import {censusQuestionDepth, base2010} from './data/measurement.js';
 import Sources from './Sources.jsx';
+import {africaCountryPaths} from './africaMapPaths.js';
 import './opening.css';
 
 const format=(value,lang,maximumFractionDigits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits}).format(value);
@@ -15,13 +16,49 @@ const million=(value,lang)=>format(value/1e6,lang)+(lang==='fr'?' M':'m');
 const countryScope=scopeCountries('all');
 const deposits=key=>countryScope.filter(c=>c.au_treaties[key]).length;
 
+// A single continuous, decorative silhouette from the same equal-area paths
+// used by the Atlas. Uniform extruded layers describe a material object, not
+// geographic elevation, routes or a quantitative map. No internal borders.
+const africaSilhouette = Object.values(africaCountryPaths).join(' ');
+function AfricaRelief() {
+  const id = useId();
+  return <svg className="opening-relief" viewBox="-90 -65 1210 1515" aria-hidden="true" focusable="false">
+    <defs>
+      <path id={`${id}-shape`} d={africaSilhouette}/>
+      <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#f5cc84"/><stop offset=".46" stopColor="#a26936"/><stop offset="1" stopColor="#593822"/>
+      </linearGradient>
+      <linearGradient id={`${id}-face`} x1=".16" y1="0" x2=".85" y2="1">
+        <stop stopColor="#b8eac8"/><stop offset=".31" stopColor="#66bda0"/><stop offset=".68" stopColor="#27755e"/><stop offset="1" stopColor="#184536"/>
+      </linearGradient>
+      <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="1" y2=".7">
+        <stop stopColor="#fff9dd" stopOpacity=".36"/><stop offset=".34" stopColor="#fff9dd" stopOpacity="0"/>
+        <stop offset=".58" stopColor="#f8e0a3" stopOpacity=".15"/><stop offset=".8" stopColor="#fff9dd" stopOpacity="0"/>
+      </linearGradient>
+    </defs>
+    <g className="opening-relief-body">
+      <use href={`#${id}-shape`} transform="translate(46 55)" fill="#050f0b" opacity=".85"/>
+      <use href={`#${id}-shape`} transform="translate(36 43)" fill={`url(#${id}-edge)`}/>
+      <use href={`#${id}-shape`} transform="translate(25 31)" fill={`url(#${id}-edge)`}/>
+      <use href={`#${id}-shape`} transform="translate(12 15)" fill={`url(#${id}-edge)`}/>
+      <use href={`#${id}-shape`} fill={`url(#${id}-face)`}/>
+      <use href={`#${id}-shape`} fill={`url(#${id}-sheen)`}/>
+    </g>
+  </svg>;
+}
+
 // The hero is a measured stock distribution, not a map of inferred flows.
 export function OpeningArt({lang='fr'}) {
   const L=faireL(lang);
   return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
     <figcaption><span className="opening-data-label">{L('UNE AFRIQUE EN MOUVEMENT','AFRICA IN MOTION')}</span><span>{intra.annee} · UN DESA</span></figcaption>
-    <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
-    <p>{L('des migrants internationaux originaires des 54 pays étudiés vivent dans un autre de ces pays.','of international migrants from the 54 countries studied live in another of those countries.')}</p>
+    <div className="opening-data-focus">
+      <div className="opening-data-metric">
+        <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
+        <p>{L('des migrants internationaux originaires des 54 pays étudiés vivent dans un autre de ces pays.','of international migrants from the 54 countries studied live in another of those countries.')}</p>
+      </div>
+      <AfricaRelief />
+    </div>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
     <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans le périmètre africain','within the African scope')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors de ce périmètre','outside this scope')}</span></div></div>
     <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · matrice origine–résidence · stock, non flux','AMH calculation · origin–residence matrix · stock, not flows')} <ExternalLink size={13} aria-hidden="true"/></a>
@@ -99,9 +136,9 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
       <p>{L('Les réalités africaines, leurs normes, leurs pratiques et leurs savoirs.','African realities, their norms, practices and knowledge.')}</p>
     </div>
     <nav className="opening-index" aria-label={L('Quatre perspectives à explorer','Four perspectives to explore')}>
-      {note.chapters.map(({id},i)=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
+      {note.chapters.map(({id})=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
     </nav>
-    {note.chapters.map(({id,title,paragraphs,refs},i)=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" data-inactive={active!==id?'true':'false'} aria-labelledby={'story-title-'+id}>
+    {note.chapters.map(({id,title,paragraphs,refs})=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" data-inactive={active!==id?'true':'false'} aria-labelledby={'story-title-'+id}>
       <div className="narrative-copy">
         <span className="chapter-no">{sectionNames[id]}</span>
         <h2 id={'story-title-'+id} tabIndex={-1}>{title}</h2>
