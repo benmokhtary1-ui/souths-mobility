@@ -690,3 +690,140 @@
   html body #contenu .identity-link,html body #contenu .identity-copy,
   html body #contenu .bilateral-reset button {min-height:44px!important}
 }
+
+/* Editorial proof system. One visual hierarchy across the Hub:
+   ink and jade for the evidence, bronze for reference and progression.
+   Colour is never a substitute for the data legend or verdict wording. */
+@media screen {
+  html body :is(#contenu[data-section],.reader){
+    --proof-wash:color-mix(in srgb,var(--paper-raised) 66%,var(--accent-lavis));
+    --proof-rule:color-mix(in srgb,var(--accent-deep) 27%,var(--rule));
+    --proof-bronze:var(--journey-bronze);
+  }
+  html body main#contenu[data-section] .section-story .story-evidence{
+    background:var(--proof-wash)!important;border:0!important;border-radius:0!important;
+    border-inline-start:2px solid var(--proof-bronze)!important;
+    box-shadow:none!important;padding:clamp(.75rem,1.6vw,1.15rem)!important;
+  }
+  html body main#contenu[data-section] .chapter-figure{
+    background:var(--proof-wash)!important;border-color:var(--proof-rule)!important;
+    border-block-start:2px solid var(--proof-bronze)!important;box-shadow:none!important;
+  }
+  html body main#contenu[data-section] .story-proof strong{font-variant-numeric:tabular-nums}
+  html body main#contenu[data-section] .journey-number{
+    font-size:clamp(1rem,1.55vw,1.25rem);letter-spacing:-.04em;
+    color:var(--journey-bronze-ink);border-top:0;padding-top:0;
+  }
+  html body #contenu[data-section] .reading-journey a{gap:.6rem;align-items:start}
+  html body #contenu[data-section] :is(.story-jump,.journey-next) svg{color:var(--journey-bronze-ink)}
+  /* Data hero: a single continuous plate, not a card nested in a banner. */
+  html body main#contenu[data-section=home] .opening-data{
+    background:none!important;border:0!important;border-inline-start:1px solid #b4d6ba65!important;
+    border-radius:0!important;box-shadow:none!important;padding:clamp(.4rem,1.5vw,1.3rem) 0 clamp(.4rem,1.5vw,1.15rem) clamp(.9rem,2vw,1.65rem)!important;
+  }
+  html body #contenu[data-section=home] .opening-data-focus{
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+    gap:.65rem;margin:1rem 0 .85rem;
+  }
+  html body #contenu[data-section=home] .opening-data-number>span:first-child{
+    font-size:clamp(2.8rem,14.2cqi,5.4rem)!important;
+    line-height:.98;letter-spacing:-.074em;
+  }
+  #contenu[data-section=home] .opening-silhouette{
+    max-height:clamp(8rem,14vw,12rem);width:100%;filter:none;
+  }
+  #contenu[data-section=home] .opening-proportion{height:13px;border:0;gap:0;overflow:hidden;background:#58756c;box-shadow:none}
+  #contenu[data-section=home] .opening-proportion i:first-child{background:linear-gradient(90deg,#78c9ac,#c4f4cd)}
+  #contenu[data-section=home] .opening-proportion i:last-child{background:#66817c}
+  #contenu[data-section=home] .opening-data-legend b{font-variant-numeric:tabular-nums}
+  /* Bifolio: the claim and its actual answer share the same sheet, while
+     the critical apparatus follows in normal reading order. */
+  html body #contenu[data-section=evidence] .claim-carousel {
+    --claim-plate:#123c32;
+    padding:clamp(.65rem,1.3vw,1rem)!important;
+    background:radial-gradient(ellipse at 90% 10%,#315b48a8,transparent 70%),linear-gradient(122deg,#0b2725,#173c32)!important;
+    border:1px solid #55796860;box-shadow:0 15px 32px -22px #061c16a0;
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-track,
+  html body #contenu[data-section=evidence] .claim-carousel-track[data-single=true]{
+    display:grid;grid-template-columns:minmax(0,1fr)!important;gap:.55rem;align-items:start;
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-current{
+    display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    grid-row:auto;grid-column:auto;align-items:stretch;gap:0;overflow:hidden;
+    border:1px solid #c3a574!important;border-radius:.65rem!important;background:var(--paper-raised)!important;
+    box-shadow:none!important;min-height:0;isolation:isolate;
+  }
+  #contenu[data-section=evidence] .claim-carousel-current .claim-heading{
+    display:flex;flex-direction:column;justify-content:center;padding:clamp(.95rem,2vw,1.65rem)!important;
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-current .citation-examinee{
+    font-size:calc(clamp(1.45rem,2.45vw,2.02rem)*var(--corps,1))!important;line-height:1.16!important;
+    max-width:39ch;margin:.62rem 0 .45rem!important;
+  }
+  html body #contenu .claim-result{
+    background:var(--proof-wash)!important;border-block-start:1px solid var(--proof-rule);
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-current .claim-result--plate{
+    padding:clamp(.95rem,2vw,1.65rem)!important;background:var(--proof-wash)!important;
+    border-block-start:0;border-inline-start:1px solid var(--proof-rule);
+    min-width:0;display:flex;flex-direction:column;justify-content:center;
+  }
+  html body #contenu[data-section=evidence] .claim-result--plate .surtitre {
+    color:var(--accent-deep)!important;letter-spacing:.075em!important;font-size:var(--reference-size)!important;
+    font-weight:700;margin:0 0 .7rem!important;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  #contenu .claim-result--plate .surtitre::before {content:"";display:block;width:1.4rem;height:2px;background:var(--proof-bronze);flex:none}
+  html body #contenu[data-section=evidence] .claim-result--plate .text-slate-800{
+    color:var(--ink)!important;font-size:calc(clamp(.95rem,1.45vw,1.15rem)*var(--corps,1))!important;
+    line-height:1.55!important;margin:0!important;text-wrap:pretty;
+  }
+  #contenu[data-section=evidence] .claim-plate-sources{
+    grid-column:1/-1;min-width:0;border-block-start:1px solid var(--proof-rule);
+    padding:.45rem clamp(.85rem,2vw,1.6rem);background:var(--paper-raised);
+  }
+  #contenu[data-section=evidence] .claim-plate-sources .provenance{margin:0!important;padding:0!important;border:0!important}
+  #contenu[data-section=evidence] .claim-carousel-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;min-width:0}
+  html body #contenu[data-section=evidence] .claim-carousel-nav .claim-neighbor{
+    width:100%!important;height:auto!important;min-height:55px;grid-row:auto!important;align-items:flex-start;
+    justify-content:center;gap:.15rem;padding:.45rem .65rem!important;border:none!important;
+    background:transparent!important;text-align:start;border-radius:.4rem!important;
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-nav .claim-neighbor[data-side=next]{align-items:flex-end;text-align:end}
+  #contenu[data-section=evidence] .claim-carousel-nav .claim-neighbor-title{-webkit-line-clamp:1;font-size:.8rem;line-height:1.3;color:#dcebe1}
+  #contenu[data-section=evidence] .claim-carousel-nav .claim-neighbor-category{display:none}
+  #contenu[data-section=evidence] .claim-carousel-meter{margin:.25rem 0 0}
+  html body #contenu[data-section=evidence] .evidence-dossier-wrap .evidence-dossier{
+    background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  }
+  html body #contenu[data-section=evidence] .evidence-dossier-wrap .claim-evidence-body{padding:.5rem .1rem!important;gap:.7rem}
+  html body #contenu[data-section=evidence] .claim-evidence-body .claim-limits{border-top:1px solid var(--proof-rule);padding-top:.65rem}
+  html body #contenu[data-section=evidence] .claim-continue{border-radius:0!important;background:none!important;border:0!important;border-block:1px solid var(--rule)!important;box-shadow:none!important}
+}
+@media screen and (max-width:850px) {
+  html body main#contenu[data-section=home] .opening-data{border-inline-start:0!important;border-block-start:1px solid #b4d6ba65!important;padding:.8rem 0 .15rem!important;}
+  html body #contenu[data-section=home] .opening-data-focus{margin:.65rem 0 .6rem;}
+  html body #contenu[data-section=home] .opening-silhouette{max-height:10rem}
+  html body #contenu[data-section=evidence] .claim-carousel-current{grid-template-columns:minmax(0,1fr)!important}
+  html body #contenu[data-section=evidence] .claim-carousel-current .claim-result--plate{border-inline-start:0;border-block-start:1px solid var(--proof-rule);}
+  html body #contenu[data-section=evidence] .claim-carousel-current .citation-examinee{font-size:calc(clamp(1.4rem,5vw,1.85rem)*var(--corps,1))!important;}
+  html body #contenu[data-section=evidence] .claim-carousel-nav .claim-neighbor{min-height:44px}
+  #contenu[data-section=evidence] .claim-carousel-nav .claim-neighbor-direction>span{display:inline}
+}
+@media screen and (max-width:420px) {
+  html body #contenu[data-section=home] .opening-data-focus{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+  html body #contenu[data-section=home] .opening-data-number>span:first-child{font-size:clamp(2.15rem,12.4cqi,3rem)!important;}
+  html body #contenu[data-section=home] .opening-silhouette{max-height:8rem;}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* The direction is the user's actual navigation, not a timed slideshow. */
+  #contenu[data-section=evidence] .claim-carousel-current[data-direction=forward]{animation:proof-forward .36s cubic-bezier(.18,.7,.22,1) both}
+  #contenu[data-section=evidence] .claim-carousel-current[data-direction=back]{animation:proof-back .36s cubic-bezier(.18,.7,.22,1) both}
+  @keyframes proof-forward {from{opacity:.85;transform:translateX(13px)}to{opacity:1;transform:none}}
+  @keyframes proof-back {from{opacity:.85;transform:translateX(-13px)}to{opacity:1;transform:none}}
+  #contenu[data-section=home] .opening-data {animation:proof-enter .38s ease-out both!important}
+  #contenu[data-section=home] .opening-proportion i:first-child {transform-origin:left;animation:proof-measure .65s cubic-bezier(.2,.72,.18,1) both}
+  @keyframes proof-enter {from{opacity:.94;translate:0 3px}to{opacity:1;translate:0 0}}
+  @keyframes proof-measure {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
