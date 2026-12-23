@@ -132,7 +132,7 @@ const carousel=app.split('function EvidenceCarousel(')[1].split('const TabEviden
 assert.ok(carousel.includes('<ClaimHeading fiche={selected} lang={lang}/>'));
 assert.ok(carousel.includes('<ClaimResult fiche={selected} lang={lang} plate/>'));
 assert.ok(carousel.includes('<ClaimSources fiche={selected} lang={lang}/>'));
-assert.ok(carousel.indexOf('claim-carousel-current')<carousel.indexOf('claim-carousel-nav'));
+assert.ok(carousel.indexOf('claim-carousel-nav')<carousel.indexOf('key={selected.id} data-direction'));
 assert.ok(app.includes('showBack={false} withoutHeading withoutResult/>'));
 assert.ok(app.includes('showBack={false} printComplete/>'));
 assert.ok(app.includes('{!withoutResult&&<ClaimResult') && app.includes('{!withoutResult&&<ClaimSources'));
