@@ -206,7 +206,7 @@ export function buildReport(input,language) {
     table(l('Ouganda · passages enregistrés en 2024, milliers','Uganda · recorded crossings in 2024, thousands'),[[l('Point de passage','Crossing point'),217],[l('Entrées','Arrivals'),150],[l('Sorties','Departures'),150]],ugandaBorders.map(r=>[r.post==='Others'?l('Autres','Others'):r.post,num(r.arrivals),num(r.departures)]));
     cards(l('Unité de compte','Counting unit'),[{title:'PISCES · 2024',body:l('Une personne peut traverser plusieurs fois. Les sommes peuvent différer par arrondi.','A person can cross multiple times. Published totals can differ due to rounding.')}]);cite('uganda');
   } else if(id==='evidence'){
-    header(l('Vérification des affirmations','Evidence check'),size(items.length,'affirmations','claims'),l('Chaque notice distingue l’affirmation examinée, le résultat de la vérification et les limites des données.','Each entry separates the claim, the assessment and the limits of the evidence.'));
+    header(l('Vérification des affirmations','Evidence check'),size(items.length,'affirmations','claims'),l('Chaque notice distingue l’affirmation examinée, le verdict éditorial et les limites des données. La robustesse des preuves n’est pas évaluée séparément.','Each entry separates the claim, the editorial verdict and the limits of the evidence. Evidence strength is not assessed separately.'));
     cards(l('Résultats et références','Results and references'),items.map((f,i)=>({
       title:(i+1)+'. '+t(f.narrative),body:t(f.verdict)+'   /   '+t(f.reality),
       note:[t(f.limits),...[t(f.sources)].flat()].filter(Boolean).join('   ·   ')

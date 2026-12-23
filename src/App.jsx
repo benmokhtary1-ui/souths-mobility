@@ -308,8 +308,8 @@ const PLAIN_TERMS = {
   },
   protocole: {
     label: { fr: 'protocole', en: 'protocol' },
-    fr: "Un texte qui complète un traité déjà existant, sur un point précis. Comme le traité, il n’a d’effet qu’une fois ratifié par assez d’États — signer ne suffit pas.",
-    en: 'A text that supplements an existing treaty on one specific point. Like the treaty, it takes effect only once enough states have ratified it — signing is not enough.',
+    fr: "Un instrument qui complète ou précise souvent un traité existant. Sa force obligatoire et sa date d’entrée en vigueur dépendent de ses clauses et des règles applicables ; certaines obligations limitées peuvent précéder l’entrée en vigueur.",
+    en: 'An instrument that often supplements or specifies an existing treaty. Its binding force and entry-into-force date depend on its provisions and the applicable rules; limited obligations may arise before entry into force.',
   },
   mpfa: {
     label: { fr: 'MPFA', en: 'MPFA' },
@@ -1827,7 +1827,7 @@ const CarteFeuillet = ({ objet: fiche, index, x, pas, carte, centre, actif, lang
       >
         <span className="feuillet-etiquettes">
           <span className="pastille pastille--cran">
-            <RobustnessMeter level={fiche.confidence_level} />
+            <VerdictMark level={fiche.confidence_level} />
             {tr(fiche.verdict, lang)}
           </span>
           <span className="pastille pastille--theme">
@@ -2989,14 +2989,14 @@ const t = {
           badge: "Observatoire des Narratifs",
           title: "{enonces} affirmations courantes,",
           highlight: "passées aux meilleures sources disponibles.",
-          desc: "{enonces} affirmations publiques, reprises une par une et confrontées aux sources qui permettent de les vérifier. La note porte sur la solidité de la preuve disponible, et sur elle seule.",
-          plain: "Les affirmations qu’on entend souvent sur les migrations africaines, reprises une par une et confrontées aux sources. Chacune reçoit une note de solidité."
+          desc: "{enonces} affirmations publiques, reprises une par une et confrontées aux sources qui permettent de les vérifier. Le verdict porte sur le rapport entre l’affirmation et les données disponibles.",
+          plain: "Les affirmations qu’on entend souvent sur les migrations africaines, reprises une par une et confrontées aux sources. Chaque fiche présente son verdict et ses limites."
         },
         data: {
           badge: "Production statistique africaine",
           title: "L’Afrique produit des données,",
-          highlight: "le déficit se situe en aval.",
-          desc: "Le récit d’une Afrique sans données est courant et rarement vérifié. Cette section le confronte au volume réel de la production statistique du continent, puis situe le déficit là où il se trouve : dans ce qui remonte des services nationaux vers les agrégats internationaux.",
+          highlight: "la couverture et la qualité restent inégales.",
+          desc: "Le récit d’une Afrique sans données est courant et rarement vérifié. Cette section le confronte au volume réel de la production statistique du continent, puis examine les lacunes possibles, des questionnaires à la diffusion des données.",
           plain: "On répète souvent que l’Afrique manque de données. Cette section compte ce que le continent produit réellement, et regarde où le déficit se situe."
         },
         home: {
@@ -3281,13 +3281,13 @@ const t = {
           badge: "Narratives Observatory",
           title: "{enonces} common claims,",
           highlight: "tested against the best available sources.",
-          desc: "{enonces} public claims, taken one at a time and set against the sources that make them checkable. The score rates the strength of the available evidence, and nothing else.",
-          plain: "The claims commonly made about African migration, taken one by one and checked against the sources. Each is given a robustness rating."
+          desc: "{enonces} public claims, taken one at a time and set against the sources that make them checkable. The verdict describes how the claim relates to the evidence examined.",
+          plain: "The claims commonly made about African migration, taken one by one and checked against the sources. Each entry presents its verdict and limitations."
         },
         data: {
           badge: "African statistical production",
           title: "Africa does produce data,",
-          highlight: "the deficit sits downstream.",
+          highlight: "coverage and quality remain uneven.",
           desc: "The narrative of an Africa \"without data\" is among the most firmly established — and the least verified. This section tests it against the continent’s actual statistical output.",
           plain: "It is often repeated that Africa lacks data. This section counts what the continent actually produces, and looks at where the shortfall really sits."
         },
@@ -3904,6 +3904,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         {Object.entries(africaCountryPaths).map(([id, d]) => {
           const v = valueOf(id);
           const hors = dansLeCadre ? !dansLeCadre.has(String(id)) : false;
+          const petit = PETITS_ETATS.some(([smallId])=>smallId===id);
           const isSel = selectedId === id;
           const isLu = lu === id;
           const nom = tr(countryById[id]?.name, lang) || id;
@@ -3916,10 +3917,10 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
               strokeWidth={isSel ? 2.6 : isLu ? 2 : 0.7}
               className={hors ? 'choro-pays choro-hors'
                               : `cursor-pointer choro-pays${eteint(id) ? ' choro-eteint' : ''}`}
-              tabIndex={hors ? -1 : 0}
-              role={hors ? 'presentation' : 'button'}
-              aria-hidden={hors ? 'true' : undefined}
-              aria-label={hors ? undefined : `${nom} — ${fmt(v)}`}
+              tabIndex={hors || petit ? -1 : 0}
+              role={hors || petit ? 'presentation' : 'button'}
+              aria-hidden={hors || petit ? 'true' : undefined}
+              aria-label={hors || petit ? undefined : `${nom} — ${fmt(v)}`}
               onMouseMove={hors ? undefined : (e) => suivre(e, id)}
               onMouseEnter={hors ? undefined : () => setSurvole(id)}
               onFocus={hors ? undefined : () => setSurvole(id)}
@@ -3945,6 +3946,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             pour être visé. */}
         {PETITS_ETATS.map(([id, cx, cy]) => {
           const v = valueOf(id);
+          if (dansLeCadre && !dansLeCadre.has(String(id))) return null;
           const isSel = selectedId === id;
           const isLu = lu === id;
           const nom = tr(countryById[id]?.name, lang) || id;
@@ -3977,13 +3979,13 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             Il vient APRES les autres pour passer au-dessus, et les archipels
             sont assez ecartes pour que ces zones ne se recouvrent pas. */}
         {PETITS_ETATS.map(([id, cx, cy]) => {
-          const nom = tr(countryById[id]?.name, lang) || id;
+          if (dansLeCadre && !dansLeCadre.has(String(id))) return null;
           return (
             <circle
               key={'toucher-' + id}
               cx={cx} cy={cy} r={RAYONS_TACTILES[id]}
               className="choro-toucher"
-              aria-label={`${nom} — ${fmt(valueOf(id))}`}
+              aria-hidden="true" role="presentation"
               onMouseEnter={() => setSurvole(id)}
               onMouseMove={(e) => suivre(e, id)}
               onClick={() => onSelect && onSelect(id)}
@@ -5465,41 +5467,21 @@ const TabHome = ({ text, lang, allerAtlas, allerVers, openCountry, method }) => 
 // Evidence Check — registre + panneau de lecture.
 // La grille de 70 vignettes est remplacee par un index dense (une ligne par
 // affirmation) et un dossier de lecture a cote. Le verdict n’est plus un badge
-// d’angle : il devient l’axe de tri, encode par une jauge de robustesse a
-// quatre crans, lisible sans la couleur.
+// d’angle : il s’affiche en texte et en pictogramme, sans note ordinale de robustesse.
 // ---------------------------------------------------------------------------
 
 const EVIDENCE_TIERS = {
-  "🟢": { rank: 4, fill: 4, color: 'var(--tier-4)', Icon: CheckCircle2 },
-  "🟡": { rank: 3, fill: 3, color: 'var(--tier-3)', Icon: HelpCircle },
-  "🟠": { rank: 2, fill: 2, color: 'var(--tier-2)', Icon: AlertTriangle },
-  "🔴": { rank: 1, fill: 1, color: 'var(--tier-1)', Icon: XCircle },
+  "🟢": { rank: 4, color: 'var(--tier-4)', Icon: CheckCircle2 },
+  "🟡": { rank: 3, color: 'var(--tier-3)', Icon: HelpCircle },
+  "🟠": { rank: 2, color: 'var(--tier-2)', Icon: AlertTriangle },
+  "🔴": { rank: 1, color: 'var(--tier-1)', Icon: XCircle },
 };
-const tierOf = (level) => EVIDENCE_TIERS[level] || { rank: 0, fill: 0, color: 'var(--ink-mute)', Icon: MinusCircle };
+const tierOf = (level) => EVIDENCE_TIERS[level] || { rank: 0, color: 'var(--ink-mute)', Icon: MinusCircle };
 
-// Jauge de robustesse : quatre crans. Le nombre de crans pleins porte
-// l’information, la teinte ne fait que la renforcer.
-// Mesuree sur l ecran, elle faisait 34 x 3 px — quatre traits de sept pixels
-// sur trois de haut, separes de deux. A cette taille on ne compte pas des
-// crans : on voit une bavure sombre suivie d une bavure claire. L encodage que
-// la section prend soin d expliquer en tete — « la jauge a quatre crans porte
-// sur la solidite de la preuve disponible » — ne se lisait donc pas sur les
-// cartes qui le portent.
-//
-// Les crans doublent de hauteur et s espacent ; les vides prennent un contour
-// plutot qu un aplat pale. Quatre positions distinctes, comptables d un coup
-// d oeil, sans que la teinte y soit pour rien — c est la condition meme de sa
-// lisibilite sans la couleur, qui est sa raison d etre.
-const RobustnessMeter = ({ level, className = "" }) => {
-  const { fill, color } = tierOf(level);
-  return (
-    <span className={`jauge-crans ${className}`} aria-hidden="true">
-      {[0, 1, 2, 3].map(i => (
-        <span key={i} className="jauge-cran" data-plein={i < fill ? 'oui' : 'non'}
-              style={i < fill ? { backgroundColor: color, borderColor: color } : undefined} />
-      ))}
-    </span>
-  );
+// Verdict icon: categorical, not a numerical score of evidence quality.
+const VerdictMark = ({ level, className = "" }) => {
+  const { Icon, color } = tierOf(level);
+  return <Icon className={`w-3.5 h-3.5 shrink-0 ${className}`} style={{color}} aria-hidden="true" />;
 };
 
 const evidenceCategoryIcons = {
@@ -5558,11 +5540,11 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack }) => {
         </blockquote>
 
         <div className="flex items-center gap-3 mt-5 pt-4" style={{ borderTop: '1px solid var(--rule)' }}>
-          <RobustnessMeter level={fiche.confidence_level} />
           <span className="surtitre inline-flex items-center gap-1.5" style={{ color: t.color }}>
-            <VerdictIcon className="w-3.5 h-3.5" /> {tr(fiche.verdict, lang)}
+            <VerdictIcon className="w-3.5 h-3.5" aria-hidden="true" /> {tr(fiche.verdict, lang)}
           </span>
         </div>
+        <p className="text-xs text-slate-500 mt-2">{L('Robustesse de la preuve : non évaluée séparément.', 'Evidence strength: not assessed separately.')}</p>
       </header>
 
       <div className="px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
@@ -5633,7 +5615,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeTier, setActiveTier] = useState('All');
-  const [sortMode, setSortMode] = useState('robustness');   // 'robustness' | 'theme'
+  const [sortMode, setSortMode] = useState('theme');   // legacy sort key 'robustness' groups editorial verdicts
   const [selectedId, setSelectedId] = useState(entry?.id || null);
   // Les 70 dossiers de la version imprimee ne sont montes que le temps de
   // l’impression : les garder en permanence coutait ~5 900 noeuds pour un
@@ -5684,11 +5666,13 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
 
   const selected = results.find(r => r.id === selectedId) || null;
   const tierFilters = ["🟢", "🟡", "🟠", "🔴"];
-  const tierName = (level) => {
-    const sample = evidenceCheckData.find(f => f.confidence_level === level);
-    return sample ? tr(sample.verdict, lang) : level;
-  };
   const L = faireL(lang);
+  const tierName = (level) => ({
+    "🟢": L('Étayé', 'Supported'),
+    "🟡": L('À nuancer', 'Needs qualifying'),
+    "🟠": L('À préciser / insuffisamment étayé', 'Needs clarification / insufficient support'),
+    "🔴": L('Non étayé / contredit', 'Not substantiated / contradicted')
+  }[level] || level);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -5718,21 +5702,21 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
 
       <Reperes
         lang={lang}
-        titre={{ fr: "Comment se lit un verdict de robustesse",
-                 en: 'How to read a robustness verdict' }}
+        titre={{ fr: "Lire l’appréciation éditoriale",
+                 en: 'Reading the editorial assessment' }}
         chapeau={{
-          fr: "Chaque fiche évalue une affirmation, jamais la personne qui la porte. La jauge à quatre crans dit ce que les meilleures sources disponibles permettent d’établir aujourd’hui : elle bougera si les données bougent.",
-          en: 'Each entry assesses a claim, never the person making it. The four-notch gauge states what the best available sources support today: it will move if the data moves.'
+          fr: "Chaque fiche confronte une affirmation aux données examinées. Le verdict indique ce que ces données permettent d’en dire. La robustesse des preuves n’est pas cotée séparément : consultez les sources et les limites de chaque fiche.",
+          en: 'Each entry tests a claim against the evidence examined. The verdict describes what the evidence supports. Evidence strength is not rated separately: consult the sources and limitations in each entry.'
         }}
         notions={[
           { mot: { fr: 'Étayé', en: 'Supported' },
-            sens: { fr: "Plusieurs sources indépendantes convergent, et la formulation courante leur correspond.", en: 'Several independent sources converge, and the common formulation matches them.' } },
+            sens: { fr: "Les éléments examinés étayent l’affirmation telle qu’elle est formulée.", en: 'The evidence examined supports the claim as formulated.' } },
           { mot: { fr: 'À nuancer', en: 'Needs qualifying' },
             sens: { fr: "Le fond tient, mais la formulation généralise, exagère ou omet une condition.", en: 'The substance holds, but the formulation generalises, overstates or drops a condition.' } },
           { mot: { fr: 'Faiblement étayé', en: 'Weakly supported' },
-            sens: { fr: "Une seule source, ou des données trop lacunaires pour trancher dans un sens ou dans l’autre.", en: 'A single source, or data too patchy to settle the question either way.' } },
+            sens: { fr: "Les données disponibles sont insuffisantes, ou la formulation doit être précisée pour pouvoir trancher.", en: 'The available evidence is insufficient, or the claim needs clarification before it can be assessed.' } },
           { mot: { fr: 'Non étayé', en: 'Unsupported' },
-            sens: { fr: "Les données disponibles disent autre chose que l’affirmation.", en: 'The available data says something other than the claim.' } },
+            sens: { fr: "Les résultats examinés ne soutiennent pas l’affirmation telle qu’elle est formulée. Selon la fiche, ils peuvent la contredire ou ne pas permettre de l’établir.", en: 'The results examined do not substantiate the claim as formulated. Depending on the entry, they may contradict it or fail to establish it.' } },
         ]}
         pied={{
           fr:"Chaque fiche présente une appréciation éditoriale, ses sources et les limites de la comparaison. Les pistes d’interprétation sont des hypothèses.",
@@ -5743,8 +5727,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
 
       {/* ------- Ce que la note évalue -------
           La portée vient AVANT la première affirmation : sans elle, le lecteur
-          prend une sélection d'auteur pour un échantillon, et la jauge pour un
-          jugement sur l'énoncé plutôt que sur la preuve disponible. */}
+          prend une sélection d’auteur pour un échantillon, ou le verdict pour une mesure de confiance. */}
 
       {/* ------- Les affirmations, et de quoi les restreindre -------
           Le titre, la phrase qui dit ce que fait une fiche, la barre qui
@@ -5756,8 +5739,8 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
       <div>
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">{L("Les affirmations, une par une", "The claims, one by one")}</h2>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-4" lang={lang}>{L(
-            "L’auteur a formulé les affirmations pour les confronter aux sources. Leur présence ici ne mesure pas leur popularité. La jauge indique la solidité des éléments disponibles.",
-            "The author formulated these claims to test them against sources. Their inclusion says nothing about how widely they are held. The scale rates the strength of the evidence."
+            "L’auteur a formulé les affirmations pour les confronter aux sources. Leur présence ici ne mesure pas leur popularité. Le verdict décrit le rapport entre l’affirmation et les données examinées.",
+            "The author formulated these claims to test them against sources. Their inclusion says nothing about how widely they are held. The verdict describes how the claim relates to the evidence examined."
           )}</Prose>
       <div className="claim-filters bg-white border border-slate-200 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center gap-3 px-3 py-2.5 border-b border-slate-100">
@@ -5787,10 +5770,10 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-3 py-2.5">
-          {/* Robustesse : l’axe principal du registre */}
+          {/* Verdict éditorial : filtre du registre */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="surtitre me-1">
-              {L("Robustesse", "Robustness")}
+              {L("Verdict éditorial", "Editorial verdict")}
             </span>
             {/* Le cadre serre les pastilles, pas l’étiquette de la rangée. */}
             <span className="bascule-groupe">
@@ -5799,13 +5782,13 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
             </FilterChip>
             {tierFilters.map(lv => (
               <FilterChip key={lv} active={activeTier === lv} onClick={() => setActiveTier(lv)}>
-                <RobustnessMeter level={lv} className="me-1.5" /> {tierName(lv)}
+                <VerdictMark level={lv} className="me-1.5" /> {tierName(lv)}
               </FilterChip>
             ))}
             </span>
           </div>
 
-          {/* Deux entrees dans le meme corpus : par robustesse ou par theme */}
+          {/* Deux entrees dans le meme corpus : par verdict ou par theme */}
           <div className="flex items-center gap-1.5">
             <span className="surtitre me-1">
               {L("Classer par", "Sort by")}
@@ -5813,7 +5796,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
             {/* Le cadre serre les boutons, pas l’étiquette de la rangée. */}
             <span className="bascule-groupe">
             <FilterChip active={sortMode === 'robustness'} onClick={() => setSortMode('robustness')}>
-              {L("Robustesse", "Robustness")}
+              {L("Verdict éditorial", "Editorial verdict")}
             </FilterChip>
             <FilterChip active={sortMode === 'theme'} onClick={() => setSortMode('theme')}>
               {L("Th\u00e8me", "Theme")}
@@ -6912,8 +6895,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "Un emploi sans contrat écrit, sans couverture sociale, ou dans une unité non enregistrée. C’est là que se trouve l’essentiel de l’emploi africain — et c’est ce que les enquêtes atteignent le plus mal, migrants compris.",
                       en: 'Work without a written contract, without social coverage, or in an unregistered unit. This is where most African employment sits — and what surveys reach least well, migrants included.' } },
             { mot: { fr: 'Convention ratifiée', en: 'Ratified convention' },
-              sens: { fr: "Une convention de l’OIT n’oblige un État qu’après ratification, enregistrée dans la base NORMLEX. Un droit ne devient opposable qu’une fois le texte ratifié, et c’est cet écart que ce volet mesure, pays par pays.",
-                      en: 'An ILO convention binds a state only once ratified, as recorded in the NORMLEX database. A right becomes enforceable only once the text is ratified, and it is that gap this section measures, country by country.' } },
+              sens: { fr: "La ratification d’une convention de l’OIT, enregistrée dans NORMLEX, exprime le consentement de l’État à être lié par cet instrument. Les obligations conventionnelles s’appliquent selon ses conditions d’entrée en vigueur. La ratification ne démontre ni l’application effective de ces droits ni leur opposabilité en droit interne ; ce volet mesure l’engagement conventionnel.",
+                      en: 'Ratification of an ILO convention, recorded in NORMLEX, expresses a state’s consent to be bound by the instrument. Treaty obligations apply in accordance with its entry-into-force provisions. Ratification proves neither the effective implementation of these rights nor their domestic enforceability; this section measures formal treaty commitments.' } },
             { mot: { fr: 'Gaspillage de compétences', en: 'Brain waste' },
               sens: { fr: "Un migrant hautement qualifié occupant un emploi sans rapport avec ses diplômes, faute de reconnaissance de ses qualifications. La perte est double : pour la personne, et pour les deux pays.",
                       en: 'A highly qualified migrant holding a job unrelated to their credentials, for want of recognition of their qualifications. The loss is twofold: for the person, and for both countries.' } },
@@ -7157,9 +7140,13 @@ const TabLabour = ({ text, lang, children }) => {
                 "The 4th edition draws the link itself: the rise in migrant worker numbers \"might be linked to relaxed migration restrictions and to the implementation of free movement provisions between African countries\".\n\nIt gives one measured case — within the East African Community, migrant workers rise from 1.14 million in 2008 to 2.69 million in 2019. And it notes that West, East and Southern Africa, where the ECOWAS, EAC and SADC protocols operate, concentrate 77.3% of the continent’s international migrants."
               )}</Prose>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start mt-3" lang={lang}>{L(
-                "Le paradoxe documenté ailleurs sur cette plateforme prend ici sa mesure économique : la ZLECAf compte 48 ratifications sur 54, le Protocole sur la libre circulation des personnes 4 sur 54. Les marchandises ont obtenu leur cadre continental, les travailleurs qui les produisent ne l’ont pas. Là où la libre circulation existe malgré tout, elle a été conquise au niveau régional, et c’est à cette échelle que la mobilité de travail se mesure.",
-                "The paradox documented elsewhere on this platform takes its economic measure here: the AfCFTA has 48 ratifications out of 54, the Protocol on Free Movement of Persons 4 out of 54. Goods obtained their continental framework; the workers who produce them did not. Where free movement nonetheless exists, it was won at regional level, and that is the scale at which labour mobility can be measured."
+                "Sur le périmètre des 54 pays documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent aussi des cadres régionaux et nationaux.",
+                "Within the Hub’s 54-country scope, the official lists record 48 deposits for the AfCFTA agreement (22 May 2026), compared with four for the Protocol on Free Movement of Persons (8 August 2023). Across the African Union’s institutional membership, the AfCFTA has 49 deposits out of 55. The contrast reflects a gap in formal treaty commitments. Migrant workers’ rights and mobility practices also depend on regional and national frameworks."
               )}</Prose>
+            <Sources lang={lang} items={[
+              {label:L('UA · ZLECAf · liste du 22 mai 2026','AU · AfCFTA · list dated 22 May 2026'),url:'https://au.int/sites/default/files/treaties/36437-sl-AGREEMENT_ESTABLISHING_THE_AFRICAN_CONTINENTAL_FREE_TRADE_AREA_1.pdf'},
+              {label:L('UA · Libre circulation · liste du 8 août 2023','AU · Free movement · list dated 8 August 2023'),url:'https://au.int/sites/default/files/treaties/36403-sl-PROTOCOL_TO_THE_TREATY_ESTABLISHING_THE_AFRICAN_ECONOMIC_COMMUNITY_RELATING_TO_FREE_MOVEMENT_OF_PERSONS-1.pdf'}
+            ]}/>
           </div>
 
           <div className="p-5" style={{ backgroundColor: 'var(--warn-soft)', border: '1px solid #E4CFA4' }}>
@@ -7944,7 +7931,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             angle: { fr: "S’arrête aux frontières de la région, et les appartenances se chevauchent.", en: 'Stops at the region’s borders, and memberships overlap.' } },
           { source: { fr: "Cadre d’orientation", en: 'Policy framework' },
             mesure: { fr: "Oriente les politiques nationales — MPFA, Agenda 2063.", en: 'Steers national policy — MPFA, Agenda 2063.' },
-            angle: { fr: "Engage la volonté politique, sans procédure de ratification ni effet juridique.", en: 'Engages political will, with no ratification procedure and no legal effect.' } },
+            angle: { fr: "Oriente l’action politique sans procédure de ratification ; peut contribuer à la formulation de normes et de politiques sans créer, à lui seul, d’obligation conventionnelle.", en: 'Guides political action without ratification; it may shape norms and policies without itself creating treaty obligations.' } },
           { source: { fr: 'Pacte mondial', en: 'Global compact' },
             mesure: { fr: "Organise la coopération entre États — Pactes sur les migrations et sur les réfugiés.", en: 'Organises cooperation between states — the compacts on migration and on refugees.' },
             angle: { fr: "Adopté sans force obligatoire, et lu différemment d’un continent à l’autre.", en: 'Adopted without binding force, and read differently from one continent to the next.' } },
@@ -8045,7 +8032,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   url: "https://migrationnetwork.un.org/international-migration-review-forum-2026" },
               ]}
             >
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte a été adopté à la conférence intergouvernementale de Marrakech le 10 décembre 2018. L’Assemblée générale des Nations unies l’a entériné le 19 décembre 2018 (résolution 73/195), par 152 voix pour, 5 contre et 12 abstentions. C’est un cadre de coopération juridiquement non contraignant : il ne crée aucune obligation opposable. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact was adopted at the intergovernmental conference in Marrakech on 10 December 2018. The UN General Assembly endorsed it on 19 December 2018 by resolution 73/195, on a recorded vote of 152 in favour, 5 against and 12 abstentions. It is a non-legally binding cooperative framework: it creates no enforceable obligation, and the text itself states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte a été adopté à la conférence intergouvernementale de Marrakech le 10 décembre 2018. L’Assemblée générale des Nations unies l’a entériné le 19 décembre 2018 (résolution 73/195), par 152 voix pour, 5 contre et 12 abstentions. C’est un cadre de coopération juridiquement non contraignant : il ne crée pas, à lui seul, de nouvelles obligations juridiquement contraignantes ; les engagements internationaux existants des États demeurent applicables. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact was adopted at the intergovernmental conference in Marrakech on 10 December 2018. The UN General Assembly endorsed it on 19 December 2018 by resolution 73/195, on a recorded vote of 152 in favour, 5 against and 12 abstentions. It is a non-legally binding cooperative framework: it does not itself create new legally binding obligations; states’ existing international obligations continue to apply. The text states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
 
               <div className="aparte">
                 <p className="surtitre">
@@ -9500,8 +9487,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
               ))}
             </ul>
             <Prose className="text-xs text-slate-500 mt-3 leading-relaxed text-start" lang={lang}>{L(
-                "Trois de ces quatre caractéristiques sont des « thèmes centraux », que la norme recommande de collecter dans tout recensement. L’instrument de mesure des migrations est donc déjà inscrit dans le standard que les États africains appliquent, et ce qui manque ensuite ne peut être imputé à la phase de collecte. La perte se produit en aval, au dépouillement et à la publication.",
-                "Three of these four characteristics are \"core topics\", which the standard recommends every census collect. The instrument for measuring migration is therefore already written into the standard African states apply, and what goes missing afterwards cannot be charged to the collection stage. The loss occurs downstream, in tabulation and publication."
+                "Trois de ces quatre caractéristiques sont des « thèmes centraux » recommandés par la norme internationale. Leur présence dans la norme ne garantit toutefois ni leur inclusion dans les questionnaires nationaux, ni la qualité de la collecte, du dépouillement ou de la publication. Pour situer les lacunes, il faut comparer les questionnaires effectivement utilisés et les tableaux diffusés.",
+                "Three of these four characteristics are core topics recommended by the international standard. Their inclusion in that standard does not guarantee their inclusion in national questionnaires or the quality of collection, tabulation or publication. Identifying gaps requires comparing the questionnaires actually used with the tables released."
               )}</Prose>
           </div>
         </AfricanCounterpoint>
@@ -11080,7 +11067,7 @@ export default function App() {
   const exportEvidenceCSV = selected => {
     const rows = selected.map(e => ({
       id: e.id, category_fr: e.category?.fr, category_en: e.category?.en,
-      confidence: e.confidence_level, verdict_fr: e.verdict?.fr, verdict_en: e.verdict?.en,
+      confidence: null, verdict_group: e.confidence_level, evidence_confidence: 'not_assessed', verdict_fr: e.verdict?.fr, verdict_en: e.verdict?.en,
       claim_fr: e.narrative?.fr, claim_en: e.narrative?.en,
       reality_fr: e.reality?.fr, reality_en: e.reality?.en,
       sources: (e.sources?.fr || []).join(' | '),

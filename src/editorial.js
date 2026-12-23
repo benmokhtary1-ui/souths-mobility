@@ -9,8 +9,8 @@ const intros = {
     ['Atlas','Comment les mobilités','varient-elles selon les pays ?','Choisissez une question, puis un pays pour consulter sa fiche.'],
     ['Atlas','How does mobility','vary across countries?','Choose a question, then select a country to explore its profile.']],
   evidence: [
-    ['Vérification','Que disent','les sources ?','Comparez {enonces} affirmations aux données disponibles. La note indique la solidité des preuves.'],
-    ['Evidence check','What does','the evidence show?','Check {enonces} claims against the available data. The rating reflects the strength of the evidence.']],
+    ['Vérification','Que disent','les sources ?','Comparez {enonces} affirmations aux données disponibles. Chaque fiche présente un verdict, les sources et leurs limites.'],
+    ['Evidence check','What does','the evidence show?','Check {enonces} claims against the available data. Each entry presents a verdict, its sources and their limits.']],
   data: [
     ['Données','Comment mesure-t-on','les mobilités ?','Comparez les recensements, les sources et la couverture des indicateurs.'],
     ['Data','How is mobility','measured?','Compare census rounds, sources and indicator coverage.']],

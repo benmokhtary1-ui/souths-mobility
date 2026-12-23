@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs';
 
 const fond = readFileSync('src/africaMapPaths.js', 'utf8');
 const app = readFileSync('src/App.jsx', 'utf8');
+const methode = readFileSync('src/data/methodConventions.js', 'utf8');
 
 const paths = {};
 for (const m of fond.matchAll(/"(\d+)":"([^"]+)"/g)) paths[m[1]] = m[2];
@@ -75,8 +76,8 @@ const EPREUVES = [
    () => fond.includes('Projection Eckert IV') && !fond.includes('Projection Mercator')],
 
   ['la page de méthode annonce la projection qu’elle emploie',
-   () => app.includes('projetés en Eckert IV, méridien central 16° E')
-      && app.includes('projected in Eckert IV, central meridian 16° E')
+   () => methode.includes('projetés en Eckert IV, méridien central 16° E')
+      && methode.includes('projected in Eckert IV, central meridian 16° E')
       && !app.includes('en projection Mercator,')
       && !app.includes('in Mercator projection,')],
 
