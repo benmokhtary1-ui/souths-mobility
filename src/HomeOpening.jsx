@@ -68,7 +68,7 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const L=faireL(lang);
   const note=openingNote(lang);
   const ids=note.chapters.map(c=>c.id);
-  const fromHash=()=>typeof window!=='undefined'&&window.location.hash.startsWith('#story-')?window.location.hash.slice(7):'';
+  const fromHash=()=>typeof window!=='undefined'?(window.location.hash.match(/^#story-(?:title-)?(geography|rights|integration|knowledge)$/)?.[1]||''):'';
   const [active,setActive]=useState(()=>ids.includes(fromHash())?fromHash():'geography');
   useEffect(()=>{
     const onHash=()=>{const id=fromHash();if(['geography','rights','integration','knowledge'].includes(id))setActive(id);};

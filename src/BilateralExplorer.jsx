@@ -1,3 +1,5 @@
+import PermanentLink from './PermanentLink.jsx';
+import {readCorridor,corridorPath} from './data/deepLinks.js';
 import { useMemo, useState, useId } from 'react';
 import { countryData } from './data/countries';
 import { africaCountryPaths, AFRICA_VIEWBOX } from './africaMapPaths';
@@ -68,11 +70,12 @@ function RegionalMatrix({lang,year}){
 export default function BilateralExplorer({lang='fr'}) {
   const L=faireL(lang);
   const uid=useId();
-  const [year,setYear]=useState(BILATERAL_YEARS.at(-1));
-  const [origin,setOrigin]=useState('all');
+  const [initial]=useState(()=>typeof window==='undefined'?null:readCorridor(location.search));
+  const [year,setYear]=useState(initial?.year||BILATERAL_YEARS.at(-1));
+  const [origin,setOrigin]=useState(initial?.origin||'all');
   const [region,setRegion]=useState('all');
-  const [destination,setDestination]=useState('all');
-  const [selection,setSelection]=useState(null);
+  const [destination,setDestination]=useState(initial?.destination||'all');
+  const [selection,setSelection]=useState(initial?.pair||null);
   const at=BILATERAL_YEARS.indexOf(year)+2;
   const fmt=v=>valid(v)?new Intl.NumberFormat(lang).format(v):'—';
   const name=id=>tr(byId[id]?.name,lang)||String(id);
@@ -133,7 +136,8 @@ export default function BilateralExplorer({lang='fr'}) {
             <span className="surtitre">{year} · {L('Stock bilatéral estimé','Estimated bilateral stock')}</span>
             <h3>{label(selected)}</h3>
             <strong>{fmt(selected[at])}</strong>
-            <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Migration internationale d’origine à résidence, selon la matrice UN DESA.','International migration from origin to residence, as reported in the UN DESA matrix.')}</p>
+            <p>{!valid(selected[at])?L('Valeur indisponible pour cette année.','Value unavailable for this year.'):L('Personnes originaires du premier pays et résidentes dans le second, selon UN DESA.','People originating in the first country and living in the second, according to UN DESA.')}</p>
+            <PermanentLink key={pairKey(selected)+year+lang} lang={lang} path={corridorPath(lang,pairKey(selected),year)} label={L('Lien de cette liaison','Link to this pair')}/>
           </div>
           {time.some(t=>valid(t.v))?<figure className="bilateral-trend">
             <figcaption>{L('Évolution du stock, millésimes estimés','Change in stock, estimate years')}</figcaption>

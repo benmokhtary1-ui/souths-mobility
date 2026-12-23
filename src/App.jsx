@@ -1,3 +1,7 @@
+import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './ReadingJourney.jsx';
+import PermanentLink from './PermanentLink.jsx';
+import {claimPath,readCorridor} from './data/deepLinks.js';
+import {journeyStage} from './data/readingJourney.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
@@ -900,7 +904,7 @@ const useAncresDeCitation = (lang, tab) => {
     if (!main) return;
 
     const poser = () => {
-      const vus = new Map();
+      const reserved=new Set([...main.querySelectorAll('[id]')].map(e=>e.id));
       for (const t of main.querySelectorAll('h2, h3')) {
         // Le compte d entrees colle au titre dans le texte : « Typologie des
         // mobilites » + « 14 ». Le prendre dans l identifiant liait l ancre au
@@ -926,9 +930,9 @@ const useAncresDeCitation = (lang, tab) => {
         if (texte.length < 3) continue;
         if (!t.id) {
           const base = ardoise(texte) || 'analyse';
-          const n = (vus.get(base) || 0) + 1;
-          vus.set(base, n);
-          t.id = n === 1 ? base : `${base}-${n}`;
+          let n=1,id=base;
+          while(reserved.has(id))id=base+'-'+(++n);
+          t.id=id;reserved.add(id);
         }
         // Le signe visible a été retiré à la demande : le titre porte son
         // identifiant, rien de plus. L'ancrage profond continue de fonctionner —
@@ -2439,6 +2443,7 @@ function SceneHeading({view,lang}) {
 }
 
 const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, preview, lang = 'fr', icon: Icon = Globe }) => {
+  const journeyTab=React.useContext(JourneyContext);
   const intro = (
     <div className="relative z-10 max-w-4xl">
 
@@ -2450,7 +2455,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
       {/* La marque ouvre la planche a la place du folio, et sur la MEME
           ligne que l’etiquette : le bandeau perd une rangee entiere.
           Elle prend la teinte de la section comme tout le reste. */}
-      <span className="hub-kicker">{!preview && <SectionMark icon={Icon}/>}{badge}</span>
+      {journeyStage(journeyTab)>=0?<JourneyMarker lang={lang}/>:<span className="hub-kicker">{!preview && <SectionMark icon={Icon}/>}{badge}</span>}
 
       <h1
         className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]"
@@ -5475,15 +5480,13 @@ const TabHome = ({ text, lang, allerAtlas, allerVers, openCountry, method }) => 
         desc={text.headers.home.desc}
         actions={<>
           <button type="button" onClick={()=>allerVers('evidence')} className="cta cta--plein">
-            <Search size={18} aria-hidden="true"/>{L('Vérifier une affirmation','Check a claim')}
-          </button>
-          <button type="button" onClick={()=>allerAtlas('accueil')} className="cta cta--creux">
-            <MapIcon size={18} aria-hidden="true"/>{L('Explorer l’Atlas','Explore the Atlas')}
+            <Search size={18} aria-hidden="true"/>{L('Commencer par les preuves','Start with the evidence')}
           </button>
         </>}
         icon={Globe}
       />
 
+      <ReadingJourney lang={lang}/>
       <HomeNote lang={lang} atlas={allerAtlas} go={allerVers} method={method}
         exportsBar={<BarreSection lang={lang} report={{id:'home'}} />} />
 
@@ -5570,6 +5573,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false })
         </div>
         <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900">{tr(fiche.narrative,lang)}</blockquote>
         <p className="text-xs text-slate-500 mt-2">{L('Verdict éditorial. Robustesse de la preuve : non évaluée séparément.','Editorial verdict. Evidence strength: not assessed separately.')}</p>
+        {!printComplete&&<PermanentLink key={fiche.id+lang} lang={lang} path={claimPath(lang,fiche.id)} label={L('Lien de cette affirmation','Link to this claim')}/>}
       </header>
 
       <div className="px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
@@ -5611,12 +5615,12 @@ const DataSwitch = ({lang,mode,go}) => (
       aria-pressed={mode===k} onClick={()=>go(k)}><span className="story-step" aria-hidden="true">0{i+1}</span>{tr(label,lang)}</button>)}
   </nav>
 );
-const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
+const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeTier, setActiveTier] = useState('All');
   const [sortMode, setSortMode] = useState('sequence');   // legacy sort key 'robustness' groups editorial verdicts
-  const [selectedId, setSelectedId] = useState(entry?.id || evidenceCheckData[0]?.id || null);
+
   // Les 70 dossiers de la version imprimee ne sont montes que le temps de
   // l’impression : les garder en permanence coutait ~5 900 noeuds pour un
   // onglet qui n’en affiche qu’un. flushSync garantit que le DOM est a jour
@@ -10570,7 +10574,13 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
     const incoming=new URLSearchParams(window.location.search);
     for(const key of ['comparaison','zone','pays']) if(incoming.has(key))q.set(key,incoming.get(key));
   }
-  const cible = url.pathname + url.search + (tab==="home" && location.hash==="#note" ? "#note" : tab==="sources" && location.hash==="#data" ? "#data" : tab==="data" && location.hash==="#comparateur" ? "#comparateur" : "");
+  const corridorView=(tab==='mobilites'&&detail==='corridors')||(tab==='atlas'&&couche==='corridors');
+  const corridor= corridorView ? readCorridor(location.search) : null;
+  if(corridor){q.set('pair',corridor.pair);q.set('year',String(corridor.year));}
+  const hash=location.hash;
+  const keepHash=(tab==='home'&&(/^#(?:note|parcours|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
+    (tab==='sources'&&hash==='#data')||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps');
+  const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer ? 'replaceState' : 'pushState']({ lang, tab, detail, couche, region }, '', cible);
 };
@@ -10587,6 +10597,7 @@ export default function App() {
   });
   const [lang, setLang] = useState(depart.lang);
   const [activeTab, setActiveTab] = useState(depart.tab);
+  const [claimId,setClaimId]=useState(()=>evidenceCheckData.some(f=>f.id===depart.detail)&&depart.tab==='evidence'?depart.detail:evidenceCheckData[0]?.id);
   const [lookup,setLookup]=useState(null);
   const lookupNumber=useRef(0);
 
@@ -10760,18 +10771,22 @@ export default function App() {
   // Le troisieme segment : un pays dans l’Atlas, un volet partout ailleurs.
   const segmentDetail = useMemo(() => {
     if (activeTab === 'atlas') return paysSlug;
+    if (activeTab === 'evidence') return claimId && claimId!==evidenceCheckData[0]?.id?claimId:null;
     const cle = activeTab === 'mobilites' ? voletMobilites
               : activeTab === 'governance' ? activeSdgzTab
               : activeTab === 'about' ? activeResourceTab : null;
     return segmentDuVolet(activeTab, cle, lang);
-  }, [activeTab, paysSlug, voletMobilites, activeSdgzTab, activeResourceTab, lang]);
+  }, [activeTab, paysSlug, voletMobilites, activeSdgzTab, activeResourceTab, lang,claimId]);
 
   const citationURL='https://souths-mobility.vercel.app'+viewPath({lang,tab:activeTab,detail:segmentDetail,rec:expandedRec,
     couche:activeTab==='atlas'?coucheAtlas:null,region:activeTab==='atlas'?activeSubRegion:null});
   const initialURL=useRef(true);
+  const previousRoute=useRef({tab:activeTab,detail:segmentDetail});
   useEffect(() => {
-    ecrireURL({ lang, tab: activeTab, detail: segmentDetail,rec:expandedRec, couche: activeTab==="atlas"?coucheAtlas:null, region: activeTab==="atlas"?activeSubRegion:null },initialURL.current);
+    const sameEvidence=activeTab==='evidence'&&previousRoute.current.tab==='evidence'&&previousRoute.current.detail!==segmentDetail;
+    ecrireURL({ lang, tab: activeTab, detail: segmentDetail,rec:expandedRec, couche: activeTab==="atlas"?coucheAtlas:null, region: activeTab==="atlas"?activeSubRegion:null },initialURL.current||sameEvidence);
     initialURL.current=false;
+    previousRoute.current={tab:activeTab,detail:segmentDetail};
   // Les reglages de vue font partie de l adresse : sans eux dans les
   // dependances, l effet ne se rejoue pas quand on change de couche ou de
   // region, et l URL reste sur l etat precedent.
@@ -10783,6 +10798,7 @@ export default function App() {
       const e = lireURL();
       setLang(e.lang);
       setActiveTab(e.tab);
+      if(e.tab==='evidence')setClaimId(evidenceCheckData.some(f=>f.id===e.detail)?e.detail:evidenceCheckData[0]?.id);
       if (e.tab === 'atlas') {
         setCoucheAtlas(e.couche || 'accueil');
         const c = paysParSlug(e.detail);
@@ -11193,13 +11209,14 @@ export default function App() {
               <RechercheGlobale
                 lang={lang}
                 aller={(r) => {
-                  if (r.lien) { window.open(r.lien, '_blank', 'noopener'); return; }
                   const {tab,id,view}=r.aller;
                   setActiveTab(tab);
                   if(tab==='atlas') {
                     setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); if(coucheAtlas==='corridors')setCoucheAtlas('accueil'); setShowModal(true);
                   } else {
                     if(view) setActiveResourceTab(view);
+                    if(tab==='evidence')setClaimId(id);
+                    setShowModal(false);
                     setLookup({id,view,tab,serial:++lookupNumber.current});
                   }
                 }}
@@ -11226,7 +11243,7 @@ export default function App() {
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
       <main id="contenu" tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
-        <PageExports lang={lang} section={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
+        <PageExports lang={lang} section={activeTab}><JourneyContext.Provider value={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
         {activeTab === 'atlas' && (
           <TabAtlas
             lang={lang} text={text} allerVers={allerVers}
@@ -11252,7 +11269,7 @@ export default function App() {
             openCountry={(id,layer) => { setActiveSubRegion('all'); setSearchTerm(''); setActiveSubTab(id); setCoucheAtlas(layer); setActiveTab('atlas'); setShowModal(true); }} />
         )}
         {activeTab === 'evidence' && (
-          <TabEvidenceCheck key={lookup?.serial} entry={lookup} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
+          <TabEvidenceCheck key={lookup?.serial} entry={lookup} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
         )}
         {activeTab === 'mobilites' && (
           <TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} />
@@ -11288,7 +11305,8 @@ export default function App() {
         <SectionReading lang={lang} scope={currentCountries}
           view={activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:
             activeTab==='about'?activeResourceTab:activeTab}/>
-        </AtlasNavigation.Provider></PageExports>
+        <NextReading lang={lang} tab={activeTab}/>
+        </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
             section en a un : sans cela, un tirage des « Corridors » se citait
             « Mobilités », et l’on ne retrouvait pas ce qu’on avait imprimé. */}
