@@ -417,10 +417,10 @@
     display:block;padding:clamp(1.25rem,4vw,2.8rem) clamp(1rem,5.5vw,4.2rem)!important;
   }
   html body #contenu[data-section=home] .project-intro-heading,
-  html body #contenu[data-section=home] .project-intro-copy {max-width:82ch;margin-inline:auto}
+  html body #contenu[data-section=home] .project-intro-copy {max-width:88ch;margin-inline:auto}
   html body #contenu[data-section=home] .project-intro-copy {margin-top:1rem}
-  html body #contenu .project-intro-text {column-count:1;column-rule:0;max-width:82ch}
-  html body #contenu .project-intro-text p {max-width:82ch!important;line-height:1.72!important}
+  html body #contenu .project-intro-text {column-count:1;column-rule:0;max-width:88ch}
+  html body #contenu .project-intro-text p {max-width:88ch!important;line-height:1.68!important}
   #contenu .framing-essay,#contenu .framing-method {max-width:69rem;margin-inline:auto;min-width:0;display:grid;gap:clamp(1rem,2vw,1.7rem)}
   #contenu .framing-essay>header,#contenu .framing-method>header {
     max-width:82ch;width:100%;margin-inline:auto;border-block-end:1px solid var(--rule);

@@ -5042,7 +5042,7 @@ function AtlasPreview({ lang, intro }) {
 
 const TabHome = ({ text, lang }) => (
   <div className="space-y-8 animate-in fade-in duration-500">
-    <PageHeader badge={tr({fr:"AFRICAN MOBILITY HUB · NOTE DE PROJET",en:"AFRICAN MOBILITY HUB · PROJECT NOTE"},lang)} preview={{}} plate="Pl. II"
+    <PageHeader badge="AFRICAN MOBILITY HUB" preview={{}} plate="Pl. II"
       lang={lang} title={text.headers.home.title} highlight={text.headers.home.highlight}
       desc={text.headers.home.desc} icon={Globe}/>
     <HomeNote lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}}/>}/>
