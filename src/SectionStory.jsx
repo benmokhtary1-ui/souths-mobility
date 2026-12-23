@@ -59,14 +59,14 @@ export function MobilityStory({lang,view}){
       title:L('Se protéger, faire valoir ses droits','Seeking protection, exercising rights'),
       lead:L('L’accueil et la protection font aussi partie de l’histoire des mobilités africaines. Les cadres de protection prennent leur sens dans les pratiques d’enregistrement, le travail des institutions et l’accès aux services locaux.','Reception and protection are also part of Africa’s mobility story. Protection frameworks take meaning through registration practices, institutional action and access to local services.'),
       proofs:[{value:million(sum(countRefugees)/1e6,2),label:L('Réfugiés accueillis en 2024','Refugees hosted in 2024'),detail:L(countRefugees.length+'/'+countries.length+' pays documentés par le HCR',countRefugees.length+'/'+countries.length+' countries with UNHCR data')}],
-      limit:L('Ce stock ne mesure pas l’accès aux droits ; les pays sans observation sont exclus du calcul.','This stock does not measure access to rights; countries without observations are excluded.'),
+      limit:L('Ce stock ne mesure pas l’accès aux droits ; les pays sans observation sont exclus du calcul.','This stock does not measure access to rights; countries without observations are excluded.'),
       refs:[source('UNHCR · Refugee Data Finder · 2024',UNHCR_SOURCE.url)]
     },
     travail:{
       title:L('Travailler ici, vivre entre plusieurs espaces','Working here, living across borders'),
       lead:L('Les mobilités de travail participent aux économies africaines et aux trajectoires des ménages. La reconnaissance des qualifications, la protection sociale et la possibilité de faire valoir ses droits au retour en déterminent aussi la portée.','Labour mobility is part of African economies and household livelihoods. Recognition of qualifications, social protection and the ability to exercise rights on returning also shape its reach.'),
       proofs:[{value:million(first.total)+' → '+million(last.total),label:L('Migrants internationaux dans la population active','International migrants in the labour force'),detail:first.year+' → '+last.year+' · '+L('Afrique','Africa')}],
-      limit:L('Actifs en emploi et au chômage ; cette série ne mesure ni la qualité de l’emploi ni la portabilité des droits.','Includes employed and unemployed people; the series measures neither employment quality nor portability of rights.'),
+      limit:L('Actifs en emploi et au chômage ; cette série ne mesure ni la qualité de l’emploi ni la portabilité des droits.','Includes employed and unemployed people; the series measures neither employment quality nor portability of rights.'),
       refs:[source('AU · JLMP · 4th edition · Fig. 3.6',labourURL)]
     },
     corridors:{
@@ -112,7 +112,7 @@ export function DataStory({lang,mode}){
       refs:[source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')]
     },
     evidence:{
-      kicker:L('01 · ÉPROUVER','01 · TEST'),title:L('Que peut-on affirmer ?','What can we claim?'),
+      kicker:L('01 · ÉPROUVER','01 · TEST'),title:L('Que peut-on affirmer ?','What can we claim?'),
       lead:L('Une affirmation se juge à l’aune de la source, du périmètre et de la grandeur mesurée. Les dossiers de vérification confrontent les formulations qui circulent sur les migrations africaines aux travaux et aux données disponibles.','Claims must be assessed against their source, scope and the quantity being measured. Evidence files confront statements about African migration with available research and data.'),
       proofs:[{value:'56'+L(' %','%'),label:L('Soutiennent la libre circulation dans leur région','Support regional free movement'),detail:L('Afrobarometer · 38 pays · 2024–2025','Afrobarometer · 38 countries · 2024–2025')}],
       limit:L('Une opinion déclarée ne mesure ni les passages aux frontières ni les droits effectivement accessibles.','A stated opinion measures neither border crossings nor access to rights.'),
@@ -120,9 +120,9 @@ export function DataStory({lang,mode}){
       jump:{id:'claim-query',label:L('Rechercher une affirmation','Find a claim')}
     },
     data:{
-      kicker:L('03 · COMPARER','03 · COMPARE'),title:L('Qu’est-ce qui varie ensemble ?','What varies together?'),
-      lead:L('Les enquêtes donnent la parole aux habitants ; la couverture indique ce que les sources permettent de comparer. Le comparateur confronte ensuite deux indicateurs dans les pays où ils sont tous les deux disponibles.','Surveys capture residents’ responses; coverage tells us what the sources allow us to compare. The comparison tool then relates two indicators in countries with both values available.'),
-      proofs:[{value:L('1 pays = 1 point','1 country = 1 dot'),label:L('Corrélation de Spearman : comparaison des rangs','Spearman correlation: comparing ranks'),detail:L('Les pays ne sont pas pondérés par leur population.','Countries are not population-weighted.')}],
+      kicker:L('03 · COMPARER','03 · COMPARE'),title:L('Qu’est-ce qui varie ensemble ?','What varies together?'),
+      lead:L('Les enquêtes donnent la parole aux habitants ; la couverture indique ce que les sources permettent de comparer. Le comparateur confronte ensuite deux indicateurs dans les pays où ils sont tous les deux disponibles.','Surveys capture residents’ responses; coverage tells us what the sources allow us to compare. The comparison tool then relates two indicators in countries with both values available.'),
+      proofs:[{value:L('1 pays = 1 point','1 country = 1 dot'),label:L('Corrélation de Spearman : comparaison des rangs','Spearman correlation: comparing ranks'),detail:L('Les pays ne sont pas pondérés par leur population.','Countries are not population-weighted.')}],
       limit:L('Une association ne prouve pas une cause. Vérifiez les années, les unités et les exclusions avant d’interpréter le résultat.','Association does not establish causation. Check years, units and exclusions before interpreting results.'),
       refs:[{label:L('Méthode AMH · voir sous le graphique','AMH method · see below the chart')}],
       jump:{id:'comparateur',label:L('Aller au comparateur','Jump to comparison')}

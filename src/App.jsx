@@ -198,13 +198,13 @@ const PLAIN_TERMS = {
   },
   iiag: {
     label: { fr: 'IIAG', en: 'IIAG' },
-    fr: "L’Indice Ibrahim de la gouvernance africaine : un classement annuel qui note la qualité de la gouvernance des 54 pays du continent. Rang 1 = le mieux classé.",
-    en: 'The Ibrahim Index of African Governance: an annual ranking scoring the quality of governance in all 54 African countries. Rank 1 = best placed.',
+    fr: "Indice biennal évaluant la gouvernance publique dans 54 pays africains ; rang 1 = score le plus élevé pour l’édition présentée.",
+    en: 'Biennial index assessing public governance in 54 African countries; rank 1 = highest score in the edition displayed.',
   },
   kampala: {
     label: { fr: 'Convention de Kampala', en: 'Kampala Convention' },
-    fr: "Le traité africain de 2009 qui protège les personnes chassées de chez elles mais restées dans leur propre pays. Le seul texte contraignant au monde sur ce sujet.",
-    en: 'The 2009 African treaty protecting people driven from their homes but still inside their own country. The only binding treaty in the world on this subject.',
+    fr: "Le premier traité contraignant à l’échelle d’un continent consacré à la protection des personnes déplacées internes. Adopté en 2009, il s’inscrit notamment dans le prolongement du protocole sous-régional de la CIRGL de 2006.",
+    en: 'The first continent-wide binding treaty dedicated to protecting internally displaced people. Adopted in 2009, it builds in particular on the ICGLR subregional protocol of 2006.',
   },
   retention: {
     label: { fr: 'maintien en Afrique (estimation régionale)', en: 'Staying in Africa (regional estimate)' },
@@ -225,8 +225,8 @@ const PLAIN_TERMS = {
   },
   gcm: {
     label: { fr: 'Pacte mondial (GCM)', en: 'Global Compact (GCM)' },
-    fr: "Le Pacte mondial des Nations unies sur les migrations, adopté en 2018. Il fixe des objectifs communs mais n’oblige juridiquement aucun État : un pays peut l’approuver sans rien changer chez lui.",
-    en: 'The United Nations Global Compact for Migration, adopted in 2018. It sets shared objectives but legally binds no state: a country can endorse it and change nothing at home.',
+    fr: "Le Pacte mondial des Nations unies sur les migrations, adopté en 2018. Il fixe des objectifs communs sans créer en lui-même de nouvelles obligations conventionnelles ; les obligations internationales existantes continuent de s’appliquer.",
+    en: 'The United Nations Global Compact for Migration, adopted in 2018. It sets shared objectives without itself creating new treaty obligations; existing international obligations continue to apply.',
   },
   stock: {
     label: { fr: 'stock de migrants', en: 'migrant stock' },
@@ -235,13 +235,13 @@ const PLAIN_TERMS = {
   },
   cer: {
     label: { fr: 'CER', en: 'REC' },
-    fr: "Les communautés économiques régionales : les blocs qui regroupent les pays africains par région, comme la CEDEAO en Afrique de l’Ouest. Ce sont elles qui décident la libre circulation dans les faits.",
-    en: 'Regional Economic Communities: the blocs grouping African countries by region, such as ECOWAS in West Africa. In practice, they are where free movement is decided.',
+    fr: "Les communautés économiques régionales : les blocs qui regroupent les pays africains par région, comme la CEDEAO en Afrique de l’Ouest. Elles élaborent des règles régionales de circulation ; leur mise en œuvre dépend aussi des États et des administrations nationales.",
+    en: 'Regional Economic Communities: the blocs grouping African countries by region, such as ECOWAS in West Africa. They establish regional mobility rules; implementation also depends on states and national administrations.',
   },
   oam: {
     label: { fr: 'OAM', en: 'AMO' },
-    fr: "L’Observatoire africain des migrations, créé par l’Union africaine et installé à Rabat. Sa mission est de produire les chiffres africains sur les migrations, plutôt que de dépendre de ceux venus d’ailleurs.",
-    en: 'The African Migration Observatory, created by the African Union and based in Rabat. Its mandate is to produce African migration figures rather than depend on figures produced elsewhere.',
+    fr: "L’Observatoire africain des migrations, créé par l’Union africaine et installé à Rabat. Il contribue à la collecte, à l’harmonisation, à l’analyse et à la diffusion de connaissances sur les mobilités africaines en collaboration avec les acteurs continentaux, régionaux et nationaux.",
+    en: 'The African Migration Observatory, created by the African Union and based in Rabat. It contributes to collecting, harmonising, analysing and disseminating knowledge on African mobility in collaboration with continental, regional and national actors.',
   },
   spearman: {
     label: { fr: 'corrélation de rang', en: 'rank correlation' },
@@ -312,7 +312,7 @@ const PLAIN_TERMS = {
   },
   protocole: {
     label: { fr: 'protocole', en: 'protocol' },
-    fr: "Un instrument qui complète ou précise souvent un traité existant. Sa force obligatoire et sa date d’entrée en vigueur dépendent de ses clauses et des règles applicables ; certaines obligations limitées peuvent précéder l’entrée en vigueur.",
+    fr: "Un instrument qui complète ou précise souvent un traité existant. Sa force obligatoire et sa date d’entrée en vigueur dépendent de ses clauses et des règles applicables ; certaines obligations limitées peuvent précéder l’entrée en vigueur.",
     en: 'An instrument that often supplements or specifies an existing treaty. Its binding force and entry-into-force date depend on its provisions and the applicable rules; limited obligations may arise before entry into force.',
   },
   mpfa: {
@@ -691,7 +691,7 @@ const LECTURE_REGLAGES = [
       { val: 'jour', lib: { fr: 'Jour', en: 'Day' } },
       { val: 'nuit', lib: { fr: 'Nuit', en: 'Night' } },
     ] },
-  { cle: 'align', defaut: 'justifie',
+  { cle: 'align', defaut: 'fil',
     titre: { fr: 'Alignement du texte', en: 'Text alignment' },
     aide: { fr: "Le fer à gauche supprime les blancs irréguliers entre les mots.",
             en: 'Ragged-right removes the uneven gaps between words.' },
@@ -1824,6 +1824,7 @@ const CarteFeuillet = ({ objet: fiche, index, x, pas, carte, centre, actif, lang
       <button
         type="button"
         className="feuillet-carte"
+        tabIndex={actif?0:-1}
         aria-current={actif ? 'true' : undefined}
         onClick={() => onOuvrir(index)}
         onFocus={() => onCentrer(index)}
@@ -3045,14 +3046,14 @@ const t = {
           title: "La mobilité africaine est d’abord",
           highlight: "une mobilité de travail.",
           desc: "La rubrique présente les statistiques de migration de travail en Afrique et les ratifications des instruments de l’OIT par pays.",
-          plain: "La plupart des Africains qui partent le font pour travailler. Cette section montre dans quels métiers, dans quels pays, et avec quels droits."
+          plain: "Les mobilités de travail participent aux économies africaines. Cette section présente la population active migrante et les engagements en matière de droits du travail."
         },
         forced: {
           badge: "Déplacement forcé & protection",
           title: "La mobilité qui ne franchit aucune frontière",
           highlight: "et que les statistiques migratoires excluent.",
-          desc: "Déplacés internes, réfugiés, apatrides, déplacement lié aux catastrophes : les formes contraintes de mobilité sont, en Afrique, massivement internes. Elles relèvent d’instruments africains antérieurs et plus larges que les cadres mondiaux, et c’est là que l’écart entre la norme et son ancrage national est le plus large.",
-          plain: "En Afrique, la plupart des personnes qui fuient la guerre ou une catastrophe restent dans leur propre pays. Elles n’apparaissent donc dans aucune statistique migratoire. Cette section les compte."
+          desc: "Déplacements internes, refuge et apatridie relèvent de définitions et de mesures distinctes. Les cadres africains de protection s’articulent aux instruments internationaux et aux pratiques nationales.",
+          plain: "Les déplacements peuvent se produire à l’intérieur d’un pays ou au-delà d’une frontière. Les premiers échappent aux stocks de migration internationale, mais sont documentés notamment par IDMC et le HCR selon leurs périmètres."
         },
         glossary: {
           badge: "Lexique & Définitions",
@@ -3124,7 +3125,7 @@ const t = {
           { num: "Obj. 23", title: "Coopération internationale", desc: "Renforcer la coopération internationale et les partenariats mondiaux pour une migration sûre." }
         ],
         gcr_objectifs: [
-          { title: "1. Alléger la pression sur les pays d’accueil", desc: "Soutenir structurellement les pays du Sud (Ouganda, Tchad, Soudan) qui accueillent l’immense majorité des réfugiés." },
+          { title: "1. Alléger la pression sur les pays d’accueil", desc: "Soutenir les pays et collectivités accueillant des réfugiés, selon les besoins et capacités documentés." },
           { title: "2. Renforcer l’autonomie des réfugiés", desc: "Favoriser l’accès au marché du travail national et sortir des logiques de camps fermés." },
           { title: "3. Élargir les solutions dans les pays tiers", desc: "Accroître les voies régulières (réinstallation, parrainage, visas d’études et de travail)." },
           { title: "4. Soutenir les conditions de retour", desc: "Créer un cadre favorable aux retours volontaires, sûrs et dignes lorsque la situation le permet." }
@@ -3146,7 +3147,7 @@ const t = {
         research_p3: "Le Hub indique les définitions retenues et les limites des rapprochements entre séries.",
         research_p4: "Les calculs et les choix de classement du Hub relèvent de sa responsabilité éditoriale.",
 
-        data_title: "Qui produit les données ?",
+        data_title: "Qui produit les données ?",
         data_p1: "Les instituts nationaux recensent les résidents. Les administrations enregistrent les titres délivrés. Les enquêtes recueillent les expériences et les intentions des personnes interrogées. Chaque source répond à une question différente.",
         data_list: [
           { name: "Commission de l’Union africaine (CUA)", url: "https://au.int/fr", logo: "au" },
@@ -3337,14 +3338,14 @@ const t = {
           title: "African mobility is first and foremost",
           highlight: "a mobility of labour.",
           desc: "Explore labour migration statistics in Africa and ratifications of ILO instruments by country.",
-          plain: "Most Africans who leave do so in order to work. This section shows in which trades, in which countries, and with which rights."
+          plain: "Labour mobility contributes to African economies. This section presents migrant labour-force data and commitments on labour rights."
         },
         forced: {
           badge: "Forced displacement & protection",
           title: "The mobility that crosses no border",
           highlight: "and that migration statistics leave out.",
-          desc: "Internally displaced people, refugees, stateless persons, disaster displacement: in Africa the constrained forms of mobility are overwhelmingly internal. They fall under African instruments that predate and exceed the global frameworks, and it is there that the gap between norm and national anchoring is widest.",
-          plain: "In Africa, most people fleeing war or disaster stay inside their own country. They therefore appear in no migration statistic. This section counts them."
+          desc: "Internal displacement, refuge and statelessness involve distinct definitions and measurements. African protection frameworks interact with international instruments and national practice.",
+          plain: "Displacement can take place within a country or across a border. The former is excluded from international migrant stocks but is documented by IDMC and UNHCR within their respective scopes."
         },
         glossary: {
           badge: "Lexicon & Definitions",
@@ -3416,7 +3417,7 @@ const t = {
           { num: "Obj. 23", title: "International Cooperation", desc: "Strengthen international cooperation and global partnerships for safe, orderly and regular migration." }
         ],
         gcr_objectifs: [
-          { title: "1. Ease pressures on host countries", desc: "Structurally support Southern nations (Uganda, Chad, Sudan) hosting the vast majority of refugees." },
+          { title: "1. Ease pressures on host countries", desc: "Support refugee-hosting countries and communities in line with documented needs and capacities." },
           { title: "2. Enhance refugee self-reliance", desc: "Foster access to national labor markets and shift away from closed camp dependency." },
           { title: "3. Expand third-country solutions", desc: "Increase regular pathways (resettlement, private sponsorship, study and work visas)." },
           { title: "4. Support conditions for return", desc: "Create favorable conditions for voluntary, safe, and dignified returns when feasible." }
@@ -3651,7 +3652,7 @@ const mapIndicators = [
   {
     key: 'idp_conflict', label: { fr: "Déplacés internes (conflit)", en: "IDPs (conflict)" },
     unit: '', get: c => toNumber(c.idp_conflict),
-    hint:{fr:'Personnes encore déplacées par un conflit fin 2025 (IDMC, GRID 2026).',en:'People still displaced by conflict at the end of 2025 (IDMC, GRID 2026).'},
+    hint:{fr:'Personnes encore déplacées par un conflit fin 2025 (IDMC, GRID 2026). Un blanc de la source reste non renseigné.',en:'People still displaced by conflict at the end of 2025 (IDMC, GRID 2026). A blank in the source is not reported.'},
     plain: { fr: "Le nombre de personnes chassées de chez elles par un conflit, mais restées dans leur propre pays. Elles ne franchissent aucune frontière.", en: "The number of people driven from their homes by conflict but still inside their own country. They cross no border." }
   },
   // Deux mesures que la base portait sans que la carte les interroge : le
@@ -3661,7 +3662,7 @@ const mapIndicators = [
   {
     key: 'idp_disaster', label: { fr: "Déplacés internes (catastrophe)", en: "IDPs (disaster)" },
     unit: '', get: c => toNumber(c.idp_disaster),
-    hint:{fr:'Personnes encore déplacées par une catastrophe fin 2025 (IDMC, GRID 2026).',en:'People still displaced by disasters at the end of 2025 (IDMC, GRID 2026).'},
+    hint:{fr:'Personnes encore déplacées par une catastrophe fin 2025 (IDMC, GRID 2026). Un blanc de la source reste non renseigné.',en:'People still displaced by disasters at the end of 2025 (IDMC, GRID 2026). A blank in the source is not reported.'},
     plain:{fr:"Effectif de fin d’année pour l’ensemble des catastrophes, y compris les séismes. La série ne mesure pas la part attribuable au changement climatique.",en:"Year-end count for all disasters, including earthquakes. The series does not measure the share attributable to climate change."}
   },
   {
@@ -3719,7 +3720,7 @@ const RAYONS_TACTILES = Object.fromEntries(
 // Regarder l’Afrique de l’Ouest en affichant tout le continent oblige à
 // chercher la région dans l’image à chaque fois. Une carte régionale doit
 // cadrer sa région.
-const CADRES_REGIONS = {...AFRICA_CADRES_REGIONS, af_south:[340,600,520,790], af_east:[505,195,532,895]};
+const CADRES_REGIONS = AFRICA_CADRES_REGIONS;
 
 // Les cinq cadres n’ont pas le meme format — la bande mediterraneenne est large
 // et basse (709 x 423), l’Afrique centrale haute et etroite (346 x 756). Leur
@@ -3931,6 +3932,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           return (
             <path
                 key={id} data-current={isLu || isSel}
+              data-country-id={hors||petit?undefined:id}
               d={d}
               fill={hors ? CHORO_NODATA : colorFor(v)}
               stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#F7F6F2'}
@@ -3972,7 +3974,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           const nom = tr(countryById[id]?.name, lang) || id;
           return (
             <circle
-              key={'amorce-' + id}
+              key={'amorce-' + id} data-country-id={id}
               cx={cx} cy={cy} r={isSel || isLu ? 11 : 8.5}
               fill={colorFor(v)}
               stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#FFFFFF'}
@@ -4293,6 +4295,12 @@ const RechercheGlobale = ({ lang, aller }) => {
 
   const vus = filtre ? resultats.filter(r => r.type === filtre) : resultats;
 
+  const chooseResult=r=>{setOuvert(false);setQ('');setFiltre(null);setLimit(20);aller(r);};
+  const focusResult=(index)=>{
+    const buttons=[...(ref.current?.querySelectorAll('.recherche-liste li>button')||[])];
+    buttons[Math.max(0,Math.min(buttons.length-1,index))]?.focus({preventScroll:false});
+  };
+
   useEffect(() => {
     const dehors = (e) => { if (!ref.current?.contains(e.target)) setOuvert(false); };
     const clavier = (e) => {
@@ -4325,6 +4333,7 @@ const RechercheGlobale = ({ lang, aller }) => {
             type="search"
             value={q}
             onChange={(e) => { setQ(e.target.value); setFiltre(null); setLimit(20); }}
+            onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'&&vus.length){e.preventDefault();focusResult(0);}else if(e.key==='Enter'&&vus.length===1){e.preventDefault();chooseResult(vus[0]);}}}
             aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform')}
             placeholder={L('Un pays, une affirmation, un mot, une source…', 'A country, a claim, a word, a source…')}
             className="recherche-champ"
@@ -4350,10 +4359,16 @@ const RechercheGlobale = ({ lang, aller }) => {
                 <Prose className="recherche-vide" lang={lang}>{L('Rien ne correspond. Essayez un mot plus court, ou le nom d’un pays.',
                      'Nothing matches. Try a shorter word, or a country name.')}</Prose>
               ) : (
-                <ul className="recherche-liste">
+                <ul className="recherche-liste" onKeyDown={e=>{
+                  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+                  const buttons=[...e.currentTarget.querySelectorAll('button')], i=buttons.indexOf(document.activeElement);
+                  if(i<0)return;e.preventDefault();
+                  if(e.key==='ArrowUp'&&i===0)champRef.current?.focus();
+                  else focusResult(i+(e.key==='ArrowDown'?1:-1));
+                }}>
                   {vus.slice(0,limit).map((r, i) => (
                     <li key={i}>
-                      <button type="button" onClick={() => { setOuvert(false); setQ(''); setFiltre(null); setLimit(20); aller(r); }}>
+                      <button type="button" onClick={()=>chooseResult(r)}>
                         <span className="recherche-type">{tr(TYPES[r.type], lang)}</span>
                         <span className="recherche-titre">{r.titre}</span>
                         <span className="recherche-ctx">{r.contexte}</span>
@@ -4395,7 +4410,7 @@ const COUCHES_ATLAS = [
   { cle: 'ouvre', ind: () => mapIndicators.find(i => i.key === 'avoi'), mene: 'governance', sousOnglet: 'recs',
     question: { fr: 'Où les formalités de visa sont-elles les plus souples ?', en: 'Where are visa requirements least restrictive?' } },
   { cle: 'deplace', ind: () => mapIndicators.find(i => i.key === 'idp_conflict'), mene: 'mobilites', volet: 'contraintes',
-    question: { fr: 'Où les conflits déplacent-ils des personnes à l’intérieur de leur pays ?', en: 'Who flees without crossing a border?' } },
+    question: { fr: 'Où les conflits déplacent-ils des personnes à l’intérieur de leur pays ?', en: 'Who flees without crossing a border?' } },
   // La mobilite climatique, deja mesuree : elle manquait a la carte alors que
   // la base la porte pays par pays.
   { cle: 'climat', ind: () => mapIndicators.find(i => i.key === 'idp_disaster'), mene: 'mobilites', volet: 'climat',
@@ -4405,16 +4420,16 @@ const COUCHES_ATLAS = [
   { cle: 'refugies', ind: () => mapIndicators.find(i => i.key === 'refugees_hosted'), mene: 'mobilites', volet: 'contraintes',
     question: { fr: 'Qui héberge les réfugiés ?', en: 'Who hosts the refugees?' } },
   { cle: 'argent', ind: () => mapIndicators.find(i => i.key === 'remittances'), mene: 'mobilites', volet: 'travail',
-    question: { fr: "Quelle part du PIB représentent les transferts reçus ?", en: 'How large are remittances relative to GDP?' } },
+    question: { fr: "Quelle part du PIB représentent les transferts reçus ?", en: 'How large are remittances relative to GDP?' } },
   { cle: 'femmes', ind: () => mapIndicators.find(i => i.key === 'female'), mene: 'mobilites', volet: 'travail',
     question:{fr:'Quelle est la part des femmes parmi les migrants ?',en:'What share of migrants are women?'} },
   { cle: 'ratifie', ind: () => CARTE_ANCRAGE, mene: 'governance', sousOnglet: 'au',
-    question:{fr:'Pour combien de textes chaque pays a-t-il déposé un instrument ?',en:'How many deposits are recorded for each country?'},
+    question:{fr:'Pour combien de textes chaque pays a-t-il déposé un instrument ?',en:'How many deposits are recorded for each country?'},
     plain: { fr: "Nombre de dépôts enregistrés pour chaque pays parmi les six textes retenus.",
              en: 'Number of deposits recorded for each country across the six selected instruments.' },
     hint: { fr: "Décompte établi sur les listes officielles de statut de l’Union africaine.", en: 'Counted from the African Union’s official status lists.' } },
   { cle: 'compte', ind: () => CARTE_RECENSEMENT, mene: 'sources',
-    question: { fr: 'Où en sont les recensements ?', en: 'Who counts its people?' },
+    question: { fr: 'Où en sont les recensements ?', en: 'Who counts its people?' },
     plain: { fr: "Où en est chaque pays de son recensement. Une date annoncée puis reportée ne compte pas comme un recensement réalisé.",
              en: 'Where each country stands on its census. A date announced then postponed does not count as a census held.' },
     hint: { fr: 'Compilation de l’auteur d’après UNSD et UN DESA, statuts vérifiés en 2026 sur les instituts nationaux.', en: 'Compiled by the author from UNSD and UN DESA, statuses verified in 2026 against national institutes.' } },
@@ -4571,8 +4586,14 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
   // Le clavier doit pouvoir entrer dans le panneau et en sortir. On y place le
   // focus a l’ouverture, et Echap le referme comme n’importe quel tiroir.
   useEffect(() => {
-    if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
-    const surTouche = (e) => { if (e.key === 'Escape' && !document.querySelector('[role="dialog"],dialog[open]')) onFermer(); };
+    const panel=ref.current;
+    if(panel&&!panel.contains(document.activeElement)){
+      panel.focus({preventScroll:true});
+      const bounds=panel.getBoundingClientRect();
+      const header=document.querySelector('.nav-chrome')?.getBoundingClientRect().bottom||0;
+      if(bounds.top<header+8||bounds.top>window.innerHeight-72)panel.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});
+    }
+    const surTouche = (e) => { if (e.key === 'Escape' && ref.current?.contains(document.activeElement) && !document.querySelector('[role="dialog"],dialog[open]')) {e.preventDefault();onFermer();} };
     window.addEventListener('keydown', surTouche);
     return () => window.removeEventListener('keydown', surTouche);
   }, [onFermer]);
@@ -4873,11 +4894,11 @@ function AtlasRoutes({lang,go}){
       <aside>
         <h2>{filter==='deplacement'?L('Destinations de refuge depuis le Soudan','Refuge destinations from Sudan'):L('Des routes suivies et des dispositifs d’observation','Monitored routes and observation systems')}</h2>
         {filter==='deplacement'?<>
-          <p>{L('Exemples de pays de destination documentés en 2023–2024. Les arcs sont schématiques et de largeur égale : ils ne décrivent ni les itinéraires ni les effectifs de personnes accueillies.','Examples of destination countries documented in 2023–2024. Curves are schematic and equal-width: they represent neither itineraries nor counts of people hosted.')}</p>
+          <p>{L('Exemples de pays de destination documentés en 2023–2024. Les arcs sont schématiques et de largeur égale : ils ne décrivent ni les itinéraires ni les effectifs de personnes accueillies.','Examples of destination countries documented in 2023–2024. Curves are schematic and equal-width: they represent neither itineraries nor counts of people hosted.')}</p>
           <ul>{CORRIDORS.filter(c=>c.deplacement&&c.note).map(c=><li key={c.de+c.vers}>{tr(c.note,lang)}</li>)}</ul>
           <Sources lang={lang} items={[{label:'UNHCR · Sudan situation',url:'https://data.unhcr.org/en/situations/sudansituation'},{label:'UNHCR · P21 Chad · 2025',url:'https://data.unhcr.org/en/documents/details/121191'}]}/>
         </>:<>
-          <p>{L('Les tracés indiquent schématiquement des espaces de circulation étudiés par l’OIM. Les réseaux évoluent ; une ligne ne démontre ni un trajet individuel ni un volume de passage. La carte n’est pas un inventaire des itinéraires.','Lines schematically indicate spaces of mobility studied by IOM. Networks evolve; a line establishes neither an individual trip nor a volume of crossings. This map is not a route inventory.')}</p>
+          <p>{L('Les tracés indiquent schématiquement des espaces de circulation étudiés par l’OIM. Les réseaux évoluent ; une ligne ne démontre ni un trajet individuel ni un volume de passage. La carte n’est pas un inventaire des itinéraires.','Lines schematically indicate spaces of mobility studied by IOM. Networks evolve; a line establishes neither an individual trip nor a volume of crossings. This map is not a route inventory.')}</p>
           <ul>{[L('Afrique de l’Ouest et Atlantique','West Africa and Atlantic'),L('Corne de l’Afrique','Horn of Africa'),L('Afrique orientale et australe','Eastern and Southern Africa')].map(v=><li key={v}>{v}</li>)}</ul>
           <p>{L('Les routes méditerranéennes centrale et occidentale, ainsi que les mobilités intra-régionales, sont analysées dans le portail DTM. Elles restent des objets distincts des stocks bilatéraux.','The Central and Western Mediterranean routes, along with intraregional mobility, are analysed in the DTM portal. They remain distinct from bilateral stocks.')}</p>
           {!prefersReducedMotion()&&<button type="button" className="couche-btn" onClick={()=>play(!running)}>{running?L('Suspendre l’animation','Pause animation'):L('Animer le schéma','Animate schematic')}</button>}
@@ -4897,13 +4918,23 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   // pouvoir l'avoir déjà choisie quand l'Atlas s'ouvre.
   const [coucheCle, setCoucheCle] = [coucheAtlas, setCoucheAtlas];
   const [paysOuvert, setPaysOuvert] = useState(null);
+  const panelOrigin=useRef(null);
   useEffect(()=>{
     if(paysOuvert && !scope.some(c=>c.id===paysOuvert))setPaysOuvert(null);
   },[scope,paysOuvert]);
   const browseCountry = id => {
+    if(!document.activeElement?.closest('.panneau-pays'))panelOrigin.current=document.activeElement;
     setPaysOuvert(id);
     if (activeSubRegion!=='all' && countryRegionMap[id]!==activeSubRegion) setActiveSubRegion('all');
   };
+  const closePanel=useCallback(()=>{
+    const id=paysOuvert, origin=panelOrigin.current;
+    setPaysOuvert(null);
+    requestAnimationFrame(()=>{
+      if(origin?.isConnected&&origin!==document.body&&typeof origin.focus==='function')origin.focus({preventScroll:true});
+      else document.querySelector('[data-country-id="'+id+'"]')?.focus({preventScroll:true});
+    });
+  },[paysOuvert]);
   const couche = atlasLayers.find(c => c.cle === coucheCle) || atlasLayers[0];
   const routes = couche.cle==='corridors';
   const community = couche.rec && regionalCommunities(lang).find(c=>c.id===couche.rec);
@@ -4999,7 +5030,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             lang={lang}
             region={cadre}
             selectedId={paysOuvert}
-            onSelect={(id)=>id===paysOuvert ? setPaysOuvert(null) : browseCountry(id)}
+            onSelect={(id)=>id===paysOuvert ? closePanel() : browseCountry(id)}
 
           />
         </div>
@@ -5009,7 +5040,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             lang={lang}
             text={text}
             indicateur={indicateur}
-            onBrowse={browseCountry} onFermer={() => setPaysOuvert(null)}
+            onBrowse={browseCountry} onFermer={closePanel}
             onFiche={ouvrirPays}
           />
         )}
@@ -5533,7 +5564,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false })
           </span>
         </div>
         <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900">{tr(fiche.narrative,lang)}</blockquote>
-        <p className="text-xs text-slate-500 mt-2">{L('Verdict éditorial. Robustesse de la preuve : non évaluée séparément.','Editorial verdict. Evidence strength: not assessed separately.')}</p>
+        <p className="text-xs text-slate-500 mt-2">{L('Verdict éditorial. Robustesse de la preuve : non évaluée séparément.','Editorial verdict. Evidence strength: not assessed separately.')}</p>
       </header>
 
       <div className="px-6 md:px-8 py-5" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
@@ -5544,7 +5575,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false })
       </div>
 
       <div className="claim-evidence-body">
-        <Sources lang={lang} items={fiche.id==='001'?[{label:'UN DESA · International Migrant Stock 2024 · origin–destination matrix',url:SOURCE_MONDE.url}]:tr(fiche.sources,lang)}/>
+        <Sources lang={lang} items={[...(fiche.source_links||[]),...tr(fiche.sources,lang)]}/>
         <section className="claim-limits">
           <p className="surtitre flex items-center gap-1.5"><ShieldAlert size={15} aria-hidden="true"/>{L('Limites méthodologiques','Methodological limits')}</p>
           <Prose lang={lang}>{tr(fiche.limits,lang)}</Prose>
@@ -5898,14 +5929,14 @@ const GovernanceCross = ({ lang }) => {
             {L('Pays comparables','Comparable countries')} · {d.pts.length} / 54
           </span>
           <h4 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L('Gouvernance, dépôts de traités et visas évoluent-ils dans le même ordre ?', 'Do governance, treaty deposits and visa openness rank countries in the same order?')}
+            {L('Gouvernance, dépôts de traités et visas évoluent-ils dans le même ordre ?', 'Do governance, treaty deposits and visa openness rank countries in the same order?')}
           </h4>
         </div>
   
         <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
           <Prose className="text-start" lang={lang}>{L(
-            "Le classement IIAG de 2023 est inversé pour orienter les trois échelles dans le même sens. On le rapproche des règles de visa de 2026 et des dépôts consignés pour six instruments aux dates de leurs listes respectives. Ces observations ne décrivent pas une évolution commune.",
-            "The 2023 IIAG ranking is reversed to align the three scales. It is compared with 2026 visa rules and deposits for six instruments at the dates of their respective lists. These observations do not trace a shared trend."
+            "Le rang IIAG de 2025 (édition 2026) est inversé pour orienter les trois échelles dans le même sens ; il reste ordinal et ne mesure pas un écart de gouvernance. On le rapproche des règles de visa de 2026 et des dépôts consignés pour six instruments aux dates de leurs listes respectives. Ces observations ne décrivent pas une évolution commune.",
+            "The 2025 IIAG rank (2026 edition) is reversed to align the three scales; it remains ordinal and does not measure governance gaps. It is compared with 2026 visa rules and deposits for six instruments at the dates of their respective lists. These observations do not trace a shared trend."
 
             )}</Prose>
   
@@ -5995,8 +6026,8 @@ const GovernanceCross = ({ lang }) => {
               <div className="overflow-x-auto border border-slate-200 mt-2">
                 <table className="w-full text-[12px]">
                   <caption className="table-titre">
-                    {L("Les 54 pays selon le rang IIAG 2023, l’AVOI 2026 et le nombre de dépôts enregistrés.",
-                       "The 54 countries by 2023 IIAG rank, 2026 AVOI and recorded treaty deposits.")}
+                    {L("Les 54 pays selon le rang IIAG 2025 (édition 2026), l’AVOI 2026 et le nombre de dépôts enregistrés.",
+                       "The 54 countries by 2025 IIAG rank (2026 edition), 2026 AVOI and recorded treaty deposits.")}
                   </caption>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -6123,7 +6154,7 @@ const AnchoringMatrix = ({ lang }) => {
             {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
           </span>
           <h3 data-chapter="" className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L("Quels traités les États ont-ils rejoints ?",
+            {L("Quels traités les États ont-ils rejoints ?",
                'Which treaties have states joined?')}
           </h3>
         </div>
@@ -6380,7 +6411,7 @@ const ReservePerimetre = ({ lang }) => {
   const L = faireL(lang);
   return (
     <p className="compare-reserve">
-      {L("Découpage régional des Nations unies, et non celui de l’Union africaine : l’Afrique subsaharienne y compte 51 pays, tandis que l’Afrique du Nord est rangée avec l’Asie de l’Ouest dans un ensemble de 25 pays qui va du Maroc à l’Iran. Ces parts ne décrivent donc pas les 54 pays africains étudiés et ne s’additionnent pas à celles de la base pays.",
+      {L("Découpage régional des Nations unies, et non celui de l’Union africaine : l’Afrique subsaharienne y compte 51 pays, tandis que l’Afrique du Nord est rangée avec l’Asie de l’Ouest dans un ensemble de 25 pays qui va du Maroc à l’Iran. Ces parts ne décrivent donc pas les 54 pays africains étudiés et ne s’additionnent pas à celles de la base pays.",
         "United Nations regional grouping, not the African Union’s: Sub-Saharan Africa here counts 51 countries, while Northern Africa is grouped with Western Asia in a 25-country set running from Morocco to Iran. These shares therefore do not describe the 54 African countries covered, and cannot be added to those of the country base.")}
     </p>
   );
@@ -6467,6 +6498,7 @@ const TabForced = ({ text, lang, children }) => {
     return {
       conflict, disaster, refugees, stateless, asylum,
       totalConflict: t(conflict), totalDisaster: t(disaster), totalRefugees: t(refugees),
+      coverageConflict:all.filter(c=>Number.isFinite(c.idp_conflict)).length,coverageDisaster:all.filter(c=>Number.isFinite(c.idp_disaster)).length,
       totalStateless: t(stateless), totalAsylum: t(asylum),
       refOnly,
       kampalaRatified: withT.filter(c => c.au_treaties.kampala).length,
@@ -6526,10 +6558,10 @@ const TabForced = ({ text, lang, children }) => {
         <BandeChiffres lang={lang} className="stagger" chiffres={[
           { valeur: fmt(data.totalConflict),
             quoi: { fr: 'personnes déplacées par un conflit à l’intérieur de leur pays', en: 'people displaced by conflict inside their own country' },
-            source: L(`IDMC, GRID 2026 · fin 2025 — dans ${data.conflict.length} pays`, `IDMC, GRID 2026 · end of 2025 — across ${data.conflict.length} countries`) },
+            source: L(`IDMC, GRID 2026 · fin 2025 — ${data.coverageConflict}/54 pays renseignés`, `IDMC, GRID 2026 · end of 2025 — ${data.coverageConflict}/54 countries reported`) },
           { valeur: fmt(data.totalDisaster),
             quoi: { fr: 'personnes déplacées par une catastrophe, sans quitter leur pays', en: 'people displaced by disaster, without leaving their country' },
-            source: L(`IDMC, GRID 2026 · fin 2025 — dans ${data.disaster.length} pays`, `IDMC, GRID 2026 · end of 2025 — across ${data.disaster.length} countries`) },
+            source: L(`IDMC, GRID 2026 · fin 2025 — ${data.coverageDisaster}/54 pays renseignés`, `IDMC, GRID 2026 · end of 2025 — ${data.coverageDisaster}/54 countries reported`) },
           { valeur: `${data.kampalaRatified}/${data.total}`,
             quoi: {fr:'dépôts enregistrés pour la Convention de Kampala',en:'recorded deposits for the Kampala Convention'},
             source: 'UA · '+treatyLists.kampala.asOf },
@@ -6565,11 +6597,11 @@ const TabForced = ({ text, lang, children }) => {
       {/* Classements */}
       <Reveal delay={30} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-                 {tr({"fr": "Où se concentrent les besoins de protection ?", "en": "Where are protection needs concentrated?"},lang)}
+                 {tr({"fr": "Où se concentrent les besoins de protection ?", "en": "Where are protection needs concentrated?"},lang)}
         </h2>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
-            "Calculé sur la base pays de la plateforme. Le déplacement interne lié aux conflits est extrêmement concentré : une poignée d’États porte l’essentiel du total continental.",
-            'Computed from the platform country base. Conflict-related internal displacement is extremely concentrated: a handful of states carries most of the continental total.'
+            "Calculé sur les pays renseignés par les sources de la plateforme. Les stocks disponibles de déplacement lié aux conflits sont très concentrés ; l’absence de valeur source ne représente pas zéro.",
+            'Computed across countries reported in the platform’s sources. Available conflict-displacement stocks are concentrated; an unreported source value does not mean zero.'
           )}</Prose>
 
         <nav className="chart-select" aria-label={L('Population à comparer','Population to compare')}>
@@ -6655,7 +6687,7 @@ const TabForced = ({ text, lang, children }) => {
       {/* Solutions durables */}
       <Reveal delay={50} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-                 {tr({"fr": "Quelles solutions durables pour les personnes déplacées ?", "en": "What durable solutions are available to displaced people?"},lang)}
+                 {tr({"fr": "Quelles solutions durables pour les personnes déplacées ?", "en": "What durable solutions are available to displaced people?"},lang)}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
           {[
@@ -6670,7 +6702,7 @@ const TabForced = ({ text, lang, children }) => {
           ))}
         </div>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mt-6" lang={lang}>{L(
-            "Tant qu’aucune des trois n’aboutit, la situation devient un déplacement prolongé : non plus une urgence, mais un régime d’attente institutionnalisé. La nuance décide du type de financement mobilisable : humanitaire et court d’un côté, développement et long de l’autre. Nommer une situation « prolongée » suppose toutefois de reconnaître une présence durable, ce que les États d’accueil hésitent souvent à faire. Voir le Glossaire.",
+            "Tant qu’aucune des trois n’aboutit, la situation devient un déplacement prolongé : non plus une urgence, mais un régime d’attente institutionnalisé. La nuance décide du type de financement mobilisable : humanitaire et court d’un côté, développement et long de l’autre. Nommer une situation « prolongée » suppose toutefois de reconnaître une présence durable, ce que les États d’accueil hésitent souvent à faire. Voir le Glossaire.",
             'As long as none of the three is achieved, the situation becomes protracted displacement: no longer an emergency but an institutionalised regime of waiting. The nuance decides what funding can be mobilised: humanitarian and short on one side, development and long on the other. Naming a situation "protracted" does, however, require acknowledging a lasting presence, which host states are often reluctant to do. See the Glossary.'
           )}</Prose>
       </Reveal>
@@ -6794,8 +6826,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "Le facteur environnemental est déterminant sans jamais agir seul : il opère à travers des conditions économiques, sociales et politiques qui décident, à exposition égale, de qui part et de qui reste. Un même épisode de sécheresse ne produit donc pas la même mobilité selon le lieu où il survient, ce qui interdit d’en faire une cause au sens strict et justifie le terme d’« induite ».",
                       en: 'The environmental factor is decisive without ever acting alone: it works through economic, social and political conditions which decide, at equal exposure, who leaves and who stays. The same drought episode therefore does not produce the same mobility depending on where it strikes, which rules out treating it as a cause in the strict sense and warrants the term "induced".' } },
             { mot: { fr: 'Populations immobilisées', en: 'Trapped populations' },
-              sens: { fr: "Des populations exposées à un risque qu’elles ne peuvent fuir, faute des ressources qu’exige un départ. Ce sont les plus pauvres qui restent là où le risque est le plus fort, et parce qu’aucun mouvement n’est enregistré, aucune statistique de mobilité ne les fait apparaître.",
-                      en: 'Populations exposed to a risk they cannot flee, lacking the resources departure demands. It is the poorest who stay where risk is greatest, and because no movement is recorded, no mobility statistic makes them visible.' } },
+              sens: { fr: "Le manque de ressources peut empêcher certaines personnes de quitter des zones à risque. L’absence de déplacement enregistré ne renseigne pas sur la possibilité réelle de partir.",
+                      en: 'A lack of resources may prevent some people from leaving at-risk areas. The absence of recorded displacement does not establish whether departure was genuinely possible.' } },
           ]}
           pied={{fr:'Sources · GIEC (2022), groupe II, chap. 9 · Black et al. (2011) · Foresight (2011)',en:'Sources · IPCC (2022), WGII, ch. 9 · Black et al. (2011) · Foresight (2011)'}}
 
@@ -6811,8 +6843,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
           }}
           notions={[
             { mot: { fr: 'Travailleur migrant', en: 'Migrant worker' },
-              sens: { fr: "Une personne qui migre en vue d’occuper un emploi dans un pays dont elle n’est pas ressortissante. C’est la définition des conventions n° 97 (1949) et n° 143 (1975) de l’OIT ; elle ne dit rien de la régularité du séjour, et n’exclut donc pas l’emploi informel.",
-                      en: 'A person who migrates with a view to being employed in a country of which they are not a national. This is the definition of ILO Conventions No. 97 (1949) and No. 143 (1975); it says nothing about the regularity of stay, and therefore does not exclude informal employment.' } },
+              sens: { fr: "Pour l’OIT, la définition varie selon l’instrument : les conventions n° 97 et n° 143 visent notamment les personnes se déplaçant entre pays pour occuper un emploi salarié. La première partie de la n° 143 prévoit aussi des protections en situation irrégulière, tandis que sa deuxième partie traite notamment des travailleurs légalement présents.",
+                      en: 'For the ILO, the definition depends on the instrument: Conventions No. 97 and No. 143 concern, in particular, people moving across countries for paid employment other than self-employment. Part I of No. 143 also addresses protections for workers in an irregular situation, while Part II concerns workers lawfully present.' } },
             { mot: { fr: 'Emploi informel', en: 'Informal employment' },
               sens: { fr: "Un emploi sans contrat écrit, sans couverture sociale, ou dans une unité non enregistrée. C’est là que se trouve l’essentiel de l’emploi africain — et c’est ce que les enquêtes atteignent le plus mal, migrants compris.",
                       en: 'Work without a written contract, without social coverage, or in an unregistered unit. This is where most African employment sits — and what surveys reach least well, migrants included.' } },
@@ -7009,7 +7041,7 @@ const TabLabour = ({ text, lang, children }) => {
           <div className="bg-white border border-slate-200 overflow-x-auto">
             <table className="w-full text-[13px]">
               <caption className="table-titre">
-                {L("Rapport continental sur les statistiques de migration de travail : 3e édition (données 2019) et 4e édition (données 2022).",
+                {L("Rapport continental sur les statistiques de migration de travail : 3e édition (données 2019) et 4e édition (données 2022).",
                    "Continental report on labour migration statistics: 3rd edition (2019 data) and 4th edition (2022 data).")}
               </caption>
               <thead>
@@ -7095,7 +7127,7 @@ const TabLabour = ({ text, lang, children }) => {
                 {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
               </span>
               <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-                {L("Quels instruments de l’OIT les pays ont-ils ratifiés ?",
+                {L("Quels instruments de l’OIT les pays ont-ils ratifiés ?",
                    'Which ILO instruments have countries ratified?')}
               </h3>
             </div>
@@ -7203,25 +7235,28 @@ const TabClimat = ({ text, lang, children }) => {
   const [filtre, setFiltre] = useState('tous');
 
   const pays = useMemo(() => Object.values(countryData).flat()
-    .filter(c => c.idp_disaster != null)
     .map(c => ({
       id:c.id,iso2:c.iso2,
       nom: tr(c.name, lang) || c.name?.fr || c.name,
       cata: c.idp_disaster,
       conflit: c.idp_conflict,
-      domine:Number.isFinite(c.idp_conflict)?c.idp_disaster>c.idp_conflict:null,
+      domine:Number.isFinite(c.idp_conflict)&&Number.isFinite(c.idp_disaster)?c.idp_disaster>c.idp_conflict:null,
     })), [lang]);
 
-  const totalCata = useMemo(() => pays.reduce((s, c) => s + c.cata, 0), [pays]);
-  const totalConflit = useMemo(() => pays.reduce((s, c) => s + c.conflit, 0), [pays]);
-  const nbDomine = useMemo(() => pays.filter(c => c.domine).length, [pays]);
+  const totalCata = useMemo(() => pays.filter(c=>Number.isFinite(c.cata)).reduce((s,c)=>s+c.cata,0),[pays]);
+  const totalConflit = useMemo(() => pays.filter(c=>Number.isFinite(c.conflit)).reduce((s,c)=>s+c.conflit,0),[pays]);
+  const coverageCata=pays.filter(c=>Number.isFinite(c.cata)).length;
+  const coverageConflit=pays.filter(c=>Number.isFinite(c.conflit)).length;
+  const nbComparables=pays.filter(c=>c.domine!==null).length;
+  const nbDomine=pays.filter(c=>c.domine===true).length;
 
   // Le filtre agit sur le classement sans rechargement : on coche, le compte
   // et la liste se refont. C’est le seul mouvement de la page, et il sert.
   const filtres = [
     { cle: 'tous',    lbl: L('Tous les États', 'All states'),                    test: () => true },
     { cle: 'domine',  lbl: L('La catastrophe devance le conflit', 'Disaster ahead of conflict'), test: (c) => c.domine },
-    { cle:'sansConflit',lbl:L('Effectif nul enregistré pour les conflits','Zero recorded for conflict'),test:c=>c.conflit===0 },
+    { cle:'nonRenseigne',lbl:L('Conflit non renseigné','Conflict not reported'),test:c=>c.conflit==null },
+    ...(pays.some(c=>c.conflit===0)?[{cle:'sansConflit',lbl:L('Effectif nul enregistré pour les conflits','Zero recorded for conflict'),test:c=>c.conflit===0}]:[]),
   ];
   const actif = filtres.find(f => f.cle === filtre) || filtres[0];
   const classement = useMemo(
@@ -7262,11 +7297,11 @@ const TabClimat = ({ text, lang, children }) => {
       <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
         {[
           { v: formatNumber(totalCata, lang), l: L('Déplacés par une catastrophe', 'Displaced by disaster'),
-            s:L('fin 2025 · IDMC, GRID 2026','end of 2025 · IDMC, GRID 2026') },
+            s:L('fin 2025 · IDMC · '+coverageCata+'/'+pays.length+' pays renseignés','end of 2025 · IDMC · '+coverageCata+'/'+pays.length+' countries reported') },
           { v: formatNumber(totalConflit, lang), l: L('Déplacés par un conflit', 'Displaced by conflict'),
-            s:L('fin 2025 · IDMC, GRID 2026','end of 2025 · IDMC, GRID 2026') },
-          { v: nbDomine + '/54', l: L('États où la catastrophe devance', 'States where disaster leads'),
-            s:L('plus de personnes déplacées par les catastrophes que par les conflits','more people displaced by disasters than by conflict') },
+            s:L('fin 2025 · IDMC · '+coverageConflit+'/'+pays.length+' pays renseignés','end of 2025 · IDMC · '+coverageConflit+'/'+pays.length+' countries reported') },
+          { v: nbDomine + '/' + nbComparables, l: L('États où la catastrophe devance', 'States where disaster leads'),
+            s:L('parmi les pays renseignés pour les deux causes','among countries with both causes reported') },
         ].map((k, i) => (
           <div key={i} className="bg-white border border-slate-200 p-5 lift">
             <span className="num block font-serif font-bold text-slate-900 text-2xl">{k.v}</span>
@@ -7282,8 +7317,8 @@ const TabClimat = ({ text, lang, children }) => {
           {L('Où la catastrophe déplace', 'Where disaster displaces')}
         </h2>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mb-5" lang={lang}>{L(
-          "Le tableau recense les personnes encore déplacées dans leur pays fin 2025. Il inclut les séismes et d’autres aléas sans lien direct avec le climat. Ces chiffres ne permettent donc pas d’attribuer chaque déplacement au changement climatique.",
-          "The table counts people still displaced within their country at the end of 2025. Disasters include earthquakes and other non-climatic hazards. The figures cannot attribute individual movements to climate change."
+          "Le tableau recense les personnes encore déplacées dans leur pays fin 2025. Il inclut les séismes et d’autres aléas sans lien direct avec le climat. Ces chiffres ne permettent donc pas d’attribuer chaque déplacement au changement climatique. Un blanc dans le fichier source reste une donnée non renseignée, distincte d’un zéro.",
+          "The table counts people still displaced within their country at the end of 2025. Disasters include earthquakes and other non-climatic hazards. The figures cannot attribute individual movements to climate change. A blank in the source file remains missing, distinct from zero."
 
         )}</Prose>
 
@@ -7300,6 +7335,7 @@ const TabClimat = ({ text, lang, children }) => {
           </span>
         </nav>
 
+        {classement.length===0&&<p role="status">{L('Aucun effectif positif dans cette sélection.','No positive count in this selection.')}</p>}
         <ol className="space-y-1.5">
           {classement.map((c, i) => (
             <li key={c.id} className="flex items-center gap-3">
@@ -7477,11 +7513,11 @@ const TabCorridors = ({ text, lang, children }) => {
       <EditorialDepth title={L('Mettre les stocks africains en perspective mondiale','African stocks in global perspective')}>
       <Reveal delay={40} className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L("Rester dans sa région : l’Afrique parmi les autres",
+          {L("Rester dans sa région : l’Afrique parmi les autres",
              "Staying within one’s region: Africa among the others")}
         </h2>
         <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L(
-          "Une part intrarégionale ne signifie rien prise isolément : elle ne devient interprétable qu’une fois rapportée à ce que font les autres régions du monde. UN DESA calcule, pour chacune, la part des personnes nées dans la région qui résident dans un autre pays de cette même région ; la moyenne mondiale s’établit à 45 %, et c’est cette valeur qui sert ici de point de comparaison.",
+          "Une part intrarégionale ne signifie rien prise isolément : elle ne devient interprétable qu’une fois rapportée à ce que font les autres régions du monde. UN DESA calcule, pour chacune, la part des personnes nées dans la région qui résident dans un autre pays de cette même région ; la moyenne mondiale s’établit à 45 %, et c’est cette valeur qui sert ici de point de comparaison.",
           "An intra-regional share means nothing taken on its own: it becomes interpretable only once set against what other world regions do. UN DESA computes, for each of them, the share of people born in the region who reside in another country of that same region; the world average stands at 45 per cent, and that is the value used here as the point of comparison."
         )}</Prose>
 
@@ -7910,7 +7946,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   url: "https://migrationnetwork.un.org/international-migration-review-forum-2026" },
               ]}
             >
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte a été adopté à la conférence intergouvernementale de Marrakech le 10 décembre 2018. L’Assemblée générale des Nations unies l’a entériné le 19 décembre 2018 (résolution 73/195), par 152 voix pour, 5 contre et 12 abstentions. C’est un cadre de coopération juridiquement non contraignant : il ne crée pas, à lui seul, de nouvelles obligations juridiquement contraignantes ; les engagements internationaux existants des États demeurent applicables. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact was adopted at the intergovernmental conference in Marrakech on 10 December 2018. The UN General Assembly endorsed it on 19 December 2018 by resolution 73/195, on a recorded vote of 152 in favour, 5 against and 12 abstentions. It is a non-legally binding cooperative framework: it does not itself create new legally binding obligations; states’ existing international obligations continue to apply. The text states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte a été adopté à la conférence intergouvernementale de Marrakech le 10 décembre 2018. L’Assemblée générale des Nations unies l’a entériné le 19 décembre 2018 (résolution 73/195), par 152 voix pour, 5 contre et 12 abstentions. C’est un cadre de coopération juridiquement non contraignant : il ne crée pas, à lui seul, de nouvelles obligations juridiquement contraignantes ; les engagements internationaux existants des États demeurent applicables. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact was adopted at the intergovernmental conference in Marrakech on 10 December 2018. The UN General Assembly endorsed it on 19 December 2018 by resolution 73/195, on a recorded vote of 152 in favour, 5 against and 12 abstentions. It is a non-legally binding cooperative framework: it does not itself create new legally binding obligations; states’ existing international obligations continue to apply. The text states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
 
               <div className="aparte">
                 <p className="surtitre">
@@ -8029,7 +8065,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 </ol>
               </div>
 
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Ces six domaines épousent délibérément l’architecture thématique du Pacte mondial : plutôt que de bâtir un cadre concurrent, l’Afrique occupe celui qui se négocie et y inscrit ses propres priorités. Ce qui a suivi relève de la mécanique bureaucratique plus que de la déclaration, et c’est là qu’il faut le chercher : une revue régionale africaine de la mise en œuvre du Pacte est conduite en 2021, un plan d’action continental est validé au niveau des hauts fonctionnaires en août 2024, puis adopté par le CTS-MRIDP à sa cinquième session en novembre 2025.", en: "These six domains deliberately mirror the thematic architecture of the Global Compact: rather than build a competing framework, Africa occupies the one under negotiation and writes its own priorities into it. What followed belongs to bureaucratic machinery more than to declarations, and that is where it must be looked for: an African regional review of implementation was held in 2021, a continental action plan was validated at senior-official level in August 2024, then adopted by the STC-MRIDP at its fifth session in November 2025." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Ces six domaines épousent délibérément l’architecture thématique du Pacte mondial : plutôt que de bâtir un cadre concurrent, l’Afrique occupe celui qui se négocie et y inscrit ses propres priorités. Ce qui a suivi relève de la mécanique bureaucratique plus que de la déclaration, et c’est là qu’il faut le chercher : une revue régionale africaine de la mise en œuvre du Pacte est conduite en 2021, un plan d’action continental est validé au niveau des hauts fonctionnaires en août 2024, puis adopté par le CTS-MRIDP à sa cinquième session en novembre 2025.", en: "These six domains deliberately mirror the thematic architecture of the Global Compact: rather than build a competing framework, Africa occupies the one under negotiation and writes its own priorities into it. What followed belongs to bureaucratic machinery more than to declarations, and that is where it must be looked for: an African regional review of implementation was held in 2021, a continental action plan was validated at senior-official level in August 2024, then adopted by the STC-MRIDP at its fifth session in November 2025." }, lang)}</Prose>
             </AfricanCounterpoint>
           </div>
         )}
@@ -8068,11 +8104,12 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   url: "https://www.unhcr.org/global-trends" },
               ]}
             >
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte mondial sur les réfugiés date de 2018. La Convention de l’OUA sur les réfugiés date de 1969 : un demi-siècle plus tôt, et avec une définition plus large que celle de Genève. La Convention de 1951 exige une crainte de persécution individualisée. L’article I(2) du texte africain protège aussi quiconque fuit « une agression extérieure, une occupation, une domination étrangère ou des événements troublant gravement l’ordre public ». C’est la définition que cette plateforme retient comme référence.", en: "The Global Compact on Refugees dates from 2018. The OAU Refugee Convention dates from 1969: half a century earlier, and with a broader definition than Geneva’s. Where the 1951 Convention requires an individualised fear of persecution, Article I(2) of the African text also protects anyone fleeing \"external aggression, occupation, foreign domination or events seriously disturbing public order\". That is the definition this platform treats as its reference." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte mondial sur les réfugiés date de 2018. La Convention de l’OUA sur les réfugiés date de 1969 : un demi-siècle plus tôt, et avec une définition plus large que celle de Genève. La Convention de 1951 repose notamment sur une crainte fondée de persécution pour les motifs énumérés à l’article 1A(2). L’article I(2) du texte africain protège aussi quiconque fuit « une agression extérieure, une occupation, une domination étrangère ou des événements troublant gravement l’ordre public ». Les critères applicables et les procédures nationales déterminent l’accès à la protection.", en: "The Global Compact on Refugees dates from 2018. The OAU Refugee Convention dates from 1969: half a century earlier, and with a broader definition than Geneva’s. Where the 1951 Convention requires a well-founded fear of persecution for the grounds listed in Article 1A(2), Article I(2) of the African text also protects anyone fleeing \"external aggression, occupation, foreign domination or events seriously disturbing public order\". Applicable criteria and national procedures shape access to protection." }, lang)}</Prose>
 
               <CounterpointFacts items={[
                 { when: "1969", what: tr({ fr: "Convention de l’OUA, adoptée à Addis-Abeba le 10 septembre — définition élargie du réfugié, en vigueur depuis le 20 juin 1974.", en: "OAU Convention, adopted in Addis Ababa on 10 September — broadened refugee definition, in force since 20 June 1974." }, lang)},
-                { when: "2009", what: tr({ fr: "Convention de Kampala : le continent se dote du seul traité régional contraignant au monde sur les personnes déplacées internes.", en: "Kampala Convention: the continent adopts the world’s only binding regional treaty on internally displaced persons." }, lang)},
+                { when: "2006–2008", what: tr({ fr: "Pacte et protocole de la CIRGL sur les déplacements internes, adoptés en 2006, entrés en vigueur en 2008.", en: "ICGLR Pact and Protocol on Internal Displacement, adopted in 2006 and in force since 2008." },lang)},
+                { when: "2009", what: tr({ fr: "Convention de Kampala : premier traité contraignant à l’échelle d’un continent consacré aux personnes déplacées internes, dans le prolongement du protocole CIRGL de 2006.", en: "Kampala Convention: first continent-wide binding treaty dedicated to internally displaced persons, building on the ICGLR protocol of 2006." }, lang)},
                 { when: "2017", what: tr({ fr: "Déploiement du CRRF, le cadre d’action qui préfigure le Pacte mondial ; ses situations d’application initiales sont très majoritairement africaines (l’Éthiopie le lance le 28 novembre 2017).", en: "Roll-out of the CRRF, the framework that prefigured the Global Compact; its initial application situations are overwhelmingly African (Ethiopia launches it on 28 November 2017)." }, lang)},
                 { when: "2018", what: tr({ fr: "Pacte mondial sur les réfugiés — il érige en principe un partage des charges que le continent assumait déjà.", en: "Global Compact on Refugees — it turns into a principle a sharing of responsibility the continent was already carrying." }, lang)},
               ]} />
@@ -8154,7 +8191,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                 <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
-                 {tr({"fr": "Quels organes suivent les politiques migratoires ?", "en": "Which bodies monitor migration policy?"},lang)}
+                 {tr({"fr": "Quels organes suivent les politiques migratoires ?", "en": "Which bodies monitor migration policy?"},lang)}
                 </h3>
                 <div className="space-y-4">
                   <div className="bg-emerald-50/50 rounded-lg border border-emerald-100 overflow-hidden">
@@ -8278,13 +8315,13 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   <Briefcase className="w-6 h-6 text-teal-700 shrink-0 mt-1" />
                   <div>
                     <h3 className="font-bold text-teal-900">{tr({ fr: "Partenariats de compétences en action", en: "Global Skills Partnerships in Action" }, lang)}</h3>
-                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Au-delà des cadres continentaux, des accords bilatéraux appliquent déjà le modèle du « partenariat de compétences » entre États africains et européens. La formation y est financée conjointement avant le départ, de sorte que le pays d’origine reçoit une part de la valeur créée par la qualification, au lieu de la perdre entièrement au moment du départ. Le dispositif n’en est plus au stade de la proposition : il est documenté sur des promotions achevées.", en: "Beyond continental frameworks, bilateral agreements are already applying the \"skills partnership\" model between African and European states. Training is jointly funded before departure, so that the country of origin receives a share of the value the qualification creates instead of losing all of it at the moment of departure. The arrangement is no longer at the proposal stage: it is documented on completed cohorts." }, lang)}</Prose>
+                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Au-delà des cadres continentaux, des accords bilatéraux appliquent déjà le modèle du « partenariat de compétences » entre États africains et européens. La formation y est financée conjointement avant le départ, de sorte que le pays d’origine reçoit une part de la valeur créée par la qualification, au lieu de la perdre entièrement au moment du départ. Le dispositif n’en est plus au stade de la proposition : il est documenté sur des promotions achevées.", en: "Beyond continental frameworks, bilateral agreements are already applying the \"skills partnership\" model between African and European states. Training is jointly funded before departure, so that the country of origin receives a share of the value the qualification creates instead of losing all of it at the moment of departure. The arrangement is no longer at the proposal stage: it is documented on completed cohorts." }, lang)}</Prose>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
                     <span className="surtitre surtitre--accent">{tr({ fr: "PALIM — Maroc ↔ Belgique (depuis 2019)", en: "PALIM — Morocco ↔ Belgium (since 2019)" }, lang)}</span>
-                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "120 diplômés formés aux métiers du numérique, dont 40 sont partis travailler en Flandre et 80 sont restés au Maroc. Cette répartition décrit la mise en œuvre du dispositif ; elle ne mesure pas son impact économique ou professionnel.", en: "120 graduates trained in digital occupations, of whom 40 went to work in Flanders and 80 stayed in Morocco. This split describes programme delivery; it does not measure economic or employment impact." }, lang)}</Prose>
+                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "120 diplômés formés aux métiers du numérique, dont 40 sont partis travailler en Flandre et 80 sont restés au Maroc. Cette répartition décrit la mise en œuvre du dispositif ; elle ne mesure pas son impact économique ou professionnel.", en: "120 graduates trained in digital occupations, of whom 40 went to work in Flanders and 80 stayed in Morocco. This split describes programme delivery; it does not measure economic or employment impact." }, lang)}</Prose>
                   </div>
                   <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
                     <span className="surtitre surtitre--accent">{tr({ fr: "THAMM / THAMM Plus (2019-2027)", en: "THAMM / THAMM Plus (2019-2027)" }, lang)}</span>
@@ -8371,7 +8408,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
         {activeSdgzTab === 'recs' && <div className="rec-analysis">
           <section className="rec-chart">
-            <h2>{L('Comment comparer les huit communautés régionales ?', 'How do the eight regional communities compare?')}</h2>
+            <h2>{L('Comment comparer les huit communautés régionales ?', 'How do the eight regional communities compare?')}</h2>
             <p>{L('L’indice d’ouverture des visas (AVOI) mesure les conditions d’entrée des ressortissants des 53 autres pays africains. La moyenne d’une communauté porte sur cet ensemble de voyageurs. Elle ne mesure ni la réciprocité entre ses membres ni le droit de séjour ou de travail.',
               'The Africa Visa Openness Index (AVOI) measures entry requirements for nationals of the other 53 African countries. A community’s average covers all these travellers. It does not measure reciprocity among its members or rights to stay or work.')}</p>
             <h3>{L('Ouverture des visas','Visa openness')} · AVOI 2026</h3>
@@ -8401,7 +8438,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 {tr({fr:'54 pays · Entrée et séjour',en:'54 countries · Entry and stay'},lang)}
               </span>
               <h2 className="font-serif font-bold text-2xl md:text-3xl mb-4 leading-tight">
-                {tr({fr:'Combien de temps peut-on rester ?',en:'How long can a visitor stay?'},lang)}
+                {tr({fr:'Combien de temps peut-on rester ?',en:'How long can a visitor stay?'},lang)}
               </h2>
               <Prose className="text-slate-300 text-sm md:text-base leading-relaxed max-w-4xl" lang={lang}>{tr({fr:'La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.',en:'Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.'},lang)}</Prose>
             </div>
@@ -9198,7 +9235,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
       <Reveal className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Quelles dates retient-on pour le cycle 2010 ?', 'Which dates are included in the 2010 round?')}
+          {L('Quelles dates retient-on pour le cycle 2010 ?', 'Which dates are included in the 2010 round?')}
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
           <Prose lang={lang}>{L(
@@ -9249,7 +9286,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
              "Statistical coverage, region by region")}
         </h2>
         <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L(
-          "La couverture des sources peut être mesurée, y compris hors d’Afrique. UN DESA publie, pour chacune de ses régions, la part des pays disposant d’au moins une source empirique depuis 2010 sur trois points : le nombre total de migrants, leur répartition par sexe et leur pays d’origine. Ce sont trois mesures distinctes ; la dernière est indispensable pour construire une matrice origine–destination.",
+          "La couverture des sources peut être mesurée, y compris hors d’Afrique. UN DESA publie, pour chacune de ses régions, la part des pays disposant d’au moins une source empirique depuis 2010 sur trois points : le nombre total de migrants, leur répartition par sexe et leur pays d’origine. Ce sont trois mesures distinctes ; la dernière est indispensable pour construire une matrice origine–destination.",
           "Source coverage can be measured, including outside Africa. UN DESA publishes, for each of its regions, the share of countries holding at least one empirical source since 2010 on three points: the total number of migrants, their distribution by sex, and their country of origin. These are three distinct measures; the last is needed to construct an origin–destination matrix."
         )}</Prose>
 
@@ -9263,7 +9300,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         />
 
         <Prose className="text-sm text-slate-600 mt-5" lang={lang}>{L(
-          "Le classement se déplace sur les deux autres mesures : 84 % des pays d’Afrique subsaharienne documentent le nombre total de migrants, contre 87 % dans le monde, et 65 % leur répartition par sexe, contre 71 %. L’écart est donc réel et de l’ordre de trois à six points, quand le déficit statistique africain est couramment présenté comme une absence de données — ce que ces trois mesures contredisent.",
+          "Le classement se déplace sur les deux autres mesures : 84 % des pays d’Afrique subsaharienne documentent le nombre total de migrants, contre 87 % dans le monde, et 65 % leur répartition par sexe, contre 71 %. L’écart est donc réel et de l’ordre de trois à six points, quand le déficit statistique africain est couramment présenté comme une absence de données — ce que ces trois mesures contredisent.",
           "The ranking shifts on the other two measures: 84 per cent of Sub-Saharan African countries document the total number of migrants, against 87 per cent worldwide, and 65 per cent their distribution by sex, against 71. The gap is therefore real and of the order of three to six points, whereas the African statistical deficit is commonly presented as an absence of data — which these three measures contradict."
         )}</Prose>
 
@@ -9329,7 +9366,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
                 "\"It is recommended that a national census be taken at least every 10 years.\" The standard adds that countries should make all efforts to census in years ending in \"0\", or as close as possible, so that results remain comparable across countries."
               )}</Prose>
             <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{L(
-                "C’est l’étalon pertinent pour situer la performance africaine : l’intervalle moyen observé sur le continent est de 11,1 ans, soit un écart d’un an à la recommandation décennale — un ordre de grandeur sans rapport avec le retard structurel que l’on prête d’ordinaire aux appareils statistiques africains.",
+                "C’est l’étalon pertinent pour situer la performance africaine : l’intervalle moyen observé sur le continent est de 11,1 ans, soit un écart d’un an à la recommandation décennale — un ordre de grandeur sans rapport avec le retard structurel que l’on prête d’ordinaire aux appareils statistiques africains.",
                 "This is the relevant yardstick for situating African performance: the average interval observed across the continent is 11.1 years, an overshoot of one year on the decennial recommendation — an order of magnitude unrelated to the structural backwardness usually ascribed to African statistical systems."
               )}</Prose>
           </div>
@@ -9363,7 +9400,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
               ))}
             </ul>
             <Prose className="text-xs text-slate-500 mt-3 leading-relaxed text-start" lang={lang}>{L(
-                "Trois de ces quatre caractéristiques sont des « thèmes centraux » recommandés par la norme internationale. Leur présence dans la norme ne garantit toutefois ni leur inclusion dans les questionnaires nationaux, ni la qualité de la collecte, du dépouillement ou de la publication. Pour situer les lacunes, il faut comparer les questionnaires effectivement utilisés et les tableaux diffusés.",
+                "Trois de ces quatre caractéristiques sont des « thèmes centraux » recommandés par la norme internationale. Leur présence dans la norme ne garantit toutefois ni leur inclusion dans les questionnaires nationaux, ni la qualité de la collecte, du dépouillement ou de la publication. Pour situer les lacunes, il faut comparer les questionnaires effectivement utilisés et les tableaux diffusés.",
                 "Three of these four characteristics are core topics recommended by the international standard. Their inclusion in that standard does not guarantee their inclusion in national questionnaires or the quality of collection, tabulation or publication. Identifying gaps requires comparing the questionnaires actually used with the tables released."
               )}</Prose>
           </div>
@@ -9384,7 +9421,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
           <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900">
-            {L("Quelles questions les recensements posent-ils ?", "What do censuses ask?")}
+            {L("Quelles questions les recensements posent-ils ?", "What do censuses ask?")}
           </h2>
           <CsvButton onClick={exportCensusCSV} label={L("Profondeur des questions (CSV)", "Question depth (CSV)")} />
         </div>
@@ -10204,7 +10241,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           <div className="mt-9 pt-8 border-t border-slate-200">
             <div className="flex items-center space-x-3 mb-5">
               <div className="p-2 bg-amber-50 rounded-sm"><Globe className="w-5 h-5 text-amber-700" /></div>
-              <h3 className="text-lg font-serif font-bold text-slate-900">{tr({fr:"Quels déplacements passent inaperçus ?",en:"Which journeys go unrecorded?"},lang)}</h3>
+              <h3 className="text-lg font-serif font-bold text-slate-900">{tr({fr:"Quels déplacements passent inaperçus ?",en:"Which journeys go unrecorded?"},lang)}</h3>
             </div>
           <div className="space-y-4 text-sm text-slate-600 leading-relaxed text-start">
 <Prose lang={lang}>{tr({fr:"Une commerçante peut franchir une frontière chaque semaine sans changer de résidence. Une famille peut déménager à des centaines de kilomètres sans quitter son pays. Pour étudier ces mobilités, il faut croiser les observations aux frontières, les enquêtes locales et les données sur les changements de résidence.",en:"A trader may cross a border every week without moving home. A family may move hundreds of kilometres within one country. Studying both journeys requires border observations, local surveys and records of changes of residence."},lang)}</Prose>
@@ -10761,7 +10798,14 @@ export default function App() {
     return () => window.removeEventListener('popstate', surRetour);
   }, []);
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [activeTab]);
+  const previousSection=useRef(activeTab);
+  useEffect(()=>{
+    const changed=previousSection.current!==activeTab;
+    previousSection.current=activeTab;
+    if(!changed)return;
+    window.scrollTo({top:0,behavior:'instant'});
+    if(!showModal)document.getElementById('contenu')?.focus({preventScroll:true});
+  },[activeTab,showModal]);
   // A global result must take the reader to the selected entry, including
   // repeated searches from within the current section with filters applied.
   useEffect(()=>{
@@ -10950,6 +10994,7 @@ export default function App() {
       claim_fr: e.narrative?.fr, claim_en: e.narrative?.en,
       reality_fr: e.reality?.fr, reality_en: e.reality?.en,
       sources: (e.sources?.fr || []).join(' | '),
+      source_urls: (e.source_links||[]).map(r=>r.url).join(' | '),
       limits_fr:e.limits?.fr,limits_en:e.limits?.en,sources_en:(e.sources?.en||[]).join(' | '),
     }));
     downloadCSV('african_mobility_evidence_check.csv', toCSV(rows));
@@ -11607,7 +11652,7 @@ export default function App() {
                 <p className="fiche-reserve">
                   <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{tr({
-                    fr:'Les années varient selon les sources. Un zéro indique une valeur publiée. Un tiret ou la mention « Non renseigné » signale une donnée absente.',
+                    fr:'Les années varient selon les sources. Un zéro indique une valeur publiée. Un tiret ou la mention « Non renseigné » signale une donnée absente.',
                     en:'Reference years vary. Zero is a reported value. A dash or “Not reported” indicates missing data.',
                   }, lang)}</span>
                 </p>

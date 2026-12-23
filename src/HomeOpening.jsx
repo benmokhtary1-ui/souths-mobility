@@ -53,7 +53,7 @@ function EvidenceFigure({id,lang}) {
       <small>Afrobarometer · {Object.keys(voices).length} {L('pays','countries')}</small>
     </div>
     <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts','Free Movement Protocol · deposits')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
-    <p className="proof-limit">{L('Deux questions d’enquête distinctes ; aucune inférence individuelle. Les accords régionaux peuvent déjà conférer des droits.','Two distinct survey questions; no individual-level inference. Regional agreements may already confer rights.')}</p>
+    <p className="proof-limit">{L('Deux questions d’enquête distinctes ; aucune inférence individuelle. Les accords régionaux peuvent déjà conférer des droits.','Two distinct survey questions; no individual-level inference. Regional agreements may already confer rights.')}</p>
   </figure>;
   const rows=censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key));
   return <figure className="chapter-figure">
@@ -108,7 +108,7 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
         <span className="chapter-no">0{i+1} / 04 <i/> {sectionNames[id]}</span>
         <h2 id={'story-title-'+id}>{title}</h2>
         <p className="chapter-lead">{leads[id]}</p>
-        {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
+        {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
         <div className="essay-actions print:hidden">{links[id].map(jump)}</div>
       </div>
       <EvidenceFigure id={id} lang={lang}/>

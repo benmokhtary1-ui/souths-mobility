@@ -8,9 +8,11 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "verifier": "node scripts/verifier-les-demandes.mjs && node scripts/verifier-le-fond-de-carte.mjs && node scripts/verifier-les-regles.mjs && node scripts/confronter-les-versions.mjs && node scripts/verifier-l-echelle.mjs && node scripts/verifier-les-comptes.mjs && node scripts/relever-les-definitions-doubles.mjs && node scripts/relever-les-attributions.mjs && node scripts/auditer-fond.mjs",
+    "verifier": "node scripts/verifier-principal.mjs",
     "flyer": "node scripts/composer-le-flyer.mjs && node scripts/verifier-le-flyer.mjs",
-    "carte": "node scripts/composer-le-fond-de-carte.mjs && node scripts/verifier-le-fond-de-carte.mjs"
+    "carte": "node scripts/composer-le-fond-de-carte.mjs && node scripts/verifier-le-fond-de-carte.mjs",
+    "verifier:historique": "node scripts/verifier-les-demandes.mjs && node scripts/verifier-le-fond-de-carte.mjs && node scripts/verifier-les-regles.mjs && node scripts/confronter-les-versions.mjs && node scripts/verifier-l-echelle.mjs && node scripts/verifier-les-comptes.mjs && node scripts/relever-les-definitions-doubles.mjs && node scripts/relever-les-attributions.mjs && node scripts/auditer-fond.mjs",
+    "verifier:sources": "python scripts/verifier-pays-sources.py"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

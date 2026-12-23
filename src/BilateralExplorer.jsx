@@ -48,7 +48,7 @@ function RegionalMatrix({lang,year}){
   return <details className="editorial-depth regional-corridor-matrix">
     <summary data-chapter>{L('Comparer les cinq régions africaines','Compare the five African regions')} · {year}</summary>
     <div className="depth-content">
-      <p>{L('Stocks estimés en millions de personnes : lignes = régions d’origine, colonnes = régions de résidence. Chaque cellule additionne uniquement les valeurs disponibles ; aucun mouvement à l’intérieur d’un même pays n’est compté sur la diagonale.','Estimated stocks in millions of people: rows = origin regions, columns = residence regions. Each cell adds available values only; the diagonal excludes movement within a country.')}</p>
+      <p>{L('Stocks estimés en millions de personnes : lignes = régions d’origine, colonnes = régions de résidence. Chaque cellule additionne uniquement les valeurs disponibles ; aucun mouvement à l’intérieur d’un même pays n’est compté sur la diagonale.','Estimated stocks in millions of people: rows = origin regions, columns = residence regions. Each cell adds available values only; the diagonal excludes movement within a country.')}</p>
       <div className="regional-corridor-scroll"><table>
         <caption>{L('Matrice régionale · périmètre continental, indépendamment des filtres pays','Regional matrix · continental scope, independently of country filters')}</caption>
         <thead><tr><th scope="col">{L('Origine ↓ / Résidence →','Origin ↓ / Residence →')}</th>{REGIONS.map(r=><th scope="col" key={r}>{tr(regionShort[r],lang)}</th>)}</tr></thead>
@@ -60,7 +60,7 @@ function RegionalMatrix({lang,year}){
           </td>;
         })}</tr>)}</tbody>
       </table></div>
-      <p className="bilateral-limit">{L('Sous chaque valeur : nombre de couples renseignés / possibles. La couleur représente le total estimé, pas la couverture. Les cases manquantes ne sont pas des zéros.','Below each value: pairs reported / possible. Colour shows the estimated total, not coverage. Missing cells are not zeros.')}</p>
+      <p className="bilateral-limit">{L('Sous chaque valeur : nombre de couples renseignés / possibles. La couleur représente le total estimé, pas la couverture. Les cases manquantes ne sont pas des zéros.','Below each value: pairs reported / possible. Colour shows the estimated total, not coverage. Missing cells are not zeros.')}</p>
     </div>
   </details>;
 }
@@ -98,8 +98,8 @@ export default function BilateralExplorer({lang='fr'}) {
   return <section className="bilateral-explorer" aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
       <span className="surtitre">{L('Atlas des liens bilatéraux','Atlas of bilateral links')}</span>
-      <h2>{L('Où vivent les migrants originaires d’un autre pays africain ?','Where do migrants originating in another African country live?')}</h2>
-      <p>{L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
+      <h2>{L('Où vivent les migrants originaires d’un autre pays africain ?','Where do migrants originating in another African country live?')}</h2>
+      <p>{L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
     </header>
     <div className="bilateral-controls print:hidden">
       <label><span>{L('Année de référence','Reference year')}</span><select value={year} onChange={e=>setYear(Number(e.target.value))}>{BILATERAL_YEARS.map(y=><option key={y}>{y}</option>)}</select></label>
@@ -125,7 +125,7 @@ export default function BilateralExplorer({lang='fr'}) {
             </g>;
           })}
         </svg>
-        <figcaption><b>{L('Stock, non flux','Stock, not flow')}</b> · {L(drawn.length+' liens affichés parmi '+matching.length+' liens de stock positif dans la sélection. Largeur à échelle racine carrée, relative au plus grand stock de la sélection.',drawn.length+' links shown among '+matching.length+' positive-stock links in the selection. Square-root stroke width relative to the largest stock in the selection.')}<br/>{L(fmt(covered)+' / '+fmt(candidates.length)+' couples renseignés, dont '+fmt(zero)+' zéros ; '+fmt(candidates.length-covered)+' sans valeur.',fmt(covered)+' / '+fmt(candidates.length)+' pairs reported, including '+fmt(zero)+' zeros; '+fmt(candidates.length-covered)+' unavailable.')}</figcaption>
+        <figcaption><b>{L('Stock, non flux','Stock, not flow')}</b> · {L(drawn.length+' liens affichés parmi '+matching.length+' liens de stock positif dans la sélection. Largeur à échelle racine carrée, relative au plus grand stock de la sélection.',drawn.length+' links shown among '+matching.length+' positive-stock links in the selection. Square-root stroke width relative to the largest stock in the selection.')}<br/>{L(fmt(covered)+' / '+fmt(candidates.length)+' couples renseignés, dont '+fmt(zero)+' zéros ; '+fmt(candidates.length-covered)+' sans valeur.',fmt(covered)+' / '+fmt(candidates.length)+' pairs reported, including '+fmt(zero)+' zeros; '+fmt(candidates.length-covered)+' unavailable.')}</figcaption>
       </figure>
       <aside className="bilateral-detail">
         {selected ? <>
@@ -153,8 +153,8 @@ export default function BilateralExplorer({lang='fr'}) {
     </div>
     <div className="bilateral-method">
       <details className="editorial-depth"><summary>{L('Lire la carte et ses limites','How to read the map and its limits')}</summary><div className="depth-content">
-        <p className="bilateral-limit">{L('Les liens ne représentent pas l’itinéraire emprunté ; une valeur manquante ne vaut pas zéro. Les points sont des centres graphiques, pas les lieux de passage.','Links do not represent travel itineraries; missing values are not zeros. Endpoints are graphical centroids, not crossing points.')}</p>
-        <p className="bilateral-limit">{L('L’origine repose de préférence sur le pays de naissance, ou à défaut sur la citoyenneté. Les séries historiques reprennent le découpage de l’édition 2024 : elles ne reconstituent pas les frontières historiques. Le code 732 est regroupé conformément au périmètre cartographique du Hub.','Origin preferably uses country of birth, or citizenship where birthplace is unavailable. Historical series use the 2024 edition’s geography, rather than reconstructing historical boundaries. Area code 732 is grouped under the Hub’s mapping convention.')}</p>
+        <p className="bilateral-limit">{L('Les liens ne représentent pas l’itinéraire emprunté ; une valeur manquante ne vaut pas zéro. Les points sont des centres graphiques, pas les lieux de passage.','Links do not represent travel itineraries; missing values are not zeros. Endpoints are graphical centroids, not crossing points.')}</p>
+        <p className="bilateral-limit">{L('L’origine repose de préférence sur le pays de naissance, ou à défaut sur la citoyenneté. Les séries historiques reprennent le découpage de l’édition 2024 : elles ne reconstituent pas les frontières historiques. Le code 732 est regroupé conformément au périmètre cartographique du Hub.','Origin preferably uses country of birth, or citizenship where birthplace is unavailable. Historical series use the 2024 edition’s geography, rather than reconstructing historical boundaries. Area code 732 is grouped under the Hub’s mapping convention.')}</p>
       </div></details>
         <Sources lang={lang} items={[{url:source,label:'UN DESA · International Migrant Stock 2024 · Destination and origin (Table 1)'},{url:'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf',label:'UN DESA · Key facts and figures · methodology'}]} note={L('Couverture : cellules numériques de la source, distinctes d’observations directes. Les données suivent le périmètre de 54 pays et la convention cartographique AMH.','Coverage means numeric cells in the source, not direct observations. Data follow the AMH scope of 54 countries and cartographic convention.')}/>
     </div>

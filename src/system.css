@@ -477,3 +477,17 @@
   #contenu .reading-addendum {display:grid;gap:.6rem;color:var(--ink-soft);max-width:75ch}
   #contenu .reading-addendum p {margin:0!important;line-height:1.55}
 }
+
+/* Respect the reader's actual choices after the visual reset. */
+@media screen {
+  html[data-lecture-air="ample"] body :is(#contenu[data-section],.reader) :is(p,li,dd,dt):not(.surtitre,.note-source,.sr-only) {
+    line-height:1.9!important;letter-spacing:.012em!important;word-spacing:.04em;
+  }
+  html[data-lecture-align="justifie"] body :is(#contenu[data-section],.reader) :is(p.text-sm,p.text-base,.text-sm>p,.lede,.note-cadrage-corps p,.guide-body p,.reading-addendum p,.chapter-reading p,.story-copy p):not(.surtitre,.note-source,.sr-only) {
+    text-align:justify!important;hyphens:auto;
+  }
+  html[data-lecture-align="fil"] body :is(#contenu[data-section],.reader) :is(p,.text-justify):not(.sr-only) {
+    text-align:start!important;hyphens:manual;
+  }
+  html[data-lecture-mesure="courte"] body :is(#contenu[data-section],.reader) :is(p.text-sm,p.text-base,.text-sm>p,.lede,.note-cadrage-corps p,.guide-body p,.reading-addendum p,.chapter-reading p,.story-copy p):not(.surtitre,.note-source,.sr-only) {max-width:58ch!important}
+}

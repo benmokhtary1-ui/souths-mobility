@@ -31,6 +31,7 @@ import { geoPath } from 'd3-geo';
 import { geoMercator, geoAlbers } from 'd3-geo';
 import { geoEckert4 } from 'd3-geo-projection';
 import { feature, merge } from 'topojson-client';
+import { countryData } from '../src/data/countries.js';
 
 const require = createRequire(import.meta.url);
 const topo = require('world-atlas/countries-50m.json');
@@ -327,7 +328,20 @@ for (const [nom, lonlat] of Object.entries(REPERES)) {
   if (!p) throw new Error(`repère hors projection : ${nom}`);
   points[nom] = [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
 }
-const cadresRegions = Object.fromEntries(Object.entries(FENETRES_REGIONS).map(([k, f]) => [k, cadrer(f)]));
+// Bounds are derived from the actual projected country shapes and touch targets.
+// This avoids cropping the northern part of Angola or individual island states.
+const cadresRegions = Object.fromEntries(Object.entries(countryData).map(([region,rows])=>{
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const c of rows){
+    const id=String(c.id), e=emprise(paths[id]);
+    x0=Math.min(x0,e[0]);y0=Math.min(y0,e[1]);x1=Math.max(x1,e[2]);y1=Math.max(y1,e[3]);
+    const small=petits.find(p=>p[0]===id);
+    if(small){x0=Math.min(x0,small[1]-26);y0=Math.min(y0,small[2]-26);x1=Math.max(x1,small[1]+26);y1=Math.max(y1,small[2]+26);}
+  }
+  const pad=Math.max(12,.04*Math.max(x1-x0,y1-y0));
+  const left=Math.floor(x0-pad), top=Math.floor(y0-pad);
+  return [region,[left,top,Math.ceil(x1+pad)-left,Math.ceil(y1+pad)-top]];
+}));
 const cadresPlanches = Object.fromEntries(Object.entries(FENETRES_PLANCHES).map(([k, f]) => [k, cadrer(f)]));
 
 if (process.argv.includes('--compare')) {

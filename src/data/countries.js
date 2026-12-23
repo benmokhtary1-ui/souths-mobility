@@ -26,15 +26,15 @@ export const countryData = {
     { 
       "id": "12", "name": { "fr": "Algérie", "en": "Algeria" }, "flag": "🇩🇿", "iso2": "dz", "aid": 0.1, "stock": "259458", "female": "47.2", 
       "history": [ { "year": 1990, "value": "273954" }, { "year": 2024, "value": "259458" } ], "remittances": 0.67, "labour_participation": "40.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.6", 
-      "idp_conflict": 0, "idp_disaster": 10, "refugees_hosted": 0, "avoi_2024": 11, 
+      "idp_conflict": null, "idp_disaster": 10, "refugees_hosted": 0, "avoi_2024": 11, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 48, "total": 60, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103006"},
       "au_treaties": recordedDeposits("dz"),
       ...genericDesc 
     },
     { 
       "id": "818", "name": { "fr": "Égypte", "en": "Egypt" }, "flag": "🇪🇬", "iso2": "eg", "aid": 1.5, "stock": "1139820", "female": "47.1", 
-      "history": [ { "year": 1990, "value": "144713" }, { "year": 2024, "value": "1139820" } ], "remittances": 11.37, "labour_participation": "59.9", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.1", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 834200, "avoi_2024": 11, 
+      "history": [ { "year": 1990, "value": "144713" }, { "year": 2024, "value": "1139820" } ], "remittances": 11.37, "labour_participation": "59.9", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.0", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 834200, "avoi_2024": 11, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 54, "total": 65, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103254"},
       "au_treaties": recordedDeposits("eg"),
       ...genericDesc,
@@ -43,7 +43,7 @@ export const countryData = {
     },
     { 
       "id": "434", "name": { "fr": "Libye", "en": "Libya" }, "flag": "🇱🇾", "iso2": "ly", "aid": 2.1, "stock": "897751", "female": "28.2", 
-      "history": [ { "year": 1990, "value": "457075" }, { "year": 2024, "value": "897751" } ], "remittances": null, "labour_participation": "61.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "12.8", 
+      "history": [ { "year": 1990, "value": "457075" }, { "year": 2024, "value": "897751" } ], "remittances": null, "labour_participation": "61.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "12.2", 
       "idp_conflict": 85000, "idp_disaster": 21000, "refugees_hosted": 551700, "avoi_2024": 4, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 19, "total": 29, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102919"},
       "au_treaties": recordedDeposits("ly"),
@@ -52,7 +52,7 @@ export const countryData = {
     { 
       "id": "504", "name": { "fr": "Maroc", "en": "Morocco" }, "flag": "🇲🇦", "iso2": "ma", "aid": 1.2, "stock": "111069", "female": "48.5", 
       "history": [ { "year": 1990, "value": "54895" }, { "year": 2024, "value": "111069" } ], "remittances": 7.49, "labour_participation": "46.3", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "0.3", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 15, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 15, 
       "normlex": {"fundamental": 8, "governance": 4, "technical": 53, "total": 65, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102993"},
       "au_treaties": recordedDeposits("ma"),
       ...genericDesc,
@@ -61,15 +61,15 @@ export const countryData = {
     {
       "id": "788", "name": { "fr": "Tunisie", "en": "Tunisia" }, "flag": "🇹🇳", "iso2": "tn", "aid": 1.8, "stock": "63201", "female": "47.7", 
       "history": [ { "year": 1990, "value": "37984" }, { "year": 2024, "value": "63201" } ], "remittances": 6.34, "labour_participation": "52.4", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.5", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 40, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 40, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 53, "total": 65, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102980"},
       "au_treaties": recordedDeposits("tn"),
       ...genericDesc 
     },
     { 
       "id": "478", "name": { "fr": "Mauritanie", "en": "Mauritania" }, "flag": "🇲🇷", "iso2": "mr", "aid": 5.5, "stock": "195937", "female": "43.4", 
-      "history": [ { "year": 1990, "value": "111650" }, { "year": 2024, "value": "195937" } ], "remittances": 0.87, "labour_participation": "68.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.0", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 83, 
+      "history": [ { "year": 1990, "value": "111650" }, { "year": 2024, "value": "195937" } ], "remittances": 0.87, "labour_participation": "68.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.8", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 83, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 34, "total": 46, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103031"},
       "au_treaties": recordedDeposits("mr"),
       ...genericDesc 
@@ -78,7 +78,7 @@ export const countryData = {
   "af_west": [
     { 
       "id": "204", "name": { "fr": "Bénin", "en": "Benin" }, "flag": "🇧🇯", "iso2": "bj", "aid": 4.1, "stock": "418202", "female": "52.9", 
-      "history": [ { "year": 1990, "value": "76751" }, { "year": 2024, "value": "418202" } ], "remittances": 1.72, "labour_participation": "64.4", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "3.0", 
+      "history": [ { "year": 1990, "value": "76751" }, { "year": 2024, "value": "418202" } ], "remittances": 1.72, "labour_participation": "64.4", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "2.9", 
       "idp_conflict": 26000, "idp_disaster": 1100, "refugees_hosted": 0, "avoi_2024": 100, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 22, "total": 32, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103009"},
       "au_treaties": recordedDeposits("bj"),
@@ -86,7 +86,7 @@ export const countryData = {
     },
     { 
       "id": "854", "name": { "fr": "Burkina Faso", "en": "Burkina Faso" }, "flag": "🇧🇫", "iso2": "bf", "aid": 6.2, "stock": "739820", "female": "52.4", 
-      "history": [ { "year": 1990, "value": "349652" }, { "year": 2024, "value": "739820" } ], "remittances": 2.57, "labour_participation": "64.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.2", 
+      "history": [ { "year": 1990, "value": "349652" }, { "year": 2024, "value": "739820" } ], "remittances": 2.57, "labour_participation": "64.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.1", 
       "idp_conflict": 2063000, "idp_disaster": 210, "refugees_hosted": 0, "avoi_2024": 32, 
       "normlex": {"fundamental": 9, "governance": 4, "technical": 31, "total": 44, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103058"},
       "au_treaties": recordedDeposits("bf"),
@@ -94,8 +94,8 @@ export const countryData = {
     },
     { 
       "id": "132", "name": { "fr": "Cabo Verde", "en": "Cabo Verde" }, "flag": "🇨🇻", "iso2": "cv", "aid": 8.1, "stock": "16515", "female": "49.4", 
-      "history": [ { "year": 1990, "value": "8931" }, { "year": 2024, "value": "16515" } ], "remittances": 11.67, "labour_participation": "72.2", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "3.0", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 86, 
+      "history": [ { "year": 1990, "value": "8931" }, { "year": 2024, "value": "16515" } ], "remittances": 11.67, "labour_participation": "72.2", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "3.1", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 86, 
       "normlex": {"fundamental": 9, "governance": 2, "technical": 5, "total": 16, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102978"},
       "au_treaties": recordedDeposits("cv"),
       ...genericDesc 
@@ -103,7 +103,7 @@ export const countryData = {
     { 
       "id": "384", "name": { "fr": "Côte d’Ivoire", "en": "Côte d’Ivoire" }, "flag": "🇨🇮", "iso2": "ci", "aid": 1.5, "stock": "2880839", "female": "40.0", 
       "history": [ { "year": 1990, "value": "1822374" }, { "year": 2024, "value": "2880839" } ], "remittances": 2.03, "labour_participation": "74.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "9.0", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 42, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 42, 
       "normlex": {"fundamental": 11, "governance": 4, "technical": 33, "total": 48, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103023"},
       "au_treaties": recordedDeposits("ci"),
       ...genericDesc 
@@ -111,15 +111,15 @@ export const countryData = {
     { 
       "id": "270", "name": { "fr": "Gambie", "en": "Gambia" }, "flag": "🇬🇲", "iso2": "gm", "aid": 10.5, "stock": "236137", "female": "47.2", 
       "history": [ { "year": 1990, "value": "118123" }, { "year": 2024, "value": "236137" } ], "remittances": 22.0, "labour_participation": "72.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "8.6", 
-      "idp_conflict": 0, "idp_disaster": 250, "refugees_hosted": 0, "avoi_2024": 100, 
+      "idp_conflict": null, "idp_disaster": 250, "refugees_hosted": 0, "avoi_2024": 100, 
       "normlex": {"fundamental": 8, "governance": 0, "technical": 11, "total": 19, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103004"},
       "au_treaties": recordedDeposits("gm"),
       ...genericDesc 
     },
     { 
       "id": "288", "name": { "fr": "Ghana", "en": "Ghana" }, "flag": "🇬🇭", "iso2": "gh", "aid": 2.5, "stock": "532286", "female": "46.6", 
-      "history": [ { "year": 1990, "value": "164851" }, { "year": 2024, "value": "532286" } ], "remittances": 2.12, "labour_participation": "64.4", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.6", 
-      "idp_conflict": 3900, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 87, 
+      "history": [ { "year": 1990, "value": "164851" }, { "year": 2024, "value": "532286" } ], "remittances": 2.12, "labour_participation": "64.4", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.5", 
+      "idp_conflict": 3900, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 87, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 42, "total": 52, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103271"},
       "au_treaties": recordedDeposits("gh"),
       ...genericDesc 
@@ -127,7 +127,7 @@ export const countryData = {
     { 
       "id": "324", "name": { "fr": "Guinée", "en": "Guinea" }, "flag": "🇬🇳", "iso2": "gn", "aid": 4.8, "stock": "117416", "female": "41.2", 
       "history": [ { "year": 1990, "value": "403621" }, { "year": 2024, "value": "117416" } ], "remittances": 2.46, "labour_participation": "44.0", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.8", 
-      "idp_conflict": 0, "idp_disaster": 130, "refugees_hosted": 0, "avoi_2024": 38, 
+      "idp_conflict": null, "idp_disaster": 130, "refugees_hosted": 0, "avoi_2024": 38, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 50, "total": 62, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103001"},
       "au_treaties": recordedDeposits("gn"),
       ...genericDesc 
@@ -135,7 +135,7 @@ export const countryData = {
     { 
       "id": "624", "name": { "fr": "Guinée-Bissau", "en": "Guinea-Bissau" }, "flag": "🇬🇼", "iso2": "gw", "aid": 9.1, "stock": "15064", "female": "50.6", 
       "history": [ { "year": 1990, "value": "15368" }, { "year": 2024, "value": "15064" } ], "remittances": 9.88, "labour_participation": "61.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.7", 
-      "idp_conflict": 0, "idp_disaster": 700, "refugees_hosted": 0, "avoi_2024": 85, 
+      "idp_conflict": null, "idp_disaster": 700, "refugees_hosted": 0, "avoi_2024": 85, 
       "normlex": {"fundamental": 8, "governance": 1, "technical": 25, "total": 34, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103328"},
       "au_treaties": recordedDeposits("gw"),
       ...genericDesc 
@@ -143,14 +143,14 @@ export const countryData = {
     { 
       "id": "430", "name": { "fr": "Libéria", "en": "Liberia" }, "flag": "🇱🇷", "iso2": "lr", "aid": 15.5, "stock": "72423", "female": "42.4", 
       "history": [ { "year": 1990, "value": "94964" }, { "year": 2024, "value": "72423" } ], "remittances": 21.28, "labour_participation": "60.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.3", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 26, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 26, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 17, "total": 27, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102941"},
       "au_treaties": recordedDeposits("lr"),
       ...genericDesc 
     },
     { 
       "id": "466", "name": { "fr": "Mali", "en": "Mali" }, "flag": "🇲🇱", "iso2": "ml", "aid": 7.2, "stock": "545323", "female": "49.3", 
-      "history": [ { "year": 1990, "value": "160736" }, { "year": 2024, "value": "545323" } ], "remittances": 3.99, "labour_participation": "76.0", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.3", 
+      "history": [ { "year": 1990, "value": "160736" }, { "year": 2024, "value": "545323" } ], "remittances": 3.99, "labour_participation": "76.0", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.2", 
       "idp_conflict": 409000, "idp_disaster": 5900, "refugees_hosted": 0, "avoi_2024": 39, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 23, "total": 36, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102987"},
       "au_treaties": recordedDeposits("ml"),
@@ -176,8 +176,8 @@ export const countryData = {
     },
     { 
       "id": "686", "name": { "fr": "Sénégal", "en": "Senegal" }, "flag": "🇸🇳", "iso2": "sn", "aid": 4.2, "stock": "281867", "female": "47.0", 
-      "history": [ { "year": 1990, "value": "270410" }, { "year": 2024, "value": "281867" } ], "remittances": 10.64, "labour_participation": "55.7", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "1.6", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 79, 
+      "history": [ { "year": 1990, "value": "270410" }, { "year": 2024, "value": "281867" } ], "remittances": 10.64, "labour_participation": "55.7", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "1.5", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 79, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 31, "total": 44, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103046"},
       "au_treaties": recordedDeposits("sn"),
       ...genericDesc 
@@ -185,15 +185,15 @@ export const countryData = {
     { 
       "id": "694", "name": { "fr": "Sierra Leone", "en": "Sierra Leone" }, "flag": "🇸🇱", "iso2": "sl", "aid": 8.5, "stock": "49997", "female": "43.4", 
       "history": [ { "year": 1990, "value": "222148" }, { "year": 2024, "value": "49997" } ], "remittances": 4.6, "labour_participation": "68.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.6", 
-      "idp_conflict": 0, "idp_disaster": 4500, "refugees_hosted": 0, "avoi_2024": 81, 
+      "idp_conflict": null, "idp_disaster": 4500, "refugees_hosted": 0, "avoi_2024": 81, 
       "normlex": {"fundamental": 11, "governance": 2, "technical": 33, "total": 46, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103212"},
       "au_treaties": recordedDeposits("sl"),
       ...genericDesc 
     },
     { 
       "id": "768", "name": { "fr": "Togo", "en": "Togo" }, "flag": "🇹🇬", "iso2": "tg", "aid": 4.5, "stock": "281994", "female": "49.3", 
-      "history": [ { "year": 1990, "value": "84844" }, { "year": 2024, "value": "281994" } ], "remittances": 8.69, "labour_participation": "59.0", "remittances_year": 2020, "labour_participation_year": 2022, "evolution": "3.1", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 28, 
+      "history": [ { "year": 1990, "value": "84844" }, { "year": 2024, "value": "281994" } ], "remittances": 8.69, "labour_participation": "59.0", "remittances_year": 2020, "labour_participation_year": 2022, "evolution": "3.0", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 28, 
       "normlex": {"fundamental": 9, "governance": 4, "technical": 15, "total": 28, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103134"},
       "au_treaties": recordedDeposits("tg"),
       ...genericDesc 
@@ -211,7 +211,7 @@ export const countryData = {
     { 
       "id": "140", "name": { "fr": "Centrafrique", "en": "Central African Republic" }, "flag": "🇨🇫", "iso2": "cf", "aid": 12.5, "stock": "94556", "female": "47.6", 
       "history": [ { "year": 1990, "value": "67234" }, { "year": 2024, "value": "94556" } ], "remittances": null, "labour_participation": "77.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "1.8", 
-      "idp_conflict": 427000, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 25, 
+      "idp_conflict": 427000, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 25, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 35, "total": 47, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103002"},
       "au_treaties": recordedDeposits("cf"),
       ...genericDesc 
@@ -227,7 +227,7 @@ export const countryData = {
     { 
       "id": "178", "name": { "fr": "Congo", "en": "Congo" }, "flag": "🇨🇬", "iso2": "cg", "aid": 2.5, "stock": "385589", "female": "45.5", 
       "history": [ { "year": 1990, "value": "129391" }, { "year": 2024, "value": "385589" } ], "remittances": 0.3, "labour_participation": "60.6", "remittances_year": 2021, "labour_participation_year": 2022, "evolution": "6.1", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 22, 
+      "idp_conflict": null, "idp_disaster": 8, "refugees_hosted": 0, "avoi_2024": 22, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 23, "total": 35, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103014"},
       "au_treaties": recordedDeposits("cg"),
       ...genericDesc 
@@ -244,7 +244,7 @@ export const countryData = {
     {
       "id": "226", "name": { "fr": "Guinée Équatoriale", "en": "Equatorial Guinea" }, "flag": "🇬🇶", "iso2": "gq", "aid": 0.5, "stock": "248930", "female": "22.9", 
       "history": [ { "year": 1990, "value": "2740" }, { "year": 2024, "value": "248930" } ], "remittances": null, "labour_participation": "78.0", "remittances_year": null, "labour_participation_year": 2022, "evolution": "13.2", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 4, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 4, 
       "normlex": {"fundamental": 8, "governance": 0, "technical": 6, "total": 14, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103102"},
       "au_treaties": recordedDeposits("gq"),
       ...genericDesc 
@@ -252,7 +252,7 @@ export const countryData = {
     { 
       "id": "266", "name": { "fr": "Gabon", "en": "Gabon" }, "flag": "🇬🇦", "iso2": "ga", "aid": 0.8, "stock": "449746", "female": "35.7", 
       "history": [ { "year": 1990, "value": "128188" }, { "year": 2024, "value": "449746" } ], "remittances": 0.13, "labour_participation": "64.7", "remittances_year": 2015, "labour_participation_year": 2022, "evolution": "17.7", 
-      "idp_conflict": 0, "idp_disaster": 1500, "refugees_hosted": 0, "avoi_2024": 17, 
+      "idp_conflict": null, "idp_disaster": 1500, "refugees_hosted": 0, "avoi_2024": 17, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 30, "total": 42, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103008"},
       "au_treaties": recordedDeposits("ga"),
       ...genericDesc 
@@ -260,14 +260,14 @@ export const countryData = {
     { 
       "id": "678", "name": { "fr": "Sao Tomé-et-Principe", "en": "Sao Tome and Principe" }, "flag": "🇸🇹", "iso2": "st", "aid": 10.5, "stock": "1955", "female": "50.1", 
       "history": [ { "year": 1990, "value": "5582" }, { "year": 2024, "value": "1955" } ], "remittances": 9.71, "labour_participation": "51.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.8", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 15, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 15, 
       "normlex": {"fundamental": 10, "governance": 2, "technical": 13, "total": 25, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103126"},
       "au_treaties": recordedDeposits("st"),
       ...genericDesc 
     },
     { 
       "id": "108", "name": { "fr": "Burundi", "en": "Burundi" }, "flag": "🇧🇮", "iso2": "bi", "aid": 15.5, "stock": "387101", "female": "50.7", 
-      "history": [ { "year": 1990, "value": "333110" }, { "year": 2024, "value": "387101" } ], "remittances": 8.12, "labour_participation": "69.7", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "2.6", 
+      "history": [ { "year": 1990, "value": "333110" }, { "year": 2024, "value": "387101" } ], "remittances": 8.12, "labour_participation": "69.7", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "2.8", 
       "idp_conflict": 6800, "idp_disaster": 82000, "refugees_hosted": 0, "avoi_2024": 82, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 21, "total": 31, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102988"},
       "au_treaties": recordedDeposits("bi"),
@@ -278,7 +278,7 @@ export const countryData = {
     { 
       "id": "646", "name": { "fr": "Rwanda", "en": "Rwanda" }, "flag": "🇷🇼", "iso2": "rw", "aid": 12.5, "stock": "513316", "female": "49.4", 
       "history": [ { "year": 1990, "value": "160024" }, { "year": 2024, "value": "513316" } ], "remittances": 3.42, "labour_participation": "63.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.6", 
-      "idp_conflict": 0, "idp_disaster": 81, "refugees_hosted": 0, "avoi_2024": 100, 
+      "idp_conflict": null, "idp_disaster": 81, "refugees_hosted": 0, "avoi_2024": 100, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 22, "total": 35, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103153"},
       "au_treaties": recordedDeposits("rw"),
       ...genericDesc 
@@ -286,7 +286,7 @@ export const countryData = {
     { 
       "id": "174", "name": { "fr": "Comores", "en": "Comoros" }, "flag": "🇰🇲", "iso2": "km", "aid": 10.2, "stock": "12449", "female": "51.6", 
       "history": [ { "year": 1990, "value": "14079" }, { "year": 2024, "value": "12449" } ], "remittances": 20.84, "labour_participation": "36.7", "remittances_year": 2023, "labour_participation_year": 2022, "evolution": "1.4", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 80, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 80, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 26, "total": 38, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103322"},
       "au_treaties": recordedDeposits("km"),
       ...genericDesc 
@@ -294,15 +294,15 @@ export const countryData = {
     { 
       "id": "262", "name": { "fr": "Djibouti", "en": "Djibouti" }, "flag": "🇩🇯", "iso2": "dj", "aid": 8.5, "stock": "125996", "female": "47.5", 
       "history": [ { "year": 1990, "value": "122221" }, { "year": 2024, "value": "125996" } ], "remittances": 1.35, "labour_participation": "44.1", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "10.8", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 80, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 80, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 58, "total": 70, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102996"},
       "au_treaties": recordedDeposits("dj"),
       ...genericDesc 
     },
     { 
       "id": "232", "name": { "fr": "Érythrée", "en": "Eritrea" }, "flag": "🇪🇷", "iso2": "er", "aid": 5.5, "stock": "12512", "female": "43.9", 
-      "history": [ { "year": 1990, "value": "11848" }, { "year": 2024, "value": "12512" } ], "remittances": null, "labour_participation": "80.6", "remittances_year": null, "labour_participation_year": 2022, "evolution": "0.3", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 7, 
+      "history": [ { "year": 1990, "value": "11848" }, { "year": 2024, "value": "12512" } ], "remittances": null, "labour_participation": "80.6", "remittances_year": null, "labour_participation_year": 2022, "evolution": "0.4", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 7, 
       "normlex": {"fundamental": 8, "governance": 0, "technical": 0, "total": 8, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103290"},
       "au_treaties": recordedDeposits("er"),
       ...genericDesc 
@@ -326,7 +326,7 @@ export const countryData = {
     { 
       "id": "450", "name": { "fr": "Madagascar", "en": "Madagascar" }, "flag": "🇲🇬", "iso2": "mg", "aid": 4.5, "stock": "38625", "female": "43.0", 
       "history": [ { "year": 1990, "value": "23917" }, { "year": 2024, "value": "38625" } ], "remittances": 2.31, "labour_participation": "71.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.1", 
-      "idp_conflict": 0, "idp_disaster": 70000, "refugees_hosted": 0, "avoi_2024": 79, 
+      "idp_conflict": null, "idp_disaster": 70000, "refugees_hosted": 0, "avoi_2024": 79, 
       "normlex": {"fundamental": 11, "governance": 4, "technical": 38, "total": 53, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102956"},
       "au_treaties": recordedDeposits("mg"),
       ...genericDesc 
@@ -334,7 +334,7 @@ export const countryData = {
     { 
       "id": "480", "name": { "fr": "Maurice", "en": "Mauritius" }, "flag": "🇲🇺", "iso2": "mu", "aid": 0.5, "stock": "29142", "female": "44.6", 
       "history": [ { "year": 1990, "value": "3613" }, { "year": 2024, "value": "29142" } ], "remittances": 1.92, "labour_participation": "73.4", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.3", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 83, 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 83, 
       "normlex": {"fundamental": 10, "governance": 2, "technical": 40, "total": 52, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103139"},
       "au_treaties": recordedDeposits("mu"),
       ...genericDesc 
@@ -342,7 +342,7 @@ export const countryData = {
     { 
       "id": "690", "name": { "fr": "Seychelles", "en": "Seychelles" }, "flag": "🇸🇨", "iso2": "sc", "aid": 1.5, "stock": "13261", "female": "30.0", 
       "history": [ { "year": 1990, "value": "3721" }, { "year": 2024, "value": "13261" } ], "remittances": 0.54, "labour_participation": null, "remittances_year": 2024, "labour_participation_year": null, "evolution": "10.2", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 100,
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 100,
       "normlex": {"fundamental": 9, "governance": 2, "technical": 27, "total": 38, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103310"},
       "au_treaties": recordedDeposits("sc"),
       ...genericDesc 
@@ -350,7 +350,7 @@ export const countryData = {
     { 
       "id": "706", "name": { "fr": "Somalie", "en": "Somalia" }, "flag": "🇸🇴", "iso2": "so", "aid": 15.5, "stock": "77972", "female": "44.9", 
       "history": [ { "year": 1990, "value": "478294" }, { "year": 2024, "value": "77972" } ], "remittances": null, "labour_participation": "41.2", "remittances_year": null, "labour_participation_year": 2022, "evolution": "0.4", 
-      "idp_conflict": 3347000, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 79, 
+      "idp_conflict": 3347000, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 79, 
       "normlex": {"fundamental": 8, "governance": 1, "technical": 17, "total": 26, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103112"},
       "au_treaties": recordedDeposits("so"),
       ...genericDesc,
@@ -358,7 +358,7 @@ export const countryData = {
     },
     {
       "id": "728", "name": { "fr": "Soudan du Sud", "en": "South Sudan" }, "flag": "🇸🇸", "iso2": "ss", "aid": 20.5, "stock": "914001", "female": "49.7", 
-      "history": [ { "year": 1990, "value": "652365" }, { "year": 2024, "value": "914001" } ], "remittances": 9.49, "labour_participation": "76.8", "remittances_year": 2015, "labour_participation_year": 2022, "evolution": "8.0", 
+      "history": [ { "year": 1990, "value": "652365" }, { "year": 2024, "value": "914001" } ], "remittances": 9.49, "labour_participation": "76.8", "remittances_year": 2015, "labour_participation_year": 2022, "evolution": "7.7", 
       "idp_conflict": 945000, "idp_disaster": 630000, "refugees_hosted": 571100, "avoi_2024": 9, 
       "normlex": {"fundamental": 7, "governance": 0, "technical": 0, "total": 7, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103154"},
       "au_treaties": recordedDeposits("ss"),
@@ -367,7 +367,7 @@ export const countryData = {
     { 
       "id": "729", "name": { "fr": "Soudan", "en": "Sudan" }, "flag": "🇸🇩", "iso2": "sd", "aid": 5.5, "stock": "2397113", "female": "50.3", 
       "history": [ { "year": 1990, "value": "1402896" }, { "year": 2024, "value": "2397113" } ], "remittances": 2.9, "labour_participation": "28.9", "remittances_year": 2022, "labour_participation_year": 2022, "evolution": "4.8", 
-      "idp_conflict": 9117000, "idp_disaster": 0, "refugees_hosted": 635000, "avoi_2024": 3, 
+      "idp_conflict": 9117000, "idp_disaster": null, "refugees_hosted": 635000, "avoi_2024": 3, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 7, "total": 19, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102958"},
       "au_treaties": recordedDeposits("sd"),
       ...genericDesc 
@@ -375,14 +375,14 @@ export const countryData = {
     { 
       "id": "834", "name": { "fr": "Tanzanie", "en": "Tanzania" }, "flag": "🇹🇿", "iso2": "tz", "aid": 3.5, "stock": "462371", "female": "50.0", 
       "history": [ { "year": 1990, "value": "574025" }, { "year": 2024, "value": "462371" } ], "remittances": 1.42, "labour_participation": "78.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.7", 
-      "idp_conflict": 0, "idp_disaster": 6300, "refugees_hosted": 0, "avoi_2024": 71, 
+      "idp_conflict": null, "idp_disaster": 6300, "refugees_hosted": 0, "avoi_2024": 71, 
       "normlex": {"fundamental": 8, "governance": 1, "technical": 28, "total": 37, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103136"},
       "au_treaties": recordedDeposits("tz"),
       ...genericDesc 
     },
     { 
       "id": "800", "name": { "fr": "Ouganda", "en": "Uganda" }, "flag": "🇺🇬", "iso2": "ug", "aid": 6.5, "stock": "2057759", "female": "55.0", 
-      "history": [ { "year": 1990, "value": "560570" }, { "year": 2024, "value": "2057759" } ], "remittances": 2.65, "labour_participation": "68.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.3", 
+      "history": [ { "year": 1990, "value": "560570" }, { "year": 2024, "value": "2057759" } ], "remittances": 2.65, "labour_participation": "68.9", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.1", 
       "idp_conflict": 2000, "idp_disaster": 20000, "refugees_hosted": 1900000, "avoi_2024": 40, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 21, "total": 32, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103324"},
       "au_treaties": recordedDeposits("ug"),
@@ -393,22 +393,22 @@ export const countryData = {
     { 
       "id": "24", "name": { "fr": "Angola", "en": "Angola" }, "flag": "🇦🇴", "iso2": "ao", "aid": 0.5, "stock": "676507", "female": "49.5", 
       "history": [ { "year": 1990, "value": "33517" }, { "year": 2024, "value": "676507" } ], "remittances": 0.04, "labour_participation": "80.3", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "1.8", 
-      "idp_conflict": 0, "idp_disaster": 27000, "refugees_hosted": 0, "avoi_2024": 36, 
+      "idp_conflict": null, "idp_disaster": 27000, "refugees_hosted": 0, "avoi_2024": 36, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 30, "total": 43, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:102951"},
       "au_treaties": recordedDeposits("ao"),
       ...genericDesc 
     },
     { 
       "id": "454", "name": { "fr": "Malawi", "en": "Malawi" }, "flag": "🇲🇼", "iso2": "mw", "aid": 9.5, "stock": "186719", "female": "51.1", 
-      "history": [ { "year": 1990, "value": "1127724" }, { "year": 2024, "value": "186719" } ], "remittances": 1.65, "labour_participation": "70.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.8", 
-      "idp_conflict": 0, "idp_disaster": 24000, "refugees_hosted": 0, "avoi_2024": 47, 
+      "history": [ { "year": 1990, "value": "1127724" }, { "year": 2024, "value": "186719" } ], "remittances": 1.65, "labour_participation": "70.2", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "0.9", 
+      "idp_conflict": null, "idp_disaster": 24000, "refugees_hosted": 0, "avoi_2024": 47, 
       "normlex": {"fundamental": 11, "governance": 3, "technical": 19, "total": 33, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103138"},
       "au_treaties": recordedDeposits("mw"),
       ...genericDesc 
     },
     { 
       "id": "508", "name": { "fr": "Mozambique", "en": "Mozambique" }, "flag": "🇲🇿", "iso2": "mz", "aid": 10.5, "stock": "353143", "female": "51.2", 
-      "history": [ { "year": 1990, "value": "122332" }, { "year": 2024, "value": "353143" } ], "remittances": 1.17, "labour_participation": "82.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.1", 
+      "history": [ { "year": 1990, "value": "122332" }, { "year": 2024, "value": "353143" } ], "remittances": 1.17, "labour_participation": "82.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.0", 
       "idp_conflict": 465000, "idp_disaster": 144000, "refugees_hosted": 0, "avoi_2024": 82, 
       "normlex": {"fundamental": 11, "governance": 3, "technical": 12, "total": 26, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103149"},
       "au_treaties": recordedDeposits("mz"),
@@ -417,7 +417,7 @@ export const countryData = {
     { 
       "id": "894", "name": { "fr": "Zambie", "en": "Zambia" }, "flag": "🇿🇲", "iso2": "zm", "aid": 4.5, "stock": "249205", "female": "48.1", 
       "history": [ { "year": 1990, "value": "279463" }, { "year": 2024, "value": "249205" } ], "remittances": 1.32, "labour_participation": "66.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "1.2", 
-      "idp_conflict": 0, "idp_disaster": 2300, "refugees_hosted": 0, "avoi_2024": 43, 
+      "idp_conflict": null, "idp_disaster": 2300, "refugees_hosted": 0, "avoi_2024": 43, 
       "normlex": {"fundamental": 10, "governance": 4, "technical": 35, "total": 49, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103233"},
       "au_treaties": recordedDeposits("zm"),
       ...genericDesc 
@@ -425,7 +425,7 @@ export const countryData = {
     { 
       "id": "716", "name": { "fr": "Zimbabwe", "en": "Zimbabwe" }, "flag": "🇿🇼", "iso2": "zw", "aid": 5.5, "stock": "429108", "female": "43.2", 
       "history": [ { "year": 1990, "value": "634621" }, { "year": 2024, "value": "429108" } ], "remittances": 8.45, "labour_participation": "69.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.6", 
-      "idp_conflict": 0, "idp_disaster": 2200, "refugees_hosted": 0, "avoi_2024": 47, 
+      "idp_conflict": null, "idp_disaster": 2200, "refugees_hosted": 0, "avoi_2024": 47, 
       "normlex": {"fundamental": 10, "governance": 3, "technical": 14, "total": 27, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103183"},
       "au_treaties": recordedDeposits("zw"),
       ...genericDesc,
@@ -433,8 +433,8 @@ export const countryData = {
     },
     {
       "id": "72", "name": { "fr": "Botswana", "en": "Botswana" }, "flag": "🇧🇼", "iso2": "bw", "aid": 0.8, "stock": "116402", "female": "43.0", 
-      "history": [ { "year": 1990, "value": "27510" }, { "year": 2024, "value": "116402" } ], "remittances": 0.67, "labour_participation": "76.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.4", 
-      "idp_conflict": 0, "idp_disaster": 7, "refugees_hosted": 0, "avoi_2024": 32, 
+      "history": [ { "year": 1990, "value": "27510" }, { "year": 2024, "value": "116402" } ], "remittances": 0.67, "labour_participation": "76.6", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.6", 
+      "idp_conflict": null, "idp_disaster": 7, "refugees_hosted": 0, "avoi_2024": 32, 
       "normlex": {"fundamental": 8, "governance": 3, "technical": 6, "total": 17, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103184"},
       "au_treaties": recordedDeposits("bw"),
       ...genericDesc 
@@ -442,31 +442,31 @@ export const countryData = {
     { 
       "id": "748", "name": { "fr": "Eswatini", "en": "Eswatini" }, "flag": "🇸🇿", "iso2": "sz", "aid": 5.5, "stock": "33268", "female": "48.5", 
       "history": [ { "year": 1990, "value": "74991" }, { "year": 2024, "value": "33268" } ], "remittances": 0.69, "labour_participation": "67.7", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "2.7", 
-      "idp_conflict": 0, "idp_disaster": 8, "refugees_hosted": 0, "avoi_2024": 32, 
+      "idp_conflict": null, "idp_disaster": 8, "refugees_hosted": 0, "avoi_2024": 32, 
       "normlex": {"fundamental": 8, "governance": 2, "technical": 23, "total": 33, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103185"},
       "au_treaties": recordedDeposits("sz"),
       ...genericDesc 
     },
     { 
       "id": "426", "name": { "fr": "Lesotho", "en": "Lesotho" }, "flag": "🇱🇸", "iso2": "ls", "aid": 8.5, "stock": "15039", "female": "45.8", 
-      "history": [ { "year": 1990, "value": "8240" }, { "year": 2024, "value": "15039" } ], "remittances": 20.72, "labour_participation": "63.8", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "0.7", 
-      "idp_conflict": 0, "idp_disaster": 0, "refugees_hosted": 0, "avoi_2024": 30, 
+      "history": [ { "year": 1990, "value": "8240" }, { "year": 2024, "value": "15039" } ], "remittances": 20.72, "labour_participation": "63.8", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "0.6", 
+      "idp_conflict": null, "idp_disaster": null, "refugees_hosted": 0, "avoi_2024": 30, 
       "normlex": {"fundamental": 11, "governance": 2, "technical": 14, "total": 27, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103186"},
       "au_treaties": recordedDeposits("ls"),
       ...genericDesc 
     },
     { 
       "id": "516", "name": { "fr": "Namibie", "en": "Namibia" }, "flag": "🇳🇦", "iso2": "na", "aid": 1.5, "stock": "116035", "female": "46.0", 
-      "history": [ { "year": 1990, "value": "120641" }, { "year": 2024, "value": "116035" } ], "remittances": 0.71, "labour_participation": "70.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "4.3", 
-      "idp_conflict": 0, "idp_disaster": 1300, "refugees_hosted": 0, "avoi_2024": 65, 
+      "history": [ { "year": 1990, "value": "120641" }, { "year": 2024, "value": "116035" } ], "remittances": 0.71, "labour_participation": "70.3", "remittances_year": 2024, "labour_participation_year": 2022, "evolution": "3.8", 
+      "idp_conflict": null, "idp_disaster": 1300, "refugees_hosted": 0, "avoi_2024": 65, 
       "normlex": {"fundamental": 9, "governance": 3, "technical": 7, "total": 19, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103187"},
       "au_treaties": recordedDeposits("na"),
       ...genericDesc 
     },
     { 
       "id": "710", "name": { "fr": "Afrique du Sud", "en": "South Africa" }, "flag": "🇿🇦", "iso2": "za", "aid": 0.5, "stock": "2631100", "female": "41.9", 
-      "history": [ { "year": 1990, "value": "1285707" }, { "year": 2024, "value": "2631100" } ], "remittances": 0.24, "labour_participation": "72.5", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "4.3", 
-      "idp_conflict": 0, "idp_disaster": 28000, "refugees_hosted": 0, "avoi_2024": 38, 
+      "history": [ { "year": 1990, "value": "1285707" }, { "year": 2024, "value": "2631100" } ], "remittances": 0.24, "labour_participation": "72.5", "remittances_year": 2025, "labour_participation_year": 2022, "evolution": "4.1", 
+      "idp_conflict": null, "idp_disaster": 28000, "refugees_hosted": 0, "avoi_2024": 38, 
       "normlex": {"fundamental": 9, "governance": 2, "technical": 17, "total": 28, "link": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:11110:0::NO::P11110_COUNTRY_ID:103188"},
       "au_treaties": recordedDeposits("za"),
       ...genericDesc 

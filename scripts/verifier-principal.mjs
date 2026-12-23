@@ -1,0 +1,18 @@
+// Maintained checks of currently published data and functionality.
+// Historical editorial snapshots remain available via verifier:historique.
+import { spawnSync } from 'node:child_process';
+const scripts = [
+  'verifier-le-fond-de-carte','verifier-les-regles','confronter-les-versions',
+  'verifier-l-echelle','verifier-les-comptes','relever-les-definitions-doubles',
+  'relever-les-attributions','verifier-communautes','verifier-comparaisons',
+  'verifier-corridors','verifier-donnees-africaines','verifier-pdf','verifier-perimetres',
+  'verifier-sejours','verifier-traites','verifier-visas','verifier-la-nuit',
+];
+const failed=[];
+for (const script of scripts) {
+  console.log('\n── '+script);
+  const result=spawnSync(process.execPath,['scripts/'+script+'.mjs'],{stdio:'inherit'});
+  if(result.status!==0)failed.push(script);
+}
+console.log('\n'+(scripts.length-failed.length)+'/'+scripts.length+' suites réussies.');
+if(failed.length){console.error('Échecs : '+failed.join(', '));process.exitCode=1;}
