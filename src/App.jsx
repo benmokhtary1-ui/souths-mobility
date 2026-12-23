@@ -9592,21 +9592,19 @@ const DispersionMillesimes = ({ lang }) => {
   ];
 
   return (
-    <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
-      <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-        {L('Transferts reçus par pays et année de référence','Remittances by country and reference year')}
-      </h2>
-      <Prose className="text-sm text-slate-500 leading-relaxed max-w-3xl mb-8" lang={lang}>{L(
-        `Les fiches indiquent la dernière valeur disponible pour chaque pays. Elle date de ${d.ancien} à ${d.recent} selon le pays. L’année la plus fréquente est ${d.domine[0]} (${d.domine[1]} pays sur ${d.total}). Pour ${d.sans} pays, la base ne contient aucune valeur. Une case vide ne signifie donc pas que les ménages n’ont rien reçu.`,
-        `Country profiles show the most recent value available for each country. These figures range from ${d.ancien} to ${d.recent}. The most common year is ${d.domine[0]} (${d.domine[1]} of ${d.total} countries). The database has no figure for ${d.sans} countries. A blank cell tells us nothing about whether households received money.`
+    <div className="method-vintage-example" role="group" aria-labelledby="vintage-example-title">
+      <h4 id="vintage-example-title">{L('Exemple : les transferts de fonds reçus','Example: remittances received')}</h4>
+      <Prose className="method-vintage-lead" lang={lang}>{L(
+        `Cette série illustre pourquoi un millésime unique serait trompeur : la dernière valeur disponible pour chaque pays date de ${d.ancien} à ${d.recent} selon le pays. L’année la plus fréquente est ${d.domine[0]} (${d.domine[1]} pays sur ${d.total}). Pour ${d.sans} pays, la base ne contient aucune valeur. Une case vide ne signifie donc pas que les ménages n’ont rien reçu.`,
+        `This series illustrates why using a single reference year would be misleading: the latest available figure for each country ranges from ${d.ancien} to ${d.recent}. The most common year is ${d.domine[0]} (${d.domine[1]} of ${d.total} countries). The database has no figure for ${d.sans} countries. A blank cell does not tell us whether households received money.`
       )}</Prose>
 
-      <div className="flex items-baseline justify-between gap-4 mb-3">
+      <div className="method-vintage-label">
         <span className="surtitre">{L('Année de référence déclarée', 'Declared reference year')}</span>
         <span className="surtitre">{L(`sur ${d.total} États`, `out of ${d.total} states`)}</span>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="method-vintage-rows">
         {lignes.map((r, idx) => (
           <div key={r.cle} className="vintage-row flex items-center gap-3">
             <span className="text-[13px] font-semibold w-40 shrink-0 leading-snug tabular-nums"
@@ -9631,7 +9629,7 @@ const DispersionMillesimes = ({ lang }) => {
       <Sources lang={lang} items={[{label:L('Banque mondiale · Transferts personnels reçus (% du PIB)','World Bank · Personal remittances received (% of GDP)'),
         url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'}]}
         note={L('Répartition calculée à partir des années indiquées dans les fiches pays, sans interpolation.','Distribution calculated from the years in the country profiles, without interpolation.')}/>
-    </Reveal>
+    </div>
   );
 };
 
@@ -9655,9 +9653,8 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
     </div>
     <section className="framing-conventions">
       <h3>{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</h3>
-      <dl>{methodConventions.map((c,i)=><div key={i}><dt>{tr(c.label,lang)} <small>{tr(c.value,lang)}</small></dt><dd>{tr(c.detail,lang)}</dd></div>)}</dl>
+      <dl>{methodConventions.map((c,i)=><div key={i}><dt>{tr(c.label,lang)} <small>{tr(c.value,lang)}</small></dt><dd>{tr(c.detail,lang)}{c.label.fr==='Millésimes'&&<DispersionMillesimes lang={lang}/>}</dd></div>)}</dl>
     </section>
-    <DispersionMillesimes lang={lang}/>
     <ContributionKit lang={lang} exportRows={exportRows}/>
 
   </div>
@@ -9704,6 +9701,20 @@ const authorPublications = [
 ];
 
 const authorMedia = [
+  {
+    outlet: "Medi1TV Afrique", kind: 'tv', year: 2026,
+    title: { fr: "Gouvernance migratoire : le symposium ATLAS et l’approche humaniste du Maroc", en: "Migration governance: the ATLAS symposium and Morocco’s human-centred approach" },
+    date: { fr: "18 nov. 2026", en: "18 Nov. 2026" },
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://www.medi1news.com/fr/article/416404.html"
+  },
+  {
+    outlet: "Medi1TV Afrique", kind: 'tv', year: 2026,
+    title: { fr: "Le nouveau dispositif d’accueil des réfugiés au Royaume-Uni", en: "The United Kingdom’s new refugee admission scheme" },
+    date: { fr: "29 sept. 2026", en: "29 Sep. 2026" },
+    role: { fr: "Expert invité", en: "Guest expert" },
+    url: "https://medi1tv.com/fr/reportage/410064/Le-Royaume-Uni-ouvre-un-nouveau-dispositif-d-accueil-de-r%C3%A9fugi%C3%A9s--Analyse-de-Yassine-Ben-Mokhtar"
+  },
   {
     outlet: "Medi1TV Afrique", kind: 'tv', year: 2026,
     title: { fr: "L’Espagne à contre-courant de la politique migratoire de l’UE", en: "Spain against the grain of EU migration policy" },
@@ -9824,7 +9835,8 @@ function MarqueExpliquee({lang = 'fr'}) {
       <BrandMark tone="dark" className="study-symbol" isoler={part} />
     </div>
     <div>
-      <h2 id="marque-sens-titre"><i lang="la">E pluribus unum</i></h2>
+      <span className="essay-kicker">{L("L’identité visuelle du Hub","The Hub’s visual identity")}</span>
+      <h3 id="marque-sens-titre"><i lang="la">E pluribus unum</i></h3>
       <p>{L('De plusieurs, un. Découvrez les cinq éléments de l’emblème.', 'Out of many, one. Explore the five parts of the emblem.')}</p>
       <div className="study-controls">
         {[[null,['Ensemble','All']], ...MARQUE_SENS].map(([key,labels]) =>
@@ -9875,43 +9887,33 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
       </section>
 
 
-      <details className="editorial-depth"><summary data-chapter>{L("L’identité visuelle du Hub","The Hub’s visual identity")}</summary><div className="depth-content"><MarqueExpliquee lang={lang}/></div></details>
-
-      <div className="bg-slate-50 p-8 md:p-10 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-10">
-        <div className="flex-1 space-y-4">
-          <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">{text.about.founder_title}</h2>
-          <div className="text-sm text-slate-600 leading-relaxed space-y-3 text-start">
+      <section className="hub-identity-panel" aria-labelledby="identity-panel-title">
+        <header className="hub-identity-heading">
+          <span className="essay-kicker">{L('African Mobility Hub','African Mobility Hub')}</span>
+          <h2 id="identity-panel-title">{L('Le Hub et son auteur','The Hub and its author')}</h2>
+        </header>
+        <MarqueExpliquee lang={lang}/>
+        <div className="hub-identity-columns">
+          <div className="hub-identity-bio">
+            <h3>{text.about.founder_title}</h3>
             <Prose lang={lang}>{text.about.founder_p1}</Prose>
             <Prose lang={lang}>{text.about.founder_p2}</Prose>
             <Prose lang={lang}>{text.about.founder_p3}</Prose>
-            <Prose className="text-xs text-slate-500 border-s-2 border-slate-300 ps-3 mt-4" lang={lang}>{text.about.founder_p4}</Prose>
+            <Prose className="identity-note" lang={lang}>{text.about.founder_p4}</Prose>
           </div>
-        </div>
-
-        <div className="flex-1 flex flex-col justify-between space-y-6">
-          <div>
-            <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">{text.about.collab_title}</h2>
-            <Prose className="text-sm text-slate-600 leading-relaxed mb-4" lang={lang}>{text.about.collab_p1}</Prose>
-            <Prose className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3" lang={lang}>{text.about.contact_p}</Prose>
-            
-            <div className="flex flex-col gap-3">
-              <ProjectContact className="inline-flex items-center space-x-3 bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 hover:text-blue-700 hover:border-blue-200 px-4 py-3 rounded-md transition-colors shadow-sm w-fit" />
-              <a href="https://www.linkedin.com/in/yassine-b-m" target="_blank" rel="noopener noreferrer" 
-                 className="inline-flex items-center space-x-3 bg-[#0a66c2] hover:bg-[#084e96] text-white px-4 py-3 rounded-md transition-colors shadow-sm w-fit">
-                <LinkedInIcon className="w-4 h-4" />
-                <span className="text-sm font-bold">Yassine Ben Mokhtar</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-70 ms-1" />
+          <div className="hub-identity-contact">
+            <h3>{text.about.collab_title}</h3>
+            <Prose lang={lang}>{text.about.collab_p1}</Prose>
+            <Prose className="identity-note" lang={lang}>{text.about.contact_p}</Prose>
+            <div className="identity-contact-links">
+              <ProjectContact className="identity-link"/>
+              <a href="https://www.linkedin.com/in/yassine-b-m" target="_blank" rel="noopener noreferrer" className="identity-link">
+                <LinkedInIcon className="w-4 h-4" /><span>Yassine Ben Mokhtar</span><ExternalLink size={13} aria-hidden="true"/>
               </a>
             </div>
-          </div>
-
-          <div className="bg-amber-50 text-amber-800 text-xs p-4 rounded-md border border-amber-200 leading-relaxed">
-            {text.about.disclaimer}
+            <p className="identity-note">{text.about.disclaimer}</p>
           </div>
         </div>
-      </div>
-
-
       {/* Travaux de l’auteur : replies par defaut.
 
           Les deux registres s’affichaient en grand, cote a cote, en
@@ -9919,12 +9921,9 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           palmares deploye passe avant la methode qu’on est venu lire. Ils
           gardent leur place et tout leur contenu, mais ne s’ouvrent que si on
           le demande — un volet a la fois. */}
-      <div className="bg-white border border-slate-200 shadow-sm overflow-hidden">
-        <div className="flex flex-wrap items-center gap-2 px-5 py-3">
-          <span className="surtitre" style={{ letterSpacing: '.16em', color: 'var(--label)' }}>
-            {tr({ fr: "Travaux de l’auteur", en: "Author’s work" }, lang)}
-          </span>
-          <span className="h-px flex-1 min-w-6" style={{ backgroundColor: 'var(--rule)' }} aria-hidden="true" />
+      <div className="hub-identity-works">
+        <div className="identity-works-heading">
+          <h3>{L('Travaux de l’auteur','Author’s work')}</h3>
           {/* Le cadre serre les boutons, pas l’étiquette de la rangée. */}
           <span className="bascule-groupe">
           {[
@@ -9951,16 +9950,16 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
         </div>
 
         {voletAuteur === 'publications' && (
-          <div className="border-t border-slate-100 animate-in fade-in duration-300">
-            <div className="px-7 pt-4">
+          <div className="identity-works-body animate-in fade-in duration-300">
+            <div className="identity-work-profile">
               <a href="https://shs.cairn.info/publications-de-yassine-ben-mokhtar--773358?lang=fr" target="_blank" rel="noopener noreferrer"
                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-blue-700 hover:underline">
                 {tr({ fr: "Profil Cairn.info", en: "Cairn.info profile" }, lang)} <ExternalLink className="w-2.5 h-2.5" />
               </a>
             </div>
-            <ol className="divide-y divide-slate-100">
+            <ol className="identity-publications">
             {[...authorPublications].sort((a, b) => b.year - a.year).map((pub, idx) => (
-            <li key={idx} className="group flex gap-4 px-7 py-4 hover:bg-slate-50/70 transition-colors">
+            <li key={idx} className="identity-publication-row">
             <span className="shrink-0 w-10 pt-0.5 font-serif font-bold text-slate-300 text-sm tabular-nums group-hover:text-blue-500 transition-colors">
             {pub.year}
             </span>
@@ -9983,19 +9982,18 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
         )}
 
         {voletAuteur === 'medias' && (
-          <div className="border-t border-slate-100 px-7 py-5 animate-in fade-in duration-300">
+          <div className="identity-works-body animate-in fade-in duration-300">
             {[...new Set(authorMedia.map(m => m.year))].map((yr) => (
-            <div key={yr} className="mb-5 last:mb-0">
+            <div key={yr} className="identity-media-year">
             <div className="flex items-center gap-3 mb-2.5">
             <span className="font-serif font-bold text-slate-800 text-sm tabular-nums">{yr}</span>
             <span className="h-px flex-1 bg-slate-100"></span>
             </div>
-            <ul className="relative ps-4 border-s border-slate-200 space-y-3">
+            <ul className="identity-media-list">
             {authorMedia.filter(m => m.year === yr).map((m, idx) => {
             const st = mediaKindStyle[m.kind] || mediaKindStyle.press;
             return (
-            <li key={idx} className="relative group">
-            <span className={`absolute -start-[1.3rem] top-1.5 w-2 h-2 rounded-full ring-2 ring-white transition-transform group-hover:scale-150 ${st.dot}`}></span>
+            <li key={idx} className="identity-media-row">
             <div className="flex flex-wrap items-center gap-2 mb-0.5">
             <span className={`text-[9px] font-bold uppercase tracking-widest border px-1.5 py-0.5 rounded-sm ${st.chip}`}>{m.outlet}</span>
             <span className="text-[10px] font-bold text-slate-400 tabular-nums">{tr(m.date, lang)}</span>
@@ -10006,7 +10004,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
             <a href={m.url} target="_blank" rel="noopener noreferrer"
             className="text-xs text-slate-700 leading-relaxed hover:text-rose-800 hover:underline inline-flex items-start gap-1.5">
             {tr(m.title, lang)}
-            {/youtu\.?be/.test(m.url)
+            {m.kind==='tv'||/youtu\.?be/.test(m.url)
               ? <span className="surtitre not-italic inline-flex items-center gap-1 shrink-0 mt-0.5" style={{ color: 'var(--accent-deep)' }}>
                   <PlayCircle className="w-3 h-3" aria-hidden="true" />
                   {tr({ fr: 'Voir', en: 'Watch' }, lang)}
@@ -10026,24 +10024,24 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
         )}
       </div>
 
-      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm group hover:border-blue-300 transition-colors">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+      <div className="hub-identity-citation">
+        <div className="identity-citation-heading">
           <div className="flex items-center space-x-2">
-            <Quote className="w-5 h-5 text-blue-500" />
-            <h4 className="surtitre">{text.about.citation_title}</h4>
+            <Quote className="w-5 h-5" aria-hidden="true" />
+            <h3>{text.about.citation_title}</h3>
           </div>
           
           <button 
             onClick={handleCopyCitation}
-            className={`inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-sm text-xs font-bold transition-all border shadow-sm w-full sm:w-auto
-            ${isCopied ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'}`}
+            className="identity-copy" data-copied={isCopied}
           >
             {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             <span>{isCopied ? (tr({ fr: 'Copié !', en: 'Copied!' }, lang)) : (tr({ fr: 'Copier', en: 'Copy' }, lang))}</span>
           </button>
         </div>
-        <Prose className="text-sm text-slate-600 font-serif border-s-2 border-blue-500 ps-4 leading-relaxed" lang={lang}>{text.about.citation_text}</Prose>
+        <Prose className="identity-citation-text" lang={lang}>{text.about.citation_text}</Prose>
       </div>
+      </section>
     </section>
   );
 };
