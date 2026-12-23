@@ -27,13 +27,13 @@ export const pairs=[
 ];
 
 const questions={
-  'support-easy':['Dans les pays où la libre circulation est la plus soutenue, juge-t-on aussi le passage plus facile ?','Where support for free movement is higher, do more people say borders are easy to cross?'],
-  'support-visa':['Les pays dont les habitants souhaitent circuler plus librement facilitent-ils aussi l’entrée des autres Africains ?','Do countries whose residents favour free movement also make it easier for other Africans to enter?'],
-  'stock-refuge':['Les pays où vivent le plus de migrants internationaux accueillent-ils aussi le plus de réfugiés ?','Do countries with the largest international migrant populations also host the most refugees?'],
-  'share-refuge':['Que devient le lien avec l’accueil de réfugiés quand on rapporte le nombre de migrants à la population ?','What changes when we compare refugees hosted with migrants as a share of the population?'],
-  'lot-cash':['Pense-t-on davantage à émigrer là où les transferts pèsent plus lourd dans l’économie ?','Do more people give serious thought to leaving where remittances account for a larger share of GDP?'],
-  'women-share':['La part des femmes parmi les migrants varie-t-elle avec la part des migrants dans la population ?','Does the share of women among migrants vary with the share of migrants in the population?'],
-  'visa-share':['Les pays les plus ouverts en 2026 comptaient-ils déjà une forte proportion de migrants en 2024 ?','Did the most open countries in 2026 already have a high migrant share in 2024?']
+  'support-easy':['Soutien à la libre circulation et facilité perçue de franchissement des frontières','Support for free movement and perceived ease of crossing borders'],
+  'support-visa':['Soutien à la libre circulation et ouverture des visas','Support for free movement and visa openness'],
+  'stock-refuge':['Stocks de migrants internationaux et effectifs de réfugiés accueillis','International migrant stocks and hosted refugee populations'],
+  'share-refuge':['Part des migrants dans la population et effectifs de réfugiés accueillis','Population share of migrants and hosted refugee populations'],
+  'lot-cash':['Intentions d’émigration et poids des transferts dans le PIB','Emigration intentions and remittances as a share of GDP'],
+  'women-share':['Part des femmes dans les stocks migratoires et part des migrants dans la population','Share of women in migrant stocks and share of migrants in the population'],
+  'visa-share':['Ouverture des visas en 2026 et part des migrants dans la population en 2024','Visa openness in 2026 and migrant share of population in 2024']
 };
 export const producers={
   support:'Afrobarometer · Fig. 7',easy:'Afrobarometer · Fig. 8',lot:'Afrobarometer · Fig. 9',

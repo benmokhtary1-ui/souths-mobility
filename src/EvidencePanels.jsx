@@ -21,9 +21,9 @@ const topics=[
 export const opinionLayers=topics.map(([key,fr,en],i)=>({
   cle:['opinion','frontieres','aspirations'][i],
   question:[
-    {fr:'Où la libre circulation régionale est-elle soutenue ?',en:'Where is regional free movement supported?'},
-    {fr:'Où le passage des frontières paraît-il difficile ?',en:'Where is crossing borders seen as difficult?'},
-    {fr:'Où envisage-t-on le plus d’émigrer ?',en:'Where do people think most about emigrating?'}
+    {fr:'Soutien à la libre circulation régionale',en:'Support for regional free movement'},
+    {fr:'Difficultés perçues de franchissement des frontières',en:'Perceived difficulties crossing borders'},
+    {fr:'Intentions d’émigration',en:'Emigration intentions'}
   ][i],
   ind:()=>({key,label:{fr,en},unit:'%',get:c=>voices[c.iso2]?.[key]??NaN,
     hint:{fr:'Afrobarometer · 2024–2025 · 38 pays · figure '+(7+i),en:'Afrobarometer · 2024–2025 · 38 countries · Figure '+(7+i)},
@@ -41,7 +41,7 @@ export function SurveyPanel({lang,iso,exportRows}) {
   const row=voices[selected];
   const Tag=iso?'div':'section';
   return <Tag className="evidence-panel">
-    <h3 data-chapter={iso?undefined:''}>{L('La mobilité vue par les habitants','Mobility through residents’ eyes')}</h3>
+    <h3 data-chapter={iso?undefined:''}>{L('Perceptions des mobilités','Perceptions of mobility')}</h3>
     {!iso && <>
       <p>{L('Dans les 38 pays enquêtés en 2024–2025, 45 % des adultes en moyenne ont envisagé d’émigrer, dont 25 % qui y ont beaucoup pensé. Sur les 31 pays également interrogés en 2016–2018, cette dernière part est passée de 18 à 25 %.','Across 38 countries surveyed in 2024–2025, 45% of adults on average considered emigrating, including 25% who gave it a lot of thought. Across 31 countries also surveyed in 2016–2018, the latter share rose from 18% to 25%.')}</p>
       <select aria-label={L('Pays de l’enquête','Survey country')} value={pick} onChange={e=>setPick(e.target.value)}>
@@ -66,7 +66,7 @@ export function SurveyPanel({lang,iso,exportRows}) {
     <Sources lang={lang} items={[{url:voicesURL+'#page=15',label:'Afrobarometer · African Insights 2026 · fig. 7–11'}]}/>
     {exportRows && <PageExport><button type="button" onClick={()=>exportRows('Afrobarometer_R10.csv',countries.map(c=>({iso2:c.iso2,country:name(c,lang),surveyed:!!voices[c.iso2],period:'2024-2025',...surveyCSV(c.iso2),source:voicesURL})))}>
       {L('Enquête · CSV','Survey · CSV')}</button></PageExport>}
-    {!iso && <div className="evidence-inline-note"><strong>{L('Lecture des sept colonnes','Reading the seven columns')}</strong>
+    {!iso && <div className="evidence-inline-note"><strong>{L('Variables de l’enquête','Survey variables')}</strong>
       <p>{L('Les colonnes support et limit opposent libre circulation et limitation des passages. Easy et difficult regroupent les réponses faciles et difficiles, y compris les extrêmes. Lot, some et little indiquent combien les personnes ont pensé à émigrer. Chaque chiffre est un pourcentage publié, arrondi séparément. Les réponses résiduelles sont exclues des colonnes. Les 16 lignes vides signalent une absence de couverture.','Support and limit are preferences on regional movement. Easy and difficult include very easy and very difficult. Lot, some and little measure how much people have thought about emigrating. Each percentage is rounded separately. Other answers are omitted. Empty fields mark the 16 countries outside the survey.')}</p>
     </div>}
   </Tag>;
@@ -82,7 +82,7 @@ export function LabourTrend({lang,exportRows}){
   }
   const fmt=n=>n.toLocaleString(lang,{minimumFractionDigits:1});
   return <section className="evidence-panel">
-    <h2>{L('Qui participe au marché du travail en Afrique ?','Who participates in Africa’s labour market?')}</h2>
+    <h2>{L('Population active migrante en Afrique','Migrant labour force in Africa')}</h2>
     <p>{L('En 2022, sur 20,4 millions de migrants internationaux en âge de travailler, 13,1 millions faisaient partie de la population active. Sont compris les actifs en emploi et au chômage.','In 2022, 13.1 million of the 20.4 million working-age international migrants were in the labour force, including both employed and unemployed people.')}</p>
     <div className="trend-stage">
       <div className="trend-values" aria-live="polite">
@@ -213,7 +213,7 @@ export function FieldNotes({lang,topic,exportRows}){
   const row=ugandaBorders.find(r=>r.post===post);
   const label=r=>r.post==='Others'?L('Autres postes','Other posts'):r.post;
   if(topic==='borders')return <section className="evidence-panel">
-    <h2>{L('Ouganda · Que compte un poste-frontière ?','Uganda · What does a border post count?')}</h2>
+    <h2>{L('Ouganda · Passages frontaliers enregistrés','Uganda · Recorded border crossings')}</h2>
     <p>{L('En 2024, les autorités ont enregistré 2 061 000 entrées et 2 250 000 sorties. Une même personne peut traverser plusieurs fois. La différence entre les deux volumes ne donne donc pas le solde migratoire.','In 2024, authorities recorded 2,061,000 arrivals and 2,250,000 departures. Repeat crossings count each time. The difference does not measure net migration.')}</p>
     <select aria-label={L('Point de passage','Crossing point')} value={post} onChange={e=>setPost(e.target.value)}>
       {ugandaBorders.map(r=><option value={r.post} key={r.post}>{label(r)}</option>)}
@@ -227,17 +227,17 @@ export function FieldNotes({lang,topic,exportRows}){
     <PageExport><button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button></PageExport>
   </section>;
   if(topic==='climate')return <section className="evidence-panel">
-    <h2>{L('Quand se déplacer fait partie du métier','When movement is part of a livelihood')}</h2>
+    <h2>{L('Mobilité transfrontalière et moyens de subsistance','Cross-border mobility and livelihoods')}</h2>
     <p>{L('Dans la Corne de l’Afrique, les accords de transhumance traitent aussi des itinéraires, des pâturages et des mesures sanitaires. Un trajet pastoral saisonnier ne suffit pas à établir un déplacement forcé. Après une sécheresse, comparer le calendrier habituel, la durée de l’absence et la possibilité de revenir.','In the Horn of Africa, transhumance agreements also cover routes, pasture and animal health. A seasonal journey alone does not establish displacement. After drought, compare usual timing, duration away and the ability to return.')}</p>
     <small>{L('Un suivi de troupeaux mesure des animaux. Pour identifier les personnes immobilisées, il faut aussi enquêter auprès des ménages restés sur place.','Herd monitoring counts animals. Identifying involuntary immobility also requires interviewing households that stayed behind.')}</small>
     <Sources lang={lang} items={[{url:igadURL,label:'IGAD · ICPALD · 2025'}]}/>
   </section>;
   return <section className="evidence-panel">
-    <h2>{L('Afrique du Sud · Changer de province','South Africa · Moving between provinces')}</h2>
+    <h2>{L('Afrique du Sud · Migrations interprovinciales','South Africa · Interprovincial migration')}</h2>
     <p>{L('Statistics South Africa estime que 9,1 millions de personnes avaient changé de province au cours de leur vie. Pour la période de novembre 2017 à novembre 2022, l’enquête recense au moins 1,53 million de migrants internes. Les périodes se recoupent. Les additionner compterait deux fois une partie des personnes.','Statistics South Africa estimates that 9.1 million people had moved between provinces in their lifetimes. At least 1.53 million moved between November 2017 and November 2022. Adding the estimates would double-count some people.')}</p>
     <small>{L('Pour planifier les transports ou les services urbains, compléter les stocks internationaux par les changements de résidence internes. Les navettes quotidiennes demandent encore une autre enquête.','For transport or urban planning, combine international stock analysis with internal changes of residence. Daily commuting requires a separate survey.')}</small>
     <Sources lang={lang} items={[{url:statsSA,label:'Stats SA · IES 2022/23'}]}/>
-    <h3>{L('Maroc et Ghana · Quelle limite a-t-on franchie ?','Morocco and Ghana · Which boundary was crossed?')}</h3>
+    <h3>{L('Maroc et Ghana · Échelles de mobilité interne','Morocco and Ghana · Scales of internal mobility')}</h3>
     <p>{L('Au Maroc, le RGPH 2024 retient le changement de commune et une condition de durée de résidence. Une personne qui déménage dans la même province peut donc entrer dans le décompte marocain et échapper à une mesure interprovinciale. Au Ghana, le recensement de 2021 permet aussi de croiser la mobilité et les conditions de vie.','Morocco’s 2024 census combines a change of municipality with a residence-duration criterion. A move within a province may count in Morocco but disappear from an interprovincial measure. Ghana’s 2021 census also relates mobility to living conditions.')}</p>
     <Sources lang={lang} items={fieldSources.slice(0,2).map(s=>({label:s[1],url:s[3]}))}/>
   </section>;
@@ -260,7 +260,7 @@ export function Ghana({lang,exportRows}){
   const [index,setIndex]=useState(0);
   const current=ghanaSeries[index];
   return <section className="evidence-panel">
-    <h2>{L('Ghana · Pourquoi partir et où vivre ?','Ghana · Why leave and where to live?')}</h2>
+    <h2>{L('Ghana · Motifs de migration et lieux de résidence','Ghana · Reasons for migration and places of residence')}</h2>
     <p>{L('Le recensement de 2021 distingue les motifs déclarés des émigrés de 15 ans ou plus et les destinations de l’ensemble des émigrés recensés.','The 2021 census reports reasons for emigrants aged 15 or older and destinations for all recorded emigrants.')}</p>
     <div className="bascule-groupe flex flex-wrap gap-2">
       {ghanaSeries.map((s,i)=><button type="button" key={s.key} className="couche-btn" aria-pressed={i===index} data-actif={i===index?'true':'false'} onClick={()=>setIndex(i)}>{tr(s,lang)}</button>)}
@@ -289,7 +289,7 @@ export function Coverage({lang,exportRows}){
   const coverage=series.map(s=>countries.length-s.missing.length);
   const min=Math.min(...coverage),max=Math.max(...coverage);
   return <section className="evidence-panel">
-    <h2>{L('Quels pays peut-on comparer ?','Which countries can we compare?')}</h2>
+    <h2>{L('Couverture géographique des séries','Geographical coverage of the series')}</h2>
     <p>{L('Selon l’indicateur, le nombre de pays documentés varie de '+min+' à '+max+'. Pour comparer deux séries, on ne retient que les pays présents dans les deux. Changer d’indicateur peut donc changer le groupe étudié.','Depending on the indicator, coverage varies from '+min+' to '+max+' countries. Only countries present in both series enter a comparison. Choosing another indicator can therefore change the group being studied.')}</p>
     <details><summary>{L('Couverture par indicateur','Coverage by indicator')} · {series.length}</summary>
     <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.')}</p>

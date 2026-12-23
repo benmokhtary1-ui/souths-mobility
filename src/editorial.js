@@ -1,4 +1,4 @@
-// One heading, one question and one short reading instruction per view.
+// A descriptive heading and scope statement for each view.
 // Longer interpretations stay with their evidence in the sections below.
 const intros = {
   home: [
@@ -6,41 +6,41 @@ const intros = {
     ['African Mobility Hub','An African perspective','on mobility','Open data, legal texts and analysis grounded in the realities of 54 African countries, to inform public debate and decision-making.'],
     ['African Mobility Hub']],
   atlas: [
-    ['Atlas','Comment les mobilités','varient-elles selon les pays ?','Choisissez une question, puis un pays pour consulter sa fiche.'],
-    ['Atlas','How does mobility','vary across countries?','Choose a question, then select a country to explore its profile.']],
+    ['Atlas','Mobilités et','comparaisons nationales','Cartographie des indicateurs et fiches détaillées des 54 pays.'],
+    ['Atlas','Mobility and','country comparisons','Indicator maps and detailed profiles for the 54 countries.']],
   evidence: [
-    ['Vérification','Que disent','les sources ?','Comparez {enonces} affirmations aux données disponibles. Chaque fiche présente un verdict, les sources et leurs limites.'],
-    ['Evidence check','What does','the evidence show?','Check {enonces} claims against the available data. Each entry presents a verdict, its sources and their limits.']],
+    ['Vérification','Vérification des','affirmations','{enonces} affirmations examinées à partir des données disponibles, avec verdict, références et limites méthodologiques.'],
+    ['Evidence check','Evidence','assessment','{enonces} claims assessed against the available data, with a verdict, references and methodological limitations.']],
   data: [
-    ['Données','Comment mesure-t-on','les mobilités ?','Comparez les recensements, les sources et la couverture des indicateurs.'],
-    ['Data','How is mobility','measured?','Compare census rounds, sources and indicator coverage.']],
+    ['Données','Sources et','couverture statistique','Recensements, enquêtes, registres et couverture des indicateurs de mobilité.'],
+    ['Data','Sources and','statistical coverage','Censuses, surveys, registers and coverage of mobility indicators.']],
   forced: [
-    ['Mobilités · Déplacements forcés','Où les personnes déplacées','trouvent-elles refuge ?','Distinguez les déplacements internes des situations de refuge au-delà des frontières.'],
-    ['Mobility · Forced displacement','Where do displaced people','find refuge?','Compare displacement within a country with refuge across borders.']],
+    ['Mobilités · Déplacements forcés','Déplacements forcés','et protection','Déplacements internes, réfugiés, demandeurs d’asile et apatridie.'],
+    ['Mobility · Forced displacement','Forced displacement','and protection','Internal displacement, refugees, asylum seekers and statelessness.']],
   labour: [
-    ['Mobilités · Travail','Quelle place occupent les migrants','sur le marché du travail ?','Examinez les taux d’activité et le rôle des transferts des diasporas.'],
-    ['Mobility · Work','How do migrants participate','in labour markets?','Explore labour force participation and the role of remittances.']],
+    ['Mobilités · Travail','Migration de travail','et droits sociaux','Population active migrante, transferts de fonds et instruments de protection des travailleurs.'],
+    ['Mobility · Work','Labour migration','and social rights','Migrant labour force, remittances and instruments protecting workers.']],
   climat: [
-    ['Mobilités · Climat','Où les catastrophes','déplacent-elles le plus de personnes ?','Comparez les déplacements internes liés aux catastrophes et aux conflits. Les catastrophes incluent aussi les séismes.'],
-    ['Mobility · Climate','Where do disasters','displace the most people?','Compare internal displacement associated with disasters and conflict. Disasters include earthquakes.']],
+    ['Mobilités · Climat','Mobilités, climat','et environnement','Déplacements internes liés aux catastrophes, y compris les séismes, et comparaison avec les déplacements dus aux conflits.'],
+    ['Mobility · Climate','Mobility, climate','and the environment','Internal displacement associated with disasters, including earthquakes, compared with conflict displacement.']],
   corridors: [
-    ['Mobilités · Corridors','Quels pays relient','les corridors migratoires ?','Distinguez les personnes établies à destination des passages enregistrés sur une route.'],
-    ['Mobility · Corridors','Which countries do','migration corridors connect?','Distinguish people living at a destination from crossings recorded along a route.']],
+    ['Mobilités · Corridors','Corridors migratoires','et circulations transfrontalières','Stocks bilatéraux de migrants et études documentées de circulations transfrontalières.'],
+    ['Mobility · Corridors','Migration corridors','and cross-border mobility','Bilateral migrant stocks and documented studies of cross-border movement.']],
   governance: [
-    ['Gouvernance','Quels engagements','les États ont-ils pris ?','Examinez les instruments de l’Union africaine, les cadres régionaux et les ratifications par pays.'],
-    ['Governance','What commitments','have states made?','Explore African Union instruments, regional frameworks and ratifications by country.']],
+    ['Gouvernance','Gouvernance','des mobilités','Instruments de l’Union africaine, cadres régionaux, règles nationales et engagements internationaux.'],
+    ['Governance','Mobility','governance','African Union instruments, regional frameworks, national rules and international commitments.']],
   about: [
-    ['À propos','Qui porte','African Mobility Hub ?','Découvrez la recherche, les choix éditoriaux et les principes d’indépendance de la plateforme.'],
-    ['About','Who is behind','African Mobility Hub?','Explore the research, editorial choices and principles of independence behind the platform.']],
+    ['À propos','African Mobility Hub','— projet et méthode','Cadre de recherche, méthode et indépendance éditoriale.'],
+    ['About','African Mobility Hub','— project and method','Research framework, method and editorial independence.']],
   library: [
-    ['Bibliothèque','D’où viennent','les données ?','Retrouvez les publications, les bases de données et les textes juridiques utilisés dans les analyses.'],
-    ['Library','Where do the data','come from?','Find the publications, datasets and legal instruments used in the analyses.']],
+    ['Bibliothèque','Bibliothèque','documentaire','Publications, bases de données et instruments juridiques utilisés dans les analyses.'],
+    ['Library','Reference','library','Publications, datasets and legal instruments used in the analyses.']],
   glossary: [
-    ['Glossaire','Que recouvrent','les termes employés ?','Consultez les définitions et comparez les usages selon les institutions.'],
-    ['Glossary','What do','the terms mean?','Look up definitions and compare how institutions use each term.']],
+    ['Glossaire','Glossaire des','mobilités','Définitions juridiques, statistiques et théoriques, avec leurs références.'],
+    ['Glossary','Mobility','glossary','Legal, statistical and theoretical definitions, with their references.']],
   methodology: [
-    ['Méthode','Comment comparer','les indicateurs ?','Vérifiez les définitions, les périmètres, les années de référence et les limites de chaque mesure.'],
-    ['Method','How can indicators','be compared?','Check definitions, coverage, reference years and the limits of each measure.']],
+    ['Méthode','Méthode et','conventions statistiques','Définitions, périmètres, années de référence et limites des mesures.'],
+    ['Method','Method and','statistical conventions','Definitions, coverage, reference years and limitations of the measures.']],
 };
 
 export function sectionIntro(key, lang) {
