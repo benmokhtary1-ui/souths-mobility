@@ -1,3 +1,4 @@
+import {REMITTANCE_SOURCE} from './remittances.js';
 // Provenance is carried with exported observations. Dates reflect the published
 // series or the status-list date, not the day on which a visitor downloads it.
 import {SOURCE_MONDE} from './mondeData.js';
@@ -10,7 +11,7 @@ export const exportSources={
   hcr:UNHCR_SOURCE.url,
   idmc:'https://www.internal-displacement.org/global-report/grid2026/',
   visa:visaSource,
-  cash:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS',
+  cash:REMITTANCE_SOURCE.url,
   normlex:'https://normlex.ilo.org/',
   census:'https://unstats.un.org/unsd/demographic-social/census/',
   recs:'https://au.int/en/organs/recs',
@@ -36,6 +37,7 @@ export function nationalProvenance(country){
     share_national_pop_pct_definition:'international migrant stock as percent of resident population',
     female_share_pct_definition:'women as percent of international migrant stock',
     remittances_source_url:exportSources.cash,
+    remittances_source_as_of:REMITTANCE_SOURCE.asOf,
     idp_unit:'persons at end of reference year',
     idp_source_url:exportSources.idmc,
     refugees_unit:'persons by country of asylum',
