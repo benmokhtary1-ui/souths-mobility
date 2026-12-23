@@ -49,7 +49,7 @@ export function buildReport(input,language) {
   const country=l('Pays','Country');
   const name=c=>t(c.name);
   const title=l('Mobilités africaines','African mobility');
-  const doc={compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
+  const doc={brief:['home','method','about'].includes(input.id),compact:['country','gcm','about'].includes(input.id),title,series:l('Dossier thématique','Thematic report'),subtitle:'African Mobility Hub   /   2026',blocks:[],sources:[],en};
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
@@ -81,19 +81,19 @@ export function buildReport(input,language) {
     doc.series=note.label;
     doc.url=site+(en?'en/home':'fr/accueil')+'#note';
     doc.compact=true;
-    header(note.title,count+'   /   African Mobility Hub',note.lead);
-    cards(l('Pourquoi cette plateforme ?','Why this platform?'),[{title:l('Une connaissance située pour la décision publique','Situated knowledge for public decisions'),paragraphs:note.orientation,refs:note.orientationRefs}]);
-    for(let i=0;i<2;i++){
-      const pair=note.chapters.slice(i*2,i*2+2);
-      cards(i===0?l('Territoires et protection','Territories and protection'):l('Intégration et savoirs','Integration and knowledge'),
-        pair.map(c=>({title:c.title,paragraphs:c.paragraphs,refs:c.refs})));
-      if(i===1)doc.blocks.at(-1).newPage=true;
+    header(note.title,count+'   /   Yassine Ben Mokhtar   /   African Mobility Hub',note.lead);
+    // A two-page synthesis; the complete analytical essay remains available at doc.url.
+    const summary=[
+      {title:l('Une connaissance située pour la décision publique','Situated knowledge for public decisions'),
+        paragraphs:[note.orientation[0],l('Les mobilités prennent forme dans des contextes sociohistoriques, politiques, économiques et environnementaux. Le terme « invasion » ne constitue pas un indicateur. Le Hub associe données, textes africains et réalités vécues pour éclairer la décision publique : droits, qualifications, protection et adaptation.','Mobilities arise in distinct historical, political, economic and environmental contexts. “Invasion” is not an indicator. The Hub connects data, African legal texts and lived realities to support public decisions on rights, qualifications, protection and adaptation.') ]},
+      ...note.chapters.map((c,i)=>({title:c.title,paragraphs:i===0?[c.paragraphs[1],l('Il s’agit de stocks par origine et résidence, pas de trajets ni de passages de frontière.','These are stocks by origin and residence, not journeys or border crossings.')]:i===1?[c.paragraphs[1],c.paragraphs[2].split(l(' Reste à',' What does'))[0]]:i===2?[c.paragraphs[0],c.paragraphs[1],l('L’« entre-deux national » désigne l’espace de décision où l’État traduit les engagements régionaux en règles, procédures et voies de recours.','The “national in-between” is the decision-making space where states translate regional commitments into rules, procedures and avenues of appeal.')]:[c.paragraphs[0],l('Les instituts nationaux, les CER, l’Observatoire africain des migrations, les associations et chercheurs contribuent à produire et à discuter ces savoirs.','National statistical offices, RECs, the African Migration Observatory, associations and researchers contribute to producing and scrutinising this knowledge.')]}))
+    ];
+    cards(l('Enjeux et éléments de preuve','Issues and evidence'),summary);
+    // All citations from the essay remain accessible in the synthesis.
+    for(const ref of [...note.orientationRefs,...note.chapters.flatMap(c=>c.refs)]){
+      if(!doc.sources.some(r=>r[0]===ref.label && r[1]===ref.url))doc.sources.push([ref.label,ref.url]);
     }
-    cards(l('Annexe statistique','Statistical appendix'),[{
-      title:l('Deux façons de compter','Two ways to count'),
-      body:l('Le premier tableau recense les migrants internationaux qui résident dans les 54 pays, toutes origines confondues. Le second suit les personnes originaires de ces pays qui vivent à l’étranger. Une même personne peut figurer dans les deux tableaux. Ces effectifs ne s’additionnent pas.','The first table counts international migrants living in the 54 countries, regardless of origin. The second counts migrants from those countries living abroad. A person can appear in both tables. The two totals cannot be added together.')
-    }]);
-    doc.blocks.at(-1).newPage=true;
+    doc.sources.push([l('Lire la note intégrale sur le Hub','Read the full note on the Hub'),doc.url]);
     const labels=l(['Nord','Ouest','Centre','Est','Sud'],['North','West','Central','East','Southern']);
     const groups=['af_med','af_west','af_central','af_east','af_south'].map(k=>countryData[k]);
     const m=Math.max(...groups.map(g=>total(g,'stock')));
@@ -103,16 +103,9 @@ export function buildReport(input,language) {
     table(l('Part des migrants originaires des 54 pays qui résident dans un autre de ces pays','Share of migrants from the 54 countries living in another of those countries'),
       [[l('Année','Year'),70],[l('À l’étranger','Abroad'),129],[l('Dont dans les 54 pays','Of whom in the 54 countries'),173],[l('Part intra-africaine','Intra-African share'),145]],
       intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
-    cards(l('Calcul du Hub','Hub calculation'),[{
-      title:l('Part intra-africaine en ','Intra-African share in ')+intra.annee,
-      body:num(intra.dansUnAutreEtatUA)+' / '+num(intra.partants)+' = '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' %   ·   '+l('Résidents à une date donnée. Les passages de frontière ne sont pas comptés.','Residents at a point in time. Border crossings are not counted.')
-    }]);
-    // Chapter sources are printed next to the text. The appendix uses the stock matrix.
-    cite('stock');
-    cards(l('Ce que change le dénominateur','Why the denominator matters'),[{
-      title:l('Résidence en Afrique et origine africaine','Residence in Africa and African origin'),
-      body:l('Les '+num(intra.dansUnAutreEtatUA)+' personnes vivant dans un autre des 54 pays représentent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' % des migrants originaires de ces pays. Rapporté aux '+num(total(all,'stock'))+' migrants internationaux qui y résident, le même effectif représente '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+' %. La première part répond à la question de la destination, la seconde à celle de l’origine.',
-        'The '+num(intra.dansUnAutreEtatUA)+' people living in another of the 54 countries account for '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+'% of migrants from these countries. Dividing the same count by the '+num(total(all,'stock'))+' international migrants living in them gives '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+'%. The first share describes destinations, the second origins.')
+    cards(l('Périmètre et lecture','Scope and interpretation'),[{
+      title:l('Deux dénominateurs, une même population intra-africaine','Two denominators, the same intra-African population'),
+      body:l('En '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' personnes représentent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' % des migrants originaires des 54 pays vivant à l’étranger et '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+' % des migrants internationaux résidant dans ces pays. Les tableaux se recoupent : ces effectifs ne s’additionnent pas.','In '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' people represent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+'% of migrants from the 54 countries living abroad and '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+'% of international migrants residing in these countries. The tables overlap: their totals cannot be added.')
     }]);
   } else if(id==='atlas' && input.community){
     const r=input.community;

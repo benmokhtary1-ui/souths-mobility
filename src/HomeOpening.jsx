@@ -91,7 +91,7 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
   const jump=([label,action])=><button key={label} type="button" className="essay-jump" onClick={action}>{label}<ArrowRight size={16} aria-hidden="true"/></button>;
   return <article id="note" className="home-essay" aria-labelledby="opening-title" tabIndex={-1}>
     <div className="essay-start mission-intro">
-      <div><span className="essay-kicker">{note.label}</span><h2 id="opening-title">{note.title}</h2>{exportsBar}</div><p>{note.lead}</p>
+      <div><span className="essay-kicker">{note.label}</span><h2 id="opening-title">{note.title}</h2></div><p>{note.lead}</p>
     </div>
     <div className="mission-arguments">
       {note.orientation.map((para,i)=><section key={i}>
@@ -100,13 +100,21 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
       </section>)}
       <Sources lang={lang} items={note.orientationRefs}/>
     </div>
+    <div className="note-download print:hidden">
+      <p><strong>{L('Cette note d’ouverture en PDF','This opening note as a PDF')}</strong><span>{L('La synthèse de cette analyse et des quatre perspectives ci-dessous, avec leurs sources.','A concise version of this analysis and the four perspectives below, with their sources.')}</span></p>
+      {exportsBar}
+    </div>
+    <div className="perspectives-intro">
+      <h3>{L('Quatre perspectives, une même démonstration','Four perspectives, one argument')}</h3>
+      <p>{L('De la géographie des mobilités à leur gouvernance et à la production des savoirs. Choisissez une perspective ou lisez-les dans l’ordre.','From the geography of mobility to governance and knowledge production. Select a perspective or read them in sequence.')}</p>
+    </div>
     <nav className="opening-index" aria-label={L('Quatre perspectives à explorer','Four perspectives to explore')}>
       {note.chapters.map(({id},i)=><button type="button" key={id} aria-controls={'story-'+id} aria-pressed={active===id} onClick={()=>setActive(id)}><span>0{i+1}</span><strong>{sectionNames[id]}</strong><ArrowDown size={14} aria-hidden="true"/></button>)}
     </nav>
     {note.chapters.map(({id,title,paragraphs,refs},i)=><section key={id} id={'story-'+id} className="essay-chapter narrative-chapter" data-inactive={active!==id?'true':'false'} aria-labelledby={'story-title-'+id}>
       <div className="narrative-copy">
         <span className="chapter-no">0{i+1} / 04 <i/> {sectionNames[id]}</span>
-        <h2 id={'story-title-'+id}>{title}</h2>
+        <h2 id={'story-title-'+id} tabIndex={-1}>{title}</h2>
         <p className="chapter-lead">{leads[id]}</p>
         {id==='integration'&&<p className="chapter-concept">{L('L’entre-deux national : l’espace où les engagements communs sont retravaillés par les souverainetés, les capacités et les arbitrages nationaux.','The national in-between: where shared commitments are reshaped by national sovereignty, capacity and political choices.')}</p>}
         <div className="essay-actions print:hidden">{links[id].map(jump)}</div>
@@ -114,11 +122,12 @@ export function HomeNote({lang, exportsBar, go, atlas, method}) {
       <EvidenceFigure id={id} lang={lang}/>
       <div className="narrative-detail"><Sources lang={lang} items={refs}/><details className="chapter-reading"><summary>{L('Lire l’analyse complète','Read the full analysis')}</summary><div>{paragraphs.map(p=><p key={p}>{p}</p>)}</div></details></div>
     </section>)}
-    <section className="opening-next" aria-label={L('Poursuivre','Explore further')}>
-      <div><h2>{L('À vous d’explorer.','Explore for yourself.')}</h2><p>{L('Quatre preuves ouvrent le débat. Les données, les textes et leurs méthodes permettent d’aller plus loin.','Four pieces of evidence open the debate. The data, texts and methods allow you to go further.')}</p></div>
-      <div className="opening-next-grid">
-        {[[L('Vérifier','Verify'),L('Éprouver les affirmations avec des sources.','Test claims against sources.'),()=>go('evidence')],[L('Comprendre','Understand'),L('Lire les mobilités et les engagements.','Read about mobility and commitments.'),()=>go('mobilites')],[L('Explorer','Explore'),L('Comparer pays, régions et indicateurs.','Compare countries, regions and indicators.'),()=>atlas('accueil')],[L('Citer','Cite'),L('Retrouver les sources et les calculs.','Find sources and calculations.'),method]].map(([label,desc,action])=><button type="button" key={label} onClick={action}><strong>{label}<ArrowRight size={18} aria-hidden="true"/></strong><span>{desc}</span></button>)}
-      </div>
-    </section>
+    <div className="perspective-continuation print:hidden">
+      <span>{L('Perspective','Perspective')} {ids.indexOf(active)+1} / {ids.length}</span>
+      {ids.indexOf(active)<ids.length-1
+        ? <button type="button" onClick={()=>{const next=ids[ids.indexOf(active)+1];setActive(next);requestAnimationFrame(()=>{const heading=document.getElementById('story-title-'+next);heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start',behavior:'instant'});});}}>{L('Suivante','Next')}{' · '}{sectionNames[ids[ids.indexOf(active)+1]]}<ArrowRight size={17} aria-hidden="true"/></button>
+        : <button type="button" onClick={()=>go('evidence')}>{L('Mettre les affirmations à l’épreuve','Examine the claims')}<ArrowRight size={17} aria-hidden="true"/></button>}
+      <button type="button" onClick={method}>{L('Sources et méthode','Sources and method')}<ArrowRight size={16} aria-hidden="true"/></button>
+    </div>
   </article>;
 }

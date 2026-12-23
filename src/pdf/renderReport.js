@@ -1,4 +1,5 @@
 import {paintAtlas} from './atlasMap.js';
+import {africaCountryPaths} from '../africaMapPaths.js';
 // A4 vector pages. Only the three built-in Latin fonts and HTTPS links are used.
 // Object offsets and stream lengths are byte counts: all PDF syntax stays ASCII.
 const WIN = '€_‚ƒ„…†‡ˆ‰Š‹Œ_Ž__‘’“”•–—˜™š›œ_žŸ';
@@ -22,11 +23,51 @@ const ink='112F3E', teal='086C67', gold='C48B40', soft='ECF4F2', muted='44616B',
 const base='https://souths-mobility.vercel.app/';
 const fonts=['Helvetica','Helvetica-Bold','Times-Bold'];
 
+// The website's own emblem (BrandMark / favicon.svg): same opening, arrows,
+// point and continental paths. Dark-mode palette from theme.css (OKLab mixes).
+// One reusable vector Form, rather than a substitute icon or repeated map data.
+function brandForm() {
+  const ops=['q 1 0 0 -1 0 100 cm'];
+  const f=n=>Number(n.toFixed(4));
+  const circleArc=(cx,cy,r,start,end)=>{
+    const a=start*Math.PI/180,b=end*Math.PI/180;
+    const n=Math.ceil(Math.abs(b-a)/(Math.PI/2)), d=(b-a)/n;
+    let out=[f(cx+r*Math.cos(a))+' '+f(cy+r*Math.sin(a))+' m'];
+    for(let i=0;i<n;i++){
+      const u=a+i*d,v=u+d,k=4/3*Math.tan(d/4);
+      out.push([cx+r*(Math.cos(u)-k*Math.sin(u)),cy+r*(Math.sin(u)+k*Math.cos(u)),cx+r*(Math.cos(v)+k*Math.sin(v)),cy+r*(Math.sin(v)-k*Math.cos(v)),cx+r*Math.cos(v),cy+r*Math.sin(v)].map(f).join(' ')+' c');
+    }
+    return out.join(' ');
+  };
+  ops.push(rgb('25282F')+' rg '+circleArc(50,50,39,30,330)+' 50 50 l h f');
+  ops.push(rgb('50555F')+' RG .9 w '+circleArc(50,50,49.6,36,324)+' S');
+  // The SVG dark gradient runs vertically from #686e7a to #929aa9;
+  // interpolate small vector arc segments, including the two arrowheads.
+  const ringColor=y=>[104,110,122].map((v,i)=>Math.round(v+([146,154,169][i]-v)*(1-y/100)).toString(16).padStart(2,'0')).join('');
+  ops.push('3 w 1 J');
+  for(let a=30;a<330;a+=10){
+    ops.push(rgb(ringColor(50+46*Math.sin((a+5)*Math.PI/180)))+' RG '+circleArc(50,50,46,a,a+10)+' S');
+  }
+  ops.push('0 J '+rgb(ringColor(70))+' rg 95.09 63.91 m 94.34 75.6 l 90.84 71.27 l 85.33 70.4 l h f');
+  ops.push(rgb(ringColor(30))+' rg 95.09 36.09 m 85.33 29.6 l 90.84 28.73 l 94.34 24.4 l h f');
+  ops.push(rgb('A5ABB8')+' rg '+circleArc(96,50,6.3,0,360)+' h f');
+  ops.push('q .04796 0 0 .04796 25.523 26.844 cm '+rgb('FFFDF9')+' rg '+rgb('FFFDF9')+' RG 4 w 1 J 1 j');
+  for(const path of Object.values(africaCountryPaths)){
+    const cmds=path.replace(/([ML])(-?[\d.]+),(-?[\d.]+)|Z/g,(_,op,a,b)=>op?a+' '+b+(op==='M'?' m ':' l '):'h ');
+    if(/[^.0-9mlh -]/.test(cmds))throw new Error('Unexpected emblem path');
+    ops.push(cmds+'B');
+  }
+  ops.push('Q Q');
+  return ops.join('\n')+'\n';
+}
+
 function encode(pages,title) {
   const objects=['','<< /Type /Catalog /Pages 2 0 R >>',''];
   const add=s=>objects.push(s)-1;
   fonts.forEach(f=>add('<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>'));
-  const info=add('<< /Title '+literal(title)+' /Author (African Mobility Hub) /Creator (African Mobility Hub) >>');
+  const info=add('<< /Title '+literal(title)+' /Author (Yassine Ben Mokhtar) /Creator (African Mobility Hub) >>');
+  const brand=brandForm();
+  const emblem=add('<< /Type /XObject /Subtype /Form /BBox [-4 -5 106 105] /Length '+brand.length+' >>\nstream\n'+brand+'endstream');
   const kids=pages.map(page=>{
     const content=page.ops.join('\n')+'\n';
     const stream=add('<< /Length '+content.length+' >>\nstream\n'+content+'endstream');
@@ -34,7 +75,7 @@ function encode(pages,title) {
       const id=add('<< /Type /Annot /Subtype /Link /Rect ['+[x,H-y-h,x+w,H-y].join(' ')+'] /Border [0 0 0] /A << /S /URI /URI '+literal(url)+' >> >>');
       return id+' 0 R';
     });
-    return add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+stream+' 0 R /Annots ['+links.join(' ')+'] >>')+' 0 R';
+    return add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> /XObject << /Brand '+emblem+' 0 R >> >> /Contents '+stream+' 0 R /Annots ['+links.join(' ')+'] >>')+' 0 R';
   });
   objects[2]='<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>';
   let pdf='%PDF-1.4\n', refs='0000000000 65535 f \n';
@@ -97,33 +138,23 @@ export function renderReport(doc) {
   const start=()=>{
     page={ops:[],links:[]};pages.push(page);
     const first=pages.length===1;
-    rect(0,0,W,first?114:62,ink);
+    rect(0,0,W,first?114:62,'0C0E12');
     rect(0,0,6,first?114:62,gold);
-    for(let i=0;i<5;i++){
-      const pts=[];
-      for(const [r,a,b] of [[13,0,10],[8,10,0]]){
-        for(let j=a;;j+=a>b?-1:1){
-          const theta=-1.57+1.25664*i+j*.11;
-          pts.push((52+r*Math.cos(theta)).toFixed(2)+' '+(H-31-r*Math.sin(theta)).toFixed(2)+(pts.length?' l':' m'));
-          if(j===b)break;
-        }
-      }
-      page.ops.push(rgb(['D9AC69','6DCCC1','EDFAF6','6DCCC1','D9AC69'][i])+' rg '+pts.join(' ')+' h f');
-    }
+    page.ops.push('q .31 0 0 .31 37 '+(H-46)+' cm /Brand Do Q');
     text('African Mobility Hub',74,36,15,3,white,171);
     text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'AFE0D8',289);
     if(first){
       text(doc.title,X,82,28,3,white);
       text(doc.subtitle,X,101,10,1,'C6DFE2');
     }
-    y=first?139:87;
+    y=first?(doc.brief?129:139):(doc.brief?75:87);
   };
   const room=h=>{if(y+h>bottom)start();};
   start();
   const lines=(rows,sz,font,color,step,x=X,max=width)=>{
     for(const s of rows){room(step);text(s,x,y+sz,sz,font,color,max);y+=step;}
   };
-  if(doc.lead){lines(wrap(doc.lead,11,1,width),11,1,ink,15);y+=13;}
+  if(doc.lead){const sz=doc.brief?10.5:11;lines(wrap(doc.lead,sz,1,width),sz,1,ink,doc.brief?13:15);y+=doc.brief?8:13;}
   if(doc.metrics?.length){
     const w=width/doc.metrics.length;
     doc.metrics.forEach(([v,k],i)=>{
@@ -134,8 +165,8 @@ export function renderReport(doc) {
     });y+=73;
   }
   function heading(title,space){
-    room(28+space);rect(X,y+4,3,14,gold);
-    text(title,X+11,y+16,15,3,ink,width-11);y+=28;
+    const step=doc.brief?23:28;room(step+space);rect(X,y+4,3,14,gold);
+    text(title,X+11,y+16,15,3,ink,width-11);y+=step;
   }
   if(doc.plot){
     const {x,y:yLabel,points,hit,note}=doc.plot;
@@ -246,23 +277,25 @@ export function renderReport(doc) {
       if(block.newPage)start();
       let fresh=true;
       for(const card of block.cards){
-        const t=wrap(card.title,12,2,width-12);
-        const paragraphs=(card.paragraphs||[card.body]).map(p=>wrap(p,10.5,1,width-12));
-        const bodyHeight=paragraphs.reduce((h,rows)=>h+rows.length*14+6,-6);
+        const titleSize=doc.brief?11.3:12, titleStep=doc.brief?14:15;
+        const bodySize=doc.brief?10:10.5, bodyStep=doc.brief?12.5:14, paragraphGap=doc.brief?3:6;
+        const t=wrap(card.title,titleSize,2,width-12);
+        const paragraphs=(card.paragraphs||[card.body]).map(p=>wrap(p,bodySize,1,width-12));
+        const bodyHeight=paragraphs.reduce((h,rows)=>h+rows.length*bodyStep+paragraphGap,-paragraphGap);
         const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9.5,1,width-15)}));
         const refsHeight=refs.reduce((h,r)=>h+r.rows.length*13+3,0);
         const f=wrap(card.note,9,1,width-12);
-        const h=t.length*15+bodyHeight+refsHeight+f.length*12+(doc.compact?22:28);
+        const h=t.length*titleStep+bodyHeight+refsHeight+f.length*12+(doc.brief?15:doc.compact?22:28);
         if(fresh || y+h>bottom)heading(block.title,Math.min(h,630));
         fresh=false;
-        rect(X,y,width,.7,line);y+=8;
+        rect(X,y,width,.7,line);y+=doc.brief?5:8;
         const top=y;
-        lines(t,12,2,teal,15,X,width-12);
+        lines(t,titleSize,2,teal,titleStep,X,width-12);
         if(card.url){link(card.url,X,top,width,y-top+3);text('>',W-X-9,top+11,10,2,gold,10);}
         y+=3;
         paragraphs.forEach((rows,i)=>{
-          if(i)y+=6;
-          lines(rows,10.5,1,ink,14,X,width-12);
+          if(i)y+=paragraphGap;
+          lines(rows,bodySize,1,ink,bodyStep,X,width-12);
         });
         for(const ref of refs){
           room(3+ref.rows.length*13);
@@ -272,18 +305,39 @@ export function renderReport(doc) {
           link(ref.url,X,top,width,y-top);
         }
         if(f.length){y+=3;lines(f,9,1,muted,12,X,width-12);}
-        y+=doc.compact?8:14;
+        y+=doc.brief?5:doc.compact?8:14;
       }
     }
   }
   if(!doc.plot && doc.sources?.length){
-    heading(doc.en?'Sources and scope':'Sources et périmètre',Math.min(350,doc.sources.reduce((n,[label])=>n+14*wrap(label,9.5,1,width-15).length+5,0)));
-    for(const [label,url] of doc.sources){
-      const rows=wrap(label,9.5,1,width-15);
-      room(14*rows.length+5);const top=y;
-      text(url?'>':'–',X,y+10,10,2,gold);
-      lines(rows,9.5,1,url?teal:muted,14,X+14,width-15);
-      link(url,X,top,width,y-top);y+=5;
+    const label=doc.en?'Sources and scope':'Sources et périmètre';
+    if(doc.brief && doc.sources.length>5){
+      // Two columns preserve all labels and clickable primary citations rather than
+      // spending an entire extra page on a list of links.
+      const gap=15,col=(width-gap)/2,sz=9.3,step=11.5;
+      const rows=doc.sources.map(([label,url])=>({url,lines:wrap(label,sz,1,col-13)}));
+      for(let i=0;i<rows.length;i+=2){
+        const pair=rows.slice(i,i+2);
+        const h=Math.max(...pair.map(r=>r.lines.length))*step+4;
+        if(i===0 || y+h>bottom)heading(label,h);
+        const top=y;
+        pair.forEach((r,j)=>{
+          const x=X+j*(col+gap);
+          text(r.url?'>':'–',x,top+10,10,2,gold);
+          r.lines.forEach((row,k)=>text(row,x+13,top+sz+k*step,sz,1,r.url?teal:muted,col-13));
+          link(r.url,x,top,col,h);
+        });
+        y+=h;
+      }
+    }else{
+      heading(label,Math.min(350,doc.sources.reduce((n,[label])=>n+14*wrap(label,9.5,1,width-15).length+5,0)));
+      for(const [label,url] of doc.sources){
+        const rows=wrap(label,9.5,1,width-15);
+        room(14*rows.length+5);const top=y;
+        text(url?'>':'–',X,y+10,10,2,gold);
+        lines(rows,9.5,1,url?teal:muted,14,X+14,width-15);
+        link(url,X,top,width,y-top);y+=5;
+      }
     }
   }
   const date=new Date().toISOString().slice(0,10);
