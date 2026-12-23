@@ -1,3 +1,4 @@
+import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
 import {glossaryMatches} from './data/glossaryMatching.js';
@@ -3320,7 +3321,8 @@ const mapIndicators = [
     hint: { fr: "Réfugiés sous mandat du HCR présents dans le pays (HCR, 2024).", en: "Refugees under UNHCR mandate present in the country (UNHCR, 2024)." },
     plain:{fr:"Effectif recensé par pays d’asile. Les Seychelles et São Tomé-et-Príncipe ne figurent pas dans cet extrait. Cabo Verde et la Sierra Leone ont une valeur publiée de zéro.",en:"Counts by country of asylum. Seychelles and São Tomé and Príncipe are absent from this extract. Cabo Verde and Sierra Leone have reported zeroes."},
   },
-];
+  ...Object.values(PAIRED_LAYERS).filter(m=>m.extra).map(m=>({key:m.key,label:m.label,unit:m.unit,get:c=>pairedValue(c,m.key)??NaN,hint:m.plain,plain:m.plain})),
+].map(i=>{const p=pairByKey(i.key);return p?{...i,label:p.label,plain:p.plain,get:c=>pairedValue(c,i.key)??NaN}:i;});
 
 // La carte sert desormais ailleurs que dans l’Explorateur. Plutot que d’en
 // ecrire trois, on lui ajoute un second mode : `indicator.categories` bascule
@@ -4101,8 +4103,9 @@ const COUCHES_ATLAS = [
     plain: { fr: "Où en est chaque pays de son recensement. Une date annoncée puis reportée ne compte pas comme un recensement réalisé.",
              en: 'Where each country stands on its census. A date announced then postponed does not count as a census held.' },
     hint: { fr: 'Compilation de l’auteur d’après UNSD et UN DESA, statuts vérifiés en 2026 sur les instituts nationaux.', en: 'Compiled by the author from UNSD and UN DESA, statuses verified in 2026 against national institutes.' } },
+  ...Object.entries(PAIRED_LAYERS).filter(([,m])=>m.extra).map(([cle,m])=>({cle,ind:()=>mapIndicators.find(i=>i.key===m.key),question:m.label})),
   ...opinionLayers,
-];
+].map(c=>({...c,question:PAIRED_LAYERS[c.cle]?.label||c.question}));
 
 // Les corridors qui vivent dans le bandeau d’ouverture. Ce ne sont pas des
 // traces decoratifs : chacun relie deux points que la plateforme documente, et
@@ -4247,7 +4250,7 @@ const Chapitre = ({children}) => <div className="chapitre"><div className="chapi
 // on perdait le continent des yeux, donc le contexte, et il fallait revenir en
 // arriere pour comparer. Le panneau s’ouvre a cote, la carte se resserre, le
 // pays reste eclaire. La fiche complete demeure a un clic, pour qui la veut.
-const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse }) => {
+const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse, pairInfo, onLayer }) => {
   const L = faireL(lang);
   const ref = useRef(null);
 
@@ -4288,7 +4291,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
     { cle: 'evolution', l: L('Part de la population', 'Share of population'), v: `${formatNumber(pays.evolution, lang)} %` },
     { cle: 'avoi', l: L('Ouverture des visas', 'Visa openness'), v: pays.avoi == null ? '—' : `${formatNumber(pays.avoi, lang)}/100` },
     {cle:'female',l:L('Part des femmes parmi les migrants','Women among migrants'),v:pourCent(pays.female,lang)},
-  ].filter(r => r.cle !== indicateur?.key);
+  ].filter(r => r.cle !== indicateur?.key && r.cle !== PAIRED_LAYERS[pairInfo?.comp]?.key);
 
   return (
     <aside ref={ref} tabIndex={-1} className="panneau-pays" aria-label={tr(pays.name, lang)}>
@@ -4332,6 +4335,9 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         </div>
       )}
 
+      {pairInfo && <button type="button" className="text-sm text-left font-semibold underline py-3" style={{color:'var(--accent-deep)'}} onClick={()=>onLayer(pairInfo.comp)}>
+        {tr(PAIRED_LAYERS[pairInfo.comp].label,lang)} : {lisible(pairedValue(pays,PAIRED_LAYERS[pairInfo.comp].key))} {PAIRED_LAYERS[pairInfo.comp].unit}
+      </button>}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mt-4">
         {releve.map((r, i) => (
           <div key={i}>
@@ -4382,7 +4388,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
 //
 // Il se recompose a chaque changement de couche : c’est ce qui donne au bouton
 // de question une consequence visible, au-dela du repeignage de la carte.
-const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection }) => {
+const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection, pairInfo, onComplement }) => {
   const L = faireL(lang);
   const categoriel = Array.isArray(indicateur?.categories);
   const rankingTitle=L('Classement des pays : ','Country ranking: ')+(metricLabel||tr(indicateur?.label,lang));
@@ -4414,6 +4420,9 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
   const fmt = v => formatNumber(v,lang)+(indicateur.unit==='%'?' %':indicateur.unit||'');
   const scope = region ? countryData[region] || [] : Object.values(countryData).flat();
   const omitted = scope.filter(c=>!Number.isFinite(indicateur.get(c)));
+  const contrast=pairInfo && pairedLeader(scope,pairInfo.layer);
+  const other=pairInfo?.compInfo;
+  const leader=(r,val,m,ties)=>tr(r.country.name,lang)+' · '+formatNumber(r[val],lang)+(m.unit?' '+m.unit:'')+(ties>1?' ('+ties+' '+L('ex æquo','tied')+')':'');
 
   const Ligne = ({ r }) => (
     <li>
@@ -4445,6 +4454,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
       </div>
       <div className="px-6 md:px-8 pb-4 text-sm">
         <p>{L('Couverture','Coverage')} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values')} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
+        {contrast && <p className="mt-2 leading-relaxed">{L('Sur les','Among the')} {contrast.n} {L('pays renseignés pour les deux mesures','countries with both measures')}, {L('premiers selon chaque mesure :','leaders by measure:')} <strong>{leader(contrast.active,'a',pairInfo,contrast.activeTies)}</strong> ({tr(pairInfo.label,lang)}) ; <strong>{leader(contrast.other,'b',other,contrast.otherTies)}</strong> ({tr(other.label,lang)}). <button className="underline font-semibold py-2" type="button" onClick={()=>onComplement(pairInfo.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')}</button></p>}
         {omitted.length>0 && <details className="hub-disclosure">
           <summary>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</summary>
           <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
@@ -4517,8 +4527,8 @@ const atlasLayers = [
   {cle:'corridors',question:{fr:'Corridors et déplacements',en:'Corridors and displacement'}}
 ];
 const atlasGroups=[
-  [{fr:'Population et économie',en:'Population and economy'},['accueil','effectif','femmes','argent']],
-  [{fr:'Protection et déplacements',en:'Protection and displacement'},['refugies','deplace','climat','corridors']],
+  [{fr:'Population et économie',en:'Population and economy'},['accueil','effectif','femmes','femmes-effectif','argent','argent-usd']],
+  [{fr:'Protection et déplacements',en:'Protection and displacement'},['refugies','refugies-taux','deplace','deplace-taux','climat','climat-taux','corridors']],
   [{fr:'Gouvernance et mesure',en:'Governance and measurement'},['ouvre','ratifie','compte']],
   [{fr:'Enquêtes',en:'Surveys'},opinionLayers.map(o=>o.cle)],
   [{fr:'Communautés régionales',en:'Regional communities'},Object.keys(recNames).map(k=>'cer-'+k)]
@@ -4717,6 +4727,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             text={text}
             indicateur={indicateur}
             onBrowse={browseCountry} onFermer={closePanel}
+            pairInfo={PAIRED_LAYERS[couche.cle]} onLayer={chooseLayer}
             onFiche={ouvrirPays}
           />
         )}
@@ -4738,7 +4749,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             — cela se met en note, pas en texte courant. */}
           <div className="map-reading">
             {community ? <Sources lang={lang} items={community.sources}/> :
-              hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:layerSource(couche.cle)}]}/>}
+              PAIRED_LAYERS[couche.cle] ? <Sources lang={lang} items={PAIRED_LAYERS[couche.cle].source}/> : hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:layerSource(couche.cle)}]}/>}
 
           </div>
         {/* Une couche sans destination repond ici meme : le bouton ne s’affiche
@@ -4818,6 +4829,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         lang={lang}
         indicateur={indicateur}
         metricLabel={tr(couche.question,lang)}
+        pairInfo={pairByKey(indicateur.key)} onComplement={chooseLayer}
         region={cadre}
         onChoisir={browseCountry}
         selection={paysOuvert}
@@ -4842,11 +4854,12 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           </span>
         </div>
 
-        <dl className="atlas-summary grid md:grid-cols-3 border-t border-slate-100">
+        <dl className="atlas-summary grid md:grid-cols-4 border-t border-slate-100">
           {[
             {v:formatNumber(display.stock,lang),l:L('Migrants internationaux résidents','Resident international migrants')},
-            {v:pourCent(display.female,lang),l:L('Part des femmes parmi ces résidents','Women among these migrants')},
+            {v:pourCent(display.female,lang),l:L('Femmes parmi ces résidents','Women among these migrants')+' · '+formatNumber(display.female_count,lang)},
             {v:pourCent(display.remittances,lang),l:L('Transferts reçus, médiane en % du PIB','Remittances received, median % of GDP')},
+            {v:display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e9,lang)+' '+L('Md USD','bn USD'),l:L('Transferts reçus, somme observée','Remittances received, observed sum')+' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+L('pays','countries')},
           ].map((k, i) => (
             <div key={i} className="tuile-agregat">
               <dt>{k.l}</dt>
@@ -6561,7 +6574,12 @@ const TabLabour = ({ text, lang, children }) => {
 
       <BarreSection lang={lang} report={{id:'labour'}} />
       {children}
-      <AtlasJump lang={lang} layer="argent"/>
+      <div className="max-w-4xl mx-auto text-sm leading-relaxed">
+        <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
+        <p>{L('En 2024, dans les 41 pays disposant des deux mesures, la Gambie arrive en tête en part du PIB (21,2 %), avec 529 millions USD reçus. En montant, l’Égypte (29,56 milliards USD), le Nigeria (22,13 milliards) et le Maroc (12,51 milliards) occupent les premières places. Le volume renseigne sur les sommes reçues ; le ratio au PIB aide à situer leur poids économique. Les dollars sont courants, les valeurs manquantes ne sont pas des zéros.','In 2024, among the 41 countries with both measures, The Gambia leads as a share of GDP (21.2%), receiving USD 529 million. Egypt (USD 29.56 billion), Nigeria (22.13 billion) and Morocco (12.51 billion) lead by amount. Volumes show sums received; GDP shares indicate economic weight. Dollars are current, and missing values are not zeroes.')}</p>
+        <Sources lang={lang} items={[{label:'World Bank · BX.TRF.PWKR.DT.GD.ZS',url:REMITTANCE_SOURCE.url},USD_SOURCE]}/>
+        <div className="flex flex-wrap justify-center gap-3"><AtlasJump lang={lang} layer="argent"/><AtlasJump lang={lang} layer="argent-usd"/></div>
+      </div>
 
               <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
 
@@ -10117,6 +10135,7 @@ export default function App() {
         id: country.id,
         name: tr(country.name, lang) || country.name?.fr || 'Unknown', flag: country.flag, iso2: country.iso2, flagIcon: null, flagColor: null, stock: country.stock, female: country.female, evolution: country.evolution,
         retention:null,
+        ...pairedCountryFields(country),
         remittances: country.remittances ?? null, remittances_year: country.remittances_year ?? null,
 
         aid:null, history:country.history || [],
@@ -10193,10 +10212,17 @@ export default function App() {
       ['International migrant stock',display.stock,2024,'UN DESA','persons',exportSources.stock],
       ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA','percent of resident population',exportSources.stock]] : []),
       ['Women (% international migrants)',display.female,2024,'UN DESA','percent of international migrant stock',exportSources.stock],
+      ['International migrant women',display.female_count,2024,'UN DESA','persons',IMS_SOURCE.url],
+      [display.isRegion?'Personal remittances (sum of reporting countries, USD)':'Personal remittances (USD)',display.remittances_usd,display.isRegion?2024:display.remittances_usd_year,'World Bank BX.TRF.PWKR.CD.DT','current USD',USD_SOURCE.url,USD_SOURCE.asOf],
       ...(display.retention != null ? [['Intra-African share (%)',display.retention,2024,'Hub / UN DESA bilateral matrix','percent',exportSources.stock]] : []),
       [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS','percent of GDP',exportSources.cash,REMITTANCE_SOURCE.asOf],
       ...(!display.isRegion ? [
         ['Refugees hosted',display.refugees_hosted,2024,'UNHCR','persons by country of asylum',exportSources.hcr],
+        ['Population mid-year',display.population_2024,2024,'UN DESA Table 2','persons',IMS_SOURCE.url],
+        ['Population mid-year',display.population_2025,2025,'World Bank SP.POP.TOTL','persons',POP_SOURCE.url,POP_SOURCE.asOf],
+        ['Refugees hosted per 100,000',display.refugees_per100k,2024,'UNHCR / UN DESA Table 2','persons per 100,000 residents',exportSources.hcr],
+        ['Conflict IDP per 100,000',display.idp_conflict_per100k,2025,'IDMC / World Bank SP.POP.TOTL','persons per 100,000 residents',exportSources.idmc],
+        ['Disaster IDP per 100,000',display.idp_disaster_per100k,2025,'IDMC / World Bank SP.POP.TOTL','persons per 100,000 residents',exportSources.idmc],
         ['IDP conflict',display.idp_conflict,2025,'IDMC GRID 2026','persons at end of year',exportSources.idmc],
         ['IDP disaster',display.idp_disaster,2025,'IDMC GRID 2026','persons at end of year',exportSources.idmc],
         ['Visa openness (/100)',display.avoi,2026,'AfDB / AUC, AVOI 2026, Annex 2','score out of 100',exportSources.visa],
@@ -10214,6 +10240,12 @@ export default function App() {
       id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region:countryRegionMap[c.id],
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
+      female_count_2024:c.female_count,population_2024:c.population_2024,population_2025:c.population_2025,
+      remittances_usd_2024:c.remittances_usd_2024,remittances_usd_latest:c.remittances_usd,remittances_usd_latest_year:c.remittances_usd_year,
+      remittances_usd_source_url:USD_SOURCE.url,remittances_usd_source_as_of:USD_SOURCE.asOf,
+      refugees_per_100000_2024:c.refugees_per100k,idp_conflict_per_100000_2025:c.idp_conflict_per100k,idp_disaster_per_100000_2025:c.idp_disaster_per100k,
+      population_2024_source_url:IMS_SOURCE.url,population_2025_source_url:POP_SOURCE.url,population_2025_source_as_of:POP_SOURCE.asOf,
+      rate_denominator_basis:'mid-year resident population; end-year humanitarian stocks', 
       ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:remittanceAt(c,2024),
       idp_reference_year:2025, refugees_reference_year:2024,
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
@@ -10658,17 +10690,17 @@ export default function App() {
                 {!display.isRegion && <div className="fiche-sous">
                   <span className="surtitre">{text.modal.idp_title}</span>
                   <dl className="fiche-releve">
-                    {[[text.modal.hcr_hosted,display.refugees_hosted,tr({fr:'HCR (2024)',en:'UNHCR (2024)'},lang)],
-                      [text.modal.idp_conflict,display.idp_conflict,'IDMC · 2025 (GRID 2026)'],
-                      [text.modal.idp_disaster,display.idp_disaster,'IDMC · 2025 (GRID 2026)']].map(([label,value,source]) =>
+                    {[[text.modal.hcr_hosted,display.refugees_hosted,tr({fr:'HCR (2024)',en:'UNHCR (2024)'},lang),display.refugees_per100k],
+                      [text.modal.idp_conflict,display.idp_conflict,'IDMC · 2025 (GRID 2026)',display.idp_conflict_per100k],
+                      [text.modal.idp_disaster,display.idp_disaster,'IDMC · 2025 (GRID 2026)',display.idp_disaster_per100k]].map(([label,value,source,rate]) =>
                       <div className="fiche-releve-ligne" key={label}>
                         <dt>{label}<small>{source}</small></dt>
-                        <dd>{value == null ? tr({fr:'Non renseigné',en:'Not reported'},lang) : <Num value={value} lang={lang} />}</dd>
+                        <dd>{value == null ? tr({fr:'Non renseigné',en:'Not reported'},lang) : <Num value={value} lang={lang} />}{rate!=null && <small className="block font-normal">{formatNumber(rate,lang)} {tr({fr:'pour 100 000 habitants',en:'per 100,000 residents'},lang)}</small>}</dd>
                       </div>)}
                   </dl>
                 </div>}
 
-{!display.isRegion && <p className="fiche-note">{tr({fr:"Le HCR dénombre les réfugiés accueillis en 2024. L’IDMC recense les personnes encore déplacées dans leur propre pays fin 2025. Ces effectifs ne s’additionnent pas.",en:"UNHCR counts refugees hosted in 2024. IDMC counts people still displaced within their own country at the end of 2025. These figures cannot be added together."},lang)}</p>}
+{!display.isRegion && <p className="fiche-note">{tr({fr:"Le HCR dénombre les réfugiés accueillis en 2024. L’IDMC recense les personnes encore déplacées dans leur propre pays fin 2025. Ces effectifs ne s’additionnent pas. Les ratios utilisent la population à mi-année (UN DESA 2024 et Banque mondiale 2025) et décrivent une présence relative.",en:"UNHCR counts refugees hosted in 2024. IDMC counts people still displaced within their own country at the end of 2025. These figures cannot be added together. Ratios use mid-year population (UN DESA 2024 and World Bank 2025) and describe relative presence."},lang)}</p>}
 
                 {!display.isRegion && <SurveyPanel lang={lang} iso={display.iso2} />}
               </section>
@@ -10695,6 +10727,7 @@ export default function App() {
                     <span className="surtitre">{text.modal.parity}</span>
                     <p className="fiche-mesure">
                       <span className="fiche-mesure-n">{display.female == null ? '—' : pourCent(display.female,lang)}</span>
+                      {display.female_count!=null && <span className="fiche-mesure-quoi">{formatNumber(display.female_count,lang)} {tr({fr:'femmes migrantes',en:'migrant women'},lang)} · 2024</span>}
                     </p>
                     {!display.isRegion && (
                       <RangContinental valeur={display.female} serie={seriesContinentales.female}
@@ -10714,8 +10747,9 @@ export default function App() {
 
                 <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
                   <span className="fiche-mesure-quoi">{display.remittances!=null?tr({fr:'du PIB',en:'of GDP'},lang):display.isRegion?tr({fr:'Non renseigné en 2024',en:'Not reported in 2024'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
+                <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)}</span><span className="fiche-mesure-quoi"> {tr({fr:'millions USD courants',en:'million current USD'},lang)} · {display.isRegion?2024:display.remittances_usd_year||'—'}{display.isRegion && ' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang)}</span></p>
                 {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
-                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url}]} />
+                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url},USD_SOURCE]} />
                 {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Dernière observation ancienne : elle ne décrit pas la situation actuelle.',en:'Older last observation: it does not describe the current situation.'},lang)}</p>}
 
                 {!display.isRegion && display.remittances != null && display.remittances_year != null && (

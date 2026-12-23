@@ -7,7 +7,7 @@ import {countryData} from './data/countries.js';
 import './readings.css';
 import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,surveyCSV} from './data/africanEvidence.js';
 import MenuSheet from './MenuSheet.jsx';
-import {comparison,measures,pairs,producers} from './data/comparisons.js';
+import {comparison,measures,pairs,producers,comparisonSources} from './data/comparisons.js';
 
 const countries=Object.entries(countryData).flatMap(([region,list])=>list.map(c=>({...c,region})));
 const name=(c,lang)=>tr(c.name,lang)||c.name.fr;
@@ -196,13 +196,13 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         <tbody>{rows.map(r=><tr key={r.iso}><th>{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}</td><td>{f(r.y)}</td></tr>)}</tbody>
       </table>
     </details>
-    <Sources lang={lang} items={[x,y].map(k=>({label:producers[k]+' · '+label(k),url:measures[k][3]}))}/>
+    <Sources lang={lang} items={[...new Map([x,y].flatMap(k=>comparisonSources[k]||[{label:producers[k]+' · '+label(k),url:measures[k][3]}]).map(m=>[m.url,m])).values()]}/>
     <div className="evidence-links">
     <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison')} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>
     </div>
     <Exports lang={lang} report={{id:'comparison',pair,region,spot:hit?.iso}}>
     <button type="button" className="barre-section-csv" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
-      iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:measures[x][3],y:label(y),y_value:r.y,y_source:measures[y][3],
+      iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:(comparisonSources[x]||[{url:measures[x][3]}]).map(m=>m.url).join(' | '),y:label(y),y_value:r.y,y_source:(comparisonSources[y]||[{url:measures[y][3]}]).map(m=>m.url).join(' | '),
       comparison_url:share.href,included:valid.includes(r),n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=9?tests.find(t=>t.iso===r.iso)?.value:null
     })))}>{L('Données et calculs · CSV','Data and calculations · CSV')}</button>
     </Exports>

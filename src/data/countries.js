@@ -1,3 +1,4 @@
+import {pairedCountryFields} from './pairedIndicators.js';
 import {latestRemittance} from './remittances.js';
 import { recordedDeposits } from './treatyLists.js';
 import { visa2026 } from './visa2026.js';
@@ -510,5 +511,6 @@ for (const region of Object.values(countryData)) {
     const an = releve && releve['2024'];
     pays.refugees_hosted = an && typeof an.refugees === 'number' ? an.refugees : null;
     pays.refugees_hosted_annee = an ? 2024 : null;
+    Object.assign(pays,pairedCountryFields(pays));
   }
 }
