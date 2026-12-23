@@ -2024,27 +2024,6 @@ const EditorialDepth = ({title,children,continuous=false}) => {
   return <details ref={ref} className="editorial-depth"><summary data-chapter>{title}</summary><div className="depth-content">{children}</div></details>;
 };
 
-const MovementOpener = ({ n, sur, kicker, thesis, accent = 'var(--accent-deep)' }) => (
-  <div>
-    <div className="flex items-baseline gap-4 mb-3">
-      <span className="text-lg font-bold tabular-nums" style={{color:'var(--accent-deep)'}}>
-        {n}
-        {sur && (
-          <span className="text-[1.1rem] font-bold" style={{ color: 'var(--ink-mute)' }}>
-            /{sur}
-          </span>
-        )}
-      </span>
-      <span className="block h-px flex-1" style={{ backgroundColor: 'var(--accent)', opacity: .35 }} />
-      <span className="surtitre">
-        {kicker}
-      </span>
-    </div>
-    <p className="font-serif font-bold text-lg md:text-xl text-slate-900 leading-snug max-w-3xl">
-      {thesis}
-    </p>
-  </div>
-);
 
 // `plain` : la meme section, dite en une phrase, pour qui n’est pas du metier.
 // LES CINQ TEMPS D UNE FICHE PAYS.
@@ -2752,14 +2731,14 @@ const t = {
         tab_sdg: "Objectifs de développement durable (ODD)",
         tab_gcm: "Pacte mondial pour les migrations (GCM)",
         tab_gcr: "Pacte mondial sur les réfugiés (GCR)",
-        sdg_desc: "L’Agenda 2030 intègre les mobilités au développement durable. La cible 17.18 prévoyait, d’ici à 2020, de renforcer l’appui aux capacités statistiques des pays en développement pour accroître la disponibilité de données fiables et ventilées, notamment selon le statut migratoire.",
+        sdg_desc: "L’Agenda 2030 inscrit les mobilités dans plusieurs objectifs : travail, éducation, protection, transferts et production statistique.",
         gcm_desc: "Adopté à Marrakech en 2018, le Pacte mondial pour des migrations sûres, ordonnées et régulières énonce 23 objectifs de coopération. Il est juridiquement non contraignant et s’inscrit dans le cadre du droit international.",
         gcr_desc: "Affirmé en 2018, le Pacte mondial sur les réfugiés organise une coopération volontaire pour un partage plus équitable des responsabilités. Fin 2025, les pays à revenu faible ou intermédiaire accueillaient 68 % des réfugiés et autres personnes ayant besoin d’une protection internationale selon le HCR.",
         link_text: "Accéder au portail officiel",
         sdg_points: [
           { goal: 10, title: "Cible 10.7 (Gouvernance des migrations)", desc: "Faciliter une migration ordonnée, sûre, régulière et responsable grâce à des politiques planifiées et bien gérées. La cible migratoire de l’Agenda 2030, suivie par 4 indicateurs (coûts de recrutement, gouvernance, sécurité des parcours, réfugiés)." },
           { goal: 10, title: "Cible 10.c (Réduction des coûts de transfert)", desc: "Ramener à moins de 3 % les coûts de transaction des envois de fonds des diasporas (Banque mondiale)." },
-          { goal: 17, title: "Cible 17.18 (Désagrégation des données)", desc: "Renforcer les capacités statistiques nationales pour ventiler les données selon le statut migratoire." },
+          { goal: 17, title: "Cible 17.18 (Désagrégation des données)", desc: "Renforcer, d’ici à 2020, l’appui aux capacités statistiques des pays en développement afin de produire des données fiables, notamment ventilées selon le statut migratoire." },
           { goal: 8, title: "Cible 8.8 (Droits des travailleurs migrants)", desc: "Protéger les droits du travail et promouvoir un environnement sûr pour tous les travailleurs migrants, en particulier les femmes (OIT)." },
           { goal: 4, title: "Cible 4.b (Mobilité étudiante & bourses)", desc: "Développer les bourses offertes aux pays en développement pour l’enseignement supérieur — un vecteur direct de circulation intra-africaine et Sud-Sud des compétences." },
           { goal: 16, title: "Cible 16.9 (Identité légale pour tous)", desc: "Garantir à tous une identité juridique, notamment via l’enregistrement des naissances — condition préalable à l’accès aux documents de voyage et à la mobilité régulière." }
@@ -3044,14 +3023,14 @@ const t = {
         tab_sdg: "Sustainable Development Goals (SDGs)",
         tab_gcm: "Global Compact for Migration (GCM)",
         tab_gcr: "Global Compact on Refugees (GCR)",
-        sdg_desc: "The 2030 Agenda integrates mobility into sustainable development. Target 17.18 called for stronger statistical capacity support to developing countries by 2020 to increase the availability of reliable disaggregated data, including by migratory status.",
+        sdg_desc: "The 2030 Agenda addresses mobility across several goals: work, education, protection, remittances and statistical production.",
         gcm_desc: "Adopted in Marrakech in 2018, the Global Compact for Safe, Orderly and Regular Migration sets out 23 cooperation objectives. It is legally non-binding and operates within international law.",
         gcr_desc: "Affirmed in 2018, the Global Compact on Refugees establishes voluntary cooperation for more equitable responsibility sharing. At end-2025, low- and middle-income countries hosted 68% of refugees and other people in need of international protection according to UNHCR.",
         link_text: "Access official portal",
         sdg_points: [
           { goal: 10, title: "Target 10.7 (Migration Governance)", desc: "Facilitate orderly, safe, regular and responsible migration through planned and well-managed policies. The centerpiece migration target of the 2030 Agenda, tracked through 4 indicators (recruitment costs, governance, safe journeys, refugees)." },
           { goal: 10, title: "Target 10.c (Remittance Costs)", desc: "Reduce transaction costs of diaspora remittances to less than 3% (World Bank)." },
-          { goal: 17, title: "Target 17.18 (Data Disaggregation)", desc: "Enhance national statistical capacities to disaggregate data by migratory status." },
+          { goal: 17, title: "Target 17.18 (Data Disaggregation)", desc: "By 2020, strengthen statistical capacity support to developing countries to produce reliable data, including disaggregation by migratory status." },
           { goal: 8, title: "Target 8.8 (Migrant Workers' Rights)", desc: "Protect labor rights and promote safe working environments for all migrant workers, particularly women (ILO)." },
           { goal: 4, title: "Target 4.b (Student Mobility & Scholarships)", desc: "Expand scholarships available to developing countries for higher education — a direct vector of intra-African and South-South skills circulation." },
           { goal: 16, title: "Target 16.9 (Legal Identity for All)", desc: "Provide legal identity for all, including birth registration — a prerequisite for accessing travel documents and regular mobility." }
@@ -5321,12 +5300,8 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
       <DataSwitch mode="evidence" lang={lang} go={go}/>
       <div className="claim-workspace">
         <p className="claim-scope">{L('Sélection éditoriale, non mesure de la fréquence des affirmations. Les verdicts portent sur les données examinées.','Editorial selection, not a measure of how widely claims are held. Verdicts refer to the evidence examined.')}</p>
-        {selected&&<EvidenceCarousel items={results} selected={selected} choose={setSelectedId} lang={lang}/>}
-        <details className="claim-filter-disclosure print:hidden">
-          <summary><Search size={18} aria-hidden="true"/><span>{L('Rechercher et filtrer','Search and filter')}</span>
-            <span className="claim-filter-count">{results.length} / {evidenceCheckData.length}</span><ChevronDown size={17} aria-hidden="true"/></summary>
-      <div className="claim-filters bg-white border border-slate-200 print:hidden">
-        <div className="flex flex-col md:flex-row md:items-center gap-3 px-3 py-2.5 border-b border-slate-100">
+        <div className="claim-tools print:hidden">
+        <div className="claim-search-row">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -5339,19 +5314,15 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
               style={{ borderRadius: 999 }}
             />
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="surtitre whitespace-nowrap" role="status">
-              {results.length}/{evidenceCheckData.length}
-            </span>
-            {(query || activeCategory !== 'All' || activeTier !== 'All') && (
-              <button className="filter-clear" type="button" onClick={() => {
-                setQuery(''); setActiveCategory('All'); setActiveTier('All');
-              }}><X size={15} aria-hidden="true" />{L('Effacer les filtres','Clear filters')}</button>
-            )}
-
-          </div>
+          <span className="claim-filter-count" role="status" aria-label={L('Affirmations correspondantes','Matching claims')}>{results.length}/{evidenceCheckData.length}</span>
+          {(query || activeCategory !== 'All' || activeTier !== 'All' || sortMode !== 'sequence') && (
+            <button className="filter-clear claim-reset" type="button" onClick={() => {
+              setQuery(''); setActiveCategory('All'); setActiveTier('All'); setSortMode('sequence');
+            }}><X size={15} aria-hidden="true" /><span>{L('Réinitialiser','Reset')}</span></button>
+          )}
         </div>
-
+        <details className="claim-filter-disclosure">
+          <summary><span>{L('Filtres et classement','Filters and sorting')}</span><ChevronDown size={17} aria-hidden="true"/></summary>
         <div className="claim-selects">
           <label><span>{L('Verdict éditorial','Editorial verdict')}</span>
             <select aria-label={L('Verdict éditorial','Editorial verdict')} value={activeTier} onChange={e=>setActiveTier(e.target.value)}>
@@ -5373,8 +5344,9 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
             </select>
           </label>
         </div>
-      </div>
         </details>
+        </div>
+        {selected&&<EvidenceCarousel items={results} selected={selected} choose={setSelectedId} lang={lang}/>}
       </div>
 
       {results.length === 0 ? (
@@ -5402,8 +5374,8 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
         titre={{ fr: "Critères d’appréciation des affirmations",
                  en: 'Claim assessment criteria' }}
         chapeau={{
-          fr: "Chaque fiche confronte une affirmation aux données examinées. Le verdict indique ce que ces données permettent d’en dire. La robustesse des preuves n’est pas cotée séparément : consultez les sources et les limites de chaque fiche.",
-          en: 'Each entry tests a claim against the evidence examined. The verdict describes what the evidence supports. Evidence strength is not rated separately: consult the sources and limitations in each entry.'
+          fr: "Chaque fiche confronte une affirmation aux données examinées. Le verdict indique ce que ces données permettent d’en dire. La robustesse des preuves n’est pas cotée séparément. Les pistes d’interprétation demeurent des hypothèses.",
+          en: 'Each entry tests a claim against the evidence examined. The verdict describes what the evidence supports. Evidence strength is not rated separately. Suggested explanations remain hypotheses.'
         }}
         notions={[
           { mot: { fr: 'Étayé', en: 'Supported' },
@@ -5415,10 +5387,7 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
           { mot: { fr: 'Non étayé', en: 'Unsupported' },
             sens: { fr: "Les résultats examinés ne soutiennent pas l’affirmation telle qu’elle est formulée. Selon la fiche, ils peuvent la contredire ou ne pas permettre de l’établir.", en: 'The results examined do not substantiate the claim as formulated. Depending on the entry, they may contradict it or fail to establish it.' } },
         ]}
-        pied={{
-          fr:"Chaque fiche présente une appréciation éditoriale, ses sources et les limites de la comparaison. Les pistes d’interprétation sont des hypothèses.",
-          en:"Each entry presents an editorial assessment, sources and limitations. Suggested explanations are hypotheses."
-        }}>
+>
         <p className="orientation-lead">{L('Le rapport Afrobarometer et la carte du Hub sur la libre circulation reprennent la même enquête dans 38 pays. Leur concordance vérifie la transcription,','The Afrobarometer report and the Hub’s free movement map draw on the same survey in 38 countries. Their agreement verifies transcription,')} <mark className="editorial-emphasis">{L('sans constituer une confirmation indépendante.','not independent corroboration.')}</mark></p>
         <Sources lang={lang} items={readingFor('evidence',lang).refs}/>
       </Reperes>
@@ -5935,7 +5904,7 @@ const AfricanCounterpoint = ({ kicker, title, lang, sources = [], accent = 'var(
   >
     <header className="counterpoint-heading">
       <div className="counterpoint-title">
-        <span className="surtitre" style={{ color: accent }}>{kicker}</span>
+        {kicker && <span className="surtitre" style={{ color: accent }}>{kicker}</span>}
         <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{title}</h2>
       </div>
       {institution && <img className="counterpoint-logo" src={institution.src} alt={institution.name} loading="lazy" />}
@@ -6603,10 +6572,6 @@ const TabLabour = ({ text, lang, children }) => {
       <Prose lang={lang}>{L('En 2022, les 15–35 ans représentent 6,1 millions de ces actifs. Pour mesurer leur accès à l’emploi, il faudrait distinguer les personnes occupées des personnes au chômage et rapporter chaque effectif à la population pertinente du même âge.','In 2022, 6.1 million of these labour force participants were aged 15–35. Measuring access to employment requires separating employment from unemployment and identifying the relevant population in that age group.')}</Prose>
       <EditorialDepth title={L('Chiffres complémentaires et révisions des séries','Further figures and revisions to the series')}>      <Reveal>
         <BandeChiffres lang={lang} className="stagger" chiffres={[
-          { valeur: formatNumber(13.1,lang), unite: { fr: 'millions', en: 'million' },
-            quoi: {fr:'de migrants internationaux actifs en Afrique',en:'international migrants in the African labour force'},
-            source: { fr: 'UA/OIT/OIM, 4e édition, données 2022 — contre 9,3 millions en 2010',
-                      en: 'AU/ILO/IOM, 4th edition, 2022 data — against 9.3 million in 2010' } },
           { valeur: '64', unite: { fr: '%', en: '%' },
             quoi: { fr: 'des migrants en âge de travailler sont dans la population active', en: 'of working-age migrants are in the labour force' },
             source: { fr: 'sur 20,4 millions de migrants en âge de travailler', en: 'of 20.4 million working-age migrants' } },
@@ -7491,7 +7456,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="institutional-intro flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
               <div className="institutional-copy"><img className="institutional-logo" src="/logos/un.svg" alt="ONU / UN" loading="lazy"/><Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.sdg_desc}</Prose></div>
-              <a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center space-x-1.5 bg-blue-700 text-white px-4 py-2 rounded-sm text-xs font-bold hover:bg-blue-800 transition shrink-0 shadow-sm">
+              <a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener noreferrer" className="institutional-link">
                 <span>{text.sdg_section.link_text}</span><ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -7499,17 +7464,18 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               {tr({ fr: "Cibles de l’Agenda 2030 relatives aux mobilités",
                     en: 'Agenda 2030 targets related to mobility' }, lang)}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {text.sdg_section.sdg_points.map((pt, idx) => (
-                <div key={idx} className="sdg-target-card p-5 bg-white rounded-lg border border-slate-200 shadow-sm flex gap-4">
-                  {sdgIcons[pt.goal] && (
-                    <img src={sdgIcons[pt.goal]} alt={`SDG ${pt.goal}`} className="w-14 h-14 rounded-md shrink-0 shadow-sm" />
-                  )}
-                  <div>
-                    <span className="surtitre text-blue-600">{tr({ fr: "Cible ONU", en: "UN Target" }, lang)}</span>
-                    <h3 className="font-serif font-bold text-slate-900 text-base mb-2">{pt.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{pt.desc}</p>
-                    {idx===0&&<><p className="text-xs text-slate-600 leading-relaxed mt-2">{readingFor('sdgs',lang).body}</p><Sources lang={lang} items={readingFor('sdgs',lang).refs}/></>}
+            <div className="sdg-register">
+              {[...new Set(text.sdg_section.sdg_points.map(pt=>pt.goal))].map(goal=>(
+                <div key={goal} className="sdg-goal-row">
+                  {sdgIcons[goal] && <img src={sdgIcons[goal]} alt={L('ODD ','SDG ')+goal} loading="lazy" />}
+                  <div className="sdg-goal-targets">
+                    {text.sdg_section.sdg_points.filter(pt=>pt.goal===goal).map(pt=>(
+                      <article key={pt.title} className="sdg-target">
+                        <h3>{pt.title}</h3>
+                        <p>{pt.desc}</p>
+                        {pt===text.sdg_section.sdg_points[0]&&<><p>{readingFor('sdgs',lang).body}</p><Sources lang={lang} items={readingFor('sdgs',lang).refs}/></>}
+                      </article>
+                    ))}
                   </div>
                 </div>
               ))}
@@ -7518,7 +7484,6 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             <AfricanCounterpoint
               lang={lang}
               institution={{src:"/logos/au-display.webp",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
-              kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({"fr": "Mobilités dans l’Agenda 2063 de l’Union africaine", "en": "Mobility in the African Union’s Agenda 2063"},lang)}
               sources={[
                 { label: tr({ fr: "Union africaine — Projets phares de l’Agenda 2063 (liste officielle des 15 projets)", en: "African Union — Agenda 2063 Flagship Projects (official list of the 15 projects)" }, lang),
@@ -7556,14 +7521,13 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="institutional-intro flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
               <div className="institutional-copy"><img className="institutional-logo" src="/logos/iom.png" alt="OIM / IOM" loading="lazy"/><Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.gcm_desc}</Prose></div>
-              <a href="https://www.iom.int/global-compact-migration" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center space-x-1.5 bg-blue-700 text-white px-4 py-2 rounded-sm text-xs font-bold hover:bg-blue-800 transition shrink-0 shadow-sm">
+              <a href="https://www.iom.int/global-compact-migration" target="_blank" rel="noopener noreferrer" className="institutional-link">
                 <span>{text.sdg_section.link_text}</span><ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
             <AfricanCounterpoint
               lang={lang}
               accent="var(--accent-2)"
-              kicker={tr({ fr: "Clef de lecture", en: "How to read it" }, lang)}
               title={tr({"fr": "Portée juridique du Pacte", "en": "Legal status of the Compact"},lang)}
               sources={[
                 { label: tr({ fr: "Pacte mondial pour des migrations sûres, ordonnées et régulières — document final (par. 15 et 49)", en: "Global Compact for Safe, Orderly and Regular Migration — final outcome document (paras. 15 and 49)" }, lang),
@@ -7574,7 +7538,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   url: "https://migrationnetwork.un.org/international-migration-review-forum-2026" },
               ]}
             >
-              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte a été adopté à la conférence intergouvernementale de Marrakech le 10 décembre 2018. L’Assemblée générale des Nations unies l’a entériné le 19 décembre 2018 (résolution 73/195), par 152 voix pour, 5 contre et 12 abstentions. C’est un cadre de coopération juridiquement non contraignant : il ne crée pas, à lui seul, de nouvelles obligations juridiquement contraignantes ; les engagements internationaux existants des États demeurent applicables. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact was adopted at the intergovernmental conference in Marrakech on 10 December 2018. The UN General Assembly endorsed it on 19 December 2018 by resolution 73/195, on a recorded vote of 152 in favour, 5 against and 12 abstentions. It is a non-legally binding cooperative framework: it does not itself create new legally binding obligations; states’ existing international obligations continue to apply. The text states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
+              <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte constitue un cadre de coopération juridiquement non contraignant : il ne crée pas, à lui seul, de nouvelles obligations juridiquement contraignantes ; les engagements internationaux existants des États demeurent applicables. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact is a non-legally binding cooperative framework: it does not itself create new legally binding obligations; states’ existing international obligations continue to apply. The text states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
 
               <div className="aparte">
                 <p className="surtitre">
@@ -7634,21 +7598,25 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               ]} />
             </AfricanCounterpoint>
 
-            <div style={{gap:"var(--gutter, 1rem)"}} className="collection-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-h-[583px] overflow-y-auto pe-2 custom-scrollbar">
-              {text.sdg_section.gcm_objectives_list.map((obj, idx) => (
-                <div key={idx} className="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest border border-slate-100 px-1.5 py-0.5 rounded-sm inline-block mb-1.5">{obj.num}</span>
-                  <h3 className="font-serif font-bold text-slate-900 text-sm mb-1.5">{obj.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{obj.desc}</p>
-                  {idx===0&&<><p className="text-xs text-slate-600 leading-relaxed mt-2">{readingFor('gcm',lang).body} {readingFor('gcm',lang).question}</p><Sources lang={lang} items={readingFor('gcm',lang).refs}/></>}
-                </div>
-              ))}
-            </div>
+            <section className="objective-register" aria-labelledby="gcm-objectives-title">
+              <h2 id="gcm-objectives-title">{L('Les 23 objectifs du Pacte','The 23 Compact objectives')}</h2>
+              <ol className="objective-list">
+                {text.sdg_section.gcm_objectives_list.map((obj, idx) => (
+                  <li key={obj.num}>
+                    <span className="objective-number" aria-hidden="true">{String(idx+1).padStart(2,'0')}</span>
+                    <div>
+                      <h3>{obj.title}</h3>
+                      <p>{obj.desc}</p>
+                      {idx===0&&<><p>{readingFor('gcm',lang).body} {readingFor('gcm',lang).question}</p><Sources lang={lang} items={readingFor('gcm',lang).refs}/></>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
 
             <AfricanCounterpoint
               lang={lang}
               institution={{src:"/logos/au-display.webp",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
-              kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({"fr": "La position africaine commune sur le Pacte migratoire", "en": "The Common African Position on the Global Compact for Migration"},lang)}
               sources={[
                 { label: tr({ fr: "Union africaine — « Draft Common African Position (CAP) on the Global Compact for Safe, Orderly and Regular Migration », octobre 2017 (document de travail, Addis-Abeba)", en: "African Union — \"Draft Common African Position (CAP) on the Global Compact for Safe, Orderly and Regular Migration\", October 2017 (working document, Addis Ababa)" }, lang),
@@ -7704,7 +7672,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="institutional-intro flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
               <div className="institutional-copy"><img className="institutional-logo" src="/logos/unhcr.svg" alt="HCR / UNHCR" loading="lazy"/><Prose className="text-slate-700 text-sm leading-relaxed" lang={lang}>{text.sdg_section.gcr_desc}</Prose></div>
-              <a href="https://globalcompactrefugees.org/about-digital-platform/global-compact-refugees" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center space-x-1.5 bg-blue-700 text-white px-4 py-2 rounded-sm text-xs font-bold hover:bg-blue-800 transition shrink-0 shadow-sm">
+              <a href="https://globalcompactrefugees.org/about-digital-platform/global-compact-refugees" target="_blank" rel="noopener noreferrer" className="institutional-link">
                 <span>{text.sdg_section.link_text}</span><ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -7712,20 +7680,19 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               {tr({ fr: "Objectifs du Pacte et responsabilités des pays d’accueil",
                     en: 'Compact objectives and responsibilities of host countries' }, lang)}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <ol className="objective-list objective-list--refugees">
               {text.sdg_section.gcr_objectifs.map((obj, idx) => (
-                <div key={idx} className="p-5 bg-white rounded-lg border border-slate-200 shadow-sm">
+                <li key={idx}><div>
                   <h3 className="font-serif font-bold text-slate-900 text-base mb-2">{obj.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{obj.desc}</p>
                   {idx===0&&<p className="text-xs text-slate-600 leading-relaxed mt-2">{L('Le nombre de réfugiés accueillis ne mesure pas le partage des responsabilités, qui suppose aussi de documenter les financements locaux, le coût des services et l’accès au travail.','Refugee counts do not measure responsibility sharing, which also requires evidence on local funding, service costs and access to employment.')}</p>}
-                </div>
+                </div></li>
               ))}
-            </div>
+            </ol>
 
             <AfricanCounterpoint
               lang={lang}
               institution={{src:"/logos/au-display.webp",name:tr({fr:"Union africaine (repère institutionnel)",en:"African Union (institutional reference)"},lang)}}
-              kicker={tr({ fr: "Le pendant africain", en: "The African counterpart" }, lang)}
               title={tr({fr:"Les motifs de protection ajoutés par la Convention de l’OUA de 1969",en:"Additional grounds for protection under the 1969 OAU Convention"},lang)}
               sources={[
                 { label: tr({ fr: "OUA — Convention régissant les aspects propres aux problèmes des réfugiés en Afrique (Addis-Abeba, 10 septembre 1969 ; entrée en vigueur le 20 juin 1974)", en: "OAU — Convention Governing the Specific Aspects of Refugee Problems in Africa (Addis Ababa, 10 September 1969; entered into force 20 June 1974)" }, lang),
@@ -8781,16 +8748,6 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
       <BandeChiffres lang={lang}
         chiffres={headline.map(h => ({ valeur: h.val, quoi: h.lbl, source: h.sub }))} />
-      <MovementOpener
-        n="01"
-        sur="03"
-        accent="var(--accent-2)"
-        kicker={L("Le constat", "The finding")}
-        thesis={L(
-            "La participation au recensement et le contenu du questionnaire répondent à deux questions différentes.",
-            "Census participation and questionnaire content answer different questions."
-        )}
-      />
 
       <Reveal className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
@@ -8798,8 +8755,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         </h2>
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
           <Prose lang={lang}>{L(
-            "La série du Hub rattache 47 pays au cycle 2010. Elle inclut la Guinée équatoriale et la Sierra Leone, recensées en 2015. La fenêtre stricte de 2005 à 2014 conserve 45 pays sur 54. Les fréquences par question utilisent les 47 dossiers de la compilation.",
-            "The Hub assigns 47 countries to the 2010 round, including Equatorial Guinea and Sierra Leone in 2015. A strict 2005–2014 window retains 45 of 54 countries. Question frequencies use all 47 records in the compilation."
+            "La participation à un recensement et le contenu de son questionnaire sont deux mesures distinctes. La série du Hub rattache 47 pays au cycle 2010. Elle inclut la Guinée équatoriale et la Sierra Leone, recensées en 2015. La fenêtre stricte de 2005 à 2014 conserve 45 pays sur 54. Les fréquences par question utilisent les 47 dossiers de la compilation.",
+            "Census participation and questionnaire content are distinct measures. The Hub assigns 47 countries to the 2010 round, including Equatorial Guinea and Sierra Leone in 2015. A strict 2005–2014 window retains 45 of 54 countries. Question frequencies use all 47 records in the compilation."
           )}</Prose>
           <Prose lang={lang}>{L(
             "Un recensement décrit les résidents à une date donnée. Un ménage parti au complet peut échapper aux questions sur les anciens membres. Les retours survenus entre deux recensements peuvent aussi rester invisibles.",
@@ -8966,16 +8923,6 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         </AfricanCounterpoint>
       </Reveal>
 
-      <MovementOpener
-        n="02"
-        sur="03"
-        accent="var(--bad)"
-        kicker={L("Questionnaires", "Questionnaires")}
-        thesis={L(
-          "Variables migratoires dans les questionnaires de recensement",
-          "Migration variables in census questionnaires"
-        )}
-      />
 
       <Reveal delay={40} className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
@@ -9071,16 +9018,6 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         )]}/>
       </Reveal>
 
-      <MovementOpener
-        n="03"
-        sur="03"
-        accent="var(--ok)"
-        kicker={L("Comparabilité", "Comparability")}
-        thesis={L(
-          "Comparabilité internationale des statistiques",
-          "International comparability of statistics"
-        )}
-      />
 
 
       {/* SHaSA : la reponse africaine, endogene, a la question de l’harmonisation. */}
