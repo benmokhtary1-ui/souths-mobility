@@ -4,8 +4,10 @@ import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './mondeData.js';
 import {treatyLists} from './treatyLists.js';
 import {scopeCountries} from './atlasScope.js';
 import {voices,labourURL,labourSeries} from './africanEvidence.js';
+import {coverageCaveat,coverageReference} from './knowledgeLimits.js';
 
 const references = {
+  coverage:[coverageReference.label,coverageReference.url],
   stockMethod: ['UN DESA · International Migrant Stock 2024 · methodology','https://www.un.org/development/desa/pd/content/international-migrant-stock'],
   hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
   ghana: ['Ghana Statistical Service · 2021 census · thematic report on migration','https://census2021.statsghana.gov.gh/newspage.php?2021-PHC-Thematic-Report-on-Migration-Released=&readmorenews=MjQ1NDQwMjA5NS4wMTQ1'],
@@ -163,12 +165,15 @@ export function openingNote(language='fr') {
     integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census')
   };
   const note=texts[lang];
+  // Keep the limits in the continuous essay and its short PDF, rather
+  // than relegating them to an expandable methodological footnote.
+  note.chapters.find(c=>c.id==='knowledge').paragraphs.splice(2,0,coverageCaveat[lang]);
   // One citation map for both languages, ordered by first use in the text.
   const paragraphRefs={
     geography:[['stock'],[]],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
-    knowledge:[['hcp','ghana','stockMethod'],['observatory','jlmp'],[]]
+    knowledge:[['hcp','ghana','stockMethod'],['observatory','jlmp'],['coverage'],[]]
   };
   const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
   const referenceList=refs(...new Set([...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));

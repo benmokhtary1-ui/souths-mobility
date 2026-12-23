@@ -752,7 +752,7 @@
   html body main#contenu[data-section=atlas] .atlas-scene[data-panneau=ouvert] .carte-continent>.atlas-legend {width:100%;}
   html body main#contenu[data-section=atlas] .atlas-route-stage {min-width:0;width:100%;}
   html body main#contenu[data-section=atlas] .atlas-route-stage svg {max-width:52rem!important;}
-  #contenu .opening-relief {justify-self:center}
+  #contenu .opening-silhouette {justify-self:center}
 }
 @media screen and (max-width:959px) {
   html body main#contenu[data-section=atlas] .atlas-scene .carte-continent>svg[data-cadre],

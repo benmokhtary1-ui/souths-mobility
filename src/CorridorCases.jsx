@@ -21,8 +21,7 @@ export function CorridorCases({lang}){
     <article className="case-panel" aria-labelledby={id+'-case'} data-case={current}>
       <figure className="case-locator"><svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={L('Pays concernés par le cas sélectionné','Countries covered by the selected case')}>
         <title>{tr(story.title,lang)}</title>
-        <defs><linearGradient id={id+'-case-highlight'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d4a05a"/><stop offset="1" stopColor="#9b652d"/></linearGradient></defs>
-        {Object.entries(africaCountryPaths).map(([key,path])=><path key={key} d={path} className={story.countries.includes(key)?'case-on':'case-off'} style={story.countries.includes(key)?{'--case-highlight':`url(#${id}-case-highlight)`}:undefined} />)}
+        {Object.entries(africaCountryPaths).map(([key,path])=><path key={key} d={path} className={story.countries.includes(key)?'case-on':'case-off'} />)}
         {AFRICA_PETITS_ETATS.filter(([key])=>story.countries.includes(key)).map(([key,x,y])=><circle key={key} cx={x} cy={y} r="10" className="case-on"/>)}
       </svg><figcaption>{L('Pays concernés · repère géographique, pas un tracé de route','Countries covered · geographical context, not a route trace')}</figcaption></figure>
       <div key={current} className="case-copy">

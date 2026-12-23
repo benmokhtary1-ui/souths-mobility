@@ -89,7 +89,7 @@ function encode(pages,title) {
   return new Blob([pdf],{type:'application/pdf'});
 }
 
-export function renderReport(doc) {
+export function renderReport(doc, tightFlow=false) {
   // Standard Type 1 advance widths, in thousandths of an em, WinAnsi 32..255.
   // Independent of installed browser fonts and screen size.
   const widths=[
@@ -165,7 +165,7 @@ export function renderReport(doc) {
     });y+=73;
   }
   function heading(title,space){
-    const step=doc.brief?23:28;room(step+space);rect(X,y+4,3,14,gold);
+    const step=doc.brief?23:tightFlow?24:28;room(step+space);rect(X,y+4,3,14,gold);
     text(title,X+11,y+16,15,3,ink,width-11);y+=step;
   }
   if(doc.plot){
@@ -247,29 +247,32 @@ export function renderReport(doc) {
   for(const block of doc.blocks){
     if(block.rows?.length){
       const {cols,rows}=block;
+      // Long country tables retain the original 9.2-point type, with a
+      // slightly tighter line rhythm. Small analytical tables stay generous.
+      const rowHeight=rows.length>25?(tightFlow?17:17.5):20;
       const head=()=>{
-        heading(block.title,22+Math.min(3,rows.length)*20);
+        heading(block.title,22+Math.min(3,rows.length)*rowHeight);
         rect(X,y,width,21,ink);
         let x=X;for(const [label,w] of cols){text(label,x+6,y+14,8.6,2,white,w-12);x+=w;}y+=21;
       };
       head();
       rows.forEach((row,i)=>{
-        if(y+20>bottom){
+        if(y+rowHeight>bottom){
           const guide=page.plotGuide;
           if(guide){start();guide();page.plotGuide=guide;}
           head();
         }
-        if(i%2===0)rect(X,y,width,20,'F1F6F5');
+        if(i%2===0)rect(X,y,width,rowHeight,'F1F6F5');
         let x=X;
         cols.forEach(([,w],j)=>{
           const value=row[j];
           if(typeof value==='object' && value){
             const bar=Math.max(0,Math.min(1,value.bar));
-            rect(x+6,y+8,w-12,5,'D7E5E3');
-            if(bar>0)rect(x+6,y+8,(w-12)*bar,5,teal);
-          }else text(value??'–',x+6,y+13.5,9.2,j===0?2:1,j===0?ink:muted,w-12);
+            rect(x+6,y+(rowHeight-5)/2,w-12,5,'D7E5E3');
+            if(bar>0)rect(x+6,y+(rowHeight-5)/2,(w-12)*bar,5,teal);
+          }else text(value??'–',x+6,y+rowHeight/2+3.5,9.2,j===0?2:1,j===0?ink:muted,w-12);
           x+=w;
-        });y+=20;
+        });y+=rowHeight;
       });
       y+=15;
     }
@@ -277,15 +280,15 @@ export function renderReport(doc) {
       if(block.newPage)start();
       let fresh=true;
       for(const card of block.cards){
-        const titleSize=doc.brief?11.3:12, titleStep=doc.brief?14:15;
-        const bodySize=doc.brief?10:10.5, bodyStep=doc.brief?12.5:14, paragraphGap=doc.brief?3:6;
+        const titleSize=doc.brief?11.3:12, titleStep=doc.brief?14:tightFlow?14:15;
+        const bodySize=doc.brief?10:10.5, bodyStep=doc.brief?12.5:tightFlow?13:14, paragraphGap=doc.brief?3:tightFlow?4:6;
         const t=wrap(card.title,titleSize,2,width-12);
         const paragraphs=(card.paragraphs||[card.body]).map(p=>wrap(p,bodySize,1,width-12));
         const bodyHeight=paragraphs.reduce((h,rows)=>h+rows.length*bodyStep+paragraphGap,-paragraphGap);
         const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9.5,1,width-15)}));
         const refsHeight=refs.reduce((h,r)=>h+r.rows.length*13+3,0);
         const f=wrap(card.note,9,1,width-12);
-        const h=t.length*titleStep+bodyHeight+refsHeight+f.length*12+(doc.brief?15:doc.compact?22:28);
+        const h=t.length*titleStep+bodyHeight+refsHeight+f.length*12+(doc.brief?15:doc.compact||tightFlow?22:28);
         if(fresh || y+h>bottom)heading(block.title,Math.min(h,630));
         fresh=false;
         rect(X,y,width,.7,line);y+=doc.brief?5:8;
@@ -305,7 +308,7 @@ export function renderReport(doc) {
           link(ref.url,X,top,width,y-top);
         }
         if(f.length){y+=3;lines(f,9,1,muted,12,X,width-12);}
-        y+=doc.brief?5:doc.compact?8:14;
+        y+=doc.brief?5:doc.compact||tightFlow?8:14;
       }
     }
   }
@@ -330,15 +333,26 @@ export function renderReport(doc) {
         y+=h;
       }
     }else{
-      heading(label,Math.min(350,doc.sources.reduce((n,[label])=>n+14*wrap(label,9.5,1,width-15).length+5,0)));
+      // Keep the heading with the first source, not the entire bibliography.
+      // This allows citations to follow a dense table rather than generating
+      // an otherwise empty final page. Repeat the heading if a list must split.
+      heading(label,14*wrap(doc.sources[0][0],9.5,1,width-15).length+5);
       for(const [label,url] of doc.sources){
         const rows=wrap(label,9.5,1,width-15);
-        room(14*rows.length+5);const top=y;
+        if(y+14*rows.length+5>bottom)heading(label,14*rows.length+5);
+        const top=y;
         text(url?'>':'–',X,y+10,10,2,gold);
         lines(rows,9.5,1,url?teal:muted,14,X+14,width-15);
         link(url,X,top,width,y-top);y+=5;
       }
     }
+  }
+  // A nearly empty continuation is a pagination artifact, not a reason to
+  // make the entire series denser. Retry only that document with tighter
+  // vertical spacing (unchanged font sizes); preserve intentional two-page
+  // profiles and the project/method briefs.
+  if(!tightFlow&&!doc.brief&&!doc.compact&&pages.length>1&&pages.at(-1).ops.filter(op=>op.startsWith('BT ')).length<10){
+    return renderReport(doc,true);
   }
   const date=new Date().toISOString().slice(0,10);
   pages.forEach((p,i)=>{

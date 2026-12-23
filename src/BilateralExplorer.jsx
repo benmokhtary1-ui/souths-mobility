@@ -116,11 +116,10 @@ export default function BilateralExplorer({lang='fr'}) {
       <figure className="bilateral-map">
         <svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={L('Carte des stocks bilatéraux sélectionnés. Les liens peuvent être sélectionnés dans la liste.','Map of selected bilateral stocks. Links can be selected in the list.')}>
           <defs>
-            <linearGradient id={uid+'-terrain'} x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stopColor="#315c50"/><stop offset=".56" stopColor="#1b443c"/><stop offset="1" stopColor="#12332f"/></linearGradient>
             <marker id={uid+'-arrow'} markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L16 8 L0 16 Z" fill="#76c0a5"/></marker>
             <marker id={uid+'-active'} markerWidth="22" markerHeight="22" refX="19" refY="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L22 11 L0 22 Z" fill="#ffcc86"/></marker>
           </defs>
-          <g className="bilateral-land" style={{'--bilateral-fill':`url(#${uid}-terrain)`}}>{Object.entries(africaCountryPaths).map(([id,path])=><path key={id} d={path} data-highlight={selected&&String(selected[0])===id?"origin":selected&&String(selected[1])===id?"destination":undefined}/>)}</g>
+          <g className="bilateral-land">{Object.entries(africaCountryPaths).map(([id,path])=><path key={id} d={path} data-highlight={selected&&String(selected[0])===id?"origin":selected&&String(selected[1])===id?"destination":undefined}/>)}</g>
           {drawn.filter(r=>r!==selected).concat(drawn.includes(selected)?[selected]:[]).map(r=>{
             const active=r===selected;
             return <g key={pairKey(r)} className="bilateral-link" data-active={active} onClick={()=>setSelection(pairKey(r))}>
