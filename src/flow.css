@@ -266,3 +266,29 @@
     width:100%;max-width:var(--reading-column)!important;margin-inline:auto!important;text-align:start!important;
   }
 }
+/* The live cascade gives generic white cards and section wrappers higher
+   specificity. These named components deliberately win that cascade. */
+@media screen {
+  html body main#contenu[data-section=governance] .gov-content :is(.institutional-intro,.sdg-target-card).bg-white.border {
+    background:var(--hub-map)!important;border-color:var(--accent-filet)!important;
+  }
+  html body main#contenu[data-section=atlas] .atlas-scene + .atlas-source-row:has(.map-reading) {
+    width:100%!important;max-width:52rem!important;margin-inline:auto!important;
+    align-items:center!important;justify-content:center!important;
+  }
+  html body main#contenu[data-section=governance] .rec-analysis :is(.rec-chart,.rec-profile) > :is(p,.suite-alineas,small,.provenance):not(.rec-identity-note) {
+    width:100%;max-width:var(--reading-column)!important;margin-inline:auto!important;
+  }
+  html body main#contenu[data-section=governance] .rec-analysis .rec-identity-note {
+    display:block;width:100%;max-width:var(--reading-column);margin-inline:auto;
+  }
+  html body main#contenu[data-section=governance] .rec-analysis :is(.rec-chart,.rec-profile) > :is(h2,h3,h4) {
+    width:100%;max-width:var(--reading-column)!important;margin-inline:auto!important;
+  }
+  html body main#contenu[data-section=governance] .rec-profile-identity {
+    width:100%;max-width:var(--reading-column);margin-inline:auto;
+  }
+  html body main#contenu[data-section=governance] .rec-analysis .rec-bars {
+    max-width:var(--reading-column);width:100%;margin-inline:auto;
+  }
+}
