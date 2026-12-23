@@ -15,11 +15,7 @@ export default function Sources({items=[],lang='fr',note=null}) {
   return <div className="provenance" role="group" aria-label={L('Références','References')}>
     <span className="provenance-lbl">{refs.length===0?L('Note','Note'):refs.length===1?L('Source','Source'):L('Sources','Sources')}</span>
     <div className="source-list">
-      {refs.slice(0,2).map(entry)}
-      {refs.length>2 && <details key={refs[0].label}>
-        <summary>{L('Autres références','More references')} ({refs.length-2})</summary>
-        {refs.slice(2).map(entry)}
-      </details>}
+      {refs.map(entry)}
       {note && <span className="provenance-note">{note}</span>}
     </div>
   </div>;

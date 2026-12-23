@@ -1,3 +1,4 @@
+import {PageExport} from './PageExports.jsx';
 import {ghanaSeries,ghanaURL} from "./data/measurement.js";
 import {ArrowUpRight} from 'lucide-react';
 import React, {useState} from 'react';
@@ -64,11 +65,11 @@ export function SurveyPanel({lang,iso,exportRows}) {
     {iso && fieldSources.filter(s=>s[0]===iso).map(s=><p key={iso}>{link(s[3],s[1])} · {lang==="en"?s[5]:s[4]}</p>)}
     <Sources lang={lang} items={[{url:voicesURL+'#page=15',label:'Afrobarometer · African Insights 2026 · fig. 7–11'}]}/>
     <div className="evidence-links">
-    {exportRows && <button type="button" onClick={()=>exportRows('Afrobarometer_R10.csv',countries.map(c=>({iso2:c.iso2,country:name(c,lang),surveyed:!!voices[c.iso2],period:'2024-2025',...surveyCSV(c.iso2),source:voicesURL})))}>
-      {L('Enquête · CSV','Survey · CSV')}</button>}</div>
-    {!iso && <details><summary>{L('Que mesurent les sept colonnes ?','What do the seven columns measure?')}</summary>
+    {exportRows && <PageExport><button type="button" onClick={()=>exportRows('Afrobarometer_R10.csv',countries.map(c=>({iso2:c.iso2,country:name(c,lang),surveyed:!!voices[c.iso2],period:'2024-2025',...surveyCSV(c.iso2),source:voicesURL})))}>
+      {L('Enquête · CSV','Survey · CSV')}</button></PageExport>}</div>
+    {!iso && <div className="evidence-inline-note"><strong>{L('Lecture des sept colonnes','Reading the seven columns')}</strong>
       <p>{L('Les colonnes support et limit opposent libre circulation et limitation des passages. Easy et difficult regroupent les réponses faciles et difficiles, y compris les extrêmes. Lot, some et little indiquent combien les personnes ont pensé à émigrer. Chaque chiffre est un pourcentage publié, arrondi séparément. Les réponses résiduelles sont exclues des colonnes. Les 16 lignes vides signalent une absence de couverture.','Support and limit are preferences on regional movement. Easy and difficult include very easy and very difficult. Lot, some and little measure how much people have thought about emigrating. Each percentage is rounded separately. Other answers are omitted. Empty fields mark the 16 countries outside the survey.')}</p>
-    </details>}
+    </div>}
   </Tag>;
 }
 
@@ -111,7 +112,7 @@ export function LabourTrend({lang,exportRows}){
     <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme. Une personne peut relever de plusieurs communautés régionales. Additionner leurs effectifs la compterait plusieurs fois.','Revised fourth-edition series, in millions. Rounding can affect sums. Memberships overlap, so adding regional community totals can count people more than once.')}</small>
     <Sources lang={lang} items={[{url:labourURL+'#page=47',label:'UA · JLMP · 2022 · fig. 3.6–3.7'}]}/>
     <div className="evidence-links">
-      <button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button>
+      <PageExport><button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button></PageExport>
     </div>
   </section>;
 }
@@ -229,7 +230,7 @@ export function FieldNotes({lang,topic,exportRows}){
     <small>{L('Le fichier détaille les passages par sexe, en milliers. Les totaux publiés sont arrondis séparément. La valeur des exportations informelles, estimée à 610,1 millions de dollars en 2024, ne renseigne pas sur le nombre de commerçantes et commerçants.','The file breaks down crossings by sex in thousands. Totals are independently rounded. Informal exports worth an estimated USD 610.1 million in 2024 do not tell us how many traders crossed.')}</small>
     <Sources lang={lang} items={[{url:ugandaURL+'#page=100',label:'UBOS · PISCES · 6.3'},{url:ugandaURL+'#page=122',label:'UBOS · 8.2'}]}/>
     <div className="evidence-links">
-      <button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button>
+      <PageExport><button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button></PageExport>
     </div>
   </section>;
   if(topic==='climate')return <section className="evidence-panel">
@@ -255,9 +256,9 @@ export function ContributionKit({lang,exportRows}){
     <h2>{L('Documenter une mobilité avec des partenaires locaux','Documenting mobility with local partners')}</h2>
     <p>{L('Une collectivité peut décrire un besoin de transport, une association préciser les personnes que le dispositif laisse de côté, et un institut statistique vérifier la définition et le dénominateur. Garder la source originale et la version harmonisée permet de retracer chaque correction.','A municipality can identify transport needs, a community group can identify who is missed and a statistics office can verify definitions and denominators. Keep both original and harmonised values to trace revisions.')}</p>
     <small>{L('Une ligne par observation agrégée. Écarter les noms, les itinéraires individuels et les petits effectifs identifiants. Vérifier les droits de réutilisation avant diffusion. Le fichier reste sur votre appareil.','Use one row per aggregate. Exclude names, individual routes and identifiable small cells. Check reuse rights before sharing. The file stays on your device.')}</small>
-    <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_observation.csv',[{
+    <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_observation.csv',[{
       iso2:'',territory:'',boundary_level:'',producer:'',local_partner:'',source_url:'',source_table:'',access_date:'',licence:'',start:'',end:'',indicator:'',definition:'',unit:'',population:'',numerator:'',denominator:'',original_value:'',harmonised_value:'',missing_reason:'',coverage_bias:'',uncertainty:'',second_source:'',independence_check:'',local_review:'',revision_date:''
-    }])}>{L('Grille de collecte · CSV','Data collection template · CSV')}</button>
+    }])}>{L('Grille de collecte · CSV','Data collection template · CSV')}</button></PageExport>
   </section>;
 }
 
@@ -279,10 +280,10 @@ export function Ghana({lang,exportRows}){
     <small>{L('Ces tableaux ne disent pas combien de personnes sont parties étudier dans un autre pays de la CEDEAO. Il faudrait croiser motif et destination à âge identique. Les arrondis peuvent porter le total au-delà de 100 %.','These tables cannot tell us how many people left to study in another ECOWAS country. That requires a joint breakdown of reason and destination for the same ages. Rounding can raise the total above 100%.')}</small>
     <Sources lang={lang} items={[{url:ghanaURL,label:'Ghana Statistical Service · Ghana in Numbers · 2021 PHC'}]}/>
     <div className="evidence-links">
-      <button type="button" onClick={()=>exportRows('GSS_Ghana_2021.csv',ghanaSeries.flatMap(s=>s.rows.map(([fr,en,pct])=>({
+      <PageExport><button type="button" onClick={()=>exportRows('GSS_Ghana_2021.csv',ghanaSeries.flatMap(s=>s.rows.map(([fr,en,pct])=>({
         origin:'GH',year:2021,series:s.key,population:'census-recorded emigrants',ages:s.key==='reason'?'15+':'all',
         category_fr:fr,category_en:en,pct,source:ghanaURL
-      }))))}>{L('Les deux tableaux · CSV','Both tables · CSV')}</button>
+      }))))}>{L('Les deux tableaux · CSV','Both tables · CSV')}</button></PageExport>
     </div>
   </section>;
 }
@@ -299,16 +300,16 @@ export function Coverage({lang,exportRows}){
   return <section className="evidence-panel">
     <h2>{L('Quels pays peut-on comparer ?','Which countries can we compare?')}</h2>
     <p>{L('Selon l’indicateur, le nombre de pays documentés varie de '+min+' à '+max+'. Pour comparer deux séries, on ne retient que les pays présents dans les deux. Changer d’indicateur peut donc changer le groupe étudié.','Depending on the indicator, coverage varies from '+min+' to '+max+' countries. Only countries present in both series enter a comparison. Choosing another indicator can therefore change the group being studied.')}</p>
-    <details><summary>{L('Couverture et téléchargement des indicateurs','Indicator coverage and downloads')} · {series.length}</summary>
+    <details><summary>{L('Couverture par indicateur','Coverage by indicator')} · {series.length}</summary>
     <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.')}</p>
     <dl>{series.map(s=><div key={s.key} style={{flexWrap:'wrap'}}>
       <dt>{link(s.url,s.label)} · {s.period} · {producers[s.key]}</dt><dd>{s.values.length-s.missing.length} / {s.values.length}</dd>
-      {s.missing.length>0 && <dd style={{width:'100%',margin:0}}><details>
-        <summary>{L('Pays sans valeur comparable','Countries without a comparable value')} · {s.missing.length}</summary>
+      {s.missing.length>0 && <dd className="coverage-missing" style={{width:'100%',margin:0}}>
+        <strong>{L('Pays sans valeur comparable','Countries without a comparable value')} · {s.missing.length}</strong>{' '}
         <small>{s.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small>
-      </details></dd>}
+      </dd>}
     </div>)}</dl>
-    <button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV')}</button>
+    <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV')}</button></PageExport>
     </details>
   </section>;
 }

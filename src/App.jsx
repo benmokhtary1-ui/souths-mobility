@@ -1,3 +1,4 @@
+import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
 import {HomeNote, OpeningArt} from './HomeOpening.jsx';
@@ -79,14 +80,16 @@ const toCSV = (rows) => {
 };
 
 // Bouton d’export réutilisable : garantit que tout jeu de données affiché est téléchargeable.
-const CsvButton = ({ onClick, label, className = '' }) => (
+const CsvButton = ({ onClick, label, className = '', atEnd=false }) => {
+  const button=(
   <button
     onClick={onClick}
     className={`barre-section-csv inline-flex items-center gap-2 px-4 py-2 rounded-sm font-bold text-xs shrink-0 print:hidden ${className}`}
   >
     <Download className="w-3.5 h-3.5" /> <span>{label}</span>
-  </button>
-);
+  </button>);
+  return atEnd?<PageExport>{button}</PageExport>:button;
+};
 
 const downloadCSV = (filename, csvBody) => {
   const blob = new Blob([String.fromCharCode(0xFEFF) + csvBody], { type: "text/csv;charset=utf-8;" });
@@ -2527,6 +2530,8 @@ const ReportButton = ({ lang, report, compact = false }) => {
   const label = compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Télécharger la comparaison PDF',en:'Download comparison PDF'},lang) :
     report.id==='home' ? tr({fr:'Télécharger cette note (PDF)',en:'Download this note (PDF)'},lang) :
+    report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
+    report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
   const start = async () => {
     if (busy || empty) return;
@@ -2556,10 +2561,10 @@ const ReportButton = ({ lang, report, compact = false }) => {
 };
 
 const BarreSection = ({ lang, report, children = null, sectionId='section-exports' }) => (
-  <div id={sectionId} role="group" aria-label={tr({fr:'Téléchargements',en:'Downloads'},lang)} className="barre-section flex flex-wrap items-center justify-end gap-2 print:hidden">
+  <PageExport><div id={sectionId} role="group" aria-label={tr({fr:'Téléchargements',en:'Downloads'},lang)} className="barre-section flex flex-wrap items-center justify-end gap-2 print:hidden">
     {children}
     <ReportButton lang={lang} report={report}/>
-  </div>
+  </div></PageExport>
 );
 
 const PRINT_CITATION = {
@@ -5725,7 +5730,9 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
           </div>
         </div>
 
-        <div className="claim-selects">
+        <details className="claim-filter-details">
+          <summary>{L('Filtres et classement','Filters and sorting')}{(activeCategory!=='All'||activeTier!=='All'||sortMode!=='sequence')?' · '+L('actifs','active'):''}</summary>
+          <div className="claim-selects">
           <label><span>{L('Verdict éditorial','Editorial verdict')}</span>
             <select aria-label={L('Verdict éditorial','Editorial verdict')} value={activeTier} onChange={e=>setActiveTier(e.target.value)}>
               <option value="All">{L('Tous les verdicts','All verdicts')}</option>
@@ -5746,6 +5753,7 @@ const TabEvidenceCheck = ({ text, lang, exportEvidenceCSV,go, entry }) => {
             </select>
           </label>
         </div>
+        </details>
       </div>
       </div>
 
@@ -6240,7 +6248,7 @@ const AnchoringMatrix = ({ lang }) => {
                   {L('A → Z', 'A → Z')}
                 </button>
                 </span>
-                <CsvButton onClick={exportMatrix} label={L('Matrice (CSV)', 'Matrix (CSV)')} />
+                <CsvButton atEnd onClick={exportMatrix} label={L('Matrice (CSV)', 'Matrix (CSV)')} />
               </div>
             </div>
   
@@ -6549,7 +6557,7 @@ const TabForced = ({ text, lang, children }) => {
       </section>
 
       <div className="flex justify-end print:hidden">
-        <CsvButton onClick={exportCSV} label={L('Mobilités contraintes (CSV)', 'Forced mobility (CSV)')} />
+        <CsvButton atEnd onClick={exportCSV} label={L('Mobilités contraintes (CSV)', 'Forced mobility (CSV)')} />
       </div>
 
       {/* Releve de tete */}
@@ -6988,7 +6996,7 @@ const TabLabour = ({ text, lang, children }) => {
       <AtlasJump lang={lang} layer="argent"/>
 
       <div className="flex justify-end print:hidden">
-        <CsvButton onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
+        <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
       </div>
 
       <LabourTrend lang={lang} exportRows={exportRows} />
@@ -7407,13 +7415,11 @@ const TabCorridors = ({ text, lang, children }) => {
       <AtlasRoutes lang={lang}/>
       <CorridorCases lang={lang}/>
       <AtlasJump lang={lang} layer="corridors"/>
-      <details className="hub-disclosure"><summary>{L('Mobilités internes · Afrique du Sud, Maroc et Ghana','Internal mobility · South Africa, Morocco and Ghana')}</summary>
+      <EditorialDepth title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
         <FieldNotes lang={lang} topic="internal"/>
-      </details>
-      <EditorialDepth title={L("Exemple national : ce que mesure le Ghana","National example: what Ghana measures")}><Ghana lang={lang} exportRows={exportRows}/></EditorialDepth>
-      <details className="hub-disclosure"><summary>{L('Passages aux frontières · Ouganda','Border crossings · Uganda')}</summary>
+        <Ghana lang={lang} exportRows={exportRows}/>
         <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
-      </details>
+      </EditorialDepth>
       <EditorialDepth title={L('Comparaison externe : titres de séjour et asile dans l’UE','External comparison: EU residence permits and asylum')}>
 <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h2>
@@ -7805,7 +7811,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       {['au','recs','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
       {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
 
-        {activeSdgzTab === 'au' && <EditorialDepth title={L('Comment lire les engagements juridiques ?','How should legal commitments be read?')}><Reperes
+        {activeSdgzTab === 'au' && <Reperes
         lang={lang}
         titre={{ fr: "Signer, ratifier, déposer : ce qui engage réellement un État",
                  en: 'Signing, ratifying, depositing: what actually binds a state' }}
@@ -7850,7 +7856,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           fr: "Référence juridique · Convention de Vienne sur le droit des traités (1969), articles 11 à 18 et 24. Pour chaque instrument, consulter aussi les clauses finales.",
           en: 'Legal reference · Vienna Convention on the Law of Treaties (1969), Articles 11–18 and 24. See also the final clauses of each instrument.'
         }}
-      /></EditorialDepth>}
+      />}
 
       <section className="gov-content">
 
@@ -8863,7 +8869,7 @@ const IndicatorsMatrix = ({ text, lang, expandedIndicator, setExpandedIndicator,
               garde sa place a droite du titre, comme au glossaire. */}
           <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
             <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">{text.sections.data}</h2>
-            <CsvButton onClick={exportIndicatorsCSV} label={text.download_indicators} className="shrink-0" />
+            <CsvButton atEnd onClick={exportIndicatorsCSV} label={text.download_indicators} className="shrink-0" />
           </div>
           <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start mb-6">
             <Prose lang={lang}>{text.indicator_desc}</Prose>
@@ -9421,7 +9427,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900">
             {L("Quelles questions les recensements posent-ils ?", "What do censuses ask?")}
           </h2>
-          <CsvButton onClick={exportCensusCSV} label={L("Profondeur des questions (CSV)", "Question depth (CSV)")} />
+          <CsvButton atEnd onClick={exportCensusCSV} label={L("Profondeur des questions (CSV)", "Question depth (CSV)")} />
         </div>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
             "Part des 47 recensements africains du cycle 2010 comportant chaque question migratoire. La citoyenneté et le pays de naissance sont presque systématiques ; le motif du départ et la date d’arrivée disparaissent presque entièrement.",
@@ -10185,7 +10191,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
         <div className="depth-content">
           <p className="method-lead">{L('Retrouvez la chaîne de traitement, les définitions, les limites, les conventions et les modalités de réutilisation du Hub.','Explore the Hub’s processing pipeline, definitions, limitations, conventions and reuse conditions.')}</p>
           <TabMethodology text={text} lang={lang} embedded/>
-          <details className="editorial-depth"><summary data-chapter>{L('Institutions sources et exemples de couverture','Source institutions and coverage examples')}</summary><div className="depth-content">
+          <section className="method-source-section"><h2>{L('Institutions sources et exemples de couverture','Source institutions and coverage examples')}</h2><div className="depth-content">
         <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-center space-x-3 mb-5">
             <div className="p-2 bg-emerald-50 rounded-sm"><Database className="w-5 h-5 text-emerald-700" /></div>
@@ -10248,7 +10254,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           </div>
         </div>
 
-          </div></details>
+          </div></section>
         </div>
       </details>
 
@@ -11220,7 +11226,7 @@ export default function App() {
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
       <main id="contenu" tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
-        <AtlasNavigation.Provider value={allerAtlas}>
+        <PageExports lang={lang} section={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
         {activeTab === 'atlas' && (
           <TabAtlas
             lang={lang} text={text} allerVers={allerVers}
@@ -11282,7 +11288,7 @@ export default function App() {
         <SectionReading lang={lang} scope={currentCountries}
           view={activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:
             activeTab==='about'?activeResourceTab:activeTab}/>
-        </AtlasNavigation.Provider>
+        </AtlasNavigation.Provider></PageExports>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
             section en a un : sans cela, un tirage des « Corridors » se citait
             « Mobilités », et l’on ne retrouvait pas ce qu’on avait imprimé. */}
