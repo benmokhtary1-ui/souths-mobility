@@ -25,3 +25,6 @@ dist-ssr
 *.sln
 *.sw?
 flyer.html
+
+# Generated national data: canonical country records live in donnees-sources.
+public/data/national-sources/

@@ -113,3 +113,45 @@
   #contenu .national-alternatives>div {display:grid;gap:.12rem;margin-top:.45rem}
   #contenu .national-alternatives strong {color:var(--accent-deep);font:650 clamp(1.25rem,2.4vw,1.8rem)/1.2 var(--serif);font-variant-numeric:tabular-nums}
 }
+/* The source dossier is a report/table register, not one card per number. */
+.national-documentary-register .national-profile-filter{align-items:end;flex-wrap:wrap;gap:.8rem}
+.national-profile-filter label{display:flex;flex-direction:column;gap:.3rem;flex:1 1 11rem;min-width:0}
+.national-profile-filter label:first-child{flex:2 1 16rem}
+.national-profile-filter select{width:100%;min-height:2.5rem;padding:.45rem;border:1px solid currentColor;border-radius:.45rem;color:inherit;background:var(--surface,transparent)}
+.national-document{margin:1.2rem 0;padding-top:.8rem;border-top:1px solid rgba(130,145,140,.25)}
+.national-document>header h4,.national-document-table h5{margin:.25rem 0;line-height:1.4}
+.national-document>header small{font-size:.8rem}
+.national-document-table{margin:.8rem 0 1.05rem}
+.national-observation-table{min-width:36rem}
+.national-observation-table th,.national-observation-table td{vertical-align:top}
+.national-observation-table tbody th{width:31%}
+.national-observation-table tbody td:nth-child(2){width:18%;white-space:normal}
+.national-observation-table small{display:block;font-size:.78rem;line-height:1.45;margin-top:.35rem}
+.national-coverage-lines div{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(12rem,3fr);gap:.5rem;line-height:1.4;margin:.35rem 0}
+.national-coverage-lines dt{font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
+.national-coverage-lines dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .national-documentary-register .national-profile-filter label{flex:1 1 100%}
+ .national-coverage-lines div{grid-template-columns:1fr}
+ .national-observation-table{min-width:32rem}
+}
+#contenu .national-documentary-register .national-profile-filter label{flex:1 1 11rem;width:auto}
+#contenu .national-documentary-register .national-profile-filter label:first-child{flex:2 1 16rem}
+#contenu .national-observation-table{min-width:36rem}
+#contenu .national-observation-table thead th:first-child{width:31%}
+#contenu .national-observation-table thead th:nth-child(2){width:18%}
+@media(max-width:640px){
+ #contenu .national-documentary-register .national-profile-filter label{flex:1 1 100%}
+ #contenu .national-observation-table{min-width:32rem}
+}
+#contenu .national-supplementary{margin:.8rem 0 0}
+#contenu .national-supplementary h3{font-size:.95rem;margin:0}
+#contenu .national-pagination{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-block:.7rem;font-size:var(--reference-size);flex-wrap:wrap}
+#contenu .national-pagination button{border:1px solid var(--rule-strong);border-radius:.4rem;padding:.35rem .6rem;color:var(--ink);background:transparent}
+#contenu .national-pagination button:disabled{opacity:.45;cursor:default}
+#contenu .national-observation-table tr[id]{scroll-margin-block-start:var(--hub-chrome-offset)}
+
+#contenu .national-divergences{margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--amh-rule, #a1a1a1)}
+#contenu .national-divergences article{padding:.6rem 0;border-bottom:1px solid var(--amh-rule, #a1a1a1)}
+#contenu .national-divergences h4{font-size:1rem;margin:0 0 .3rem}
+#contenu .national-divergences ul{padding-left:1.25rem;margin:.3rem 0;font-size:.9rem}

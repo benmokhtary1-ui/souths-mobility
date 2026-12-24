@@ -124,3 +124,24 @@ try {
   assert.ok((await exported.text()).includes('/Type /Pages /Count 2 '));
 } finally { URL.createObjectURL=oldCreate;globalThis.setTimeout=oldTimeout;delete globalThis.document; }
 console.log('Téléchargement réel de la synthèse FR : nom, Blob PDF et pagination vérifiés.');
+
+// The country footer has two distinct PDF downloads; both click paths use
+// the same exact record and the preferred overview does not silently omit
+// the separate integral option.
+const nationalRecord=JSON.parse(readFileSync('public/data/national-sources/ma.json','utf8'));
+try {
+  let filename;
+  URL.createObjectURL=blob=>{exported=blob;return 'blob:verified';};
+  globalThis.setTimeout=()=>0;
+  globalThis.document={createElement:()=>({click(){filename=this.download;},remove(){}}),body:{appendChild(){}}};
+  const page=new URL('https://souths-mobility.vercel.app/fr/atlas/maroc');
+  await downloadReport({id:'country',iso:'ma',nationalData:nationalRecord},'fr',page);
+  assert.equal(filename,'African-Mobility-Hub-country-ma-synthese-fr.pdf');
+  const brief=await exported.text();
+  await downloadReport({id:'country',iso:'ma',nationalData:nationalRecord,fullNational:true},'fr',page);
+  assert.equal(filename,'African-Mobility-Hub-country-ma-donnees-integrales-fr.pdf');
+  const full=await exported.text();
+  assert.ok(full.length>brief.length);
+  assert.ok(full.includes('ma-census-0'));
+} finally { URL.createObjectURL=oldCreate;globalThis.setTimeout=oldTimeout;delete globalThis.document; }
+console.log('Téléchargements pays : synthèse et registre intégral distincts, nom et contenu vérifiés.');

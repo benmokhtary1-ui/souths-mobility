@@ -310,16 +310,21 @@ export function renderReport(doc, tightFlow=false) {
       };
       head();
       rows.forEach((row,i)=>{
-        if(y+rowHeight>bottom){
+        const wrapped=block.wrapRows?cols.map(([,w],j)=>wrap(String(row[j]??'–'),8.7,j===0?2:1,w-10)):null;
+        const actualHeight=wrapped?Math.max(rowHeight,Math.max(...wrapped.map(lines=>lines.length))*10.5+7):rowHeight;
+        if(y+actualHeight>bottom){
           const guide=page.plotGuide;
           if(guide){start();guide();page.plotGuide=guide;}
           head();
         }
-        rect(X,y+rowHeight-.4,width,.4,line);
+        rect(X,y+actualHeight-.4,width,.4,line);
         let x=X;
         cols.forEach(([,w],j)=>{
           const value=row[j];
-          if(typeof value==='object' && value){
+          if(wrapped){
+            wrapped[j].forEach((v,k)=>text(v,x+5,y+10+k*10.5,8.7,j===0?2:1,j===0?ink:muted,w-10));
+            if(j===cols.length-1&&block.rowLinks?.[i])link(block.rowLinks[i],x,y,w,actualHeight);
+          }else if(typeof value==='object' && value){
             const bar=Math.max(0,Math.min(1,value.bar));
             rect(x+5,y+(rowHeight-5)/2,w-10,5,line);
             if(bar>0)rect(x+5,y+(rowHeight-5)/2,(w-10)*bar,5,teal);
@@ -329,7 +334,7 @@ export function renderReport(doc, tightFlow=false) {
             text(v,numeric?x+w-5-wText:x+5,y+rowHeight/2+3.3,9.2,f,j===0?ink:muted,w-10);
           }
           x+=w;
-        });y+=rowHeight;
+        });y+=actualHeight;
       });
       y+=15;
     }

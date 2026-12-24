@@ -68,6 +68,7 @@ import './flow.css';
 import './national-sources.css';
 import {NationalSourceRegistry,NationalProfileSources,NationalProfileSummary,NationalThemeEvidence,NationalComparisonExplorer,NationalThematicSnapshot,useNationalProfile,loadNationalRecord} from './NationalSources.jsx';
 import {nationalIndex,nationalTotals,nationalCountryCSVFields} from './data/nationalIndex.js';
+import {nationalMetricKeyForObservation} from './data/nationalMetrics.js';
 import {nationalValue,nationalObservations,readBi} from './data/nationalIndicators.js';
 import './harmony.css'; // shared final visual grammar
 import Sources from './Sources.jsx';
@@ -679,7 +680,7 @@ const useAncresDeCitation = (lang, tab) => {
       const cible = document.getElementById(id) || (Object.hasOwn(editorialAnchors,id)?document.getElementById(editorialAnchors[id]):null);
       if (!cible) return false;
       for(let node=cible;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
-      if(cible.matches('[id^="term-"],[id^="source-"],#national-sources,#national-profile-sources')){
+      if(cible.matches('[id^="term-"],[id^="source-"],#national-sources,#national-profile-sources,[id^="national-observation-"]')){
         const focus=cible.querySelector('summary')||cible;
         if(!focus.hasAttribute('tabindex')&&focus.tagName!=='A')focus.tabIndex=-1;
         focus.focus({preventScroll:true});
@@ -2192,7 +2193,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
     return () => clearTimeout(timer);
   }, [done]);
   const empty = report.items?.length === 0;
-  const label = compact ? 'PDF' :
+  const label = report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Télécharger la comparaison PDF',en:'Download comparison PDF'},lang) :
     report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
@@ -4786,7 +4787,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       {(!routes||corridorContent)&&<BarreSection lang={lang} report={atlasReport}>
         {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))}/> :
         community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
-        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>{const n=nationalIndex[c.iso2];const x=couche.cle==='national-coverage'?n?.primary:n?.[couche.cle.slice(9)];return {iso2:c.iso2,country:tr(c.name,lang),metric:readBi(x?.source?.indicator,lang),value:x?.source?.value??null,unit:readBi(x?.source?.unit,lang),reference_date:x?.source?.referenceDate??'',scope:readBi(x?.source?.territorialScope,lang),limitation:readBi(x?.source?.limitation,lang),source:x?.source?.url??'',un_desa_2024:n?.unDesa2024??null,un_desa_definition:n?.unDesaType??''}})))}/><a href="/data/national-sources/observations.csv" download className="barre-section-csv">{L('Toutes les observations nationales (CSV)','All national observations (CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
+        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>{const n=nationalIndex[c.iso2];const x=couche.cle==='national-coverage'?n?.primary:n?.[couche.cle.slice(9)];return {iso2:c.iso2,country:tr(c.name,lang),metric:readBi(x?.source?.indicator,lang),value:x?.source?.value??null,unit:readBi(x?.source?.unit,lang),reference_date:x?.source?.referenceDate??'',scope:readBi(x?.source?.territorialScope,lang),limitation:readBi(x?.source?.limitation,lang),source:x?.source?.url??'',un_desa_2024:n?.unDesa2024??null,un_desa_definition:n?.unDesaType??''}})))}/><a href="/data/national-sources/observations.zip" download className="barre-section-csv">{L('Toutes les observations nationales (ZIP : CSV)','All national observations (ZIP: CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
       </BarreSection>}
       {!routes && <>
       {/* Le palmares de la couche courante.
@@ -9756,7 +9757,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const hash=location.hash;
   const keepHash=(tab==='home'&&(/^#(?:note|parcours|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
-    (tab==='sources'&&['#data','#national-sources'].includes(hash))||(tab==='atlas'&&!!detail&&hash==='#national-profile-sources')||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps')||
+    (tab==='sources'&&['#data','#national-sources'].includes(hash))||(tab==='atlas'&&!!detail&&(hash==='#national-profile-sources'||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps')||
     (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|methode|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
@@ -10151,8 +10152,8 @@ export default function App() {
       ] : []),
     ];
     const doc=display.iso2?nationalRecord||await loadNationalRecord(display.iso2).catch(()=>null):null;
-    const nationalRows=nationalObservations(doc,{numericOnly:false}).map(({category,source})=>({Profile:display.name,Metric:readBi(source.indicator,lang),Value:source.value,Year:source.referenceDate,Source:source.institution,ISO2:display.iso2||'',Unit:readBi(source.unit,lang),Source_URL:source.url,Source_as_of:source.publicationDate||'',Series:'national',Category:category,Observation_ID:source.observationId,Report_ID:source.reportKey,Value_relation:source.valueRelation,Definition:readBi(source.definition,lang),Territorial_scope:readBi(source.territorialScope,lang),Limitation:readBi(source.limitation,lang)}));
-    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:'eq',Definition:'',Territorial_scope:'',Limitation:''}));
+    const nationalRows=nationalObservations(doc,{numericOnly:false}).map(({category,source,theme,themes})=>({Profile:display.name,Metric:readBi(source.indicator,lang),Value:source.value,Year:source.referenceDate,Source:source.institution,ISO2:display.iso2||'',Unit:readBi(source.unit,lang),Source_URL:source.url,Source_as_of:source.publicationDate||'',Series:'national',Category:category,Observation_ID:source.observationId,Report_ID:source.reportKey,Value_relation:source.valueRelation,Definition:readBi(source.definition,lang),Territorial_scope:readBi(source.territorialScope,lang),Limitation:readBi(source.limitation,lang),Source_origin:source.sourceOrigin||'unknown',Theme:theme,Themes:themes.join('|'),Reference_metric:nationalMetricKeyForObservation(doc,source.observationId)||'',Value_domain:source.valueDomain||'nonnegative',Page_table:source.pageTable||'',Method:readBi(source.method,lang),Source_status:source.sourceStatus||''}));
+    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:'eq',Definition:'',Territorial_scope:'',Limitation:'',Source_origin:'international',Theme:'',Themes:'',Reference_metric:'',Value_domain:'',Page_table:'',Method:'',Source_status:''}));
     const csvContent = toCSV([...nationalRows,...intlRows]);
     downloadCSV(`Profile_${display.name}.csv`, csvContent);
   };
@@ -10884,9 +10885,9 @@ export default function App() {
                 à peine distinct du corps. */}
             <div className="fiche-pied px-6 py-3 flex flex-col sm:flex-row justify-between items-center gap-3 print:hidden">
               <span className="hidden md:block">{tr({fr:'Télécharger la fiche',en:'Download profile'},lang)}</span>
-              <div className="flex items-center space-x-2 w-full sm:w-auto justify-end">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
                 <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />
-                {display.iso2 && <ReportButton lang={lang} compact report={{id:'country',iso:display.iso2}}/>}
+                {display.iso2 && <><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
                 {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>
             </div>

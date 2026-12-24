@@ -17,7 +17,7 @@ assert.equal((app.match(/<ul className="institution-sessions">/g)||[]).length,2)
 assert.equal((app.match(/<li key=\{idx\} className="institution-session">/g)||[]).length,2);
 assert.ok(app.includes('stcSessions.map')&&app.includes('pafomSessions.map'));
 assert.match(pdf,/fonts=\['Helvetica','Helvetica-Bold','Helvetica-Bold'\]/);
-assert.ok(pdf.includes('numericColumns[j]')&&pdf.includes('rect(X,y+rowHeight-.4,width,.4,line)'));
+assert.ok(pdf.includes('numericColumns[j]')&&pdf.includes('rect(X,y+actualHeight-.4,width,.4,line)')&&pdf.includes('const actualHeight=wrapped?Math.max(rowHeight,'));
 const colors=[...css.matchAll(/--amh-search-(wash|rule|ink):(#[a-f0-9]{6})/g)].map(m=>m[2]);
 assert.equal(colors.length,6);
 for(const i of [0,3]){

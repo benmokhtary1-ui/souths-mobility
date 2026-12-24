@@ -1,0 +1,64 @@
+// Reproducible partial-lot test isolated from published observations.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
+import {signedObservationAllowed} from '../src/data/nationalValueDomains.js';
+import {nationalTheme,nationalObservationThemes,nationalObservations} from '../src/data/nationalIndicators.js';
+const tmp=mkdtempSync(join(tmpdir(),'amh-national-pipeline-'));
+const run=(exe,args,success=true)=>{
+ const result=spawnSync(exe,args,{encoding:'utf8'});
+ assert.equal(result.status===0,success,result.stdout+'\n'+result.stderr);
+};
+try{
+ const base=join(tmp,'base'),lot=join(tmp,'lot'),merged=join(tmp,'merged'),compiled=join(tmp,'compiled');
+ mkdirSync(join(base,'records'),{recursive:true});mkdirSync(lot);
+ const countries=readFileSync('donnees-sources/national-sources/countries.json','utf8');
+ writeFileSync(join(base,'countries.json'),countries);
+ const registry=JSON.parse(readFileSync('public/data/national-sources/registry.json','utf8'));
+ for(const r of registry.records)writeFileSync(join(base,'records',r.iso2+'.json'),JSON.stringify(r));
+ const iso='cg',r=registry.records.find(x=>x.iso2===iso),cat='migration_survey_report';
+ const signed={...r[cat].sources[0],indicator:{fr:'Solde migratoire de test',en:'Test net migration'},value:-42,valueDomain:'signed',theme:'mobility',sourceOrigin:'joint'};
+ delete signed.observationId;delete signed.reportKey;
+ writeFileSync(join(lot,iso+'.json'),JSON.stringify({iso2:iso,additions:{[cat]:[signed]},coverage:{mobility:{note:{fr:'Test',en:'Test'}}}}));
+ run('python',['scripts/enrichir-sources-nationales.py',base,lot,merged],false);
+ run('python',['scripts/enrichir-sources-nationales.py',base,lot,merged,'--allow-partial','--lot','test','--checked-at','2026-12-24']);
+ run(process.execPath,['scripts/compiler-sources-nationales.mjs',merged,compiled]);
+ const after=JSON.parse(readFileSync(join(compiled,iso+'.json'),'utf8'));
+ assert.equal(after[cat].sources.length,r[cat].sources.length+1);
+ assert.equal(after[cat].sources.at(-1).value,-42);assert.equal(after[cat].sources.at(-1).valueDomain,'signed');
+ assert.equal(after[cat].sources.at(-1).theme,'mobility');assert.equal(after[cat].sources.at(-1).sourceOrigin,'joint');
+ assert.deepEqual(after[cat].sources.slice(0,-1).map(s=>s.observationId),r[cat].sources.map(s=>s.observationId));
+ assert.equal(after.deepening.status,'reviewed');assert.equal(after.deepening.coverage.mobility.note.fr,'Test');
+ assert.deepEqual(after.unDesa2024,r.unDesa2024);
+ // Deliberate failures: undeclared negative and a signed non-balance statistic.
+ const mergedFile=join(merged,'records',iso+'.json');
+ const raw=JSON.parse(readFileSync(mergedFile,'utf8'));delete raw[cat].sources.at(-1).valueDomain;
+ writeFileSync(mergedFile,JSON.stringify(raw));
+ run(process.execPath,['scripts/compiler-sources-nationales.mjs',merged,compiled],false);
+ raw[cat].sources.at(-1).valueDomain='signed';raw[cat].sources.at(-1).indicator={fr:'Population',en:'Population'};
+ writeFileSync(mergedFile,JSON.stringify(raw));
+ run(process.execPath,['scripts/compiler-sources-nationales.mjs',merged,compiled],false);
+ assert.equal(nationalTheme({indicator:{fr:'Remises des migrants',en:'Migrant remittances'}}),'economy');
+ assert.equal(nationalTheme({indicator:{fr:'Permis de travail',en:'Work permits'}}),'economy');
+ assert.equal(nationalTheme({indicator:{fr:'Femmes réfugiées',en:'Refugee women'}}),'protection');
+ assert.equal(nationalTheme({indicator:{fr:'Sexe',en:'Sex'}}),'demography');
+ assert.deepEqual(new Set(nationalObservationThemes({indicator:{fr:'Permis de travail',en:'Work permits'}})),new Set(['economy','administration']));
+ assert.deepEqual(new Set(nationalObservationThemes({indicator:{fr:'Femmes réfugiées',en:'Refugee women'}})),new Set(['protection','demography']));
+ const testRecord={census:{sources:[{indicator:{fr:'Femmes réfugiées',en:'Refugee women'},value:15}]}};assert.equal(nationalObservations(testRecord).length,1);assert.equal(nationalObservations(testRecord,{theme:'protection'}).length,1);assert.equal(nationalObservations(testRecord,{theme:'demography'}).length,1);
+ assert.equal(nationalTheme({theme:'mobility',indicator:{fr:'Population',en:'Population'}}),'mobility');
+ assert.ok(signedObservationAllowed({indicator:'Ratio efficacité migratoire récent',unit:'%'}));
+ assert.ok(signedObservationAllowed({indicator:'Migration efficiency index',unit:{fr:'ratio',en:'ratio'}}));
+ assert.ok(!signedObservationAllowed({indicator:'Migration efficiency index',unit:'persons'}));
+ assert.ok(!signedObservationAllowed({indicator:'Population stock',unit:'ratio'}));
+ assert.ok(signedObservationAllowed({indicator:'Migration interrégionale durée de vie : Indice efficacité',unit:'%'}));
+ assert.ok(!signedObservationAllowed({indicator:'Migration interrégionale durée de vie : Indice efficacité',unit:'personnes'}));
+ assert.ok(signedObservationAllowed({indicator:'Remises des travailleurs débit (signe comptable)',unit:'USD, échelle non précisée'}));
+ assert.ok(signedObservationAllowed({indicator:'Taux de croissance annuel',unit:'%'}));
+ assert.ok(!signedObservationAllowed({indicator:'Ratio efficacité migratoire récent',unit:'personnes'}));
+ assert.ok(!signedObservationAllowed({indicator:'Débit (signe comptable)',unit:'personnes'}));
+ assert.ok(!signedObservationAllowed({indicator:'Variation de population',unit:'personnes'}));
+ assert.ok(!signedObservationAllowed({indicator:'Population stock',unit:'personnes'}));
+ console.log('Fusion partielle explicite, conservation des identifiants, couverture d’approfondissement, soldes signés et thèmes vérifiés.');
+}finally{rmSync(tmp,{recursive:true,force:true});}

@@ -1,4 +1,6 @@
-import {nationalPrimary,nationalValue,nationalObservations,readBi} from '../data/nationalIndicators.js';
+import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalSummaryMeasures,nationalOriginLabel,nationalOriginPriority,readBi} from '../data/nationalIndicators.js';
+import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nationalMetrics.js';
+import {nationalMethodLabel} from '../data/nationalSummary.js';
 import {nationalIndex} from '../data/nationalIndex.js';
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
@@ -64,6 +66,7 @@ export function buildReport(input,language) {
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
+  const nationalTable=(title,cols,rows,rowLinks)=>doc.blocks.push({title,cols,rows,rowLinks,wrapRows:true});
   const strategicCard=(view,path)=>{
     const analysis=strategicMobility(view,lang);
     cards(analysis.title,[{title:l('Synthèse et portée','Findings and scope'),body:analysis.brief,refs:analysis.refs}]);
@@ -370,7 +373,7 @@ export function buildReport(input,language) {
     for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],body:i['desc_'+lang],note:i['method_'+lang]})));
     cite('census');doc.sources.push([l('Indicateurs proposés par African Mobility Hub','Indicators proposed by African Mobility Hub'),site],
       [l('Registre des sources nationales (54 pays)','National sources register (54 countries)'),site+l('fr/donnees/sources','en/data/sources')+'#national-sources'],
-      [l('Observations nationales : CSV','National observations: CSV'),site+'data/national-sources/observations.csv']);
+      [l('Observations nationales : ZIP (CSV + couverture)','National observations: ZIP (CSV + coverage)'),site+'data/national-sources/observations.zip']);
   } else if(id==='method'||id==='about'){
     const about=id==='about';
     header(about?l('À propos de la plateforme','About the platform'):l('Méthodes et conventions','Methods and conventions'),count+'   /   '+l('Cinq régions','Five regions'),
@@ -400,19 +403,48 @@ export function buildReport(input,language) {
     const v=visa2026[c.iso2];
     header(name(c),l('Fiche pays','Country profile')+'   /   '+c.iso2.toUpperCase()+'   /   '+countryRecAffiliations[c.iso2].map(id=>en?({cae:"EAC",ceeac:"ECCAS",cedeao:"ECOWAS",uma:"AMU"})[id]||id:id).join(' · ').toUpperCase());
     const national=input.nationalData, primary=nationalPrimary(national), compactPrimary=nationalIndex[c.iso2]?.primary;
-    const p=primary||compactPrimary;
-    doc.lead=l('Les données nationales sont prioritaires. Les estimations harmonisées sont présentées séparément ; les définitions, dates et champs peuvent différer.','National data comes first. Harmonised international estimates are presented separately; definitions, dates and scope may differ.');
+    const p=primary||compactPrimary,fullNational=input.fullNational===true;
+    if(fullNational&&!national)throw new Error('Full national dossier requires the country record');
+    doc.fullCountry=fullNational;
+    doc.title=name(c)+' · '+(fullNational?l('Données intégrales','Full data'):l('Synthèse','Summary'));
+    const observations=national?nationalObservations(national,{numericOnly:false}):[];
+    doc.lead=fullNational
+      ?l('Registre intégral des observations et références nationales, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité et chaque ligne renvoie à sa page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of national observations and references, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report; each row links to its exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
+      :l('Synthèse non exhaustive : mesures nationales de référence sélectionnées, sans harmonisation. Le dossier intégral contient '+observations.length+' observations et références. Les estimations internationales restent distinctes.','Non-exhaustive summary of selected national reference measures, without harmonisation. The full dossier contains '+observations.length+' observations and references. International estimates remain separate.');
+    if(!national&&!fullNational)doc.lead=l('Résumé des références repérées. Les observations nationales complètes figurent dans le dossier pays ; les estimations internationales restent distinctes.','Summary of located reference measures. Complete national observations are in the country dossier; international estimates remain separate.');
     doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock 2024','UN DESA · 2024 stock')],[num(c.evolution)+' %',l('Part estimée UN DESA','UN DESA estimated share')]];
-    if(p)cards(l('Source nationale prioritaire','Primary national source'),[{title:readBi(p.source.indicator,lang),body:(p.source.referenceDate||missing)+' · '+p.source.institution+' · '+nationalValue(p.source,lang),note:readBi(p.source.limitation,lang),url:p.source.url}]);
-    if(national){
-      const categories=[['census',l('Recensement','Census')],['migration_survey_report',l('Enquêtes et rapports','Surveys and reports')],['administrative',l('Données administratives','Administrative data')]];
+    if(p)cards(l('Source nationale prioritaire','Primary national source'),[{title:readBi(p.source.indicator,lang),body:(p.source.referenceDate||missing)+' · '+p.source.institution+' · '+nationalValue(p.source,lang),note:nationalOriginLabel(p.source,lang)+' · '+readBi(p.source.limitation,lang),url:p.source.url}]);
+    if(!p){
+      const alternatives=national?nationalSummaryMeasures(national):nationalIndex[c.iso2]?.supplementary||[];
+      if(alternatives.length)cards(l('Autres mesures documentées (hors stock de synthèse)','Other documented measures (not a headline stock)'),alternatives.map(({source})=>({title:readBi(source.indicator,lang),body:nationalValue(source,lang)+' · '+(source.referenceDate||missing)+' · '+source.institution,note:nationalOriginLabel(source,lang)+' · '+readBi(source.limitation,lang),url:source.url})));
+    }
+    const categories=[['census',l('Recensements et données dérivées','Censuses and derived data')],['migration_survey_report',l('Enquêtes et rapports','Surveys and reports')],['administrative',l('Données administratives','Administrative data')]];
+    if(fullNational){
+      doc.nationalObservationIds=observations.map(r=>r.source.observationId);
+      const reportRefs=new Map(),originCode={national:'N',joint:'J',national_republication:'R',international:'I',research:'S',unknown:'?'};
+      for(const {source} of observations){const url=source.url.split('#')[0];if(!reportRefs.has(url)){const label='R'+(reportRefs.size+1);reportRefs.set(url,label);doc.sources.push([label+' · '+source.institution+' · '+source.title,url]);}}
+      doc.lead+=' '+l('Origine des données : N nationale, J conjointe, R republiée, I internationale, S recherche, ? non qualifiée.','Data origin: N national, J joint, R republished, I international, S research, ? unqualified.');
       for(const [category,title] of categories){
-        const rows=nationalObservations(national).filter(r=>r.category===category);
-        if(rows.length)table(title,[[l('Indicateur national','National indicator'),250],[l('Date','Date'),87],[l('Valeur','Value'),85],['Source',95]],rows.map(({source})=>[readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang),source.institution]));
-        for(const {source} of rows)if(!doc.sources.some(x=>x[1]===source.url))doc.sources.push([source.institution+' · '+source.title,source.url]);
+        const rows=observations.filter(r=>r.category===category).sort((a,b)=>nationalOriginPriority(a.source)-nationalOriginPriority(b.source));
+        if(rows.length)nationalTable(title,[[l('Observation / identifiant','Observation / identifier'),245],[l('Date','Date'),71],[l('Valeur','Value'),86],[l('Source exacte','Exact source'),115]],rows.map(({source})=>[source.observationId+' · '+readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang),[reportRefs.get(source.url.split('#')[0]),source.pageTable,originCode[source.sourceOrigin]||'?'].filter(Boolean).join(' · ')]),rows.map(r=>r.source.url));
+        // Every row links to the exact source page; report identifiers refer to the bibliography.
       }
       doc.lead+=' '+readBi(national.comparison?.reason,lang);
-    }else doc.sources.push([l('Toutes les données nationales','All national data'),site+lang+'/atlas/'+name(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'#national-profile-sources']);
+    }else if(national){
+      const explicit=nationalMetricMeasures(national), seen=new Set(), selected=[];
+      const add=(measure,key)=>{if(measure?.source&&!seen.has(measure.source.observationId)){seen.add(measure.source.observationId);selected.push({...measure,key});}};
+      add(primary,'primary');
+      add(nationalStockMeasure(national,'birth'),'birth');
+      add(nationalStockMeasure(national,'citizenship'),'citizenship');
+      for(const r of explicit)add(r,r.key);
+      const covered=new Set(explicit.flatMap(r=>NATIONAL_METRIC_DEFINITIONS[r.key].themes));
+      for(const r of nationalSummaryMeasures(national,5))if(!covered.has(r.theme))add(r,'other');
+      doc.nationalObservationIds=selected.map(r=>r.source.observationId);
+      const thematicLabels={demography:l('Population','Population'),mobility:l('Mobilité','Mobility'),protection:l('Protection','Protection'),economy:l('Économie','Economy'),administration:l('Administration','Administration')};
+      if(selected.length)nationalTable(l('Principales mesures nationales documentées','Key documented national measures'),[[l('Mesure et identifiant','Measure and identifier'),228],[l('Date','Date'),73],[l('Valeur','Value'),87],[l('Source exacte','Exact source'),129]],selected.map(({source,key,theme})=>[[(thematicLabels[NATIONAL_METRIC_DEFINITIONS[key]?.themes[0]||theme]||l('Stock','Stock')),readBi(source.indicator,lang),source.observationId].join(' · '),source.referenceDate||missing,nationalValue(source,lang),[source.institution,nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')]),selected.map(r=>r.source.url));
+      // Links per row carry the page reference; full definitions are at the
+      // permanent dossier URL. Avoid republishing a huge bibliography.
+    }
     table(l('Population et mobilité · références internationales','Population and mobility · international references'),[[l('Indicateur','Indicator'),256],[l('Année','Year'),65],[l('Valeur','Value'),95],['Source',101]],[
       [l('Femmes migrantes : % / personnes','Migrant women: % / people'),2024,num(c.female)+' % / '+num(c.female_count),'UN DESA'],
       [l('Réfugiés accueillis','Refugees hosted'),2024,num(c.refugees_hosted)+' / '+num(c.refugees_per100k),'UNHCR'],
@@ -422,6 +454,7 @@ export function buildReport(input,language) {
       [l('Transferts reçus (millions USD courants)','Remittances (million current USD)'),c.remittances_usd_year||missing,num(c.remittances_usd==null?null:c.remittances_usd/1e6,3),'World Bank'],
       [l('Instruments fondamentaux ratifiés','Fundamental instruments ratified'),2025,c.normlex.fundamental+' / 11','ILO']
     ]);
+    if(fullNational){
     chart(l('Année','Year'),c.history.map(h=>[String(h.year),h.value]),l('Personnes','People'),l('Migrants internationaux résidents','Resident international migrants'));
     cards(l('Entrée et séjour','Entry and stay'),[{
       title:l('Formalités pour les 53 autres nationalités','Requirements for the other 53 nationalities'),
@@ -443,15 +476,24 @@ export function buildReport(input,language) {
         l('Ont beaucoup envisagé d’émigrer','Gave emigration a lot of thought')+' · '+s.lot+' %',url:voicesURL}]);
       cite('survey');
     }
+    }else{
+      table(l('Entrée, séjour et engagements','Entry, stay and commitments'),[[l('Mesure','Measure'),245],[l('Situation','Status'),272]],[
+        [l('Formalités pour les 53 autres nationalités','Requirements for the other 53 nationalities'),v.free+l(' sans visa / ',' visa free / ')+v.arrival+l(' à l’arrivée / ',' on arrival / ')+v.before+l(' formalité préalable',' prior clearance')],
+        ...Object.entries(treatyNames).map(([k,label])=>{const info=treatyLists[k],value=info.records[c.iso2];return [label,(value==='signed'?l('Signature seule','Signature only'):value||l('Aucun acte indiqué','No action listed'))+' · '+info.asOf]})
+      ]);
+      doc.sources.push([l('Situations nationales de séjour et instruments','National residence and treaty instruments'),site+lang+'/atlas/'+name(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')],[l('Listes des dépôts de l’Union africaine','African Union depository lists'),registry]);
+    }
     cite('stock','hcr','idp','cash','ilo','visa');
     const nationalSlug=name(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     doc.sources.push([USD_SOURCE.label,USD_SOURCE.url],[POP_SOURCE.label,POP_SOURCE.url],
-      [l('Observations statistiques nationales et définitions','National statistical observations and definitions'),site+lang+'/atlas/'+nationalSlug+'#national-profile-sources']);
+      [l('Observations statistiques nationales et définitions','National statistical observations and definitions'),site+lang+'/atlas/'+nationalSlug+'#national-profile-sources'],
+      [l('Dossier pays intégral (JSON)','Full country dossier (JSON)'),site+'data/national-sources/'+c.iso2+'.json'],[l('Observations de ce pays (CSV)','Country observations (CSV)'),site+'data/national-sources/'+c.iso2+'.csv'],[l('Toutes les observations (ZIP)','All observations (ZIP)'),site+'data/national-sources/observations.zip']);
     doc.lead+=' '+l('Protection : personnes / taux pour 100 000 habitants (population à mi-année : UN DESA 2024, WDI 2025).','Protection: people / rate per 100,000 residents (mid-year population: UN DESA 2024, WDI 2025).');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
   if(['forced','climate','labour','corridors'].includes(id)) doc.sources=[...new Map(doc.sources.map(r=>[r[1],r])).values()];
-  if(doc.directory)doc.series=l('Registre documentaire','Documentary register');
+  if(id==='country'&&doc.fullCountry)doc.series=l('Données intégrales','Full data');
+  else if(doc.directory)doc.series=l('Registre documentaire','Documentary register');
   else if(id==='evidence')doc.series=l('Fiche de vérification','Evidence brief');
   else if(doc.brief)doc.series=l('Fiche de synthèse','Briefing note');
   return doc;
@@ -476,13 +518,13 @@ export function reportURL(page){
 }
 
 export async function downloadReport(input,language,page=new URL(window.location.href)){
-  if(input.id==='country'&&input.iso){const url='/data/national-sources/'+input.iso+'.json';const r=await fetch(url);if(!r.ok)throw Error('National source dossier unavailable');input={...input,nationalData:await r.json()};}
+  if(input.id==='country'&&input.iso&&!input.nationalData){const url='/data/national-sources/'+input.iso+'.json';const r=await fetch(url);if(!r.ok)throw Error('National source dossier unavailable');input={...input,nationalData:await r.json()};}
   const doc=buildReport(input,language);
   doc.url=doc.url||reportURL(page);
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
-  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
+  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='country'?(input.fullNational?(doc.en?'full-data':'donnees-integrales'):(doc.en?'summary':'synthese')):null,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
   document.body.appendChild(a);
   try { a.click(); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
 }
