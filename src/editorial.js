@@ -2,8 +2,8 @@
 // Longer interpretations stay with their evidence in the sections below.
 const intros = {
   home: [
-    ['African Mobility Hub','Les mobilités africaines','des réalités aux politiques','Circuler, travailler, commercer, étudier ou chercher une protection : ces mobilités s’inscrivent dans des contextes historiques et sociaux propres aux différents territoires africains. Le Hub les documente à partir des données et des savoirs du continent, pour la recherche et la décision publique.'],
-    ['African Mobility Hub','African mobility','from realities to policy','Moving, working, trading, studying or seeking protection: these mobilities are rooted in the distinct historical and social contexts of African territories. The Hub documents them through the continent’s data and knowledge, for research and public decision-making.'],
+    ['African Mobility Hub','Les mobilités africaines','des réalités aux politiques','Travailler, étudier, commercer, rejoindre sa famille ou chercher une protection : les mobilités s’inscrivent dans l’histoire et la vie des sociétés africaines. Le Hub réunit les données produites en Afrique et les cadres juridiques qui permettent de comprendre ces réalités, les droits en jeu et les politiques publiques.'],
+    ['African Mobility Hub','African mobility','from realities to policy','Working, studying, trading, joining family or seeking protection: mobility is woven into the histories and lives of African societies. The Hub brings together data produced in Africa and the legal frameworks needed to understand these realities, the rights at stake and public policies.'],
     ['African Mobility Hub']],
   atlas: [
     ['Atlas','Mobilités et','comparaisons nationales','Cartes des mobilités, comparaisons et fiches de données pour les 54 pays.'],

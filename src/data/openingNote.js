@@ -82,9 +82,9 @@ export function openingNote(language='fr') {
       title:'Compter depuis l’Afrique',
       lead:'La manière de nommer, de mesurer et de représenter les mobilités participe déjà à leur gouvernance. Une meilleure connaissance des réalités africaines peut éclairer les choix publics.',
       home:[
-        'Le débat sur les migrations africaines se construit souvent depuis les frontières des pays de destination, notamment européens. La place des mobilités entre pays africains invite à élargir ce regard. African Mobility Hub est un projet indépendant de recherche et de données ouvertes qui prend au sérieux ces réalités et la capacité d’action africaine en matière de gouvernance.',
-        'Le projet rapproche les recensements, les enquêtes et les registres des pays, les estimations internationales et les normes africaines. Il permet d’examiner les chiffres et leurs limites, mais aussi les réponses élaborées aux échelles nationale, régionale et continentale. L’ambition est de mieux éclairer les choix publics à partir de ces connaissances.',
-        'Le Hub s’adresse aux décideurs publics, chercheurs, enseignants, étudiants, acteurs économiques et citoyens. Chacun peut confronter une affirmation aux sources, situer les mobilités dans le temps et l’espace, en étudier les enjeux pour les territoires et distinguer les engagements juridiques de leur application. Les données sont téléchargeables avec leurs unités, leurs dates et leurs limites, pour être examinées et réutilisées.'
+        'Les débats sur les migrations africaines se concentrent souvent sur les frontières de destination, notamment européennes. Or, circuler entre deux villes, travailler dans un pays voisin, s’installer ailleurs ou demander l’asile sont des situations différentes, qui appellent des réponses propres à leurs contextes. Issu des recherches doctorales de Yassine Ben Mokhtar, African Mobility Hub est un projet indépendant de recherche et de données ouvertes consacré à ces réalités et à leur gouvernance.',
+        'Les recensements, enquêtes et registres nationaux sont le point de départ. Le Hub les rapproche des estimations internationales et des normes africaines, à l’échelle des pays, des communautés régionales et du continent. Un chiffre prend son sens dans son contexte : qui a été compté, quand, où et selon quelle définition ? Cette démarche permet aussi d’examiner les engagements juridiques et les conditions de leur application.',
+        'Le Hub s’adresse aux décideurs publics, chercheurs, enseignants, étudiants, acteurs économiques et citoyens. Une collectivité peut éclairer des besoins en protection ou en services, un décideur examiner les enjeux du travail et du séjour, un chercheur vérifier les chiffres à la source. Un lecteur qui découvre le sujet peut commencer par une carte, une question du débat public ou une définition. Chacun accède aux mêmes données et aux mêmes références.'
       ],
       orientation:[
         'Le choix d’un point de départ africain engage le regard porté sur les migrations. Dans une partie des débats médiatiques et diplomatiques, l’attention se concentre sur les événements les plus visibles, les frontières des pays de destination et les rapports entre l’Afrique et l’Europe. Une part considérable des mobilités sur le continent et les réponses élaborées par les institutions africaines y trouvent peu de place. Le Hub documente ces réalités, ces catégories et les données qui peuvent éclairer les politiques publiques de mobilité en Afrique.',
@@ -128,9 +128,9 @@ export function openingNote(language='fr') {
       title:'Counting from Africa',
       lead:'The way mobility is named, measured and represented is already part of its governance. A better understanding of African realities can inform public decisions.',
       home:[
-        'Debates on African migration often begin at the borders of destination countries, notably in Europe. The scale of mobility between African countries calls for a broader perspective. African Mobility Hub is an independent research and open-data project that takes these realities and African agency in migration governance seriously.',
-        'The project brings together national censuses, surveys and registers, international estimates and African norms. It enables readers to examine figures and their limits, alongside responses developed at national, regional and continental levels. Its ambition is to better inform public choices through that knowledge.',
-        'The Hub is intended for public decision-makers, researchers, educators, students, economic actors and citizens. Readers can test claims against their sources, place mobility in time and space, consider its implications for different territories, and distinguish legal commitments from their implementation. Data can be downloaded with their units, dates and limitations for further examination and reuse.'
+        'Debates on African migration often focus on destination borders, particularly in Europe. Yet moving between cities, working in a neighbouring country, settling abroad or seeking asylum are distinct situations requiring responses rooted in their contexts. Building on Yassine Ben Mokhtar’s doctoral research, African Mobility Hub is an independent research and open-data project devoted to these realities and their governance.',
+        'The Hub starts with national censuses, surveys and registers and places them alongside international estimates and African norms at country, regional and continental levels. A figure only makes sense in context: who was counted, when, where and according to which definition? This approach also examines legal commitments and the conditions for implementing them.',
+        'The Hub serves public decision-makers, researchers, teachers, students, economic actors and citizens. A local authority can assess protection or service needs; a policymaker can examine labour and residence conditions; a researcher can check figures at source. A newcomer can begin with a map, a question from public debate or a definition. Everyone has access to the same data and references.'
       ],
       orientation:[
         'Taking Africa as a starting point shapes how migration is understood. In parts of the media and diplomatic debate, attention centres on the most visible events, destination-country borders and relations between Africa and Europe. Much of the continent’s mobility and the responses developed by African institutions receive less attention. The Hub documents these realities, the categories used to describe them and the evidence that can inform public mobility policies in Africa.',
@@ -215,12 +215,12 @@ const guideText={
   fr:{
     title:'Comment utiliser le Hub',
     short:[
-      ['Les chiffres proviennent en priorité des publications des 54 pays, complétées par des séries africaines et internationales.'],
-      [['evidence','Preuves et données'],' : vérifier une affirmation, retrouver les sources et comparer les indicateurs.'],
-      [['atlas','Atlas'],' : cartes et fiches pays (démographie, géographie et flux, économie et droits).'],
-      [['corridors','Mobilités'],' : corridors, travail, déplacements contraints et catastrophes.'],
-      [['governance','Gouvernance'],' : institutions, droits et engagements.'],
-      [['method','À propos'],' : méthode, bibliothèque et glossaire.'],
+      ['Les cinq rubriques permettent d’explorer les données des 54 pays, de comprendre leurs réalités et d’examiner leurs politiques.'],
+      [['evidence','Preuves et données'],' : vérifier une affirmation du débat public, retrouver les publications, comparer et télécharger les données.'],
+      [['atlas','Atlas'],' : situer un indicateur sur la carte et découvrir chaque pays : démographie, géographie et flux, économie et droits.'],
+      [['corridors','Mobilités'],' : comprendre les corridors, le travail et les transferts de fonds, les déplacements contraints et les catastrophes.'],
+      [['governance','Gouvernance'],' : examiner les institutions, les droits, la libre circulation, les règles de séjour et les engagements africains et internationaux.'],
+      [['method','À propos'],' : comprendre la démarche, retrouver une publication dans la bibliothèque ou un terme dans le glossaire.'],
       ['Pour citer ou télécharger un chiffre, vérifier sa source, sa date, son unité et son champ ; une donnée absente ne vaut pas zéro.']
     ],
     long:[
@@ -233,12 +233,12 @@ const guideText={
   en:{
     title:'How to use the Hub',
     short:[
-      ['Figures draw first on publications from the 54 countries, supplemented by African and international series.'],
-      [['evidence','Evidence and data'],': check a claim, find sources and compare indicators.'],
-      [['atlas','Atlas'],': maps and country profiles (demography, geography and flows, economy and rights).'],
-      [['corridors','Mobility'],': corridors, labour, forced displacement and disasters.'],
-      [['governance','Governance'],': institutions, rights and commitments.'],
-      [['method','About'],': methods, library and glossary.'],
+      ['Five sections let readers explore data from the 54 countries, understand their realities and examine their policies.'],
+      [['evidence','Evidence and data'],': check a public claim, trace publications, compare and download data.'],
+      [['atlas','Atlas'],': map an indicator and explore each country profile: demography, geography and flows, economy and rights.'],
+      [['corridors','Mobility'],': understand corridors, labour and remittances, forced displacement and disasters.'],
+      [['governance','Governance'],': examine institutions, rights, free movement, residence rules and African and international commitments.'],
+      [['method','About'],': understand the approach, find a publication in the library or a term in the glossary.'],
       ['To cite or download a figure, check its source, date, unit and scope; missing data do not mean zero.']
     ],
     long:[
