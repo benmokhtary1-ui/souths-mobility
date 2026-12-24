@@ -2,7 +2,6 @@ import React from 'react';
 import {ArrowRight, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote,readingGuide} from './data/openingNote.js';
-import {moroccoComparison as ma,estimateReferences} from './data/estimationNote.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
 import {africaCountryPaths,AFRICA_VIEWBOX} from './africaMapPaths.js';
 import './opening.css';
@@ -56,18 +55,7 @@ function ReadingGuide({lang,long=false}){
   </section>;
 }
 
-function HomeSourceExample({lang}){
-  const L=faireL(lang);
-  return <aside className="home-source-example" aria-labelledby="home-source-example-title">
-    <h3 id="home-source-example-title">{L('Pourquoi deux chiffres pour le Maroc ?','Why two figures for Morocco?')}</h3>
-    <dl>
-      <div><dt>{L('Résidents de nationalité étrangère','Residents of foreign nationality')}</dt><dd>{format(ma.nationalityResidents,lang,0)}</dd><dd className="home-source-credit"><a href={estimateReferences[2].url}>{L('HCP · RGPH, 1er sept. 2024','HCP · census, 1 Sept. 2024')}</a></dd></div>
-      <div><dt>{L('Migrants internationaux estimés','Estimated international migrants')}</dt><dd>{format(ma.undesaStock,lang,0)}</dd><dd className="home-source-credit"><a href={estimateReferences[1].url}>{L('UN DESA · 1er juillet 2024','UN DESA · 1 July 2024')}</a></dd></div>
-    </dl>
-    <p>{L('Le recensement national compte des résidents déclarant une nationalité étrangère. L’estimation internationale utilise une méthode harmonisée pour la comparaison entre pays. Dates, périmètres et ajustements diffèrent : l’écart ne démontre pas une sous-estimation.','The national census counts residents reporting a foreign nationality. The international estimate uses a harmonised method for comparing countries. Dates, coverage and adjustments differ: the gap does not establish undercounting.')}</p>
-    <a className="home-source-case-link" href={L('/fr/atlas/maroc','/en/atlas/morocco')+'#national-observation-ma-census-0'}>{L('Consulter la fiche et la source','Consult the profile and source')} <ArrowRight size={14} aria-hidden="true"/></a>
-  </aside>;
-}
+const HomeKeyFigures=React.lazy(()=>import('./HomeKeyFigures.jsx'));
 
 // The landing page is deliberately an editorial introduction, not a dashboard.
 // A single continuous project note opens the site. Its full analytical edition
@@ -94,7 +82,7 @@ export function HomeNote({lang,intro,exportsBar}){
         <p>{note.home[0]}</p>
         <p>{note.home[1]}</p>
       </div>
-      <HomeSourceExample lang={lang}/>
+      <React.Suspense fallback={<p className="home-key-figures note-source" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense>
       <div className="home-audience">
         <h3>{L('À qui s’adresse le Hub ?','Who is the Hub for?')}</h3>
         <p>{note.home[2]}</p>

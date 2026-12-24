@@ -1,0 +1,43 @@
+import React from 'react';
+import {ArrowRight} from 'lucide-react';
+import {faireL} from './i18n/tr.js';
+import {scopeCountries,regionSummary} from './data/atlasScope.js';
+import {nationalIndex} from './data/nationalIndex.js';
+import {labourSeries} from './data/africanEvidence.js';
+import {usdAt} from './data/pairedIndicators.js';
+
+const countries=scopeCountries('all');
+const scope=countries.length;
+const summary=regionSummary(countries,true);
+const available=read=>{
+  const values=countries.map(read).filter(Number.isFinite);
+  return {value:values.reduce((a,b)=>a+b,0),coverage:values.length};
+};
+const refugees=available(c=>c.refugees_hosted),conflict=available(c=>c.idp_conflict),disasters=available(c=>c.idp_disaster),transfers=available(c=>usdAt(c.iso2,2024));
+const documented=Object.values(nationalIndex).filter(c=>c.citizenship).length;
+const kampala=countries.filter(c=>c.au_treaties.kampala).length;
+export function homeKeyFigures(lang='fr'){
+  const L=faireL(lang),n=(x,d=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits:d}).format(x);
+  const millions=x=>n(x/1e6)+(lang==='fr'?' M':'m');
+  const coverage=x=>L(x+' pays renseignés',x+' countries covered');
+  return [
+    {id:'resident',tone:'jade',value:millions(summary.stock),label:L('Migrants internationaux résidant dans les 54 pays','International migrants residing in the 54 countries'),source:'UN DESA · 2024',href:L('/fr/atlas','/en/atlas')},
+    {id:'national',tone:'jade',value:documented+'/'+scope,label:L('Pays documentant les résidents de nationalité étrangère','Countries documenting foreign-national residents'),source:L('AMH · registre national','AMH · national register'),href:L('/fr/donnees/sources','/en/data/sources')+'#national-sources'},
+    {id:'work',tone:'sand',value:n(labourSeries.find(r=>r.year===2022).total)+L(' M','m'),label:L('Migrants internationaux dans la population active','International migrants in the labour force'),source:L('UA · JLMP · 2022','AU · JLMP · 2022'),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-series'},
+    {id:'transfers',tone:'sand',value:n(transfers.value/1e9)+L(' Md USD','bn USD'),label:L('Transferts personnels reçus en dollars courants','Personal remittances received in current dollars'),source:L('Banque mondiale','World Bank')+' · 2024 · '+coverage(transfers.coverage),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-remittances'},
+    {id:'refugees',tone:'blue',value:millions(refugees.value),label:L('Réfugiés accueillis dans les pays renseignés','Refugees hosted in countries covered'),source:L('HCR','UNHCR')+' · '+L('fin 2024','end 2024')+' · '+coverage(refugees.coverage),href:L('/fr/mobilites','/en/mobilities')+'#forced-stock'},
+    {id:'conflict',tone:'blue',value:millions(conflict.value),label:L('Personnes déplacées dans leur pays par les conflits','People internally displaced by conflict'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(conflict.coverage),href:L('/fr/mobilites','/en/mobilities')+'#forced-stock'},
+    {id:'disasters',tone:'rose',value:millions(disasters.value),label:L('Personnes déplacées dans leur pays par les catastrophes','People internally displaced by disasters'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(disasters.coverage),href:L('/fr/mobilites/climat','/en/mobilities/climate')+'#climate-stock'},
+    {id:'kampala',tone:'rose',value:kampala+'/'+scope,label:L('Dépôts pour la Convention de Kampala (déplacés internes)','Kampala Convention deposits (internal displacement)'),source:L('UA · 8 juillet 2024','AU · 8 July 2024'),href:L('/fr/gouvernance','/en/governance')+'#au-deposit-matrix'}
+  ];
+}
+export default function HomeKeyFigures({lang}){
+ const L=faireL(lang);
+ return <aside className="home-key-figures" aria-labelledby="home-key-figures-title">
+  <h3 id="home-key-figures-title">{L('Les mobilités en quelques repères','Mobility at a glance')}</h3>
+  <div className="home-metric-grid">{homeKeyFigures(lang).map(r=><a key={r.id} data-metric={r.id} data-tone={r.tone} className="home-metric-tile" href={r.href}>
+   <strong>{r.value}</strong><span>{r.label}</span><small>{r.source}</small><ArrowRight size={14} aria-hidden="true"/>
+  </a>)}</div>
+  <p>{L('Les mesures ont des périmètres, des dates et des définitions propres. Elles ne s’additionnent pas ; les rubriques permettent de consulter les sources et les limites.','Measures have distinct dates, scopes and definitions. They cannot be added together; each section provides sources and limitations.')}</p>
+ </aside>;
+}

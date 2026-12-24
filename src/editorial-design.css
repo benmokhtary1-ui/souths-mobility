@@ -1108,18 +1108,8 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu.reader #profile-downloads>div>[role=alert]{grid-column:1/-1}
 }
 
-/* Landing: preserve the single editorial axis; the national example is a
-   compact, sourced comparison rather than a second dashboard. */
+/* Landing: preserve the single editorial axis; the comparative data panel belongs beside the project note. */
 @media screen{
- #contenu[data-section=home] .home-source-example{margin:1rem 0 .3rem;padding:.7rem 0 .45rem;border-block:1px solid var(--rule);min-width:0}
- #contenu[data-section=home] .home-source-example h3{font-size:var(--body-size)!important;line-height:1.3!important;margin:0 0 .5rem!important;color:var(--ink)!important}
- #contenu[data-section=home] .home-source-example dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0 0 .45rem}
- #contenu[data-section=home] .home-source-example dl>div{display:flex;flex-direction:column;gap:.15rem;min-width:0}
- #contenu[data-section=home] .home-source-example dt{font-size:var(--compact-size);line-height:1.32;color:var(--ink-soft);min-height:2.65em}
- #contenu[data-section=home] .home-source-example dd{font-size:calc(1.55rem * var(--corps,1));font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0;font-variant-numeric:tabular-nums;color:var(--accent-deep)}
- #contenu[data-section=home] .home-source-example a{font-size:var(--reference-size);line-height:1.35;min-height:26px;color:var(--accent-deep);text-decoration:underline;text-underline-offset:.14em}
- #contenu[data-section=home] .home-source-example p{font-size:var(--reference-size);line-height:1.4;margin:.22rem 0!important}
- #contenu[data-section=home] .home-source-case-link{display:inline-flex;gap:.25rem;align-items:center;font-weight:650}
  #contenu[data-section=home] .home-proof .opening-data-legend>div:last-child{justify-items:end}
 }
 @media screen and (min-width:851px){
@@ -1128,22 +1118,16 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen and (max-width:420px){
  html body #contenu[data-section=home] .home-hero{gap:.85rem;padding-top:.95rem}
  #contenu[data-section=home] .home-proof .opening-data-focus{margin:.55rem 0 .65rem}
- #contenu[data-section=home] .home-source-example dd{font-size:calc(1.35rem*var(--corps,1))}
 }
 
-/* A novice can read the project, inspect an example, then choose a section.
+/* A novice can read the project, inspect the figures, then choose a section.
    The guide is a single continuous directory, not five competing cards. */
 @media screen{
- html body #contenu[data-section=home] .home-project-note{grid-template-areas:"project example" "audience audience" "guide guide";align-items:start;gap:1.15rem clamp(1.4rem,3.4vw,2.6rem)}
+ html body #contenu[data-section=home] .home-project-note{grid-template-areas:"project example" "audience example" "guide guide";align-items:start;gap:1.15rem clamp(1.4rem,3.4vw,2.6rem)}
  #contenu[data-section=home] .home-project-note>.project-intro-text{grid-area:project}
- #contenu[data-section=home] .home-project-note>.home-source-example{grid-area:example;margin:0;padding:1rem;background:var(--accent-lavis);border:1px solid var(--rule);border-radius:.35rem;align-self:start}
  #contenu[data-section=home] .home-project-note>.home-audience{grid-area:audience}
  #contenu[data-section=home] .home-project-note>.home-audience h3{font-size:calc(1.16rem*var(--corps,1));line-height:1.3;margin:0 0 .5rem;color:var(--ink)}
  #contenu[data-section=home] .home-project-note>.project-reading-guide{grid-area:guide;border-block-start:1px solid var(--rule);padding-top:1.15rem!important}
- #contenu[data-section=home] .home-source-example h3{font-size:calc(1.18rem*var(--corps,1))!important}
- #contenu[data-section=home] .home-source-example dl{gap:.9rem;margin-block:.9rem}
- #contenu[data-section=home] .home-source-example dl>div{display:grid;grid-template-rows:minmax(2.65em,auto) auto 1fr;align-content:start}
- #contenu[data-section=home] .home-source-example p{font-size:var(--compact-size);line-height:1.52;margin-block:.65rem!important}
 }
 @media screen and (min-width:851px){
  html body #contenu[data-section=home] .project-reading-guide .reading-guide-lines li>a[href]{grid-template-columns:minmax(10rem,1fr) minmax(0,2.45fr) auto;gap:.8rem 1rem;padding:.75rem .1rem}
@@ -1156,18 +1140,44 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 }
 
 @media screen{
- #contenu[data-section=home] .home-source-example dl{grid-template-rows:auto auto auto;row-gap:.18rem}
- #contenu[data-section=home] .home-source-example dl>div{grid-row:span 3;grid-template-rows:subgrid;gap:inherit}
- #contenu[data-section=home] .home-source-example dt{min-height:0;align-self:end}
- #contenu[data-section=home] .home-source-example .home-source-credit{font-size:var(--reference-size);line-height:1.35;letter-spacing:0;font-weight:400;margin:0;overflow-wrap:anywhere}
 }
 @media screen and (min-width:851px){
- #contenu[data-section=home] .home-project-note>.home-audience{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.45fr);gap:.15rem 1rem;padding-top:.85rem;border-block-start:1px solid var(--rule)}
- #contenu[data-section=home] .home-audience h3{grid-area:1/1}
- #contenu[data-section=home] .home-audience p{grid-area:1/2;max-width:none!important}
- #contenu[data-section=home] .home-audience .project-analysis-link{grid-area:2/2;justify-self:start}
+ #contenu[data-section=home] .home-project-note>.home-audience{padding-top:.7rem;border-block-start:1px solid var(--rule)}
 }
 
 @media screen{
  #contenu[data-section=home] .opening-data-caption>a.opening-proof-link{min-height:32px;scroll-margin-top:calc(var(--hub-chrome-offset) + 1rem)}
+}
+
+/* Pastel surfaces: quiet, legible in both reading themes. */
+@media screen{
+ :root{--pastel-jade:#eaf4ee;--pastel-sand:#f5efe3;--pastel-blue:#edf2f4;--pastel-rose:#f6eeea;--pastel-neutral:#f4f2eb}
+ :root[data-theme=nuit]{--pastel-jade:#1a3730;--pastel-sand:#302e25;--pastel-blue:#22343c;--pastel-rose:#362c2a;--pastel-neutral:#202f2a}
+ #contenu[data-section=home] .home-project-note>.home-key-figures{grid-area:example;margin:0;padding:.8rem;background:var(--paper-raised);border:1px solid var(--rule);border-radius:.4rem;align-self:start;min-width:0}
+ #contenu[data-section=home] .home-key-figures h3{font-size:calc(1.18rem*var(--corps,1))!important;line-height:1.25;margin:0 0 .65rem;color:var(--ink)}
+ #contenu[data-section=home] .home-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}
+ #contenu[data-section=home] .home-metric-tile{position:relative;display:flex;flex-direction:column;gap:.24rem;min-width:0;padding:.62rem .58rem;border:1px solid var(--rule);border-radius:.3rem;color:var(--ink)!important;text-decoration:none!important;box-shadow:none;line-height:1.28;overflow-wrap:anywhere}
+ #contenu[data-section=home] .home-metric-tile[data-tone=jade]{background:var(--pastel-jade)}
+ #contenu[data-section=home] .home-metric-tile[data-tone=sand]{background:var(--pastel-sand)}
+ #contenu[data-section=home] .home-metric-tile[data-tone=blue]{background:var(--pastel-blue)}
+ #contenu[data-section=home] .home-metric-tile[data-tone=rose]{background:var(--pastel-rose)}
+ #contenu[data-section=home] .home-metric-tile strong{font-variant-numeric:tabular-nums;font-size:calc(clamp(1.05rem,1.65vw,1.45rem)*var(--corps,1));line-height:1.1;color:var(--editorial-jade);letter-spacing:-.024em;padding-right:.5rem}
+ #contenu[data-section=home] .home-metric-tile span{font-size:var(--compact-size);color:var(--ink);font-weight:600}
+ #contenu[data-section=home] .home-metric-tile small{font-size:var(--reference-size);color:var(--ink-soft);margin-top:auto}
+ #contenu[data-section=home] .home-metric-tile svg{position:absolute;right:.35rem;top:.45rem;color:var(--editorial-jade)}
+ #contenu[data-section=home] .home-metric-tile:is(:hover,:focus-visible){border-color:var(--editorial-jade);outline:2px solid var(--editorial-jade);outline-offset:1px}
+ #contenu[data-section=home] .home-key-figures>p{font-size:var(--reference-size);line-height:1.4;color:var(--ink-soft);margin:.6rem 0 0!important}
+ #contenu[data-section=home] .project-reading-guide .reading-guide-lines{gap:.35rem}
+ #contenu[data-section=home] .project-reading-guide .reading-guide-lines li{border:1px solid var(--rule);border-radius:.3rem;background:var(--pastel-jade)}
+ #contenu[data-section=home] .project-reading-guide .reading-guide-lines li:nth-child(2n){background:var(--pastel-neutral)}
+ html body #contenu[data-section=home] .project-reading-guide .reading-guide-lines li>a[href]{padding:.65rem .8rem}
+}
+@media screen and (max-width:420px){
+ #contenu[data-section=home] .home-project-note>.home-key-figures{padding:.5rem}
+ #contenu[data-section=home] .home-metric-tile{padding:.55rem .42rem;gap:.2rem}
+ #contenu[data-section=home] .home-metric-tile svg{display:none}
+ #contenu[data-section=home] .home-metric-tile strong{padding:0}
+}
+@media screen and (max-width:350px){
+ html[data-corps=grand] #contenu[data-section=home] .home-metric-grid{grid-template-columns:minmax(0,1fr)}
 }
