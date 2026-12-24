@@ -1178,6 +1178,115 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu[data-section=home] .home-metric-tile svg{display:none}
  #contenu[data-section=home] .home-metric-tile strong{padding:0}
 }
-@media screen and (max-width:350px){
- html[data-corps=grand] #contenu[data-section=home] .home-metric-grid{grid-template-columns:minmax(0,1fr)}
+
+/* The landing is the reference: generous title, equal vertical rhythm
+   with the evidence panel; body copy remains at the approved reading size. */
+@media screen and (min-width:851px){
+ html body #contenu[data-section=home] .home-hero{align-items:stretch}
+ html body #contenu[data-section=home] .home-hero-copy{display:flex;flex-direction:column;justify-content:center}
+ html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(3rem,5.15vw,4.25rem)*var(--corps,1))!important;line-height:1.01!important;margin-bottom:1.25rem!important}
+ html body #contenu[data-section=home] .home-hero h1>span{font-size:.89em;line-height:1.06}
+ html body #contenu[data-section=home] .home-proof{display:flex;min-width:0}
+ html body #contenu[data-section=home] .home-proof .opening-data{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+ html body #contenu[data-section=home] .home-proof .opening-data-focus{flex:1;align-content:center}
+}
+@media screen and (max-width:850px){
+ html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(2rem,8.3vw,3.35rem)*var(--corps,1))!important;margin-bottom:1rem!important}
+}
+
+/* 01 | Wayfinding and action rails: consistent light, compact rectangles.
+   Active choices retain the established dark jade signal. */
+@media screen{
+ html body #contenu .reading-index{gap:.35rem .65rem;align-items:center;padding:.34rem 0 .55rem}
+ html body #contenu .reading-index ul{gap:.28rem .38rem;align-items:stretch}
+ html body #contenu .reading-index a{min-height:30px;padding:.24rem .5rem;background:var(--pastel-neutral);border:1px solid var(--rule);border-radius:.28rem;text-decoration:none!important;line-height:1.2;color:var(--accent-deep)}
+ html body #contenu .reading-index a:is(:hover,:focus-visible){border-color:var(--editorial-jade);text-decoration:underline!important}
+ html body #contenu .section-switch>.couche-btn:not([aria-current=page]):not([aria-pressed=true]):not([data-actif=true]),
+ html body #contenu .source-reading-views>a:not([aria-current=page]),
+ html body #contenu.reader .profile-tabs>button:not([aria-pressed=true]):not([data-actif=true]){background:var(--pastel-neutral)!important;border-color:var(--rule)!important}
+ html body #contenu .mobility-subnav>.couche-btn:nth-child(1):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-jade)!important}
+ html body #contenu .mobility-subnav>.couche-btn:nth-child(2):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-sand)!important}
+ html body #contenu .mobility-subnav>.couche-btn:nth-child(3):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-blue)!important}
+ html body #contenu .mobility-subnav>.couche-btn:nth-child(4):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-rose)!important}
+ html body #contenu:not([data-section=home]) .page-downloads{background:var(--pastel-neutral)!important;border:1px solid var(--rule)!important;border-radius:.35rem!important;padding:.7rem .75rem!important}
+}
+
+/* 02 | Evidence, data and comparison: separate proof, caveat and lookup,
+   without classifying observations by their producer or institutional origin. */
+@media screen{
+ html body main#contenu#contenu[data-section=evidence] .claim-carousel-current .claim-result--plate{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu#contenu .claim-evidence-body .claim-limits{background:var(--pastel-sand)!important;border-inline-start:2px solid var(--editorial-bronze)!important;padding:.6rem .7rem!important;border-radius:.2rem}
+ #contenu .reading-orientation>h2{line-height:1.3}
+ #contenu .national-registry>.registry-discovery-summary{padding:.6rem .7rem;background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.35rem}
+ #contenu .national-registry>.national-register-controls,#contenu .national-compare-controls,#contenu .national-documentary-register>.national-register-controls{background:var(--pastel-neutral);border:1px solid var(--rule);border-radius:.35rem;padding:.55rem .65rem}
+ #contenu .national-country-card>header{background:var(--pastel-jade);padding:.45rem .55rem!important;border:1px solid var(--rule);border-radius:.3rem;margin-block-end:.25rem}
+ #contenu .national-pair-headlines>article{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu .national-pair-caution{background:var(--pastel-sand);padding:.45rem .6rem!important;border-inline-start:2px solid var(--editorial-bronze);border-radius:.22rem}
+ #contenu .national-pair-details .national-comparison-grid>article{background:var(--paper-raised);border-color:var(--rule)}
+ #contenu .national-divergences>article>h4{background:var(--pastel-neutral);padding:.36rem .55rem;border-radius:.25rem}
+ #contenu #comparateur .lab-stats>div{background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.3rem;padding:.55rem .65rem}
+}
+
+/* 03 | Atlas and country reading: keep cartography flat; give the legend,
+   observation panel and three chapters a quiet visual identity. */
+@media screen{
+ html body main#contenu#contenu[data-section=atlas] .atlas-insight{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu[data-section=atlas] .map-reading{background:var(--pastel-neutral)!important;border-color:var(--rule)!important}
+ html body #contenu.reader .fiche-mvt>.profile-title{background:var(--pastel-jade);padding:.45rem .6rem!important;border-radius:0 .3rem .3rem 0}
+ html body #contenu.reader .fiche-mvt[data-mvt=m1]>.profile-title{background:var(--pastel-blue)}
+ html body #contenu.reader .fiche-mvt[data-mvt=m3]>.profile-title{background:var(--pastel-sand)}
+ html body #contenu.reader .fiche-mvt[data-mvt=m4]>.profile-title{background:var(--pastel-rose)}
+ #contenu .national-documentary-register .national-document>header{background:var(--pastel-neutral);border-block-end:1px solid var(--rule);padding:.5rem .6rem}
+}
+
+/* 04 | Mobility: one tint per topic, kept at its explanatory graphic or
+   controls. Maps, legends, charts and the measurement units stay intact. */
+@media screen{
+ #contenu .bilateral-focal .bilateral-map-selected{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu .bilateral-focal .bilateral-map-reverse{background:var(--pastel-neutral)!important}
+ #contenu .bilateral-focal .bilateral-feature{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu .bilateral-focal .bilateral-reverse{background:var(--pastel-neutral)!important}
+ #contenu .bilateral-explore>summary{background:var(--pastel-jade);border-radius:.25rem}
+ #contenu #labour-series .labour-composition{background:var(--pastel-sand)!important;border-color:var(--rule)!important}
+ #contenu #labour-remittances .mobility-compare>figure{background:var(--pastel-sand);border:1px solid var(--rule);border-radius:.35rem;padding:.6rem}
+ #contenu #forced-stock{background:var(--pastel-blue)!important;border-color:var(--rule)!important}
+ #contenu #forced-country-ranking .population-selector{background:var(--pastel-blue);padding:.42rem .6rem;border-radius:.3rem;border:1px solid var(--rule)}
+ #contenu #climate-stock{background:var(--pastel-rose)!important;border-color:var(--rule)!important}
+ #contenu #climate-country-ranking .control-and-count{background:var(--pastel-rose);padding:.45rem .6rem;border-radius:.3rem;border:1px solid var(--rule)}
+ #contenu .strategic-reading .strategic-figure{background:var(--pastel-sand)!important;border-color:var(--rule)!important}
+}
+
+/* 05 | Governance: a quiet register of legal texts, commitments and
+   institutional objectives; keep actual status and deposit marks unchanged. */
+@media screen{
+ #contenu .treaty-register-list .treaty-overview>h3{background:var(--pastel-jade);padding:.36rem .5rem;border-radius:.25rem}
+ #contenu #rec-comparison{background:var(--paper-raised)!important}
+ #contenu #communaute .rec-profile-identity{background:var(--pastel-jade);padding:.6rem .65rem;border-radius:.35rem;border:1px solid var(--rule)}
+ #contenu #stay-scope{background:var(--pastel-neutral);padding:.65rem .75rem;border-radius:.35rem;border:1px solid var(--rule)}
+ #contenu .gov-content .institutional-intro{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu #sdg-targets .sdg-register{background:var(--paper-raised)!important;border-color:var(--rule)!important}
+ #contenu #sdg-targets .sdg-target{margin:.25rem 0;background:var(--pastel-jade);border-radius:.25rem;padding:.45rem .5rem}
+ #contenu #gcm-legal .counterpoint-heading,#contenu #gcm-african-position .counterpoint-heading,#contenu #gcr-african-context .counterpoint-heading,#contenu #sdg-african-context .counterpoint-heading{background:var(--pastel-jade);padding:.5rem .6rem;border-radius:.3rem}
+ #contenu .objective-register .objective-number{background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.25rem;padding:.22rem .35rem;color:var(--editorial-jade)}
+ html body main#contenu[data-section=governance] .objective-list--refugees{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+ #contenu .objective-list--refugees>li{background:var(--pastel-blue);border:1px solid var(--rule)!important;border-radius:.35rem;padding:.65rem .7rem!important;min-width:0}
+}
+@media screen{
+ html body main#contenu[data-section=governance] .objective-list--refugees li>div{grid-template-columns:minmax(0,1fr);gap:.18rem}
+ html body main#contenu[data-section=governance] .objective-list--refugees li>div>h3,html body main#contenu[data-section=governance] .objective-list--refugees li>div>p{grid-column:1;grid-row:auto}
+}
+@media screen and (max-width:640px){html body main#contenu[data-section=governance] .objective-list--refugees{grid-template-columns:minmax(0,1fr)}}
+
+/* 06 | Project, methods, library and glossary: distinguish the invitation
+   to learn from the continuous text and exact references. */
+@media screen{
+ #contenu[data-section=about] .framing-copy>.project-reading-guide{background:var(--pastel-jade);border:1px solid var(--rule)!important;border-radius:.4rem;padding:clamp(.8rem,2vw,1.15rem)!important}
+ #contenu #story-geography .chapter-figure{background:var(--pastel-jade)!important}
+ #contenu #story-rights .chapter-figure{background:var(--pastel-blue)!important}
+ #contenu #story-integration .chapter-figure{background:var(--pastel-sand)!important}
+ #contenu #story-knowledge .chapter-figure{background:var(--pastel-neutral)!important}
+ #contenu #method-conventions dl>div>dt{background:var(--pastel-jade);padding:.4rem .55rem;border-radius:.25rem}
+ #contenu #method-data-sources>h3{background:var(--pastel-neutral);padding:.42rem .6rem;border-radius:.25rem}
+ #contenu .library-collection-heading{background:var(--pastel-jade);border-block-end:1px solid var(--rule)!important;border-radius:.3rem;padding:.5rem .65rem!important}
+ #contenu .glossary-collection>.gloss-category-title{background:var(--pastel-jade);border-block-end:1px solid var(--rule)!important;border-radius:.3rem;padding:.5rem .65rem!important}
 }

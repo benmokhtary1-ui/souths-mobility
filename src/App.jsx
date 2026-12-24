@@ -6174,7 +6174,7 @@ const TabForced = ({ text, lang, children, context }) => {
       <BarreSection lang={lang} report={{id:'forced'}} />
       {children}
       <section id="forced-stock" className="mobility-proof dossier-anchor">
-        <h2>{L('Le déplacement interne se mesure à l’intérieur des frontières','Internal displacement is measured within borders')}</h2>
+        <h2>{L('Les personnes encore déplacées dans leur propre pays','People still displaced within their own country')}</h2>
         <MobilityBars lang={lang} items={[
           {label:L('Conflits','Conflict'),variable:'conflict',value:data.totalConflict,text:fmt(data.totalConflict)},
           {label:L('Catastrophes','Disasters'),variable:'disaster',value:data.totalDisaster,text:fmt(data.totalDisaster)}
@@ -6877,7 +6877,7 @@ const TabClimat = ({ text, lang, children, context }) => {
 
 
       <section id="climate-stock" className="mobility-proof dossier-anchor">
-        <h2>{L('Le poids des catastrophes varie selon les pays','Disaster displacement varies across countries')}</h2>
+        <h2>{L('Déplacements internes : catastrophes et conflits','Internal displacement: disasters and conflict')}</h2>
         <p>{L(`Dans ${nbDomine} des ${nbComparables} pays renseignés pour les deux causes, le stock lié aux catastrophes dépasse celui lié aux conflits. Les catastrophes comprennent aussi les séismes.`,`In ${nbDomine} of ${nbComparables} countries reporting both causes, disaster-related displacement exceeds conflict-related displacement. Disasters also include earthquakes.`)}</p>
         <MobilityBars lang={lang} items={[
           {label:L('Catastrophes','Disasters'),variable:'disaster',value:totalCata,text:formatNumber(totalCata,lang)},

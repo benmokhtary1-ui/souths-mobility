@@ -159,8 +159,8 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
     </div>;
   return <section className={"bilateral-explorer"+(focal?" bilateral-focal":"")} aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
-      <h2>{focal?L('Une même relation, deux populations résidentes','One relationship, two resident populations'):L('Stocks bilatéraux de migrants intra-africains','Bilateral stocks of intra-African migrants')}</h2>
-      <p>{focal?L('Deux stocks de population, ni itinéraires ni passages à la frontière.','Two population stocks, neither routes nor border crossings.'):L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
+      <h2>{focal?L('Deux pays, deux populations de migrants résidents','Two countries, two resident migrant populations'):L('Stocks bilatéraux de migrants intra-africains','Bilateral stocks of intra-African migrants')}</h2>
+      <p>{focal?L('Les deux effectifs indiquent les personnes originaires d’un pays qui résident dans l’autre. Ils ne mesurent ni itinéraires ni passages frontaliers.','The two counts show people originating from either country and living in the other. They measure neither routes nor border crossings.'):L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
     </header>
     <div className="bilateral-grid">
       <figure className="bilateral-map">
