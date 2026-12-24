@@ -195,3 +195,9 @@
  #contenu .registry-result-line{gap:.4rem .7rem;flex-wrap:wrap}
  #contenu .registry-result-line>a{display:inline-flex;align-items:center;min-height:28px}
 }
+
+/* Keep result counts, reset and pagination together. */
+#contenu .national-results-line{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;margin-block:.65rem .25rem}
+#contenu .national-results-line p{margin:0;scroll-margin-top:10rem}
+#contenu .national-results-line .national-show-all{margin:0;min-height:2rem}
+#contenu #national-search-hint{margin:0;flex:1 1 100%}
