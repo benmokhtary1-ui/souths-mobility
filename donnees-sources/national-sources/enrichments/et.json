@@ -1,0 +1,12 @@
+{
+  "iso2": "et",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Pas de nouvel effectif national détaillé né à l’étranger vérifié ; migrations internes ne remplacent pas le stock international.",
+    "en": "No newly verified national foreign-born total; internal migration cannot substitute for international stock."
+  }
+}

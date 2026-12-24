@@ -1,0 +1,12 @@
+{
+  "iso2": "er",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Aucun nouveau stock vérifiable ; enquête EPHS 2025 ne remplace pas un recensement.",
+    "en": "No newly verified stock; 2025 EPHS is not a census."
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "iso2": "ng",
+  "additions": {
+    "census": [
+      {
+        "title": "Nigeria moves closer to fresh census",
+        "institution": "National Population Commission",
+        "url": "https://nationalpopulation.gov.ng/news/nigeria-moves-closer-to-fresh-census-president-tinubu-to-set-up-committee",
+        "referenceDate": "2025-02-24",
+        "publicationDate": "2025-02-24",
+        "pageTable": "Communiqué / rapport officiel",
+        "indicator": {
+          "fr": "Dernier recensement effectué : 2006 ; opération suivante en préparation",
+          "en": "Last completed census: 2006; next operation in preparation"
+        },
+        "value": null,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "NPC confirme que 2006 est le dernier recensement effectué ; celui prévu en 2023 a été reporté.",
+          "en": "NPC confirms 2006 as latest completed census; planned 2023 census was postponed."
+        },
+        "method": {
+          "fr": "Information officielle sur le calendrier censitaire.",
+          "en": "Official information on census calendar."
+        },
+        "territorialScope": {
+          "fr": "National",
+          "en": "National"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucune nouvelle valeur de stock migratoire vérifiée ; ne pas confondre calendrier et résultats.",
+          "en": "No new verified migrant stock figure; do not conflate census schedule with results."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [
+      {
+        "title": "Awareness and Perception of Intending and Returned Migrants on the Dangers of Irregular Migration 2023",
+        "institution": "NBS",
+        "url": "https://nigerianstat.gov.ng/pdfuploads/MIGRATION%20SURVEY%20REPORT%202023.pdf#page=38",
+        "referenceDate": "2023",
+        "publicationDate": "2024",
+        "pageTable": "Figures 5.6–5.7, p.23 PDF p.38",
+        "indicator": {
+          "fr": "Retour assisté volontaire parmi les rapatriés interrogés",
+          "en": "Assisted voluntary return among surveyed returnees"
+        },
+        "value": 3.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition déclarative des migrants de retour selon le mode de retour ou le pays visité.",
+          "en": "Surveyed return migrants by return mode or country travelled to."
+        },
+        "method": {
+          "fr": "4 000 ménages ciblés dans dix États/territoires; sélection systématique.",
+          "en": "4,000 target households in ten states/territories; systematic selection."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Échantillon spécifique, pas de stock national. Pourcentage arrondi.",
+          "en": "Specific sample, not national stock. Rounded percentage."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Awareness and Perception of Intending and Returned Migrants on the Dangers of Irregular Migration 2023",
+        "institution": "NBS",
+        "url": "https://nigerianstat.gov.ng/pdfuploads/MIGRATION%20SURVEY%20REPORT%202023.pdf#page=38",
+        "referenceDate": "2023",
+        "publicationDate": "2024",
+        "pageTable": "Figures 5.6–5.7, p.23 PDF p.38",
+        "indicator": {
+          "fr": "Retour involontaire parmi les rapatriés interrogés",
+          "en": "Involuntary return among surveyed returnees"
+        },
+        "value": 2.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition déclarative des migrants de retour selon le mode de retour ou le pays visité.",
+          "en": "Surveyed return migrants by return mode or country travelled to."
+        },
+        "method": {
+          "fr": "4 000 ménages ciblés dans dix États/territoires; sélection systématique.",
+          "en": "4,000 target households in ten states/territories; systematic selection."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Échantillon spécifique, pas de stock national. Pourcentage arrondi.",
+          "en": "Specific sample, not national stock. Rounded percentage."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Awareness and Perception of Intending and Returned Migrants on the Dangers of Irregular Migration 2023",
+        "institution": "NBS",
+        "url": "https://nigerianstat.gov.ng/pdfuploads/MIGRATION%20SURVEY%20REPORT%202023.pdf#page=38",
+        "referenceDate": "2023",
+        "publicationDate": "2024",
+        "pageTable": "Figures 5.6–5.7, p.23 PDF p.38",
+        "indicator": {
+          "fr": "Niger cité parmi les pays visités par les migrants de retour",
+          "en": "Niger cited among countries visited by return migrants"
+        },
+        "value": 27.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Pays visité cité par les répondants revenus, pas nécessairement destination finale ou résidence.",
+          "en": "Visited country cited by return respondents, not necessarily final destination or residence."
+        },
+        "method": {
+          "fr": "4 000 ménages ciblés dans dix États/territoires; sélection systématique.",
+          "en": "4,000 target households in ten states/territories; systematic selection."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Échantillon spécifique, pas de stock national. Pourcentage arrondi.",
+          "en": "Specific sample, not national stock. Rounded percentage."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Awareness and Perception of Intending and Returned Migrants on the Dangers of Irregular Migration 2023",
+        "institution": "NBS",
+        "url": "https://nigerianstat.gov.ng/pdfuploads/MIGRATION%20SURVEY%20REPORT%202023.pdf#page=38",
+        "referenceDate": "2023",
+        "publicationDate": "2024",
+        "pageTable": "Figures 5.6–5.7, p.23 PDF p.38",
+        "indicator": {
+          "fr": "Arabie saoudite citée parmi les pays visités par les migrants de retour",
+          "en": "Saudi Arabia cited among countries visited by return migrants"
+        },
+        "value": 15.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Pays visité cité par les répondants revenus, pas nécessairement destination finale ou résidence.",
+          "en": "Visited country cited by return respondents, not necessarily final destination or residence."
+        },
+        "method": {
+          "fr": "4 000 ménages ciblés dans dix États/territoires; sélection systématique.",
+          "en": "4,000 target households in ten states/territories; systematic selection."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Échantillon spécifique, pas de stock national. Pourcentage arrondi.",
+          "en": "Specific sample, not national stock. Rounded percentage."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      }
+    ],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Aucun recensement récent vérifié; chiffre 2006 reproduit dans le profil OIM/gouvernement. Les résultats NBS portent sur les personnes interrogées.",
+    "en": "No newer census verified; 2006 figure reproduced in IOM/government profile. NBS results concern surveyed people."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Rapport gouvernemental à l’ONU reproduisant tables NBS, politique nationale et données administratives vérifiés ; recensement intégral nécessite connexion NBS.",
-    "en": "Government report to UN reproducing NBS tables, national policy and administrative data verified; full census requires NBS login."
+    "fr": "Rapport gouvernemental à l’ONU reproduisant tables NBS, politique nationale et données administratives vérifiés ; recensement intégral nécessite connexion NBS. Le rapport étatique soumis au comité ONU reproduit les chiffres du RGPH 2022. Le rapport direct NBS est identifié, mais table chiffrée non récupérée.",
+    "en": "Government report to UN reproducing NBS tables, national policy and administrative data verified; full census requires NBS login. The state report submitted to the UN committee reproduces 2022 census figures. The direct NBS report is located, but its numerical table was not retrieved."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "sc-census-0",
+        "reportKey": "61ef94a7202e1aa4",
         "title": "Second periodic report submitted by Seychelles — CMW/C/SYC/2",
         "institution": "Gouvernement des Seychelles, données NBS",
         "url": "https://digitallibrary.un.org/record/4064004/files/CMW_C_SYC_2-EN.pdf#page=6",
@@ -66,6 +68,46 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "sc-census-1",
+        "reportKey": "94fe177add9b530b",
+        "title": "Seychelles Population and Housing Census 2022",
+        "institution": "National Bureau of Statistics (NBS)",
+        "url": "https://www.nbs.gov.sc/downloads/1555-seychelles-population-and-housing-census-2022",
+        "portal": "https://www.nbs.gov.sc/downloads/1555-seychelles-population-and-housing-census-2022",
+        "referenceDate": "2022",
+        "publicationDate": "2024-03-21",
+        "pageTable": "Notice officielle de téléchargement / Official download listing",
+        "indicator": {
+          "fr": "Rapport de recensement référencé",
+          "en": "Census report located"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Notice officielle du rapport RGPH 2022.",
+          "en": "Official listing of 2022 census report."
+        },
+        "method": {
+          "fr": "Recensement de population et des logements NBS 2022, tableau reproduit dans rapport officiel de l’État au Comité CMW.",
+          "en": "NBS Population and Housing Census 2022 table reproduced in State party report to CMW."
+        },
+        "territorialScope": {
+          "fr": "Seychelles",
+          "en": "Seychelles"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "La notice ne donne pas le tableau migratoire; pas de nouveau chiffre extrapolé.",
+          "en": "The listing does not provide the migration table; no new figure inferred."
+        },
+        "sourceStatus": "partial",
+        "category": "census"
       }
     ]
   },
@@ -77,6 +119,8 @@
     },
     "sources": [
       {
+        "observationId": "sc-migration_survey_report-0",
+        "reportKey": "61ef94a7202e1aa4",
         "title": "Second periodic report submitted by Seychelles — CMW/C/SYC/2",
         "institution": "Gouvernement des Seychelles / NBS",
         "url": "https://digitallibrary.un.org/record/4064004/files/CMW_C_SYC_2-EN.pdf#page=10",
@@ -115,6 +159,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "sc-migration_survey_report-1",
+        "reportKey": "eb8cee2ca4606a63",
         "title": "National Labour Migration Policy",
         "institution": "Gouvernement des Seychelles",
         "url": "https://mofbe.gov.sc/wp-content/uploads/2021/09/Labour-Migration-Policy-3.pdf#page=16",
@@ -162,6 +208,8 @@
     },
     "sources": [
       {
+        "observationId": "sc-administrative-0",
+        "reportKey": "61ef94a7202e1aa4",
         "title": "Second periodic report submitted by Seychelles — CMW/C/SYC/2",
         "institution": "Gouvernement des Seychelles / NBS",
         "url": "https://digitallibrary.un.org/record/4064004/files/CMW_C_SYC_2-EN.pdf#page=32",

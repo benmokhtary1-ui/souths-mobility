@@ -1,0 +1,90 @@
+{
+  "iso2": "bj",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [
+      {
+        "title": "EMB-2 rapport d’analyse",
+        "institution": "INStaD",
+        "url": "https://instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/Rapport_Analyse_Enquete_Migration_Benin_deuxieme-edition.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2020-08-24/2020-11-30",
+        "publicationDate": "2024-10-17",
+        "pageTable": "p.43 §1.6.2 note 7",
+        "indicator": {
+          "fr": "Émigrants de 15 ans ou plus estimés à partir des ménages",
+          "en": "Estimated emigrants aged 15+ reported by households"
+        },
+        "value": 647723,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes ayant quitté le ménage pour s’installer hors Bénin pendant au moins six mois, estimation extrapolée à la population de 15 ans et plus.",
+          "en": "People leaving the household to settle abroad for at least six months, extrapolated to the population aged 15+."
+        },
+        "method": {
+          "fr": "Enquête probabiliste EMB-2, extrapolation publiée.",
+          "en": "Probabilistic EMB-2 survey, published extrapolation."
+        },
+        "territorialScope": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déclarations de ménages restés au pays, pas diaspora exhaustive ni départs annuels.",
+          "en": "Reports by remaining households, not comprehensive diaspora or annual departures."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "EMB-2 rapport d’analyse",
+        "institution": "INStaD",
+        "url": "https://instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/Rapport_Analyse_Enquete_Migration_Benin_deuxieme-edition.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2020",
+        "publicationDate": "2024-10-17",
+        "pageTable": "p.43 §1.6.2",
+        "indicator": {
+          "fr": "Part du Nigéria parmi destinations déclarées des émigrants",
+          "en": "Nigeria share among reported emigrant destinations"
+        },
+        "value": 54.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part du Nigéria parmi destinations déclarées des émigrants",
+          "en": "Nigeria share among reported emigrant destinations"
+        },
+        "method": {
+          "fr": "Enquête EMB-2 ; répartition publiée.",
+          "en": "EMB-2 survey, published distribution."
+        },
+        "territorialScope": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part de destination déclarée, pas un stock bilatéral.",
+          "en": "Reported destination share, not bilateral stock."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Résultat EMB-2 pondéré/extrapolé distinct des nombres bruts du catalogue NADA. RGPH5 résultats détaillés non localisés.",
+    "en": "Weighted/extrapolated EMB-2 estimate distinct from raw NADA catalogue counts. RGPH5 detailed results not located."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignCitizens"
+  }
+}

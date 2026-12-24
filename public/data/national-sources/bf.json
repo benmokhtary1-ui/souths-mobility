@@ -19,14 +19,16 @@
     }
   },
   "notes": {
-    "fr": "Le recensement sépare les personnes nées à l’étranger de la nationalité étrangère. Les registres comptent des actes.",
-    "en": "Census separates foreign-born persons from foreign nationality. Administrative records count acts."
+    "fr": "Le recensement sépare les personnes nées à l’étranger de la nationalité étrangère. Les registres comptent des actes. Ne pas convertir le solde négatif −33674 en stock ni l’ajouter aux effectifs ; dernière résidence inclut retours.",
+    "en": "Census separates foreign-born persons from foreign nationality. Administrative records count acts. Do not convert the negative balance −33,674 to a stock or add to counts; previous residence includes returns."
   },
   "census": {
     "status": "verified",
     "note": null,
     "sources": [
       {
+        "observationId": "bf-census-0",
+        "reportKey": "72ebb93acdea39cc",
         "title": "Rapport résultats définitifs du 5e RGPH 2019",
         "institution": "INSD Burkina Faso",
         "url": "https://www.insd.bf/sites/default/files/2022-10/Rapport%20resultats%20definitifs%20RGPH%202019.pdf#page=68",
@@ -65,6 +67,8 @@
         "category": "census"
       },
       {
+        "observationId": "bf-census-1",
+        "reportKey": "62119de179f2130d",
         "title": "Tableau de bord démographique 2022",
         "institution": "INSD Burkina Faso",
         "url": "https://www.insd.bf/sites/default/files/2024-02/TBD%202022_VF_2023.pdf#page=40",
@@ -101,6 +105,246 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "bf-census-2",
+        "reportKey": "fbaad3347558b2c8",
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Immigrants internationaux récents",
+          "en": "Recent international immigrants"
+        },
+        "value": 45517,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Immigrants internationaux récents",
+          "en": "Recent international immigrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "bf-census-3",
+        "reportKey": "fbaad3347558b2c8",
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Émigrants internationaux déclarés en 2019",
+          "en": "International emigrants reported for 2019"
+        },
+        "value": 79191,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Émigrants internationaux récents",
+          "en": "Recent international emigrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Départs déclarés pour 2019 (tableau V.24) ; ni total sur cinq ans ni stock de diaspora.",
+          "en": "Departures reported for 2019 (Table V.24); neither five-year total nor diaspora stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "bf-census-4",
+        "reportKey": "fbaad3347558b2c8",
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Immigrants internationaux intercensitaires",
+          "en": "Intercensal international immigrants"
+        },
+        "value": 197642,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Immigrants internationaux intercensitaires",
+          "en": "Intercensal international immigrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "bf-census-5",
+        "reportKey": "fbaad3347558b2c8",
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Immigrants dont la dernière résidence était à l’étranger",
+          "en": "Immigrants whose previous residence was abroad"
+        },
+        "value": 889146,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Immigrants dont la dernière résidence était à l’étranger",
+          "en": "Immigrants whose previous residence was abroad"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "bf-census-6",
+        "reportKey": "62119de179f2130d",
+        "title": "Tableau de bord démographique 2022",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-02/TBD%202022_VF_2023.pdf#page=40",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2023",
+        "pageTable": "§4.1 tableau 4.1",
+        "indicator": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 2338987,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "bf-census-7",
+        "reportKey": "62119de179f2130d",
+        "title": "Tableau de bord démographique 2022",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-02/TBD%202022_VF_2023.pdf#page=40",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2023",
+        "pageTable": "§4.1",
+        "indicator": {
+          "fr": "Part de résidents de nationalité étrangère",
+          "en": "Foreign-national share of resident population"
+        },
+        "value": 0.2,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère",
+          "en": "Foreign-national share of resident population"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -109,6 +353,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "bf-migration_survey_report-0",
+        "reportKey": "02c70f582a4a7ebb",
         "title": "La migration de la main-d’œuvre au Burkina Faso",
         "institution": "INSD",
         "url": "https://www.insd.bf/sites/default/files/2024-07/Migration%20de%20la%20main%20d%20oeuvre%20au%20Burkina%20Faso%20VF_010724.pdf#page=28",
@@ -153,6 +399,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "bf-administrative-0",
+        "reportKey": "f5f7672164190dd8",
         "title": "Annuaire statistique 2024 sécurité",
         "institution": "DGESS / Ministère de la Sécurité",
         "url": "https://cns.bf/media/statistiques/msec/Direction%20G%C3%A9n%C3%A9rale%20des%20%C3%89tudes%20et%20des%20Statistiques%20Sectorielles%20%28DGESS-MSEC%29/Annuaires%20statistiques/Annuaire%20statistique%202024.pdf#page=77",

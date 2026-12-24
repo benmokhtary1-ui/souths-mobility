@@ -1,0 +1,2977 @@
+{
+  "iso2": "ma",
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  },
+  "additions": {
+    "census": [
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=4",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 3, Introduction",
+        "indicator": {
+          "fr": "Part de résidents étrangers dans la population légale",
+          "en": "Foreign-national share of legal population"
+        },
+        "value": 0.4,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Population légale totale recensée.",
+          "en": "Total enumerated legal population."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=4",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 3, Introduction",
+        "indicator": {
+          "fr": "Augmentation intercensitaire des résidents étrangers",
+          "en": "Increase in foreign-national residents between censuses"
+        },
+        "value": 64151,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Écart d’effectif RGPH 2014–2024.",
+          "en": "Difference in counts between the 2014 and 2024 censuses."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Écart de stocks et non solde migratoire ou flux.",
+          "en": "Difference in stocks, not net migration or flows."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=4",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 3, Introduction",
+        "indicator": {
+          "fr": "Variation intercensitaire des résidents étrangers 2014–2024",
+          "en": "Intercensal change in foreign-national residents 2014–2024"
+        },
+        "value": 76.4,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Variation relative de l’effectif 2014–2024.",
+          "en": "Relative change in counts, 2014–2024."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Afrique subsaharienne",
+          "en": "Citizenship region share: Sub-Saharan Africa"
+        },
+        "value": 59.9,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Europe",
+          "en": "Citizenship region share: Europe"
+        },
+        "value": 20.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : MENA hors Maghreb",
+          "en": "Citizenship region share: MENA excluding Maghreb"
+        },
+        "value": 7.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Maghreb",
+          "en": "Citizenship region share: Maghreb"
+        },
+        "value": 6,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Asie",
+          "en": "Citizenship region share: Asia"
+        },
+        "value": 4.1,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Amérique du Nord",
+          "en": "Citizenship region share: North America"
+        },
+        "value": 1.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Afrique subsaharienne",
+          "en": "Citizenship region share: Sub-Saharan Africa"
+        },
+        "value": 26.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Europe",
+          "en": "Citizenship region share: Europe"
+        },
+        "value": 40,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : MENA hors Maghreb",
+          "en": "Citizenship region share: MENA excluding Maghreb"
+        },
+        "value": 13.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Maghreb",
+          "en": "Citizenship region share: Maghreb"
+        },
+        "value": 13,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Asie",
+          "en": "Citizenship region share: Asia"
+        },
+        "value": 4.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=5",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 4, I.1",
+        "indicator": {
+          "fr": "Part de nationalité : Amérique du Nord",
+          "en": "Citizenship region share: North America"
+        },
+        "value": 2.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Sénégal",
+          "en": "Citizenship share: Senegal"
+        },
+        "value": 18.4,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Côte d’Ivoire",
+          "en": "Citizenship share: Côte d’Ivoire"
+        },
+        "value": 17.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : France",
+          "en": "Citizenship share: France"
+        },
+        "value": 13.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Guinée",
+          "en": "Citizenship share: Guinea"
+        },
+        "value": 4.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Syrie",
+          "en": "Citizenship share: Syria"
+        },
+        "value": 3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Mali",
+          "en": "Citizenship share: Mali"
+        },
+        "value": 2.5,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Congo-Brazzaville",
+          "en": "Citizenship share: Congo-Brazzaville"
+        },
+        "value": 2.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 5, I.2",
+        "indicator": {
+          "fr": "Part de nationalité : Cameroun",
+          "en": "Citizenship share: Cameroon"
+        },
+        "value": 1.9,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=7",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 6, II",
+        "indicator": {
+          "fr": "Période déclarée d’arrivée : Depuis 2021",
+          "en": "Reported arrival period: Since 2021"
+        },
+        "value": 55.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Distribution des résidents présents au RGPH, non flux d’arrivées de la période.",
+          "en": "Distribution of residents present at census, not arrivals flows over the period."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=7",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 6, II",
+        "indicator": {
+          "fr": "Période déclarée d’arrivée : 2011–2020",
+          "en": "Reported arrival period: 2011–2020"
+        },
+        "value": 35.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Distribution des résidents présents au RGPH, non flux d’arrivées de la période.",
+          "en": "Distribution of residents present at census, not arrivals flows over the period."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=7",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 6, II",
+        "indicator": {
+          "fr": "Période déclarée d’arrivée : 2001–2010",
+          "en": "Reported arrival period: 2001–2010"
+        },
+        "value": 5.4,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Distribution des résidents présents au RGPH, non flux d’arrivées de la période.",
+          "en": "Distribution of residents present at census, not arrivals flows over the period."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=7",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 6, II",
+        "indicator": {
+          "fr": "Période déclarée d’arrivée : Avant 2000",
+          "en": "Reported arrival period: Before 2000"
+        },
+        "value": 3.4,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Distribution des résidents présents au RGPH, non flux d’arrivées de la période.",
+          "en": "Distribution of residents present at census, not arrivals flows over the period."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Travail",
+          "en": "Reported migration reason: Work"
+        },
+        "value": 53.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Famille",
+          "en": "Reported migration reason: Family"
+        },
+        "value": 20.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Études / fin d’études",
+          "en": "Reported migration reason: Study / end of studies"
+        },
+        "value": 14,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Guerre / conflit / insécurité",
+          "en": "Reported migration reason: War / conflict / insecurity"
+        },
+        "value": 2.5,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Retraite",
+          "en": "Reported migration reason: Retirement"
+        },
+        "value": 2.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Investissement / affaires",
+          "en": "Reported migration reason: Investment / business"
+        },
+        "value": 1.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Non-intégration / racisme",
+          "en": "Reported migration reason: Non-integration / racism"
+        },
+        "value": 0.5,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Santé",
+          "en": "Reported migration reason: Health"
+        },
+        "value": 0.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Changement climatique",
+          "en": "Reported migration reason: Climate change"
+        },
+        "value": 0.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, Tableau 1",
+        "indicator": {
+          "fr": "Motif déclaré : Autres",
+          "en": "Reported migration reason: Other"
+        },
+        "value": 4.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Motif déclaré, non statut juridique ni attribution causale exclusive.",
+          "en": "Reported reason, not legal status or exclusive causal attribution."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : milieu urbain",
+          "en": "Share residing in: urban areas"
+        },
+        "value": 95,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Casablanca-Settat",
+          "en": "Share residing in: Casablanca-Settat"
+        },
+        "value": 43.3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Rabat-Salé-Kénitra",
+          "en": "Share residing in: Rabat-Salé-Kénitra"
+        },
+        "value": 19.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Fès-Meknès",
+          "en": "Share residing in: Fès-Meknès"
+        },
+        "value": 4.1,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Oriental",
+          "en": "Share residing in: Oriental"
+        },
+        "value": 1.9,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Tanger-Tétouan-Al Hoceïma",
+          "en": "Share residing in: Tanger-Tétouan-Al Hoceïma"
+        },
+        "value": 6.5,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Marrakech-Safi",
+          "en": "Share residing in: Marrakech-Safi"
+        },
+        "value": 9.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Souss-Massa",
+          "en": "Share residing in: Souss-Massa"
+        },
+        "value": 9.4,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=10",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 9, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Dakhla",
+          "en": "Share residing in: Dakhla"
+        },
+        "value": 4.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Casablanca-Settat",
+          "en": "Share residing in: Casablanca-Settat"
+        },
+        "value": 35.1,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Rabat-Salé-Kénitra",
+          "en": "Share residing in: Rabat-Salé-Kénitra"
+        },
+        "value": 29,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Fès-Meknès",
+          "en": "Share residing in: Fès-Meknès"
+        },
+        "value": 9.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Oriental",
+          "en": "Share residing in: Oriental"
+        },
+        "value": 7.5,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Tanger-Tétouan-Al Hoceïma",
+          "en": "Share residing in: Tanger-Tétouan-Al Hoceïma"
+        },
+        "value": 6.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Marrakech-Safi",
+          "en": "Share residing in: Marrakech-Safi"
+        },
+        "value": 4.5,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=9",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 8, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Souss-Massa",
+          "en": "Share residing in: Souss-Massa"
+        },
+        "value": 3,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=10",
+        "referenceDate": "2014",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 9, IV / Fig. 5",
+        "indicator": {
+          "fr": "Part résidant : Dakhla",
+          "en": "Share residing in: Dakhla"
+        },
+        "value": 2.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=10",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 9, V.1–V.2",
+        "indicator": {
+          "fr": "Part : Femmes",
+          "en": "Share: Women"
+        },
+        "value": 44.1,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=10",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 9, V.1–V.2",
+        "indicator": {
+          "fr": "Part : Hommes",
+          "en": "Share: Men"
+        },
+        "value": 55.9,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=11",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 10, V.1–V.2",
+        "indicator": {
+          "fr": "Part : Moins de 15 ans",
+          "en": "Share: Under 15"
+        },
+        "value": 13.9,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=11",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 10, V.1–V.2",
+        "indicator": {
+          "fr": "Part : 15–64 ans",
+          "en": "Share: Ages 15–64"
+        },
+        "value": 80.1,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=11",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 10, V.1–V.2",
+        "indicator": {
+          "fr": "Part : 65 ans et plus",
+          "en": "Share: Ages 65 and over"
+        },
+        "value": 6,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité étrangère recensés, selon le périmètre HCP.",
+          "en": "Enumerated foreign-national residents, under HCP geographic scope."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=13",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 12, Tableau 2",
+        "indicator": {
+          "fr": "Niveau scolaire : Sans niveau / préscolaire",
+          "en": "Education level: No education / preschool"
+        },
+        "value": 20.8,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents étrangers de 10 ans et plus.",
+          "en": "Foreign-national residents aged 10 and over."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=13",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 12, Tableau 2",
+        "indicator": {
+          "fr": "Niveau scolaire : Primaire",
+          "en": "Education level: Primary"
+        },
+        "value": 12,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents étrangers de 10 ans et plus.",
+          "en": "Foreign-national residents aged 10 and over."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=13",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 12, Tableau 2",
+        "indicator": {
+          "fr": "Niveau scolaire : Secondaire",
+          "en": "Education level: Secondary"
+        },
+        "value": 28.2,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents étrangers de 10 ans et plus.",
+          "en": "Foreign-national residents aged 10 and over."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=13",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 12, Tableau 2",
+        "indicator": {
+          "fr": "Niveau scolaire : Supérieur",
+          "en": "Education level: Higher"
+        },
+        "value": 38.9,
+        "unit": {
+          "fr": " %",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents étrangers de 10 ans et plus.",
+          "en": "Foreign-national residents aged 10 and over."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages publiés arrondis; ne pas reconstituer les effectifs ni assimiler nationalité et naissance.",
+          "en": "Published percentages rounded; do not reconstruct counts or equate citizenship with birthplace."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=14",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 13, VII.1",
+        "indicator": {
+          "fr": "Ménages avec au moins un étranger",
+          "en": "Households with at least one foreign national"
+        },
+        "value": 71761,
+        "unit": {
+          "fr": "ménages",
+          "en": "households"
+        },
+        "definition": {
+          "fr": "Ménages selon la composition en nationalité.",
+          "en": "Households classified by citizenship composition."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Unités ménages et non personnes.",
+          "en": "Households, not people."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=14",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 13, VII.1",
+        "indicator": {
+          "fr": "Ménages exclusivement étrangers",
+          "en": "Exclusively foreign-national households"
+        },
+        "value": 22043,
+        "unit": {
+          "fr": "ménages",
+          "en": "households"
+        },
+        "definition": {
+          "fr": "Ménages selon la composition en nationalité.",
+          "en": "Households classified by citizenship composition."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Unités ménages et non personnes.",
+          "en": "Households, not people."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=14",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 13, VII.1",
+        "indicator": {
+          "fr": "Ménages mixtes",
+          "en": "Mixed households"
+        },
+        "value": 49718,
+        "unit": {
+          "fr": "ménages",
+          "en": "households"
+        },
+        "definition": {
+          "fr": "Ménages selon la composition en nationalité.",
+          "en": "Households classified by citizenship composition."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Unités ménages et non personnes.",
+          "en": "Households, not people."
+        },
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Note HCP journée internationale des migrants",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/Note-d-information-du-Haut-Commissariat-au-Plan-a-l-occasion-de-la-journee-internationale-des-migrants-18-decembre-2017_a2067.html",
+        "referenceDate": "2014",
+        "publicationDate": "2017-12-18",
+        "pageTable": "Note nationale RGPH 2014",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère",
+          "en": "Foreign-national residents"
+        },
+        "value": 84001,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité étrangère.",
+          "en": "Enumerated population of foreign nationality."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et non naissance; valeur historique.",
+          "en": "Citizenship, not birthplace; historical value."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Note HCP journée internationale des migrants",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/Note-d-information-du-Haut-Commissariat-au-Plan-a-l-occasion-de-la-journee-internationale-des-migrants-18-decembre-2017_a2067.html",
+        "referenceDate": "2014",
+        "publicationDate": "2017-12-18",
+        "pageTable": "Note nationale RGPH 2014",
+        "indicator": {
+          "fr": "Hommes de nationalité étrangère",
+          "en": "Foreign-national men"
+        },
+        "value": 47484,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité étrangère.",
+          "en": "Enumerated population of foreign nationality."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et non naissance; valeur historique.",
+          "en": "Citizenship, not birthplace; historical value."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Note HCP journée internationale des migrants",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/Note-d-information-du-Haut-Commissariat-au-Plan-a-l-occasion-de-la-journee-internationale-des-migrants-18-decembre-2017_a2067.html",
+        "referenceDate": "2014",
+        "publicationDate": "2017-12-18",
+        "pageTable": "Note nationale RGPH 2014",
+        "indicator": {
+          "fr": "Femmes de nationalité étrangère",
+          "en": "Foreign-national women"
+        },
+        "value": 36517,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité étrangère.",
+          "en": "Enumerated population of foreign nationality."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et non naissance; valeur historique.",
+          "en": "Citizenship, not birthplace; historical value."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Note HCP journée internationale des migrants",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/Note-d-information-du-Haut-Commissariat-au-Plan-a-l-occasion-de-la-journee-internationale-des-migrants-18-decembre-2017_a2067.html",
+        "referenceDate": "2014",
+        "publicationDate": "2017-12-18",
+        "pageTable": "Note nationale RGPH 2014",
+        "indicator": {
+          "fr": "Part de résidents étrangers",
+          "en": "Foreign-national share of population"
+        },
+        "value": 0.25,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité étrangère.",
+          "en": "Enumerated population of foreign nationality."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et non naissance; valeur historique.",
+          "en": "Citizenship, not birthplace; historical value."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Note HCP journée internationale des migrants",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/Note-d-information-du-Haut-Commissariat-au-Plan-a-l-occasion-de-la-journee-internationale-des-migrants-18-decembre-2017_a2067.html",
+        "referenceDate": "2014",
+        "publicationDate": "2017-12-18",
+        "pageTable": "Note nationale RGPH 2014",
+        "indicator": {
+          "fr": "Résidents étrangers urbains",
+          "en": "Urban foreign-national residents"
+        },
+        "value": 79988,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité étrangère.",
+          "en": "Enumerated population of foreign nationality."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et non naissance; valeur historique.",
+          "en": "Citizenship, not birthplace; historical value."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Note HCP journée internationale des migrants",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/Note-d-information-du-Haut-Commissariat-au-Plan-a-l-occasion-de-la-journee-internationale-des-migrants-18-decembre-2017_a2067.html",
+        "referenceDate": "2014",
+        "publicationDate": "2017-12-18",
+        "pageTable": "Note nationale RGPH 2014",
+        "indicator": {
+          "fr": "Résidents étrangers ruraux",
+          "en": "Rural foreign-national residents"
+        },
+        "value": 4013,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité étrangère.",
+          "en": "Enumerated population of foreign nationality."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et non naissance; valeur historique.",
+          "en": "Citizenship, not birthplace; historical value."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internationaux durée-de-vie",
+          "en": "Lifetime international migrants"
+        },
+        "value": 253392,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents 2024 nés à l’étranger, toute nationalité, selon le statut migratoire du RGPH ; 253 392 sur 36 464 939 résidents du champ rétrospectif (0,7 %).",
+          "en": "2024 residents born abroad, any citizenship, under census migration status; 253,392 among 36,464,939 residents in the retrospective universe (0.7%)."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages. Dénominateur 36 464 939, différent de la population légale totale de 36 828 330.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings. Denominator 36,464,939, different from the total legal population of 36,828,330."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internationaux durée-de-vie : hommes",
+          "en": "Lifetime international migrants: men"
+        },
+        "value": 135223,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Hommes résidents nés à l’étranger.",
+          "en": "Male foreign-born residents."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internationaux durée-de-vie : femmes",
+          "en": "Lifetime international migrants: women"
+        },
+        "value": 118170,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Femmes résidentes nées à l’étranger.",
+          "en": "Female foreign-born residents."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Part des migrants internationaux durée-de-vie",
+          "en": "Lifetime international migrant share"
+        },
+        "value": 0.7,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi 36 464 939 résidents analysés.",
+          "en": "Share among 36,464,939 residents analysed."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 14447532,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont la commune de naissance est différente de celle de résidence.",
+          "en": "Residents whose municipality of birth differs from residence."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Part des migrants internes durée-de-vie",
+          "en": "Lifetime internal migrant share"
+        },
+        "value": 39.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi 36 464 939 résidents analysés.",
+          "en": "Share among 36,464,939 residents analysed."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internationaux récents sur 10 ans",
+          "en": "Recent international migrants over 10 years"
+        },
+        "value": 198389,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents 2024 avec résidence à l’étranger dix ans plus tôt.",
+          "en": "2024 residents whose residence was abroad ten years earlier."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internationaux récents sur 5 ans",
+          "en": "Recent international migrants over 5 years"
+        },
+        "value": 153647,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents 2024 avec résidence à l’étranger cinq ans plus tôt.",
+          "en": "2024 residents whose residence was abroad five years earlier."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internes récents sur 10 ans",
+          "en": "Recent internal migrants over 10 years"
+        },
+        "value": 5977607,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents 2024 avec autre commune de résidence dix ans plus tôt.",
+          "en": "2024 residents with another municipality of residence ten years earlier."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration interne selon les résultats du RGPH 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/245649/#page=6",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-10-25",
+        "pageTable": "p.5 Tableau 1",
+        "indicator": {
+          "fr": "Migrants internes récents sur 5 ans",
+          "en": "Recent internal migrants over 5 years"
+        },
+        "value": 3914778,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents 2024 avec autre commune de résidence cinq ans plus tôt.",
+          "en": "2024 residents with another municipality of residence five years earlier."
+        },
+        "method": {
+          "fr": "RGPH : observation rétrospective",
+          "en": "Population census: retrospective observation"
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers rétrospectif; statut migratoire distinct de la nationalité. Le total publié des internationaux durée-de-vie diffère d’une unité de la somme H/F. Les valeurs de périodes ne sont pas des comptages de passages.",
+          "en": "Retrospective universe; migration status distinct from citizenship. Published lifetime international total differs by one from sex sum. Period figures do not count border crossings."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Deux mesures RGPH 2024 distinctes: 148 152 étrangers (nationalité) et 253 392 migrants internationaux durée-de-vie (naissance, toutes nationalités). Ne pas additionner ni interpréter l’écart comme une mesure des erreurs.",
+    "en": "Two distinct 2024 census measures: 148,152 foreign nationals (citizenship) and 253,392 lifetime international migrants (birthplace, all citizenships). Do not add or interpret the gap as a measure of error."
+  },
+  "comparisonOverride": {
+    "status": "partial",
+    "reason": {
+      "fr": "Écart brut 37 083; dates (1er juillet/1er septembre), périmètre territorial, couverture et ajustements distincts. Le code UN M49 732 est une ligne séparée (5 628, imputés) dans le fichier ONU; il n’est pas ajouté à la série AMH Maroc 504. Ne pas interpréter l’écart comme une sous-estimation documentée. Le Maroc ne figure pas parmi les 60 pays/territoires entièrement réévalués en 2024 (UN DESA, note 3, p.1); la méthode publiée indique une extrapolation de l’édition 2020 pour les autres. Le rapport HCP Migration interne (RGPH 2024, tableau 1) publie par ailleurs 253 392 migrants internationaux durée-de-vie (0,7 % du champ des résidents avec statut migratoire), une mesure fondée sur l’histoire résidentielle / lieu de naissance et non sur la nationalité. Ces deux résultats nationaux ne sont pas additionnables.",
+      "en": "Raw difference 37,083; reference dates (1 July/1 September), geographic scope, coverage and adjustments differ. UN code 732 is a separate line (5,628, imputed) and is not added to the AMH Morocco 504 series. The difference is not evidence of underestimation. Morocco is not among the 60 countries/areas fully reassessed in 2024 (UN DESA, footnote 3, p.1); the published method indicates extrapolation of the 2020 edition for the remaining areas. The HCP Internal Migration report (2024 census, Table 1) also publishes 253,392 lifetime international migrants (0.7% of residents with migration status), a measure based on residential history / birthplace, not citizenship. The two national figures must not be added."
+    }
+  }
+}

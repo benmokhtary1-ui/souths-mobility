@@ -1,0 +1,234 @@
+{
+  "iso2": "mz",
+  "additions": {
+    "census": [
+      {
+        "title": "Indicadores Socio-Demográficos – Moçambique",
+        "institution": "INE",
+        "url": "https://ine.gov.mz/documents/20119/44355/INDICADORES%20SOCIO-DEMOGRAFICOS%20-%20MOCAMBIQUE%2020062022.pdf/9189d534-1ea5-9d6a-cadd-51c39f67d6cd?download=true&t=1675764355106&version=1.0#page=28",
+        "referenceDate": "2017-08-01",
+        "publicationDate": "2022",
+        "pageTable": "§9 p.28, PDF p.28",
+        "indicator": {
+          "fr": "Part des résidents de nationalité étrangère",
+          "en": "Foreign citizenship share of residents"
+        },
+        "value": 0.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des 26 899 105 résidents ayant nationalité étrangère.",
+          "en": "Share of 26,899,105 residents with foreign citizenship."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Mozambique",
+          "en": "Mozambique"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Taux publié arrondi, non reconverti.",
+          "en": "Published rounded rate, not converted back to a count."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://mozdata.ine.gov.mz/index.php/catalog/24"
+      },
+      {
+        "title": "Indicadores Socio-Demográficos – Moçambique",
+        "institution": "INE",
+        "url": "https://ine.gov.mz/documents/20119/44355/INDICADORES%20SOCIO-DEMOGRAFICOS%20-%20MOCAMBIQUE%2020062022.pdf/9189d534-1ea5-9d6a-cadd-51c39f67d6cd?download=true&t=1675764355106&version=1.0#page=28",
+        "referenceDate": "2017-08-01",
+        "publicationDate": "2022",
+        "pageTable": "Graphique 9.1 p.28",
+        "indicator": {
+          "fr": "Part des étrangers de nationalité malawite",
+          "en": "Share of foreign nationals with Malawian nationality"
+        },
+        "value": 45.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition des résidents de nationalité étrangère par nationalité.",
+          "en": "Distribution of foreign-national residents by citizenship."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Mozambique",
+          "en": "Mozambique"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie, ne renseigne pas le lieu de naissance.",
+          "en": "Rounded share, does not establish place of birth."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://mozdata.ine.gov.mz/index.php/catalog/24"
+      },
+      {
+        "title": "Indicadores Socio-Demográficos – Moçambique",
+        "institution": "INE",
+        "url": "https://ine.gov.mz/documents/20119/44355/INDICADORES%20SOCIO-DEMOGRAFICOS%20-%20MOCAMBIQUE%2020062022.pdf/9189d534-1ea5-9d6a-cadd-51c39f67d6cd?download=true&t=1675764355106&version=1.0#page=28",
+        "referenceDate": "2017-08-01",
+        "publicationDate": "2022",
+        "pageTable": "Graphique 9.1 p.28",
+        "indicator": {
+          "fr": "Part des étrangers de nationalité zimbabwéenne",
+          "en": "Share of foreign nationals with Zimbabwean nationality"
+        },
+        "value": 10.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition des résidents de nationalité étrangère par nationalité.",
+          "en": "Distribution of foreign-national residents by citizenship."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Mozambique",
+          "en": "Mozambique"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie, ne renseigne pas le lieu de naissance.",
+          "en": "Rounded share, does not establish place of birth."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://mozdata.ine.gov.mz/index.php/catalog/24"
+      },
+      {
+        "title": "Indicadores Socio-Demográficos – Moçambique",
+        "institution": "INE",
+        "url": "https://ine.gov.mz/documents/20119/44355/INDICADORES%20SOCIO-DEMOGRAFICOS%20-%20MOCAMBIQUE%2020062022.pdf/9189d534-1ea5-9d6a-cadd-51c39f67d6cd?download=true&t=1675764355106&version=1.0#page=28",
+        "referenceDate": "2017-08-01",
+        "publicationDate": "2022",
+        "pageTable": "Graphique 9.1 p.28",
+        "indicator": {
+          "fr": "Part des étrangers de nationalité sud-africaine",
+          "en": "Share of foreign nationals with South African nationality"
+        },
+        "value": 10.3,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition des résidents de nationalité étrangère par nationalité.",
+          "en": "Distribution of foreign-national residents by citizenship."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Mozambique",
+          "en": "Mozambique"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie, ne renseigne pas le lieu de naissance.",
+          "en": "Rounded share, does not establish place of birth."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://mozdata.ine.gov.mz/index.php/catalog/24"
+      },
+      {
+        "title": "Indicadores Socio-Demográficos – Moçambique",
+        "institution": "INE",
+        "url": "https://ine.gov.mz/documents/20119/44355/INDICADORES%20SOCIO-DEMOGRAFICOS%20-%20MOCAMBIQUE%2020062022.pdf/9189d534-1ea5-9d6a-cadd-51c39f67d6cd?download=true&t=1675764355106&version=1.0#page=28",
+        "referenceDate": "2017-08-01",
+        "publicationDate": "2022",
+        "pageTable": "Graphique 9.1 p.28",
+        "indicator": {
+          "fr": "Part des étrangers de nationalité tanzanienne",
+          "en": "Share of foreign nationals with Tanzanian nationality"
+        },
+        "value": 7.4,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition des résidents de nationalité étrangère par nationalité.",
+          "en": "Distribution of foreign-national residents by citizenship."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Mozambique",
+          "en": "Mozambique"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie, ne renseigne pas le lieu de naissance.",
+          "en": "Rounded share, does not establish place of birth."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://mozdata.ine.gov.mz/index.php/catalog/24"
+      },
+      {
+        "title": "Indicadores Socio-Demográficos – Moçambique",
+        "institution": "INE",
+        "url": "https://ine.gov.mz/documents/20119/44355/INDICADORES%20SOCIO-DEMOGRAFICOS%20-%20MOCAMBIQUE%2020062022.pdf/9189d534-1ea5-9d6a-cadd-51c39f67d6cd?download=true&t=1675764355106&version=1.0#page=28",
+        "referenceDate": "2017-08-01",
+        "publicationDate": "2022",
+        "pageTable": "Graphique 9.1 p.28",
+        "indicator": {
+          "fr": "Part des étrangers de nationalité portugaise",
+          "en": "Share of foreign nationals with Portuguese nationality"
+        },
+        "value": 3.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Répartition des résidents de nationalité étrangère par nationalité.",
+          "en": "Distribution of foreign-national residents by citizenship."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Mozambique",
+          "en": "Mozambique"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie, ne renseigne pas le lieu de naissance.",
+          "en": "Rounded share, does not establish place of birth."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://mozdata.ine.gov.mz/index.php/catalog/24"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Effectif par nationalité, et non par naissance. Les proportions publiées ne sont pas des effectifs.",
+    "en": "Citizenship count, not birthplace. Published proportions are not counts."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

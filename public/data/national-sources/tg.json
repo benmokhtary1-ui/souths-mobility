@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Données nationales INSEED et PURS; OIM profil 2015 utilisé en complément historique. Atelier MAECIATE avec OAM décembre 2026 sur mise en place de l’observatoire.",
-    "en": "National INSEED and PURS data; IOM 2015 profile used as historical supplement. December 2026 MAECIATE/African Migration Observatory workshop on establishing national observatory."
+    "fr": "Données nationales INSEED et PURS; OIM profil 2015 utilisé en complément historique. Atelier MAECIATE avec OAM décembre 2026 sur mise en place de l’observatoire. Le RGPH 2022 totalise la population mais aucun tableau migratoire détaillé identifié; 2010 reste la source officielle historique.",
+    "en": "National INSEED and PURS data; IOM 2015 profile used as historical supplement. December 2026 MAECIATE/African Migration Observatory workshop on establishing national observatory. 2022 census population total available but no detailed migration table identified; 2010 remains the historical official source."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "tg-census-0",
+        "reportKey": "95b03245e7729fb9",
         "title": "Présentation des principaux résultats définitifs du RGPH-5",
         "institution": "INSEED / Conseil national du recensement",
         "url": "https://inseed.tg/wp-content/uploads/2023/04/Communique_de_presse_Resultats_RGPH5_20230404.pdf#page=1",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "tg-census-1",
+        "reportKey": "cf8870e6645a7c09",
         "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
         "institution": "INSEED (rapport national, hébergé par UNFPA)",
         "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=57",
@@ -106,6 +110,8 @@
         "category": "census"
       },
       {
+        "observationId": "tg-census-2",
+        "reportKey": "4b8c412a347d4ce1",
         "title": "Migration au Togo : Profil national 2015",
         "institution": "OIM (profil national, source RGPH4)",
         "url": "https://publications.iom.int/system/files/pdf/mp_togo_fr.pdf#page=46",
@@ -142,6 +148,366 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "tg-census-3",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=30",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.30, migration durée de vie",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 151232,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie par sexe.",
+          "en": "International lifetime migrants by sex."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "2010, pas RGPH 2022.",
+          "en": "2010, not 2022."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-4",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=30",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.30, migration durée de vie",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 192994,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie par sexe.",
+          "en": "International lifetime migrants by sex."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "2010, pas RGPH 2022.",
+          "en": "2010, not 2022."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-5",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=30",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.30",
+        "indicator": {
+          "fr": "Part des migrants internationaux durée de vie",
+          "en": "International lifetime migrant share"
+        },
+        "value": 5.6,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée de la population recensée (6 191 136).",
+          "en": "Published share of enumerated population (6,191,136)."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Taux arrondi.",
+          "en": "Rounded rate."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-6",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants internes durée de vie",
+          "en": "Internal lifetime migrants"
+        },
+        "value": 1126217,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-7",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants internes récents",
+          "en": "Recent internal migrants"
+        },
+        "value": 461037,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-8",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants internationaux récents",
+          "en": "Recent international migrants"
+        },
+        "value": 152168,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-9",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants de retour",
+          "en": "Return migrants"
+        },
+        "value": 290780,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-10",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=59",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.59, pays de naissance",
+        "indicator": {
+          "fr": "Nés au Ghana",
+          "en": "Born in Ghana"
+        },
+        "value": 132173,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie, ventilés par pays de naissance.",
+          "en": "International lifetime migrants by country of birth."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pays de naissance, non nationalité.",
+          "en": "Country of birth, not nationality."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "tg-census-11",
+        "reportKey": "cf8870e6645a7c09",
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=59",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.59, pays de naissance",
+        "indicator": {
+          "fr": "Nés au Bénin",
+          "en": "Born in Benin"
+        },
+        "value": 78421,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie, ventilés par pays de naissance.",
+          "en": "International lifetime migrants by country of birth."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pays de naissance, non nationalité.",
+          "en": "Country of birth, not nationality."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -153,6 +519,8 @@
     },
     "sources": [
       {
+        "observationId": "tg-migration_survey_report-0",
+        "reportKey": "bed5a7b0488ade59",
         "title": "Enquête Régionale Intégrée sur l’Emploi et le Secteur Informel (ERI-ESI) Togo 2017 — Rapport final",
         "institution": "INSEED et AFRISTAT (rapport national officiel)",
         "url": "https://www.afristat.org/wp-content/uploads/2023/03/ERI-ESI-Togo-Rapport-Final.pdf#page=43",
@@ -191,6 +559,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "tg-migration_survey_report-1",
+        "reportKey": "bed5a7b0488ade59",
         "title": "Enquête Régionale Intégrée sur l’Emploi et le Secteur Informel (ERI-ESI) Togo 2017 — Rapport final",
         "institution": "INSEED et AFRISTAT",
         "url": "https://www.afristat.org/wp-content/uploads/2023/03/ERI-ESI-Togo-Rapport-Final.pdf#page=44",
@@ -238,6 +608,8 @@
     },
     "sources": [
       {
+        "observationId": "tg-administrative-0",
+        "reportKey": "7a5389f26feff1c4",
         "title": "PURS — volet prévention 2026",
         "institution": "Gouvernement du Togo / ministère des Finances",
         "url": "https://finances.gouv.tg/wp-content/uploads/2026/06/PURS_-_VOLET_PREVENTION_2026_260616_161125.pdf#page=2",
@@ -276,6 +648,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "tg-administrative-1",
+        "reportKey": "7a5389f26feff1c4",
         "title": "PURS — volet prévention 2026",
         "institution": "Gouvernement du Togo / ministère des Finances",
         "url": "https://finances.gouv.tg/wp-content/uploads/2026/06/PURS_-_VOLET_PREVENTION_2026_260616_161125.pdf#page=2",
@@ -314,6 +688,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "tg-administrative-2",
+        "reportKey": "29b4db14b57d9790",
         "title": "Atelier national sur la mise en place et l’opérationnalisation de l’observatoire national des migrations du Togo",
         "institution": "MAECIATE avec Observatoire africain des migrations (UA)",
         "url": "https://diplomatie.gouv.tg/actualites/atelier-national-sur-la-mise-en-place-et-loperationnalisation-de-lobservatoire-national-des-migrations-du-togo",

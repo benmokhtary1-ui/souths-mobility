@@ -1,0 +1,12 @@
+{
+  "iso2": "dj",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "RGPH-3 inclut refugiés et demandeurs d’asile ; rapport thématique listé mais effectifs précis non vérifiés. Ne pas convertir 16,2 % en effectif.",
+    "en": "RGPH-3 covers refugees and asylum seekers; thematic report listed but precise counts unverified. Do not convert 16.2% to count."
+  }
+}

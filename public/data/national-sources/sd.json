@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Statistiques anciennes et crise récente limitent la mesure contemporaine; sources de protection distinctes.",
-    "en": "Historic national statistics and recent crisis limit contemporary measurement; protection records distinct."
+    "fr": "Statistiques anciennes et crise récente limitent la mesure contemporaine; sources de protection distinctes. Le seul recensement 2008 précède la sécession; pas de stock comparable sur le territoire actuel.",
+    "en": "Historic national statistics and recent crisis limit contemporary measurement; protection records distinct. The only census dates before secession; no comparable stock for current territory."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "sd-census-0",
+        "reportKey": "6a6f13f0c04003a2",
         "title": "Sudan Population and Housing Census 2008",
         "institution": "Central Bureau of Statistics / SSCCSE (IHSN catalogue)",
         "url": "https://catalog.ihsn.org/catalog/4216",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "sd-census-1",
+        "reportKey": "77dec7e9b86635a0",
         "title": "Migration from and to Sudan (CARIM-AS 2010/24)",
         "institution": "EUI (source secondaire reproduisant le recensement)",
         "url": "https://cadmus.eui.eu/bitstreams/e42c5d9f-9faf-594a-8a19-b4ee9d76cb3d/download#page=8",
@@ -104,6 +108,126 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "sd-census-2",
+        "reportKey": "211483eb30a0b334",
+        "title": "Priority Results from 5th Sudan Population and Housing Census – 2008",
+        "institution": "Sudan census authorities; archived by South Sudan NBS",
+        "url": "https://nbs.gov.ss/assets/images/Priority%20Results%20from%205th%20Sudan%20Population%20and%20Housing%20Census%20-%202008.pdf#page=26",
+        "portal": null,
+        "referenceDate": "2008",
+        "publicationDate": null,
+        "pageTable": "Table T07, PDF p.26",
+        "indicator": {
+          "fr": "Origine « Not Sudan », Soudan entier en 2008",
+          "en": "Origin “Not Sudan”, whole Sudan in 2008"
+        },
+        "value": 177042,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Total national publié de la catégorie d’origine « Not Sudan ».",
+          "en": "Published national total in origin category “Not Sudan”."
+        },
+        "method": {
+          "fr": "Recensement, catégorie d’origine",
+          "en": "Census, origin category"
+        },
+        "territorialScope": {
+          "fr": "Ensemble du Soudan pré-sécession",
+          "en": "Whole pre-secession Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Origine déclarée, pas nationalité ou pays de naissance; avant sécession; non équivalent au Soudan actuel.",
+          "en": "Reported origin, not citizenship or country of birth; before secession; not equivalent to present Sudan."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sd-census-3",
+        "reportKey": "211483eb30a0b334",
+        "title": "Priority Results from 5th Sudan Population and Housing Census – 2008",
+        "institution": "Sudan census authorities; archived by South Sudan NBS",
+        "url": "https://nbs.gov.ss/assets/images/Priority%20Results%20from%205th%20Sudan%20Population%20and%20Housing%20Census%20-%202008.pdf#page=25",
+        "portal": null,
+        "referenceDate": "2008",
+        "publicationDate": null,
+        "pageTable": "Table T06, PDF p.25",
+        "indicator": {
+          "fr": "Hommes, origine « Not Sudan »",
+          "en": "Male, origin “Not Sudan”"
+        },
+        "value": 105714,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Total national publié de la catégorie d’origine « Not Sudan ».",
+          "en": "Published national total in origin category “Not Sudan”."
+        },
+        "method": {
+          "fr": "Recensement, catégorie d’origine",
+          "en": "Census, origin category"
+        },
+        "territorialScope": {
+          "fr": "Ensemble du Soudan pré-sécession",
+          "en": "Whole pre-secession Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Origine déclarée, pas nationalité ou pays de naissance; avant sécession; non équivalent au Soudan actuel.",
+          "en": "Reported origin, not citizenship or country of birth; before secession; not equivalent to present Sudan."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sd-census-4",
+        "reportKey": "211483eb30a0b334",
+        "title": "Priority Results from 5th Sudan Population and Housing Census – 2008",
+        "institution": "Sudan census authorities; archived by South Sudan NBS",
+        "url": "https://nbs.gov.ss/assets/images/Priority%20Results%20from%205th%20Sudan%20Population%20and%20Housing%20Census%20-%202008.pdf#page=25",
+        "portal": null,
+        "referenceDate": "2008",
+        "publicationDate": null,
+        "pageTable": "Table T06, PDF p.25",
+        "indicator": {
+          "fr": "Femmes, origine « Not Sudan »",
+          "en": "Female, origin “Not Sudan”"
+        },
+        "value": 71328,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Total national publié de la catégorie d’origine « Not Sudan ».",
+          "en": "Published national total in origin category “Not Sudan”."
+        },
+        "method": {
+          "fr": "Recensement, catégorie d’origine",
+          "en": "Census, origin category"
+        },
+        "territorialScope": {
+          "fr": "Ensemble du Soudan pré-sécession",
+          "en": "Whole pre-secession Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Origine déclarée, pas nationalité ou pays de naissance; avant sécession; non équivalent au Soudan actuel.",
+          "en": "Reported origin, not citizenship or country of birth; before secession; not equivalent to present Sudan."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +239,8 @@
     },
     "sources": [
       {
+        "observationId": "sd-migration_survey_report-0",
+        "reportKey": "0cdd509207d9a37c",
         "title": "Sudan Labor Market Panel Survey 2022",
         "institution": "CBS / ERF",
         "url": "https://www.erfdataportal.com/index.php/catalog/265/study-description",
@@ -162,6 +288,8 @@
     },
     "sources": [
       {
+        "observationId": "sd-administrative-0",
+        "reportKey": "67a9ed36a38eaef2",
         "title": "Commissioner for Refugees Meets EU Humanitarian Aid Office Delegation",
         "institution": "Commission for Refugees / Embassy of Sudan Berlin",
         "url": "https://sudanembassy.de/ar/news/commissioner-for-refugees-meets-eu-humanitarian-aid-office-delegation",
@@ -200,6 +328,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "sd-administrative-1",
+        "reportKey": "8a967cb8609345df",
         "title": "UNHCR Annual Results Report 2025 Sudan",
         "institution": "UNHCR / Commissioner for Refugees",
         "url": "https://www.unhcr.org/sites/default/files/2026-06/unhcr-annual-results-report-2025-sudan.pdf#page=9",

@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Sources nationales NSO/Fafo et ministère; compléments CEA/PNUD explicitement distincts.",
-    "en": "National NSO/Fafo and ministry materials; UNECA/UNDP supplements explicitly distinguished."
+    "fr": "Sources nationales NSO/Fafo et ministère; compléments CEA/PNUD explicitement distincts. Aucun nouveau stock vérifiable ; enquête EPHS 2025 ne remplace pas un recensement.",
+    "en": "National NSO/Fafo and ministry materials; UNECA/UNDP supplements explicitly distinguished. No newly verified stock; 2025 EPHS is not a census."
   },
   "census": {
     "status": "notLocated",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "er-census-0",
+        "reportKey": "31d3f08d380fa0b0",
         "title": "Synopsis of the Status of Key Development Statistics in Africa",
         "institution": "UNECA (complément international)",
         "url": "https://datalab.uneca.org/docs-acs/sites/default/files/ood-documents/Population-Summary.pdf#page=1",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "er-migration_survey_report-0",
+        "reportKey": "a8b2de4fab4ba99f",
         "title": "Eritrea Population and Health Survey 2010",
         "institution": "National Statistics Office, Asmara; Fafo AIS",
         "url": "https://www.fafo.no/images/pub/2013/EPHS2010.pdf",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "er-migration_survey_report-1",
+        "reportKey": "efc33953009c2dad",
         "title": "Driving Data with Digital Technology: Eritrea Strengthens Data Systems with Landmark Survey",
         "institution": "UNDP, décrivant enquête du NSO",
         "url": "https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey",
@@ -162,6 +168,8 @@
     },
     "sources": [
       {
+        "observationId": "er-administrative-0",
+        "reportKey": "3b08f8b041491058",
         "title": "The DEAIMS Database",
         "institution": "Ministry of Information, Ministry of Foreign Affairs",
         "url": "https://shabait.com/2012/06/07/the-deaims-database/",

@@ -1,0 +1,12 @@
+{
+  "iso2": "ao",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Résultats définitifs RGPH 2024 confirmés, sans tableau national migratoire localisé dans le rapport général ; ne pas assimiler étrangers enregistrés à étrangers résidents recensés.",
+    "en": "Final 2024 census results confirmed; national migration table not located in general report; do not equate registered foreigners with census residents."
+  }
+}

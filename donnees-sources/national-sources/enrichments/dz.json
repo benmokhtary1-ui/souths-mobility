@@ -1,0 +1,85 @@
+{
+  "iso2": "dz",
+  "additions": {
+    "census": [
+      {
+        "title": "Bilan de l’exécution du 6e RGPH",
+        "institution": "Services du Premier ministre",
+        "url": "https://premier-ministre.gov.dz/fr/document/reunion-du-gouvernement-examen-de-trois-textes-legislatifs-et-reglementaires-dans-les-secteurs-des-finances-et-du-commerce-examines#page=3",
+        "referenceDate": "2022-09-25–2022-10-16",
+        "publicationDate": "2022-12",
+        "pageTable": "Communiqué / rapport officiel",
+        "indicator": {
+          "fr": "RGPH réalisé ; stock migratoire non localisé",
+          "en": "Census conducted; migrant stock not located"
+        },
+        "value": null,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Le gouvernement confirme la collecte achevée ; le décret avait fixé la référence au 24 septembre 2022.",
+          "en": "Government confirms enumeration completed; decree specified 24 September 2022 as reference."
+        },
+        "method": {
+          "fr": "Information officielle sur le calendrier censitaire.",
+          "en": "Official information on census calendar."
+        },
+        "territorialScope": {
+          "fr": "National",
+          "en": "National"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucune nouvelle valeur de stock migratoire vérifiée ; ne pas confondre calendrier et résultats.",
+          "en": "No new verified migrant stock figure; do not conflate census schedule with results."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": [
+      {
+        "title": "Carte de résident étranger",
+        "institution": "Ministère de l’Intérieur",
+        "url": "https://interieur.gov.dz/2024/02/29/carte-de-resident-etranger/",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2024-02-29",
+        "pageTable": "Rubrique durée et délivrance",
+        "indicator": {
+          "fr": "Délivrance de cartes de résident étranger (effectif non publié)",
+          "en": "Foreign residence cards issued (count not published)"
+        },
+        "value": null,
+        "unit": {
+          "fr": "cartes",
+          "en": "cards"
+        },
+        "definition": {
+          "fr": "Délivrance de cartes de résident étranger (effectif non publié)",
+          "en": "Foreign residence cards issued (count not published)"
+        },
+        "method": {
+          "fr": "Procédure administrative publiée.",
+          "en": "Published administrative procedure."
+        },
+        "territorialScope": {
+          "fr": "Algérie",
+          "en": "Algeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucun agrégat public sur cette page.",
+          "en": "No public count on this page."
+        },
+        "sourceStatus": "verified"
+      }
+    ]
+  },
+  "notes": {
+    "fr": "Aucun tableau migratoire RGPH 2022 détaillé repéré. Procédure nationale de carte de résident identifiée, sans total publié.",
+    "en": "No detailed 2022 census migration table located. Residence card procedure found but no aggregate published."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "iso2": "eg",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": [
+      {
+        "title": "CAPMAS — Work permits issued to Egyptians for overseas employment",
+        "institution": "CAPMAS / State Information Service",
+        "url": "https://sis.gov.eg/en/media-center/news/capmas-work-permits-issued-to-egyptians-for-overseas-employment-rose-by-91/",
+        "referenceDate": "2025",
+        "publicationDate": "2026-07-22",
+        "pageTable": "Communiqué CAPMAS du 22 juillet 2026",
+        "indicator": {
+          "fr": "Permis de travail à l’étranger délivrés aux Égyptiens (1,1825 million publié)",
+          "en": "Work permits issued to Egyptians abroad (published as 1.1825 million)"
+        },
+        "value": 1182500,
+        "unit": {
+          "fr": "permis",
+          "en": "permits"
+        },
+        "definition": {
+          "fr": "Permis délivrés en 2025, chiffre publié en millions; premières demandes et renouvellements.",
+          "en": "Permits issued in 2025, published in millions; first-time and renewals."
+        },
+        "method": {
+          "fr": "Enregistrement administratif.",
+          "en": "Administrative recording."
+        },
+        "territorialScope": {
+          "fr": "Egypt",
+          "en": "Egypt"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Actes administratifs, non migrants uniques. Total communiqué arrondi ; sous-sommes par sexe diffèrent de 100 permis.",
+          "en": "Administrative acts, not unique migrants. Rounded reported total; sex subcounts differ by 100 permits."
+        },
+        "sourceStatus": "verified",
+        "portal": null,
+        "valueRelation": "approx"
+      }
+    ]
+  },
+  "notes": {
+    "fr": "Pas de stock né à l’étranger vérifié au RGPH 2017. Permis ne sont pas des personnes uniques ni un stock.",
+    "en": "No verified foreign-born stock in 2017 census. Permits are not unique persons or stock."
+  }
+}

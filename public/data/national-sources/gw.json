@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "RGPH-4 numérique de 2026: résultats préliminaires, migration non ventilée. Une incohérence entre 2 191 202 habitants (communiqué et tableaux) et 1 191 202 (page indicateur INE) a été vérifiée; retenir les résultats RGPH dédiés.",
-    "en": "2026 digital census: preliminary results, no migration breakdown. Inconsistency between 2,191,202 (census release and tables) and 1,191,202 (INE indicator page) checked; use dedicated census release."
+    "fr": "RGPH-4 numérique de 2026: résultats préliminaires, migration non ventilée. Une incohérence entre 2 191 202 habitants (communiqué et tableaux) et 1 191 202 (page indicateur INE) a été vérifiée; retenir les résultats RGPH dédiés. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "2026 digital census: preliminary results, no migration breakdown. Inconsistency between 2,191,202 (census release and tables) and 1,191,202 (INE indicator page) checked; use dedicated census release. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "gw-census-0",
+        "reportKey": "5ee00b9130ccb4eb",
         "title": "RGPH-4, resultados preliminares",
         "institution": "INE",
         "url": "https://ine.gw/ine-publica-resultados-preliminares-do-rgph-4/",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "gw-migration_survey_report-0",
+        "reportKey": "a0ee6ed673f27e8a",
         "title": "Projecção Demográfica 2030",
         "institution": "INE",
         "url": "https://ine.gw/wp-content/uploads/2026/12/Projeccao_demografica_2030.pdf#page=13",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "gw-migration_survey_report-1",
+        "reportKey": "a0ee6ed673f27e8a",
         "title": "Projecção Demográfica 2030",
         "institution": "INE",
         "url": "https://ine.gw/wp-content/uploads/2026/12/Projeccao_demografica_2030.pdf#page=13",
@@ -153,6 +159,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "gw-migration_survey_report-2",
+        "reportKey": "68814e29868d125b",
         "title": "Migração na Guiné-Bissau: Perfil Nacional 2018 (citant Mendes et al.)",
         "institution": "INEP / OIM",
         "url": "https://fmmwestafrica.vatebra.com/wp-content/uploads/2021/03/MP-Guine%CC%81-Bissau-2018_PT_P4.pdf#page=58",
@@ -200,6 +208,8 @@
     },
     "sources": [
       {
+        "observationId": "gw-administrative-0",
+        "reportKey": "68814e29868d125b",
         "title": "Migração na Guiné-Bissau: Perfil Nacional 2018 — entretien DGMF",
         "institution": "DGMF, citée par OIM",
         "url": "https://fmmwestafrica.vatebra.com/wp-content/uploads/2021/03/MP-Guine%CC%81-Bissau-2018_PT_P4.pdf#page=36",

@@ -1,0 +1,198 @@
+{
+  "iso2": "rw",
+  "additions": {
+    "census": [
+      {
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Male foreign-born residents"
+        },
+        "value": 184743,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Female foreign-born residents"
+        },
+        "value": 182051,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Nés à l’étranger en milieu urbain",
+          "en": "Urban foreign-born residents"
+        },
+        "value": 206440,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Nés à l’étranger en milieu rural",
+          "en": "Rural foreign-born residents"
+        },
+        "value": 160354,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Part de résidents nés à l’étranger",
+          "en": "Foreign-born share of residents"
+        },
+        "value": 2.8,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger rapportés à la population résidente (13 246 394).",
+          "en": "Foreign-born residents as share of resident population (13,246,394)."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi; ne pas reconvertir en effectif.",
+          "en": "Published rounded percentage; do not convert back to a count."
+        },
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Les résidents nés à l’étranger représentent 2,8 % de la population recensée, distinctement des non-nationaux.",
+    "en": "Foreign-born residents represent 2.8% of census residents, distinct from non-citizens."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignBorn"
+  }
+}

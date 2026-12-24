@@ -1,0 +1,342 @@
+{
+  "iso2": "tg",
+  "additions": {
+    "census": [
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=30",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.30, migration durée de vie",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 151232,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie par sexe.",
+          "en": "International lifetime migrants by sex."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "2010, pas RGPH 2022.",
+          "en": "2010, not 2022."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=30",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.30, migration durée de vie",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 192994,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie par sexe.",
+          "en": "International lifetime migrants by sex."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "2010, pas RGPH 2022.",
+          "en": "2010, not 2022."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=30",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.30",
+        "indicator": {
+          "fr": "Part des migrants internationaux durée de vie",
+          "en": "International lifetime migrant share"
+        },
+        "value": 5.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée de la population recensée (6 191 136).",
+          "en": "Published share of enumerated population (6,191,136)."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Taux arrondi.",
+          "en": "Rounded rate."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants internes durée de vie",
+          "en": "Internal lifetime migrants"
+        },
+        "value": 1126217,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants internes récents",
+          "en": "Recent internal migrants"
+        },
+        "value": 461037,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants internationaux récents",
+          "en": "Recent international migrants"
+        },
+        "value": 152168,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=11",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.11, synthèse",
+        "indicator": {
+          "fr": "Migrants de retour",
+          "en": "Return migrants"
+        },
+        "value": 290780,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de mobilité publiée du RGPH 2010.",
+          "en": "Published mobility category in 2010 census."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Définition temporelle propre à la catégorie, non stock étranger total.",
+          "en": "Category-specific timing, not total foreign-born stock."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=59",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.59, pays de naissance",
+        "indicator": {
+          "fr": "Nés au Ghana",
+          "en": "Born in Ghana"
+        },
+        "value": 132173,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie, ventilés par pays de naissance.",
+          "en": "International lifetime migrants by country of birth."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pays de naissance, non nationalité.",
+          "en": "Country of birth, not nationality."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=59",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "PDF p.59, pays de naissance",
+        "indicator": {
+          "fr": "Nés au Bénin",
+          "en": "Born in Benin"
+        },
+        "value": 78421,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internationaux durée de vie, ventilés par pays de naissance.",
+          "en": "International lifetime migrants by country of birth."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pays de naissance, non nationalité.",
+          "en": "Country of birth, not nationality."
+        },
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Le RGPH 2022 totalise la population mais aucun tableau migratoire détaillé identifié; 2010 reste la source officielle historique.",
+    "en": "2022 census population total available but no detailed migration table identified; 2010 remains the historical official source."
+  },
+  "primary": {
+    "category": "census",
+    "index": 1,
+    "kind": "birthplace"
+  }
+}

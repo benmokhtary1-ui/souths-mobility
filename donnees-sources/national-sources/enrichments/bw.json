@@ -1,0 +1,198 @@
+{
+  "iso2": "bw",
+  "additions": {
+    "census": [
+      {
+        "title": "Population and Housing Census 2022 analytical report volume 3",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=216",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "p.210, tables 1–2",
+        "indicator": {
+          "fr": "Batswana absents à l’étranger recensés",
+          "en": "Batswana reported absent abroad"
+        },
+        "value": 8698,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Batswana absents à l’étranger recensés",
+          "en": "Batswana reported absent abroad"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Botswana",
+          "en": "Botswana"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-univers et définitions des tableaux différents; ne pas sommer avec 136 637, ni estimer la diaspora.",
+          "en": "Different table universes and definitions; do not add to 136,637 or estimate diaspora."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Population and Housing Census 2022 analytical report volume 3",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=216",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "p.210, tables 1–2",
+        "indicator": {
+          "fr": "Non-Batswana hommes, tableau âge-sexe",
+          "en": "Male non-Batswana, age-sex table"
+        },
+        "value": 73311,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Non-Batswana hommes, tableau âge-sexe",
+          "en": "Male non-Batswana, age-sex table"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Botswana",
+          "en": "Botswana"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le total des deux sexes du tableau âge-sexe est de 134 336, différent des 136 637 non-Batswana du tableau 1. Cause non établie ; pas de part calculée à partir du total de l’autre tableau.",
+          "en": "The age/sex table totals 134,336, different from the 136,637 non-Batswana in Table 1. Reason not established; no share calculated using the other table’s total."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Population and Housing Census 2022 analytical report volume 3",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=216",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "p.210, tables 1–2",
+        "indicator": {
+          "fr": "Non-Batswana femmes, tableau âge-sexe",
+          "en": "Female non-Batswana, age-sex table"
+        },
+        "value": 61025,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Non-Batswana femmes, tableau âge-sexe",
+          "en": "Female non-Batswana, age-sex table"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Botswana",
+          "en": "Botswana"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le total des deux sexes du tableau âge-sexe est de 134 336, différent des 136 637 non-Batswana du tableau 1. Cause non établie ; pas de part calculée à partir du total de l’autre tableau.",
+          "en": "The age/sex table totals 134,336, different from the 136,637 non-Batswana in Table 1. Reason not established; no share calculated using the other table’s total."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Population and Housing Census 2022 analytical report volume 3",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=217",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "p.211, table 4",
+        "indicator": {
+          "fr": "Non-Batswana originaires du Zimbabwe (table pays)",
+          "en": "Non-Batswana from Zimbabwe (country table)"
+        },
+        "value": 85832,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Non-Batswana originaires du Zimbabwe (table pays)",
+          "en": "Non-Batswana from Zimbabwe (country table)"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Botswana",
+          "en": "Botswana"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-univers et définitions des tableaux différents; ne pas sommer avec 136 637, ni estimer la diaspora.",
+          "en": "Different table universes and definitions; do not add to 136,637 or estimate diaspora."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Population and Housing Census 2022 analytical report volume 3",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=218",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "p.212, executive summary",
+        "indicator": {
+          "fr": "Migrants durée-de-vie, lieu de naissance différent du lieu de résidence",
+          "en": "Lifetime migrants, birth place different from residence"
+        },
+        "value": 722412,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants durée-de-vie, lieu de naissance différent du lieu de résidence",
+          "en": "Lifetime migrants, birth place different from residence"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Botswana",
+          "en": "Botswana"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-univers et définitions des tableaux différents; ne pas sommer avec 136 637, ni estimer la diaspora.",
+          "en": "Different table universes and definitions; do not add to 136,637 or estimate diaspora."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Table 1 = 136637 non-citoyens, tableau 2 = 134336 sexe renseigné; tableau 4 total imprimé 117356 semble exclure le non déclaré (19281), ne pas recalculer parts. Les absents comprennent visiteurs et étudiants, non diaspora.",
+    "en": "Table 1=136637 non-citizens, Table 2=134336 age-sex universe; Table 4 printed total 117356 appears to exclude 19281 unstated; do not recompute shares. Absentees include visitors and students, not diaspora."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignCitizens"
+  }
+}

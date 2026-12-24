@@ -16,6 +16,7 @@ const references = {
   stockDestination:[estimateReferences[1].label,estimateReferences[1].url],
   hcpForeign:[estimateReferences[2].label,estimateReferences[2].url],
   stockFacts:[estimateReferences[3].label,estimateReferences[3].url],
+  hcpLifetime:[estimateReferences[4].label,estimateReferences[4].url],
   nationalRegister:[['AMH · Registre des sources nationales','AMH · National sources register'],'https://souths-mobility.vercel.app/en/data/sources#national-sources','https://souths-mobility.vercel.app/fr/donnees/sources#national-sources'],
   togoObservatory:[['Ministère togolais des Affaires étrangères · Atelier OAM, décembre 2026','Togo Ministry of Foreign Affairs · AMO workshop, December 2026'],'https://diplomatie.gouv.tg/actualites/atelier-national-sur-la-mise-en-place-et-loperationnalisation-de-lobservatoire-national-des-migrations-du-togo'],
   hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
@@ -185,7 +186,7 @@ export function openingNote(language='fr') {
     geography:[['stock'],[],['cashShare','cashAmount']],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
-    knowledge:[['nationalRegister','togoObservatory'],['stockMethod','stockDestination','hcpForeign','stockFacts'],['observatory','jlmp'],['coverage'],[]]
+    knowledge:[['nationalRegister','togoObservatory'],['stockMethod','stockDestination','hcpForeign','stockFacts','hcpLifetime'],['observatory','jlmp'],['coverage'],[]]
   };
   const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
   const referenceList=refs(...new Set([...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));

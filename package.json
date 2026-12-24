@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generer-manifeste-corpus.mjs",
+    "prebuild": "node scripts/compiler-index-national.mjs && node scripts/generer-manifeste-corpus.mjs",
     "build": "vite build",
     "postbuild": "node scripts/verifier-chargement.mjs",
     "corpus": "node scripts/generer-manifeste-corpus.mjs",

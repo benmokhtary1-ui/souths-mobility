@@ -1,0 +1,414 @@
+{
+  "iso2": "tz",
+  "additions": {
+    "census": [
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=106",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "Table 3.11, p.78, PDF p.106",
+        "indicator": {
+          "fr": "Hommes de nationalité étrangère",
+          "en": "Male non-Tanzanian nationals"
+        },
+        "value": 148422,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité non tanzanienne.",
+          "en": "Enumerated non-Tanzanian citizens."
+        },
+        "method": {
+          "fr": "Recensement numérique national PHC.",
+          "en": "National digital population census."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale (275 986) et Zanzibar (7 281).",
+          "en": "Mainland Tanzania (275,986) and Zanzibar (7,281)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité, pas stock de résidents tous pays de naissance.",
+          "en": "Citizenship, not the total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=106",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "Table 3.11, p.78, PDF p.106",
+        "indicator": {
+          "fr": "Femmes de nationalité étrangère",
+          "en": "Female non-Tanzanian nationals"
+        },
+        "value": 134845,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité non tanzanienne.",
+          "en": "Enumerated non-Tanzanian citizens."
+        },
+        "method": {
+          "fr": "Recensement numérique national PHC.",
+          "en": "National digital population census."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale (275 986) et Zanzibar (7 281).",
+          "en": "Mainland Tanzania (275,986) and Zanzibar (7,281)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité, pas stock de résidents tous pays de naissance.",
+          "en": "Citizenship, not the total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=106",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "Table 3.11, p.78, PDF p.106",
+        "indicator": {
+          "fr": "Non-Tanzaniens nés au Burundi",
+          "en": "Non-Tanzanian nationals born in Burundi"
+        },
+        "value": 74136,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée de nationalité non tanzanienne.",
+          "en": "Enumerated non-Tanzanian citizens."
+        },
+        "method": {
+          "fr": "Recensement numérique national PHC.",
+          "en": "National digital population census."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale (275 986) et Zanzibar (7 281).",
+          "en": "Mainland Tanzania (275,986) and Zanzibar (7,281)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité, pas stock de résidents tous pays de naissance.",
+          "en": "Citizenship, not the total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=93",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "p.65, section 3.3",
+        "indicator": {
+          "fr": "Part des non-Tanzaniens",
+          "en": "Non-Tanzanian nationals as share of population"
+        },
+        "value": 0.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée de la population recensée.",
+          "en": "Published share of enumerated population."
+        },
+        "method": {
+          "fr": "Recensement numérique national PHC.",
+          "en": "National digital population census."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale (275 986) et Zanzibar (7 281).",
+          "en": "Mainland Tanzania (275,986) and Zanzibar (7,281)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie, non recalculée.",
+          "en": "Rounded share, not recalculated."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=8",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "Executive summary",
+        "indicator": {
+          "fr": "Non-Tanzaniens nés en Tanzanie",
+          "en": "Non-Tanzanian nationals born in Tanzania"
+        },
+        "value": 77235,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Citoyens étrangers dont le lieu de naissance est la Tanzanie.",
+          "en": "Foreign citizens whose birthplace is Tanzania."
+        },
+        "method": {
+          "fr": "Recensement numérique national PHC.",
+          "en": "National digital population census."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale (275 986) et Zanzibar (7 281).",
+          "en": "Mainland Tanzania (275,986) and Zanzibar (7,281)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Illustre la différence naissance/nationalité.",
+          "en": "Illustrates difference between birth and citizenship."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=8",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "Executive summary, labour migration",
+        "indicator": {
+          "fr": "Migrants internationaux de travail âgés de 15 ans et plus",
+          "en": "International labour migrants aged 15+"
+        },
+        "value": 55960,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population de migrants internationaux de travail âgés de 15 ans et plus.",
+          "en": "International labour migrant population aged 15+."
+        },
+        "method": {
+          "fr": "Analyse PHC 2022.",
+          "en": "Analysis of PHC 2022."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie",
+          "en": "Tanzania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population du travail, non stock migratoire total.",
+          "en": "Labour subpopulation, not total migrant stock."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=114",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "§3.12 (p.85), tableau 3.15 / Table 3.15 (p.86), PDF p.113–114",
+        "indicator": {
+          "fr": "Immigrants internationaux durée de vie",
+          "en": "International lifetime immigrants"
+        },
+        "value": 155292,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont le pays de naissance diffère du pays de résidence, indépendamment des migrations intermédiaires, selon le rapport RGPH 2022; total du tableau 3.15 ou sous-groupe indiqué.",
+          "en": "Residents whose country of birth differs from the country of residence, regardless of intervening migrations, as defined in the 2022 census report; Table 3.15 total or stated subgroup."
+        },
+        "method": {
+          "fr": "Recensement 2022, lieu de naissance et lieu de dénombrement; analyse des motifs de migration durée de vie.",
+          "en": "2022 census, birthplace and place of enumeration; analysis of reasons for lifetime migration."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale et Zanzibar; population du tableau 3.15.",
+          "en": "Mainland Tanzania and Zanzibar; Table 3.15 population."
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Le rapport donne également 283 267 non-citoyens dont 77 235 nés en Tanzanie (tableau 3.11), soit 206 032 non-citoyens nés à l’étranger par différence; ce total ne concorde pas avec les 155 292 immigrés durée de vie du tableau 3.15. Les univers ne sont pas réconciliés ici. Ne pas substituer le total au stock international harmonisé ni calculer un écart sans clarification méthodologique.",
+          "en": "The same report gives 283,267 non-citizens including 77,235 born in Tanzania (Table 3.11), implying 206,032 foreign-born non-citizens by subtraction; this does not match the 155,292 lifetime immigrants in Table 3.15. The universes are not reconciled here. Do not substitute this total for the harmonised international stock or calculate a gap without methodological clarification."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=114",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "§3.12 (p.85), tableau 3.15 / Table 3.15 (p.86), PDF p.113–114",
+        "indicator": {
+          "fr": "Immigrants durée de vie hommes",
+          "en": "Male lifetime immigrants"
+        },
+        "value": 76763,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont le pays de naissance diffère du pays de résidence, indépendamment des migrations intermédiaires, selon le rapport RGPH 2022; total du tableau 3.15 ou sous-groupe indiqué.",
+          "en": "Residents whose country of birth differs from the country of residence, regardless of intervening migrations, as defined in the 2022 census report; Table 3.15 total or stated subgroup."
+        },
+        "method": {
+          "fr": "Recensement 2022, lieu de naissance et lieu de dénombrement; analyse des motifs de migration durée de vie.",
+          "en": "2022 census, birthplace and place of enumeration; analysis of reasons for lifetime migration."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale et Zanzibar; population du tableau 3.15.",
+          "en": "Mainland Tanzania and Zanzibar; Table 3.15 population."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le rapport donne également 283 267 non-citoyens dont 77 235 nés en Tanzanie (tableau 3.11), soit 206 032 non-citoyens nés à l’étranger par différence; ce total ne concorde pas avec les 155 292 immigrés durée de vie du tableau 3.15. Les univers ne sont pas réconciliés ici. Ne pas substituer le total au stock international harmonisé ni calculer un écart sans clarification méthodologique.",
+          "en": "The same report gives 283,267 non-citizens including 77,235 born in Tanzania (Table 3.11), implying 206,032 foreign-born non-citizens by subtraction; this does not match the 155,292 lifetime immigrants in Table 3.15. The universes are not reconciled here. Do not substitute this total for the harmonised international stock or calculate a gap without methodological clarification."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=114",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "§3.12 (p.85), tableau 3.15 / Table 3.15 (p.86), PDF p.113–114",
+        "indicator": {
+          "fr": "Immigrants durée de vie femmes",
+          "en": "Female lifetime immigrants"
+        },
+        "value": 78529,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont le pays de naissance diffère du pays de résidence, indépendamment des migrations intermédiaires, selon le rapport RGPH 2022; total du tableau 3.15 ou sous-groupe indiqué.",
+          "en": "Residents whose country of birth differs from the country of residence, regardless of intervening migrations, as defined in the 2022 census report; Table 3.15 total or stated subgroup."
+        },
+        "method": {
+          "fr": "Recensement 2022, lieu de naissance et lieu de dénombrement; analyse des motifs de migration durée de vie.",
+          "en": "2022 census, birthplace and place of enumeration; analysis of reasons for lifetime migration."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale et Zanzibar; population du tableau 3.15.",
+          "en": "Mainland Tanzania and Zanzibar; Table 3.15 population."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le rapport donne également 283 267 non-citoyens dont 77 235 nés en Tanzanie (tableau 3.11), soit 206 032 non-citoyens nés à l’étranger par différence; ce total ne concorde pas avec les 155 292 immigrés durée de vie du tableau 3.15. Les univers ne sont pas réconciliés ici. Ne pas substituer le total au stock international harmonisé ni calculer un écart sans clarification méthodologique.",
+          "en": "The same report gives 283,267 non-citizens including 77,235 born in Tanzania (Table 3.11), implying 206,032 foreign-born non-citizens by subtraction; this does not match the 155,292 lifetime immigrants in Table 3.15. The universes are not reconciled here. Do not substitute this total for the harmonised international stock or calculate a gap without methodological clarification."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=114",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "§3.12 (p.85), tableau 3.15 / Table 3.15 (p.86), PDF p.113–114",
+        "indicator": {
+          "fr": "Immigrants durée de vie en milieu rural",
+          "en": "Rural lifetime immigrants"
+        },
+        "value": 87513,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont le pays de naissance diffère du pays de résidence, indépendamment des migrations intermédiaires, selon le rapport RGPH 2022; total du tableau 3.15 ou sous-groupe indiqué.",
+          "en": "Residents whose country of birth differs from the country of residence, regardless of intervening migrations, as defined in the 2022 census report; Table 3.15 total or stated subgroup."
+        },
+        "method": {
+          "fr": "Recensement 2022, lieu de naissance et lieu de dénombrement; analyse des motifs de migration durée de vie.",
+          "en": "2022 census, birthplace and place of enumeration; analysis of reasons for lifetime migration."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale et Zanzibar; population du tableau 3.15.",
+          "en": "Mainland Tanzania and Zanzibar; Table 3.15 population."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le rapport donne également 283 267 non-citoyens dont 77 235 nés en Tanzanie (tableau 3.11), soit 206 032 non-citoyens nés à l’étranger par différence; ce total ne concorde pas avec les 155 292 immigrés durée de vie du tableau 3.15. Les univers ne sont pas réconciliés ici. Ne pas substituer le total au stock international harmonisé ni calculer un écart sans clarification méthodologique.",
+          "en": "The same report gives 283,267 non-citizens including 77,235 born in Tanzania (Table 3.11), implying 206,032 foreign-born non-citizens by subtraction; this does not match the 155,292 lifetime immigrants in Table 3.15. The universes are not reconciled here. Do not substitute this total for the harmonised international stock or calculate a gap without methodological clarification."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=114",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "§3.12 (p.85), tableau 3.15 / Table 3.15 (p.86), PDF p.113–114",
+        "indicator": {
+          "fr": "Immigrants durée de vie en milieu urbain",
+          "en": "Urban lifetime immigrants"
+        },
+        "value": 67779,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont le pays de naissance diffère du pays de résidence, indépendamment des migrations intermédiaires, selon le rapport RGPH 2022; total du tableau 3.15 ou sous-groupe indiqué.",
+          "en": "Residents whose country of birth differs from the country of residence, regardless of intervening migrations, as defined in the 2022 census report; Table 3.15 total or stated subgroup."
+        },
+        "method": {
+          "fr": "Recensement 2022, lieu de naissance et lieu de dénombrement; analyse des motifs de migration durée de vie.",
+          "en": "2022 census, birthplace and place of enumeration; analysis of reasons for lifetime migration."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale et Zanzibar; population du tableau 3.15.",
+          "en": "Mainland Tanzania and Zanzibar; Table 3.15 population."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le rapport donne également 283 267 non-citoyens dont 77 235 nés en Tanzanie (tableau 3.11), soit 206 032 non-citoyens nés à l’étranger par différence; ce total ne concorde pas avec les 155 292 immigrés durée de vie du tableau 3.15. Les univers ne sont pas réconciliés ici. Ne pas substituer le total au stock international harmonisé ni calculer un écart sans clarification méthodologique.",
+          "en": "The same report gives 283,267 non-citizens including 77,235 born in Tanzania (Table 3.11), implying 206,032 foreign-born non-citizens by subtraction; this does not match the 155,292 lifetime immigrants in Table 3.15. The universes are not reconciled here. Do not substitute this total for the harmonised international stock or calculate a gap without methodological clarification."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Source principale RGPH 2022 par nationalité; la naissance constitue une autre dimension. Le rapport publie aussi 155 292 immigrants durée de vie (tableau 3.15), dont le périmètre ne concorde pas avec les non-citoyens nés à l’étranger (tableau 3.11).",
+    "en": "Main 2022 census source by citizenship; country of birth is another dimension. The report also gives 155,292 lifetime immigrants (Table 3.15), whose universe does not match foreign-born non-citizens in Table 3.11."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

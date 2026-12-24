@@ -1,0 +1,918 @@
+{
+  "iso2": "mw",
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "birthplace"
+  },
+  "additions": {
+    "census": [
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 §4.1.2",
+        "indicator": {
+          "fr": "Nés à l’étranger : Hommes",
+          "en": "Foreign-born: Men"
+        },
+        "value": 67952,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées à l’étranger recensées au Malawi.",
+          "en": "Foreign-born people enumerated in Malawi."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 §4.1.2",
+        "indicator": {
+          "fr": "Nés à l’étranger : Femmes",
+          "en": "Foreign-born: Women"
+        },
+        "value": 76044,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées à l’étranger recensées au Malawi.",
+          "en": "Foreign-born people enumerated in Malawi."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 §4.1.2",
+        "indicator": {
+          "fr": "Nés à l’étranger : Région Centrale",
+          "en": "Foreign-born: Central region"
+        },
+        "value": 58636,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées à l’étranger recensées au Malawi.",
+          "en": "Foreign-born people enumerated in Malawi."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 §4.1.2",
+        "indicator": {
+          "fr": "Nés à l’étranger : Région Sud",
+          "en": "Foreign-born: Southern region"
+        },
+        "value": 52790,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées à l’étranger recensées au Malawi.",
+          "en": "Foreign-born people enumerated in Malawi."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 §4.1.2",
+        "indicator": {
+          "fr": "Nés à l’étranger : Région Nord",
+          "en": "Foreign-born: Northern region"
+        },
+        "value": 32570,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées à l’étranger recensées au Malawi.",
+          "en": "Foreign-born people enumerated in Malawi."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 §4.1.2",
+        "indicator": {
+          "fr": "Part des personnes nées à l’étranger",
+          "en": "Foreign-born share"
+        },
+        "value": 0.8,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part dans la population totale.",
+          "en": "Share of total population."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Mozambique",
+          "en": "Born in: Mozambique"
+        },
+        "value": 34535,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Zambie",
+          "en": "Born in: Zambia"
+        },
+        "value": 30465,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Zimbabwe",
+          "en": "Born in: Zimbabwe"
+        },
+        "value": 25617,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Afrique du Sud",
+          "en": "Born in: South Africa"
+        },
+        "value": 13477,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : RDC",
+          "en": "Born in: DRC"
+        },
+        "value": 12585,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Tanzanie",
+          "en": "Born in: Tanzania"
+        },
+        "value": 7628,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Burundi",
+          "en": "Born in: Burundi"
+        },
+        "value": 3853,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Inde",
+          "en": "Born in: India"
+        },
+        "value": 3720,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Rwanda",
+          "en": "Born in: Rwanda"
+        },
+        "value": 3188,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=25",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.15 tableau 4.2",
+        "indicator": {
+          "fr": "Nés en/au : Congo",
+          "en": "Born in: Congo"
+        },
+        "value": 2304,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Pays de naissance des immigrants durée-de-vie.",
+          "en": "Country of birth of lifetime immigrants."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 tableau 4.1",
+        "indicator": {
+          "fr": "Immigrants récents, résidence antérieure : Total",
+          "en": "Current immigrants, previous residence: Total"
+        },
+        "value": 55269,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence précédente hors du Malawi durant la période de 12 mois.",
+          "en": "Previous residence outside Malawi in 12-month period."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 tableau 4.1",
+        "indicator": {
+          "fr": "Immigrants récents, résidence antérieure : Afrique du Sud",
+          "en": "Current immigrants, previous residence: South Africa"
+        },
+        "value": 28140,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence précédente hors du Malawi durant la période de 12 mois.",
+          "en": "Previous residence outside Malawi in 12-month period."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 tableau 4.1",
+        "indicator": {
+          "fr": "Immigrants récents, résidence antérieure : Mozambique",
+          "en": "Current immigrants, previous residence: Mozambique"
+        },
+        "value": 15818,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence précédente hors du Malawi durant la période de 12 mois.",
+          "en": "Previous residence outside Malawi in 12-month period."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 tableau 4.1",
+        "indicator": {
+          "fr": "Immigrants récents, résidence antérieure : Zambie",
+          "en": "Current immigrants, previous residence: Zambia"
+        },
+        "value": 5035,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence précédente hors du Malawi durant la période de 12 mois.",
+          "en": "Previous residence outside Malawi in 12-month period."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 tableau 4.1",
+        "indicator": {
+          "fr": "Immigrants récents, résidence antérieure : Tanzanie",
+          "en": "Current immigrants, previous residence: Tanzania"
+        },
+        "value": 2142,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence précédente hors du Malawi durant la période de 12 mois.",
+          "en": "Previous residence outside Malawi in 12-month period."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.14 tableau 4.1",
+        "indicator": {
+          "fr": "Immigrants récents, résidence antérieure : RDC",
+          "en": "Current immigrants, previous residence: DRC"
+        },
+        "value": 1134,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence précédente hors du Malawi durant la période de 12 mois.",
+          "en": "Previous residence outside Malawi in 12-month period."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=26",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.16 tableau 4.3",
+        "indicator": {
+          "fr": "Émigrants déclarés 2008–2018 : Total",
+          "en": "Reported emigrants 2008–2018: Total"
+        },
+        "value": 254934,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Membres de ménages partis 2008–2018, toujours à l’étranger au RGPH; rappel déclaratif.",
+          "en": "Household members who left in 2008–2018 and remained abroad at census; subject to recall."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=26",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.16 tableau 4.3",
+        "indicator": {
+          "fr": "Émigrants déclarés 2008–2018 : Hommes",
+          "en": "Reported emigrants 2008–2018: Men"
+        },
+        "value": 197501,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Membres de ménages partis 2008–2018, toujours à l’étranger au RGPH; rappel déclaratif.",
+          "en": "Household members who left in 2008–2018 and remained abroad at census; subject to recall."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=26",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "p.16 tableau 4.3",
+        "indicator": {
+          "fr": "Émigrants déclarés 2008–2018 : Femmes",
+          "en": "Reported emigrants 2008–2018: Women"
+        },
+        "value": 57433,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Membres de ménages partis 2008–2018, toujours à l’étranger au RGPH; rappel déclaratif.",
+          "en": "Household members who left in 2008–2018 and remained abroad at census; subject to recall."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "National indicators presented in their original statistical universe."
+  }
+}

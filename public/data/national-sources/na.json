@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Pas de réévaluation complète UN DESA 2024; rapport thématique NSA 2026.",
-    "en": "No full UN DESA 2024 reassessment; NSA thematic report 2026."
+    "fr": "Pas de réévaluation complète UN DESA 2024; rapport thématique NSA 2026. Le recensement mesure le lieu de naissance ; ne pas confondre les nationalités.",
+    "en": "No full UN DESA 2024 reassessment; NSA thematic report 2026. The census measures birthplace; do not conflate citizenship."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "na-census-0",
+        "reportKey": "f142dc234ffdecf3",
         "title": "2023 Census Migration Report",
         "institution": "NSA",
         "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=55",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "na-census-1",
+        "reportKey": "f142dc234ffdecf3",
         "title": "2023 Census Migration Report",
         "institution": "NSA",
         "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=35",
@@ -104,6 +108,206 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "na-census-2",
+        "reportKey": "f142dc234ffdecf3",
+        "title": "2023 Census Migration Report",
+        "institution": "NSA",
+        "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=6",
+        "portal": null,
+        "referenceDate": "2023-09-24",
+        "publicationDate": "2026",
+        "pageTable": "Résumé exécutif p. V, PDF p.6",
+        "indicator": {
+          "fr": "Nés en Angola",
+          "en": "Born in Angola"
+        },
+        "value": 93249,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des résidents habituels nés hors de Namibie, pays de naissance indiqué.",
+          "en": "Subset of usual residents born outside Namibia, by stated country of birth."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Namibia",
+          "en": "Namibia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population du stock national né à l’étranger, pas un flux.",
+          "en": "Subset of national foreign-born stock, not a flow."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "na-census-3",
+        "reportKey": "f142dc234ffdecf3",
+        "title": "2023 Census Migration Report",
+        "institution": "NSA",
+        "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=6",
+        "portal": null,
+        "referenceDate": "2023-09-24",
+        "publicationDate": "2026",
+        "pageTable": "Résumé exécutif p. V, PDF p.6",
+        "indicator": {
+          "fr": "Nés en Zambie",
+          "en": "Born in Zambia"
+        },
+        "value": 19812,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des résidents habituels nés hors de Namibie, pays de naissance indiqué.",
+          "en": "Subset of usual residents born outside Namibia, by stated country of birth."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Namibia",
+          "en": "Namibia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population du stock national né à l’étranger, pas un flux.",
+          "en": "Subset of national foreign-born stock, not a flow."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "na-census-4",
+        "reportKey": "f142dc234ffdecf3",
+        "title": "2023 Census Migration Report",
+        "institution": "NSA",
+        "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=6",
+        "portal": null,
+        "referenceDate": "2023-09-24",
+        "publicationDate": "2026",
+        "pageTable": "Résumé exécutif p. V, PDF p.6",
+        "indicator": {
+          "fr": "Nés en Afrique du Sud",
+          "en": "Born in South Africa"
+        },
+        "value": 15841,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des résidents habituels nés hors de Namibie, pays de naissance indiqué.",
+          "en": "Subset of usual residents born outside Namibia, by stated country of birth."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Namibia",
+          "en": "Namibia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population du stock national né à l’étranger, pas un flux.",
+          "en": "Subset of national foreign-born stock, not a flow."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "na-census-5",
+        "reportKey": "f142dc234ffdecf3",
+        "title": "2023 Census Migration Report",
+        "institution": "NSA",
+        "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=6",
+        "portal": null,
+        "referenceDate": "2023-09-24",
+        "publicationDate": "2026",
+        "pageTable": "Résumé exécutif p. V, PDF p.6",
+        "indicator": {
+          "fr": "Nés en Zimbabwe",
+          "en": "Born in Zimbabwe"
+        },
+        "value": 8823,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des résidents habituels nés hors de Namibie, pays de naissance indiqué.",
+          "en": "Subset of usual residents born outside Namibia, by stated country of birth."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Namibia",
+          "en": "Namibia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population du stock national né à l’étranger, pas un flux.",
+          "en": "Subset of national foreign-born stock, not a flow."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "na-census-6",
+        "reportKey": "f142dc234ffdecf3",
+        "title": "2023 Census Migration Report",
+        "institution": "NSA",
+        "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=6",
+        "portal": null,
+        "referenceDate": "2023-09-24",
+        "publicationDate": "2026",
+        "pageTable": "Résumé exécutif p. V, PDF p.6",
+        "indicator": {
+          "fr": "Nés en Botswana",
+          "en": "Born in Botswana"
+        },
+        "value": 2408,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des résidents habituels nés hors de Namibie, pays de naissance indiqué.",
+          "en": "Subset of usual residents born outside Namibia, by stated country of birth."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Namibia",
+          "en": "Namibia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population du stock national né à l’étranger, pas un flux.",
+          "en": "Subset of national foreign-born stock, not a flow."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +319,8 @@
     },
     "sources": [
       {
+        "observationId": "na-migration_survey_report-0",
+        "reportKey": "f142dc234ffdecf3",
         "title": "2023 Census Migration Report",
         "institution": "NSA",
         "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=16",
@@ -153,6 +359,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "na-migration_survey_report-1",
+        "reportKey": "f142dc234ffdecf3",
         "title": "2023 Census Migration Report",
         "institution": "NSA",
         "url": "https://nsa.org.na/cms-media/api/media/file/2023-Census-Migration-Report.pdf#page=16",
@@ -200,6 +408,8 @@
     },
     "sources": [
       {
+        "observationId": "na-administrative-0",
+        "reportKey": "8e323da46871d893",
         "title": "MHAISS Annual Report 2024/25",
         "institution": "MHAISS",
         "url": "https://mhaiss.gov.na/documents/292728/6475452/Annual%2BPlan%2B2024-2025.pdf/5c9a74ad-025b-9733-aceb-ba72ecf83fb7?download=true&t=1753438613376",

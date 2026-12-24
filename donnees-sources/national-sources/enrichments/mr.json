@@ -1,0 +1,205 @@
+{
+  "iso2": "mr",
+  "additions": {
+    "census": [
+      {
+        "title": "Rapport PSA, Analyse de la situation de la population, Mauritanie",
+        "institution": "ANSADE (données RGPH 2023), reproduites dans le rapport PSA diffusé par UNFPA Mauritanie",
+        "url": "https://mauritania.unfpa.org/sites/default/files/pub-pdf/2date26-1date/RAPPORT%20PSA_fev2026.pdf#page=20",
+        "referenceDate": "2023-12-25/2024-01-08",
+        "publicationDate": "2026",
+        "pageTable": "Tableau 3, p.20",
+        "indicator": {
+          "fr": "Résidents étrangers",
+          "en": "Foreign residents"
+        },
+        "value": 141857,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Statut migratoire des résidents dans le tableau ANSADE RGPH 2023; catégorie étrangers ou migrants internes selon indicateur.",
+          "en": "Resident migration status in the ANSADE 2023 census table; foreign or internal migrant category as indicated."
+        },
+        "method": {
+          "fr": "Reproduction d’un tableau officiel du RGPH, dans le rapport PSA publié sur le site UNFPA.",
+          "en": "Official census table reproduced in the PSA report on the UNFPA site."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie (tableau 4 908 009 résidents, 19 523 de moins que total du RGPH).",
+          "en": "Mauritania (table covers 4,908,009 residents, 19,523 fewer than the census total)."
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Source de reproduction; définition détaillée non accessible. 10 609 non déclarés. Écart de périmètre de 19 523, égal à l’effectif nomade publié, sans preuve explicite ici de leur exclusion. Pas de conversion du taux arrondi.",
+          "en": "Reproduced source; detailed definition not available. 10,609 not stated. Scope gap of 19,523 equals published nomadic population, but their exclusion is not explicitly established here. Rounded share not converted."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport PSA, Analyse de la situation de la population, Mauritanie",
+        "institution": "ANSADE (données RGPH 2023), reproduites dans le rapport PSA diffusé par UNFPA Mauritanie",
+        "url": "https://mauritania.unfpa.org/sites/default/files/pub-pdf/2date26-1date/RAPPORT%20PSA_fev2026.pdf#page=20",
+        "referenceDate": "2023-12-25/2024-01-08",
+        "publicationDate": "2026",
+        "pageTable": "Tableau 3, p.20",
+        "indicator": {
+          "fr": "Hommes étrangers résidents",
+          "en": "Male foreign residents"
+        },
+        "value": 73018,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Statut migratoire des résidents dans le tableau ANSADE RGPH 2023; catégorie étrangers ou migrants internes selon indicateur.",
+          "en": "Resident migration status in the ANSADE 2023 census table; foreign or internal migrant category as indicated."
+        },
+        "method": {
+          "fr": "Reproduction d’un tableau officiel du RGPH, dans le rapport PSA publié sur le site UNFPA.",
+          "en": "Official census table reproduced in the PSA report on the UNFPA site."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie (tableau 4 908 009 résidents, 19 523 de moins que total du RGPH).",
+          "en": "Mauritania (table covers 4,908,009 residents, 19,523 fewer than the census total)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Source de reproduction; définition détaillée non accessible. 10 609 non déclarés. Écart de périmètre de 19 523, égal à l’effectif nomade publié, sans preuve explicite ici de leur exclusion. Pas de conversion du taux arrondi.",
+          "en": "Reproduced source; detailed definition not available. 10,609 not stated. Scope gap of 19,523 equals published nomadic population, but their exclusion is not explicitly established here. Rounded share not converted."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport PSA, Analyse de la situation de la population, Mauritanie",
+        "institution": "ANSADE (données RGPH 2023), reproduites dans le rapport PSA diffusé par UNFPA Mauritanie",
+        "url": "https://mauritania.unfpa.org/sites/default/files/pub-pdf/2date26-1date/RAPPORT%20PSA_fev2026.pdf#page=20",
+        "referenceDate": "2023-12-25/2024-01-08",
+        "publicationDate": "2026",
+        "pageTable": "Tableau 3, p.20",
+        "indicator": {
+          "fr": "Femmes étrangères résidentes",
+          "en": "Female foreign residents"
+        },
+        "value": 68839,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Statut migratoire des résidents dans le tableau ANSADE RGPH 2023; catégorie étrangers ou migrants internes selon indicateur.",
+          "en": "Resident migration status in the ANSADE 2023 census table; foreign or internal migrant category as indicated."
+        },
+        "method": {
+          "fr": "Reproduction d’un tableau officiel du RGPH, dans le rapport PSA publié sur le site UNFPA.",
+          "en": "Official census table reproduced in the PSA report on the UNFPA site."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie (tableau 4 908 009 résidents, 19 523 de moins que total du RGPH).",
+          "en": "Mauritania (table covers 4,908,009 residents, 19,523 fewer than the census total)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Source de reproduction; définition détaillée non accessible. 10 609 non déclarés. Écart de périmètre de 19 523, égal à l’effectif nomade publié, sans preuve explicite ici de leur exclusion. Pas de conversion du taux arrondi.",
+          "en": "Reproduced source; detailed definition not available. 10,609 not stated. Scope gap of 19,523 equals published nomadic population, but their exclusion is not explicitly established here. Rounded share not converted."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport PSA, Analyse de la situation de la population, Mauritanie",
+        "institution": "ANSADE (données RGPH 2023), reproduites dans le rapport PSA diffusé par UNFPA Mauritanie",
+        "url": "https://mauritania.unfpa.org/sites/default/files/pub-pdf/2date26-1date/RAPPORT%20PSA_fev2026.pdf#page=20",
+        "referenceDate": "2023-12-25/2024-01-08",
+        "publicationDate": "2026",
+        "pageTable": "Tableau 3, p.20",
+        "indicator": {
+          "fr": "Part des étrangers parmi les résidents",
+          "en": "Foreign resident share"
+        },
+        "value": 2.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Statut migratoire des résidents dans le tableau ANSADE RGPH 2023; catégorie étrangers ou migrants internes selon indicateur.",
+          "en": "Resident migration status in the ANSADE 2023 census table; foreign or internal migrant category as indicated."
+        },
+        "method": {
+          "fr": "Reproduction d’un tableau officiel du RGPH, dans le rapport PSA publié sur le site UNFPA.",
+          "en": "Official census table reproduced in the PSA report on the UNFPA site."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie (tableau 4 908 009 résidents, 19 523 de moins que total du RGPH).",
+          "en": "Mauritania (table covers 4,908,009 residents, 19,523 fewer than the census total)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Source de reproduction; définition détaillée non accessible. 10 609 non déclarés. Écart de périmètre de 19 523, égal à l’effectif nomade publié, sans preuve explicite ici de leur exclusion. Pas de conversion du taux arrondi.",
+          "en": "Reproduced source; detailed definition not available. 10,609 not stated. Scope gap of 19,523 equals published nomadic population, but their exclusion is not explicitly established here. Rounded share not converted."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport PSA, Analyse de la situation de la population, Mauritanie",
+        "institution": "ANSADE (données RGPH 2023), reproduites dans le rapport PSA diffusé par UNFPA Mauritanie",
+        "url": "https://mauritania.unfpa.org/sites/default/files/pub-pdf/2date26-1date/RAPPORT%20PSA_fev2026.pdf#page=20",
+        "referenceDate": "2023-12-25/2024-01-08",
+        "publicationDate": "2026",
+        "pageTable": "Tableau 3, p.20",
+        "indicator": {
+          "fr": "Migrants internes",
+          "en": "Internal migrants"
+        },
+        "value": 967054,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Statut migratoire des résidents dans le tableau ANSADE RGPH 2023; catégorie étrangers ou migrants internes selon indicateur.",
+          "en": "Resident migration status in the ANSADE 2023 census table; foreign or internal migrant category as indicated."
+        },
+        "method": {
+          "fr": "Reproduction d’un tableau officiel du RGPH, dans le rapport PSA publié sur le site UNFPA.",
+          "en": "Official census table reproduced in the PSA report on the UNFPA site."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie (tableau 4 908 009 résidents, 19 523 de moins que total du RGPH).",
+          "en": "Mauritania (table covers 4,908,009 residents, 19,523 fewer than the census total)."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Source de reproduction; définition détaillée non accessible. 10 609 non déclarés. Écart de périmètre de 19 523, égal à l’effectif nomade publié, sans preuve explicite ici de leur exclusion. Pas de conversion du taux arrondi.",
+          "en": "Reproduced source; detailed definition not available. 10,609 not stated. Scope gap of 19,523 equals published nomadic population, but their exclusion is not explicitly established here. Rounded share not converted."
+        },
+        "portal": null,
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Un tableau RGPH 2023 reproduit par le PSA UNFPA fournit 141 857 étrangers (2,9% de 4 908 009 personnes), dont 73 018 hommes et 68 839 femmes. Les rapports ANSADE thématiques restent inaccessibles; cette source est une reproduction nationale, pas une estimation UN DESA.",
+    "en": "A 2023 census table reproduced in the UNFPA PSA gives 141,857 foreign residents (2.9% of 4,908,009), 73,018 men and 68,839 women. The ANSADE thematic reports remain inaccessible; these are reproduced national data, not UN DESA estimates."
+  },
+  "primary": {
+    "category": "census",
+    "index": 1,
+    "kind": "citizenship"
+  },
+  "comparisonOverride": {
+    "status": "partial",
+    "reason": {
+      "fr": "ANSADE, RGPH 2023, tableau reproduit par UNFPA en 2026 : 141 857 étrangers sur 4 908 009 résidents du tableau, dont 68 839 femmes. Le dénominateur diffère du total général du RGPH et le champ précis n’est pas intégralement documenté. UN DESA estime 195 937 à mi-2024 (citoyenneté et ajustement protection). Le recensement 2013 de 88 661 étrangers et réfugiés reste historique et ne doit pas être additionné.",
+      "en": "ANSADE 2023 census, table reproduced by UNFPA in 2026: 141,857 foreign nationals among 4,908,009 residents in the table, including 68,839 women. The denominator differs from the overall census total and the precise scope is not fully documented. UN DESA estimates 195,937 at mid-2024 (citizenship and protection adjustment). The 2013 census count of 88,661 foreign nationals and refugees remains historical and must not be added."
+    }
+  }
+}

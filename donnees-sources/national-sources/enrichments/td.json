@@ -1,0 +1,158 @@
+{
+  "iso2": "td",
+  "additions": {
+    "census": [
+      {
+        "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
+        "referenceDate": "2009",
+        "publicationDate": "2023-05",
+        "pageTable": "PDF p.13",
+        "indicator": {
+          "fr": "Part des résidents nés à l’étranger",
+          "en": "Share of foreign-born residents"
+        },
+        "value": 1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des résidents sédentaires en ménages ordinaires.",
+          "en": "Published share of sedentary residents in ordinary households."
+        },
+        "method": {
+          "fr": "RGPH2 national, tableau rétrospectif INSEED.",
+          "en": "RGPH2 national census, retrospective INSEED table."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Exclut les populations hors du périmètre; taux arrondi.",
+          "en": "Excludes populations outside scope; rounded rate."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://anad.inseed.td/index.php/catalog/26"
+      },
+      {
+        "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
+        "referenceDate": "2009",
+        "publicationDate": "2023-05",
+        "pageTable": "PDF p.13",
+        "indicator": {
+          "fr": "Part des nés à l’étranger nés en Afrique",
+          "en": "Foreign-born persons born in Africa, share"
+        },
+        "value": 98.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des personnes nées hors du Tchad et en Afrique.",
+          "en": "Published share of foreign-born persons born in Africa."
+        },
+        "method": {
+          "fr": "RGPH2 national, tableau rétrospectif INSEED.",
+          "en": "RGPH2 national census, retrospective INSEED table."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population sédentaire en ménages ordinaires; taux arrondi.",
+          "en": "Sedentary ordinary-household population; rounded rate."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://anad.inseed.td/index.php/catalog/26"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": [
+      {
+        "title": "Tchad : personnes déplacées de force, novembre 2026",
+        "institution": "CNARR / HCR / Cluster CCCM / OIM-DTM",
+        "url": "https://data.unhcr.org/fr/documents/download/125123#page=1",
+        "referenceDate": "2026-11",
+        "publicationDate": "2026-12",
+        "pageTable": "p.1, tableau",
+        "indicator": {
+          "fr": "Demandeurs d’asile",
+          "en": "Asylum seekers"
+        },
+        "value": 9538,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population enregistrée dans le dispositif de protection.",
+          "en": "Registered protection population."
+        },
+        "method": {
+          "fr": "Registres et suivi opérationnel conjoint gouvernement/organisations internationales.",
+          "en": "Joint government/international organisation registration and operational monitoring."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Catégorie de protection et non stock de naissance/citoyenneté.",
+          "en": "Protection category, not birthplace/citizenship stock."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://data.unhcr.org/fr/country/tcd"
+      },
+      {
+        "title": "Tchad : personnes déplacées de force, novembre 2026",
+        "institution": "CNARR / HCR / Cluster CCCM / OIM-DTM",
+        "url": "https://data.unhcr.org/fr/documents/download/125123#page=1",
+        "referenceDate": "2026-11",
+        "publicationDate": "2026-12",
+        "pageTable": "p.1, tableau",
+        "indicator": {
+          "fr": "Réfugiés soudanais",
+          "en": "Sudanese refugees"
+        },
+        "value": 1381012,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population enregistrée dans le dispositif de protection.",
+          "en": "Registered protection population."
+        },
+        "method": {
+          "fr": "Registres et suivi opérationnel conjoint gouvernement/organisations internationales.",
+          "en": "Joint government/international organisation registration and operational monitoring."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Catégorie de protection et non stock de naissance/citoyenneté.",
+          "en": "Protection category, not birthplace/citizenship stock."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://data.unhcr.org/fr/country/tcd"
+      }
+    ]
+  },
+  "notes": {
+    "fr": "Le chiffre 102 675 est limité aux résidents sédentaires en ménages ordinaires. RGPH 2026 en collecte, résultats migratoires non identifiés.",
+    "en": "102,675 covers sedentary ordinary-household residents only. 2026 census migration results not identified."
+  }
+}

@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recensement de 2019; KMDHS 2025/26 champ femmes 15–49 ans; registre DRS.",
-    "en": "2019 census, 2025/26 KMDHS women aged 15–49; DRS registry."
+    "fr": "Recensement de 2019; KMDHS 2025/26 champ femmes 15–49 ans; registre DRS. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "2019 census, 2025/26 KMDHS women aged 15–49; DRS registry. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ke-census-0",
+        "reportKey": "dccd8b9daa7ec780",
         "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
         "institution": "KNBS",
         "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "ke-census-1",
+        "reportKey": "dccd8b9daa7ec780",
         "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
         "institution": "KNBS",
         "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
@@ -106,6 +110,8 @@
         "category": "census"
       },
       {
+        "observationId": "ke-census-2",
+        "reportKey": "dccd8b9daa7ec780",
         "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
         "institution": "KNBS",
         "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
@@ -142,6 +148,646 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "ke-census-3",
+        "reportKey": "dccd8b9daa7ec780",
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 (PDF p.51)",
+        "indicator": {
+          "fr": "Part des immigrants nés à l’étranger",
+          "en": "Foreign-born immigrant share"
+        },
+        "value": 0.88,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de la population recensée.",
+          "en": "Share of enumerated population."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-4",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Hommes",
+          "en": "Immigrants: Men"
+        },
+        "value": 206591,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-5",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Femmes",
+          "en": "Immigrants: Women"
+        },
+        "value": 212544,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-6",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Ouganda",
+          "en": "Immigrants: Uganda"
+        },
+        "value": 92636,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-7",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Somalie",
+          "en": "Immigrants: Somalia"
+        },
+        "value": 63492,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-8",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Tanzanie",
+          "en": "Immigrants: Tanzania"
+        },
+        "value": 51603,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-9",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Soudan du Sud",
+          "en": "Immigrants: South Sudan"
+        },
+        "value": 51041,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-10",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Inde",
+          "en": "Immigrants: India"
+        },
+        "value": 34362,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-11",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : RDC",
+          "en": "Immigrants: DRC"
+        },
+        "value": 20268,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-12",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Éthiopie",
+          "en": "Immigrants: Ethiopia"
+        },
+        "value": 13068,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-13",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Burundi",
+          "en": "Immigrants: Burundi"
+        },
+        "value": 12125,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-14",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : Congo",
+          "en": "Immigrants: Congo"
+        },
+        "value": 11023,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-15",
+        "reportKey": "c8dbb25df53d27fb",
+        "title": "2022 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2022-Economic-Survey.pdf#page=467",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022",
+        "pageTable": "p.433, Countries of Origin for Immigrants to Kenya",
+        "indicator": {
+          "fr": "Immigrants : États-Unis",
+          "en": "Immigrants: United States"
+        },
+        "value": 9065,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des immigrants nés à l’étranger au RGPH 2019, sexe ou pays d’origine.",
+          "en": "2019 census foreign-born immigrants by sex or country of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-16",
+        "reportKey": "dccd8b9daa7ec780",
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 §4.3",
+        "indicator": {
+          "fr": "Femmes parmi les immigrants nés à l’étranger",
+          "en": "Women among foreign-born immigrants"
+        },
+        "value": 50.7,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des immigrants nés à l’étranger.",
+          "en": "Share of foreign-born immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-17",
+        "reportKey": "dccd8b9daa7ec780",
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 §4.2",
+        "indicator": {
+          "fr": "Personnes déclarant être entrées comme réfugiés",
+          "en": "People reporting entry as refugees"
+        },
+        "value": 87805,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Motif d’entrée déclaré au recensement, non statut actuel.",
+          "en": "Reported reason for entry in census, not current legal status."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ke-census-18",
+        "reportKey": "dccd8b9daa7ec780",
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 §4.2",
+        "indicator": {
+          "fr": "Femmes parmi les immigrants récents",
+          "en": "Women among recent immigrants"
+        },
+        "value": 49.1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part féminine des immigrants des 12 derniers mois.",
+          "en": "Female share among immigrants over last 12 months."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -153,6 +799,8 @@
     },
     "sources": [
       {
+        "observationId": "ke-migration_survey_report-0",
+        "reportKey": "44e22a70f33f4710",
         "title": "Kenya KMDHS 2025/26",
         "institution": "KNBS / Ministry of Health",
         "url": "https://kdhsportal.knbs.or.ke/",
@@ -200,6 +848,8 @@
     },
     "sources": [
       {
+        "observationId": "ke-administrative-0",
+        "reportKey": "7d0c5764f4dda36d",
         "title": "Kenya Statistics Package",
         "institution": "Department of Refugee Services",
         "url": "https://refugee.go.ke/sites/default/files/2026-09/Kenya%20Statistics%20Package%20-%2031%20August%202026.pdf#page=1",
@@ -238,6 +888,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "ke-administrative-1",
+        "reportKey": "50adc226c2afd6ac",
         "title": "2026 Economic Survey",
         "institution": "KNBS",
         "url": "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf#page=494",

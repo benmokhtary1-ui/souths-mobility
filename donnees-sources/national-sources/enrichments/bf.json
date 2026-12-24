@@ -1,0 +1,234 @@
+{
+  "iso2": "bf",
+  "additions": {
+    "census": [
+      {
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Immigrants internationaux récents",
+          "en": "Recent international immigrants"
+        },
+        "value": 45517,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Immigrants internationaux récents",
+          "en": "Recent international immigrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Émigrants internationaux déclarés en 2019",
+          "en": "International emigrants reported for 2019"
+        },
+        "value": 79191,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Émigrants internationaux récents",
+          "en": "Recent international emigrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Départs déclarés pour 2019 (tableau V.24) ; ni total sur cinq ans ni stock de diaspora.",
+          "en": "Departures reported for 2019 (Table V.24); neither five-year total nor diaspora stock."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Immigrants internationaux intercensitaires",
+          "en": "Intercensal international immigrants"
+        },
+        "value": 197642,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Immigrants internationaux intercensitaires",
+          "en": "Intercensal international immigrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Volume des tableaux statistiques du 5e RGPH",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-06",
+        "pageTable": "Tableau V.23 p.99 PDF",
+        "indicator": {
+          "fr": "Immigrants dont la dernière résidence était à l’étranger",
+          "en": "Immigrants whose previous residence was abroad"
+        },
+        "value": 889146,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Immigrants dont la dernière résidence était à l’étranger",
+          "en": "Immigrants whose previous residence was abroad"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Tableau de bord démographique 2022",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-02/TBD%202022_VF_2023.pdf#page=40",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2023",
+        "pageTable": "§4.1 tableau 4.1",
+        "indicator": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 2338987,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Tableau de bord démographique 2022",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-02/TBD%202022_VF_2023.pdf#page=40",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2023",
+        "pageTable": "§4.1",
+        "indicator": {
+          "fr": "Part de résidents de nationalité étrangère",
+          "en": "Foreign-national share of resident population"
+        },
+        "value": 0.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère",
+          "en": "Foreign-national share of resident population"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burkina Faso",
+          "en": "Burkina Faso"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Ne pas convertir le solde négatif −33674 en stock ni l’ajouter aux effectifs ; dernière résidence inclut retours.",
+    "en": "Do not convert the negative balance −33,674 to a stock or add to counts; previous residence includes returns."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignBorn"
+  }
+}

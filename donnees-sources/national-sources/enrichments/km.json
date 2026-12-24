@@ -1,0 +1,17 @@
+{
+  "iso2": "km",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Rapport RGPH 2017 (chapitres 2–4) confirmé ; trois îles, Maore traitée séparément. Aucun nouveau résultat plus récent vérifié.",
+    "en": "2017 census report (chapters 2–4) confirmed; three islands, Maore treated separately. No more recent verified result located."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignBorn"
+  }
+}

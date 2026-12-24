@@ -1,0 +1,126 @@
+{
+  "iso2": "ga",
+  "additions": {
+    "census": [
+      {
+        "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
+        "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
+        "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf#page=84",
+        "referenceDate": "2013-10",
+        "publicationDate": "2015-10",
+        "pageTable": "p.46 tableau 39",
+        "indicator": {
+          "fr": "Femmes classées étrangères",
+          "en": "Women classified as foreign"
+        },
+        "value": 124960,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité étrangère ou non déclarée, pas naissance.",
+          "en": "Foreign or undeclared nationality, not birthplace."
+        },
+        "method": {
+          "fr": "Dénombrement RGPL, classement selon nationalité rapportée.",
+          "en": "RGPL enumeration, classification by reported nationality."
+        },
+        "territorialScope": {
+          "fr": "Gabon",
+          "en": "Gabon"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ancien recensement; la catégorie inclut les nationalités non déclarées et des personnes nées au Gabon. Ne pas calculer l'écart avec UN DESA 2024.",
+          "en": "Older census; category includes undeclared nationalities and Gabon-born people. Do not calculate difference against UN DESA 2024."
+        },
+        "portal": "https://instatgabon.ga/fr/recensement-general-de-la-population-et-des-logements/rgpl-2013",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
+        "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
+        "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf#page=84",
+        "referenceDate": "2013-10",
+        "publicationDate": "2015-10",
+        "pageTable": "p.46 tableau 39",
+        "indicator": {
+          "fr": "Hommes classés étrangers",
+          "en": "Men classified as foreign"
+        },
+        "value": 227655,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité étrangère ou non déclarée, pas naissance.",
+          "en": "Foreign or undeclared nationality, not birthplace."
+        },
+        "method": {
+          "fr": "Dénombrement RGPL, classement selon nationalité rapportée.",
+          "en": "RGPL enumeration, classification by reported nationality."
+        },
+        "territorialScope": {
+          "fr": "Gabon",
+          "en": "Gabon"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ancien recensement; la catégorie inclut les nationalités non déclarées et des personnes nées au Gabon. Ne pas calculer l'écart avec UN DESA 2024.",
+          "en": "Older census; category includes undeclared nationalities and Gabon-born people. Do not calculate difference against UN DESA 2024."
+        },
+        "portal": "https://instatgabon.ga/fr/recensement-general-de-la-population-et-des-logements/rgpl-2013",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
+        "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
+        "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf#page=84",
+        "referenceDate": "2013-10",
+        "publicationDate": "2015-10",
+        "pageTable": "p.46 tableau 39",
+        "indicator": {
+          "fr": "Part des résidents classés étrangers",
+          "en": "Share classified as foreign"
+        },
+        "value": 19.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Nationalité étrangère ou non déclarée, pas naissance.",
+          "en": "Foreign or undeclared nationality, not birthplace."
+        },
+        "method": {
+          "fr": "Dénombrement RGPL, classement selon nationalité rapportée.",
+          "en": "RGPL enumeration, classification by reported nationality."
+        },
+        "territorialScope": {
+          "fr": "Gabon",
+          "en": "Gabon"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ancien recensement; la catégorie inclut les nationalités non déclarées et des personnes nées au Gabon. Ne pas calculer l'écart avec UN DESA 2024.",
+          "en": "Older census; category includes undeclared nationalities and Gabon-born people. Do not calculate difference against UN DESA 2024."
+        },
+        "portal": "https://instatgabon.ga/fr/recensement-general-de-la-population-et-des-logements/rgpl-2013",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Catégorie étrangers comprend nationalité non déclarée ; RGPL 2026 préliminaire sans ventilation migratoire.",
+    "en": "Foreigner category includes undeclared nationality; 2026 preliminary census has no detailed migration breakdown."
+  },
+  "primary": {
+    "category": "census",
+    "index": 1,
+    "kind": "foreign-nationality"
+  }
+}

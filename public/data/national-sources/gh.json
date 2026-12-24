@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Sources officielles GSS et GIS. Rapport migratoire et recensement ne sont pas des sources indépendantes.",
-    "en": "Official GSS and GIS sources. Migration report and census are not independent sources."
+    "fr": "Sources officielles GSS et GIS. Rapport migratoire et recensement ne sont pas des sources indépendantes. La part de migrants internes compare région de naissance et de recensement.",
+    "en": "Official GSS and GIS sources. Migration report and census are not independent sources. Internal migrant share compares region of birth and enumeration."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "gh-census-0",
+        "reportKey": "ad60e621b43c9a36",
         "title": "2021 Population and Housing Census General Report, Volume 3 Highlights",
         "institution": "Ghana Statistical Service (GSS)",
         "url": "https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/Volume%203%20Highlights.pdf#page=36",
@@ -66,6 +68,326 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "gh-census-1",
+        "reportKey": "8d356bdd73667bd0",
+        "title": "Ghana in Numbers — GSS PHC 2021",
+        "institution": "Ghana Statistical Service (GSS)",
+        "url": "https://ghin.statsghana.gov.gh/population-and-society",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2021",
+        "pageTable": "GSS PHC 2021 figures 3.12 / 3.17",
+        "indicator": {
+          "fr": "Part des migrants internes durée-de-vie",
+          "en": "Lifetime internal migrant share"
+        },
+        "value": 27,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Pourcentage publié sur le portail GSS ; définition distincte du stock harmonisé.",
+          "en": "Percentage published on GSS portal; distinct from harmonized stock."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Mobilité interne durée de vie entre régions de naissance et de recensement, pas tous les déplacements et non comparable au stock international.",
+          "en": "Lifetime internal migration between birth and census regions, not every move and not comparable with international stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-2",
+        "reportKey": "8d356bdd73667bd0",
+        "title": "Ghana in Numbers — GSS PHC 2021",
+        "institution": "Ghana Statistical Service (GSS)",
+        "url": "https://ghin.statsghana.gov.gh/population-and-society",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2021",
+        "pageTable": "GSS PHC 2021 figures 3.12 / 3.17",
+        "indicator": {
+          "fr": "Part des résidents non-ghanéens",
+          "en": "Share of non-Ghanaian residents"
+        },
+        "value": 1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Le rapport migration GSS §6.1.7 définit les immigrants selon la nationalité non-ghanéenne ; 1 % dans le résumé GSS.",
+          "en": "GSS migration report §6.1.7 defines immigrants by non-Ghanaian citizenship; 1% in GSS summary."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité, non lieu de naissance ; pourcentage arrondi et non flux.",
+          "en": "Citizenship, not birthplace; rounded share and not a flow."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-3",
+        "reportKey": "f1b814fb77418a58",
+        "title": "Thematic Report on Migration, 2021 PHC",
+        "institution": "Ghana Statistical Service",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf#page=121",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2022",
+        "pageTable": "§6.1.7, p.108, PDF p.121",
+        "indicator": {
+          "fr": "Hommes parmi les non-Ghanéens",
+          "en": "Men among non-Ghanaians"
+        },
+        "value": 60.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les 294 341 non-Ghanéens recensés au PHC 2021.",
+          "en": "Share among 294,341 non-Ghanaian nationals enumerated in PHC 2021."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi, ne pas reconstituer un effectif exact.",
+          "en": "Published rounded share; do not reconstruct an exact count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-4",
+        "reportKey": "f1b814fb77418a58",
+        "title": "Thematic Report on Migration, 2021 PHC",
+        "institution": "Ghana Statistical Service",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf#page=121",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2022",
+        "pageTable": "§6.1.7, p.108, PDF p.121",
+        "indicator": {
+          "fr": "Femmes parmi les non-Ghanéens",
+          "en": "Women among non-Ghanaians"
+        },
+        "value": 39.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les 294 341 non-Ghanéens recensés au PHC 2021.",
+          "en": "Share among 294,341 non-Ghanaian nationals enumerated in PHC 2021."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi, ne pas reconstituer un effectif exact.",
+          "en": "Published rounded share; do not reconstruct an exact count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-5",
+        "reportKey": "f1b814fb77418a58",
+        "title": "Thematic Report on Migration, 2021 PHC",
+        "institution": "Ghana Statistical Service",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf#page=121",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2022",
+        "pageTable": "§6.1.7, p.108, PDF p.121",
+        "indicator": {
+          "fr": "Ressortissants nigérians parmi les non-Ghanéens",
+          "en": "Nigerian nationals among non-Ghanaians"
+        },
+        "value": 28.4,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les 294 341 non-Ghanéens recensés au PHC 2021.",
+          "en": "Share among 294,341 non-Ghanaian nationals enumerated in PHC 2021."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi, ne pas reconstituer un effectif exact.",
+          "en": "Published rounded share; do not reconstruct an exact count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-6",
+        "reportKey": "f1b814fb77418a58",
+        "title": "Thematic Report on Migration, 2021 PHC",
+        "institution": "Ghana Statistical Service",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf#page=121",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2022",
+        "pageTable": "§6.1.7, p.108, PDF p.121",
+        "indicator": {
+          "fr": "Ressortissants togolais parmi les non-Ghanéens",
+          "en": "Togolese nationals among non-Ghanaians"
+        },
+        "value": 22.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les 294 341 non-Ghanéens recensés au PHC 2021.",
+          "en": "Share among 294,341 non-Ghanaian nationals enumerated in PHC 2021."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi, ne pas reconstituer un effectif exact.",
+          "en": "Published rounded share; do not reconstruct an exact count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-7",
+        "reportKey": "f1b814fb77418a58",
+        "title": "Thematic Report on Migration, 2021 PHC",
+        "institution": "Ghana Statistical Service",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf#page=121",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2022",
+        "pageTable": "§6.1.7, p.108, PDF p.121",
+        "indicator": {
+          "fr": "Ressortissants burkinabè parmi les non-Ghanéens",
+          "en": "Burkinabe nationals among non-Ghanaians"
+        },
+        "value": 17.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les 294 341 non-Ghanéens recensés au PHC 2021.",
+          "en": "Share among 294,341 non-Ghanaian nationals enumerated in PHC 2021."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi, ne pas reconstituer un effectif exact.",
+          "en": "Published rounded share; do not reconstruct an exact count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "gh-census-8",
+        "reportKey": "f1b814fb77418a58",
+        "title": "Thematic Report on Migration, 2021 PHC",
+        "institution": "Ghana Statistical Service",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf#page=121",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2022",
+        "pageTable": "§6.1.7, p.108, PDF p.121",
+        "indicator": {
+          "fr": "Ressortissants ivoiriens parmi les non-Ghanéens",
+          "en": "Ivorian nationals among non-Ghanaians"
+        },
+        "value": 4.6,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les 294 341 non-Ghanéens recensés au PHC 2021.",
+          "en": "Share among 294,341 non-Ghanaian nationals enumerated in PHC 2021."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi, ne pas reconstituer un effectif exact.",
+          "en": "Published rounded share; do not reconstruct an exact count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -77,6 +399,8 @@
     },
     "sources": [
       {
+        "observationId": "gh-migration_survey_report-0",
+        "reportKey": "f1b814fb77418a58",
         "title": "2021 PHC Thematic Report on Migration",
         "institution": "GSS avec OIM",
         "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf",
@@ -115,6 +439,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "gh-migration_survey_report-1",
+        "reportKey": "58409c2d862702a1",
         "title": "2025 Quarterly Labour Force Survey (Q1-Q3)",
         "institution": "GSS",
         "url": "https://microdata.statsghana.gov.gh/index.php/catalog/132/study-description",
@@ -162,6 +488,8 @@
     },
     "sources": [
       {
+        "observationId": "gh-administrative-0",
+        "reportKey": "69e3f7b9fc7afc29",
         "title": "Ghana Immigration Service records major gains in first year of CGI Samuel Basintale Amadu",
         "institution": "Ghana Immigration Service (GIS)",
         "url": "https://gis.gov.gh/ghana-immigration-service-records-major-gains-in-first-year-of-cgi-samuel-basintale-amadu/",

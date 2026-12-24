@@ -66,7 +66,9 @@ import './hub.css';
 import './system.css';
 import './flow.css';
 import './national-sources.css';
-import {NationalSourceRegistry,NationalProfileSources} from './NationalSources.jsx';
+import {NationalSourceRegistry,NationalProfileSources,NationalProfileSummary,NationalThemeEvidence,NationalComparisonExplorer,NationalThematicSnapshot,useNationalProfile,loadNationalRecord} from './NationalSources.jsx';
+import {nationalIndex,nationalTotals,nationalCountryCSVFields} from './data/nationalIndex.js';
+import {nationalValue,nationalObservations,readBi} from './data/nationalIndicators.js';
 import './harmony.css'; // shared final visual grammar
 import Sources from './Sources.jsx';
 import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
@@ -1757,7 +1759,7 @@ const CensusRhythm = ({ lang }) => {
       const years = [];
       ROUNDS.forEach(r => {
         const c = censusMark(rec[r]);
-        if (c.counted) years.push(c.year);
+        if (c.counted&&!years.includes(c.year)) years.push(c.year);
       });
       years.sort((a, b) => a - b);
       const gaps = [];
@@ -1821,8 +1823,8 @@ const CensusRhythm = ({ lang }) => {
             {L('Calculé depuis la compilation de l’auteur', "Computed from the author’s compilation")}
           </span>
           <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L("Ce que la moyenne de 11,1 ans cache : deux régimes de recensement, pas un",
-               'What the 11.1-year average hides: two census regimes, not one')}
+            {L("Ce que la moyenne de "+fmt(data.mean.toFixed(1))+" ans cache : des périodicités différentes",
+               'What the '+data.mean.toFixed(1)+'-year average hides: different census intervals')}
           </h3>
         </div>
   
@@ -2070,15 +2072,15 @@ function ProjectContact({className,style,compact=false}){
 function ProfileSummary({display, lang, go}) {
   const L = faireL(lang);
   const rows = [
-    [L('Migrants internationaux','International migrants'), display.stock == null ? '—' : formatNumber(display.stock,lang),'m1','UN DESA (2024)'],
+    [L('Migrants internationaux estimés','Estimated international migrants'), display.stock == null ? '—' : formatNumber(display.stock,lang),'m1','UN DESA (2024)'],
     [L('Part dans la population','Share of population'), display.evolution == null ? '—' : pourCent(display.evolution,lang),'m2','UN DESA (2024)'],
     [L('Ouverture des visas','Visa openness'),display.avoi == null ? '—' : formatNumber(display.avoi,lang) + ' / 100','m4','AVOI (2026)'],
   ];
-  return <div className="profile-summary">
+  return <><p className="surtitre national-foreign-label">{L("Indicateurs internationaux harmonisés","Harmonised international indicators")}</p><div className="profile-summary">
     {rows.map(([label,value,key,src]) => <button key={key} type="button" onClick={() => go(key)}>
       <span>{label}</span><bdi dir="ltr">{value}</bdi><small>{src}</small>
     </button>)}
-  </div>;
+  </div></>;
 }
 
 // Elle ne remplace pas `desc` — le registre institutionnel garde son role — elle
@@ -2207,7 +2209,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
     try {
       const sourcePage=new URL(window.location.href);
       const { downloadReport } = await import('./pdf/reports.js');
-      downloadReport(report,lang,sourcePage);
+      await downloadReport(report,lang,sourcePage);
       setState('done');
     } catch (error) {
       console.error('Report generation failed',error);
@@ -2266,8 +2268,10 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl }) 
     return `${formatNumber(n, lang)}${liant}${suffix}`;
   };
 
+  const n=display.iso2?nationalIndex[display.iso2]:null;
   const kpis = [
-    { lbl: L('Stock migrant (2024)', 'Migrant stock (2024)'), val: formatNumber(display.stock, lang) },
+    ...(display.iso2?[{lbl:L('Observation nationale','National observation'),val:n?.primary?nationalValue(n.primary.source,lang):'—'}]:[]),
+    { lbl: L('Stock estimé UN DESA (2024)', 'UN DESA estimated stock (2024)'), val: formatNumber(display.stock, lang) },
     { lbl: L('% pop. nationale', '% national pop.'), val: nn(display.evolution, '%') },
     { lbl: L('Part des femmes', 'Female share'), val: nn(display.female, '%') },
 
@@ -2301,6 +2305,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl }) 
         </div>
       </div>
 
+      {n?.primary&&<div style={{fontSize:'7.2pt',lineHeight:'1.3',marginBottom:'2mm'}}><b>{L('Source nationale','National source')} :</b> {readBi(n.primary.source.indicator,lang)} · {n.primary.source.referenceDate} · {n.primary.source.institution} · <a href={n.primary.source.url}>{L('Rapport','Report')}</a>. {['birth','citizenship'].filter(k=>n[k]&&n[k].source.observationId!==n.primary.source.observationId).map(k=><span key={k}> {readBi(n[k].source.indicator,lang)} : {nationalValue(n[k].source,lang)} ({n[k].source.referenceDate}).</span>)} {L('Définitions non interchangeables.','Non-interchangeable definitions.')}</div>}
       {/* Bandeau d’indicateurs */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '1.8mm', marginBottom: '3.5mm' }}>
         {kpis.map((k, i) => (
@@ -3556,7 +3561,9 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   // affiche pour celui qu'on pointe, la comparaison pour chacun des deux.
   const lignesDe = (id) => {
     const c=countryById[id];if(!c)return [];
-    const rows=[{l:tr(indicator.label,lang),v:fmt(valueOf(id)),brut:valueOf(id),unit:indicator.unit}];
+    const nationalBasis=['national-birth','national-citizenship'].includes(indicator.key)?indicator.key.slice(9):null;
+    const nationalDate=nationalBasis?nationalIndex[c.iso2]?.[nationalBasis]?.source.referenceDate:null;
+    const rows=[{l:tr(indicator.label,lang)+(nationalDate?' · '+nationalDate:''),v:fmt(valueOf(id)),brut:valueOf(id),unit:indicator.unit}];
     const other=pairInfo?.compInfo;
     if(other){const v=pairedValue(c,other.key);rows.push({l:tr(other.label,lang),v:v==null?'—':formatNumber(v,lang)+(other.unit?' '+other.unit:''),brut:v,unit:other.unit});}
     return rows;
@@ -3749,7 +3756,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             </div>;
           })}</dl>
           <p className="text-sm">{L('Les unités et millésimes restent ceux de la couche sélectionnée.','Units and reference years are those of the selected layer.')}</p>
-        </aside>:selectedPanel?React.cloneElement(selectedPanel,{onCompare:()=>ajouterAuDuo(selectedId),compareFirst:duo[0],onCancelCompare:()=>setDuo([])}):overview}
+        </aside>:selectedPanel?React.cloneElement(selectedPanel,{onCompare:indicator.key.startsWith('national-')?undefined:()=>ajouterAuDuo(selectedId),compareFirst:duo[0],onCancelCompare:()=>setDuo([])}):overview}
       </div>
     </div>
   );
@@ -4191,6 +4198,14 @@ function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
   const top=!categorical?[...valid].sort((a,b)=>indicateur.get(b)-indicateur.get(a)):[],first=top[0];
   const n=contrast?.n||valid.length;
   const unit=(v,m)=>formatNumber(v,lang)+(m.unit?' '+m.unit:'');
+  if(couche.cle.startsWith('national-')){
+   const n=scope.filter(c=>{const x=nationalIndex[c.iso2];return couche.cle==='national-coverage'?x?.primary: x?.[couche.cle.slice(9)]}).length;
+   return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
+    <span className="surtitre">{L('Sources nationales','National sources')}</span><h2>{tr(couche.question,lang)}</h2><p className="atlas-insight-coverage"><b>{n} / {scope.length}</b> {L('pays avec une observation pertinente','countries with a relevant observation')}</p>
+    <p>{tr(indicateur.plain,lang)}</p><p>{L('Ouvrez un pays pour voir son chiffre, le rapport, la date et le rapprochement avec UN DESA.','Open a country to see its figure, report, date and comparison with UN DESA.')}</p>
+    <a className="atlas-insight-link" href={L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')}>{L('Registre national complet','Full national register')} <ArrowRight size={14}/></a>
+   </aside>
+  }
   return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
     <span className="surtitre">{region?tr(regionLabels[region],lang):L('Toute l’Afrique','All Africa')}</span>
     <h2>{tr(couche.question,lang)}</h2>
@@ -4213,6 +4228,10 @@ function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
   </aside>;
 }
 
+function NationalAtlasCountry({iso2,lang,basis}){
+ const L=faireL(lang),entry=nationalIndex[iso2],p=(basis?entry?.[basis]:entry?.primary);
+ return <div className="national-atlas-country"><span className="surtitre">{L("Source nationale","National source")}</span>{p?<><strong>{nationalValue(p.source,lang)}</strong><span>{readBi(p.source.indicator,lang)}</span><small>{p.source.referenceDate} · {p.source.institution}</small><a href={p.source.url}>{L("Rapport national","National report")}</a></>:<span>{L("Effectif pour cette définition non localisé ; autres données dans la fiche.","Count for this definition not located; other data in profile.")}</span>}<small>{L("Référence UN DESA 2024 : ","UN DESA 2024 reference: ")}{formatNumber(entry?.unDesa2024,lang)}</small></div>;
+}
 const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse, pairInfo, onLayer, scope, onCompare, compareFirst, onCancelCompare }) => {
   const L = faireL(lang);
   const ref = useRef(null);
@@ -4254,7 +4273,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
   // Le releve ne repete pas la valeur mise en avant : lire deux fois le meme
   // chiffre a dix centimetres d’ecart fait douter qu’il s’agisse du meme.
   const releve = [
-    { cle: 'stock', l: L('Migrants présents', 'Resident migrants'), v: formatNumber(pays.stock, lang) },
+    { cle: 'stock', l: L('Migrants présents estimés · UN DESA', 'Estimated resident migrants · UN DESA'), v: formatNumber(pays.stock, lang) },
     { cle: 'evolution', l: L('Part de la population', 'Share of population'), v: `${formatNumber(pays.evolution, lang)} %` },
     { cle: 'avoi', l: L('Ouverture des visas', 'Visa openness'), v: pays.avoi == null ? '—' : `${formatNumber(pays.avoi, lang)}/100` },
     {cle:'female',l:L('Part des femmes parmi les migrants','Women among migrants'),v:pourCent(pays.female,lang)},
@@ -4288,8 +4307,9 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         <button type="button" aria-label={L('Pays suivant','Next country')+' · '+tr(sibling(1).name,lang)}
           onClick={()=>onBrowse(String(sibling(1).id))}><ChevronRight size={18} aria-hidden="true"/></button>
       </div>}
+      <NationalAtlasCountry iso2={pays.iso2} lang={lang} basis={['national-birth','national-citizenship'].includes(indicateur?.key)?indicateur.key.slice(9):null}/>
       {/* La réponse à la question posée par la couche, mise en avant. */}
-      {indicateur && (
+      {indicateur&&!indicateur.key.startsWith('national-') && (
         <div className="panneau-vedette">
           <span className="surtitre" style={{ color: 'var(--label)' }}>
             {tr(indicateur.label, lang)}
@@ -4471,6 +4491,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
 // disponible à :root pour que ce qui vit hors de <main> puisse s’y appuyer.
 
 const layerSource = key => {
+  if(key.startsWith('national-'))return '/fr/donnees/sources#national-sources';
   if (opinionLayers.some(o=>o.cle===key)) return voicesURL+'#page=15';
   if (['accueil','effectif','femmes'].includes(key)) return SOURCE_MONDE.url;
   if (['deplace','climat'].includes(key)) return 'https://www.internal-displacement.org/database/displacement-data/';
@@ -4479,12 +4500,34 @@ const layerSource = key => {
 
 const atlasReference = (key,lang)=>{
   const L=faireL(lang);
+  if(key.startsWith('national-'))return L('AMH · Registre des sources nationales','AMH · National sources register');
   if (['accueil','effectif','femmes'].includes(key)) return 'UN DESA · International Migrant Stock · 2024';
   if (['deplace','climat'].includes(key)) return L('IDMC · GRID 2026 · fin 2025','IDMC · GRID 2026 · end of 2025');
   return ({refugies:L('HCR · Refugee Data Finder · 2024','UNHCR · Refugee Data Finder · 2024'),ouvre:L('BAD et CUA · Africa Visa Openness Index · 2026','AfDB and AUC · Africa Visa Openness Index · 2026'),ratifie:L('Union africaine · Statut des six traités','African Union · Status of the six treaties'),argent:L('Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · 2024 (mise à jour 16/12/2026)','World Bank · BX.TRF.PWKR.DT.GD.ZS · 2024 (updated 16 Dec 2026)')})[key];
 };
 const AtlasNavigation = React.createContext(null);
+const NATIONAL_ATLAS_LAYERS=[
+ {cle:'national-coverage',question:{fr:'Sources nationales : couverture par définition',en:'National sources: coverage by definition'},ind:()=>({
+  key:'national-coverage',label:{fr:'Observations nationales',en:'National observations'},unit:'',get:c=>{const n=nationalIndex[c.iso2];return n?.birth&&n?.citizenship?'both':n?.birth?'birth':n?.citizenship?'citizenship':n?.primary?'other':'missing';},
+  categories:[
+    {key:'both',color:'#147c74',label:{fr:'Naissance et nationalité',en:'Birthplace and citizenship'}},
+    {key:'birth',color:'#68bca8',label:{fr:'Naissance / durée de vie',en:'Birthplace / lifetime'}},
+    {key:'citizenship',color:'#c7a16c',label:{fr:'Nationalité étrangère',en:'Foreign citizenship'}},
+    {key:'other',color:'#9e9c81',label:{fr:'Part ou autre champ national',en:'Share or other national scope'}},
+    {key:'missing',color:'#b2b6b6',label:{fr:'Stock non localisé',en:'Stock not located'}}],
+  hint:{fr:'Registre national AMH, 54 pays ; dernière source documentée par définition.',en:'AMH national register, 54 countries; latest documented source by definition.'},
+  plain:{fr:'Les couleurs indiquent les types de mesure documentés, pas la qualité statistique ni un dénombrement harmonisé. Chaque fiche donne la date et le champ.',en:'Colours indicate documented measurement types, not statistical quality or a harmonised count. Profiles give dates and scope.'}
+ })},
+ ...['birth','citizenship'].map(basis=>({
+  cle:'national-'+basis,question:basis==='birth'?{fr:'Recensements : naissance à l’étranger / durée de vie',en:'Censuses: foreign-born / lifetime migration'}:{fr:'Recensements : nationalité étrangère',en:'Censuses: foreign citizenship'},
+  ind:()=>({key:'national-'+basis,label:basis==='birth'?{fr:'Effectif national : naissance / durée de vie',en:'National count: birthplace / lifetime'}:{fr:'Effectif national : nationalité étrangère',en:'National count: foreign citizenship'},unit:'',
+    get:c=>nationalIndex[c.iso2]?.[basis]?.source.value??NaN,
+    hint:{fr:'Dernières observations nationales identifiées ; millésimes, population et champs différents.',en:'Latest located national observations; years, population and scope differ.'},
+    plain:{fr:'Cartographie documentaire de chiffres nationaux, pas un classement à date commune. Les millésimes et les univers varient ; aucune somme continentale ni comparaison de tendance n’est calculée.',en:'Documentary map of national counts, not a same-date ranking. Dates and universes vary; no continental total or trend comparison is computed.'}})
+ }))
+];
 const atlasLayers = [
+  ...NATIONAL_ATLAS_LAYERS,
   ...COUCHES_ATLAS,
   ...Object.keys(recNames).map(id=>({
     cle:'cer-'+id, rec:id, mene:'governance', sousOnglet:'recs',
@@ -4502,7 +4545,8 @@ const atlasLayers = [
   {cle:'corridors',question:{fr:'Corridors et déplacements',en:'Corridors and displacement'}}
 ];
 const atlasGroups=[
-  [{fr:'Population et économie',en:'Population and economy'},['accueil','effectif','femmes','femmes-effectif','argent','argent-usd']],
+  [{fr:'Données nationales (sources nationales)',en:'National data (national sources)'},['national-coverage','national-birth','national-citizenship']],
+  [{fr:'Population et économie · séries internationales',en:'Population and economy · international series'},['accueil','effectif','femmes','femmes-effectif','argent','argent-usd']],
   [{fr:'Protection et déplacements',en:'Protection and displacement'},['refugies','refugies-taux','deplace','deplace-taux','climat','climat-taux','corridors']],
   [{fr:'Gouvernance et mesure',en:'Governance and measurement'},['ouvre','ratifie','compte']],
   [{fr:'Enquêtes',en:'Surveys'},opinionLayers.map(o=>o.cle)],
@@ -4602,7 +4646,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const {data:corridorContent,failed:corridorFailed}=useCorpusRecord('corridors',routes);
   const corridorRows=useMemo(()=>routes&&corridorContent?corridorContent.rankedCorridors(2024,30):[],[routes,corridorContent]);
   const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
-  const atlasReport=routes?{id:'corridors',items:corridorRows}:{id:'atlas',layer:couche.cle,items:scope,community};
+  const nationalLayer=couche.cle.startsWith('national-');
+  const atlasReport=routes?{id:'corridors',items:corridorRows}:nationalLayer?{id:'national-map',layer:couche.cle,items:scope}:{id:'atlas',layer:couche.cle,items:scope,community};
 
   const plain = couche.plain || indicateur.plain;
   const hint = couche.hint || indicateur.hint;
@@ -4714,7 +4759,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             — cela se met en note, pas en texte courant. */}
           <div className="map-reading">
             {community ? <Sources lang={lang} items={community.sources}/> :
-              PAIRED_LAYERS[couche.cle] ? <Sources lang={lang} items={PAIRED_LAYERS[couche.cle].source}/> : hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:layerSource(couche.cle)}]}/>}
+              PAIRED_LAYERS[couche.cle] ? <Sources lang={lang} items={PAIRED_LAYERS[couche.cle].source}/> : hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:nationalLayer?L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'):layerSource(couche.cle)}]}/>}
 
           </div>
         {/* Une couche sans destination repond ici meme : le bouton ne s’affiche
@@ -4741,7 +4786,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       {(!routes||corridorContent)&&<BarreSection lang={lang} report={atlasReport}>
         {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))}/> :
         community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
-        <CsvButton onClick={exportCountriesCSV} label={L('Données nationales (CSV)','Country data (CSV)')}/>}
+        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>{const n=nationalIndex[c.iso2];const x=couche.cle==='national-coverage'?n?.primary:n?.[couche.cle.slice(9)];return {iso2:c.iso2,country:tr(c.name,lang),metric:readBi(x?.source?.indicator,lang),value:x?.source?.value??null,unit:readBi(x?.source?.unit,lang),reference_date:x?.source?.referenceDate??'',scope:readBi(x?.source?.territorialScope,lang),limitation:readBi(x?.source?.limitation,lang),source:x?.source?.url??'',un_desa_2024:n?.unDesa2024??null,un_desa_definition:n?.unDesaType??''}})))}/><a href="/data/national-sources/observations.csv" download className="barre-section-csv">{L('Toutes les observations nationales (CSV)','All national observations (CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
       </BarreSection>}
       {!routes && <>
       {/* Le palmares de la couche courante.
@@ -4751,7 +4796,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           trois derniers, cliquables : la reponse devient un chemin vers le pays
           plutot qu’une image a contempler. Il se recompose a chaque changement
           de couche, ce qui donne au bouton une consequence visible. */}
-      <ClassementCouche
+      {!nationalLayer&&<ClassementCouche
         lang={lang}
         indicateur={indicateur}
         metricLabel={tr(couche.question,lang)}
@@ -4759,7 +4804,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         region={cadre}
         onChoisir={browseCountry}
         selection={paysOuvert}
-      />
+      />}
 
       <Reperes
         lang={lang}
@@ -6344,6 +6389,10 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
   const entete = (
     <>
       {bascule}
+      {volet==='travail'&&<NationalThematicSnapshot lang={lang} theme="labour"/>}
+      {volet==='contraintes'&&<NationalThematicSnapshot lang={lang} theme="protection"/>}
+      {volet==='climat'&&<NationalThematicSnapshot lang={lang} theme="climate"/>}
+      {volet==='corridors'&&<NationalThematicSnapshot lang={lang} theme="corridors"/>}
       <MobilityStory lang={lang} view={volet}/>
       {volet === 'climat' ? (
         <Reperes
@@ -7300,6 +7349,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       <nav aria-label={tr({fr:"Gouvernance",en:"Governance"},lang)} className="bascule-groupe section-switch flow-subnav governance-subnav">
         {governanceViews.map(([id,fr,en])=><button key={id} type="button" className="couche-btn" data-actif={id===activeSdgzTab} aria-pressed={id===activeSdgzTab} onClick={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</button>)}
       </nav>
+      {activeSdgzTab==='matrix'&&<NationalThematicSnapshot lang={lang} theme="governance"/>}
       {['au','recs','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
       {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
 
@@ -8407,9 +8457,9 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
         {rec.updated2026 && (
           <span className="text-[10px] font-medium" style={{ color: 'var(--label)' }}>
             <span className="font-bold" style={{ color: 'var(--accent-2)' }}>
-              {L("Vérifié en août 2026 — ", "Verified August 2026 — ")}
+              {rec.verifiedAt?L('Vérifié en décembre 2026 — ','Verified December 2026 — '):L("Vérifié en août 2026 — ", "Verified August 2026 — ")}
             </span>
-            {typeof rec.updated2026 === 'string' ? rec.updated2026 : tr(rec.updated2026, lang)}
+            {typeof rec.updated2026 === 'string' ? rec.updated2026 : tr(rec.updated2026, lang)} {rec.source2026&&<a href={rec.source2026} className="underline">{L('Source nationale','National source')}</a>}
           </span>
         )}
       </div>
@@ -8547,9 +8597,13 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       />
 
       <DataSwitch mode={mode} lang={lang} go={go}/>
+      {mode!=='data'&&<NationalSourceRegistry lang={lang}/>}
+      {mode!=='data'&&<NationalComparisonExplorer lang={lang}/>}
       {mode!=='data'&&<DataStory lang={lang} mode={mode}/>}
       {mode==='data' ? <>
 
+      <NationalComparisonExplorer lang={lang}/>
+      <p className="surtitre national-foreign-label">{L('Comparaisons harmonisées internationales','Harmonised international comparisons')}</p>
       <Coverage lang={lang} exportRows={exportRows}/>
       <SurveyPanel lang={lang} exportRows={exportRows}/>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
@@ -8611,7 +8665,6 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         <Sources lang={lang} items={[{label:"UNSD · Measuring international migration · annexe 3",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"},{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
             </Reperes>
 
-      <NationalSourceRegistry lang={lang}/>
       <Prose lang={lang}>{L('Le registre récent et la compilation historique suivante répondent à des questions différentes. Les questionnaires du cycle 2010 permettent d’examiner comment les migrations étaient mesurées à cette période, sans évaluer la qualité des recensements actuels.','The recent register and the historical compilation below address different questions. The 2010-round questionnaires show how migration was measured at that time; they do not assess current census quality.')}</Prose>
 
       <BandeChiffres lang={lang}
@@ -8746,8 +8799,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
                 "\"It is recommended that a national census be taken at least every 10 years.\" The standard adds that countries should make all efforts to census in years ending in \"0\", or as close as possible, so that results remain comparable across countries."
               )}</Prose>
             <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{L(
-                "C’est l’étalon pertinent pour situer la performance africaine : l’intervalle moyen observé sur le continent est de 11,1 ans, soit un écart d’un an à la recommandation décennale — un ordre de grandeur sans rapport avec le retard structurel que l’on prête d’ordinaire aux appareils statistiques africains.",
-                "This is the relevant yardstick for situating African performance: the average interval observed across the continent is 11.1 years, an overshoot of one year on the decennial recommendation — an order of magnitude unrelated to the structural backwardness usually ascribed to African statistical systems."
+                "La recommandation décennale est un repère ; le graphique actualisé des intervalles par pays montre cependant des périodicités et des situations nationales différentes. La date d’une opération ne prouve pas que ses tableaux migratoires sont publiés.",
+                "The decennial recommendation is a reference point; the updated chart of intervals by country shows varying national circumstances and frequency. A census date does not establish that migration tabulations have been published."
               )}</Prose>
           </div>
 
@@ -8834,8 +8887,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
             {L("Le cycle 2030 vient de s’ouvrir (fenêtre 2025-2034) : sa barre ne compte encore que les opérations abouties en moins de deux ans, et elle continuera de monter jusqu’en 2034.",
                "The 2030 round has just opened (2025-2034 window): its bar so far counts only the operations completed in under two years, and it will keep rising until 2034.")}
           </p>
-          <Prose className="text-[10px] text-slate-500 mt-1.5 leading-relaxed text-start" lang={lang}>{L("Le dénominateur varie : il correspond au nombre d’États africains indépendants au moment de chaque cycle. Compilation arrêtée en septembre 2024, puis actualisée en 2026 pour les recensements aboutis depuis : Angola, Maroc, Tunisie, Ouganda. Un audit des statuts encore ouverts, en août 2026, y a ajouté la Gambie (mai 2024) et São Tomé-et-Principe (novembre 2024). Le cycle 2020 passe ainsi de 29 à 35 États.",
-               "The denominator varies: it reflects the number of independent African states at the time of each round. Compilation closed in September 2024, then updated in 2026 for censuses completed since: Angola, Morocco, Tunisia, Uganda. An audit of the statuses still open, in August 2026, added The Gambia (May 2024) and São Tomé and Príncipe (November 2024). The 2020 round thus moves from 29 to 35 states.")}</Prose>
+          <Prose className="text-[10px] text-slate-500 mt-1.5 leading-relaxed text-start" lang={lang}>{L("Le dénominateur varie selon le nombre d’États indépendants au moment de chaque cycle. En décembre 2026, les sources nationales ont permis de réconcilier les dates effectives et les opérations seulement programmées. Le corpus historique des questionnaires de 2010 reste distinct ; les recensements de 2015 sont traités selon leur date dans la fenêtre 2020. Le registre précise si les résultats migratoires sont effectivement publiés.",
+               "The denominator varies by number of independent states at each round. In December 2026 national sources reconciled actual dates with merely scheduled operations. The historical 2010 questionnaire corpus remains distinct; 2015 censuses also fall in the 2020 chronological window. The register establishes whether migration results have actually been published.")}</Prose>
         </div>
 
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
@@ -9685,7 +9738,7 @@ const viewPath = ({ lang, tab, detail, couche, region, rec }) => {
   // toutes les adresses les allongerait sans rien dire.
   const q = new URLSearchParams();
   if (tab==='governance' && voletDuSegment(tab,detail)==='recs' && Object.hasOwn(recNames,rec)) q.set('cer',rec);
-  if (couche && couche !== 'accueil') q.set('couche', couche);
+  if (tab==='atlas' && couche && couche !== 'national-coverage') q.set('couche', couche);
   if (region && region !== 'all') q.set('region', region);
   return chemin + (q.toString() ? '?'+q : '');
 };
@@ -9830,7 +9883,7 @@ export default function App() {
   // sans rendu supplementaire. La ou elle manque, la bascule reste immediate.
   // La couche affichée par l'Atlas. Elle vit ici, et non dans l'Atlas, pour
   // qu'une question posée sur l'accueil puisse l'avoir déjà réglée.
-  const [coucheAtlas, setCoucheAtlas] = useState(depart.tab==='atlas' && depart.couche || 'accueil');
+  const [coucheAtlas, setCoucheAtlas] = useState(depart.tab==='atlas' && depart.couche || 'national-coverage');
 
   const allerVers = useCallback((tab) => {
     const appliquer = () => { setShowModal(false); setActiveTab(tab); };
@@ -9912,7 +9965,7 @@ export default function App() {
       setActiveTab(e.tab);
       if(e.tab==='evidence')setClaimId(corpusManifest.claimIds.includes(e.detail)?e.detail:corpusManifest.claimIds[0]);
       if (e.tab === 'atlas') {
-        setCoucheAtlas(e.couche || 'accueil');
+        setCoucheAtlas(e.couche || 'national-coverage');
         const c = paysParSlug(e.detail);
         setSearchTerm('');
         setActiveSubRegion(e.couche==='corridors' || (c && countryRegionMap[c.id]!==e.region) ? 'all' : e.region || 'all');
@@ -10015,6 +10068,7 @@ export default function App() {
 
     return overview;
   },[showModal,activeSubTab,overview,lang]);
+  const {data:nationalRecord,error:nationalRecordError}=useNationalProfile(showModal&&!display.isRegion?display.iso2:null);
 
   // Titre et description suivent l’adresse : c’est ce qui apparait dans un
   // resultat de recherche, un signet ou un partage. Le titre ne nommait le pays
@@ -10073,7 +10127,7 @@ export default function App() {
     downloadCSV("african_mobility_indicators_registry.csv",toCSV(rows));
   };
 
-  const exportCountryProfileCSV = () => {
+  const exportCountryProfileCSV = async () => {
     const records = [
       ['International migrant stock',display.stock,2024,'UN DESA','persons',exportSources.stock],
       ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA','percent of resident population',exportSources.stock]] : []),
@@ -10096,7 +10150,10 @@ export default function App() {
         ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url,'recorded status',treatyLists[k].url,treatyLists[k].asOf]),
       ] : []),
     ];
-    const csvContent = toCSV(records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of]) => ({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||''})));
+    const doc=display.iso2?nationalRecord||await loadNationalRecord(display.iso2).catch(()=>null):null;
+    const nationalRows=nationalObservations(doc,{numericOnly:false}).map(({category,source})=>({Profile:display.name,Metric:readBi(source.indicator,lang),Value:source.value,Year:source.referenceDate,Source:source.institution,ISO2:display.iso2||'',Unit:readBi(source.unit,lang),Source_URL:source.url,Source_as_of:source.publicationDate||'',Series:'national',Category:category,Observation_ID:source.observationId,Report_ID:source.reportKey,Value_relation:source.valueRelation,Definition:readBi(source.definition,lang),Territorial_scope:readBi(source.territorialScope,lang),Limitation:readBi(source.limitation,lang)}));
+    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:'eq',Definition:'',Territorial_scope:'',Limitation:''}));
+    const csvContent = toCSV([...nationalRows,...intlRows]);
     downloadCSV(`Profile_${display.name}.csv`, csvContent);
   };
 
@@ -10104,6 +10161,7 @@ export default function App() {
   const exportCountriesCSV = () => {
     const rows = currentCountries.map(c => ({
       id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region:countryRegionMap[c.id],
+      ...nationalCountryCSVFields(c.iso2),
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
       female_count_2024:c.female_count,population_2024:c.population_2024,population_2025:c.population_2025,
@@ -10331,7 +10389,7 @@ export default function App() {
                   const {tab,id,view,page}=r.aller;
                   if(page){
                     setLookup(null);setShowModal(false);setActiveTab(tab);
-                    if(tab==='atlas'){setActiveSubRegion('all');setSearchTerm('');setActiveSubTab('perspective');setCoucheAtlas('accueil');}
+                    if(tab==='atlas'){setActiveSubRegion('all');setSearchTerm('');setActiveSubTab('perspective');setCoucheAtlas('national-coverage');}
                     if(tab==='mobilites')setVoletMobilites(view);
                     if(tab==='governance'){setActiveSdgzTab(view);setExpandedRec(null);}
                     if(tab==='about')setActiveResourceTab(view);
@@ -10531,13 +10589,16 @@ export default function App() {
 
               {/* 01 — CE QUI BOUGE ------------------------------------------ */}
               <section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
+                {!display.isRegion && <NationalProfileSummary record={nationalRecord} iso2={display.iso2} error={nationalRecordError} lang={lang}/>}
+                {!display.isRegion && <NationalThemeEvidence record={nationalRecord} lang={lang} theme="mobility"/>}
+                {!display.isRegion && <NationalThemeEvidence record={nationalRecord} lang={lang} theme="protection"/>}
                 {!display.isRegion && <ProfileSummary display={display} lang={lang} go={allerAuMouvement} />}
                 <ProfileHeading index={0} lang={lang} />
 
                 <div className="fiche-paire">
                   <div className="fiche-bloc">
                     <span className="surtitre">
-                    {tr({fr:'Stock de migrants internationaux',en:'International migrant stock'},lang)}
+                    {tr({fr:'Série historique estimée · UN DESA',en:'Estimated historical series · UN DESA'},lang)}
                     </span>
                   <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
                     <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
@@ -10574,7 +10635,8 @@ export default function App() {
               {/* 02 — QUI SE DÉPLACE ---------------------------------------- */}
               <section id="fiche-m2" data-mvt="m2" className="fiche-mvt">
                 <ProfileHeading index={1} lang={lang} />
-
+                {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="demography"/>}
+                <p className="surtitre national-foreign-label">{tr({fr:"Estimation UN DESA · 2024",en:"UN DESA estimate · 2024"},lang)}</p>
                 <div className="fiche-paire">
                   {!display.isRegion && <div className="fiche-bloc">
                     <span className="surtitre">{tr({fr:'Migrants internationaux',en:'International migrants'},lang)}</span>
@@ -10610,6 +10672,7 @@ export default function App() {
               {/* 03 — CE QUE ÇA PÈSE --------------------------------------- */}
               <section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
                 <ProfileHeading index={2} lang={lang} />
+                {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="economy"/>}
 
                 <div className="profile-remittance-pair">
                   <div>
@@ -10643,6 +10706,7 @@ export default function App() {
               {/* 04 — CE QUE L’ÉTAT A SIGNÉ -------------------------------- */}
               <section id="fiche-m4" data-mvt="m4" className="fiche-mvt">
                 <ProfileHeading index={3} lang={lang} />
+                {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="administration"/>}
 
                 {display.au_treaties && (() => {
                   const INSTRUMENTS = [
@@ -10796,7 +10860,7 @@ export default function App() {
                   }, lang)}</Prose>
                 )}
 
-                {display.iso2&&<NationalProfileSources iso2={display.iso2} lang={lang}/>}
+                {display.iso2&&<NationalProfileSources iso2={display.iso2} lang={lang} initialData={nationalRecord}/>}
 
                 <p className="fiche-reserve">
                   <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -1,0 +1,342 @@
+{
+  "iso2": "gq",
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  },
+  "additions": {
+    "census": [
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part parmi les résidents de nationalité étrangère : Hommes",
+          "en": "Share among foreign-national residents: Men"
+        },
+        "value": 71.3,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Distribution par sexe des résidents étrangers recensés en 2015.",
+          "en": "Sex distribution of foreign-national residents in 2015 census."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part parmi les résidents de nationalité étrangère : Femmes",
+          "en": "Share among foreign-national residents: Women"
+        },
+        "value": 28.7,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Distribution par sexe des résidents étrangers recensés en 2015.",
+          "en": "Sex distribution of foreign-national residents in 2015 census."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Annobón",
+          "en": "Foreign-national resident share in Annobón"
+        },
+        "value": 1.7,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Bioko Norte",
+          "en": "Foreign-national resident share in Bioko Norte"
+        },
+        "value": 12.7,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Bioko Sur",
+          "en": "Foreign-national resident share in Bioko Sur"
+        },
+        "value": 6.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Centro Sur",
+          "en": "Foreign-national resident share in Centro Sur"
+        },
+        "value": 10.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Kie-Ntem",
+          "en": "Foreign-national resident share in Kie-Ntem"
+        },
+        "value": 10.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Litoral",
+          "en": "Foreign-national resident share in Litoral"
+        },
+        "value": 12.3,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Guinea Ecuatorial en Cifras 2021",
+        "institution": "INEGE",
+        "url": "https://inege.org/wp-content/uploads/2023/10/Guinea-Ecuatorial-en-Cifras-2021.pdf#page=15",
+        "referenceDate": "2015",
+        "publicationDate": "2021",
+        "pageTable": "p.9, tabla 5",
+        "indicator": {
+          "fr": "Part de résidents étrangers à Wele-Nzás",
+          "en": "Foreign-national resident share in Wele-Nzás"
+        },
+        "value": 16.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de résidents de nationalité étrangère dans la population de la province.",
+          "en": "Foreign nationals as share of provincial population."
+        },
+        "method": {
+          "fr": "Résultats IV recensement général de 2015 repris dans publication 2025.",
+          "en": "Results of 2015 fourth population census republished in 2025."
+        },
+        "territorialScope": {
+          "fr": "Guinée équatoriale",
+          "en": "Equatorial Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://inege.org/?p=5774",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "National indicators presented in their original statistical universe."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "iso2": "cm",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [
+      {
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrants de longue durée, hommes",
+          "en": "Male long-term emigrants"
+        },
+        "value": 91451,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrantes de longue durée, femmes",
+          "en": "Female long-term emigrants"
+        },
+        "value": 193412,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrants de longue durée vers Afrique",
+          "en": "Long-term emigrants to Africa"
+        },
+        "value": 91248,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrants de longue durée vers Europe",
+          "en": "Long-term emigrants to Europe"
+        },
+        "value": 141767,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Aucun résultat détaillé RGPH4 récent identifié; les ventilations 2000–2005 sont historiques.",
+    "en": "No recent detailed RGPH4 results located; 2000–2005 breakdowns historical only."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignBorn"
+  }
+}

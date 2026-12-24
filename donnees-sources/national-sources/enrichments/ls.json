@@ -1,0 +1,127 @@
+{
+  "iso2": "ls",
+  "primary": {
+    "category": "census",
+    "index": 1,
+    "kind": "citizenship"
+  },
+  "additions": {
+    "census": [
+      {
+        "title": "Migration Country Profile 2023 (2016 PHC)",
+        "institution": "Government of Lesotho / IOM",
+        "url": "https://publications.iom.int/system/files/pdf/pub2023-014-el-mp-lesotho-2023.pdf",
+        "referenceDate": "2016",
+        "publicationDate": "2023",
+        "pageTable": "pp.5–6",
+        "indicator": {
+          "fr": "Part des non-citoyens ressortissants africains",
+          "en": "African nationals among non-citizens"
+        },
+        "value": 81.4,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des résidents non citoyens.",
+          "en": "Share among non-citizen residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Lesotho",
+          "en": "Lesotho"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "portal": null,
+        "valueRelation": "approximate"
+      },
+      {
+        "title": "2016 Summary Key Findings",
+        "institution": "BOS",
+        "url": "https://www.bos.gov.ls/2016_Summary_Key_Findings.pdf#page=13",
+        "referenceDate": "2016",
+        "publicationDate": "2016",
+        "pageTable": "p.13",
+        "indicator": {
+          "fr": "Part des émigrants originaires de Leribe",
+          "en": "Emigrants from Leribe district share"
+        },
+        "value": 19.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Émigrants déclarés, district d’origine.",
+          "en": "Reported emigrants, district of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Lesotho",
+          "en": "Lesotho"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "2016 Summary Key Findings",
+        "institution": "BOS",
+        "url": "https://www.bos.gov.ls/2016_Summary_Key_Findings.pdf#page=13",
+        "referenceDate": "2016",
+        "publicationDate": "2016",
+        "pageTable": "p.13",
+        "indicator": {
+          "fr": "Part des émigrants originaires de Maseru",
+          "en": "Emigrants from Maseru district share"
+        },
+        "value": 14.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Émigrants déclarés, district d’origine.",
+          "en": "Reported emigrants, district of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Lesotho",
+          "en": "Lesotho"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "National indicators presented in their original statistical universe."
+  }
+}

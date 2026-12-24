@@ -11,7 +11,7 @@ assert.equal(registry.records.length,registry.totals.countries);
 assert.ok(partial?registry.records.length>0:registry.records.length===54);
 assert.equal(new Set(registry.records.map(c=>c.iso2)).size,registry.records.length);
 assert.equal(registry.totals.complete+registry.totals.partial+registry.totals.notFound,registry.records.length);
-let observations=0;
+let observations=0;const observationIds=new Set();
 for(const c of registry.records){
  assert.ok(byIso.has(c.iso2),c.iso2);
  assert.equal(c.unDesa2024.value,Number(byIso.get(c.iso2).stock),'international value unchanged: '+c.iso2);
@@ -22,6 +22,7 @@ for(const c of registry.records){
   assert.ok(['verified','partial','notLocated','inaccessible'].includes(c[key].status));
   for(const s of c[key].sources){
    observations++;
+   assert.ok(s.observationId&&s.reportKey);assert.ok(!observationIds.has(s.observationId));observationIds.add(s.observationId);
    assert.ok(s.url.startsWith('https:')||s.url.startsWith('http:'));
    assert.ok(s.title&&s.institution&&s.category===key);
    assert.ok(s.value===null||(typeof s.value==='number'&&Number.isFinite(s.value)&&s.value>=0));
@@ -64,7 +65,7 @@ assert.equal(entries.length,expected.length);
 const encoded=x=>x==null?'':typeof x==='string'&&/^[=+@-]/.test(x)?"'"+x:String(x);
 for(let i=0;i<expected.length;i++){
  const {c,k,s}=expected[i],e=entries[i];
- const fields={iso2:c.iso2,category:k,status:c[k].status,source_status:s?.sourceStatus,title:s?.title,url:s?.url,
+ const fields={iso2:c.iso2,category:k,status:c[k].status,source_status:s?.sourceStatus,observation_id:s?.observationId,report_key:s?.reportKey,title:s?.title,url:s?.url,
    value:s?.value,value_relation:s?.valueRelation,unit_fr:s?.unit?.fr,unit_en:s?.unit?.en,
    reference_date:s?.referenceDate,publication_date:s?.publicationDate,definition_fr:s?.definition?.fr,
    definition_en:s?.definition?.en,limitation_fr:s?.limitation?.fr,limitation_en:s?.limitation?.en,

@@ -1,0 +1,301 @@
+{
+  "iso2": "so",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": [
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / National Identification and Registration Authority (NIRA)",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.22",
+        "indicator": {
+          "fr": "Arrivées internationales — Toutes voies",
+          "en": "International arrivals — All modes"
+        },
+        "value": 740426,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / National Identification and Registration Authority (NIRA)",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.22",
+        "indicator": {
+          "fr": "Arrivées internationales — Air",
+          "en": "International arrivals — Air"
+        },
+        "value": 567166,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / National Identification and Registration Authority (NIRA)",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.22",
+        "indicator": {
+          "fr": "Arrivées internationales — Mer",
+          "en": "International arrivals — Sea"
+        },
+        "value": 10748,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / National Identification and Registration Authority (NIRA)",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.22",
+        "indicator": {
+          "fr": "Arrivées internationales — Terre",
+          "en": "International arrivals — Land"
+        },
+        "value": 162512,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / Immigration and Citizenship Agency of Somalia",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.23",
+        "indicator": {
+          "fr": "Départs internationales — Toutes voies",
+          "en": "International departures — All modes"
+        },
+        "value": 921859,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / Immigration and Citizenship Agency of Somalia",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.23",
+        "indicator": {
+          "fr": "Départs internationales — Air",
+          "en": "International departures — Air"
+        },
+        "value": 713952,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / Immigration and Citizenship Agency of Somalia",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.23",
+        "indicator": {
+          "fr": "Départs internationales — Mer",
+          "en": "International departures — Sea"
+        },
+        "value": 10014,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Somalia Facts and Figures 2025",
+        "institution": "SNBS / Immigration and Citizenship Agency of Somalia",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/12/Facts-and-figures-2025.pdf#page=25",
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Table 1.23",
+        "indicator": {
+          "fr": "Départs internationales — Terre",
+          "en": "International departures — Land"
+        },
+        "value": 197893,
+        "unit": {
+          "fr": "passages",
+          "en": "crossings"
+        },
+        "definition": {
+          "fr": "Mouvements frontaliers enregistrés en 2025.",
+          "en": "Recorded international border movements in 2025."
+        },
+        "method": {
+          "fr": "Enregistrement administratif des mouvements ; compilation SNBS.",
+          "en": "Administrative recording of movements; SNBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Points de passage couverts par les registres publiés par SNBS ; couverture géographique non détaillée.",
+          "en": "Crossing points covered by records published by SNBS; geographical coverage not detailed."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages, potentiellement répétés; pas de stock, aucune comparaison avec 2024 si voie terrestre manquante.",
+          "en": "Crossings, potentially repeated; not stocks, no comparison with 2024 where land mode is missing."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      }
+    ]
+  },
+  "notes": {
+    "fr": "Pas de stock national récent de naissance/citoyenneté vérifié; mouvements administratifs distincts.",
+    "en": "No recent national birthplace/citizenship stock verified; administrative movements are distinct."
+  }
+}

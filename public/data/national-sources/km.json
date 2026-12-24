@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Sources nationales INSEED et BCC; les statistiques de mobilité reliant Maore sont séparées des données internationales. RGPH05: https://www.inseed-comores.org/news/agenda-and-events/population-inseed-officially-launches-rgph05",
-    "en": "National INSEED and BCC sources; Maore mobility statistics separate from international data. RGPH05: https://www.inseed-comores.org/news/agenda-and-events/population-inseed-officially-launches-rgph05"
+    "fr": "Sources nationales INSEED et BCC; les statistiques de mobilité reliant Maore sont séparées des données internationales. RGPH05: https://www.inseed-comores.org/news/agenda-and-events/population-inseed-officially-launches-rgph05 Rapport RGPH 2017 (chapitres 2–4) confirmé ; trois îles, Maore traitée séparément. Aucun nouveau résultat plus récent vérifié.",
+    "en": "National INSEED and BCC sources; Maore mobility statistics separate from international data. RGPH05: https://www.inseed-comores.org/news/agenda-and-events/population-inseed-officially-launches-rgph05 2017 census report (chapters 2–4) confirmed; three islands, Maore treated separately. No more recent verified result located."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "km-census-0",
+        "reportKey": "68adaf86e2e15e70",
         "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
         "institution": "INSEED",
         "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "km-migration_survey_report-0",
+        "reportKey": "68adaf86e2e15e70",
         "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
         "institution": "INSEED",
         "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "km-migration_survey_report-1",
+        "reportKey": "68adaf86e2e15e70",
         "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
         "institution": "INSEED",
         "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
@@ -153,6 +159,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "km-migration_survey_report-2",
+        "reportKey": "68adaf86e2e15e70",
         "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
         "institution": "INSEED",
         "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
@@ -200,6 +208,8 @@
     },
     "sources": [
       {
+        "observationId": "km-administrative-0",
+        "reportKey": "baf1e6b9f2311285",
         "title": "Programme d’Evaluation par les Pairs du Programme statistique panafricain aux Iles des Comores",
         "institution": "Revue SSN par les pairs, Union africaine (hébergée INSEED)",
         "url": "https://www.inseed-comores.org/backend/uploads/Rapport_revue_SSN_en_Union_des_Comores_par_les_Pairs_Union_Aficaine_26ce81b0d1.pdf#page=19",
@@ -238,6 +248,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "km-administrative-1",
+        "reportKey": "4c32a80b1ec1f716",
         "title": "Rapport annuel 2025",
         "institution": "Banque Centrale des Comores",
         "url": "https://banque-comores.km/uploads/Rapport_Annuel_BCC_2025%283%29.pdf#page=34",

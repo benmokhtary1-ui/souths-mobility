@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Sources nationales INSTAT, DGE/DGS; Gabon absent de la liste des 60 pays entièrement réévalués en 2024.",
-    "en": "National INSTAT, DGE/DGS sources; Gabon not among 60 fully reassessed countries in 2024."
+    "fr": "Sources nationales INSTAT, DGE/DGS; Gabon absent de la liste des 60 pays entièrement réévalués en 2024. Catégorie étrangers comprend nationalité non déclarée ; RGPL 2026 préliminaire sans ventilation migratoire.",
+    "en": "National INSTAT, DGE/DGS sources; Gabon not among 60 fully reassessed countries in 2024. Foreigner category includes undeclared nationality; 2026 preliminary census has no detailed migration breakdown."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ga-census-0",
+        "reportKey": "98d2d1329a7c6518",
         "title": "RGPL 2026 — résultats préliminaires",
         "institution": "INSTAT Gabon",
         "url": "https://rgplprovisoire.instatgabon.org/",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "ga-census-1",
+        "reportKey": "100a7a9f3e698c9e",
         "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
         "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
         "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf",
@@ -104,6 +108,126 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "ga-census-2",
+        "reportKey": "100a7a9f3e698c9e",
+        "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
+        "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
+        "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf#page=84",
+        "portal": "https://instatgabon.ga/fr/recensement-general-de-la-population-et-des-logements/rgpl-2013",
+        "referenceDate": "2013-10",
+        "publicationDate": "2015-10",
+        "pageTable": "p.46 tableau 39",
+        "indicator": {
+          "fr": "Femmes classées étrangères",
+          "en": "Women classified as foreign"
+        },
+        "value": 124960,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité étrangère ou non déclarée, pas naissance.",
+          "en": "Foreign or undeclared nationality, not birthplace."
+        },
+        "method": {
+          "fr": "Dénombrement RGPL, classement selon nationalité rapportée.",
+          "en": "RGPL enumeration, classification by reported nationality."
+        },
+        "territorialScope": {
+          "fr": "Gabon",
+          "en": "Gabon"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ancien recensement; la catégorie inclut les nationalités non déclarées et des personnes nées au Gabon. Ne pas calculer l'écart avec UN DESA 2024.",
+          "en": "Older census; category includes undeclared nationalities and Gabon-born people. Do not calculate difference against UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ga-census-3",
+        "reportKey": "100a7a9f3e698c9e",
+        "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
+        "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
+        "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf#page=84",
+        "portal": "https://instatgabon.ga/fr/recensement-general-de-la-population-et-des-logements/rgpl-2013",
+        "referenceDate": "2013-10",
+        "publicationDate": "2015-10",
+        "pageTable": "p.46 tableau 39",
+        "indicator": {
+          "fr": "Hommes classés étrangers",
+          "en": "Men classified as foreign"
+        },
+        "value": 227655,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité étrangère ou non déclarée, pas naissance.",
+          "en": "Foreign or undeclared nationality, not birthplace."
+        },
+        "method": {
+          "fr": "Dénombrement RGPL, classement selon nationalité rapportée.",
+          "en": "RGPL enumeration, classification by reported nationality."
+        },
+        "territorialScope": {
+          "fr": "Gabon",
+          "en": "Gabon"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ancien recensement; la catégorie inclut les nationalités non déclarées et des personnes nées au Gabon. Ne pas calculer l'écart avec UN DESA 2024.",
+          "en": "Older census; category includes undeclared nationalities and Gabon-born people. Do not calculate difference against UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ga-census-4",
+        "reportKey": "100a7a9f3e698c9e",
+        "title": "Résultats globaux du Recensement Général de la Population et des Logements de 2013 du Gabon (RGPL-2013)",
+        "institution": "Direction Générale de la Statistique / Bureau Central du Recensement",
+        "url": "https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf#page=84",
+        "portal": "https://instatgabon.ga/fr/recensement-general-de-la-population-et-des-logements/rgpl-2013",
+        "referenceDate": "2013-10",
+        "publicationDate": "2015-10",
+        "pageTable": "p.46 tableau 39",
+        "indicator": {
+          "fr": "Part des résidents classés étrangers",
+          "en": "Share classified as foreign"
+        },
+        "value": 19.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Nationalité étrangère ou non déclarée, pas naissance.",
+          "en": "Foreign or undeclared nationality, not birthplace."
+        },
+        "method": {
+          "fr": "Dénombrement RGPL, classement selon nationalité rapportée.",
+          "en": "RGPL enumeration, classification by reported nationality."
+        },
+        "territorialScope": {
+          "fr": "Gabon",
+          "en": "Gabon"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ancien recensement; la catégorie inclut les nationalités non déclarées et des personnes nées au Gabon. Ne pas calculer l'écart avec UN DESA 2024.",
+          "en": "Older census; category includes undeclared nationalities and Gabon-born people. Do not calculate difference against UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +239,8 @@
     },
     "sources": [
       {
+        "observationId": "ga-migration_survey_report-0",
+        "reportKey": "4bdcc061ebc7d15d",
         "title": "L’emploi, le chômage et les conditions d’activité au Gabon en 2024 — rapport de synthèse, ENEC 2024",
         "institution": "Direction Générale de l’Emploi / Direction Générale de la Statistique",
         "url": "https://new.instatgabon.org/enec/assets/docs/enec-2024-rapport-synthese.pdf#page=37",
@@ -162,6 +288,8 @@
     },
     "sources": [
       {
+        "observationId": "ga-administrative-0",
+        "reportKey": "d05328458c83cb29",
         "title": "Direction générale de la statistique – missions",
         "institution": "Ministère de la Planification et de la Prospective",
         "url": "https://planification.gouv.ga/direction-generale-de-la-statistique/",

@@ -1,0 +1,450 @@
+{
+  "iso2": "ug",
+  "additions": {
+    "census": [
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de Soudan du Sud",
+          "en": "Share of immigrants from South Sudan"
+        },
+        "value": 45.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de RDC",
+          "en": "Share of immigrants from DR Congo"
+        },
+        "value": 28.3,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de Rwanda",
+          "en": "Share of immigrants from Rwanda"
+        },
+        "value": 12.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de Kenya",
+          "en": "Share of immigrants from Kenya"
+        },
+        "value": 5.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de Burundi",
+          "en": "Share of immigrants from Burundi"
+        },
+        "value": 2.8,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de Somalie",
+          "en": "Share of immigrants from Somalia"
+        },
+        "value": 2.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.3 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés originaires de Tanzanie",
+          "en": "Share of immigrants from Tanzania"
+        },
+        "value": 1.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Lieu d’origine tel que publié, part parmi 1 022 577 immigrés au sens UBOS.",
+          "en": "Published place of origin share among 1,022,577 UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi; pas de conversion en effectif.",
+          "en": "Rounded percentage; no conversion to count."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.4 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés : motif sécuritaire",
+          "en": "Share of immigrants: security reason"
+        },
+        "value": 45.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Motif principal déclaré de migration en Ouganda, parmi immigrés au sens UBOS.",
+          "en": "Reported main reason for migrating to Uganda among UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi, motif principal et non statut juridique.",
+          "en": "Rounded percentage, main reason not legal status."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.4 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés : motif familial",
+          "en": "Share of immigrants: family reason"
+        },
+        "value": 28.4,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Motif principal déclaré de migration en Ouganda, parmi immigrés au sens UBOS.",
+          "en": "Reported main reason for migrating to Uganda among UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi, motif principal et non statut juridique.",
+          "en": "Rounded percentage, main reason not legal status."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.4 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés : motif emploi",
+          "en": "Share of immigrants: employment reason"
+        },
+        "value": 7.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Motif principal déclaré de migration en Ouganda, parmi immigrés au sens UBOS.",
+          "en": "Reported main reason for migrating to Uganda among UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi, motif principal et non statut juridique.",
+          "en": "Rounded percentage, main reason not legal status."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.4 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés : motif études",
+          "en": "Share of immigrants: education reason"
+        },
+        "value": 4.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Motif principal déclaré de migration en Ouganda, parmi immigrés au sens UBOS.",
+          "en": "Reported main reason for migrating to Uganda among UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi, motif principal et non statut juridique.",
+          "en": "Rounded percentage, main reason not legal status."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "Figure 9.4 p.100 PDF p.129",
+        "indicator": {
+          "fr": "Part des immigrés : motif climatique",
+          "en": "Share of immigrants: climate reason"
+        },
+        "value": 0.3,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Motif principal déclaré de migration en Ouganda, parmi immigrés au sens UBOS.",
+          "en": "Reported main reason for migrating to Uganda among UBOS-defined immigrants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi, motif principal et non statut juridique.",
+          "en": "Rounded percentage, main reason not legal status."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Définition UBOS: non-Ougandais présents la nuit du recensement et résidant depuis au moins six mois.",
+    "en": "UBOS definition: non-Ugandans present on census night with at least six months residence."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

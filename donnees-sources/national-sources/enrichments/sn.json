@@ -1,0 +1,342 @@
+{
+  "iso2": "sn",
+  "additions": {
+    "census": [
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Hommes immigrés internationaux durée de vie",
+          "en": "Male lifetime international immigrants"
+        },
+        "value": 159270,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger, selon sexe.",
+          "en": "Foreign-born residents, by sex."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe, non comparable au total international.",
+          "en": "Subgroup, not comparable to international total."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Femmes immigrées internationales durée de vie",
+          "en": "Female lifetime international immigrants"
+        },
+        "value": 138116,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger, selon sexe.",
+          "en": "Foreign-born residents, by sex."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe, non comparable au total international.",
+          "en": "Subgroup, not comparable to international total."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=10",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Résumé exécutif, PDF p.10",
+        "indicator": {
+          "fr": "Immigrants internationaux durée de vie de nationalité sénégalaise",
+          "en": "Lifetime international immigrants of Senegalese nationality"
+        },
+        "value": 134437,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des immigrés durée de vie selon nationalité, catégories publiées.",
+          "en": "Subset of lifetime immigrants by reported citizenship category."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité au sein des nés à l’étranger, pas ensemble des étrangers.",
+          "en": "Citizenship within foreign-born population, not total foreign nationals."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=10",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Résumé exécutif, PDF p.10",
+        "indicator": {
+          "fr": "Immigrants internationaux durée de vie de nationalité ouest-africaine",
+          "en": "Lifetime international immigrants of West African nationality as reported"
+        },
+        "value": 134456,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des immigrés durée de vie selon nationalité, catégories publiées.",
+          "en": "Subset of lifetime immigrants by reported citizenship category."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité au sein des nés à l’étranger, pas ensemble des étrangers.",
+          "en": "Citizenship within foreign-born population, not total foreign nationals."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Migrants internes durée de vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 2174615,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Mobilité interne, selon lieu de naissance ou résidence antérieure et période de référence indiquée.",
+          "en": "Internal mobility by birthplace or prior residence and stated reference interval."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité interne, non assimilable à l’immigration internationale.",
+          "en": "Internal mobility, not international immigration."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Migrants internes il y a cinq ans",
+          "en": "Internal migrants five years earlier"
+        },
+        "value": 556097,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Mobilité interne, selon lieu de naissance ou résidence antérieure et période de référence indiquée.",
+          "en": "Internal mobility by birthplace or prior residence and stated reference interval."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité interne, non assimilable à l’immigration internationale. Le total publié diffère d’une unité de la somme des sexes ; total officiel conservé.",
+          "en": "Internal mobility, not international immigration. Published total differs by one from the sum by sex; official total retained."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Migrants internes récents (un an)",
+          "en": "Recent internal migrants (one year)"
+        },
+        "value": 436955,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Mobilité interne, selon lieu de naissance ou résidence antérieure et période de référence indiquée.",
+          "en": "Internal mobility by birthplace or prior residence and stated reference interval."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité interne, non assimilable à l’immigration internationale.",
+          "en": "Internal mobility, not international immigration."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Émigrants internationaux des cinq dernières années",
+          "en": "International emigrants in preceding five years"
+        },
+        "value": 166561,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Émigration internationale déclarée au RGPH sur la période indiquée.",
+          "en": "International emigration reported in census for stated interval."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déclarations de ménages; pas le stock total de diaspora. Le total publié diffère d’une unité de la somme des sexes ; total officiel conservé.",
+          "en": "Household reports; not total diaspora stock. Published total differs by one from the sum by sex; official total retained."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH-5, 2023 — Rapport définitif, chapitre VI : Migrations",
+        "institution": "ANSD",
+        "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-6_MIGRATIONS-Rapport-def-RGPH-5.pdf#page=11",
+        "referenceDate": "2023-05-15/2023-06-24",
+        "publicationDate": "2025",
+        "pageTable": "Principaux indicateurs, p. XI",
+        "indicator": {
+          "fr": "Émigrants internationaux des douze derniers mois",
+          "en": "International emigrants in preceding twelve months"
+        },
+        "value": 61520,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Émigration internationale déclarée au RGPH sur la période indiquée.",
+          "en": "International emigration reported in census for stated interval."
+        },
+        "method": {
+          "fr": "Recensement général, analyse des ménages ordinaires.",
+          "en": "Population census, ordinary household analysis."
+        },
+        "territorialScope": {
+          "fr": "Population résidente des ménages ordinaires, Sénégal",
+          "en": "Ordinary household resident population, Senegal"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déclarations de ménages; pas le stock total de diaspora.",
+          "en": "Household reports; not total diaspora stock."
+        },
+        "portal": "https://www.ansd.sn/rapports/rgph-5-2023",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Les chiffres désagrégés et de migration interne/émigration complètent le stock de naissance.",
+    "en": "Disaggregated figures and internal/emigration measures complement birthplace stock."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignBorn"
+  }
+}

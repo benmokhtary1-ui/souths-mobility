@@ -1,0 +1,270 @@
+{
+  "iso2": "zm",
+  "additions": {
+    "census": [
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=40",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D14",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 64606,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des 121 243 personnes nées à l’étranger.",
+          "en": "Breakdown of 121,243 foreign-born people."
+        },
+        "method": {
+          "fr": "Tableau national par district, sexe et milieu; recensement CAPI.",
+          "en": "National tabulation by district, sex and area; CAPI census."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas fusionner avec les tableaux de nationalité D8/D9; populations différentes.",
+          "en": "Do not merge with D8/D9 citizenship tables; different analytical populations."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      },
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=40",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D14",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 56637,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des 121 243 personnes nées à l’étranger.",
+          "en": "Breakdown of 121,243 foreign-born people."
+        },
+        "method": {
+          "fr": "Tableau national par district, sexe et milieu; recensement CAPI.",
+          "en": "National tabulation by district, sex and area; CAPI census."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas fusionner avec les tableaux de nationalité D8/D9; populations différentes.",
+          "en": "Do not merge with D8/D9 citizenship tables; different analytical populations."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      },
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=40",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D14",
+        "indicator": {
+          "fr": "Résidents ruraux nés à l’étranger",
+          "en": "Rural foreign-born residents"
+        },
+        "value": 49609,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des 121 243 personnes nées à l’étranger.",
+          "en": "Breakdown of 121,243 foreign-born people."
+        },
+        "method": {
+          "fr": "Tableau national par district, sexe et milieu; recensement CAPI.",
+          "en": "National tabulation by district, sex and area; CAPI census."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas fusionner avec les tableaux de nationalité D8/D9; populations différentes.",
+          "en": "Do not merge with D8/D9 citizenship tables; different analytical populations."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      },
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=40",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D14",
+        "indicator": {
+          "fr": "Résidents urbains nés à l’étranger",
+          "en": "Urban foreign-born residents"
+        },
+        "value": 71634,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des 121 243 personnes nées à l’étranger.",
+          "en": "Breakdown of 121,243 foreign-born people."
+        },
+        "method": {
+          "fr": "Tableau national par district, sexe et milieu; recensement CAPI.",
+          "en": "National tabulation by district, sex and area; CAPI census."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas fusionner avec les tableaux de nationalité D8/D9; populations différentes.",
+          "en": "Do not merge with D8/D9 citizenship tables; different analytical populations."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      },
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=25",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D9",
+        "indicator": {
+          "fr": "Non-Zambiens nés en Zambie",
+          "en": "Non-Zambian citizens born in Zambia"
+        },
+        "value": 9584,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité croisée avec lieu de naissance dans le tableau publié.",
+          "en": "Citizenship crossed with place of birth in published table."
+        },
+        "method": {
+          "fr": "Tableau D9, population de facto.",
+          "en": "Table D9, de facto population."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "D8/D9 n’additionnent pas au total D14; conserver les univers des tableaux.",
+          "en": "D8/D9 do not sum to D14 total; preserve table universes."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      },
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=25",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D9",
+        "indicator": {
+          "fr": "Non-Zambiens nés à l’étranger",
+          "en": "Non-Zambian citizens born abroad"
+        },
+        "value": 66367,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité croisée avec lieu de naissance dans le tableau publié.",
+          "en": "Citizenship crossed with place of birth in published table."
+        },
+        "method": {
+          "fr": "Tableau D9, population de facto.",
+          "en": "Table D9, de facto population."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "D8/D9 n’additionnent pas au total D14; conserver les univers des tableaux.",
+          "en": "D8/D9 do not sum to D14 total; preserve table universes."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      },
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=22",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D8",
+        "indicator": {
+          "fr": "Zambiens nés à l’étranger",
+          "en": "Zambian citizens born abroad"
+        },
+        "value": 44493,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalité croisée avec lieu de naissance dans le tableau publié.",
+          "en": "Citizenship crossed with place of birth in published table."
+        },
+        "method": {
+          "fr": "Tableau national par district, sexe et milieu; recensement CAPI.",
+          "en": "National tabulation by district, sex and area; CAPI census."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "D8/D9 n’additionnent pas au total D14; conserver les univers des tableaux.",
+          "en": "D8/D9 do not sum to D14 total; preserve table universes."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.zamstats.gov.zm/population-census/"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Table D14 privilégiée pour la naissance; D8/D9 sont des ventilations par nationalité dont les totaux diffèrent.",
+    "en": "D14 preferred for birthplace; D8/D9 citizenship breakdowns have different totals."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "birthplace"
+  }
+}

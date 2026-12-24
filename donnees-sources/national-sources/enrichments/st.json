@@ -1,0 +1,198 @@
+{
+  "iso2": "st",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [
+      {
+        "title": "Resultado V RGPH 2024 — chapitre IV, Emigração",
+        "institution": "INE",
+        "url": "https://www.ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024.pdf#page=59",
+        "referenceDate": "2019–2024 (collecte principale 2024-11/12; complément 2025-03)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "Tableau 3.9, PDF p.59",
+        "indicator": {
+          "fr": "Émigrants déclarés vers Portugal",
+          "en": "Reported emigrants to Portugal"
+        },
+        "value": 11507,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des émigrants déclarés par destination ou année de départ.",
+          "en": "Subset of reported emigrants by destination or departure year."
+        },
+        "method": {
+          "fr": "Même RGPH et passage complémentaire; déclarations des ménages/informateurs.",
+          "en": "Same census and supplementary round; household/informant reporting."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Collectes RGPH et complément mars 2025; 2 705 années de départ non déclarées; pas diaspora.",
+          "en": "Census and March 2025 supplement; 2,705 unstated departure years; not diaspora."
+        },
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Resultado V RGPH 2024 — chapitre IV, Emigração",
+        "institution": "INE",
+        "url": "https://www.ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024.pdf#page=59",
+        "referenceDate": "2019–2024 (collecte principale 2024-11/12; complément 2025-03)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "Tableau 3.9, PDF p.59",
+        "indicator": {
+          "fr": "Émigrants déclarés vers Angola",
+          "en": "Reported emigrants to Angola"
+        },
+        "value": 106,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des émigrants déclarés par destination ou année de départ.",
+          "en": "Subset of reported emigrants by destination or departure year."
+        },
+        "method": {
+          "fr": "Même RGPH et passage complémentaire; déclarations des ménages/informateurs.",
+          "en": "Same census and supplementary round; household/informant reporting."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Collectes RGPH et complément mars 2025; 2 705 années de départ non déclarées; pas diaspora.",
+          "en": "Census and March 2025 supplement; 2,705 unstated departure years; not diaspora."
+        },
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Resultado V RGPH 2024 — chapitre IV, Emigração",
+        "institution": "INE",
+        "url": "https://www.ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024.pdf#page=59",
+        "referenceDate": "2019–2024 (collecte principale 2024-11/12; complément 2025-03)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "Tableau 3.9, PDF p.59",
+        "indicator": {
+          "fr": "Émigrants déclarés partis en 2024",
+          "en": "Reported emigrants departing in 2024"
+        },
+        "value": 3505,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des émigrants déclarés par destination ou année de départ.",
+          "en": "Subset of reported emigrants by destination or departure year."
+        },
+        "method": {
+          "fr": "Même RGPH et passage complémentaire; déclarations des ménages/informateurs.",
+          "en": "Same census and supplementary round; household/informant reporting."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Collectes RGPH et complément mars 2025; 2 705 années de départ non déclarées; pas diaspora.",
+          "en": "Census and March 2025 supplement; 2,705 unstated departure years; not diaspora."
+        },
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Resultado V RGPH 2024 — chapitre IV, Emigração",
+        "institution": "INE",
+        "url": "https://www.ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024.pdf#page=56",
+        "referenceDate": "2019–2024 (collecte principale 2024-11/12; complément 2025-03)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "§4.1 PDF p.56",
+        "indicator": {
+          "fr": "Part des hommes dans l’émigration déclarée",
+          "en": "Male share among reported emigrants"
+        },
+        "value": 52,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Sexe parmi 12 239 émigrants déclarés.",
+          "en": "Sex among 12,239 reported emigrants."
+        },
+        "method": {
+          "fr": "Même RGPH et passage complémentaire; déclarations des ménages/informateurs.",
+          "en": "Same census and supplementary round; household/informant reporting."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages arrondis, pas de conversion en effectifs.",
+          "en": "Rounded percentages, no conversion into counts."
+        },
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Resultado V RGPH 2024 — chapitre IV, Emigração",
+        "institution": "INE",
+        "url": "https://www.ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024.pdf#page=56",
+        "referenceDate": "2019–2024 (collecte principale 2024-11/12; complément 2025-03)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "§4.1 PDF p.56",
+        "indicator": {
+          "fr": "Part des femmes dans l’émigration déclarée",
+          "en": "Female share among reported emigrants"
+        },
+        "value": 48,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Sexe parmi 12 239 émigrants déclarés.",
+          "en": "Sex among 12,239 reported emigrants."
+        },
+        "method": {
+          "fr": "Même RGPH et passage complémentaire; déclarations des ménages/informateurs.",
+          "en": "Same census and supplementary round; household/informant reporting."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentages arrondis, pas de conversion en effectifs.",
+          "en": "Rounded percentages, no conversion into counts."
+        },
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "sourceStatus": "verified"
+      }
+    ],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Nationalité d’origine dans les ménages ordinaires; mesure distincte de naissance. Émigration déclarée, pas diaspora complète.",
+    "en": "Nationality of origin in ordinary households; distinct from birthplace. Reported emigration, not total diaspora."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

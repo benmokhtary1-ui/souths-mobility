@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Analyse thématique du même recensement, pas enquête indépendante.",
-    "en": "Thematic analysis of same census, not independent survey."
+    "fr": "Analyse thématique du même recensement, pas enquête indépendante. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "Thematic analysis of same census, not independent survey. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "lr-census-0",
+        "reportKey": "1081cc0dc6393315",
         "title": "Liberia Census 2022, final report",
         "institution": "LISGIS",
         "url": "https://lisgis.gov.lr/document/LiberiaCensus2022Report.pdf#page=44",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "lr-census-1",
+        "reportKey": "771eb0e7fa17b9ab",
         "title": "Thematic Report on Migration and Urbanization",
         "institution": "LISGIS",
         "url": "https://update.lisgis.gov.lr/censusreport/thematic/ThematicReportonMigrationUrbanization.pdf#page=56",
@@ -104,6 +108,286 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "lr-census-2",
+        "reportKey": "1081cc0dc6393315",
+        "title": "Liberia Census 2022, final report",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/document/LiberiaCensus2022Report.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.44, §3.1.4",
+        "indicator": {
+          "fr": "Part de nationalité : Guinée",
+          "en": "Citizenship share: Guinea"
+        },
+        "value": 42.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les résidents non libériens recensés.",
+          "en": "Share among enumerated non-Liberian residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "lr-census-3",
+        "reportKey": "1081cc0dc6393315",
+        "title": "Liberia Census 2022, final report",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/document/LiberiaCensus2022Report.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.44, §3.1.4",
+        "indicator": {
+          "fr": "Part de nationalité : Ghana",
+          "en": "Citizenship share: Ghana"
+        },
+        "value": 14.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les résidents non libériens recensés.",
+          "en": "Share among enumerated non-Liberian residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "lr-census-4",
+        "reportKey": "1081cc0dc6393315",
+        "title": "Liberia Census 2022, final report",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/document/LiberiaCensus2022Report.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.44, §3.1.4",
+        "indicator": {
+          "fr": "Part de nationalité : Nigeria",
+          "en": "Citizenship share: Nigeria"
+        },
+        "value": 11.8,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les résidents non libériens recensés.",
+          "en": "Share among enumerated non-Liberian residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "lr-census-5",
+        "reportKey": "1081cc0dc6393315",
+        "title": "Liberia Census 2022, final report",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/document/LiberiaCensus2022Report.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.44, §3.1.4",
+        "indicator": {
+          "fr": "Part de nationalité : Sierra Leone",
+          "en": "Citizenship share: Sierra Leone"
+        },
+        "value": 11,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les résidents non libériens recensés.",
+          "en": "Share among enumerated non-Liberian residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "lr-census-6",
+        "reportKey": "1081cc0dc6393315",
+        "title": "Liberia Census 2022, final report",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/document/LiberiaCensus2022Report.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.44, §3.1.4",
+        "indicator": {
+          "fr": "Part de nationalité : Côte d’Ivoire",
+          "en": "Citizenship share: Côte d’Ivoire"
+        },
+        "value": 5.2,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi les résidents non libériens recensés.",
+          "en": "Share among enumerated non-Liberian residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "lr-census-7",
+        "reportKey": "780cc90274489eae",
+        "title": "Thematic Report on Migration and Urbanization",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/censusreport/thematic/ThematicReportonMigrationUrbanization.pdf#page=56",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.56 §3.1.1",
+        "indicator": {
+          "fr": "Part des immigrants dans la population",
+          "en": "Immigrants as share of population"
+        },
+        "value": 1.96,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Nés hors du Liberia et non libériens, rapportés à la population totale.",
+          "en": "Foreign-born and non-Liberian, as share of total population."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "lr-census-8",
+        "reportKey": "780cc90274489eae",
+        "title": "Thematic Report on Migration and Urbanization",
+        "institution": "LISGIS",
+        "url": "https://lisgis.gov.lr/censusreport/thematic/ThematicReportonMigrationUrbanization.pdf#page=56",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.56 §3.1.1",
+        "indicator": {
+          "fr": "Hommes parmi les immigrants",
+          "en": "Male share among immigrants"
+        },
+        "value": 61.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part masculine des personnes étrangères nées hors Liberia.",
+          "en": "Male share among non-Liberian foreign-born persons."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +399,8 @@
     },
     "sources": [
       {
+        "observationId": "lr-migration_survey_report-0",
+        "reportKey": "771eb0e7fa17b9ab",
         "title": "Thematic Report on Migration and Urbanization",
         "institution": "LISGIS",
         "url": "https://update.lisgis.gov.lr/censusreport/thematic/ThematicReportonMigrationUrbanization.pdf#page=10",
@@ -151,6 +437,46 @@
         },
         "sourceStatus": "verified",
         "category": "migration_survey_report"
+      },
+      {
+        "observationId": "lr-migration_survey_report-1",
+        "reportKey": "771eb0e7fa17b9ab",
+        "title": "Thematic Report on Migration and Urbanization",
+        "institution": "LISGIS",
+        "url": "https://update.lisgis.gov.lr/censusreport/thematic/ThematicReportonMigrationUrbanization.pdf#page=10",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.10",
+        "indicator": {
+          "fr": "Part des migrants internes durée-de-vie",
+          "en": "Lifetime internal migrant share"
+        },
+        "value": 30.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de la population selon rapport thématique.",
+          "en": "Population share in thematic report."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Liberia",
+          "en": "Liberia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
       }
     ]
   },
@@ -162,6 +488,8 @@
     },
     "sources": [
       {
+        "observationId": "lr-administrative-0",
+        "reportKey": "b4c1b57c6fd902ef",
         "title": "A Report from the Analysis of the Alien Work Permit 2024",
         "institution": "Civil Service Agency / Ministry of Labour",
         "url": "https://csa.gov.lr/wp-content/uploads/2025/06/A-Report-from-The-Analysis-of-the-Alien-Work-Permit-2024.pdf#page=5",

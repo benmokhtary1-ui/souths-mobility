@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recensement national récent, enquête migratoire par âge et registre disponibles ; aucune valeur nationale directement comparable vérifiée.",
-    "en": "Recent national census, survey by age and administrative register available; no directly comparable national total verified."
+    "fr": "Recensement national récent, enquête migratoire par âge et registre disponibles ; aucune valeur nationale directement comparable vérifiée. Résultats définitifs RGPH 2024 confirmés, sans tableau national migratoire localisé dans le rapport général ; ne pas assimiler étrangers enregistrés à étrangers résidents recensés.",
+    "en": "Recent national census, survey by age and administrative register available; no directly comparable national total verified. Final 2024 census results confirmed; national migration table not located in general report; do not equate registered foreigners with census residents."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ao-census-0",
+        "reportKey": "535e1d946cb31530",
         "title": "Resultados Definitivos RGPH 2024",
         "institution": "Instituto Nacional de Estatística (INE)",
         "url": "https://censo2024.ine.gov.ao/Relatorio_Resultados_Definitivos_Censo.pdf#page=18",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "ao-census-1",
+        "reportKey": "fee32a43b412e884",
         "title": "Censo 2024 · Cunene · questionário",
         "institution": "INE Angola",
         "url": "https://censo2024.ine.gov.ao/cunene.pdf#page=193",
@@ -109,6 +113,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "ao-migration_survey_report-0",
+        "reportKey": "0df937095d40f904",
         "title": "Inquérito de Indicadores Múltiplos e de Saúde 2023–24",
         "institution": "INE/MINSA/MINPLAN/ICF",
         "url": "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638818795475855073.pdf#page=115",
@@ -147,6 +153,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "ao-migration_survey_report-1",
+        "reportKey": "0df937095d40f904",
         "title": "Inquérito de Indicadores Múltiplos e de Saúde 2023–24",
         "institution": "INE/MINSA/MINPLAN/ICF",
         "url": "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638818795475855073.pdf#page=115",
@@ -191,6 +199,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "ao-administrative-0",
+        "reportKey": "361cdbf35b1740e7",
         "title": "43,66% dos estrangeiros em Angola encontra-se na condição de trabalhador",
         "institution": "Ministério do Interior / SME",
         "url": "https://minint.gov.ao/web/noticias/4366percent-dos-estrangeiros-em-angola-encontra-se-na-condicao-de-trabalhador",

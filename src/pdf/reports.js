@@ -1,3 +1,5 @@
+import {nationalPrimary,nationalValue,nationalObservations,readBi} from '../data/nationalIndicators.js';
+import {nationalIndex} from '../data/nationalIndex.js';
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import {strategicMobility} from '../data/strategicMobility.js';
@@ -124,6 +126,13 @@ export function buildReport(input,language) {
       title:l('Deux dénominateurs, une même population intra-africaine','Two denominators, the same intra-African population'),
       body:l('En '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' personnes représentent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' % des migrants originaires des 54 pays vivant à l’étranger et '+num(intra.dansUnAutreEtatUA/intra.residentsPerimetreBilateral*100,1)+' % des '+num(intra.residentsPerimetreBilateral)+' migrants internationaux résidents sur le même périmètre bilatéral (code 732 inclus). Ces effectifs ne s’additionnent pas.','In '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' people represent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+'% of migrants from the 54 countries living abroad and '+num(intra.dansUnAutreEtatUA/intra.residentsPerimetreBilateral*100,1)+'% of the '+num(intra.residentsPerimetreBilateral)+' international migrants residing within the same bilateral scope (including code 732). These totals cannot be added.')
     }]);
+  } else if(id==='national-map'){
+    const basis=input.layer?.slice(9),title=basis==='birth'?l('Naissance et migration durée de vie','Birthplace and lifetime migration'):basis==='citizenship'?l('Nationalité étrangère','Foreign citizenship'):l('Sources nationales : couverture','National sources: coverage');
+    header(title,l('Atlas des données nationales','Atlas of national data'),l('Les observations restent distinctes selon leur définition, leur date et leur champ. Les chiffres internationaux ne remplacent pas une donnée nationale manquante.','Observations remain distinct by definition, date and scope. International estimates do not replace missing national observations.'));
+    const entries=ordered(items).map(c=>{const n=nationalIndex[c.iso2],m=basis==='coverage'?n?.primary:n?.[basis];return {c,n,m};});
+    table(l('Observations par pays','Country observations'),[[country,103],[l('Mesure nationale','National measure'),174],[l('Valeur','Value'),85],[l('Référence','Reference'),78],['UN DESA 2024',77]],entries.map(({c,n,m})=>[name(c),m?readBi(m.source.indicator,lang):missing,m?nationalValue(m.source,lang):missing,m?.source.referenceDate||missing,num(n?.unDesa2024)]));
+    for(const {c,m} of entries)if(m)doc.sources.push([name(c)+' · '+m.source.institution,m.source.url]);
+    cite('stock');doc.sources.push([l('Registre national complet','Full national register'),site+l('fr/donnees/sources','en/data/sources')+'#national-sources']);
   } else if(id==='atlas' && input.community){
     const r=input.community;
     const code=t(recNames[r.id]);
@@ -353,9 +362,9 @@ export function buildReport(input,language) {
         r.name+' ('+r.iso.toUpperCase()+')',num(r.x,3),num(r.y,3),num(tests.find(t=>t.iso===r.iso)?.value,3)
       ]));
   } else if(id==='data'){
-    header(l('Recensements et indicateurs','Censuses and indicators'),count+'   /   '+l('Cycles 1970 à 2020','1970 to 2020 rounds'),
+    header(l('Recensements et indicateurs','Censuses and indicators'),count+'   /   '+l('Cycles 1970 à 2030','1970 to 2030 rounds'),
       l('Les en-têtes indiquent les cycles internationaux. Une date prévue ne confirme pas la réalisation du recensement. Le statut précise la situation du cycle 2020.','Columns indicate international rounds. A planned date does not confirm a census was held. The status refers to the 2020 round.'));
-    table(l('Années de référence par cycle','Reference years by round'),[[country,127],...[1970,1980,1990,2000,2010,2020].map(y=>[String(y),46]),[l('Statut','Status'),114]],ordered(all).map(c=>[name(c),...[1970,1980,1990,2000,2010,2020].map(y=>String(census(c)?.['r'+y]||'').match(/(?:19|20)\d{2}/)?.[0]||missing),status(c)]));
+    table(l('Années de référence par cycle','Reference years by round'),[[country,115],...[1970,1980,1990,2000,2010,2020,2030].map(y=>[String(y),42]),[l('Statut','Status'),108]],ordered(all).map(c=>[name(c),...[1970,1980,1990,2000,2010,2020,2030].map(y=>String(census(c)?.['r'+y]||'').match(/(?:19|20)\d{2}/)?.[0]||missing),status(c)]));
     table(l('Questions migratoires · cycle 2010','Migration questions · 2010 round'),[[l('Thème','Topic'),309],[l('Pays','Countries'),108],['%',100]],censusQuestionDepth.map(q=>[t(q.label),q.states+'/'+base2010,num(q.pctRound,1)]));
     cards(l('Périmètre','Scope'),[{title:'2005–2014 · '+strict2010+'/54',body:l('La compilation de Y. Ben Mokhtar (2024) inclut aussi deux opérations de 2015 (Guinée équatoriale et Sierra Leone). La présence des questions est calculée sur les 47 dossiers. Les indicateurs qui suivent sont des propositions de recherche.','The Y. Ben Mokhtar compilation (2024) also includes two 2015 censuses (Equatorial Guinea and Sierra Leone). Questions use all 47 records. The following indicators are research proposals.')}]);
     for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],body:i['desc_'+lang],note:i['method_'+lang]})));
@@ -390,9 +399,21 @@ export function buildReport(input,language) {
     const c=all.find(c=>c.iso2===input.iso);
     const v=visa2026[c.iso2];
     header(name(c),l('Fiche pays','Country profile')+'   /   '+c.iso2.toUpperCase()+'   /   '+countryRecAffiliations[c.iso2].map(id=>en?({cae:"EAC",ceeac:"ECCAS",cedeao:"ECOWAS",uma:"AMU"})[id]||id:id).join(' · ').toUpperCase());
-    doc.lead=countryReading(c,lang);
-    doc.metrics=[[num(c.stock),l('Migrants en 2024','Migrants in 2024')],[num(c.evolution)+' %',l('Part de la population','Population share')],[num(c.avoi)+' / 100','AVOI 2026']];
-    table(l('Population et mobilité','Population and mobility'),[[l('Indicateur','Indicator'),256],[l('Année','Year'),65],[l('Valeur','Value'),95],['Source',101]],[
+    const national=input.nationalData, primary=nationalPrimary(national), compactPrimary=nationalIndex[c.iso2]?.primary;
+    const p=primary||compactPrimary;
+    doc.lead=l('Les données nationales sont prioritaires. Les estimations harmonisées sont présentées séparément ; les définitions, dates et champs peuvent différer.','National data comes first. Harmonised international estimates are presented separately; definitions, dates and scope may differ.');
+    doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock 2024','UN DESA · 2024 stock')],[num(c.evolution)+' %',l('Part estimée UN DESA','UN DESA estimated share')]];
+    if(p)cards(l('Source nationale prioritaire','Primary national source'),[{title:readBi(p.source.indicator,lang),body:(p.source.referenceDate||missing)+' · '+p.source.institution+' · '+nationalValue(p.source,lang),note:readBi(p.source.limitation,lang),url:p.source.url}]);
+    if(national){
+      const categories=[['census',l('Recensement','Census')],['migration_survey_report',l('Enquêtes et rapports','Surveys and reports')],['administrative',l('Données administratives','Administrative data')]];
+      for(const [category,title] of categories){
+        const rows=nationalObservations(national).filter(r=>r.category===category);
+        if(rows.length)table(title,[[l('Indicateur national','National indicator'),250],[l('Date','Date'),87],[l('Valeur','Value'),85],['Source',95]],rows.map(({source})=>[readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang),source.institution]));
+        for(const {source} of rows)if(!doc.sources.some(x=>x[1]===source.url))doc.sources.push([source.institution+' · '+source.title,source.url]);
+      }
+      doc.lead+=' '+readBi(national.comparison?.reason,lang);
+    }else doc.sources.push([l('Toutes les données nationales','All national data'),site+lang+'/atlas/'+name(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'#national-profile-sources']);
+    table(l('Population et mobilité · références internationales','Population and mobility · international references'),[[l('Indicateur','Indicator'),256],[l('Année','Year'),65],[l('Valeur','Value'),95],['Source',101]],[
       [l('Femmes migrantes : % / personnes','Migrant women: % / people'),2024,num(c.female)+' % / '+num(c.female_count),'UN DESA'],
       [l('Réfugiés accueillis','Refugees hosted'),2024,num(c.refugees_hosted)+' / '+num(c.refugees_per100k),'UNHCR'],
       [l('Déplacement interne · conflits','Internal displacement · conflict'),2025,num(c.idp_conflict)+' / '+num(c.idp_conflict_per100k),'IDMC'],
@@ -454,7 +475,8 @@ export function reportURL(page){
   return target.href;
 }
 
-export function downloadReport(input,language,page=new URL(window.location.href)){
+export async function downloadReport(input,language,page=new URL(window.location.href)){
+  if(input.id==='country'&&input.iso){const url='/data/national-sources/'+input.iso+'.json';const r=await fetch(url);if(!r.ok)throw Error('National source dossier unavailable');input={...input,nationalData:await r.json()};}
   const doc=buildReport(input,language);
   doc.url=doc.url||reportURL(page);
   const url=URL.createObjectURL(renderReport(doc));

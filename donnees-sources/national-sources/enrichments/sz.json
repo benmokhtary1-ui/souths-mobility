@@ -1,0 +1,198 @@
+{
+  "iso2": "sz",
+  "additions": {
+    "census": [
+      {
+        "title": "The 2017 Population and Housing Census, Volume 3",
+        "institution": "Central Statistical Office, Kingdom of Eswatini",
+        "url": "https://www.gov.sz/images/planningministry/Volume-3-1.pdf#page=50",
+        "referenceDate": "2017",
+        "publicationDate": "2019-12",
+        "pageTable": "p.40, tableaux 6.2.1 et 6.2.2",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 10098,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe ou proportion de la population née à l’étranger, chiffres publiés.",
+          "en": "Subset or share of foreign-born population, published figures."
+        },
+        "method": {
+          "fr": "Recensement national, questions naissance, nationalité, durée de séjour et membres absents.",
+          "en": "National census; birthplace, citizenship, duration of stay and absent household members."
+        },
+        "territorialScope": {
+          "fr": "Eswatini, national",
+          "en": "Eswatini, national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Tableau 6.2.1 cohérent; ventilation par pays du tableau 6.2.2 comporte incohérences de totaux, retenir 6.2.1. UN DESA 2024 autre date et ajustement R.",
+          "en": "Table 6.2.1 consistent; country breakdown in table 6.2.2 has inconsistent totals; retain 6.2.1. UN DESA 2024 has different date and R adjustment."
+        },
+        "portal": "https://www.gov.sz/index.php?catid=124&id=2455%3Aeswatini-census-documents&view=article",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "The 2017 Population and Housing Census, Volume 3",
+        "institution": "Central Statistical Office, Kingdom of Eswatini",
+        "url": "https://www.gov.sz/images/planningministry/Volume-3-1.pdf#page=50",
+        "referenceDate": "2017",
+        "publicationDate": "2019-12",
+        "pageTable": "p.40, tableaux 6.2.1 et 6.2.2",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 12466,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe ou proportion de la population née à l’étranger, chiffres publiés.",
+          "en": "Subset or share of foreign-born population, published figures."
+        },
+        "method": {
+          "fr": "Recensement national, questions naissance, nationalité, durée de séjour et membres absents.",
+          "en": "National census; birthplace, citizenship, duration of stay and absent household members."
+        },
+        "territorialScope": {
+          "fr": "Eswatini, national",
+          "en": "Eswatini, national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Tableau 6.2.1 cohérent; ventilation par pays du tableau 6.2.2 comporte incohérences de totaux, retenir 6.2.1. UN DESA 2024 autre date et ajustement R.",
+          "en": "Table 6.2.1 consistent; country breakdown in table 6.2.2 has inconsistent totals; retain 6.2.1. UN DESA 2024 has different date and R adjustment."
+        },
+        "portal": "https://www.gov.sz/index.php?catid=124&id=2455%3Aeswatini-census-documents&view=article",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "The 2017 Population and Housing Census, Volume 3",
+        "institution": "Central Statistical Office, Kingdom of Eswatini",
+        "url": "https://www.gov.sz/images/planningministry/Volume-3-1.pdf#page=50",
+        "referenceDate": "2017",
+        "publicationDate": "2019-12",
+        "pageTable": "p.40, tableaux 6.2.1 et 6.2.2",
+        "indicator": {
+          "fr": "Part des femmes nées à l’étranger",
+          "en": "Female share of foreign-born population"
+        },
+        "value": 44.8,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Sous-groupe ou proportion de la population née à l’étranger, chiffres publiés.",
+          "en": "Subset or share of foreign-born population, published figures."
+        },
+        "method": {
+          "fr": "Recensement national, questions naissance, nationalité, durée de séjour et membres absents.",
+          "en": "National census; birthplace, citizenship, duration of stay and absent household members."
+        },
+        "territorialScope": {
+          "fr": "Eswatini, national",
+          "en": "Eswatini, national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Tableau 6.2.1 cohérent; ventilation par pays du tableau 6.2.2 comporte incohérences de totaux, retenir 6.2.1. UN DESA 2024 autre date et ajustement R.",
+          "en": "Table 6.2.1 consistent; country breakdown in table 6.2.2 has inconsistent totals; retain 6.2.1. UN DESA 2024 has different date and R adjustment."
+        },
+        "portal": "https://www.gov.sz/index.php?catid=124&id=2455%3Aeswatini-census-documents&view=article",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "The 2017 Population and Housing Census, Volume 3",
+        "institution": "Central Statistical Office, Kingdom of Eswatini",
+        "url": "https://www.gov.sz/images/planningministry/Volume-3-1.pdf#page=50",
+        "referenceDate": "2017",
+        "publicationDate": "2019-12",
+        "pageTable": "p.40, tableaux 6.2.1 et 6.2.2",
+        "indicator": {
+          "fr": "Personnes nées en Afrique du Sud",
+          "en": "South Africa-born population"
+        },
+        "value": 7981,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe ou proportion de la population née à l’étranger, chiffres publiés.",
+          "en": "Subset or share of foreign-born population, published figures."
+        },
+        "method": {
+          "fr": "Recensement national, questions naissance, nationalité, durée de séjour et membres absents.",
+          "en": "National census; birthplace, citizenship, duration of stay and absent household members."
+        },
+        "territorialScope": {
+          "fr": "Eswatini, national",
+          "en": "Eswatini, national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Tableau 6.2.1 cohérent; ventilation par pays du tableau 6.2.2 comporte incohérences de totaux, retenir 6.2.1. UN DESA 2024 autre date et ajustement R.",
+          "en": "Table 6.2.1 consistent; country breakdown in table 6.2.2 has inconsistent totals; retain 6.2.1. UN DESA 2024 has different date and R adjustment."
+        },
+        "portal": "https://www.gov.sz/index.php?catid=124&id=2455%3Aeswatini-census-documents&view=article",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "The 2017 Population and Housing Census, Volume 3",
+        "institution": "Central Statistical Office, Kingdom of Eswatini",
+        "url": "https://www.gov.sz/images/planningministry/Volume-3-1.pdf#page=50",
+        "referenceDate": "2017",
+        "publicationDate": "2019-12",
+        "pageTable": "p.40, tableaux 6.2.1 et 6.2.2",
+        "indicator": {
+          "fr": "Personnes nées au Mozambique",
+          "en": "Mozambique-born population"
+        },
+        "value": 6351,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe ou proportion de la population née à l’étranger, chiffres publiés.",
+          "en": "Subset or share of foreign-born population, published figures."
+        },
+        "method": {
+          "fr": "Recensement national, questions naissance, nationalité, durée de séjour et membres absents.",
+          "en": "National census; birthplace, citizenship, duration of stay and absent household members."
+        },
+        "territorialScope": {
+          "fr": "Eswatini, national",
+          "en": "Eswatini, national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Tableau 6.2.1 cohérent; ventilation par pays du tableau 6.2.2 comporte incohérences de totaux, retenir 6.2.1. UN DESA 2024 autre date et ajustement R.",
+          "en": "Table 6.2.1 consistent; country breakdown in table 6.2.2 has inconsistent totals; retain 6.2.1. UN DESA 2024 has different date and R adjustment."
+        },
+        "portal": "https://www.gov.sz/index.php?catid=124&id=2455%3Aeswatini-census-documents&view=article",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Les totaux par pays de naissance du tableau 6.2.2 ne concordent pas toujours avec les effectifs sexe, conserver les chiffres publiés séparément.",
+    "en": "Country-of-birth totals in table 6.2.2 do not always agree with sex counts; preserve published figures separately."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreign-born"
+  }
+}

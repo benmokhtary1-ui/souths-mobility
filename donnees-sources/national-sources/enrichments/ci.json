@@ -1,0 +1,90 @@
+{
+  "iso2": "ci",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=24",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "§2.3.1, p.24 PDF",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 922956,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe des 2 234 800 migrants internationaux durée-de-vie.",
+          "en": "Subset of 2,234,800 lifetime international migrants."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "portal": "https://www.anstat.ci/",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=24",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "§2.3.1, p.24 PDF",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 1311844,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe des 2 234 800 migrants internationaux durée-de-vie.",
+          "en": "Subset of 2,234,800 lifetime international migrants."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "portal": "https://www.anstat.ci/",
+        "sourceStatus": "verified"
+      }
+    ],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Privilégier les nés à l’étranger, pas la nationalité. Le champ est celui des ménages ordinaires.",
+    "en": "Prefer foreign-born rather than citizenship; ordinary household coverage."
+  },
+  "primary": {
+    "category": "migration_survey_report",
+    "index": 0,
+    "kind": "foreign-born"
+  }
+}

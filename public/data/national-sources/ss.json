@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Pas de recensement exhaustif post-indépendance localisé. Enquête population 2021 et données protection/travail distinctes.",
-    "en": "No complete post-independence census located. 2021 population survey and protection/labour data distinct."
+    "fr": "Pas de recensement exhaustif post-indépendance localisé. Enquête population 2021 et données protection/travail distinctes. Origine du recensement 2008 antérieure à l’indépendance; pas de stock de naissance/citoyenneté récent.",
+    "en": "No complete post-independence census located. 2021 population survey and protection/labour data distinct. 2008 census origin predates independence; no recent birthplace/citizenship stock."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ss-census-0",
+        "reportKey": "89bd7487984b9735",
         "title": "Priority Results from 5th Sudan Population and Housing Census - 2008",
         "institution": "National Bureau of Statistics, South Sudan",
         "url": "https://www.nbs.gov.ss/surveys/Population_Census.php",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "ss-census-1",
+        "reportKey": "45a5433ed981c0c4",
         "title": "Population Estimation Survey 2021, official press release",
         "institution": "National Bureau of Statistics South Sudan",
         "url": "https://nbs.gov.ss/wp-content/uploads/2023/04/PRESS-RELEASE1.pdf#page=1",
@@ -115,6 +119,8 @@
     },
     "sources": [
       {
+        "observationId": "ss-migration_survey_report-0",
+        "reportKey": "45cb4c3616001f31",
         "title": "Forced Displacement Survey South Sudan 2023",
         "institution": "UNHCR / Government of South Sudan / NBS",
         "url": "https://www.jointdatacenter.org/wp-content/uploads/2024/07/FDS-SSD-Report.pdf#page=22",
@@ -162,6 +168,8 @@
     },
     "sources": [
       {
+        "observationId": "ss-administrative-0",
+        "reportKey": "afb4e21a28184de7",
         "title": "Migration and Displacement Statistics",
         "institution": "NBS / DCRNPI",
         "url": "https://nbs.gov.ss/statistics/Migration_Statistics.php",
@@ -200,6 +208,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "ss-administrative-1",
+        "reportKey": "afb4e21a28184de7",
         "title": "Migration and Displacement Statistics",
         "institution": "NBS / Ministry of Labour",
         "url": "https://nbs.gov.ss/statistics/Migration_Statistics.php",
@@ -238,6 +248,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "ss-administrative-2",
+        "reportKey": "afb4e21a28184de7",
         "title": "Migration and Displacement Statistics",
         "institution": "NBS / Relief and Rehabilitation Commission & IOM",
         "url": "https://nbs.gov.ss/statistics/Migration_Statistics.php",
@@ -271,6 +283,166 @@
         "limitation": {
           "fr": "Interne; pas stock international ni flux annuel.",
           "en": "Internal; not international stock or annual flow."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "ss-administrative-3",
+        "reportKey": "562036b205efd8f1",
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / DCRNPI",
+        "url": "https://www.nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "2024 migration statistics; entries by sex/nationality",
+        "indicator": {
+          "fr": "Entrées masculines enregistrées",
+          "en": "Recorded male entries"
+        },
+        "value": 531216,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "entrées",
+          "en": "entries"
+        },
+        "definition": {
+          "fr": "Entrées frontalières administratives 2024.",
+          "en": "Administrative border entries in 2024."
+        },
+        "method": {
+          "fr": "Registres DCRNPI compilés par NBS.",
+          "en": "DCRNPI records compiled by NBS."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages pouvant compter plusieurs fois une personne; non stock.",
+          "en": "Crossings may count individuals repeatedly; not stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "ss-administrative-4",
+        "reportKey": "562036b205efd8f1",
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / DCRNPI",
+        "url": "https://www.nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "2024 migration statistics; entries by sex/nationality",
+        "indicator": {
+          "fr": "Entrées féminines enregistrées",
+          "en": "Recorded female entries"
+        },
+        "value": 386075,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "entrées",
+          "en": "entries"
+        },
+        "definition": {
+          "fr": "Entrées frontalières administratives 2024.",
+          "en": "Administrative border entries in 2024."
+        },
+        "method": {
+          "fr": "Registres DCRNPI compilés par NBS.",
+          "en": "DCRNPI records compiled by NBS."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages pouvant compter plusieurs fois une personne; non stock.",
+          "en": "Crossings may count individuals repeatedly; not stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "ss-administrative-5",
+        "reportKey": "562036b205efd8f1",
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / DCRNPI",
+        "url": "https://www.nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "2024 migration statistics; entries by sex/nationality",
+        "indicator": {
+          "fr": "Entrées, nationalité ougandaise",
+          "en": "Entries, Ugandan nationality"
+        },
+        "value": 73823,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "entrées",
+          "en": "entries"
+        },
+        "definition": {
+          "fr": "Entrées frontalières administratives 2024.",
+          "en": "Administrative border entries in 2024."
+        },
+        "method": {
+          "fr": "Registres DCRNPI compilés par NBS.",
+          "en": "DCRNPI records compiled by NBS."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages pouvant compter plusieurs fois une personne; non stock.",
+          "en": "Crossings may count individuals repeatedly; not stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "ss-administrative-6",
+        "reportKey": "562036b205efd8f1",
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / DCRNPI",
+        "url": "https://www.nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "2024 migration statistics; entries by sex/nationality",
+        "indicator": {
+          "fr": "Entrées, nationalité éthiopienne",
+          "en": "Entries, Ethiopian nationality"
+        },
+        "value": 19371,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "entrées",
+          "en": "entries"
+        },
+        "definition": {
+          "fr": "Entrées frontalières administratives 2024.",
+          "en": "Administrative border entries in 2024."
+        },
+        "method": {
+          "fr": "Registres DCRNPI compilés par NBS.",
+          "en": "DCRNPI records compiled by NBS."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Passages pouvant compter plusieurs fois une personne; non stock.",
+          "en": "Crossings may count individuals repeatedly; not stock."
         },
         "sourceStatus": "verified",
         "category": "administrative"

@@ -4,6 +4,7 @@
 import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {countryData} from '../src/data/countries.js';
 const args=process.argv.slice(2),partial=args.includes('--allow-partial'),paths=args.filter(x=>x!=='--allow-partial');
 const research=paths[0];if(!research)throw Error('Specify the research directory');
@@ -26,7 +27,7 @@ const bilingual=x=> {
   return parts.length===2?{fr:parts[0],en:parts[1]}:{fr:str,en:str};
 };
 const plain=x=>x==null?null:String(x);
-function validatedSource(s,iso,category){
+function validatedSource(s,iso,category,index){
   assert.ok(s.title&&s.institution,iso+': source title and institution');
   const u=new URL(s.url);
   assert.ok(u.protocol==='https:'||u.protocol==='http:',iso+': invalid public URL');
@@ -35,7 +36,9 @@ function validatedSource(s,iso,category){
   const rel=s.valueRelation||s.valueQualifier||'eq';
   const relation=({greaterThan:'gt',lessThan:'lt',greaterOrEqual:'gte',lessOrEqual:'lte',approximate:'approx'})[rel]||rel;
   assert.ok(['gt','lt','gte','lte','eq','approx'].includes(relation),iso+': unrecognised bound '+relation);
-  return {title:plain(s.title),institution:plain(s.institution),url:u.href,portal:plain(s.portal),
+  const reportUrl=new URL(u.href);reportUrl.hash='';
+  const reportKey=createHash('sha256').update(reportUrl.href).digest('hex').slice(0,16);
+  return {observationId:iso+'-'+category+'-'+index,reportKey,title:plain(s.title),institution:plain(s.institution),url:u.href,portal:plain(s.portal),
     referenceDate:plain(s.referenceDate),publicationDate:plain(s.publicationDate),pageTable:plain(s.pageTable),
     indicator:bilingual(s.indicator),value:s.value,valueRelation:relation,unit:bilingual(s.unit),
     definition:bilingual(s.definition),method:bilingual(s.method),territorialScope:bilingual(s.territorialScope),
@@ -58,7 +61,7 @@ for(const fn of readdirSync(join(research,'records')).filter(f=>/^[a-z]{2}\.json
     notes:bilingual(c.notes)};
   for(const k of categories){
     assert.ok(c[k]&&statuses.has(c[k].status)&&Array.isArray(c[k].sources),iso+': missing category '+k);
-    out[k]={status:c[k].status,note:bilingual(c[k].note),sources:c[k].sources.map(s=>validatedSource(s,iso,k))};
+    out[k]={status:c[k].status,note:bilingual(c[k].note),sources:c[k].sources.map((s,i)=>validatedSource(s,iso,k,i))};
   }
   records.push(out);
 }
@@ -74,11 +77,11 @@ const registry={schemaVersion,checkedAt:records.map(c=>c.checkedAt).sort().at(-1
 mkdirSync(output,{recursive:true});
 writeFileSync(join(output,'registry.json'),JSON.stringify(registry,null,2)+'\n');
 for(const c of records)writeFileSync(join(output,c.iso2+'.json'),JSON.stringify(c,null,2)+'\n');
-const fields=['iso2','country_fr','country_en','category','status','source_status','institution','title','url','portal','reference_date','publication_date','page_table','indicator_fr','indicator_en','value','value_relation','unit_fr','unit_en','definition_fr','definition_en','method_fr','method_en','territorial_scope_fr','territorial_scope_en','comparability','limitation_fr','limitation_en','category_note_fr','category_note_en','un_desa_2024','un_desa_source_type','un_desa_reference_date','un_desa_destination_name','un_desa_url','comparison_status','comparison_reason_fr','comparison_reason_en','country_notes_fr','country_notes_en','checked_at'];
+const fields=['iso2','country_fr','country_en','category','status','source_status','observation_id','report_key','institution','title','url','portal','reference_date','publication_date','page_table','indicator_fr','indicator_en','value','value_relation','unit_fr','unit_en','definition_fr','definition_en','method_fr','method_en','territorial_scope_fr','territorial_scope_en','comparability','limitation_fr','limitation_en','category_note_fr','category_note_en','un_desa_2024','un_desa_source_type','un_desa_reference_date','un_desa_destination_name','un_desa_url','comparison_status','comparison_reason_fr','comparison_reason_en','country_notes_fr','country_notes_en','checked_at'];
 const lines=[fields];
 for(const c of records)for(const k of categories){
   const cat=c[k],sources=cat.sources.length?cat.sources:[null];
-  for(const s of sources)lines.push([c.iso2,c.countryFr,c.countryEn,k,cat.status,s?.sourceStatus,s?.institution,s?.title,s?.url,s?.portal,s?.referenceDate,s?.publicationDate,s?.pageTable,s?.indicator?.fr,s?.indicator?.en,s?.value,s?.valueRelation,s?.unit?.fr,s?.unit?.en,s?.definition?.fr,s?.definition?.en,s?.method?.fr,s?.method?.en,s?.territorialScope?.fr,s?.territorialScope?.en,s?.comparability,s?.limitation?.fr,s?.limitation?.en,cat.note?.fr,cat.note?.en,c.unDesa2024.value,c.unDesa2024.sourceType,c.unDesa2024.referenceDate,c.unDesa2024.destinationName,c.unDesa2024.url,c.comparison.status,c.comparison.reason?.fr,c.comparison.reason?.en,c.notes?.fr,c.notes?.en,c.checkedAt]);
+  for(const s of sources)lines.push([c.iso2,c.countryFr,c.countryEn,k,cat.status,s?.sourceStatus,s?.observationId,s?.reportKey,s?.institution,s?.title,s?.url,s?.portal,s?.referenceDate,s?.publicationDate,s?.pageTable,s?.indicator?.fr,s?.indicator?.en,s?.value,s?.valueRelation,s?.unit?.fr,s?.unit?.en,s?.definition?.fr,s?.definition?.en,s?.method?.fr,s?.method?.en,s?.territorialScope?.fr,s?.territorialScope?.en,s?.comparability,s?.limitation?.fr,s?.limitation?.en,cat.note?.fr,cat.note?.en,c.unDesa2024.value,c.unDesa2024.sourceType,c.unDesa2024.referenceDate,c.unDesa2024.destinationName,c.unDesa2024.url,c.comparison.status,c.comparison.reason?.fr,c.comparison.reason?.en,c.notes?.fr,c.notes?.en,c.checkedAt]);
 }
 const csv=x=>{if(x==null)return '""';let t=String(x);if(typeof x==='string'&&/^[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
 writeFileSync(join(output,'observations.csv'),'\ufeff'+lines.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n');

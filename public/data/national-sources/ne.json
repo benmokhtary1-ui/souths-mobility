@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Cinquième RGPH prévu, résultats non localisés.",
-    "en": "Fifth census planned, results not located."
+    "fr": "Cinquième RGPH prévu, résultats non localisés. Graphique 8 : somme des effectifs régionaux nés à l’étranger; nationalité étrangère distincte.",
+    "en": "Fifth census planned, results not located. Graph 8: sum of regional foreign-born counts; foreign citizenship is distinct."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ne-census-0",
+        "reportKey": "bec264b2fff8b794",
         "title": "RGP/H 2012 – Rapport sur la migration",
         "institution": "INS Niger",
         "url": "https://www.stat-niger.org/wp-content/uploads/2020/05/MIGRATION.pdf",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "ne-census-1",
+        "reportKey": "bec264b2fff8b794",
         "title": "RGP/H 2012 – Rapport sur la migration",
         "institution": "INS Niger",
         "url": "https://www.stat-niger.org/wp-content/uploads/2020/05/MIGRATION.pdf",
@@ -104,6 +108,126 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "ne-census-2",
+        "reportKey": "bec264b2fff8b794",
+        "title": "RGP/H 2012 – Rapport sur la migration",
+        "institution": "INS Niger",
+        "url": "https://www.stat-niger.org/wp-content/uploads/2020/05/MIGRATION.pdf#page=13",
+        "portal": null,
+        "referenceDate": "2012-12-10–24",
+        "publicationDate": "2015 (approx.)",
+        "pageTable": "Indicateurs synthétiques, p. xii PDF p.13",
+        "indicator": {
+          "fr": "Hommes de nationalité étrangère",
+          "en": "Male residents of foreign citizenship"
+        },
+        "value": 60622,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère résidente selon sexe.",
+          "en": "Foreign-citizen resident population by sex."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Niger",
+          "en": "Niger"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population, données 2012.",
+          "en": "Subpopulation, 2012 data."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ne-census-3",
+        "reportKey": "bec264b2fff8b794",
+        "title": "RGP/H 2012 – Rapport sur la migration",
+        "institution": "INS Niger",
+        "url": "https://www.stat-niger.org/wp-content/uploads/2020/05/MIGRATION.pdf#page=13",
+        "portal": null,
+        "referenceDate": "2012-12-10–24",
+        "publicationDate": "2015 (approx.)",
+        "pageTable": "Indicateurs synthétiques, p. xii PDF p.13",
+        "indicator": {
+          "fr": "Femmes de nationalité étrangère",
+          "en": "Female residents of foreign citizenship"
+        },
+        "value": 63264,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère résidente selon sexe.",
+          "en": "Foreign-citizen resident population by sex."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Niger",
+          "en": "Niger"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population, données 2012.",
+          "en": "Subpopulation, 2012 data."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ne-census-4",
+        "reportKey": "d68147b082a997a7",
+        "title": "Rapport national sur le progrès vers l’atteinte des ODD, édition 2026",
+        "institution": "INS Niger",
+        "url": "https://stat-niger.org/wp-content/uploads/RNDH/RNODD_2026.pdf#page=193",
+        "portal": null,
+        "referenceDate": "2025",
+        "publicationDate": "2026-12",
+        "pageTable": "Communiqué / rapport officiel",
+        "indicator": {
+          "fr": "Dernier RGPH confirmé : 2012 ; nouveau stock non localisé",
+          "en": "Latest confirmed census: 2012; new stock not located"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Le rapport officiel précise que le dernier RGPH date de 2012, travaux du cinquième engagés depuis 2023.",
+          "en": "Official report confirms latest census in 2012; preparations for fifth census started in 2023."
+        },
+        "method": {
+          "fr": "Information officielle sur le calendrier censitaire.",
+          "en": "Official information on census calendar."
+        },
+        "territorialScope": {
+          "fr": "National",
+          "en": "National"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucune nouvelle valeur de stock migratoire vérifiée ; ne pas confondre calendrier et résultats.",
+          "en": "No new verified migrant stock figure; do not conflate census schedule with results."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +239,8 @@
     },
     "sources": [
       {
+        "observationId": "ne-migration_survey_report-0",
+        "reportKey": "4972c5ac53680f2d",
         "title": "Rapport d’exécution ETFM 2023",
         "institution": "INS/BCEAO",
         "url": "https://stat-niger.org/anado/index.php/catalog/192",
@@ -162,6 +288,8 @@
     },
     "sources": [
       {
+        "observationId": "ne-administrative-0",
+        "reportKey": "5f6f69fd9104ff62",
         "title": "National report to CMW",
         "institution": "Government of Niger",
         "url": "https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=gjNMNR5ZUavGFWLJHgW0wc5v5KIIZ5SluUUT9GCMXQtqfAQhuiuZMLBi0%2F4tYTLhbtJmX7We7NFIu5qAPzSYgw%3D%3D",

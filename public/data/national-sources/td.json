@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "INSEED confirme fin de collecte RGPH3 le 6 août 2026 et préparation des résultats préliminaires : https://inseed.td/actualites/rgph-3-le-bctr-s-attele-aux-resultats-preliminaires ; ECOSIT5 2022 repérée sans résultats migratoires localisés.",
-    "en": "INSEED confirms RGPH3 fieldwork closed 6 Aug 2026 and preliminary results being prepared; ECOSIT5 2022 found but migration results not located."
+    "fr": "INSEED confirme fin de collecte RGPH3 le 6 août 2026 et préparation des résultats préliminaires : https://inseed.td/actualites/rgph-3-le-bctr-s-attele-aux-resultats-preliminaires ; ECOSIT5 2022 repérée sans résultats migratoires localisés. Le chiffre 102 675 est limité aux résidents sédentaires en ménages ordinaires. RGPH 2026 en collecte, résultats migratoires non identifiés.",
+    "en": "INSEED confirms RGPH3 fieldwork closed 6 Aug 2026 and preliminary results being prepared; ECOSIT5 2022 found but migration results not located. 102,675 covers sedentary ordinary-household residents only. 2026 census migration results not identified."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "td-census-0",
+        "reportKey": "b97f9bc66b292837",
         "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
         "institution": "INSEED",
         "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "td-census-1",
+        "reportKey": "180860b4eaf9d48f",
         "title": "RGPH2 Résultats définitifs",
         "institution": "INSEED",
         "url": "https://www.inseed.td/index.php/statistiques-sociales-et-demographiques/rpports-rgph/send/48-rapports-rgph/63-rapport-resultats2#page=21",
@@ -104,6 +108,86 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "td-census-2",
+        "reportKey": "b97f9bc66b292837",
+        "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
+        "portal": "https://anad.inseed.td/index.php/catalog/26",
+        "referenceDate": "2009",
+        "publicationDate": "2023-05",
+        "pageTable": "PDF p.13",
+        "indicator": {
+          "fr": "Part des résidents nés à l’étranger",
+          "en": "Share of foreign-born residents"
+        },
+        "value": 1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des résidents sédentaires en ménages ordinaires.",
+          "en": "Published share of sedentary residents in ordinary households."
+        },
+        "method": {
+          "fr": "RGPH2 national, tableau rétrospectif INSEED.",
+          "en": "RGPH2 national census, retrospective INSEED table."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Exclut les populations hors du périmètre; taux arrondi.",
+          "en": "Excludes populations outside scope; rounded rate."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "td-census-3",
+        "reportKey": "b97f9bc66b292837",
+        "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
+        "portal": "https://anad.inseed.td/index.php/catalog/26",
+        "referenceDate": "2009",
+        "publicationDate": "2023-05",
+        "pageTable": "PDF p.13",
+        "indicator": {
+          "fr": "Part des nés à l’étranger nés en Afrique",
+          "en": "Foreign-born persons born in Africa, share"
+        },
+        "value": 98.9,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des personnes nées hors du Tchad et en Afrique.",
+          "en": "Published share of foreign-born persons born in Africa."
+        },
+        "method": {
+          "fr": "RGPH2 national, tableau rétrospectif INSEED.",
+          "en": "RGPH2 national census, retrospective INSEED table."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population sédentaire en ménages ordinaires; taux arrondi.",
+          "en": "Sedentary ordinary-household population; rounded rate."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +199,8 @@
     },
     "sources": [
       {
+        "observationId": "td-migration_survey_report-0",
+        "reportKey": "b97f9bc66b292837",
         "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
         "institution": "INSEED",
         "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
@@ -162,6 +248,8 @@
     },
     "sources": [
       {
+        "observationId": "td-administrative-0",
+        "reportKey": "0b29fc6c5c462419",
         "title": "Tchad : personnes déplacées de force, novembre 2026",
         "institution": "CNARR / HCR / Cluster CCCM / OIM-DTM",
         "url": "https://data.unhcr.org/fr/documents/download/125123#page=1",
@@ -195,6 +283,86 @@
         "limitation": {
           "fr": "Réfugiés seulement, non ensemble des migrants; données novembre 2026.",
           "en": "Refugees only, not all migrants; November 2026."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "td-administrative-1",
+        "reportKey": "0b29fc6c5c462419",
+        "title": "Tchad : personnes déplacées de force, novembre 2026",
+        "institution": "CNARR / HCR / Cluster CCCM / OIM-DTM",
+        "url": "https://data.unhcr.org/fr/documents/download/125123#page=1",
+        "portal": "https://data.unhcr.org/fr/country/tcd",
+        "referenceDate": "2026-11",
+        "publicationDate": "2026-12",
+        "pageTable": "p.1, tableau",
+        "indicator": {
+          "fr": "Demandeurs d’asile",
+          "en": "Asylum seekers"
+        },
+        "value": 9538,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population enregistrée dans le dispositif de protection.",
+          "en": "Registered protection population."
+        },
+        "method": {
+          "fr": "Registres et suivi opérationnel conjoint gouvernement/organisations internationales.",
+          "en": "Joint government/international organisation registration and operational monitoring."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Catégorie de protection et non stock de naissance/citoyenneté.",
+          "en": "Protection category, not birthplace/citizenship stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "td-administrative-2",
+        "reportKey": "0b29fc6c5c462419",
+        "title": "Tchad : personnes déplacées de force, novembre 2026",
+        "institution": "CNARR / HCR / Cluster CCCM / OIM-DTM",
+        "url": "https://data.unhcr.org/fr/documents/download/125123#page=1",
+        "portal": "https://data.unhcr.org/fr/country/tcd",
+        "referenceDate": "2026-11",
+        "publicationDate": "2026-12",
+        "pageTable": "p.1, tableau",
+        "indicator": {
+          "fr": "Réfugiés soudanais",
+          "en": "Sudanese refugees"
+        },
+        "value": 1381012,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population enregistrée dans le dispositif de protection.",
+          "en": "Registered protection population."
+        },
+        "method": {
+          "fr": "Registres et suivi opérationnel conjoint gouvernement/organisations internationales.",
+          "en": "Joint government/international organisation registration and operational monitoring."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Catégorie de protection et non stock de naissance/citoyenneté.",
+          "en": "Protection category, not birthplace/citizenship stock."
         },
         "sourceStatus": "verified",
         "category": "administrative"

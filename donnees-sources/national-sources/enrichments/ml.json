@@ -1,0 +1,522 @@
+{
+  "iso2": "ml",
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  },
+  "additions": {
+    "census": [
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=136",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "§6.6.1.1 tableau 6.17, PDF p.136",
+        "indicator": {
+          "fr": "Résidents étrangers à Bamako",
+          "en": "Foreign-national residents in Bamako"
+        },
+        "value": 42312,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalités étrangères dans les ménages ordinaires à Bamako.",
+          "en": "Foreign nationals in ordinary households in Bamako."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=136",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "§6.6.1.1 tableau 6.17, PDF p.136",
+        "indicator": {
+          "fr": "Personnes apatrides",
+          "en": "Stateless persons"
+        },
+        "value": 613,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Apatrides en ménages ordinaires, catégorie séparée.",
+          "en": "Stateless persons in ordinary households, separate category."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=136",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "§6.6.1.1 tableau 6.17, PDF p.136",
+        "indicator": {
+          "fr": "Part de nationalité étrangère",
+          "en": "Foreign-national share"
+        },
+        "value": 0.4,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de population en ménages ordinaires.",
+          "en": "Share of ordinary household population."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Hommes",
+          "en": "Foreign-national residents: Men"
+        },
+        "value": 46954,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Femmes",
+          "en": "Foreign-national residents: Women"
+        },
+        "value": 47965,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Burkina Faso",
+          "en": "Foreign-national residents: Burkina Faso"
+        },
+        "value": 26824,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Côte d’Ivoire",
+          "en": "Foreign-national residents: Côte d’Ivoire"
+        },
+        "value": 20668,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Guinée",
+          "en": "Foreign-national residents: Guinea"
+        },
+        "value": 14758,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Niger",
+          "en": "Foreign-national residents: Niger"
+        },
+        "value": 4426,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Mauritanie",
+          "en": "Foreign-national residents: Mauritania"
+        },
+        "value": 1553,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Sénégal",
+          "en": "Foreign-national residents: Senegal"
+        },
+        "value": 5717,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Algérie",
+          "en": "Foreign-national residents: Algeria"
+        },
+        "value": 278,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Autres pays africains",
+          "en": "Foreign-national residents: Other African countries"
+        },
+        "value": 17397,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=28",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "p.XXIV, liste des indicateurs",
+        "indicator": {
+          "fr": "Résidents étrangers : Autres pays non africains",
+          "en": "Foreign-national residents: Other non-African countries"
+        },
+        "value": 2236,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population étrangère en ménages ordinaires, ventilation sexe / nationalité.",
+          "en": "Foreign nationals in ordinary households by sex / citizenship."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "National indicators presented in their original statistical universe."
+  }
+}

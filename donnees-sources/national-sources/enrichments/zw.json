@@ -1,0 +1,270 @@
+{
+  "iso2": "zw",
+  "additions": {
+    "census": [
+      {
+        "title": "Migration report, 2022 Population and Housing Census",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/publications/Population/population/phc2022/Migration_2022_PHC_Report_Final.pdf#page=10",
+        "referenceDate": "2022-04",
+        "publicationDate": "rapport PHC 2022",
+        "pageTable": "Table 1, printed p.7",
+        "indicator": {
+          "fr": "Nés en Afrique du Sud",
+          "en": "Born in South Africa"
+        },
+        "value": 137594,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées en Afrique du Sud du rapport migratoire.",
+          "en": "Persons born in South Africa in migration report."
+        },
+        "method": {
+          "fr": "Recensement de facto; résidence habituelle seuil 12 mois.",
+          "en": "De facto census; usual residence 12-month threshold."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pays de naissance, non nationalité.",
+          "en": "Country of birth, not nationality."
+        },
+        "sourceStatus": "verified",
+        "portal": null
+      },
+      {
+        "title": "Zimbabwe 2022 PHC Gender Thematic Report, final draft January 2025",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/Census/Zimbabwe_2022_PHC_Gender_thematic_FINAL_DRAFT_Jan_25.pdf#page=17",
+        "referenceDate": "2022-04",
+        "publicationDate": "2025-01 final draft",
+        "pageTable": "PDF p.17",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 122945,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation du rapport genre (246 017 nés à l’étranger).",
+          "en": "Gender report breakdown (246,017 foreign-born)."
+        },
+        "method": {
+          "fr": "Analyse thématique du même PHC, version final draft.",
+          "en": "Thematic analysis of same PHC, final draft."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Rapport genre au total différent de 236 246 du rapport migration; ne pas combiner.",
+          "en": "Gender report has different total from 236,246 in migration report; do not combine."
+        },
+        "sourceStatus": "partial",
+        "portal": null
+      },
+      {
+        "title": "Zimbabwe 2022 PHC Gender Thematic Report, final draft January 2025",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/Census/Zimbabwe_2022_PHC_Gender_thematic_FINAL_DRAFT_Jan_25.pdf#page=17",
+        "referenceDate": "2022-04",
+        "publicationDate": "2025-01 final draft",
+        "pageTable": "PDF p.17",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 123072,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation du rapport genre (246 017 nés à l’étranger).",
+          "en": "Gender report breakdown (246,017 foreign-born)."
+        },
+        "method": {
+          "fr": "Analyse thématique du même PHC, version final draft.",
+          "en": "Thematic analysis of same PHC, final draft."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Rapport genre au total différent de 236 246 du rapport migration; ne pas combiner.",
+          "en": "Gender report has different total from 236,246 in migration report; do not combine."
+        },
+        "sourceStatus": "partial",
+        "portal": null
+      },
+      {
+        "title": "Zimbabwe 2022 PHC Gender Thematic Report, final draft January 2025",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/Census/Zimbabwe_2022_PHC_Gender_thematic_FINAL_DRAFT_Jan_25.pdf#page=17",
+        "referenceDate": "2022-04",
+        "publicationDate": "2025-01 final draft",
+        "pageTable": "PDF p.17",
+        "indicator": {
+          "fr": "Part née à l’étranger",
+          "en": "Foreign-born population share"
+        },
+        "value": 1.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Ventilation du rapport genre (246 017 nés à l’étranger).",
+          "en": "Gender report breakdown (246,017 foreign-born)."
+        },
+        "method": {
+          "fr": "Analyse thématique du même PHC, version final draft.",
+          "en": "Thematic analysis of same PHC, final draft."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Rapport genre au total différent de 236 246 du rapport migration; ne pas combiner.",
+          "en": "Gender report has different total from 236,246 in migration report; do not combine."
+        },
+        "sourceStatus": "partial",
+        "portal": null
+      },
+      {
+        "title": "Zimbabwe 2022 PHC Gender Thematic Report, final draft January 2025",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/Census/Zimbabwe_2022_PHC_Gender_thematic_FINAL_DRAFT_Jan_25.pdf#page=74",
+        "referenceDate": "2022-04",
+        "publicationDate": "2025-01 final draft",
+        "pageTable": "PDF p.74",
+        "indicator": {
+          "fr": "Nés à l’étranger résidents habituels",
+          "en": "Usually resident foreign-born persons"
+        },
+        "value": 222773,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents habituels parmi les 246 017 nés à l’étranger du rapport genre.",
+          "en": "Usual residents among 246,017 foreign-born people in gender report."
+        },
+        "method": {
+          "fr": "Analyse thématique du même PHC, version final draft.",
+          "en": "Thematic analysis of same PHC, final draft."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Périmètre différent du rapport migration.",
+          "en": "Different scope from migration report."
+        },
+        "sourceStatus": "partial",
+        "portal": null
+      },
+      {
+        "title": "Zimbabwe 2022 PHC Gender Thematic Report, final draft January 2025",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/Census/Zimbabwe_2022_PHC_Gender_thematic_FINAL_DRAFT_Jan_25.pdf#page=17",
+        "referenceDate": "2022-04",
+        "publicationDate": "2025-01 final draft",
+        "pageTable": "PDF p.17",
+        "indicator": {
+          "fr": "Émigrantes",
+          "en": "Female emigrants"
+        },
+        "value": 371915,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des 908 914 émigrants recensés par le rapport genre.",
+          "en": "Breakdown of 908,914 emigrants reported in gender report."
+        },
+        "method": {
+          "fr": "Analyse thématique du même PHC, version final draft.",
+          "en": "Thematic analysis of same PHC, final draft."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déclarations du recensement, non stocks mesurés dans les pays d’accueil.",
+          "en": "Census reports, not stocks measured in destination countries."
+        },
+        "sourceStatus": "partial",
+        "portal": null
+      },
+      {
+        "title": "Zimbabwe 2022 PHC Gender Thematic Report, final draft January 2025",
+        "institution": "ZIMSTAT",
+        "url": "https://www.zimstat.co.zw/wp-content/uploads/Census/Zimbabwe_2022_PHC_Gender_thematic_FINAL_DRAFT_Jan_25.pdf#page=17",
+        "referenceDate": "2022-04",
+        "publicationDate": "2025-01 final draft",
+        "pageTable": "PDF p.17",
+        "indicator": {
+          "fr": "Émigrants hommes",
+          "en": "Male emigrants"
+        },
+        "value": 536999,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ventilation des 908 914 émigrants recensés par le rapport genre.",
+          "en": "Breakdown of 908,914 emigrants reported in gender report."
+        },
+        "method": {
+          "fr": "Analyse thématique du même PHC, version final draft.",
+          "en": "Thematic analysis of same PHC, final draft."
+        },
+        "territorialScope": {
+          "fr": "Zimbabwe",
+          "en": "Zimbabwe"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déclarations du recensement, non stocks mesurés dans les pays d’accueil.",
+          "en": "Census reports, not stocks measured in destination countries."
+        },
+        "sourceStatus": "partial",
+        "portal": null
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Le rapport migration définit le chiffre principal; le rapport genre présente une population différente, signalée séparément.",
+    "en": "Migration report defines the primary indicator; gender report presents a different population, separately identified."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "birthplace"
+  }
+}

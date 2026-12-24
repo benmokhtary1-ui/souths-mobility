@@ -1,0 +1,162 @@
+{
+  "iso2": "gm",
+  "additions": {
+    "census": [
+      {
+        "title": "2024 Population and Housing Census Preliminary Report",
+        "institution": "Gambia Bureau of Statistics (GBoS)",
+        "url": "https://www.gbosdata.org/downloads-file/544-2024-gphc-preliminary-report#page=18",
+        "referenceDate": "2024-05 à 2024-06",
+        "publicationDate": "2024",
+        "pageTable": "Table 1 p.11 (PDF p.18)",
+        "indicator": {
+          "fr": "Ressortissants sénégalais",
+          "en": "Senegalese nationals"
+        },
+        "value": 40849,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de nationalité publiée dans le tableau 1, non pays de naissance.",
+          "en": "Nationality category published in table 1, not birthplace."
+        },
+        "method": {
+          "fr": "Recensement numérique, tableau préliminaire.",
+          "en": "Digital census, preliminary table."
+        },
+        "territorialScope": {
+          "fr": "Gambie, périmètre national",
+          "en": "The Gambia, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité étrangère, non lieu de naissance; non déclarés exclus du numérateur. Les 40 849 Sénégalais et 36 077 Guinéens constituent les principaux groupes.",
+          "en": "Foreign nationality, not place of birth; unstated excluded from numerator. Senegalese (40,849) and Guineans (36,077) are the main groups."
+        },
+        "portal": "https://www.gbosdata.org/downloads/157-2024-population-and-housing-census",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2024 Population and Housing Census Preliminary Report",
+        "institution": "Gambia Bureau of Statistics (GBoS)",
+        "url": "https://www.gbosdata.org/downloads-file/544-2024-gphc-preliminary-report#page=18",
+        "referenceDate": "2024-05 à 2024-06",
+        "publicationDate": "2024",
+        "pageTable": "Table 1 p.11 (PDF p.18)",
+        "indicator": {
+          "fr": "Ressortissants guinéens",
+          "en": "Guinean nationals"
+        },
+        "value": 36077,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de nationalité publiée dans le tableau 1, non pays de naissance.",
+          "en": "Nationality category published in table 1, not birthplace."
+        },
+        "method": {
+          "fr": "Recensement numérique, tableau préliminaire.",
+          "en": "Digital census, preliminary table."
+        },
+        "territorialScope": {
+          "fr": "Gambie, périmètre national",
+          "en": "The Gambia, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité étrangère, non lieu de naissance; non déclarés exclus du numérateur. Les 40 849 Sénégalais et 36 077 Guinéens constituent les principaux groupes.",
+          "en": "Foreign nationality, not place of birth; unstated excluded from numerator. Senegalese (40,849) and Guineans (36,077) are the main groups."
+        },
+        "portal": "https://www.gbosdata.org/downloads/157-2024-population-and-housing-census",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2024 Population and Housing Census Preliminary Report",
+        "institution": "Gambia Bureau of Statistics (GBoS)",
+        "url": "https://www.gbosdata.org/downloads-file/544-2024-gphc-preliminary-report#page=18",
+        "referenceDate": "2024-05 à 2024-06",
+        "publicationDate": "2024",
+        "pageTable": "Table 1 p.11 (PDF p.18)",
+        "indicator": {
+          "fr": "Ressortissants sierra-léonais",
+          "en": "Sierra Leonean nationals"
+        },
+        "value": 9645,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de nationalité publiée dans le tableau 1, non pays de naissance.",
+          "en": "Nationality category published in table 1, not birthplace."
+        },
+        "method": {
+          "fr": "Recensement numérique, tableau préliminaire.",
+          "en": "Digital census, preliminary table."
+        },
+        "territorialScope": {
+          "fr": "Gambie, périmètre national",
+          "en": "The Gambia, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité étrangère, non lieu de naissance; non déclarés exclus du numérateur. Les 40 849 Sénégalais et 36 077 Guinéens constituent les principaux groupes.",
+          "en": "Foreign nationality, not place of birth; unstated excluded from numerator. Senegalese (40,849) and Guineans (36,077) are the main groups."
+        },
+        "portal": "https://www.gbosdata.org/downloads/157-2024-population-and-housing-census",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "2024 Population and Housing Census Preliminary Report",
+        "institution": "Gambia Bureau of Statistics (GBoS)",
+        "url": "https://www.gbosdata.org/downloads-file/544-2024-gphc-preliminary-report#page=18",
+        "referenceDate": "2024-05 à 2024-06",
+        "publicationDate": "2024",
+        "pageTable": "Table 1 p.11 (PDF p.18)",
+        "indicator": {
+          "fr": "Ressortissants nigérians",
+          "en": "Nigerian nationals"
+        },
+        "value": 8104,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Catégorie de nationalité publiée dans le tableau 1, non pays de naissance.",
+          "en": "Nationality category published in table 1, not birthplace."
+        },
+        "method": {
+          "fr": "Recensement numérique, tableau préliminaire.",
+          "en": "Digital census, preliminary table."
+        },
+        "territorialScope": {
+          "fr": "Gambie, périmètre national",
+          "en": "The Gambia, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité étrangère, non lieu de naissance; non déclarés exclus du numérateur. Les 40 849 Sénégalais et 36 077 Guinéens constituent les principaux groupes.",
+          "en": "Foreign nationality, not place of birth; unstated excluded from numerator. Senegalese (40,849) and Guineans (36,077) are the main groups."
+        },
+        "portal": "https://www.gbosdata.org/downloads/157-2024-population-and-housing-census",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Le total étranger est une somme explicite de catégories publiées, excluant les nationalités non déclarées. Enquête emploi 15+ non comparable.",
+    "en": "Foreign-national total is explicitly a sum of reported categories excluding unstated; labour survey aged 15+ not comparable."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreign-nationality"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "iso2": "cf",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Confirmation de la publication du 10 décembre 2026 des résultats principaux du RGPH4; aucune ventilation migratoire repérée. Ne pas remplacer le stock ONU par la population totale.",
+    "en": "Main RGPH4 results release confirmed 10 December 2026; no migration breakdown found. Total population cannot replace UN stock."
+  }
+}

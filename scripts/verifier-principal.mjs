@@ -6,7 +6,7 @@ const scripts = [
   'verifier-l-echelle','verifier-les-comptes','relever-les-definitions-doubles',
   'relever-les-attributions','verifier-communautes','verifier-comparaisons',
   'verifier-corridors','verifier-parcours','verifier-donnees-africaines','verifier-pdf','verifier-perimetres',
-  'verifier-sejours','verifier-traites','verifier-visas','verifier-la-nuit','verifier-glossaire-interactif','verifier-corpus-differe','verifier-transferts','verifier-mesures-pairees','verifier-analyses-mobilites','verifier-harmonisation','verifier-sources-nationales',
+  'verifier-sejours','verifier-traites','verifier-visas','verifier-la-nuit','verifier-glossaire-interactif','verifier-corpus-differe','verifier-transferts','verifier-mesures-pairees','verifier-analyses-mobilites','verifier-harmonisation','verifier-sources-nationales','verifier-priorite-nationale',
 ];
 const failed=[];
 for (const script of scripts) {

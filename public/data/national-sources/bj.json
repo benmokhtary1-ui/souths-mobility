@@ -19,14 +19,16 @@
     }
   },
   "notes": {
-    "fr": "Le dernier résultat vérifié est ancien ; une enquête nationale plus récente documente aussi migrations internes et retours.",
-    "en": "Latest verified census figure is older; newer national survey also captures internal migration and returns."
+    "fr": "Le dernier résultat vérifié est ancien ; une enquête nationale plus récente documente aussi migrations internes et retours. Résultat EMB-2 pondéré/extrapolé distinct des nombres bruts du catalogue NADA. RGPH5 résultats détaillés non localisés.",
+    "en": "Latest verified census figure is older; newer national survey also captures internal migration and returns. Weighted/extrapolated EMB-2 estimate distinct from raw NADA catalogue counts. RGPH5 detailed results not located."
   },
   "census": {
     "status": "partial",
     "note": null,
     "sources": [
       {
+        "observationId": "bj-census-0",
+        "reportKey": "4b3366989190b2cb",
         "title": "Deuxième enquête sur la migration au Bénin (EMB2) · rappel RGPH4",
         "institution": "INStaD",
         "url": "https://www.instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/EMB-2_Rapport%20d%27analyse.pdf#page=52",
@@ -65,6 +67,8 @@
         "category": "census"
       },
       {
+        "observationId": "bj-census-1",
+        "reportKey": "3daa7fa249147c23",
         "title": "RGPH5 — cartographie générale",
         "institution": "INStaD",
         "url": "https://rgph5.instad.bj/2024/02/19/rgph5-le-dg-laurent-hounsa-lance-la-formation-de-la-cartographie-generale/",
@@ -106,6 +110,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "bj-migration_survey_report-0",
+        "reportKey": "4b3366989190b2cb",
         "title": "Deuxième enquête sur la migration au Bénin (EMB2)",
         "institution": "INStaD",
         "url": "https://www.instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/EMB-2_Rapport%20d%27analyse.pdf#page=24",
@@ -142,6 +148,86 @@
         },
         "sourceStatus": "verified",
         "category": "migration_survey_report"
+      },
+      {
+        "observationId": "bj-migration_survey_report-1",
+        "reportKey": "1dce4a2296d1d9fd",
+        "title": "EMB-2 rapport d’analyse",
+        "institution": "INStaD",
+        "url": "https://instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/Rapport_Analyse_Enquete_Migration_Benin_deuxieme-edition.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2020-08-24/2020-11-30",
+        "publicationDate": "2024-10-17",
+        "pageTable": "p.43 §1.6.2 note 7",
+        "indicator": {
+          "fr": "Émigrants de 15 ans ou plus estimés à partir des ménages",
+          "en": "Estimated emigrants aged 15+ reported by households"
+        },
+        "value": 647723,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes ayant quitté le ménage pour s’installer hors Bénin pendant au moins six mois, estimation extrapolée à la population de 15 ans et plus.",
+          "en": "People leaving the household to settle abroad for at least six months, extrapolated to the population aged 15+."
+        },
+        "method": {
+          "fr": "Enquête probabiliste EMB-2, extrapolation publiée.",
+          "en": "Probabilistic EMB-2 survey, published extrapolation."
+        },
+        "territorialScope": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déclarations de ménages restés au pays, pas diaspora exhaustive ni départs annuels.",
+          "en": "Reports by remaining households, not comprehensive diaspora or annual departures."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "observationId": "bj-migration_survey_report-2",
+        "reportKey": "1dce4a2296d1d9fd",
+        "title": "EMB-2 rapport d’analyse",
+        "institution": "INStaD",
+        "url": "https://instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/Rapport_Analyse_Enquete_Migration_Benin_deuxieme-edition.pdf#page=44",
+        "portal": null,
+        "referenceDate": "2020",
+        "publicationDate": "2024-10-17",
+        "pageTable": "p.43 §1.6.2",
+        "indicator": {
+          "fr": "Part du Nigéria parmi destinations déclarées des émigrants",
+          "en": "Nigeria share among reported emigrant destinations"
+        },
+        "value": 54.1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part du Nigéria parmi destinations déclarées des émigrants",
+          "en": "Nigeria share among reported emigrant destinations"
+        },
+        "method": {
+          "fr": "Enquête EMB-2 ; répartition publiée.",
+          "en": "EMB-2 survey, published distribution."
+        },
+        "territorialScope": {
+          "fr": "Bénin",
+          "en": "Benin"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part de destination déclarée, pas un stock bilatéral.",
+          "en": "Reported destination share, not bilateral stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
       }
     ]
   },
@@ -150,6 +236,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "bj-administrative-0",
+        "reportKey": "97fc23cd64a42060",
         "title": "Attributions de la DEI",
         "institution": "Direction de l’Émigration et de l’Immigration",
         "url": "https://dei.gouv.bj/attribution/",

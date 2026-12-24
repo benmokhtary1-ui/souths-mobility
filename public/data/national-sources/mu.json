@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recensement, rapport analytique de novembre 2026, enquête SEE et administration du travail consultés.",
-    "en": "Census, November 2026 analytical report, SEE survey and labour administration inspected."
+    "fr": "Recensement, rapport analytique de novembre 2026, enquête SEE et administration du travail consultés. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "Census, November 2026 analytical report, SEE survey and labour administration inspected. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "mu-census-0",
+        "reportKey": "ca36c5e73c30b1ba",
         "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
         "institution": "Statistics Mauritius",
         "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
@@ -66,6 +68,646 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "mu-census-1",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Hommes",
+          "en": "Non-Mauritian residents: Men"
+        },
+        "value": 32254,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-2",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Femmes",
+          "en": "Non-Mauritian residents: Women"
+        },
+        "value": 9601,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-3",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Afrique",
+          "en": "Non-Mauritian residents: Africa"
+        },
+        "value": 6468,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-4",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Madagascar",
+          "en": "Non-Mauritian residents: Madagascar"
+        },
+        "value": 3905,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-5",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Afrique du Sud",
+          "en": "Non-Mauritian residents: South Africa"
+        },
+        "value": 1039,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-6",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Kenya",
+          "en": "Non-Mauritian residents: Kenya"
+        },
+        "value": 136,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-7",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Maroc",
+          "en": "Non-Mauritian residents: Morocco"
+        },
+        "value": 137,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-8",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=141",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Asie",
+          "en": "Non-Mauritian residents: Asia"
+        },
+        "value": 32013,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-9",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=141",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Bangladesh",
+          "en": "Non-Mauritian residents: Bangladesh"
+        },
+        "value": 14934,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-10",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=141",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Inde",
+          "en": "Non-Mauritian residents: India"
+        },
+        "value": 14695,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-11",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=141",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : France",
+          "en": "Non-Mauritian residents: France"
+        },
+        "value": 1549,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-12",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=141",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Europe",
+          "en": "Non-Mauritian residents: Europe"
+        },
+        "value": 3007,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-13",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=141",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Royaume-Uni",
+          "en": "Non-Mauritian residents: United Kingdom"
+        },
+        "value": 482,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-14",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=142",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Île Maurice",
+          "en": "Non-Mauritian residents: Island of Mauritius"
+        },
+        "value": 41765,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-15",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=144",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Résidents non mauriciens : Rodrigues",
+          "en": "Non-Mauritian residents: Rodrigues"
+        },
+        "value": 90,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non mauricienne; ventilation par sexe, nationalité ou île.",
+          "en": "Non-Mauritian nationals resident; breakdown by sex, citizenship or island."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mu-census-16",
+        "reportKey": "ca36c5e73c30b1ba",
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4",
+        "indicator": {
+          "fr": "Non-Mauriciens présents la nuit du recensement",
+          "en": "Non-Mauritian persons present on census night"
+        },
+        "value": 59022,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population de facto et non population résidente.",
+          "en": "De facto population, not resident population."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -77,6 +719,8 @@
     },
     "sources": [
       {
+        "observationId": "mu-migration_survey_report-0",
+        "reportKey": "76e67a7ca0df3db7",
         "title": "2022 Population Census — Analytical Report Volume VII: Migration",
         "institution": "Statistics Mauritius",
         "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_AR_Vol7_Migration_Yr22_301126.pdf#page=15",
@@ -115,6 +759,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "mu-migration_survey_report-1",
+        "reportKey": "76e67a7ca0df3db7",
         "title": "2022 Population Census — Analytical Report Volume VII: Migration",
         "institution": "Statistics Mauritius",
         "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_AR_Vol7_Migration_Yr22_301126.pdf#page=5",
@@ -153,6 +799,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "mu-migration_survey_report-2",
+        "reportKey": "80b5f97d66a33a9c",
         "title": "Survey of Employment and Earnings in Large Establishments — March 2026",
         "institution": "Statistics Mauritius",
         "url": "https://statsmauritius.govmu.org/Pages/Statistics/ESI/Labour/SEE/SEE_Mar26.aspx",
@@ -200,6 +848,8 @@
     },
     "sources": [
       {
+        "observationId": "mu-administrative-0",
+        "reportKey": "a1ddeb78851d612e",
         "title": "Workshop on ethical recruitment of migrant workers",
         "institution": "Government Information Service; ministère du Travail et des Relations industrielles",
         "url": "https://gis.govmu.org/gis/?id=2884&page_id=4008",
@@ -238,6 +888,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "mu-administrative-1",
+        "reportKey": "bc7591bfc006b72e",
         "title": "National Assembly Debate No. 36 of 2025",
         "institution": "National Assembly, ministère du Travail",
         "url": "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2025/11/Debate-No.-36-of-2025-UNREVISED-Tuesday-11-November-2025-4.pdf#page=144",

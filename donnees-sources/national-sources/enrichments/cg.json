@@ -1,0 +1,12 @@
+{
+  "iso2": "cg",
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "RGPH 2023 confirmé ; aucun chiffre de stock trouvé dans le rapport préliminaire ou le policy brief. Les chiffres de mobilité récente ne sont pas des stocks.",
+    "en": "2023 census confirmed; no stock figure located in preliminary report or policy brief. Recent mobility counts are not stocks."
+  }
+}

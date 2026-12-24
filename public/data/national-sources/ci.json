@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Rapports INS/ANStat et gouvernement national consultés. Ne pas additionner les stocks de naissance et nationalité.",
-    "en": "National INS/ANStat and government reports reviewed. Do not add birthplace and citizenship stocks."
+    "fr": "Rapports INS/ANStat et gouvernement national consultés. Ne pas additionner les stocks de naissance et nationalité. Privilégier les nés à l’étranger, pas la nationalité. Le champ est celui des ménages ordinaires.",
+    "en": "National INS/ANStat and government reports reviewed. Do not add birthplace and citizenship stocks. Prefer foreign-born rather than citizenship; ordinary household coverage."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ci-census-0",
+        "reportKey": "4785cfde7c09ec9b",
         "title": "RGPH 2021 — Résultats globaux définitifs",
         "institution": "INS Côte d’Ivoire",
         "url": "https://www.ins.ci/RGPH2021/RESULTATS%20DEFINITIFSRP21.pdf#page=43",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "ci-migration_survey_report-0",
+        "reportKey": "fbccb99ab43a8f4a",
         "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
         "institution": "ANStat Côte d’Ivoire",
         "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=17",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "ci-migration_survey_report-1",
+        "reportKey": "fbccb99ab43a8f4a",
         "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
         "institution": "ANStat Côte d’Ivoire",
         "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=17",
@@ -153,6 +159,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "ci-migration_survey_report-2",
+        "reportKey": "fbccb99ab43a8f4a",
         "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
         "institution": "ANStat Côte d’Ivoire",
         "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=10",
@@ -191,6 +199,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "ci-migration_survey_report-3",
+        "reportKey": "fbccb99ab43a8f4a",
         "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
         "institution": "ANStat Côte d’Ivoire",
         "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=10",
@@ -229,6 +239,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "ci-migration_survey_report-4",
+        "reportKey": "fbccb99ab43a8f4a",
         "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
         "institution": "ANStat Côte d’Ivoire",
         "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=10",
@@ -265,6 +277,86 @@
         },
         "sourceStatus": "verified",
         "category": "migration_survey_report"
+      },
+      {
+        "observationId": "ci-migration_survey_report-5",
+        "reportKey": "fbccb99ab43a8f4a",
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=24",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "§2.3.1, p.24 PDF",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 922956,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe des 2 234 800 migrants internationaux durée-de-vie.",
+          "en": "Subset of 2,234,800 lifetime international migrants."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "observationId": "ci-migration_survey_report-6",
+        "reportKey": "fbccb99ab43a8f4a",
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=24",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "§2.3.1, p.24 PDF",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 1311844,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe des 2 234 800 migrants internationaux durée-de-vie.",
+          "en": "Subset of 2,234,800 lifetime international migrants."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
       }
     ]
   },
@@ -276,6 +368,8 @@
     },
     "sources": [
       {
+        "observationId": "ci-administrative-0",
+        "reportKey": "521f325bf694fc45",
         "title": "Assistance et réintégration des migrants",
         "institution": "Ministère chargé de l’Intégration africaine et des Ivoiriens de l’extérieur",
         "url": "https://www.gouv.ci/index.php/actualite/assistance-et-reintegration-des-migrants-plus-de-4-100-migrants-de-retour-pris-en-charge-a-fin-septembre-2026-6993",
@@ -314,6 +408,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "ci-administrative-1",
+        "reportKey": "55d904f8368efb2f",
         "title": "Plan national de développement 2026–2030, tome 1 : Diagnostic stratégique",
         "institution": "Gouvernement de Côte d’Ivoire",
         "url": "https://www.commerce.gouv.ci/uploads/publications/178384727262.pdf#page=88",

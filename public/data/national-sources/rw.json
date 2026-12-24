@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "NISR RGPH 2022, LFS 2025 et MINEMA; distinction forte entre naissance, citoyenneté et résidence récente.",
-    "en": "NISR RPHC 2022, LFS 2025 and MINEMA; clear distinction between birthplace, citizenship and recent residence."
+    "fr": "NISR RGPH 2022, LFS 2025 et MINEMA; distinction forte entre naissance, citoyenneté et résidence récente. Les résidents nés à l’étranger représentent 2,8 % de la population recensée, distinctement des non-nationaux.",
+    "en": "NISR RPHC 2022, LFS 2025 and MINEMA; clear distinction between birthplace, citizenship and recent residence. Foreign-born residents represent 2.8% of census residents, distinct from non-citizens."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "rw-census-0",
+        "reportKey": "554614769189e137",
         "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
         "institution": "National Institute of Statistics of Rwanda (NISR)",
         "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=41",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "rw-census-1",
+        "reportKey": "93e3c2ee729419b1",
         "title": "Fifth Rwanda Population and Housing Census: Main Indicators Report",
         "institution": "NISR",
         "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5_MainIndicatorsReport_Final.pdf#page=36",
@@ -104,6 +108,206 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "rw-census-2",
+        "reportKey": "554614769189e137",
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Male foreign-born residents"
+        },
+        "value": 184743,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "rw-census-3",
+        "reportKey": "554614769189e137",
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Female foreign-born residents"
+        },
+        "value": 182051,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "rw-census-4",
+        "reportKey": "554614769189e137",
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Nés à l’étranger en milieu urbain",
+          "en": "Urban foreign-born residents"
+        },
+        "value": 206440,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "rw-census-5",
+        "reportKey": "554614769189e137",
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Nés à l’étranger en milieu rural",
+          "en": "Rural foreign-born residents"
+        },
+        "value": 160354,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-population des résidents nés hors Rwanda par sexe ou résidence.",
+          "en": "Subset of foreign-born residents by sex or residence."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe et année 2022; ne pas comparer au total UN DESA.",
+          "en": "Subgroup in 2022; do not compare to UN DESA total."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "rw-census-6",
+        "reportKey": "554614769189e137",
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=110",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "Table 3.3, p.19 (PDF p.41)",
+        "indicator": {
+          "fr": "Part de résidents nés à l’étranger",
+          "en": "Foreign-born share of residents"
+        },
+        "value": 2.8,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger rapportés à la population résidente (13 246 394).",
+          "en": "Foreign-born residents as share of resident population (13,246,394)."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage publié arrondi; ne pas reconvertir en effectif.",
+          "en": "Published rounded percentage; do not convert back to a count."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +319,8 @@
     },
     "sources": [
       {
+        "observationId": "rw-migration_survey_report-0",
+        "reportKey": "ee8a02f6c7717bcb",
         "title": "Annual Labour Force Survey 2025",
         "institution": "NISR",
         "url": "https://www.gis.statistics.gov.rw/sites/default/files/documents/2026-03/Annual%20LFS%202025%20Report..pdf#page=67",
@@ -153,6 +359,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "rw-migration_survey_report-1",
+        "reportKey": "ee8a02f6c7717bcb",
         "title": "Annual Labour Force Survey 2025",
         "institution": "NISR",
         "url": "https://www.gis.statistics.gov.rw/sites/default/files/documents/2026-03/Annual%20LFS%202025%20Report..pdf#page=67",
@@ -200,6 +408,8 @@
     },
     "sources": [
       {
+        "observationId": "rw-administrative-0",
+        "reportKey": "5cb81296f46d4f6b",
         "title": "Resettlement Policy Framework for Jya Mbere Project Phase II",
         "institution": "MINEMA",
         "url": "https://www.minema.gov.rw/fileadmin/user_upload/Minema/Publications/Ministry_Projects_Documents/Jya_Mbere_Project_Phase_2/Resettlement_Policy_Framework_for_Jya_Mbere_Project_Phase_II.pdf#page=89",
@@ -238,6 +448,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "rw-administrative-1",
+        "reportKey": "0322cfc857b3d301",
         "title": "MINEMA and UNHCR Discuss Priorities for Refugee Protection, Inclusion and Durable Solutions",
         "institution": "MINEMA",
         "url": "https://www.minema.gov.rw/news-detail/minema-and-unhcr-discuss-priorities-for-refugee-protection-inclusion-and-durable-solutions",

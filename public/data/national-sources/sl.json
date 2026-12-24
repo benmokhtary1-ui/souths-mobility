@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recensement 2026 en cours; résultats migratoires 2021 non localisés.",
-    "en": "2026 census ongoing; 2021 migration findings not located."
+    "fr": "Recensement 2026 en cours; résultats migratoires 2021 non localisés. Le RGPH 2015 demeure le dernier tableau migratoire national identifié; résultats 2021 sans ventilation migratoire.",
+    "en": "2026 census ongoing; 2021 migration findings not located. 2015 remains the latest identified census migration tabulation; 2021 results lack migration breakdown."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "sl-census-0",
+        "reportKey": "017e3f6ddb447b62",
         "title": "2015 Census National Analytical Report",
         "institution": "Statistics Sierra Leone",
         "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf#page=215",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "sl-census-1",
+        "reportKey": "86101b32ec9e47a1",
         "title": "2021 Digital Mid-Term Census Final Results by District",
         "institution": "Statistics Sierra Leone",
         "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2021_MTPHC_Final_Results_Tables_ByDistrict.pdf#page=2",
@@ -104,6 +108,286 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "sl-census-2",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "PDF p.27, printed p.19",
+        "indicator": {
+          "fr": "Femmes nées à l’étranger",
+          "en": "Foreign-born women"
+        },
+        "value": 25350,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents recensés nés hors du pays, par sexe.",
+          "en": "Enumerated residents born abroad, by sex."
+        },
+        "method": {
+          "fr": "Recensement, pays de naissance",
+          "en": "Census, country of birth"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Millésime 2015, et non 2021 ou 2024.",
+          "en": "2015, not 2021 or 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sl-census-3",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "PDF p.27, printed p.19",
+        "indicator": {
+          "fr": "Hommes nés à l’étranger",
+          "en": "Foreign-born men"
+        },
+        "value": 32703,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents recensés nés hors du pays, par sexe.",
+          "en": "Enumerated residents born abroad, by sex."
+        },
+        "method": {
+          "fr": "Recensement, pays de naissance",
+          "en": "Census, country of birth"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Millésime 2015, et non 2021 ou 2024.",
+          "en": "2015, not 2021 or 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sl-census-4",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "PDF p.28, table 4.2",
+        "indicator": {
+          "fr": "Nationaux sierra-léonais nés à l’étranger",
+          "en": "Sierra Leone nationals born abroad"
+        },
+        "value": 30938,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des personnes nées à l’étranger classées par nationalité.",
+          "en": "Subset of foreign-born persons classified by nationality."
+        },
+        "method": {
+          "fr": "Recensement, naissance et nationalité",
+          "en": "Census, birthplace and citizenship"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "La nationalité ne désigne pas le pays de naissance.",
+          "en": "Nationality is not country of birth."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sl-census-5",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "PDF p.28, table 4.2",
+        "indicator": {
+          "fr": "Nationaux guinéens nés à l’étranger",
+          "en": "Guinean nationals born abroad"
+        },
+        "value": 16671,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des personnes nées à l’étranger classées par nationalité.",
+          "en": "Subset of foreign-born persons classified by nationality."
+        },
+        "method": {
+          "fr": "Recensement, naissance et nationalité",
+          "en": "Census, birthplace and citizenship"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "La nationalité ne désigne pas le pays de naissance.",
+          "en": "Nationality is not country of birth."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sl-census-6",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "PDF p.28, table 4.2",
+        "indicator": {
+          "fr": "Nationaux libériens nés à l’étranger",
+          "en": "Liberian nationals born abroad"
+        },
+        "value": 2476,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des personnes nées à l’étranger classées par nationalité.",
+          "en": "Subset of foreign-born persons classified by nationality."
+        },
+        "method": {
+          "fr": "Recensement, naissance et nationalité",
+          "en": "Census, birthplace and citizenship"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "La nationalité ne désigne pas le pays de naissance.",
+          "en": "Nationality is not country of birth."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sl-census-7",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "PDF p.28, table 4.2",
+        "indicator": {
+          "fr": "Nationaux nigérians nés à l’étranger",
+          "en": "Nigerian nationals born abroad"
+        },
+        "value": 2021,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-ensemble des personnes nées à l’étranger classées par nationalité.",
+          "en": "Subset of foreign-born persons classified by nationality."
+        },
+        "method": {
+          "fr": "Recensement, naissance et nationalité",
+          "en": "Census, birthplace and citizenship"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "La nationalité ne désigne pas le pays de naissance.",
+          "en": "Nationality is not country of birth."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "sl-census-8",
+        "reportKey": "910d13fa10aa2ded",
+        "title": "2015 PHC thematic report on migration and urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=29",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "Table 4.3, PDF p.29",
+        "indicator": {
+          "fr": "Résidents vivant à l’étranger cinq ans auparavant",
+          "en": "Residents living abroad five years earlier"
+        },
+        "value": 6991,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence antérieure hors du pays.",
+          "en": "Previous residence abroad."
+        },
+        "method": {
+          "fr": "Recensement, lieu de résidence cinq ans auparavant",
+          "en": "Census, place of residence five years earlier"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité récente, pas stock total né à l’étranger.",
+          "en": "Recent mobility, not total foreign-born stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -115,6 +399,8 @@
     },
     "sources": [
       {
+        "observationId": "sl-migration_survey_report-0",
+        "reportKey": "910d13fa10aa2ded",
         "title": "2015 Population and Housing Census Thematic Report on Migration and Urbanization",
         "institution": "Statistics Sierra Leone",
         "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=38",
@@ -153,6 +439,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "sl-migration_survey_report-1",
+        "reportKey": "a57aa4613c2b4068",
         "title": "Sierra Leone Integrated Household Survey (SLIHS) Report 2018",
         "institution": "Statistics Sierra Leone",
         "url": "https://www.statistics.sl/images/StatisticsSL/Documents/SLIHS2018/Stats-SL-SLIHS-Report-2018_25Oct2019-Final-formatted-Version.pdf#page=179",
@@ -200,6 +488,8 @@
     },
     "sources": [
       {
+        "observationId": "sl-administrative-0",
+        "reportKey": "ce6cf1bdf1ec4d6c",
         "title": "Sierra Leone National Population Policy 2018",
         "institution": "Ministry of Planning and Economic Development",
         "url": "https://moped.gov.sl/wp-content/uploads/2024/10/Sierra-Leone-National-Population-Policy-2018-2-3.pdf#page=15",

@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "ESS et RRS consultés; l'Éthiopie figure dans la liste des 60 pays réévalués en 2024.",
-    "en": "ESS and RRS consulted; Ethiopia is listed among 60 fully reassessed countries in 2024."
+    "fr": "ESS et RRS consultés; l'Éthiopie figure dans la liste des 60 pays réévalués en 2024. Pas de nouvel effectif national détaillé né à l’étranger vérifié ; migrations internes ne remplacent pas le stock international.",
+    "en": "ESS and RRS consulted; Ethiopia is listed among 60 fully reassessed countries in 2024. No newly verified national foreign-born total; internal migration cannot substitute for international stock."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "et-census-0",
+        "reportKey": "c5510634f60b082d",
         "title": "The 2007 Population and Housing Census of Ethiopia: Statistical Report at Country Level",
         "institution": "Population Census Commission / Central Statistical Agency (ESS)",
         "url": "https://ess.gov.et/wp-content/uploads/2007/09/Population-and-Housing-Census-2007-National_Statistical.pdf#page=306",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "et-migration_survey_report-0",
+        "reportKey": "e1c4ac8873ea84ea",
         "title": "National Integrated Household Survey Migration Statistics: Key Findings 2024/25",
         "institution": "Ethiopian Statistical Service",
         "url": "https://ess.gov.et/download/national-integrated-household-survey-labour-force-statistics-key-findings-2024-25/",
@@ -124,6 +128,8 @@
     },
     "sources": [
       {
+        "observationId": "et-administrative-0",
+        "reportKey": "f4934371068655ce",
         "title": "Refugee Response in Ethiopia at Breaking Point; 1.1 Million Lives at Risk as Funds Dry Up",
         "institution": "Refugees and Returnees Service (RRS), UNHCR et WFP",
         "url": "https://rrs.et/joint-press-release/",

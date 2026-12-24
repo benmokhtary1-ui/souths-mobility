@@ -1,0 +1,414 @@
+{
+  "iso2": "za",
+  "additions": {
+    "census": [
+      {
+        "title": "Census 2022 statistical release",
+        "institution": "Statistics South Africa",
+        "url": "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf#page=41",
+        "portal": null,
+        "referenceDate": "1996",
+        "publicationDate": "2023",
+        "pageTable": "Figure 3.1, p.29",
+        "indicator": {
+          "fr": "Personnes nées hors Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "value": 835216,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées hors Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Census 2022 statistical release",
+        "institution": "Statistics South Africa",
+        "url": "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf#page=41",
+        "portal": null,
+        "referenceDate": "2001",
+        "publicationDate": "2023",
+        "pageTable": "Figure 3.1, p.29",
+        "indicator": {
+          "fr": "Personnes nées hors Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "value": 1025076,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées hors Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Census 2022 statistical release",
+        "institution": "Statistics South Africa",
+        "url": "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf#page=41",
+        "portal": null,
+        "referenceDate": "2011",
+        "publicationDate": "2023",
+        "pageTable": "Figure 3.1, p.29",
+        "indicator": {
+          "fr": "Personnes nées hors Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "value": 2184408,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées hors Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "World population day in the context of 30 years of democracy",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-00-22/03-00-222024.pdf#page=42",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2024",
+        "pageTable": "Figure 4.2 p.35",
+        "indicator": {
+          "fr": "Part des immigrés nés à l’étranger dans la population",
+          "en": "Foreign-born immigrant share of total population"
+        },
+        "value": 3.9,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des immigrés nés à l’étranger dans la population",
+          "en": "Foreign-born immigrant share of total population"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "1996",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des femmes parmi les migrants internationaux",
+          "en": "Women among international migrants"
+        },
+        "value": 38.0,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "1996",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des migrants internationaux dans la population",
+          "en": "International migrants as share of population"
+        },
+        "value": 2.06,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2001",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des femmes parmi les migrants internationaux",
+          "en": "Women among international migrants"
+        },
+        "value": 40.46,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2001",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des migrants internationaux dans la population",
+          "en": "International migrants as share of population"
+        },
+        "value": 2.29,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2011",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des femmes parmi les migrants internationaux",
+          "en": "Women among international migrants"
+        },
+        "value": 39.82,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2011",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des migrants internationaux dans la population",
+          "en": "International migrants as share of population"
+        },
+        "value": 4.22,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023",
+        "institution": "Statistics South Africa",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "Table, PDF p.28",
+        "indicator": {
+          "fr": "Part des femmes parmi les migrants internationaux",
+          "en": "Women among international migrants"
+        },
+        "value": 42.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part calculée et publiée par Stats SA dans la série de recensements, population née à l’étranger.",
+          "en": "Share calculated and published by Stats SA from the census series, foreign-born population."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part publiée ; dates et couvertures différentes d’UN DESA 2024. Ne pas reconstituer les effectifs.",
+          "en": "Published share; years and coverage differ from UN DESA 2024. Do not reconstruct counts."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Série historique de la figure 3.1, valeurs cohérentes avec la publication 2024. Ne pas utiliser les chiffres approximatifs d’autres communiqués pour le même millésime.",
+    "en": "Historical series from Figure 3.1, consistent with the 2024 publication. Do not substitute approximate figures from other releases."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "foreignBorn"
+  }
+}

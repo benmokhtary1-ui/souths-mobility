@@ -19,14 +19,16 @@
     }
   },
   "notes": {
-    "fr": "Le recensement et l’enquête distinguent naissance et citoyenneté ; les régularisations sont des actes administratifs.",
-    "en": "Census and survey distinguish birthplace and citizenship; regularisations are administrative actions."
+    "fr": "Le recensement et l’enquête distinguent naissance et citoyenneté ; les régularisations sont des actes administratifs. Les effectifs sexués 11 604 et 6958 totalisent 18562 exactement; taux 3,8% publié; enquête 2022 de nationalité étrangère distincte.",
+    "en": "Census and survey distinguish birthplace and citizenship; regularisations are administrative actions. Sex counts 11,604 and 6,958 sum exactly to 18,562; published 3.8% share; separate foreign nationality survey in 2022."
   },
   "census": {
     "status": "verified",
     "note": null,
     "sources": [
       {
+        "observationId": "cv-census-0",
+        "reportKey": "0b3260390e73f1b5",
         "title": "V RGPH 2021 — Migrações",
         "institution": "Instituto Nacional de Estatística (INE) Cabo Verde",
         "url": "https://ine.cv/wp-content/uploads/2022/11/migracao.pdf#page=72",
@@ -63,6 +65,286 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "cv-census-1",
+        "reportKey": "3c7858dcfae5de7f",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2023/05/proposta-tema-migracao-final-revisto.pdf#page=71",
+        "portal": null,
+        "referenceDate": "2021",
+        "publicationDate": "2022",
+        "pageTable": "p.71, §4.1.1 tableau 11",
+        "indicator": {
+          "fr": "Résidents nés à l’étranger, hommes",
+          "en": "Male foreign-born residents"
+        },
+        "value": 11604,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger, hommes",
+          "en": "Male foreign-born residents"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "cv-census-2",
+        "reportKey": "3c7858dcfae5de7f",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2023/05/proposta-tema-migracao-final-revisto.pdf#page=71",
+        "portal": null,
+        "referenceDate": "2021",
+        "publicationDate": "2022",
+        "pageTable": "p.71, §4.1.1 tableau 11",
+        "indicator": {
+          "fr": "Résidents nés à l’étranger, femmes",
+          "en": "Female foreign-born residents"
+        },
+        "value": 6958,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger, femmes",
+          "en": "Female foreign-born residents"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "cv-census-3",
+        "reportKey": "3c7858dcfae5de7f",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2023/05/proposta-tema-migracao-final-revisto.pdf#page=71",
+        "portal": null,
+        "referenceDate": "2021",
+        "publicationDate": "2022",
+        "pageTable": "p.71, §4.1.1 tableau 11",
+        "indicator": {
+          "fr": "Part de la population résidente née à l’étranger",
+          "en": "Foreign-born share of resident population"
+        },
+        "value": 3.8,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de la population résidente née à l’étranger",
+          "en": "Foreign-born share of resident population"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "cv-census-4",
+        "reportKey": "0b3260390e73f1b5",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2022/11/migracao.pdf#page=92",
+        "portal": null,
+        "referenceDate": "2016-06-16/2021-06-15",
+        "publicationDate": "2022",
+        "pageTable": "p.92 tableau 23",
+        "indicator": {
+          "fr": "Émigrants déclarés sur cinq années",
+          "en": "Reported emigrants over five years"
+        },
+        "value": 17961,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Anciens résidents partis au moins six mois, non recensés dans le pays.",
+          "en": "Former residents who departed for at least six months and were not enumerated in country."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Départs déclarés de ménages; pas stock exhaustif de diaspora.",
+          "en": "Household-reported departures; not comprehensive diaspora stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "cv-census-5",
+        "reportKey": "0b3260390e73f1b5",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2022/11/migracao.pdf#page=92",
+        "portal": null,
+        "referenceDate": "2016-06-16/2021-06-15",
+        "publicationDate": "2022",
+        "pageTable": "p.92 tableau 23",
+        "indicator": {
+          "fr": "Émigrants déclarés, hommes",
+          "en": "Reported male emigrants"
+        },
+        "value": 8514,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Anciens résidents partis au moins six mois, non recensés dans le pays.",
+          "en": "Former residents who departed for at least six months and were not enumerated in country."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Départs déclarés de ménages; pas stock exhaustif de diaspora.",
+          "en": "Household-reported departures; not comprehensive diaspora stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "cv-census-6",
+        "reportKey": "0b3260390e73f1b5",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2022/11/migracao.pdf#page=92",
+        "portal": null,
+        "referenceDate": "2016-06-16/2021-06-15",
+        "publicationDate": "2022",
+        "pageTable": "p.92 tableau 23",
+        "indicator": {
+          "fr": "Émigrantes déclarées, femmes",
+          "en": "Reported female emigrants"
+        },
+        "value": 9447,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Anciens résidents partis au moins six mois, non recensés dans le pays.",
+          "en": "Former residents who departed for at least six months and were not enumerated in country."
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Départs déclarés de ménages; pas stock exhaustif de diaspora.",
+          "en": "Household-reported departures; not comprehensive diaspora stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "cv-census-7",
+        "reportKey": "0b3260390e73f1b5",
+        "title": "Migrações RGPH 2021",
+        "institution": "INE Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2022/11/migracao.pdf#page=59",
+        "portal": null,
+        "referenceDate": "2016/2021",
+        "publicationDate": "2022",
+        "pageTable": "p.59 tableau 5",
+        "indicator": {
+          "fr": "Migrants intercommunaux, résidence déclarée cinq ans auparavant",
+          "en": "Intermunicipal migrants, reported residence five years earlier"
+        },
+        "value": 29686,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants intercommunaux, résidence déclarée cinq ans auparavant",
+          "en": "Intermunicipal migrants, reported residence five years earlier"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Cabo Verde",
+          "en": "Cabo Verde"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne pas confondre avec le stock international harmonisé, ni un flux annuel.",
+          "en": "Not interchangeable with harmonised international stock or annual flows."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -71,6 +353,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "cv-migration_survey_report-0",
+        "reportKey": "e93a8503ef9f98c5",
         "title": "Inquérito à População Estrangeira e Imigrante 2022 (IPEI)",
         "institution": "INE + Alta Autoridade para a Imigração",
         "url": "https://ine.cv/wp-content/uploads/2024/02/relatorio-populacao-estrangeira-2022.pdf",
@@ -115,6 +399,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "cv-administrative-0",
+        "reportKey": "e580a145b4c6d587",
         "title": "Boletim Oficial n°217 II Série, Despacho 237/GMAI/2025",
         "institution": "Ministério da Administração Interna / Direção de Estrangeiros e Fronteiras",
         "url": "https://boe.incv.cv/Bulletins/DownloadAct?id=88344#page=2",

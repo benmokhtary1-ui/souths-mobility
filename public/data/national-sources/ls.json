@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "2026 RGPH résultats préliminaires; données migrations de 2016 et enquête 2024.",
-    "en": "2026 preliminary census; 2016 migration data and 2024 survey."
+    "fr": "2026 RGPH résultats préliminaires; données migrations de 2016 et enquête 2024. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "2026 preliminary census; 2016 migration data and 2024 survey. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ls-census-0",
+        "reportKey": "6804a71bae4495c1",
         "title": "2026 Census Preliminary Report",
         "institution": "Bureau of Statistics",
         "url": "https://www.bos.gov.ls/BoS_Reports/Copy%20of%20Demography/2026_census_Preliminary_Report.pdf#page=3",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "ls-census-1",
+        "reportKey": "221694f6e5598416",
         "title": "Migration Country Profile 2023 (2016 PHC)",
         "institution": "Government of Lesotho / IOM",
         "url": "https://publications.iom.int/system/files/pdf/pub2023-014-el-mp-lesotho-2023.pdf",
@@ -106,6 +110,8 @@
         "category": "census"
       },
       {
+        "observationId": "ls-census-2",
+        "reportKey": "481de6dfa4a5ab20",
         "title": "2016 Summary Key Findings",
         "institution": "BOS",
         "url": "https://www.bos.gov.ls/2016_Summary_Key_Findings.pdf#page=13",
@@ -142,6 +148,126 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "ls-census-3",
+        "reportKey": "221694f6e5598416",
+        "title": "Migration Country Profile 2023 (2016 PHC)",
+        "institution": "Government of Lesotho / IOM",
+        "url": "https://publications.iom.int/system/files/pdf/pub2023-014-el-mp-lesotho-2023.pdf",
+        "portal": null,
+        "referenceDate": "2016",
+        "publicationDate": "2023",
+        "pageTable": "pp.5–6",
+        "indicator": {
+          "fr": "Part des non-citoyens ressortissants africains",
+          "en": "African nationals among non-citizens"
+        },
+        "value": 81.4,
+        "valueRelation": "approx",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des résidents non citoyens.",
+          "en": "Share among non-citizen residents."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Lesotho",
+          "en": "Lesotho"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ls-census-4",
+        "reportKey": "481de6dfa4a5ab20",
+        "title": "2016 Summary Key Findings",
+        "institution": "BOS",
+        "url": "https://www.bos.gov.ls/2016_Summary_Key_Findings.pdf#page=13",
+        "portal": null,
+        "referenceDate": "2016",
+        "publicationDate": "2016",
+        "pageTable": "p.13",
+        "indicator": {
+          "fr": "Part des émigrants originaires de Leribe",
+          "en": "Emigrants from Leribe district share"
+        },
+        "value": 19.6,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Émigrants déclarés, district d’origine.",
+          "en": "Reported emigrants, district of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Lesotho",
+          "en": "Lesotho"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "ls-census-5",
+        "reportKey": "481de6dfa4a5ab20",
+        "title": "2016 Summary Key Findings",
+        "institution": "BOS",
+        "url": "https://www.bos.gov.ls/2016_Summary_Key_Findings.pdf#page=13",
+        "portal": null,
+        "referenceDate": "2016",
+        "publicationDate": "2016",
+        "pageTable": "p.13",
+        "indicator": {
+          "fr": "Part des émigrants originaires de Maseru",
+          "en": "Emigrants from Maseru district share"
+        },
+        "value": 14.1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Émigrants déclarés, district d’origine.",
+          "en": "Reported emigrants, district of origin."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Lesotho",
+          "en": "Lesotho"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -153,6 +279,8 @@
     },
     "sources": [
       {
+        "observationId": "ls-migration_survey_report-0",
+        "reportKey": "c08aa3daf546a9bb",
         "title": "2024 LFS Report",
         "institution": "BOS",
         "url": "https://www.finance.gov.ls/PDFDocuments/2024%20LFS%20REPORT%2002_JULY%202025%20608-638874863136847407.pdf#page=117",
@@ -200,6 +328,8 @@
     },
     "sources": [
       {
+        "observationId": "ls-administrative-0",
+        "reportKey": "221694f6e5598416",
         "title": "Migration Country Profile 2023",
         "institution": "Government of Lesotho / IOM",
         "url": "https://publications.iom.int/system/files/pdf/pub2023-014-el-mp-lesotho-2023.pdf#page=11",

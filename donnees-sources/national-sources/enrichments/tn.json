@@ -1,0 +1,306 @@
+{
+  "iso2": "tn",
+  "additions": {
+    "census": [
+      {
+        "title": "RGPH 2024 — Bilan démographique",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-05/Bilan_D%C3%A9mographique_0.pdf#page=7",
+        "referenceDate": "2024-11-06",
+        "publicationDate": "2025-05-17",
+        "pageTable": "PDF p.7",
+        "indicator": {
+          "fr": "Part de résidents non tunisiens",
+          "en": "Non-Tunisian resident share"
+        },
+        "value": 0.55,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des résidents de nationalité étrangère.",
+          "en": "Published share of residents with foreign citizenship."
+        },
+        "method": {
+          "fr": "Recensement général de la population et de l'habitat, effectif de nationalité étrangère.",
+          "en": "General population and housing census, foreign-national count."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Taux arrondi, nationalité et non naissance.",
+          "en": "Rounded rate, citizenship not birthplace."
+        },
+        "portal": "https://www.ins.tn/enquetes/recensement-general-de-la-population-et-de-lhabitat-2024",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=3",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.3, immigration internationale",
+        "indicator": {
+          "fr": "Femmes parmi les arrivées non tunisiennes",
+          "en": "Women among non-Tunisian arrivals"
+        },
+        "value": 38.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 14 553 arrivées de non-Tunisiens entre 2019 et 2024.",
+          "en": "Published share of 14,553 non-Tunisian arrivals 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité intercensitaire; pas composition de l’ensemble des étrangers; taux arrondi.",
+          "en": "Intercensal mobility, not composition of total foreign population; rounded rate."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=3",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.3, immigration internationale",
+        "indicator": {
+          "fr": "Arrivées non tunisiennes, provenance Afrique subsaharienne",
+          "en": "Non-Tunisian arrivals, sub-Saharan Africa provenance"
+        },
+        "value": 33.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 14 553 arrivées de non-Tunisiens entre 2019 et 2024.",
+          "en": "Published share of 14,553 non-Tunisian arrivals 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité intercensitaire; pas composition de l’ensemble des étrangers; taux arrondi.",
+          "en": "Intercensal mobility, not composition of total foreign population; rounded rate."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=3",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.3, immigration internationale",
+        "indicator": {
+          "fr": "Arrivées non tunisiennes, provenance Libye",
+          "en": "Non-Tunisian arrivals, Libya provenance"
+        },
+        "value": 13.2,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 14 553 arrivées de non-Tunisiens entre 2019 et 2024.",
+          "en": "Published share of 14,553 non-Tunisian arrivals 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité intercensitaire; pas composition de l’ensemble des étrangers; taux arrondi.",
+          "en": "Intercensal mobility, not composition of total foreign population; rounded rate."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=3",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.3, immigration internationale",
+        "indicator": {
+          "fr": "Arrivées non tunisiennes, provenance Algérie",
+          "en": "Non-Tunisian arrivals, Algeria provenance"
+        },
+        "value": 9.1,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 14 553 arrivées de non-Tunisiens entre 2019 et 2024.",
+          "en": "Published share of 14,553 non-Tunisian arrivals 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité intercensitaire; pas composition de l’ensemble des étrangers; taux arrondi.",
+          "en": "Intercensal mobility, not composition of total foreign population; rounded rate."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=3",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.3, immigration internationale",
+        "indicator": {
+          "fr": "Arrivées non tunisiennes, motif professionnel",
+          "en": "Non-Tunisian arrivals, employment-related reason"
+        },
+        "value": 26.7,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 14 553 arrivées de non-Tunisiens entre 2019 et 2024.",
+          "en": "Published share of 14,553 non-Tunisian arrivals 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité intercensitaire; pas composition de l’ensemble des étrangers; taux arrondi.",
+          "en": "Intercensal mobility, not composition of total foreign population; rounded rate."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=3",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.3, immigration internationale",
+        "indicator": {
+          "fr": "Arrivées non tunisiennes, mariage/regroupement familial",
+          "en": "Non-Tunisian arrivals, marriage/family reunification"
+        },
+        "value": 23.6,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 14 553 arrivées de non-Tunisiens entre 2019 et 2024.",
+          "en": "Published share of 14,553 non-Tunisian arrivals 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité intercensitaire; pas composition de l’ensemble des étrangers; taux arrondi.",
+          "en": "Intercensal mobility, not composition of total foreign population; rounded rate."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=2",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "PDF p.2",
+        "indicator": {
+          "fr": "Femmes parmi les retours",
+          "en": "Women among return migrants"
+        },
+        "value": 40.5,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part publiée des 20 703 retours tunisiens 2019–2024.",
+          "en": "Published share of 20,703 Tunisian returns 2019–2024."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Part arrondie des retours seulement.",
+          "en": "Rounded share of returns only."
+        },
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Stock de nationalité 2024; ventilation des arrivées 2019–2024 à distinguer du stock.",
+    "en": "2024 citizenship stock; 2019–2024 arrival breakdown is distinct from stock."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

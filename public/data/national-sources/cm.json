@@ -19,14 +19,16 @@
     }
   },
   "notes": {
-    "fr": "Un recensement ancien et des données administratives infranationales existent ; ne pas confondre départs, passages et stocks.",
-    "en": "An older census and subnational administrative data exist; departures, crossings and stocks differ."
+    "fr": "Un recensement ancien et des données administratives infranationales existent ; ne pas confondre départs, passages et stocks. Aucun résultat détaillé RGPH4 récent identifié; les ventilations 2000–2005 sont historiques.",
+    "en": "An older census and subnational administrative data exist; departures, crossings and stocks differ. No recent detailed RGPH4 results located; 2000–2005 breakdowns historical only."
   },
   "census": {
     "status": "verified",
     "note": null,
     "sources": [
       {
+        "observationId": "cm-census-0",
+        "reportKey": "cbc7d7c377b545b9",
         "title": "Factbook Cameroon 2025 · 3e RGPH 2005",
         "institution": "Institut National de la Statistique / BUCREP",
         "url": "https://ins-cameroun.cm/wp-content/uploads/2025/07/Factbook_Cameroon_Fr_2025_01_17.pdf#page=33",
@@ -65,6 +67,8 @@
         "category": "census"
       },
       {
+        "observationId": "cm-census-1",
+        "reportKey": "f841be190a12acdb",
         "title": "Deuxième session CNIS 2026 — état d’avancement",
         "institution": "INS Cameroun",
         "url": "https://ins-cameroun.cm/wp-content/uploads/2026/11/2e-Session-CNIS-Rev.DO_.pdf#page=1",
@@ -106,6 +110,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "cm-migration_survey_report-0",
+        "reportKey": "015779055cee5100",
         "title": "Rapport national sur l’état de la population — Émigration internationale au Cameroun : état des lieux et perspectives",
         "institution": "BUCREP",
         "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=14",
@@ -142,6 +148,166 @@
         },
         "sourceStatus": "verified",
         "category": "migration_survey_report"
+      },
+      {
+        "observationId": "cm-migration_survey_report-1",
+        "reportKey": "015779055cee5100",
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrants de longue durée, hommes",
+          "en": "Male long-term emigrants"
+        },
+        "value": 91451,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "observationId": "cm-migration_survey_report-2",
+        "reportKey": "015779055cee5100",
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrantes de longue durée, femmes",
+          "en": "Female long-term emigrants"
+        },
+        "value": 193412,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "observationId": "cm-migration_survey_report-3",
+        "reportKey": "015779055cee5100",
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrants de longue durée vers Afrique",
+          "en": "Long-term emigrants to Africa"
+        },
+        "value": 91248,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "observationId": "cm-migration_survey_report-4",
+        "reportKey": "015779055cee5100",
+        "title": "Rapport national sur l’état de la population 2012",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=59",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "Annexe A.2 p.59 PDF",
+        "indicator": {
+          "fr": "Émigrants de longue durée vers Europe",
+          "en": "Long-term emigrants to Europe"
+        },
+        "value": 141767,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de longue durée déclarés par ménages au RGPH 2005.",
+          "en": "Long-term departures reported by households in 2005 census."
+        },
+        "method": {
+          "fr": "Analyse nationale des déclarations au recensement 2005.",
+          "en": "National analysis of 2005 census reports."
+        },
+        "territorialScope": {
+          "fr": "Cameroun",
+          "en": "Cameroon"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Historique uniquement; ne mesure pas le stock de personnes résidant à l’étranger.",
+          "en": "Historical only, not stock of people residing abroad."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
       }
     ]
   },
@@ -150,6 +316,8 @@
     "note": null,
     "sources": [
       {
+        "observationId": "cm-administrative-0",
+        "reportKey": "4a2b326e553bc953",
         "title": "Annuaire statistique Région Sud édition 2024",
         "institution": "INS Cameroun / DRSN Sud",
         "url": "https://ins-cameroun.cm/wp-content/uploads/2025/07/AN_SUD_2024_FR_Finale-1.pdf#page=253",
@@ -188,6 +356,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "cm-administrative-1",
+        "reportKey": "4a2b326e553bc953",
         "title": "Annuaire statistique Région Sud édition 2024",
         "institution": "INS Cameroun / DRSN Sud",
         "url": "https://ins-cameroun.cm/wp-content/uploads/2025/07/AN_SUD_2024_FR_Finale-1.pdf#page=253",

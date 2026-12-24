@@ -1,0 +1,17 @@
+{
+  "iso2": "gw",
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "population"
+  },
+  "additions": {
+    "census": [],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "National indicators presented in their original statistical universe."
+  }
+}

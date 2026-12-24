@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Les données HIMS sont des répondants; les données administratives ne sont pas des stocks uniques.",
-    "en": "HIMS data are respondents; administrative data are not unique stocks."
+    "fr": "Les données HIMS sont des répondants; les données administratives ne sont pas des stocks uniques. Pas de stock né à l’étranger vérifié au RGPH 2017. Permis ne sont pas des personnes uniques ni un stock.",
+    "en": "HIMS data are respondents; administrative data are not unique stocks. No verified foreign-born stock in 2017 census. Permits are not unique persons or stock."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "eg-census-0",
+        "reportKey": "756d0c71c047fee3",
         "title": "Population, housing and establishments census 2017",
         "institution": "CAPMAS",
         "url": "https://www.censusinfo.capmas.gov.eg/en/index.php/catalog/621",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "eg-migration_survey_report-0",
+        "reportKey": "89d5a0b814a81f62",
         "title": "Egypt-HIMS 2013, volume I",
         "institution": "CAPMAS",
         "url": "https://censusinfo.capmas.gov.eg/Metadata-ar-v4.2/index.php/catalog/983/download/3471#page=35",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "eg-migration_survey_report-1",
+        "reportKey": "89d5a0b814a81f62",
         "title": "Egypt-HIMS 2013, volume I",
         "institution": "CAPMAS",
         "url": "https://censusinfo.capmas.gov.eg/Metadata-ar-v4.2/index.php/catalog/983/download/3471#page=35",
@@ -162,6 +168,8 @@
     },
     "sources": [
       {
+        "observationId": "eg-administrative-0",
+        "reportKey": "e356a8ab2e76642e",
         "title": "Annual bulletin of Egyptians granted work permits abroad",
         "institution": "CAPMAS",
         "url": "https://censusinfo.capmas.gov.eg/metadata-en-v4.2/index.php/catalog/729/download/2099#page=18",
@@ -200,6 +208,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "eg-administrative-1",
+        "reportKey": "8f9e4786d38a43bd",
         "title": "Foreign employment in private and investment sectors",
         "institution": "CAPMAS",
         "url": "https://censusinfo.capmas.gov.eg/metadata-en-v4.2/index.php/catalog/733/download/2121#page=1",
@@ -233,6 +243,46 @@
         "limitation": {
           "fr": "Champ sectoriel; exclut notamment autres secteurs et travail non autorisé.",
           "en": "Sector-specific, excluding other sectors and unlicensed work."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "eg-administrative-2",
+        "reportKey": "c0ae169888bb6301",
+        "title": "CAPMAS — Work permits issued to Egyptians for overseas employment",
+        "institution": "CAPMAS / State Information Service",
+        "url": "https://sis.gov.eg/en/media-center/news/capmas-work-permits-issued-to-egyptians-for-overseas-employment-rose-by-91/",
+        "portal": null,
+        "referenceDate": "2025",
+        "publicationDate": "2026-07-22",
+        "pageTable": "Communiqué CAPMAS du 22 juillet 2026",
+        "indicator": {
+          "fr": "Permis de travail à l’étranger délivrés aux Égyptiens (1,1825 million publié)",
+          "en": "Work permits issued to Egyptians abroad (published as 1.1825 million)"
+        },
+        "value": 1182500,
+        "valueRelation": "approx",
+        "unit": {
+          "fr": "permis",
+          "en": "permits"
+        },
+        "definition": {
+          "fr": "Permis délivrés en 2025, chiffre publié en millions; premières demandes et renouvellements.",
+          "en": "Permits issued in 2025, published in millions; first-time and renewals."
+        },
+        "method": {
+          "fr": "Enregistrement administratif.",
+          "en": "Administrative recording."
+        },
+        "territorialScope": {
+          "fr": "Egypt",
+          "en": "Egypt"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Actes administratifs, non migrants uniques. Total communiqué arrondi ; sous-sommes par sexe diffèrent de 100 permis.",
+          "en": "Administrative acts, not unique migrants. Rounded reported total; sex subcounts differ by 100 permits."
         },
         "sourceStatus": "verified",
         "category": "administrative"

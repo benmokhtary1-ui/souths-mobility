@@ -1,0 +1,54 @@
+{
+  "iso2": "ly",
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  },
+  "additions": {
+    "census": [
+      {
+        "title": "Final results of population census 2006",
+        "institution": "General Information Authority",
+        "url": "https://www.gia.gov.ly/wp-content/uploads/2023/02/%D8%A7%D9%84%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%84%D8%B3%D9%83%D8%A7%D9%86%D9%8A-2006_compressed.pdf#page=48",
+        "referenceDate": "2006-04-30",
+        "publicationDate": "2008-12",
+        "pageTable": "pp.46–47 PDF p.48",
+        "indicator": {
+          "fr": "Part des résidents non libyens",
+          "en": "Non-Libyan share of residents"
+        },
+        "value": 6.35,
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des résidents recensés en 2006.",
+          "en": "Share of enumerated residents in 2006."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Libye",
+          "en": "Libye"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "portal": "https://www.gia.gov.ly/en/general-population/"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "National indicators presented in their original statistical universe."
+  }
+}

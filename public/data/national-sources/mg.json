@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "RGPH-3, EPM 2021–2022; permis de travail projet, pas décompte observé.",
-    "en": "RGPH-3, EPM 2021–2022; permit project, not actual count."
+    "fr": "RGPH-3, EPM 2021–2022; permis de travail projet, pas décompte observé. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "RGPH-3, EPM 2021–2022; permit project, not actual count. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "mg-census-0",
+        "reportKey": "d5a415118d146f74",
         "title": "RGPH-3 Etat et structure de la population",
         "institution": "INSTAT",
         "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_EtatetStructuredelaPopulation.pdf#page=122",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "mg-census-1",
+        "reportKey": "2eddab63d457dc0d",
         "title": "RGPH-3 Thème 9 Migration",
         "institution": "INSTAT",
         "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
@@ -106,6 +110,8 @@
         "category": "census"
       },
       {
+        "observationId": "mg-census-2",
+        "reportKey": "2eddab63d457dc0d",
         "title": "RGPH-3 Thème 9 Migration",
         "institution": "INSTAT",
         "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
@@ -144,6 +150,8 @@
         "category": "census"
       },
       {
+        "observationId": "mg-census-3",
+        "reportKey": "2eddab63d457dc0d",
         "title": "RGPH-3 Thème 9 Migration",
         "institution": "INSTAT",
         "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
@@ -180,6 +188,886 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "mg-census-4",
+        "reportKey": "d5a415118d146f74",
+        "title": "RGPH-3 Etat et structure de la population",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_EtatetStructuredelaPopulation.pdf#page=122",
+        "portal": null,
+        "referenceDate": "2018-05–06",
+        "publicationDate": "2021/22",
+        "pageTable": "PDF p.122",
+        "indicator": {
+          "fr": "Résidents étrangers : hommes",
+          "en": "Foreign-national residents: men"
+        },
+        "value": 18595,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Hommes de nationalité étrangère en ménages ordinaires.",
+          "en": "Foreign-national men in ordinary households."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-5",
+        "reportKey": "d5a415118d146f74",
+        "title": "RGPH-3 Etat et structure de la population",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_EtatetStructuredelaPopulation.pdf#page=122",
+        "portal": null,
+        "referenceDate": "2018-05–06",
+        "publicationDate": "2021/22",
+        "pageTable": "PDF p.122",
+        "indicator": {
+          "fr": "Résidents étrangers : femmes",
+          "en": "Foreign-national residents: women"
+        },
+        "value": 14681,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Femmes de nationalité étrangère en ménages ordinaires.",
+          "en": "Foreign-national women in ordinary households."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-6",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Hommes",
+          "en": "Foreign-born: Men"
+        },
+        "value": 8863,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-7",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Femmes",
+          "en": "Foreign-born: Women"
+        },
+        "value": 3849,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-8",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Antananarivo",
+          "en": "Foreign-born: Antananarivo"
+        },
+        "value": 7805,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-9",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Fianarantsoa",
+          "en": "Foreign-born: Fianarantsoa"
+        },
+        "value": 430,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-10",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Toamasina",
+          "en": "Foreign-born: Toamasina"
+        },
+        "value": 1219,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-11",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Mahajanga",
+          "en": "Foreign-born: Mahajanga"
+        },
+        "value": 1470,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-12",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Toliara",
+          "en": "Foreign-born: Toliara"
+        },
+        "value": 566,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-13",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 tableau 4.1",
+        "indicator": {
+          "fr": "Nés à l’étranger : Antsiranana",
+          "en": "Foreign-born: Antsiranana"
+        },
+        "value": 1222,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger ventilés par sexe ou province.",
+          "en": "Foreign-born residents by sex or province."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-14",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : Europe",
+          "en": "Foreign-born share: Europe"
+        },
+        "value": 42.6,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-15",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : France",
+          "en": "Foreign-born share: France"
+        },
+        "value": 34.1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-16",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : Îles voisines de l’océan Indien",
+          "en": "Foreign-born share: Neighbouring Indian Ocean islands"
+        },
+        "value": 27.1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-17",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : Comores",
+          "en": "Foreign-born share: Comoros"
+        },
+        "value": 21.9,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-18",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : Asie",
+          "en": "Foreign-born share: Asia"
+        },
+        "value": 15.4,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-19",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : Chine",
+          "en": "Foreign-born share: China"
+        },
+        "value": 6.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-20",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=103",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.75 §4.1.2",
+        "indicator": {
+          "fr": "Part des nés à l’étranger : Inde",
+          "en": "Foreign-born share: India"
+        },
+        "value": 4.4,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part parmi la population née à l’étranger selon zone/pays de naissance.",
+          "en": "Share within foreign-born population by region or country of birth."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-21",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.XXVII, liste des indicateurs",
+        "indicator": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 3234810,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Définition du résumé du rapport; périodes différentes et catégories susceptibles de se recouper. Pour les récents, tableau 2.2 présente d’autres valeurs.",
+          "en": "Summary report definitions; different periods and potentially overlapping categories. Table 2.2 gives other recent migrant counts."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-22",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.XXVII, liste des indicateurs",
+        "indicator": {
+          "fr": "Migrants internes anciens",
+          "en": "Earlier internal migrants"
+        },
+        "value": 4837612,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Définition du résumé du rapport; périodes différentes et catégories susceptibles de se recouper. Pour les récents, tableau 2.2 présente d’autres valeurs.",
+          "en": "Summary report definitions; different periods and potentially overlapping categories. Table 2.2 gives other recent migrant counts."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-23",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.XXVII, liste des indicateurs",
+        "indicator": {
+          "fr": "Migrants internes récents",
+          "en": "Recent internal migrants"
+        },
+        "value": 353389,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Définition du résumé du rapport; périodes différentes et catégories susceptibles de se recouper. Pour les récents, tableau 2.2 présente d’autres valeurs.",
+          "en": "Summary report definitions; different periods and potentially overlapping categories. Table 2.2 gives other recent migrant counts."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-24",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.XXVII, liste des indicateurs",
+        "indicator": {
+          "fr": "Migrants internationaux anciens",
+          "en": "Earlier international migrants"
+        },
+        "value": 18804,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Définition du résumé du rapport; périodes différentes et catégories susceptibles de se recouper. Pour les récents, tableau 2.2 présente d’autres valeurs.",
+          "en": "Summary report definitions; different periods and potentially overlapping categories. Table 2.2 gives other recent migrant counts."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "observationId": "mg-census-25",
+        "reportKey": "2eddab63d457dc0d",
+        "title": "RGPH-3 Thème 9 Migration",
+        "institution": "INSTAT",
+        "url": "https://instat.mg/documents/upload/main/INSTAT-RGPH3_MigrationMadagascar.pdf#page=27",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2022-02-09",
+        "pageTable": "p.XXVII, liste des indicateurs",
+        "indicator": {
+          "fr": "Migrants internationaux récents",
+          "en": "Recent international migrants"
+        },
+        "value": 1732,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Définition du résumé du rapport; périodes différentes et catégories susceptibles de se recouper. Pour les récents, tableau 2.2 présente d’autres valeurs.",
+          "en": "Summary report definitions; different periods and potentially overlapping categories. Table 2.2 gives other recent migrant counts."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Madagascar",
+          "en": "Madagascar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Univers et date de référence propres à cet indicateur; non substituable au stock UN DESA.",
+          "en": "Indicator-specific universe and reference date; not a substitute for UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -191,6 +1079,8 @@
     },
     "sources": [
       {
+        "observationId": "mg-migration_survey_report-0",
+        "reportKey": "156d596858659e31",
         "title": "EPM 2021–2022",
         "institution": "INSTAT DSCVM",
         "url": "https://instat.mg/documents/upload/main/INSTAT_Epm21-22_06-2024.pdf#page=70",
@@ -238,6 +1128,8 @@
     },
     "sources": [
       {
+        "observationId": "mg-administrative-0",
+        "reportKey": "1de8fb1749757c8b",
         "title": "Rapport Conseil des ministres du 21 février 2024",
         "institution": "Présidence Madagascar",
         "url": "https://www.presidence.gov.mg/images/2024/cm/21022024/02_21_RapportCM_DCPRM_final.pdf#page=8",

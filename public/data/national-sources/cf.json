@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Le RGPH-4 a été publié après l’édition UN DESA 2024; les valeurs UN ne sont pas remplacées.",
-    "en": "RGPH-4 was published after UN DESA 2024; UN series not replaced."
+    "fr": "Le RGPH-4 a été publié après l’édition UN DESA 2024; les valeurs UN ne sont pas remplacées. Confirmation de la publication du 10 décembre 2026 des résultats principaux du RGPH4; aucune ventilation migratoire repérée. Ne pas remplacer le stock ONU par la population totale.",
+    "en": "RGPH-4 was published after UN DESA 2024; UN series not replaced. Main RGPH4 results release confirmed 10 December 2026; no migration breakdown found. Total population cannot replace UN stock."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "cf-census-0",
+        "reportKey": "41fdf9d3ae78da1f",
         "title": "RGPH-4 : la Centrafrique compte 6 656 269 habitants",
         "institution": "ICASEES",
         "url": "https://icasees.org/actualites/toutes-les-actualites/449-rgph4-resultats-6656269-habitants-premiere-pierre-r5",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "cf-migration_survey_report-0",
+        "reportKey": "1d31cc0e04ddfdbc",
         "title": "Évaluation de la pauvreté en République centrafricaine",
         "institution": "Banque mondiale, données ICASEES (EHCVM 2021)",
         "url": "https://documents1.worldbank.org/curated/en/099103123132542633/pdf/P1773910a1325c05c0b3d50574f81dee942.pdf#page=33",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "cf-migration_survey_report-1",
+        "reportKey": "daf85eefd2118e88",
         "title": "Enquête sur les conditions de vie et de retour des Personnes Déplacées Internes et des familles d’accueil en République Centrafricaine 2007",
         "institution": "ICASEES",
         "url": "https://icasees.org/nada/index.php/catalog/43",
@@ -162,6 +168,8 @@
     },
     "sources": [
       {
+        "observationId": "cf-administrative-0",
+        "reportKey": "edd6732851c7a001",
         "title": "HCR RCA : mise à jour opérationnelle, juin 2025",
         "institution": "Commission nationale pour les réfugiés (CNR) et HCR",
         "url": "https://data.unhcr.org/en/documents/download/118397#page=2",
@@ -200,6 +208,8 @@
         "category": "administrative"
       },
       {
+        "observationId": "cf-administrative-1",
+        "reportKey": "3f49d8213f1e2a38",
         "title": "RCA RAPPORT CMP - 31 Août 2026",
         "institution": "Commission Mouvement de Populations (mécanisme inter-organisationnel)",
         "url": "https://data.unhcr.org/fr/documents/details/124213",

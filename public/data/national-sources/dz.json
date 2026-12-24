@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recherches ONS et ministérielles FR/AR; annonces de census 2022, avant-propos ONS 2008 et guide ministère du Travail consultés. Sources non trouvées ne signifient pas absence de données.",
-    "en": "French/Arabic searches of ONS and ministries; 2022 census notice, ONS 2008 overview and labour ministry guide consulted. Not located does not mean data do not exist."
+    "fr": "Recherches ONS et ministérielles FR/AR; annonces de census 2022, avant-propos ONS 2008 et guide ministère du Travail consultés. Sources non trouvées ne signifient pas absence de données. Aucun tableau migratoire RGPH 2022 détaillé repéré. Procédure nationale de carte de résident identifiée, sans total publié.",
+    "en": "French/Arabic searches of ONS and ministries; 2022 census notice, ONS 2008 overview and labour ministry guide consulted. Not located does not mean data do not exist. No detailed 2022 census migration table located. Residence card procedure found but no aggregate published."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "dz-census-0",
+        "reportKey": "24ad57e0f780c764",
         "title": "Décret fixant les modalités du sixième RGPH — Journal officiel n°62 de 2022",
         "institution": "Gouvernement algérien / Journal officiel",
         "url": "https://www.joradp.dz/FTP/JO-FRANCAIS/2022/F2022062.pdf#page=15",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "dz-census-1",
+        "reportKey": "6cfe91c5ef053b36",
         "title": "Sixième recensement général de la population et de l’habitat 2022 — annonce institutionnelle",
         "institution": "Ministère algérien des Affaires étrangères",
         "url": "https://www.mfa.gov.dz/ar/announcements-and-publications/sixth-general-population-and-housing-census-2022",
@@ -106,6 +110,8 @@
         "category": "census"
       },
       {
+        "observationId": "dz-census-2",
+        "reportKey": "6ab21f426b122f63",
         "title": "RGPH 2008 — Avant-propos des résultats",
         "institution": "Office national des statistiques (ONS)",
         "url": "https://www.ons.dz/collections/Avant%20propos.html",
@@ -142,6 +148,46 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "dz-census-3",
+        "reportKey": "758059c3821d74be",
+        "title": "Bilan de l’exécution du 6e RGPH",
+        "institution": "Services du Premier ministre",
+        "url": "https://premier-ministre.gov.dz/fr/document/reunion-du-gouvernement-examen-de-trois-textes-legislatifs-et-reglementaires-dans-les-secteurs-des-finances-et-du-commerce-examines#page=3",
+        "portal": null,
+        "referenceDate": "2022-09-25–2022-10-16",
+        "publicationDate": "2022-12",
+        "pageTable": "Communiqué / rapport officiel",
+        "indicator": {
+          "fr": "RGPH réalisé ; stock migratoire non localisé",
+          "en": "Census conducted; migrant stock not located"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Le gouvernement confirme la collecte achevée ; le décret avait fixé la référence au 24 septembre 2022.",
+          "en": "Government confirms enumeration completed; decree specified 24 September 2022 as reference."
+        },
+        "method": {
+          "fr": "Information officielle sur le calendrier censitaire.",
+          "en": "Official information on census calendar."
+        },
+        "territorialScope": {
+          "fr": "National",
+          "en": "National"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucune nouvelle valeur de stock migratoire vérifiée ; ne pas confondre calendrier et résultats.",
+          "en": "No new verified migrant stock figure; do not conflate census schedule with results."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -153,6 +199,8 @@
     },
     "sources": [
       {
+        "observationId": "dz-migration_survey_report-0",
+        "reportKey": "d73af706790d6804",
         "title": "Algérie HIMS — Enquête algérienne sur la migration internationale",
         "institution": "Office national des statistiques (ONS)",
         "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/unpd_ws_201509_presentation_algeria.pdf#page=3",
@@ -200,6 +248,8 @@
     },
     "sources": [
       {
+        "observationId": "dz-administrative-0",
+        "reportKey": "8ea77946215967a0",
         "title": "Guide de procédures — permis de travail des étrangers",
         "institution": "Ministère du Travail, de l’Emploi et de la Sécurité sociale",
         "url": "https://www.mtess.gov.dz/fr/guide-de-procedures/",
@@ -233,6 +283,46 @@
         "limitation": {
           "fr": "Pas de série chiffrée sur titres délivrés ou valides dans la page consultée.",
           "en": "No figures on issued or valid permits in the cited page."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "observationId": "dz-administrative-1",
+        "reportKey": "40d081b6e4885e8f",
+        "title": "Carte de résident étranger",
+        "institution": "Ministère de l’Intérieur",
+        "url": "https://interieur.gov.dz/2024/02/29/carte-de-resident-etranger/",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2024-02-29",
+        "pageTable": "Rubrique durée et délivrance",
+        "indicator": {
+          "fr": "Délivrance de cartes de résident étranger (effectif non publié)",
+          "en": "Foreign residence cards issued (count not published)"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "cartes",
+          "en": "cards"
+        },
+        "definition": {
+          "fr": "Délivrance de cartes de résident étranger (effectif non publié)",
+          "en": "Foreign residence cards issued (count not published)"
+        },
+        "method": {
+          "fr": "Procédure administrative publiée.",
+          "en": "Published administrative procedure."
+        },
+        "territorialScope": {
+          "fr": "Algérie",
+          "en": "Algeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucun agrégat public sur cette page.",
+          "en": "No public count on this page."
         },
         "sourceStatus": "verified",
         "category": "administrative"

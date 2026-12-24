@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recensement 2023, rapport thématique INS 2026, et page gouvernementale 2025 consultés.",
-    "en": "2023 census, 2026 INS thematic brief and 2025 government statement examined."
+    "fr": "Recensement 2023, rapport thématique INS 2026, et page gouvernementale 2025 consultés. RGPH 2023 confirmé ; aucun chiffre de stock trouvé dans le rapport préliminaire ou le policy brief. Les chiffres de mobilité récente ne sont pas des stocks.",
+    "en": "2023 census, 2026 INS thematic brief and 2025 government statement examined. 2023 census confirmed; no stock figure located in preliminary report or policy brief. Recent mobility counts are not stocks."
   },
   "census": {
     "status": "partial",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "cg-census-0",
+        "reportKey": "3d036a3c1ab61384",
         "title": "Rapport préliminaire du RGPH-5",
         "institution": "INS Congo",
         "url": "https://v2.ins-congo.cg/rapport-preliminaire/",
@@ -77,6 +79,8 @@
     },
     "sources": [
       {
+        "observationId": "cg-migration_survey_report-0",
+        "reportKey": "3bf78b70310138e6",
         "title": "Migrations : anticiper les zones d’attraction du territoire — Policy brief n°08 RGPH-5",
         "institution": "INS Congo",
         "url": "https://ins-congo.cg/uploads/rapports_thematiques/ins_6af2eb57073f29.84896740.pdf#page=3",
@@ -115,6 +119,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "cg-migration_survey_report-1",
+        "reportKey": "3bf78b70310138e6",
         "title": "Migrations : anticiper les zones d’attraction du territoire — Policy brief n°08 RGPH-5",
         "institution": "INS Congo",
         "url": "https://ins-congo.cg/uploads/rapports_thematiques/ins_6af2eb57073f29.84896740.pdf#page=3",
@@ -153,6 +159,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "cg-migration_survey_report-2",
+        "reportKey": "3bf78b70310138e6",
         "title": "Migrations : anticiper les zones d’attraction du territoire — Policy brief n°08 RGPH-5",
         "institution": "INS Congo",
         "url": "https://ins-congo.cg/uploads/rapports_thematiques/ins_6af2eb57073f29.84896740.pdf#page=4",
@@ -200,6 +208,8 @@
     },
     "sources": [
       {
+        "observationId": "cg-administrative-0",
+        "reportKey": "03c0b585b9ab8c05",
         "title": "La réunion de Brazzaville énonce des bonnes perspectives pour les réfugiés centrafricains",
         "institution": "Ministère des Affaires sociales",
         "url": "https://affaires-sociales.gouv.cg/2025/02/24/la-reunion-de-brazzaville-enonce-des-bonnes-perspectives-pour-les-refugies-centrafricains/",

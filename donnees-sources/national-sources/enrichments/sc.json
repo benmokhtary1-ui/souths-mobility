@@ -1,0 +1,54 @@
+{
+  "iso2": "sc",
+  "additions": {
+    "census": [
+      {
+        "title": "Seychelles Population and Housing Census 2022",
+        "institution": "National Bureau of Statistics (NBS)",
+        "url": "https://www.nbs.gov.sc/downloads/1555-seychelles-population-and-housing-census-2022",
+        "referenceDate": "2022",
+        "publicationDate": "2024-03-21",
+        "pageTable": "Notice officielle de téléchargement / Official download listing",
+        "indicator": {
+          "fr": "Rapport de recensement référencé",
+          "en": "Census report located"
+        },
+        "value": null,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Notice officielle du rapport RGPH 2022.",
+          "en": "Official listing of 2022 census report."
+        },
+        "method": {
+          "fr": "Recensement de population et des logements NBS 2022, tableau reproduit dans rapport officiel de l’État au Comité CMW.",
+          "en": "NBS Population and Housing Census 2022 table reproduced in State party report to CMW."
+        },
+        "territorialScope": {
+          "fr": "Seychelles",
+          "en": "Seychelles"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "La notice ne donne pas le tableau migratoire; pas de nouveau chiffre extrapolé.",
+          "en": "The listing does not provide the migration table; no new figure inferred."
+        },
+        "portal": "https://www.nbs.gov.sc/downloads/1555-seychelles-population-and-housing-census-2022",
+        "sourceStatus": "partial"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Le rapport étatique soumis au comité ONU reproduit les chiffres du RGPH 2022. Le rapport direct NBS est identifié, mais table chiffrée non récupérée.",
+    "en": "The state report submitted to the UN committee reproduces 2022 census figures. The direct NBS report is located, but its numerical table was not retrieved."
+  },
+  "primary": {
+    "category": "census",
+    "index": 0,
+    "kind": "citizenship"
+  }
+}

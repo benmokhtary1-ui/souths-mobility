@@ -55,3 +55,61 @@
 @media screen {
   #contenu .national-show-all {margin:.55rem 0;padding:.5rem .8rem;min-height:44px;border:1px solid var(--rule-strong);border-radius:.4rem;background:var(--paper-raised);color:var(--accent-deep);font-weight:650}
 }
+@media screen {
+  #contenu .national-primary {padding:.8rem 0 1rem;min-width:0;border-bottom:1px solid var(--rule-strong);margin-bottom:.9rem}
+  #contenu .national-primary h2 {font-size:clamp(1.12rem,2vw,1.5rem);color:var(--accent-deep);margin:.25rem 0 .65rem;line-height:1.2}
+  #contenu .national-dual {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid var(--rule-strong);border-radius:.45rem;overflow:hidden}
+  #contenu .national-dual>div {min-width:0;display:flex;flex-direction:column;gap:.22rem;padding:clamp(.55rem,1.5vw,1rem);overflow-wrap:anywhere}
+  #contenu .national-primary-number {background:var(--accent-lavis);border-inline-start:4px solid var(--accent-deep)}
+  #contenu .national-primary-number>strong {font:700 clamp(1.5rem,3.8vw,2.75rem)/1.15 var(--serif);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+  #contenu .national-international-number {background:var(--paper-raised);border-inline-start:1px solid var(--rule)}
+  #contenu .national-international-number>strong {font:650 clamp(1.3rem,2.5vw,1.9rem)/1.15 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  #contenu .national-dual small {color:var(--ink-mute);font-size:.78rem;line-height:1.4}
+  #contenu .national-dual a,#contenu .national-quick-list a {text-decoration:underline;color:var(--accent-deep);overflow-wrap:anywhere;font-size:.82rem}
+  #contenu .national-gap {margin:.55rem 0;line-height:1.45;font-size:.87rem}
+  #contenu .national-quick-list {margin:.35rem 0;min-width:0;border-top:1px solid var(--rule)}
+  #contenu .national-quick-list>div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;padding:.45rem .2rem;border-bottom:1px solid var(--rule);align-items:start}
+  #contenu .national-quick-list dt {overflow-wrap:anywhere;font-size:.88rem;line-height:1.3}
+  #contenu .national-quick-list dt small {display:block;color:var(--ink-mute);font-size:.73rem;line-height:1.35;margin-top:.14rem}
+  #contenu .national-quick-list dd {color:var(--accent-deep);font-weight:650;white-space:normal;text-align:end;max-width:13rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  #contenu .national-theme-evidence {padding:.6rem 0;margin:.5rem 0 1rem}
+  #contenu .national-theme-evidence h3 {margin:0 0 .4rem!important;font-size:1rem;color:var(--accent-deep)}
+  #contenu .national-foreign-label {display:block;margin:.75rem 0 .3rem;color:var(--ink-mute)}
+  #contenu .national-atlas-country {background:var(--accent-lavis);padding:.55rem .7rem;border-inline-start:3px solid var(--accent-deep);margin:.55rem 0;display:grid;gap:.16rem;overflow-wrap:anywhere}
+  #contenu .national-atlas-country strong {color:var(--accent-deep);font:650 1.35rem/1.15 var(--serif)}
+  #contenu .national-atlas-country small {font-size:.72rem;color:var(--ink-mute)}
+  #contenu .national-atlas-country a {font-size:.75rem;text-decoration:underline;color:var(--accent-deep)}
+  /* The sticky profile chapter rail is below the main navbar. */
+  #contenu.reader.profile-page #national-profile-sources {scroll-margin-block-start:calc(var(--hub-chrome-offset) + 4.7rem);}
+  #contenu #national-profile-sources:focus {outline:1px solid var(--accent-deep);outline-offset:2px;border-radius:0;}
+}
+@media screen and (max-width:680px){
+  #contenu .national-dual {grid-template-columns:minmax(0,1fr)}
+  #contenu .national-international-number {border-inline-start:0;border-block-start:1px solid var(--rule)}
+  #contenu .national-quick-list>div {grid-template-columns:minmax(0,1fr) minmax(3.5rem,40%)}
+  #contenu .national-quick-list dd {max-width:100%;font-size:.85rem}
+}
+@media screen {
+ #contenu .national-compare,#contenu .national-thematic-snapshot {margin:1rem 0;padding:.8rem 0;border-block-start:1px solid var(--rule-strong);scroll-margin-block-start:var(--hub-chrome-offset)}
+ #contenu .national-compare h2,#contenu .national-thematic-snapshot h2 {font-size:1.25rem;color:var(--accent-deep);margin:.3rem 0 .5rem}
+ #contenu .national-compare-controls {display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.5rem;margin:.75rem 0}
+ #contenu .national-compare-controls label,#contenu .national-thematic-snapshot label {font-size:.85rem;font-weight:650;display:grid;gap:.2rem;min-width:0}
+ #contenu .national-compare-controls select,#contenu .national-thematic-snapshot select {min-width:0;max-width:100%;padding:.45rem;border:1px solid var(--rule);border-radius:.3rem;background:var(--paper-raised)}
+ #contenu .national-comparison-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;}
+ #contenu .national-comparison-grid article {min-width:0;padding:.6rem .8rem;border:1px solid var(--rule-strong);border-radius:.4rem;overflow-wrap:anywhere}
+ #contenu .national-comparison-grid article h3 {color:var(--accent-deep);font-size:1.12rem;margin:.2rem 0 .6rem}
+ #contenu .national-comparison-figure {padding:.5rem .6rem;background:var(--accent-lavis);display:grid;gap:.15rem;margin:.4rem 0}
+ #contenu .national-comparison-figure--international {background:var(--paper-raised);border-block-start:1px solid var(--rule)}
+ #contenu .national-comparison-figure strong {color:var(--accent-deep);font:650 1.55rem/1.2 var(--serif)}
+ #contenu .national-comparison-figure p,#contenu .national-comparison-figure a {font-size:.85rem;line-height:1.35;margin:.15rem 0;}
+ #contenu .national-comparison-figure a {text-decoration:underline;color:var(--accent-deep)}
+}
+@media screen and (max-width:680px){
+ #contenu .national-compare-controls,#contenu .national-comparison-grid {grid-template-columns:minmax(0,1fr)}
+}
+
+@media screen {
+  #contenu .national-alternatives {display:grid;gap:.3rem;margin-top:.35rem;border-top:1px solid var(--rule)}
+  #contenu .national-alternatives>div {display:grid;gap:.12rem;margin-top:.45rem}
+  #contenu .national-alternatives strong {color:var(--accent-deep);font:650 clamp(1.25rem,2.4vw,1.8rem)/1.2 var(--serif);font-variant-numeric:tabular-nums}
+}

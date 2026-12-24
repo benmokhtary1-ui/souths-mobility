@@ -1,0 +1,49 @@
+{
+  "iso2": "bi",
+  "additions": {
+    "census": [
+      {
+        "title": "Résultats définitifs RGPHAE 2024",
+        "institution": "INSBU",
+        "url": "https://www.insbu.bi/resultatRGPHAE2024/",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2026-10-20",
+        "pageTable": "Population résidente",
+        "indicator": {
+          "fr": "Population résidente totale",
+          "en": "Total resident population"
+        },
+        "value": 12332977,
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population résidente totale",
+          "en": "Total resident population"
+        },
+        "method": {
+          "fr": "Résultat publié par l’institut national ; recensement.",
+          "en": "Published national statistical office census result."
+        },
+        "territorialScope": {
+          "fr": "Burundi",
+          "en": "Burundi"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Dénominateur démographique seulement; ne pas multiplier par le taux migratoire arrondi 1,5%.",
+          "en": "Demographic denominator only; do not multiply by rounded 1.5% migration share."
+        },
+        "sourceStatus": "verified"
+      }
+    ],
+    "migration_survey_report": [],
+    "administrative": []
+  },
+  "notes": {
+    "fr": "Décret de publication définitive du 20 octobre 2026; proportions migratoires 1,5% et 11,8% confirmées sur tableau de bord, effectifs exacts non localisés.",
+    "en": "Final release decree 20 October 2026; migration shares 1.5% and 11.8% confirmed on dashboard; exact counts not located."
+  }
+}

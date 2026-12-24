@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Sources nationales historiques et rapport administratif d’une autorité de fait; complément DTM.",
-    "en": "Historical national sources and administrative report by a de facto authority; DTM supplement."
+    "fr": "Sources nationales historiques et rapport administratif d’une autorité de fait; complément DTM. Indicateurs nationaux présentés dans leur univers statistique d’origine.",
+    "en": "Historical national sources and administrative report by a de facto authority; DTM supplement. National indicators presented in their original statistical universe."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "ly-census-0",
+        "reportKey": "d9f6305e96a2514d",
         "title": "Final results of population census 2006",
         "institution": "General Information Authority",
         "url": "https://www.gia.gov.ly/wp-content/uploads/2023/02/%D8%A7%D9%84%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%84%D8%B3%D9%83%D8%A7%D9%86%D9%8A-2006_compressed.pdf#page=48",
@@ -66,6 +68,46 @@
         },
         "sourceStatus": "verified",
         "category": "census"
+      },
+      {
+        "observationId": "ly-census-1",
+        "reportKey": "d9f6305e96a2514d",
+        "title": "Final results of population census 2006",
+        "institution": "General Information Authority",
+        "url": "https://www.gia.gov.ly/wp-content/uploads/2023/02/%D8%A7%D9%84%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%84%D8%B3%D9%83%D8%A7%D9%86%D9%8A-2006_compressed.pdf#page=48",
+        "portal": "https://www.gia.gov.ly/en/general-population/",
+        "referenceDate": "2006-04-30",
+        "publicationDate": "2008-12",
+        "pageTable": "pp.46–47 PDF p.48",
+        "indicator": {
+          "fr": "Part des résidents non libyens",
+          "en": "Non-Libyan share of residents"
+        },
+        "value": 6.35,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des résidents recensés en 2006.",
+          "en": "Share of enumerated residents in 2006."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "Libye",
+          "en": "Libye"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Observation propre à cet univers, à la date de référence; non interchangeable avec le stock harmonisé UN DESA.",
+          "en": "Observation specific to this population and reference date; not interchangeable with the harmonised UN DESA stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
       }
     ]
   },
@@ -77,6 +119,8 @@
     },
     "sources": [
       {
+        "observationId": "ly-migration_survey_report-0",
+        "reportKey": "5c694f77990cc2c3",
         "title": "Demographic Challenge, executive summary",
         "institution": "National Economic and Social Development Board",
         "url": "https://nesdb.ly/wp-content/uploads/2023/10/%D9%85%D9%84%D8%AE%D8%B5-%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A-%D8%A7%D9%84%D8%AF%D9%8A%D9%85%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9.pdf#page=5",
@@ -115,6 +159,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "ly-migration_survey_report-1",
+        "reportKey": "f3eda05ebfdf43da",
         "title": "Libya Migrant Report 64",
         "institution": "IOM DTM",
         "url": "https://dtm.iom.int/reports/libya-migrant-report-64-july-september-2026",
@@ -162,6 +208,8 @@
     },
     "sources": [
       {
+        "observationId": "ly-administrative-0",
+        "reportKey": "3738650a8c296eef",
         "title": "Bilan annuel DCIM 2025",
         "institution": "Libyan News Agency (LANA), citant DCIM",
         "url": "https://lana.gov.ly/post.php?id=348341&lang=ar",

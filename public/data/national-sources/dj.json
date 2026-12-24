@@ -19,8 +19,8 @@
     }
   },
   "notes": {
-    "fr": "Recensement inclusif des réfugiés/demandeurs d’asile; rapport thématique détaillé non récupéré.",
-    "en": "Census inclusive of refugees/asylum seekers; full thematic report not retrieved."
+    "fr": "Recensement inclusif des réfugiés/demandeurs d’asile; rapport thématique détaillé non récupéré. RGPH-3 inclut refugiés et demandeurs d’asile ; rapport thématique listé mais effectifs précis non vérifiés. Ne pas convertir 16,2 % en effectif.",
+    "en": "Census inclusive of refugees/asylum seekers; full thematic report not retrieved. RGPH-3 covers refugees and asylum seekers; thematic report listed but precise counts unverified. Do not convert 16.2% to count."
   },
   "census": {
     "status": "verified",
@@ -30,6 +30,8 @@
     },
     "sources": [
       {
+        "observationId": "dj-census-0",
+        "reportKey": "7c7b70c582027832",
         "title": "RGPH-3 – résultats définitifs",
         "institution": "Présidence de Djibouti / INSTAD",
         "url": "https://www.presidence.dj/conseil-des-ministres/2025-06-17",
@@ -68,6 +70,8 @@
         "category": "census"
       },
       {
+        "observationId": "dj-census-1",
+        "reportKey": "202b613ac66fde11",
         "title": "Gender and migration statistics, Djibouti",
         "institution": "INSTAD",
         "url": "https://unstats.un.org/unsd/demographic-social/meetings/2025/genderstat-forum-10/docs/Session6.3-Djibouti-Moktar-final.pdf#page=14",
@@ -106,6 +110,8 @@
         "category": "census"
       },
       {
+        "observationId": "dj-census-2",
+        "reportKey": "202b613ac66fde11",
         "title": "Gender and migration statistics, Djibouti",
         "institution": "INSTAD",
         "url": "https://unstats.un.org/unsd/demographic-social/meetings/2025/genderstat-forum-10/docs/Session6.3-Djibouti-Moktar-final.pdf#page=14",
@@ -153,6 +159,8 @@
     },
     "sources": [
       {
+        "observationId": "dj-migration_survey_report-0",
+        "reportKey": "202b613ac66fde11",
         "title": "Profile of Migrants in Djibouti, EDAM5-IS 2025",
         "institution": "INSTAD",
         "url": "https://unstats.un.org/unsd/demographic-social/meetings/2025/genderstat-forum-10/docs/Session6.3-Djibouti-Moktar-final.pdf#page=13",
@@ -191,6 +199,8 @@
         "category": "migration_survey_report"
       },
       {
+        "observationId": "dj-migration_survey_report-1",
+        "reportKey": "ecabf885be66ac22",
         "title": "RGPH-3 : Tome 8 Migration",
         "institution": "INSTAD",
         "url": "https://instad-uploads-prod-358707788918-eu-west-3-an.s3.eu-west-3.amazonaws.com/RGPH/0/Tome%208_Migration_18112025.pdf",
@@ -238,6 +248,8 @@
     },
     "sources": [
       {
+        "observationId": "dj-administrative-0",
+        "reportKey": "cfec0a5386c7a6c0",
         "title": "Djibouti operational update March 2025",
         "institution": "ONARS / UNHCR",
         "url": "https://data.unhcr.org/ar/documents/download/115707#page=1",
