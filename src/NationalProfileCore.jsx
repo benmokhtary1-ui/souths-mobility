@@ -73,15 +73,15 @@ export function CompactSource({source,lang='fr'}){
 }
 function conciseIndicator(source,lang){
  const exact=pick(source.indicator,lang);
- // Only shorten known duplicate total labels; exact observation remains one click away.
- if(/^RGPH : Population légale – Ensemble, Ensemble – Ensemble du territoire national$/i.test(exact))return 'Population légale (RGPH)';
- if(/^Census: Legal population – All, All – Ensemble du territoire national$/i.test(exact))return 'Legal population (census)';
- return exact;
+ // Remove only the exact national-total boilerplate. The source's full label
+ // remains in the title and the observation linked directly from the row.
+ const all=exact.match(/^(?:RGPH : |Census: )(.+?) – (?:Ensemble, Ensemble|All, All) – Ensemble du territoire national$/i);
+ return all?all[1]+(lang==='fr'?' (RGPH)':' (census)'):exact;
 }
 export function ProfileObservationRow({source,lang='fr',metric}){
  return <div className="fiche-releve-ligne profile-observation" data-national-metric={metric}><dt title={pick(source.indicator,lang)}>{conciseIndicator(source,lang)}<CompactSource source={source} lang={lang}/></dt><dd><span>{nationalValue({...source,unit:''},lang)}</span><small>{nationalValue(source,lang).slice(nationalValue({...source,unit:''},lang).length).trim()}</small></dd></div>;
 }
-export function NationalProfileSummary({record,iso2,lang='fr',error=false,populationFallback}){
+export function NationalProfileSummary({record,iso2,lang='fr',error=false,populationFallback,children}){
  const L=faireL(lang),entry=nationalIndex[iso2],primary=record?nationalPrimary(record):entry?.primary;
  const population=nationalMetricMeasure(record,'population_total')||nationalMetricMeasure(record,'population_census_total');
  const stocks=['birth','citizenship'].map(basis=>record?nationalStockMeasure(record,basis):entry?.[basis]);
@@ -92,6 +92,7 @@ export function NationalProfileSummary({record,iso2,lang='fr',error=false,popula
  {measures.map(({source})=><ProfileObservationRow key={source.observationId} source={source} lang={lang}/>)}
  {!stocks.some(Boolean)&&<div className="fiche-releve-ligne"><dt>{L("Effectif selon la naissance ou la nationalité","Count by birthplace or citizenship")}</dt><dd><small>{L("Non localisé dans les sources consultées","Not located in the sources reviewed")}</small></dd></div>}
  <div className="fiche-releve-ligne profile-observation"><dt>{L('Migrants internationaux estimés','Estimated international migrants')}<small><a href={intl.url}>UN DESA</a> · {intl.referenceDate} · {codeLabel(intl.sourceType,lang)}</small></dt><dd>{Number.isFinite(intl.value)?fmt(intl.value,lang):missing(lang)} <small>{L('personnes','people')}</small></dd></div>
+ {children}
  {error&&!record&&<div className="fiche-releve-ligne"><dt>{L('Dossier statistique','Statistical dossier')}</dt><dd>{L('Indisponible pour le moment','Temporarily unavailable')}</dd></div>}
  </>;
 }

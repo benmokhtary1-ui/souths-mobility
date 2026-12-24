@@ -116,7 +116,9 @@ console.log('Alignement optique du logo web/favicon/PDF et analyses intégrées 
 // Latest user's no-regression checks: the method is visible and downloads
 // close the reading; old anchors still resolve to the merged subjects.
 const pageExports=readFileSync(new URL('../src/PageExports.jsx',import.meta.url),'utf8');
-assert.ok(app.indexOf('<NextReading lang={lang} tab={activeTab} go=')<app.indexOf('</PageExports>'));
+assert.ok(app.includes('afterDownloads={<NextReading lang={lang} tab={activeTab}'));
+assert.ok(pageExports.indexOf('id="telechargements"')<pageExports.indexOf('{afterDownloads}'));
+assert.equal((app.match(/<NextReading /g)||[]).length,1);
 assert.ok(pageExports.indexOf('{children}')<pageExports.indexOf('id="telechargements"'));
 const labour=app.split('const TabLabour =')[1].split('const TabClimat =')[0];
 assert.ok(labour.indexOf('14,5 millions')>labour.indexOf('<LabourTrend')&&labour.indexOf('14,5 millions')<labour.indexOf('<EditorialDepth'),'revisions explained with series');

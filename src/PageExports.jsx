@@ -10,7 +10,7 @@ export function PageExport({children}){
   if(destination===undefined)return children; // isolated country profile
   return destination?createPortal(children,destination):null;
 }
-export function PageExports({children,lang}){
+export function PageExports({children,lang,afterDownloads}){
   const L=faireL(lang);
   const [destination,setDestination]=useState(null);
   return <ExportContext.Provider value={destination}>
@@ -19,5 +19,6 @@ export function PageExports({children,lang}){
       <h2 id="downloads-title">{L('Téléchargements','Downloads')}</h2>
       <div className="download-actions" ref={setDestination}/>
     </section>
+    {afterDownloads}
   </ExportContext.Provider>;
 }

@@ -654,3 +654,16 @@
   #contenu .reading-guide-lines {list-style:none;margin:.5rem 0;padding:0;font-size:var(--body-size);line-height:1.48;color:var(--ink-soft)}
   #contenu .reading-guide-lines li+li {margin-top:.25rem}
 }
+
+/* One practical guide replaces the duplicated home journey. The old fragment
+   remains on its real, visible heading; supporting figures sit in the argument. */
+@media screen {
+  html body #contenu[data-section=home] #reading-guide-title #parcours {display:inline-block;width:auto;padding:0!important;scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1rem)}
+  #contenu .framing-passage>.framing-evidence-item {margin:.8rem 0 1.1rem}
+  #contenu .project-method-return {max-width:76ch;margin-inline:auto;color:var(--ink-soft)}
+  #contenu .project-method-return a {color:var(--accent-deep);font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+}
+
+@media screen {
+  #contenu :is(#data-producers,#project-author,#collaboration-and-contact,#reading-conventions) {display:inline-block;scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1rem)}
+}

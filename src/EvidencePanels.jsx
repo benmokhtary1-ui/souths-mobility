@@ -163,10 +163,10 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         title={L('Choisir deux indicateurs','Choose two indicators')}
         label={L('Comparaison : ','Comparison: ')+question}/>
     </div>
-    {!hit && regionControl}
+    {regionControl}
     {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.')}</p>}
     {hit && <>
-      <p>{L('Un point par pays. Sélectionnez-le sur le graphique ou dans la liste pour lire ses valeurs.','One dot per country. Select it on the chart or in the list to read its values.')}</p>
+      <p>{L('Un point par pays renseigné dans les deux séries. Sélectionnez-le sur le graphique ou dans la liste.','One dot per country reported in both series. Select it on the chart or in the list.')}</p>
       <div className="lab-scene">
       <figure className="pair-chart" aria-label={label(x)+' × '+label(y)}>
       <figcaption>{label(y)} ↑</figcaption>
@@ -190,7 +190,6 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         <span>{label(x)} <b>{readingValue(x,hit.x)}</b><small className="plot-producer">{producers[x]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
         <span>{label(y)} <b>{readingValue(y,hit.y)}</b><small className="plot-producer">{producers[y]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
       </div></div>
-      {regionControl}
       <p className="pair-example" aria-live="polite">{leaders
       ? <>{L('Sur les ','Among the ')}{valid.length}{L(' pays comparables : ',' comparable countries: ')}
       <strong>{leaders.x[0].name}{leaders.x.length>1?' ('+leaders.x.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(x,leaders.x[0].x)}) {L('pour le premier indicateur ; ','for the first indicator; ')}

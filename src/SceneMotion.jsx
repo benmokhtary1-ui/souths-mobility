@@ -96,6 +96,7 @@ export function CompareBars({rows,lang,unitTotal,unit,format,note}) {
         <X size={14} aria-hidden="true"/>{L('Effacer','Clear')}
       </button>}
     </div>
+    {base?.href&&<p className="compare-profile-link print:hidden"><a className="chart-country-link" href={base.href}>{L('Fiche pays','Country profile')} · {base.name} →</a></p>}
     {unitTotal>0&&<p className="compare-denominator">{L('Parts du total des effectifs renseignés :','Shares of total reported counts:')} <bdi>{format(unitTotal)}</bdi> {unit||L('personnes','people')}</p>}
     <div className="compare-axis" aria-hidden="true"><span>0</span><span>{format(max)} {unit||L('personnes','people')}</span></div>
     {rows.map(r=>{

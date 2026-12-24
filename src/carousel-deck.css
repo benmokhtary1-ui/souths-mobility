@@ -109,3 +109,19 @@
     border-radius:0!important;box-shadow:none!important;padding:.65rem 0!important;
   }
 }
+
+/* An understated deck of neighbouring sheets, with the active evidence
+   taking precedence over ornamental signals. */
+@media screen and (min-width:1050px){
+  html body #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor:not(:disabled){
+    background:var(--paper-raised)!important;border:1px solid var(--editorial-line)!important;
+    border-block-start:2px solid var(--editorial-bronze)!important;border-radius:.42rem!important;
+    padding:.75rem!important;gap:.35rem;min-height:7.5rem;justify-content:flex-start
+  }
+  html body #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor:not(:disabled):hover,
+  html body #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor:not(:disabled):focus-visible{
+    background:var(--accent-lavis)!important;border-color:var(--accent-deep)!important
+  }
+  #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-title{-webkit-line-clamp:4;font-size:var(--reference-size);line-height:1.35;text-align:start;color:var(--ink-soft)!important}
+  #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor:disabled{visibility:visible;border-color:transparent!important;background:transparent!important}
+}

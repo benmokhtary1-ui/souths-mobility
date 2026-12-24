@@ -29,17 +29,17 @@ function AfricaSilhouette() {
 export function OpeningArt({lang='fr'}) {
   const L=faireL(lang);
   return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
-    <figcaption><span className="opening-data-label">{L('Migrants internationaux originaires des 54 pays','International migrants from the 54 countries')}</span><span>{million(intra.partants,lang)} {L('de personnes','people')} · {intra.annee}</span></figcaption>
+    <figcaption><span className="opening-data-label">{L('Migrants internationaux originaires des 54 pays étudiés','International migrants from the 54 countries studied')}</span><span>{million(intra.partants,lang)} {L('de personnes','people')} · {intra.annee}</span></figcaption>
     <div className="opening-data-focus">
       <div className="opening-data-metric">
         <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
-        <p>{L('vivent dans un autre de ces pays.','live in another of these countries.')}</p>
+        <p>{L('vivent dans un autre pays africain de ce périmètre.','live in another African country within this scope.')}</p>
       </div>
       <AfricaSilhouette />
     </div>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
     <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans un autre des 54 pays','in another of the 54 countries')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors des 54 pays','outside the 54 countries')}</span></div></div>
-    <div className="opening-data-caption"><a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('UN DESA 2024 · calcul AMH','UN DESA 2024 · AMH calculation')} <ExternalLink size={13} aria-hidden="true"/></a><span>{L('Origine : pays de naissance ou, à défaut, citoyenneté. Personnes résidentes à cette date, non nombre de déplacements.','Origin: country of birth or, where unavailable, citizenship. People resident at that date, not the number of journeys.')}</span></div>
+    <div className="opening-data-caption"><a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('UN DESA 2024 · calcul AMH','UN DESA 2024 · AMH calculation')} <ExternalLink size={13} aria-hidden="true"/></a><span>{L('Origine : naissance ou, à défaut, citoyenneté. Stock de résidents, pas nombre de déplacements.','Origin: birth or, where unavailable, citizenship. Resident stock, not number of journeys.')}</span><a className="opening-data-source opening-proof-link" href={L('/fr/verification/001','/en/evidence/001')}>{L('Examiner ce chiffre','Examine this figure')} <ArrowRight size={15} aria-hidden="true"/></a></div>
   </figure>;
 }
 
@@ -84,10 +84,10 @@ function ReadingGuide({lang,long=false}){
   const Tag=long?'h2':'h3';
   const inline=parts=>parts.map((part,j)=>Array.isArray(part)?<a key={j} href={guide.paths[part[0]]}>{part[1]}</a>:part);
   return <section id="reading-guide" className="project-reading-guide" aria-labelledby="reading-guide-title">
-    <Tag id="reading-guide-title">{guide.title}</Tag>
+    <Tag id="reading-guide-title">{long?guide.title:<span id="parcours">{guide.title}</span>}</Tag>
     {long?guide.long.map((parts,i)=><p key={i}>{inline(parts)}</p>):<>
       <p>{inline(guide.short[0])}</p>
-      <ul className="reading-guide-lines">{guide.short.slice(1,-1).map((parts,i)=><li key={i}>{inline(parts)}</li>)}</ul>
+      <ul className="reading-guide-lines">{guide.short.slice(1,-1).map(([[key,label],detail])=><li key={key}><a href={guide.paths[key]}><strong>{label}</strong><span>{detail.replace(/^\s*:\s*/,'')}</span><ArrowRight size={16} aria-hidden="true"/></a></li>)}</ul>
       <p>{inline(guide.short.at(-1))}</p>
     </>}
   </section>;
@@ -96,25 +96,33 @@ function ReadingGuide({lang,long=false}){
 // The landing page is deliberately an editorial introduction, not a dashboard.
 // A single continuous project note opens the site. Its full analytical edition
 // has a dedicated reading page rather than four nested controls on the landing.
-export function HomeNote({lang,exportsBar}){
-  const L=faireL(lang);
-  const note=openingNote(lang);
-  const leadEnd=note.home[0].indexOf('. ')+1;
-  const lead=note.home[0].slice(0,leadEnd), remaining=[note.home[0].slice(leadEnd).trim(),note.home[1],note.home[2].split('. ')[0]+'.'];
-  return <article id="note" className="project-intro" aria-labelledby="opening-title" tabIndex={-1}>
-    <header className="project-intro-heading">
-      <span className="essay-kicker">{L('Note de projet','Project note')}</span>
-      <h2 id="opening-title">{note.title}</h2>
-      <a className="opening-first-proof" href={L('/fr/verification','/en/evidence')}>{L('Commencer par les preuves','Start with the evidence')}<ArrowRight size={16} aria-hidden="true"/></a>
-    </header>
-    <div className="project-intro-copy">
-      <p className="project-intro-teaser">{lead} {L('Il réunit des preuves, un atlas, des données, des dossiers sur les mobilités et la gouvernance, ainsi que des ressources pour les étudier.','It brings together evidence, an atlas, data, reports on mobility and governance, and resources for studying them.')} <a className="project-guide-jump" href="#reading-guide">{L('Comment utiliser le Hub','How to use the Hub')}</a>.</p>
+export function HomeNote({lang,intro,exportsBar}){
+  const L=faireL(lang),note=openingNote(lang);
+  return <div className="home-landing">
+    <header className="home-hero" aria-labelledby="home-title">
+      <div className="home-hero-copy">
+        <p className="home-eyebrow">{L('Recherche indépendante · 54 pays africains','Independent research · 54 African countries')}</p>
+        <h1 id="home-title">{intro.title} <span>{intro.highlight}</span></h1>
+        <p className="project-intro-teaser">{intro.desc}</p>
+        <div className="home-hero-actions">
+          <a href={L('/fr/atlas','/en/atlas')} className="home-primary">{L('Explorer l’Atlas','Explore the Atlas')} <ArrowRight size={19} aria-hidden="true"/></a>
+          <a className="project-guide-jump" href="#reading-guide">{L('Comment utiliser le Hub','How to use the Hub')}</a>
+        </div>
+      </div>
       <div className="home-proof"><OpeningArt lang={lang}/></div>
-      <div className="project-intro-text"><ReadingGuide lang={lang}/>{remaining.map((p,i)=><p key={i}>{p}</p>)}
-      <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a></div>
-    </div>
+    </header>
+    <article id="note" className="home-project-note" aria-labelledby="opening-title" tabIndex={-1}>
+      <div className="project-intro-text">
+        <span className="essay-kicker">{L('Note de projet','Project note')}</span>
+        <h2 id="opening-title">{note.title}</h2>
+        <p>{note.home[1]}</p>
+        <p>{note.lead}</p>
+        <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de projet complète','Read the full project note')} <ArrowRight size={17} aria-hidden="true"/></a>
+      </div>
+      <ReadingGuide lang={lang}/>
+    </article>
     {exportsBar}
-  </article>;
+  </div>;
 }
 
 export function ProjectAnalysis({lang,exportsBar}){
@@ -133,9 +141,8 @@ export function ProjectAnalysis({lang,exportsBar}){
       <p className="project-lead">{note.lead}</p>
       <DossierIndex lang={lang} items={[
         ['reading-guide','Utiliser le Hub','Using the Hub'],
-        ['framing-evidence-title','Repères empiriques','Empirical evidence'],
+        ['story-title-geography','Analyse et repères','Analysis and evidence'],
         ['framing-references-title','Références','References'],
-        ['methode','Méthode','Method'],
         ['telechargements','Téléchargements','Downloads']
       ]}/>
     </header>
@@ -144,16 +151,10 @@ export function ProjectAnalysis({lang,exportsBar}){
       {note.orientation.map((p,i)=><p key={i}>{p}</p>)}
       {note.chapters.map(({id,title,paragraphs})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
         <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>
-        {paragraphs.map((p,i)=><p key={i}>{p}{cite(note.paragraphRefs[id][i])}</p>)}
+        {paragraphs.map((p,i)=><React.Fragment key={i}><p>{p}{cite(note.paragraphRefs[id][i])}</p>{i===({geography:0,rights:0,integration:1,knowledge:3}[id])&&<div id={id==='geography'?'framing-evidence-title':undefined} className="framing-evidence-item" tabIndex={id==='geography'?-1:undefined}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></div>}</React.Fragment>)}
       </div>)}
       <p className="framing-outlook">{L('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar,','The project builds in part on Yassine Ben Mokhtar’s doctoral research,')} <cite>Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national</cite> {L('(Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','(International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')}</p>
     </div>
-    <section className="framing-evidence-block" aria-labelledby="framing-evidence-title">
-      <header><h2 id="framing-evidence-title">{L('Repères empiriques et institutionnels','Empirical and institutional evidence')}</h2></header>
-      <div className="framing-evidence">
-        {note.chapters.map(({id})=><div className="framing-evidence-item" key={id}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></div>)}
-      </div>
-    </section>
     <section className="framing-references" aria-labelledby="framing-references-title">
       <h2 id="framing-references-title">{L('Références de la note','References for the note')}</h2>
       <ol>{references.map((r,i)=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><span>{r.label}</span><ExternalLink size={12} aria-hidden="true"/></a></li>)}</ol>

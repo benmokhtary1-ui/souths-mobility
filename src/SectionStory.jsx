@@ -35,12 +35,7 @@ function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
   const id=headingId||generatedId;
   const attached=proofs.map(p=>p.ref).filter(Boolean);
   return <section className={'section-story'+(Array.isArray(lead)?' section-story--analysis':'')} aria-labelledby={id}>
-    <div className="story-copy">
-        <h2 id={id}>{title}</h2>
-      {(Array.isArray(lead)?lead:[lead]).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-      {jump && <button onClick={()=>jumpTo(jump.id)} type="button" className="story-jump print:hidden">{jump.label}<ArrowDown size={16} aria-hidden="true"/></button>}
-      {next && <a href={next.href} className="story-jump print:hidden">{next.label}<ArrowRight size={16} aria-hidden="true"/></a>}
-    </div>
+    <h2 id={id} className="story-heading">{title}</h2>
     <div className="story-evidence">
       <div className={'story-proofs'+(proofs.length>1?' story-proofs--pair':'')}>
         {proofs.map(({value,label,detail,share,steps,ref})=><div className="story-proof" key={label}>
@@ -50,10 +45,15 @@ function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
       <p className="story-limit"><strong>{faireL(lang)('Limite :','Limit:')}</strong> {limit}</p>
       <Sources lang={lang} items={refs.filter(r=>!attached.some(a=>a.url===r.url&&a.label===r.label))}/>
     </div>
+    <div className="story-copy">
+      {(Array.isArray(lead)?lead:[lead]).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+      {jump && <button onClick={()=>jumpTo(jump.id)} type="button" className="story-jump print:hidden">{jump.label}<ArrowDown size={16} aria-hidden="true"/></button>}
+      {next && <a href={next.href} className="story-jump print:hidden">{next.label}<ArrowRight size={16} aria-hidden="true"/></a>}
+    </div>
   </section>;
 }
 
-export function MobilityStory({lang,view}){
+export function MobilityStory({lang,view,compact=false,heading=true}){
   const L=faireL(lang);
   const first=labourSeries[0], last=labourSeries.at(-1);
   const overlap=countries.filter(c=>c.idp_conflict>0&&c.idp_disaster>0).length;
@@ -92,36 +92,34 @@ export function MobilityStory({lang,view}){
       next:{href:L('/fr/gouvernance','/en/governance'),label:L('Examiner les engagements continentaux','Examine continental commitments')}
     }
   };
-  return <Story lang={lang} kicker={L('MOBILITÉS','MOBILITY')} {...(items[view]||items.contraintes)}/>;
+  const item=items[view]||items.contraintes;
+  if(compact)return <section className="mobility-reading" aria-label={item.title}>
+    {heading&&<h2>{item.title}</h2>}
+    {item.lead.map((p,i)=><p key={i}>{view==='corridors'?p.replace('la matrice ci-dessous','la matrice présentée ici').replace('the matrix below','the matrix shown here'):p}</p>)}
+    {view==='climat'&&<p><strong>{item.proofs[0].value}</strong> · {item.proofs[0].label}. {item.proofs[0].detail}.</p>}
+    <p className="note-source">{item.limit}</p>
+    <Sources lang={lang} items={item.refs}/>
+    {item.jump&&<a className="story-jump" href={'#'+item.jump.id}>{item.jump.label} <ArrowDown size={15} aria-hidden="true"/></a>}
+    {item.next&&<a className="story-jump" href={item.next.href}>{item.next.label} <ArrowRight size={15} aria-hidden="true"/></a>}
+  </section>;
+  return <Story lang={lang} kicker={L('MOBILITÉS','MOBILITY')} {...item}/>;
 }
 
 export function GovernanceStory({lang,view='au'}){
   const L=faireL(lang);
   const kicker=L('GOUVERNANCE','GOVERNANCE');
-  if(view==='recs')return <Story lang={lang} kicker={kicker}
-    title={L('De la circulation régionale aux règles nationales','From regional movement to national rules')}
-    lead={L('Les communautés économiques régionales ont élaboré leurs propres règles de circulation. Un État peut appartenir à plusieurs communautés. Les règles applicables dépendent de la nationalité, de la destination, du motif du séjour et des conditions prévues par chaque pays.','Regional economic communities have developed their own movement rules. A state may belong to several communities. Applicable rules depend on nationality, destination, purpose of stay and national implementation conditions.')}
-    proofs={[{value:String(Object.keys(recNames).length),label:L('Communautés économiques régionales reconnues par l’Union africaine','Regional economic communities recognised by the African Union'),detail:L('Adhésions parfois multiples','Memberships can overlap'),ref:source('AU · Regional Economic Communities','https://au.int/en/organs/recs')}]}
-    limit={L('Une moyenne d’ouverture des visas ne dit pas si les membres se dispensent mutuellement de visa, ni si les droits de séjour ou de travail sont appliqués.','An average visa-openness score does not show whether members offer each other visa exemptions or whether residence and employment rights are implemented.')}
-    refs={[source('AU · Regional Economic Communities','https://au.int/en/organs/recs'),source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)]}
-    next={{href:L('/fr/gouvernance/matrice','/en/governance/matrix'),label:L('Vérifier les règles nationales','Check national rules')}}/>;
   if(view==='matrix')return <Story lang={lang} kicker={kicker}
     headingId={L('visas-en-afrique-edition-2026','visa-openness-in-africa-2026')}
     title={L('Visas en Afrique · édition 2026','Visa openness in Africa · 2026')}
     lead={L('L’exemption de visa facilite l’entrée, mais ne confère pas automatiquement un droit de résidence ou de travail. En 2026, le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités africaines selon l’indice. Consultez ensuite les règles nationales de séjour.','Visa exemptions facilitate entry but do not automatically confer residence or employment rights. In 2026, Benin, The Gambia, Rwanda and Togo grant this exemption to all 53 other African nationalities according to the index. Next, consult national stay rules.')}
-    proofs={[{value:percent(100*visaFree/pairs,lang),share:100*visaFree/pairs,label:L('Combinaisons nationalité–destination sans visa en 2026','Visa-free nationality–destination pairs in 2026'),detail:L('28,2 % en 2025','28.2% in 2025'),ref:source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)}]}
+    proofs={[{value:percent(100*visaFree/pairs,lang),share:100*visaFree/pairs,label:L('Combinaisons nationalité–destination sans visa en 2026','Visa-free nationality–destination pairs in 2026'),detail:fmt(pairs,lang,0)+' '+L('combinaisons · 28,2 % en 2025','pairs · 28.2% in 2025'),ref:source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)}]}
     limit={L('Chaque combinaison compte une fois, indépendamment du nombre de voyageurs ; une formalité d’entrée peut subsister. Cette mesure ne compte pas les passages.','Each pair counts once, regardless of traveller numbers; other entry formalities may still apply. This measure does not count crossings.')}
     refs={[source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)]}/>;
-  return <Story lang={lang} kicker={L('GOUVERNANCE','GOVERNANCE')}
-    title={L('Des engagements continentaux aux droits','From continental commitments to rights')}
-    lead={L('L’Union africaine formule des engagements communs. Les communautés économiques régionales organisent certaines formes de circulation et les États précisent les conditions de leur exercice. Dans cet « entre-deux national », les arbitrages et les pratiques administratives peuvent donner effet aux engagements, en limiter la portée ou en transformer les conditions d’application. L’accès effectif aux droits demande donc sa propre observation.','The African Union sets out shared commitments. Regional economic communities organise forms of movement, and states define the conditions under which people exercise those rights. Within this “national in-between”, decisions and administrative practice can give effect to commitments, limit their reach or change how they apply. Effective access to rights therefore needs to be examined separately.')}
-    proofs={[
-      {value:deposits+'/15',steps:[deposits,15],label:L('Dépôts · Protocole de libre circulation','Deposits · Free Movement Protocol'),detail:L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold'),ref:source('AU · Free Movement Protocol · 2023',treatyLists.free_movement.url)},
-      {value:percent(100*visaFree/pairs,lang),share:100*visaFree/pairs,label:L('Combinaisons permettant une entrée sans visa','Nationality–destination pairs allowing visa-free entry'),detail:fmt(pairs,lang,0)+' '+L('combinaisons · AVOI 2026','pairs · AVOI 2026'),ref:source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)}
-    ]}
-    limit={L('Ces chiffres décrivent les engagements et les conditions d’entrée. Ils ne renseignent ni le nombre de voyages ni l’accès aux droits de séjour ou de travail.','These figures describe commitments and entry requirements. They establish neither the number of journeys nor access to residence or employment rights.')}
-    refs={[source('AU · Free Movement Protocol · 2023',treatyLists.free_movement.url),source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)]}
-    next={{href:L('/fr/gouvernance/cer','/en/governance/recs'),label:L('Passer aux cadres régionaux','Explore regional frameworks')}}/>;
+  return <section className="story-copy" aria-labelledby="au-scope-title">
+    <h2 id="au-scope-title">{L('Des engagements continentaux aux droits','From continental commitments to rights')}</h2>
+    <p>{L('L’Union africaine formule des engagements communs. Les communautés économiques régionales organisent certaines formes de circulation et les États précisent les conditions de leur exercice. Dans cet « entre-deux national », les arbitrages et les pratiques administratives peuvent donner effet aux engagements, en limiter la portée ou en transformer les conditions d’application. L’accès effectif aux droits demande donc sa propre observation.','The African Union sets out shared commitments. Regional economic communities organise forms of movement, and states define the conditions under which people exercise those rights. Within this “national in-between”, decisions and administrative practice can give effect to commitments, limit their reach or change how they apply. Effective access to rights therefore needs to be examined separately.')}</p>
+    <p>{L('Le Protocole de libre circulation illustre cet écart : ','The Free Movement Protocol illustrates this distinction: ')}<a href={treatyLists.free_movement.url}>{deposits}/15 {L('dépôts requis pour le seuil d’entrée en vigueur (liste UA du 8 août 2023)','deposits required for the entry-into-force threshold (AU list dated 8 August 2023)')}</a>. {L('Les dépôts renseignent sur les engagements ; ils ne comptent pas les voyages et ne mesurent pas les droits de séjour ou de travail.','Deposits describe commitments; they neither count journeys nor measure residence or employment rights.')}</p>
+  </section>;
 }
 
 export function DataStory({lang,mode}){

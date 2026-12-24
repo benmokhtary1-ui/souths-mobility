@@ -1,0 +1,44 @@
+@media screen {
+  #contenu[data-section=mobilites] .mobility-reading {
+    max-width:75ch;
+    margin-inline:auto;
+    min-width:0;
+  }
+  #contenu .mobility-reading>p+ p{margin-block-start:.7rem}
+  #contenu .mobility-reading .story-jump{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+  #contenu .labour-ratification-reading{max-width:none!important;border-block-start:1px solid var(--rule);padding-block:.8rem}
+}
+
+/* Direct provenance and profile transitions, without another card or badge. */
+#contenu .mobility-bars .provenance{margin:0;padding:.15rem 0 0;border:0}
+#contenu .chart-country-link{color:var(--accent-deep);text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+#contenu .chart-country-link:focus-visible{outline-offset:3px}
+#contenu .compare-profile-link{margin:.25rem 0 .55rem;font-size:var(--compact-size)}
+#contenu .reading-subheading{font:600 1rem/1.4 var(--serif);margin:1.15rem 0 0;color:var(--ink)}
+
+/* Shared legal scope: the instrument is documented once, country rows still
+   preserve their original instrument and link. */
+#contenu .stay-shared-notes{margin:.75rem 0 1rem;display:grid;gap:.65rem}
+#contenu .stay-common{padding:.65rem 0;border-block-start:1px solid var(--rule);scroll-margin-top:var(--sticky-offset,112px)}
+#contenu .stay-common h3{font:600 1rem/1.45 var(--serif);margin:0;color:var(--ink)}
+#contenu .stay-common p{font-size:var(--compact-size);margin:.3rem 0}
+#contenu .stay-common .provenance{margin:.3rem 0 0}
+#contenu .stay-common-link{color:var(--accent-deep);font-weight:650;text-decoration:underline;text-underline-offset:.15em}
+
+/* A continuous reading plane across all four mobility pages. */
+@media screen {
+  #contenu[data-section=mobilites] :is(#forced-country-ranking,#climate-country-ranking){
+    border:0!important;border-block-start:1px solid var(--rule)!important;
+    background:transparent!important;padding:clamp(.85rem,2.6vw,1.85rem) 0!important
+  }
+  #contenu[data-section=mobilites] .mobility-proof{border-top:1px solid var(--rule);padding:clamp(.9rem,2.2vw,1.55rem)}
+  #contenu[data-section=mobilites] .mobility-compare{margin-block:1rem;gap:clamp(1rem,3vw,2rem)}
+  #contenu[data-section=mobilites] .mobility-compare .mobility-bars{align-content:start;margin:0;min-width:0}
+  #contenu[data-section=mobilites] .mobility-compare figcaption{font-weight:650;color:var(--ink)}
+  #contenu[data-section=mobilites] .climate-ranking-list{margin-block:.7rem}
+  #contenu[data-section=mobilites] .climate-ranking-list li{padding-block:.35rem;border-block-end:1px solid var(--rule)}
+  #contenu[data-section=mobilites] #climate-country-ranking .editorial-depth{border-block-start:1px solid var(--rule);padding-block:.3rem;overflow-anchor:none}
+  #contenu[data-section=mobilites] #climate-country-ranking summary{cursor:pointer;min-height:44px;padding-block:.65rem;color:var(--accent-deep);font-weight:650}
+  #contenu[data-section=mobilites] :is(select,summary){scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + 1rem)}
+  #contenu[data-section=mobilites] .corridor-subject{margin-block:.3rem .55rem}
+}

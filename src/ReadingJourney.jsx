@@ -12,21 +12,28 @@ export function ReadingJourney({lang}){
     </li>})}</ul>
   </nav>;
 }
-// Within the evidence family, establish the data before moving to geography.
+// One optional continuation, including the actual subpages. Anyone can
+// still jump directly via the permanent navigation and share any route.
 const EVIDENCE_NEXT={
- evidence:{key:'sources',fr:{path:'/fr/donnees/sources',verb:'Consulter',subject:'la base de données'},en:{path:'/en/data/sources',verb:'Explore',subject:'the database'}},
- sources:{key:'data',fr:{path:'/fr/donnees',verb:'Comparer',subject:'les indicateurs'},en:{path:'/en/data',verb:'Compare',subject:'the indicators'}}
+ evidence:{tab:'sources',fr:{path:'/fr/donnees/sources',action:'Consulter la base de données'},en:{path:'/en/data/sources',action:'Explore the database'}},
+ sources:{tab:'data',fr:{path:'/fr/donnees',action:'Comparer les indicateurs'},en:{path:'/en/data',action:'Compare the indicators'}}
 };
-export function NextReading({lang,tab,go}){
+function nextReadingFor(lang,tab){
  const current=journeyStage(tab);
  if(current<0)return null;
- const L=faireL(lang),inside=EVIDENCE_NEXT[tab],next=inside||JOURNEY_STEPS[current+1]||ABOUT_STEP,d=next[lang]||next.fr;
- const key=next.key||'about';
+ const next=EVIDENCE_NEXT[tab]||JOURNEY_STEPS[current+1]||ABOUT_STEP;
+ const d=next[lang]||next.fr;
+ return {tab:next.tab||next.key||'about',path:d.path,action:d.action||d.verb+' '+d.subject};
+}
+export function NextReading({lang,tab,continuation,go}){
+ const next=continuation===undefined?nextReadingFor(lang,tab):continuation;
+ if(!next)return null;
+ const L=faireL(lang);
  return <nav aria-label={L('Suite de la consultation','Continue reading')} className="next-reading print:hidden">
- <a href={d.path} className="journey-next" onClick={e=>{
+ <a href={next.path} className="journey-next" onClick={e=>{
    if(!go||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-   e.preventDefault();go(key);
+   e.preventDefault();go(next.tab,next.topic);
  }}>
-  <strong>{d.action||d.verb+' '+d.subject}</strong><ArrowRight size={18} aria-hidden="true"/>
+  <strong>{next.action}</strong><ArrowRight size={18} aria-hidden="true"/>
  </a></nav>;
 }
