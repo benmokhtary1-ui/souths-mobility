@@ -51,6 +51,8 @@ assert.match(ui,/root\+'registry\.json'/);
 assert.equal(nationalMethodKind({method:{fr:'Projection démographique fondée sur RGPH'}}),'projection');
 assert.equal(nationalMethodKind({method:{en:'Population estimates based on prior census'}}),'estimate');
 assert.equal(nationalMethodKind({method:{fr:'Méthode non précisée'}}),null);
+assert.equal(nationalMethodKind({title:'BCT — Balance des paiements et position extérieure globale',method:{fr:'Valeur publiée'}}),'balance_of_payments');
+assert.equal(nationalMethodKind({title:'Bulletin semestriel ENES3',method:{fr:'Tableau officiel'}}),'survey');
 for(const [iso,cat,index,kind] of [
  ['ma','census',0,'census_data'],['za','census',0,'census_data'],['km','census',0,'census_data'],
  ['dj','census',3,'census_data'],['dj','census',6008,'projection'],['mr','census',10,'census_data'],

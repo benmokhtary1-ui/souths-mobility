@@ -6,6 +6,7 @@ import {buildReport} from '../src/pdf/reports.js';
 import {rankedCorridors} from '../src/data/corridorViews.js';
 import {scopeCountries} from '../src/data/atlasScope.js';
 import {labourSeries} from '../src/data/africanEvidence.js';
+import {nationalIndex} from '../src/data/nationalIndex.js';
 const normalize=url=>url.split('#')[0].replace(/^https:\/\/www\./,'https://');
 const known=new Set(libraryData.flatMap(g=>g.items.map(i=>normalize(i.url||''))));
 for(const r of Object.values(mobilityAnalysisReferences)) assert.ok(known.has(normalize(r.url)),r.label);
@@ -20,7 +21,8 @@ assert.equal(Math.round((labourSeries.at(-1).total/labourSeries[0].total-1)*100)
 for(const lang of ['fr','en']){
   for(const [view,id] of [['corridors','corridors'],['travail','labour'],['contraintes','forced'],['climat','climate']]){
     const a=mobilityAnalysis(view,lang),doc=buildReport({id,items:id==='corridors'?rankedCorridors(2024,30):[]},lang);
-    assert.equal(a.lead.length,2);
+    assert.equal(a.lead.length,view==='corridors'?3:2);
+    if(view==='corridors')for(const iso of ['ci','ga']){const s=nationalIndex[iso].birth.source;assert.ok(a.lead.join(' ').includes(Number(s.value).toLocaleString(lang)));assert.ok(a.refs.some(r=>r.url===s.url));}
     assert.ok(!/NaN|undefined/.test(a.lead.join(' ')+a.brief));
     assert.ok(doc.lead.includes(a.brief),id);
     assert.ok(a.refs.every(r=>doc.sources.some(([,u])=>u===r.url)),id);

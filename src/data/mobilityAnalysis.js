@@ -4,6 +4,7 @@
 import {scopeCountries} from './atlasScope.js';
 import {labourSeries,labourURL} from './africanEvidence.js';
 import {IMS_SOURCE,HCR_SOURCE,IDMC_SOURCE,POP_SOURCE} from './pairedIndicators.js';
+import {nationalIndex} from './nationalIndex.js';
 
 const countries=scopeCountries('all');
 const country=iso=>countries.find(c=>c.iso2===iso);
@@ -27,18 +28,21 @@ export function mobilityAnalysis(view,lang='fr'){
   const mill=n=>num(n/1e6,2)+L(Number(n)>=2e6?' millions':' million',' million');
   const ci=country('ci'),ga=country('ga'),ug=country('ug'),td=country('td'),et=country('et'),ss=country('ss');
   const first=labourSeries[0],last=labourSeries.at(-1);
+  const ciNational=nationalIndex.ci.birth.source,gaNational=nationalIndex.ga.birth.source;
   const growth=Math.round((last.total/first.total-1)*100);
   const sets={
     corridors:{
       lead:[
         L(`La géographie de l’immigration en Afrique déborde la lecture par les seuls pays de départ. À mi-2024, la Côte d’Ivoire comptait ${mill(ci.stock)} de migrants internationaux, soit ${pct(ci.evolution)} de sa population. Au Gabon, un effectif bien inférieur (${num(ga.stock)} personnes) représentait ${pct(ga.evolution)} des habitants. L’effectif renseigne sur l’échelle des services à organiser ; la proportion éclaire la place des mobilités dans la société d’accueil. Ces estimations couvrent toutes les origines.`,
           `The geography of immigration in Africa extends beyond a focus on countries of departure. In mid-2024, Côte d’Ivoire hosted ${mill(ci.stock)} international migrants, or ${pct(ci.evolution)} of its population. Gabon had a much smaller stock (${num(ga.stock)} people), yet migrants made up ${pct(ga.evolution)} of its population. Counts inform the scale of services to plan; proportions shed light on the place of mobility in receiving societies. These estimates include all origins.`),
+        L(`Les recensements africains donnent des repères propres : ${num(ciNational.value)} migrants de durée de vie nés à l’étranger dans les ménages ordinaires de Côte d’Ivoire (RGPH 2021), et ${num(gaNational.value)} résidents nés à l’étranger au Gabon (RGPL 2013, nationalités non assimilées au lieu de naissance). Les dates, les champs et l’ajustement des populations sous protection diffèrent de la série harmonisée mi-2024. L’écart ne mesure ni un flux ni un sous-dénombrement.`,
+          `African censuses provide their own reference points: ${num(ciNational.value)} foreign-born lifetime migrants in ordinary households in Côte d’Ivoire (2021 census), and ${num(gaNational.value)} foreign-born residents in Gabon (2013 census, citizenship distinct from birth). Dates, coverage and protection adjustment differ from the harmonised mid-2024 series. The difference measures neither a flow nor undercounting.`),
         L('Les travaux d’Adepoju sur l’Afrique de l’Ouest (2002) documentent une intégration régionale ancienne, traversée par des contraintes politiques et administratives. Flahaux et de Haas (2016) rappellent que le développement, les transformations sociales et les politiques d’admission contribuent à modifier les destinations et les possibilités de partir. Une politique de mobilité doit donc tenir compte des marchés, des liens familiaux et des territoires frontaliers, autant que de la résidence permanente ; la matrice ci-dessous ne mesure pas ces circulations dans leur ensemble.',
           'Adepoju’s research on West Africa (2002) documents longstanding regional integration shaped by political and administrative constraints. Flahaux and de Haas (2016) show how development, social change and admission policies help reshape destinations and opportunities to move. Mobility policy must therefore consider markets, family connections and borderland economies alongside long-term residence; the matrix below does not capture all of these forms of circulation.')
       ],
       brief:L(`Côte d’Ivoire : ${mill(ci.stock)} de migrants résidents en 2024 (${pct(ci.evolution)} de la population) ; Gabon : ${num(ga.stock)} (${pct(ga.evolution)}). Les travaux d’Adepoju (2002) et de Flahaux et de Haas (2016) invitent à considérer les transformations sociales et les institutions régionales, au-delà des stocks de résidence.`,
         `Côte d’Ivoire: ${mill(ci.stock)} residents in the international migrant stock in 2024 (${pct(ci.evolution)} of the population); Gabon: ${num(ga.stock)} (${pct(ga.evolution)}). Adepoju (2002) and Flahaux and de Haas (2016) highlight social change and regional institutions beyond residence stocks.`),
-      refs:[IMS_SOURCE,refs.adepoju,refs.flahaux]
+      refs:[ref('RGPH Côte d’Ivoire 2021 · migration',ciNational.url),ref('RGPL Gabon 2013 · lieu de naissance',gaNational.url),IMS_SOURCE,refs.adepoju,refs.flahaux]
     },
     travail:{
       lead:[

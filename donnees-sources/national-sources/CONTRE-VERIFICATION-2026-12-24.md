@@ -20,3 +20,5 @@ Les 729 pointeurs de la première version ont été contrôlés individuellement
 Les cartes nationales et les comparateurs gardent les définitions, les sources et les dates; aucune addition de stocks non harmonisés. Les vues thématiques filtrent les observations réellement pertinentes, sans suppression du registre complet. Les écrans plus lourds sont chargés à la demande, le cache de pays est borné et les exports intégraux restent disponibles.
 
 Cette revue est approfondie mais non exhaustive des publications existantes ou de toutes les cellules de tous les documents. Les recensements les plus anciens, certains rapports non accessibles et des définitions confondant nationalité, naissance et statut migratoire restent explicitement limités.
+
+**Mise à jour** : [Deux audits indépendants successifs](DEUX-AUDITS-2026-12-24.md), corpus de 106 813 lignes.

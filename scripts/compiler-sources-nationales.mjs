@@ -61,7 +61,7 @@ function validatedSource(s,iso,category,index){
     indicator:bilingual(s.indicator),value:s.value,valueRelation:relation,valueDomain,theme,sourceOrigin,unit:bilingual(s.unit),
     definition:bilingual(s.definition),method:bilingual(s.method),territorialScope:bilingual(s.territorialScope),
     comparability:normalizeStatus(s.comparability),limitation:bilingual(s.limitation),
-    sourceStatus:s.sourceStatus||'verified',category,...(s.methodKind?{methodKind:s.methodKind}:{}),...(s.documentAccess?{documentAccess:s.documentAccess}:{})};
+    sourceStatus:s.sourceStatus||'verified',category,...(s.methodKind?{methodKind:s.methodKind}:{}),...(s.documentAccess?{documentAccess:s.documentAccess}:{}),...(s.duplicateOf?{duplicateOf:s.duplicateOf}:{})};
 }
 const records=[];
 const inputFiles=readdirSync(join(research,'records')).filter(f=>/^[a-z]{2}\.json(?:\.gz)?$/.test(f)).sort();
@@ -85,6 +85,10 @@ for(const fn of inputFiles){
     assert.ok(c[k]&&statuses.has(c[k].status)&&Array.isArray(c[k].sources),iso+': missing category '+k);
     out[k]={status:c[k].status,note:bilingual(c[k].note),sources:c[k].sources.map((s,i)=>validatedSource(s,iso,k,i))};
   }
+  // Confirmed duplicate cells remain documentary rows with stable IDs but
+  // point to one independent observation; reject missing/cross-country targets.
+  const allSources=categories.flatMap(k=>out[k].sources),ids=new Map(allSources.map(s=>[s.observationId,s]));
+  for(const source of allSources)if(source.duplicateOf){const target=ids.get(source.duplicateOf);assert.ok(target&&target!==source&&!target.duplicateOf&&target.value===source.value&&target.referenceDate===source.referenceDate&&JSON.stringify(target.unit)===JSON.stringify(source.unit),iso+': invalid duplicateOf '+source.observationId);}
   records.push(out);
 }
 assert.equal(new Set(records.map(x=>x.iso2)).size,records.length);
@@ -109,7 +113,7 @@ const coverageRegistry={schemaVersion:1,checkedAt:registry.checkedAt,countries:O
 }]))};
 writeFileSync(join(output,'country-coverage.json'),JSON.stringify(coverageRegistry,null,2)+'\n');
 for(const c of records)writeFileSync(join(output,c.iso2+'.json'),JSON.stringify(c,null,2)+'\n');
-const fields=['iso2','country_fr','country_en','category','status','source_status','observation_id','report_key','institution','title','url','portal','document_access','method_kind','reference_date','publication_date','page_table','indicator_fr','indicator_en','value','value_relation','value_domain','theme','themes','reference_metric','source_origin','unit_fr','unit_en','definition_fr','definition_en','method_fr','method_en','territorial_scope_fr','territorial_scope_en','comparability','limitation_fr','limitation_en','category_note_fr','category_note_en','un_desa_2024','un_desa_source_type','un_desa_reference_date','un_desa_destination_name','un_desa_url','comparison_status','comparison_reason_fr','comparison_reason_en','country_notes_fr','country_notes_en','checked_at','deepening_status','deepening_checked_at','deepening_lot','coverage_key','coverage_url'];
+const fields=['iso2','country_fr','country_en','category','status','source_status','observation_id','report_key','institution','title','url','portal','document_access','method_kind','duplicate_of','reference_date','publication_date','page_table','indicator_fr','indicator_en','value','value_relation','value_domain','theme','themes','reference_metric','source_origin','unit_fr','unit_en','definition_fr','definition_en','method_fr','method_en','territorial_scope_fr','territorial_scope_en','comparability','limitation_fr','limitation_en','category_note_fr','category_note_en','un_desa_2024','un_desa_source_type','un_desa_reference_date','un_desa_destination_name','un_desa_url','comparison_status','comparison_reason_fr','comparison_reason_en','country_notes_fr','country_notes_en','checked_at','deepening_status','deepening_checked_at','deepening_lot','coverage_key','coverage_url'];
 const csv=x=>{if(x==null)return '""';let t=String(x);if(typeof x==='string'&&/^[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
 const serialize=rows=>rows.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n';
 const header='\ufeff'+serialize([fields]);
@@ -121,7 +125,7 @@ try{
   try{writeSync(countryCSV,header);
   for(const k of categories){
   const cat=c[k],sources=cat.sources.length?cat.sources:[null];
-  for(const s of sources){const row=[c.iso2,c.countryFr,c.countryEn,k,cat.status,s?.sourceStatus,s?.observationId,s?.reportKey,s?.institution,s?.title,s?.url,s?.portal,s?.documentAccess,s?nationalMethodKind(s):null,s?.referenceDate,s?.publicationDate,s?.pageTable,s?.indicator?.fr,s?.indicator?.en,s?.value,s?.valueRelation,s?.valueDomain,s?.theme,s?[...new Set([...nationalObservationThemes(s),...nationalMetricThemes(c,s.observationId)])].join('|'):null,s?nationalMetricKeyForObservation(c,s.observationId):null,s?.sourceOrigin,s?.unit?.fr,s?.unit?.en,s?.definition?.fr,s?.definition?.en,s?.method?.fr,s?.method?.en,s?.territorialScope?.fr,s?.territorialScope?.en,s?.comparability,s?.limitation?.fr,s?.limitation?.en,cat.note?.fr,cat.note?.en,c.unDesa2024.value,c.unDesa2024.sourceType,c.unDesa2024.referenceDate,c.unDesa2024.destinationName,c.unDesa2024.url,c.comparison.status,c.comparison.reason?.fr,c.comparison.reason?.en,c.notes?.fr,c.notes?.en,c.checkedAt,c.deepening?.status,c.deepening?.lastCheckedAt,c.deepening?.lot,c.iso2,'/data/national-sources/country-coverage.json'];const line=serialize([row]);writeSync(globalCSV,line);writeSync(countryCSV,line);}
+  for(const s of sources){const row=[c.iso2,c.countryFr,c.countryEn,k,cat.status,s?.sourceStatus,s?.observationId,s?.reportKey,s?.institution,s?.title,s?.url,s?.portal,s?.documentAccess,s?nationalMethodKind(s):null,s?.duplicateOf,s?.referenceDate,s?.publicationDate,s?.pageTable,s?.indicator?.fr,s?.indicator?.en,s?.value,s?.valueRelation,s?.valueDomain,s?.theme,s?[...new Set([...nationalObservationThemes(s),...nationalMetricThemes(c,s.observationId)])].join('|'):null,s?nationalMetricKeyForObservation(c,s.observationId):null,s?.sourceOrigin,s?.unit?.fr,s?.unit?.en,s?.definition?.fr,s?.definition?.en,s?.method?.fr,s?.method?.en,s?.territorialScope?.fr,s?.territorialScope?.en,s?.comparability,s?.limitation?.fr,s?.limitation?.en,cat.note?.fr,cat.note?.en,c.unDesa2024.value,c.unDesa2024.sourceType,c.unDesa2024.referenceDate,c.unDesa2024.destinationName,c.unDesa2024.url,c.comparison.status,c.comparison.reason?.fr,c.comparison.reason?.en,c.notes?.fr,c.notes?.en,c.checkedAt,c.deepening?.status,c.deepening?.lastCheckedAt,c.deepening?.lot,c.iso2,'/data/national-sources/country-coverage.json'];const line=serialize([row]);writeSync(globalCSV,line);writeSync(countryCSV,line);}
   }
   }finally{closeSync(countryCSV);}
  }

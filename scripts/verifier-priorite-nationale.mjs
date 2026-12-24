@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {nationalPrimary,nationalStockMeasure,nationalGap,nationalObservations,NATIONAL_PRIMARY,nationalValue} from '../src/data/nationalIndicators.js';
+import {requireNationalProfileRecord,nationalProfileExportFields,nationalAtlasCSVRow} from '../src/data/nationalExportFields.js';
+import {nationalMethodKind} from '../src/data/nationalSummary.js';
 import {nationalIndex,nationalTotals} from '../src/data/nationalIndex.js';
 import {countryData} from '../src/data/countries.js';
 import {censusByCountry,censusRoundMeta,census2020Status} from '../src/censusData.js';
@@ -16,7 +18,7 @@ assert.equal(censusByCountry.cg.r2020,'17/05/2023');assert.equal(censusByCountry
 assert.equal(censusRoundMeta.find(r=>r.key==='r2020').conducted,38);assert.equal(censusRoundMeta.find(r=>r.key==='r2030').conducted,7);
 assert.equal(Object.values(census2020Status).reduce((n,v)=>n+v.count,0),54);assert.equal(Object.keys(NATIONAL_PRIMARY).length,54);assert.deepEqual(nationalTotals,totals);
 assert.equal(Object.keys(nationalIndex).length,54);
-const expected={cd:[637605,null,637605],cf:[69880,null,69880],sc:[18468,null,18468],st:[7865,null,2637],lr:[102074,null,102074],ug:[1022577,null,1022577],cg:[202147,202147,null],gw:[1933,null,1933],ma:[148152,253392,148152],mr:[125933,null,125933],ga:[287379,228979,287379],dj:[83279,83279,72123],ao:[586480,null,586480],tz:[283267,null,283267],ci:[2234800,2234800,6460062],rw:[366794,366794,117375],tn:[66349,null,66349]};
+const expected={cv:[18562,18562,10875],cd:[637605,null,637605],cf:[69880,null,69880],sc:[18468,null,18468],st:[7865,null,2637],lr:[102074,null,102074],ug:[1022577,null,1022577],cg:[202147,202147,null],gw:[1933,null,1933],ma:[148152,253392,148152],mr:[125933,null,125933],ga:[287379,228979,287379],dj:[83279,83279,72123],ao:[586480,null,586480],tz:[283267,null,283267],ci:[2234800,2234800,6460062],rw:[366794,366794,117375],tn:[66349,null,66349]};
 for(const [iso,items] of Object.entries(expected)){const c=byIso[iso];assert.deepEqual([nationalPrimary(c)?.source.value??null,nationalStockMeasure(c,'birth')?.source.value??null,nationalStockMeasure(c,'citizenship')?.source.value??null],items,iso);}
 for(const iso of ['dz','er','et','eg','so','sd','ss'])assert.equal(nationalPrimary(byIso[iso]),null,'No national stock falsely supplied: '+iso);
 assert.equal(nationalGap(byIso.ma),37083);assert.equal(nationalGap(byIso.tn),3148);assert.equal(nationalGap(byIso.rw),null,'Different years cannot imply measurement difference');
@@ -60,3 +62,26 @@ assert.match(app,/toCSV\(\[\.\.\.nationalRows,\.\.\.intlRows\]\)/);
 assert.match(app,/NationalComparisonExplorer/);assert.match(app,/NationalThematicSnapshot/);
 for(const s of ['national-coverage','national-birth','national-citizenship'])assert.ok(app.includes(s));
 console.log('54 pays, '+totals.observations+' observations; index, 3 couches nationales, écarts same-year, ' +count+' PDF enrichis (max '+largestSummary+' pages synthèse, '+largest+' pages intégrales), exports et priorité nationale contrôlés.');
+
+// Export integrity: no silently international-only country file on load failure.
+await assert.rejects(requireNationalProfileRecord('ma',null,async()=>{throw Error('offline')}));
+await assert.rejects(requireNationalProfileRecord('ma',byIso.rw,async()=>byIso.rw));
+assert.equal(await requireNationalProfileRecord('ma',byIso.ma,async()=>{throw Error('not needed')}),byIso.ma);
+assert.equal(await requireNationalProfileRecord('',null,async()=>{throw Error('regional') }),null);
+for(const c of records){
+ for(const [layer,m] of [['national-coverage',nationalPrimary(c)],['national-birth',nationalStockMeasure(c,'birth')],['national-citizenship',nationalStockMeasure(c,'citizenship')]]){
+  const s=m?.source, row=nationalAtlasCSVRow(c.iso2,c.countryEn,nationalIndex[c.iso2],layer,'en');
+  assert.equal(row.value,s?.value??null);assert.equal(row.observation_id,s?.observationId??'');assert.equal(row.report_key,s?.reportKey??'');
+  assert.equal(row.value_relation,s?.valueRelation??'');assert.equal(row.source_origin,s?.sourceOrigin??'');
+  assert.equal(row.method_kind,s?nationalMethodKind(s)??'':'');assert.equal(row.unit,s?.unit?.en??'');
+  assert.equal(row.un_desa_2024,c.unDesa2024.value);
+  if(s){const f=nationalProfileExportFields(s);assert.equal(f.Portal,s.portal??'');assert.equal(f.Document_access,s.documentAccess??'');assert.equal(f.Method_kind,nationalMethodKind(s)??'');assert.equal(f.Duplicate_of,s.duplicateOf??'');}
+ }
+}
+assert.deepEqual(Object.keys(nationalProfileExportFields(null)),['Portal','Document_access','Method_kind','Duplicate_of']);
+
+assert.equal(nationalProfileExportFields({duplicateOf:'ma-census-0'}).Duplicate_of,'ma-census-0');
+const retainedDuplicates=records.flatMap(c=>nationalObservations(c,{numericOnly:false}).filter(r=>r.source.duplicateOf));
+assert.equal(retainedDuplicates.length,7);
+assert.equal(nationalProfileExportFields(null).Duplicate_of,'');
+for(const {source} of retainedDuplicates)assert.equal(nationalProfileExportFields(source).Duplicate_of,source.duplicateOf);

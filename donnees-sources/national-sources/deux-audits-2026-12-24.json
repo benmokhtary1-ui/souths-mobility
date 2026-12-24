@@ -1,0 +1,245 @@
+{
+  "rows": 106813,
+  "numeric": 106752,
+  "documentsDistinctURL": 553,
+  "duplicateCellsDocumented": 7,
+  "methodCorrectionCounts": {
+    "indicator": 373,
+    "pageTable": 3,
+    "url": 2,
+    "definition": 146,
+    "limitation": 104,
+    "referenceDate": 222,
+    "method": 222,
+    "duplicateOf": 7
+  },
+  "originCounts": {
+    "national": 103484,
+    "joint": 3054,
+    "national_republication": 118,
+    "unknown": 6,
+    "research": 127,
+    "international": 24
+  },
+  "allRound1ValuesUnchanged": true,
+  "UN_DESA_unchanged": true,
+  "countries": {
+    "ao": {
+      "rows": 1872,
+      "numeric": 1871
+    },
+    "bf": {
+      "rows": 323,
+      "numeric": 323
+    },
+    "bi": {
+      "rows": 2534,
+      "numeric": 2533
+    },
+    "bj": {
+      "rows": 620,
+      "numeric": 618
+    },
+    "bw": {
+      "rows": 823,
+      "numeric": 823
+    },
+    "cd": {
+      "rows": 98,
+      "numeric": 97
+    },
+    "cf": {
+      "rows": 163,
+      "numeric": 161
+    },
+    "cg": {
+      "rows": 226,
+      "numeric": 225
+    },
+    "ci": {
+      "rows": 184,
+      "numeric": 184
+    },
+    "cm": {
+      "rows": 615,
+      "numeric": 614
+    },
+    "cv": {
+      "rows": 398,
+      "numeric": 398
+    },
+    "dj": {
+      "rows": 12246,
+      "numeric": 12244
+    },
+    "dz": {
+      "rows": 118,
+      "numeric": 111
+    },
+    "eg": {
+      "rows": 558,
+      "numeric": 557
+    },
+    "er": {
+      "rows": 49,
+      "numeric": 46
+    },
+    "et": {
+      "rows": 141,
+      "numeric": 141
+    },
+    "ga": {
+      "rows": 1470,
+      "numeric": 1469
+    },
+    "gh": {
+      "rows": 3323,
+      "numeric": 3322
+    },
+    "gm": {
+      "rows": 438,
+      "numeric": 436
+    },
+    "gn": {
+      "rows": 345,
+      "numeric": 345
+    },
+    "gq": {
+      "rows": 2556,
+      "numeric": 2555
+    },
+    "gw": {
+      "rows": 47,
+      "numeric": 46
+    },
+    "ke": {
+      "rows": 3761,
+      "numeric": 3761
+    },
+    "km": {
+      "rows": 515,
+      "numeric": 514
+    },
+    "lr": {
+      "rows": 3709,
+      "numeric": 3709
+    },
+    "ls": {
+      "rows": 1386,
+      "numeric": 1386
+    },
+    "ly": {
+      "rows": 1235,
+      "numeric": 1235
+    },
+    "ma": {
+      "rows": 4062,
+      "numeric": 4061
+    },
+    "mg": {
+      "rows": 218,
+      "numeric": 217
+    },
+    "ml": {
+      "rows": 806,
+      "numeric": 806
+    },
+    "mr": {
+      "rows": 5003,
+      "numeric": 4997
+    },
+    "mu": {
+      "rows": 3294,
+      "numeric": 3294
+    },
+    "mw": {
+      "rows": 3472,
+      "numeric": 3471
+    },
+    "mz": {
+      "rows": 773,
+      "numeric": 773
+    },
+    "na": {
+      "rows": 1026,
+      "numeric": 1026
+    },
+    "ne": {
+      "rows": 312,
+      "numeric": 311
+    },
+    "ng": {
+      "rows": 7913,
+      "numeric": 7912
+    },
+    "rw": {
+      "rows": 576,
+      "numeric": 576
+    },
+    "sc": {
+      "rows": 1492,
+      "numeric": 1490
+    },
+    "sd": {
+      "rows": 153,
+      "numeric": 152
+    },
+    "sl": {
+      "rows": 679,
+      "numeric": 677
+    },
+    "sn": {
+      "rows": 241,
+      "numeric": 241
+    },
+    "so": {
+      "rows": 470,
+      "numeric": 469
+    },
+    "ss": {
+      "rows": 142,
+      "numeric": 141
+    },
+    "st": {
+      "rows": 5914,
+      "numeric": 5914
+    },
+    "sz": {
+      "rows": 690,
+      "numeric": 690
+    },
+    "td": {
+      "rows": 168,
+      "numeric": 168
+    },
+    "tg": {
+      "rows": 1572,
+      "numeric": 1571
+    },
+    "tn": {
+      "rows": 13543,
+      "numeric": 13531
+    },
+    "tz": {
+      "rows": 3524,
+      "numeric": 3524
+    },
+    "ug": {
+      "rows": 2400,
+      "numeric": 2400
+    },
+    "za": {
+      "rows": 1763,
+      "numeric": 1763
+    },
+    "zm": {
+      "rows": 6135,
+      "numeric": 6135
+    },
+    "zw": {
+      "rows": 719,
+      "numeric": 718
+    }
+  },
+  "metricPointers": 899
+}

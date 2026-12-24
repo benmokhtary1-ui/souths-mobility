@@ -19,6 +19,7 @@ export const NATIONAL_METRIC_DEFINITIONS={
  remittances_outbound_estimated:{"fr":"Remises sortantes estimées","en":"Estimated outbound remittances","themes":["economy"]},
  profile_remittances_received:{"fr":"Remises reçues selon le profil migratoire national","en":"Remittances received as defined by national migration profile","themes":["economy"]},
  remittance_receiving_households:{"fr":"Ménages recevant des remises","en":"Households receiving remittances","themes":["economy","demography"]},
+ population_census_total:{fr:'Population dénombrée au dernier recensement documenté',en:'Enumerated population at latest documented census',themes:['demography']},
  population_total:{fr:'Population totale',en:'Total population',themes:['demography']},
  urban_share:{fr:'Part de la population urbaine',en:'Urban population share',themes:['demography']},
  foreign_birth_female:{fr:'Femmes nées à l’étranger',en:'Women born abroad',themes:['demography','mobility']},
@@ -76,12 +77,23 @@ export const NATIONAL_METRIC_DEFINITIONS={
  youth_neet_share:{fr:'Part des jeunes ni en emploi, ni en études, ni en formation',en:'Youth not in employment, education or training share',themes:['economy','demography']},
  labour_underutilization_lu3:{fr:'Sous-utilisation de la main-d’œuvre (LU3)',en:'Combined unemployment and potential labour force rate (LU3)',themes:['economy']},
  bank_channel_remittances_received:{fr:'Remises reçues par canaux bancaires',en:'Remittances received through banking channels',themes:['economy']},
- private_transfers_received:{fr:'Transferts privés reçus',en:'Private transfers received',themes:['economy']}
+ private_transfers_received:{fr:'Transferts privés reçus',en:'Private transfers received',themes:['economy']},
+ labour_underutilization_lu2:{"fr":"Sous-utilisation de la main-d’œuvre (LU2)","en":"Combined unemployment and time-related underemployment rate (LU2)","themes":["economy"]},
+ labour_underutilization_lu4:{"fr":"Sous-utilisation composite de la main-d’œuvre (LU4)","en":"Composite labour underutilization rate (LU4)","themes":["economy"]},
+ municipal_population_total:{"fr":"Population municipale recensée","en":"Municipal enumerated population","themes":["demography"]},
+ municipal_male_population:{"fr":"Population municipale masculine","en":"Municipal male population","themes":["demography"]},
+ municipal_female_population:{"fr":"Population municipale féminine","en":"Municipal female population","themes":["demography"]},
+ municipal_female_share:{"fr":"Part féminine de la population municipale","en":"Female share of municipal population","themes":["demography"]},
+ net_migration_estimated:{"fr":"Solde migratoire international estimé","en":"Estimated international net migration","themes":["mobility","demography"]},
+ nomadic_population:{"fr":"Population nomade (champ déclaré)","en":"Nomadic population (reported coverage)","themes":["demography","mobility"]},
+ displaced_camp_population:{"fr":"Population recensée ou estimée dans les camps de déplacés","en":"Population counted or estimated in displacement camps","themes":["demography","protection"]},
+ youth_unemployment_rate_broad:{"fr":"Taux de chômage des jeunes au sens élargi","en":"Broad youth unemployment rate","themes":["economy","demography"]}
 };
 const categories=['census','migration_survey_report','administrative'];
-const signedNetKeys=new Set(['remittance_net','operator_remittance_net','net_workers_remittances','net_personal_transfers','net_family_support_remittances','private_transfers_net']);
-const shareKeys=new Set(['unemployment_rate_adapted','urban_share','foreign_birth_share','foreign_citizens_share','foreign_birth_female_share','foreign_citizens_female_share','working_age_share','older_population_share','remittances_gdp','unemployment_rate','youth_unemployment_rate','unemployment_rate_broad','labour_participation_rate','employment_population_ratio','female_population_share','youth_neet_share','labour_underutilization_lu3']);
+const signedNetKeys=new Set(['net_migration_estimated','remittance_net','operator_remittance_net','net_workers_remittances','net_personal_transfers','net_family_support_remittances','private_transfers_net']);
+const shareKeys=new Set(['labour_underutilization_lu2','labour_underutilization_lu4','municipal_female_share','youth_unemployment_rate_broad','unemployment_rate_adapted','urban_share','foreign_birth_share','foreign_citizens_share','foreign_birth_female_share','foreign_citizens_female_share','working_age_share','older_population_share','remittances_gdp','unemployment_rate','youth_unemployment_rate','unemployment_rate_broad','labour_participation_rate','employment_population_ratio','female_population_share','youth_neet_share','labour_underutilization_lu3']);
 const knownMetric=k=>Object.hasOwn(NATIONAL_METRIC_DEFINITIONS,k);
+export const eligibleNationalSource=s=>s?.sourceStatus==='verified'&&['national','joint','national_republication'].includes(s.sourceOrigin)&&!s.duplicateOf;
 const plainObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function rowById(record,id){
  for(const category of categories){
@@ -107,9 +119,10 @@ export function validateNationalMetricPointers(config,records,{allowPartial=fals
    if(!r&&allowPartial)continue;
    const row=rowById(r,id);
    if(!row||row.source.value==null||!Number.isFinite(row.source.value))throw new Error('Metric pointer must resolve to an existing numerical observation: '+iso+' '+key+' '+id);
+   if(!eligibleNationalSource(row.source))throw new Error('National metric must use verified national/joint/republication source, not duplicate/unknown: '+iso+' '+key+' '+id);
    if(signedNetKeys.has(key)){
     const indicator=Object.values(typeof row.source.indicator==='object'?row.source.indicator:{text:row.source.indicator}).join(' ');
-    if(row.source.valueDomain!=='signed'||!/solde|net(?:te?s?)?\b|balance/i.test(indicator))throw new Error('Net remittance requires explicitly signed balance observation: '+iso+' '+id);
+    if(row.source.valueDomain!=='signed'||!/solde|net(?:te?s?)?\b|balance/i.test(indicator))throw new Error('Net measure requires explicitly signed balance observation: '+iso+' '+id);
    }else if(row.source.value<0)throw new Error('Non-negative metric cannot point to negative value: '+iso+' '+key+' '+id);
    if(!row.source.unit?.fr||!row.source.unit?.en||!row.source.referenceDate)throw new Error('Metric pointer must carry exact units and reference period: '+iso+' '+key);
    const percent=/%|percent|pour cent|pourcentage/i.test(row.source.unit.fr+' '+row.source.unit.en);

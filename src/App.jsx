@@ -75,6 +75,7 @@ const deferredNational=name=>{
 };
 const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),NationalProfileSources=deferredNational('NationalProfileSources'),NationalThemeEvidence=deferredNational('NationalThemeEvidence'),NationalComparisonExplorer=deferredNational('NationalComparisonExplorer'),NationalThematicSnapshot=deferredNational('NationalThematicSnapshot');
 import {nationalIndex,nationalTotals,nationalCountryCSVFields} from './data/nationalIndex.js';
+import {requireNationalProfileRecord,nationalProfileExportFields,nationalAtlasCSVRow} from './data/nationalExportFields.js';
 import {nationalMetricKeyForObservation} from './data/nationalMetrics.js';
 import {nationalValue,nationalObservations,readBi} from './data/nationalIndicators.js';
 import './harmony.css'; // shared final visual grammar
@@ -4794,7 +4795,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       {(!routes||corridorContent)&&<BarreSection lang={lang} report={atlasReport}>
         {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))}/> :
         community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
-        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>{const n=nationalIndex[c.iso2];const x=couche.cle==='national-coverage'?n?.primary:n?.[couche.cle.slice(9)];return {iso2:c.iso2,country:tr(c.name,lang),metric:readBi(x?.source?.indicator,lang),value:x?.source?.value??null,unit:readBi(x?.source?.unit,lang),reference_date:x?.source?.referenceDate??'',scope:readBi(x?.source?.territorialScope,lang),limitation:readBi(x?.source?.limitation,lang),source:x?.source?.url??'',un_desa_2024:n?.unDesa2024??null,un_desa_definition:n?.unDesaType??''}})))}/><a href="/data/national-sources/observations.zip" download className="barre-section-csv">{L('Toutes les observations nationales (ZIP : CSV)','All national observations (ZIP: CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
+        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>nationalAtlasCSVRow(c.iso2,tr(c.name,lang),nationalIndex[c.iso2],couche.cle,lang))))}/><a href="/data/national-sources/observations.zip" download className="barre-section-csv">{L('Toutes les observations nationales (ZIP : CSV)','All national observations (ZIP: CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
       </BarreSection>}
       {!routes && <>
       {/* Le palmares de la couche courante.
@@ -10077,6 +10078,7 @@ export default function App() {
     return overview;
   },[showModal,activeSubTab,overview,lang]);
   const {data:nationalRecord,error:nationalRecordError}=useNationalProfile(showModal&&!display.isRegion?display.iso2:null);
+  const [profileExportError,setProfileExportError]=useState(null);
 
   // Titre et description suivent l’adresse : c’est ce qui apparait dans un
   // resultat de recherche, un signet ou un partage. Le titre ne nommait le pays
@@ -10158,9 +10160,12 @@ export default function App() {
         ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url,'recorded status',treatyLists[k].url,treatyLists[k].asOf]),
       ] : []),
     ];
-    const doc=display.iso2?nationalRecord||await loadNationalRecord(display.iso2).catch(()=>null):null;
-    const nationalRows=nationalObservations(doc,{numericOnly:false}).map(({category,source,theme,themes})=>({Profile:display.name,Metric:readBi(source.indicator,lang),Value:source.value,Year:source.referenceDate,Source:source.institution,ISO2:display.iso2||'',Unit:readBi(source.unit,lang),Source_URL:source.url,Source_as_of:source.publicationDate||'',Series:'national',Category:category,Observation_ID:source.observationId,Report_ID:source.reportKey,Value_relation:source.valueRelation,Definition:readBi(source.definition,lang),Territorial_scope:readBi(source.territorialScope,lang),Limitation:readBi(source.limitation,lang),Source_origin:source.sourceOrigin||'unknown',Theme:theme,Themes:themes.join('|'),Reference_metric:nationalMetricKeyForObservation(doc,source.observationId)||'',Value_domain:source.valueDomain||'nonnegative',Page_table:source.pageTable||'',Method:readBi(source.method,lang),Source_status:source.sourceStatus||''}));
-    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:'eq',Definition:'',Territorial_scope:'',Limitation:'',Source_origin:'international',Theme:'',Themes:'',Reference_metric:'',Value_domain:'',Page_table:'',Method:'',Source_status:''}));
+    setProfileExportError(null);
+    let doc;
+    try{doc=await requireNationalProfileRecord(display.iso2,nationalRecord,loadNationalRecord);}
+    catch{setProfileExportError(display.iso2);return;}
+    const nationalRows=nationalObservations(doc,{numericOnly:false}).map(({category,source,theme,themes})=>({Profile:display.name,Metric:readBi(source.indicator,lang),Value:source.value,Year:source.referenceDate,Source:source.institution,ISO2:display.iso2||'',Unit:readBi(source.unit,lang),Source_URL:source.url,Source_as_of:source.publicationDate||'',Series:'national',Category:category,Observation_ID:source.observationId,Report_ID:source.reportKey,Value_relation:source.valueRelation,Definition:readBi(source.definition,lang),Territorial_scope:readBi(source.territorialScope,lang),Limitation:readBi(source.limitation,lang),Source_origin:source.sourceOrigin||'unknown',Theme:theme,Themes:themes.join('|'),Reference_metric:nationalMetricKeyForObservation(doc,source.observationId)||'',Value_domain:source.valueDomain||'nonnegative',Page_table:source.pageTable||'',Method:readBi(source.method,lang),Source_status:source.sourceStatus||'',...nationalProfileExportFields(source)}));
+    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:'eq',Definition:'',Territorial_scope:'',Limitation:'',Source_origin:'international',Theme:'',Themes:'',Reference_metric:'',Value_domain:'',Page_table:'',Method:'',Source_status:'',...nationalProfileExportFields(null)}));
     const csvContent = toCSV([...nationalRows,...intlRows]);
     downloadCSV(`Profile_${display.name}.csv`, csvContent);
   };
@@ -10893,7 +10898,7 @@ export default function App() {
             <div className="fiche-pied px-6 py-3 flex flex-col sm:flex-row justify-between items-center gap-3 print:hidden">
               <span className="hidden md:block">{tr({fr:'Télécharger la fiche',en:'Download profile'},lang)}</span>
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />
+                <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />{display.iso2&&profileExportError===display.iso2&&<p className="note-source w-full" role="alert">{tr({fr:'Export complet interrompu : dossier national indisponible. Réessayez, ou téléchargez le fichier national directement.',en:'Full export stopped: national dossier unavailable. Retry, or download the national file directly.'},lang)} <a href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a>.</p>}
                 {display.iso2 && <><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
                 {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>

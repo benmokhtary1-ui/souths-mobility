@@ -1,4 +1,4 @@
-import {nationalMetricThemes,nationalMetricMeasure,NATIONAL_METRIC_DEFINITIONS} from './nationalMetrics.js';
+import {nationalMetricThemes,nationalMetricMeasure,NATIONAL_METRIC_DEFINITIONS,eligibleNationalSource} from './nationalMetrics.js';
 // Census first, then a documented national survey/register where no census
 // count exists. The pointer identifies a specific observation, not a blended
 // estimate. A separate statistical universe stays separate.
@@ -30,7 +30,7 @@ export function nationalPrimary(record){
  const ptr=NATIONAL_PRIMARY[record.iso2];
  if(!ptr)return null;
  const [category,index,kind]=ptr,source=record[category]?.sources?.[index];
- if(!source||!Number.isFinite(source.value))return null;
+ if(!eligibleNationalSource(source)||!Number.isFinite(source.value))return null;
  return {category,index,kind,source};
 }
 // This is editorial grouping, not a statistical harmonisation; the exact
@@ -101,12 +101,12 @@ export function nationalSummaryMeasures(record,limit=3){
 // observations concern households or other restricted universes; retain them
 // in the table, do not treat them as precisely comparable national totals.
 const BIRTH_STOCK={ga:[C,42],dj:[C,3],mz:[C,7],gm:[C,101],ml:[C,284],cg:[C,1],za:[C,0],bf:[C,0],cv:[C,0],cm:[C,95],km:[C,0],ci:[S,0],sz:[C,0],gn:[C,1],ke:[C,0],mg:[C,1],ma:[C,74],mw:[C,0],na:[C,0],ne:[C,5],rw:[C,0],sn:[C,0],sl:[C,0],td:[C,0],tg:[C,1],zm:[C,0],zw:[C,0]};
-const CITIZEN_STOCK={cd:[C,1],cf:[C,101],st:[C,1260],lr:[C,3388],ao:[C,2],ga:[C,37],mr:[C,10],dj:[C,13],zm:[C,3967],sn:[C,175],cv:[S,0],cm:[C,2],gw:[C,1],bj:[C,235],bw:[C,6],bf:[C,242],ci:[C,0],sz:[C,1],gm:[C,0],gh:[C,0],ls:[C,1],ly:[C,0],mg:[C,0],mw:[C,1],ml:[C,0],ma:[C,0],mu:[C,0],mz:[C,0],na:[C,1],ne:[C,0],ng:[C,0],ug:[C,0],rw:[C,1],sc:[C,908],tz:[C,0],tn:[C,0],zw:[C,2]};
+const CITIZEN_STOCK={cd:[C,1],cf:[C,101],st:[C,1260],lr:[C,3388],ao:[C,2],ga:[C,37],mr:[C,10],dj:[C,13],zm:[C,3967],sn:[C,175],cv:[C,166],cm:[C,2],gw:[C,1],bj:[C,235],bw:[C,6],bf:[C,242],ci:[C,0],sz:[C,1],gm:[C,0],gh:[C,0],ls:[C,1],ly:[C,0],mg:[C,0],mw:[C,1],ml:[C,0],ma:[C,0],mu:[C,0],mz:[C,0],na:[C,1],ne:[C,0],ng:[C,0],ug:[C,0],rw:[C,1],sc:[C,908],tz:[C,0],tn:[C,0],zw:[C,2]};
 export const NATIONAL_STOCK_POINTERS={birth:BIRTH_STOCK,citizenship:CITIZEN_STOCK};
 export function nationalStockMeasure(record,basis){
  const p=NATIONAL_STOCK_POINTERS[basis]?.[record?.iso2];if(!p)return null;
  const [category,index]=p,source=record[category]?.sources?.[index];
- return source&&Number.isFinite(source.value)?{category,index,basis,source}:null;
+ return eligibleNationalSource(source)&&Number.isFinite(source.value)?{category,index,basis,source}:null;
 }
 export function nationalGap(record){
  const primary=nationalPrimary(record); if(!primary)return null;

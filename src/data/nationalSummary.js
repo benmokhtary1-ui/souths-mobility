@@ -42,7 +42,7 @@ export function nationalMethodKind(s){
  const bi=x=>norm(readBi(x,'fr')+' '+readBi(x,'en'));
  const method=bi(s?.method),title=bi(s?.title),indicator=bi(s?.indicator);
  const rec=/\b(?:rgph[a-z0-9]*|rgp\/h|rgpl[0-9]*|gphc[0-9]*|phc[0-9]*|lphc[0-9]*|census|recensement|recensamento|censo)\b|population and housing census/;
- const survey=/\b(?:enquete|survey|sondage|encuesta|inquerito|sample|enec|edst|lfs|ilfs|emb2)\b|labour force report|labour force statistics/;
+ const survey=/\b(?:enquete|survey|sondage|encuesta|inquerito|sample|enec|enes[0-9]*|edst|lfs|ilfs|emb2|ehcvm[0-9]*|ecvam[0-9]*)\b|labour force report|labour force statistics/;
  const projection=/\b(?:projection[s]?|projecoes|proyecciones|projected population)\b/;
  const estimate=/\b(?:estimat(?:e|es|ion|ions|ed)|extrapol\w*|modelled|modeled|modelise\w*)\b/;
  const register=/\b(?:registre[s]?|register[s]?|administrative records|registres administratifs|administrative data|donnees administratives)\b/;
@@ -50,6 +50,7 @@ export function nationalMethodKind(s){
  // caveat. A postcensal survey or administrative-status criterion does not
  // turn a census count into a survey or administrative register.
  if(projection.test(method)||projection.test(title)||projection.test(indicator))return 'projection';
+ if(/balance des paiements|balance of payments|balanca de pagamentos/.test(title))return 'balance_of_payments';
  // Distinguish national reports tabulating multiple data systems from an
  // identified survey or census. These explicit publication titles establish
  // the method; a generic annual statistical yearbook does not.
@@ -75,7 +76,7 @@ export function nationalDocumentPortal(source){
  return url.protocol==='https:'&&!url.username&&!url.password&&!same?url.href:null;
 }
 export function nationalMethodLabel(s,lang='fr'){
- const labels={projection:['Projection','Projection'],estimate:['Estimation','Estimate'],survey:['Enquête','Survey'],administrative:['Données administratives','Administrative data'],census_data:['Données de recensement','Census data'],census_derived:['Calcul à partir du recensement','Calculation from census data'],derived:['Calcul dérivé','Derived calculation']};
+ const labels={balance_of_payments:['Balance des paiements (compilation)','Balance of payments (compilation)'],projection:['Projection','Projection'],estimate:['Estimation','Estimate'],survey:['Enquête','Survey'],administrative:['Données administratives','Administrative data'],census_data:['Données de recensement','Census data'],census_derived:['Calcul à partir du recensement','Calculation from census data'],derived:['Calcul dérivé','Derived calculation']};
  return labels[nationalMethodKind(s)]?.[lang==='fr'?0:1]||'';
 }
 // Copy the exact display fields; no definitions, notes or rows unrelated to
