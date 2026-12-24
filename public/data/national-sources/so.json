@@ -1,0 +1,204 @@
+{
+  "iso2": "so",
+  "countryFr": "Somalie",
+  "countryEn": "Somalia",
+  "checkedAt": "2026-12-24T05:00:28.981110+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 77972,
+    "referenceDate": "2024-07-01",
+    "sourceType": "I R",
+    "destinationName": "Somalia",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "Aucun stock censitaire récent; DESA I R, non substituable par les populations enregistrées.",
+      "en": "No recent census stock; DESA I R, not replaceable by registered populations."
+    }
+  },
+  "notes": {
+    "fr": "Dernier recensement officiellement publié 1975; 1986 non validé. PESS est une enquête d’estimation. Rapport SNBS compile les registres sectoriels.",
+    "en": "Last published census 1975; 1986 not validated. PESS is an estimation survey. SNBS report compiles sectoral registers."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Pas de résultats récents de recensement disponibles.",
+      "en": "No recent census results available."
+    },
+    "sources": [
+      {
+        "title": "Population Estimation Survey of Somalia 2014",
+        "institution": "Directorate of National Statistics / UNFPA",
+        "url": "https://nbs.gov.so/wp-content/uploads/2023/07/Population-Estimation-Survey.pdf#page=25",
+        "portal": null,
+        "referenceDate": "2013–2014",
+        "publicationDate": "2014",
+        "pageTable": "Executive summary / methodology",
+        "indicator": {
+          "fr": "Stock de migrants internationaux au recensement",
+          "en": "International migrant stock from census"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "PESS estime la population totale à 12 316 895, mais ce n’est pas un recensement.",
+          "en": "PESS estimates total population at 12,316,895, but is not a census."
+        },
+        "method": {
+          "fr": "Enquête de ménages et estimations complémentaires",
+          "en": "Household survey plus supplementary estimates"
+        },
+        "territorialScope": {
+          "fr": "18 régions d’avant-guerre",
+          "en": "18 pre-war regions"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure pas le stock international; régions et dates variables.",
+          "en": "Not international migrant stock; collection dates and regions vary."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport migratoire national, principalement données administratives.",
+      "en": "National migration report, primarily administrative data."
+    },
+    "sources": [
+      {
+        "title": "Migration Statistics Report 2025, second edition",
+        "institution": "SNBS / National Commission for Refugees and IDPs",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/04/Migration-Statistics-Report-2025.pdf#page=29",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025 edition; online April 2026",
+        "pageTable": "Table 5.1 p.21",
+        "indicator": {
+          "fr": "Déplacés internes",
+          "en": "Internally displaced persons"
+        },
+        "value": 3427500,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Stock des déplacés internes en Somalie",
+          "en": "Stock of internally displaced persons in Somalia"
+        },
+        "method": {
+          "fr": "Compilation de données NCRI",
+          "en": "NCRI data compilation"
+        },
+        "territorialScope": {
+          "fr": "Somalie, couverture NCRI",
+          "en": "Somalia, NCRI coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité interne, pas internationale.",
+          "en": "Internal, not international mobility."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Données du même rapport SNBS; ne constituent pas un registre exhaustif.",
+      "en": "Data from the same SNBS report; not a comprehensive register."
+    },
+    "sources": [
+      {
+        "title": "Migration Statistics Report 2025 – Refugees",
+        "institution": "SNBS / NCRI",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/04/Migration-Statistics-Report-2025.pdf#page=15",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025 edition; online April 2026",
+        "pageTable": "Table 2.1 p.7",
+        "indicator": {
+          "fr": "Réfugiés en Somalie",
+          "en": "Refugees in Somalia"
+        },
+        "value": 18963,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés comptabilisés par NCRI",
+          "en": "Refugees counted by NCRI"
+        },
+        "method": {
+          "fr": "Registre national agrégé",
+          "en": "Aggregated national register"
+        },
+        "territorialScope": {
+          "fr": "Somalia, NCRI coverage",
+          "en": "Somalia, NCRI coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Catégorie de protection seulement.",
+          "en": "Protection category only."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Migration Statistics Report 2025 – International Labor Migrants",
+        "institution": "SNBS / Ministry of Labour and Social Affairs",
+        "url": "https://nbs.gov.so/wp-content/uploads/2026/04/Migration-Statistics-Report-2025.pdf#page=33",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025 edition; online April 2026",
+        "pageTable": "Table 6.1 p.25",
+        "indicator": {
+          "fr": "Enregistrements de travailleurs migrants internationaux",
+          "en": "International labour migrant registrations"
+        },
+        "value": 4534,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "enregistrements",
+          "en": "registrations"
+        },
+        "definition": {
+          "fr": "2 425 nouveaux enregistrements, 2 109 renouvellements",
+          "en": "2,425 new registrations, 2,109 renewals"
+        },
+        "method": {
+          "fr": "Données administratives de permis de travail MoLSA",
+          "en": "MoLSA administrative permit data"
+        },
+        "territorialScope": {
+          "fr": "Somalie, couverture administrative",
+          "en": "Somalia, administrative coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Enregistrements et renouvellements annuels, pas un stock.",
+          "en": "Annual registrations and renewals, not stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

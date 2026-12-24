@@ -143,9 +143,9 @@ export const PREMIERES_DESTINATIONS = [
   { pays: { fr: 'Italie', en: 'Italy' }, migrants: 6_600_000 },
 ];
 
-// --- 7. La part intra-africaine, sur le périmètre de l'Union africaine ------
+// --- 7. La part intra-africaine, sur le périmètre des 54 profils AMH ------
 //
-// Les parts publiées ne portent jamais sur les 54 États : UN DESA raisonne sur
+// Les parts publiées citées ne portent pas sur les 54 profils : UN DESA raisonne sur
 // l'Afrique subsaharienne (51 pays), le rapport UA/OIT de 2021 sur un ensemble
 // dont l'Afrique méditerranéenne est absente. Cette ligne-ci est calculée sur
 // la matrice bilatérale d'UN DESA par `scripts/calculer-l-intra-africain.mjs`,
@@ -158,7 +158,7 @@ export const PREMIERES_DESTINATIONS = [
 export const INTRA_AFRICAIN_UA = {
   perimetre: { fr: 'les 54 pays africains étudiés', en: 'the 54 African countries covered' },
   annee: 2024,
-  partants: 45_740_765,          // nés dans un État de l'UA, vivant hors de leur pays
+  partants: 45_740_765,          // origine dans l’un des 54 pays (naissance ou citoyenneté), résidence à l’étranger
   dansUnAutreEtatUA: 24_895_606,
   residentsPerimetreBilateral: 28_900_886, // Table 1 bilatérale, origine World ; code 732 inclus (5 628).
   residentsCode732: 5_628,                 // distinct de la somme des 54 profils nationaux.

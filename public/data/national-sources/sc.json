@@ -1,0 +1,204 @@
+{
+  "iso2": "sc",
+  "countryFr": "Seychelles",
+  "countryEn": "Seychelles",
+  "checkedAt": "2026-12-24T05:00:15.109Z",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 13261,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B",
+    "destinationName": "Seychelles",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "19 948 recensés non seychellois 2022 mesurent la nationalité; DESA 13 261 mi-2024 est de type B (naissance). Également différence de couverture recensement et estimations; pas de comparaison directe.",
+      "en": "19,948 enumerated non-Seychellois in 2022 measure citizenship; DESA 13,261 mid-2024 is B (birthplace). Census and estimate coverage also differs; no direct comparison."
+    }
+  },
+  "notes": {
+    "fr": "Rapport gouvernemental à l’ONU reproduisant tables NBS, politique nationale et données administratives vérifiés ; recensement intégral nécessite connexion NBS.",
+    "en": "Government report to UN reproducing NBS tables, national policy and administrative data verified; full census requires NBS login."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport original NBS annoncé mais consultation directe requiert connexion; tableau officiel repris par gouvernement vérifié.",
+      "en": "Original NBS report listed but direct view requires login; verified official government reproduction."
+    },
+    "sources": [
+      {
+        "title": "Second periodic report submitted by Seychelles — CMW/C/SYC/2",
+        "institution": "Gouvernement des Seychelles, données NBS",
+        "url": "https://digitallibrary.un.org/record/4064004/files/CMW_C_SYC_2-EN.pdf#page=6",
+        "portal": "https://www.nbs.gov.sc/downloads/1555-seychelles-population-and-housing-census-2022",
+        "referenceDate": "2022",
+        "publicationDate": "2024-10-18",
+        "pageTable": "Tableau 1, p.6",
+        "indicator": {
+          "fr": "Personnes recensées de nationalité non seychelloise",
+          "en": "Enumerated non-Seychellois citizens"
+        },
+        "value": 19948,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Citoyens non seychellois parmi 102 612 personnes recensées ; 16 305 hommes, 3 643 femmes, environ 19,4%.",
+          "en": "Non-Seychellois citizens among 102,612 enumerated persons; 16,305 males, 3,643 females, approximately 19.4%."
+        },
+        "method": {
+          "fr": "Recensement de population et des logements NBS 2022, tableau reproduit dans rapport officiel de l’État au Comité CMW.",
+          "en": "NBS Population and Housing Census 2022 table reproduced in State party report to CMW."
+        },
+        "territorialScope": {
+          "fr": "Seychelles",
+          "en": "Seychelles"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Citoyenneté et non naissance ; rapport recensement sur portail NBS soumis à connexion. Distinguer dénombrement brut et estimation corrigée de résidents.",
+          "en": "Citizenship not birthplace; NBS census report portal requires login. Distinguish raw enumeration and adjusted resident estimate."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapports nationaux et profil migratoire 2024 disponible (https://publications.iom.int/books/migration-seychelles-country-profile-2024), pas d’enquête dédiée récente chiffrée localisée.",
+      "en": "National reports and 2024 migration profile available; no recent dedicated quantitative survey located."
+    },
+    "sources": [
+      {
+        "title": "Second periodic report submitted by Seychelles — CMW/C/SYC/2",
+        "institution": "Gouvernement des Seychelles / NBS",
+        "url": "https://digitallibrary.un.org/record/4064004/files/CMW_C_SYC_2-EN.pdf#page=10",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2024-10-18",
+        "pageTable": "Tableau 5, p.10",
+        "indicator": {
+          "fr": "Population non seychelloise en emploi",
+          "en": "Employed non-Seychellois population"
+        },
+        "value": 17657,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes de nationalité non seychelloise de 15 ans ou plus en emploi selon occupation ; 15 342 hommes et 2 315 femmes.",
+          "en": "Employed non-Seychellois nationals aged 15+ by occupation; 15,342 men and 2,315 women."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2022, reprise dans rapport étatique CMW ; classification ISCO-08.",
+          "en": "2022 census analysis in State CMW report; ISCO-08 classification."
+        },
+        "territorialScope": {
+          "fr": "Seychelles",
+          "en": "Seychelles"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Travailleurs selon nationalité, distinct de la population immigrée totale ou du stock de permis.",
+          "en": "Workers by citizenship, distinct from total immigrant stock or permit stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "National Labour Migration Policy",
+        "institution": "Gouvernement des Seychelles",
+        "url": "https://mofbe.gov.sc/wp-content/uploads/2021/09/Labour-Migration-Policy-3.pdf#page=16",
+        "portal": null,
+        "referenceDate": "2014–2017",
+        "publicationDate": "2019",
+        "pageTable": "Section Work permit regulations",
+        "indicator": {
+          "fr": "Demandes de postes destinés aux travailleurs étrangers traitées",
+          "en": "Applications for posts to be occupied by foreign workers processed"
+        },
+        "value": 25546,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "demandes",
+          "en": "applications"
+        },
+        "definition": {
+          "fr": "Demandes pour des postes à pourvoir par des travailleurs étrangers traitées 2014–2017.",
+          "en": "Applications processed for posts intended for foreign workers, 2014–2017."
+        },
+        "method": {
+          "fr": "Données du département de l’emploi reprises dans document de politique nationale.",
+          "en": "Employment Department data reproduced in national policy document."
+        },
+        "territorialScope": {
+          "fr": "Seychelles",
+          "en": "Seychelles"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Demandes de postes, pas personnes distinctes ou permis délivrés; données historiques.",
+          "en": "Applications for posts, not distinct people or permits issued; historical data."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Données administratives d’embarquement publiées ; série récente des permis non localisée.",
+      "en": "Published administrative embarkation data; recent work permit series not located."
+    },
+    "sources": [
+      {
+        "title": "Second periodic report submitted by Seychelles — CMW/C/SYC/2",
+        "institution": "Gouvernement des Seychelles / NBS",
+        "url": "https://digitallibrary.un.org/record/4064004/files/CMW_C_SYC_2-EN.pdf#page=32",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2024-10-18",
+        "pageTable": "Tableau 13, p.32",
+        "indicator": {
+          "fr": "Départs de longue durée de résidents non seychellois",
+          "en": "Long-term departures of non-Seychellois residents"
+        },
+        "value": 4793,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs de résidents non seychellois pour plus d’un an ; 4 126 en fin de contrat.",
+          "en": "Departures of non-Seychellois residents for more than one year; 4,126 at end of contract."
+        },
+        "method": {
+          "fr": "Statistiques NBS sur fiches d’embarquement, publiées par l’État dans rapport CMW.",
+          "en": "NBS statistics from embarkation cards, published by State in CMW report."
+        },
+        "territorialScope": {
+          "fr": "Seychelles",
+          "en": "Seychelles"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Départs de longue durée, pas stock, ni nombre de permis valides ; registre récent non localisé.",
+          "en": "Long-term departures, not stock or number of valid permits; recent register not located."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

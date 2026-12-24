@@ -1,0 +1,204 @@
+{
+  "iso2": "cd",
+  "countryFr": "R.D. Congo",
+  "countryEn": "DR Congo",
+  "checkedAt": "2026-12-24T03:59:46.487796+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 1085090,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Democratic Republic of the Congo",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "Pas de stock national récent validé; enquête interlocalités et protection distinctes.",
+      "en": "No verified recent national stock; interlocal survey and protection distinct."
+    }
+  },
+  "notes": {
+    "fr": "Dernier RGPH 1984; RGPH2 en préparation.",
+    "en": "Last census 1984; second census in preparation."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "INS/BCR confirment recensement unique 1984; pas de tableau migration original localisé.",
+      "en": "INS/BCR confirm only 1984 census; original migration tables not located."
+    },
+    "sources": [
+      {
+        "title": "Recensements / RGPH2",
+        "institution": "INS RDC",
+        "url": "https://ins-rdc.org/recensements/recensements/",
+        "portal": "https://rgph.cd/le-rgph2",
+        "referenceDate": "1984-07",
+        "publicationDate": null,
+        "pageTable": "Présentation",
+        "indicator": {
+          "fr": "Effectif migratoire du recensement",
+          "en": "Census migrant count"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Unique recensement scientifique, juillet 1984.",
+          "en": "Only scientific census, July 1984."
+        },
+        "method": {
+          "fr": "Recensement.",
+          "en": "Census."
+        },
+        "territorialScope": {
+          "fr": "RDC",
+          "en": "RDC"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Résultats migratoires non vérifiés; nouveau RGPH en préparation.",
+          "en": "Migration results unverified; new census in preparation."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête 1–2–3; publications récentes ECVM/EDS identifiées mais sans indicateur migration confirmé.",
+      "en": "1–2–3 survey; newer ECVM/DHS located without confirmed migration finding."
+    },
+    "sources": [
+      {
+        "title": "Enquête 1-2-3 2012, emploi secteur informel consommation",
+        "institution": "INS / Ministère du Plan",
+        "url": "https://ins-rdc.org/files/sites/default/files/rapport%20enquete%20123.pdf#page=38",
+        "portal": null,
+        "referenceDate": "2012",
+        "publicationDate": "2014-09",
+        "pageTable": "table I.2.4 p38",
+        "indicator": {
+          "fr": "Résidents n'ayant pas toujours vécu dans leur localité",
+          "en": "Residents not always living in current locality"
+        },
+        "value": 18.4,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "17,3% hommes et 19,4% femmes; surtout interlocalité.",
+          "en": "17.3% men, 19.4% women; mainly interlocal moves."
+        },
+        "method": {
+          "fr": "Enquête nationale.",
+          "en": "National survey."
+        },
+        "territorialScope": {
+          "fr": "RDC",
+          "en": "RDC"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non ratio de migrants internationaux.",
+          "en": "Not international migrant share."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": {
+      "fr": "Données gouvernementales de protection, non registre national exhaustif.",
+      "en": "Government protection figures, not exhaustive national registry."
+    },
+    "sources": [
+      {
+        "title": "Cadre de coopération ONU–RDC 2025–2029",
+        "institution": "Gouvernement RDC / ONU",
+        "url": "https://plan.gouv.cd/wp-content/uploads/2025/07/Signed_CCDD_2025-2029_Nations-Unies-RDC_15-janv-25_0.pdf#page=17",
+        "portal": null,
+        "referenceDate": "2024-07-31",
+        "publicationDate": "2025-01-15",
+        "pageTable": "p17",
+        "indicator": {
+          "fr": "Réfugiés accueillis selon HCR",
+          "en": "Refugees hosted per UNHCR"
+        },
+        "value": 524511,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Effectif HCR repris par document conjoint.",
+          "en": "UNHCR count cited in joint document."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "RDC",
+          "en": "RDC"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Indicateur distinct du stock ONU.",
+          "en": "Indicator distinct from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Déclaration RDC, Conseil de sécurité 10185e séance",
+        "institution": "Mission permanente RDC ONU",
+        "url": "https://missionrdc-onu.diplomatie.gouv.cd/conseil-de-securite-10185e-seance-declaration-de-la-republique-democratique-du-congo/",
+        "portal": "https://cnr.gouv.cd/statistiques",
+        "referenceDate": "2026-06-22",
+        "publicationDate": "2026-06-22",
+        "pageTable": "Déclaration",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile rwandais en RDC",
+          "en": "Rwandan refugees and asylum seekers in DRC"
+        },
+        "value": 196289,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "75 421 enregistrés biométriquement.",
+          "en": "75,421 biometrically registered."
+        },
+        "method": {
+          "fr": "Déclaration gouvernementale, synthèse.",
+          "en": "Government statement, summary."
+        },
+        "territorialScope": {
+          "fr": "RDC",
+          "en": "RDC"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population nationale de protection; définitions distinctes.",
+          "en": "National-origin protection subset; distinct definitions."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

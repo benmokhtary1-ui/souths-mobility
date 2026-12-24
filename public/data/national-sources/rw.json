@@ -1,0 +1,280 @@
+{
+  "iso2": "rw",
+  "countryFr": "Rwanda",
+  "countryEn": "Rwanda",
+  "checkedAt": "2026-12-24T05:00:41.143343+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 513316,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Rwanda",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Résidents nés hors Rwanda au RGPH 2022 partiellement comparables par concept, mais pas même date ni ajustement de protection; nationalité non comparable directement.",
+      "en": "2022 census foreign-born residents partially comparable conceptually, but different date and protection adjustment; citizenship not directly comparable."
+    }
+  },
+  "notes": {
+    "fr": "NISR RGPH 2022, LFS 2025 et MINEMA; distinction forte entre naissance, citoyenneté et résidence récente.",
+    "en": "NISR RPHC 2022, LFS 2025 and MINEMA; clear distinction between birthplace, citizenship and recent residence."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Deux définitions, même RGPH; 366 794 nés à l’étranger contre 117 375 non-citoyens, différence conceptuelle.",
+      "en": "Two definitions, same census; 366,794 foreign-born versus 117,375 non-citizens, conceptual distinction."
+    },
+    "sources": [
+      {
+        "title": "RPHC5 Thematic Report: Migration and Spatial Mobility",
+        "institution": "National Institute of Statistics of Rwanda (NISR)",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5%20Thematic%20Report_Migration%20and%20spatial%20mobility.pdf#page=41",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022/rphc5-thematic-reports/rphc5-thematic-report-migration-and-spatial-mobility",
+        "referenceDate": "2022-08-16 à 2022-08-30",
+        "publicationDate": "2023",
+        "pageTable": "§3.3 tableau 3.3, PDF p.41",
+        "indicator": {
+          "fr": "Résidents nés à l’étranger",
+          "en": "Foreign-born residents"
+        },
+        "value": 366794,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont le pays de naissance est hors Rwanda; 2,8% de 13 246 394.",
+          "en": "Residents whose place of birth was outside Rwanda; 2.8% of 13,246,394."
+        },
+        "method": {
+          "fr": "RGPH 2022, lieu de naissance, analyse migration durée de vie.",
+          "en": "2022 census, birthplace, lifetime migration analysis."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Millésime 2022, mesure de naissance et recensement; série UN DESA 2024 estimée.",
+          "en": "2022 census birthplace measure; UN DESA 2024 is an estimate."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Fifth Rwanda Population and Housing Census: Main Indicators Report",
+        "institution": "NISR",
+        "url": "https://www.statistics.gov.rw/sites/default/files/documents/2025-02/RPHC5_MainIndicatorsReport_Final.pdf#page=36",
+        "portal": "https://statistics.gov.rw/data-sources/censuses/Population-and-Housing-Census/fifth-population-and-housing-census-2022",
+        "referenceDate": "2022-08",
+        "publicationDate": "2023",
+        "pageTable": "Tableau 6, PDF p.36",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère",
+          "en": "Foreign-national residents"
+        },
+        "value": 117375,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents de nationalité non rwandaise, 0,9% de 13 246 394; 59 069 ressortissants RDC et 43 108 du Burundi.",
+          "en": "Residents of non-Rwandan nationality, 0.9% of 13,246,394; 59,069 DRC and 43,108 Burundi nationals."
+        },
+        "method": {
+          "fr": "Même recensement 2022; nationalité plutôt que lieu de naissance.",
+          "en": "Same 2022 census; citizenship rather than birthplace."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mesure distincte des 366 794 nés à l’étranger; naturalisation, naissance à l’étranger de citoyens et naissance locale d’étrangers possibles.",
+          "en": "Distinct from 366,794 foreign-born; naturalisation, citizens born abroad and foreign citizens born locally possible."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête emploi 2025, migration récente; ne mesure pas le stock durée de vie.",
+      "en": "2025 labour survey, recent migration; not lifetime stock."
+    },
+    "sources": [
+      {
+        "title": "Annual Labour Force Survey 2025",
+        "institution": "NISR",
+        "url": "https://www.gis.statistics.gov.rw/sites/default/files/documents/2026-03/Annual%20LFS%202025%20Report..pdf#page=67",
+        "portal": "https://statistics.gov.rw/",
+        "referenceDate": "2025",
+        "publicationDate": "2026-03 (fichier publié)",
+        "pageTable": "Chapitre 10, p.67 §10.1",
+        "indicator": {
+          "fr": "Migrants internationaux récents, changement de pays de résidence en cinq ans",
+          "en": "Recent international migrants, country-of-residence change within five years"
+        },
+        "value": 109994,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents classés migrants internationaux selon un changement de pays de résidence habituelle au cours des cinq dernières années, distincts des 1 833 598 migrants internes.",
+          "en": "Residents classed as international migrants after changing country of usual residence within the past five years, distinct from 1,833,598 internal migrants."
+        },
+        "method": {
+          "fr": "Enquête emploi auprès de ménages privés, estimations pondérées; chapitre consacré aux migrants.",
+          "en": "Private-household labour survey, weighted estimates; migration chapter."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Migration récente et non stock de tous les résidents nés à l’étranger; le chapitre distingue âge actif et ensemble population migrante.",
+          "en": "Recent migration rather than stock of foreign-born residents; chapter distinguishes working age and all migrant population."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Annual Labour Force Survey 2025",
+        "institution": "NISR",
+        "url": "https://www.gis.statistics.gov.rw/sites/default/files/documents/2026-03/Annual%20LFS%202025%20Report..pdf#page=67",
+        "portal": "https://statistics.gov.rw/",
+        "referenceDate": "2025",
+        "publicationDate": "2026-03 (fichier publié)",
+        "pageTable": "Tableau 10.1, p.67",
+        "indicator": {
+          "fr": "Travailleurs migrants internes et internationaux",
+          "en": "Internal and international migrant workers"
+        },
+        "value": 968935,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants âgés de 16 ans ou plus occupés ou au chômage; ensemble des migrants internes et internationaux récents.",
+          "en": "Migrants aged 16+ employed or unemployed; includes recent internal and international migrants."
+        },
+        "method": {
+          "fr": "Enquête emploi auprès de ménages privés.",
+          "en": "Private-household labour survey."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure ni travailleurs migrants internationaux seuls ni stock migratoire tous âges.",
+          "en": "Not international migrant workers alone or all-age migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Sources MINEMA protection; pas de série complète de permis de séjour localisée.",
+      "en": "MINEMA protection sources; no comprehensive residence permit series located."
+    },
+    "sources": [
+      {
+        "title": "Resettlement Policy Framework for Jya Mbere Project Phase II",
+        "institution": "MINEMA",
+        "url": "https://www.minema.gov.rw/fileadmin/user_upload/Minema/Publications/Ministry_Projects_Documents/Jya_Mbere_Project_Phase_2/Resettlement_Policy_Framework_for_Jya_Mbere_Project_Phase_II.pdf#page=89",
+        "portal": "https://www.minema.gov.rw/",
+        "referenceDate": "2025-01-31",
+        "publicationDate": "2025",
+        "pageTable": "§6.2 PDF p.89",
+        "indicator": {
+          "fr": "Réfugiés hébergés dans les camps",
+          "en": "Refugees hosted in camps"
+        },
+        "value": 134915,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés hébergés dans six camps, principalement originaires RDC et Burundi.",
+          "en": "Refugees hosted in six camps, mainly from DRC and Burundi."
+        },
+        "method": {
+          "fr": "Document ministériel de planification, données de dénombrement des camps.",
+          "en": "Ministry planning document, camp population counts."
+        },
+        "territorialScope": {
+          "fr": "Camps au Rwanda",
+          "en": "Refugee camps in Rwanda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Périmètre des camps, pas total de tous les migrants internationaux.",
+          "en": "Camp coverage, not total international migrants."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "MINEMA and UNHCR Discuss Priorities for Refugee Protection, Inclusion and Durable Solutions",
+        "institution": "MINEMA",
+        "url": "https://www.minema.gov.rw/news-detail/minema-and-unhcr-discuss-priorities-for-refugee-protection-inclusion-and-durable-solutions",
+        "portal": "https://www.minema.gov.rw/",
+        "referenceDate": "2026-11-19",
+        "publicationDate": "2026-11-19",
+        "pageTable": "Communiqué, §4",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile accueillis (environ)",
+          "en": "Hosted refugees and asylum seekers (approximately)"
+        },
+        "value": 140750,
+        "valueRelation": "approx",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés et demandeurs d’asile, camps, centres de transit et zones urbaines.",
+          "en": "Refugees and asylum seekers, camps, transit centres and urban areas."
+        },
+        "method": {
+          "fr": "Bilan ministériel/partenaires, chiffre approximatif annoncé.",
+          "en": "Ministry/partner update, approximate reported number."
+        },
+        "territorialScope": {
+          "fr": "Rwanda, périmètre national",
+          "en": "Rwanda, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Approximation; catégories de protection, pas un stock international exhaustif.",
+          "en": "Approximation; protection categories, not total international migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

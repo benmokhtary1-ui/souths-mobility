@@ -1,0 +1,189 @@
+{
+  "iso2": "bj",
+  "countryFr": "Bénin",
+  "countryEn": "Benin",
+  "checkedAt": "2026-12-24T00:53:01.069092+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 418202,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C B R",
+    "destinationName": "Benin",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Foreign population in 2013 differs in age of reference and definition from UN DESA 2024; survey covers internal/return mobility.",
+      "en": "Foreign population in 2013 differs in age of reference and definition from UN DESA 2024; survey covers internal/return mobility."
+    }
+  },
+  "notes": {
+    "fr": "Le dernier résultat vérifié est ancien ; une enquête nationale plus récente documente aussi migrations internes et retours.",
+    "en": "Latest verified census figure is older; newer national survey also captures internal migration and returns."
+  },
+  "census": {
+    "status": "partial",
+    "note": null,
+    "sources": [
+      {
+        "title": "Deuxième enquête sur la migration au Bénin (EMB2) · rappel RGPH4",
+        "institution": "INStaD",
+        "url": "https://www.instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/EMB-2_Rapport%20d%27analyse.pdf#page=52",
+        "portal": "https://www.instad.bj/statistiques/statistiques-demographiques?iccaldate=1943-6-1",
+        "referenceDate": "2013",
+        "publicationDate": "2024-06",
+        "pageTable": "§2.1 p.51; original RGPH4 table not verified",
+        "indicator": {
+          "fr": "Population étrangère",
+          "en": "Foreign population"
+        },
+        "value": 188563,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Foreign population recorded at RGPH4",
+          "en": "Foreign population recorded at RGPH4"
+        },
+        "method": {
+          "fr": "Census figure reproduced in official newer report",
+          "en": "Census figure reproduced in official newer report"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationality, 2013; original table publication date unverified",
+          "en": "Nationality, 2013; original table publication date unverified"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH5 — cartographie générale",
+        "institution": "INStaD",
+        "url": "https://rgph5.instad.bj/2024/02/19/rgph5-le-dg-laurent-hounsa-lance-la-formation-de-la-cartographie-generale/",
+        "portal": null,
+        "referenceDate": "2024-02",
+        "publicationDate": "2024-02-19",
+        "pageTable": null,
+        "indicator": {
+          "fr": "Avancement RGPH5",
+          "en": "RGPH5 progress"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": null,
+        "definition": {
+          "fr": "Mapping preparation",
+          "en": "Mapping preparation"
+        },
+        "method": {
+          "fr": "Official census update",
+          "en": "Official census update"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "No new national result verified; mapping is not a completed census",
+          "en": "No new national result verified; mapping is not a completed census"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Deuxième enquête sur la migration au Bénin (EMB2)",
+        "institution": "INStaD",
+        "url": "https://www.instad.bj/images/docs/insae-statistiques/enquetes-recensements/EMB/EMB-2_Rapport%20d%27analyse.pdf#page=24",
+        "portal": null,
+        "referenceDate": "2020-08-24 to 2020-11-30",
+        "publicationDate": "2024-06",
+        "pageTable": "p. 24, methodology pp. 153–155",
+        "indicator": {
+          "fr": "Part de migrants (interne/international/retour)",
+          "en": "Migrant share incl. returning migrants"
+        },
+        "value": 20.7,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Residents who changed commune at least six months, including return migrants",
+          "en": "Residents who changed commune at least six months, including return migrants"
+        },
+        "method": {
+          "fr": "Two-stage stratified probability survey; 555 clusters, 14,430 planned households",
+          "en": "Two-stage stratified probability survey; 555 clusters, 14,430 planned households"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Includes internal movements and return; distinct universe",
+          "en": "Includes internal movements and return; distinct universe"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": null,
+    "sources": [
+      {
+        "title": "Attributions de la DEI",
+        "institution": "Direction de l’Émigration et de l’Immigration",
+        "url": "https://dei.gouv.bj/attribution/",
+        "portal": null,
+        "referenceDate": null,
+        "publicationDate": null,
+        "pageTable": null,
+        "indicator": {
+          "fr": "Données administratives frontières",
+          "en": "Border administrative data"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": null,
+        "definition": {
+          "fr": "Official border-document records",
+          "en": "Official border-document records"
+        },
+        "method": {
+          "fr": "Administrative system",
+          "en": "Administrative system"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "No public numerical series verified; entries/exits at monitored posts are not unique persons",
+          "en": "No public numerical series verified; entries/exits at monitored posts are not unique persons"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

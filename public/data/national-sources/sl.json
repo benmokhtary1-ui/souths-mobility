@@ -1,0 +1,242 @@
+{
+  "iso2": "sl",
+  "countryFr": "Sierra Leone",
+  "countryEn": "Sierra Leone",
+  "checkedAt": "2026-12-24T05:00:28.980378+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 49997,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Sierra Leone",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Stock né à l’étranger 2015 et estimation DESA 2024 (B R), dates et ajustements différents.",
+      "en": "2015 foreign-born stock and DESA 2024 (B R) estimate differ in dates and adjustments."
+    }
+  },
+  "notes": {
+    "fr": "Recensement 2026 en cours; résultats migratoires 2021 non localisés.",
+    "en": "2026 census ongoing; 2021 migration findings not located."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Résultat migratoire historique 2015; le total 2021 n’est pas un stock migratoire.",
+      "en": "Historical 2015 migration result; the 2021 total is not migrant stock."
+    },
+    "sources": [
+      {
+        "title": "2015 Census National Analytical Report",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf#page=215",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "p.173, table 7.10",
+        "indicator": {
+          "fr": "Personnes nées à l’étranger",
+          "en": "Foreign-born persons"
+        },
+        "value": 58053,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents recensés nés hors de Sierra Leone, 0,8%.",
+          "en": "Enumerated residents born abroad, 0.8%."
+        },
+        "method": {
+          "fr": "Recensement, pays de naissance",
+          "en": "Census, country of birth"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Population d’analyse 7 076 119 et non le total officiel 7 092 113; millésime et protection diffèrent.",
+          "en": "Analytical population 7,076,119 not official total 7,092,113; year and protection adjustment differ."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "2021 Digital Mid-Term Census Final Results by District",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2021_MTPHC_Final_Results_Tables_ByDistrict.pdf#page=2",
+        "portal": null,
+        "referenceDate": "2021-12-10",
+        "publicationDate": null,
+        "pageTable": "Population by district",
+        "indicator": {
+          "fr": "Stock migratoire 2021",
+          "en": "2021 migrant stock"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population totale seulement (7 548 702).",
+          "en": "Total population only (7,548,702)."
+        },
+        "method": {
+          "fr": "Recensement numérique",
+          "en": "Digital census"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucun stock de migrants dans ce tableau.",
+          "en": "No migrant stock in this table."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport dérivé du recensement 2015 et enquête indépendante SLIHS 2018.",
+      "en": "2015 census-derived report and independent 2018 SLIHS survey."
+    },
+    "sources": [
+      {
+        "title": "2015 Population and Housing Census Thematic Report on Migration and Urbanization",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/sl_2015_phc_thematic_report_on_migration_and_rbanization.pdf#page=38",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2017",
+        "pageTable": "Conclusions",
+        "indicator": {
+          "fr": "Part des nés à l’étranger de nationalité sierra-léonaise",
+          "en": "Share of foreign-born who are Sierra Leonean nationals"
+        },
+        "value": 53.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "% ",
+          "en": "% "
+        },
+        "definition": {
+          "fr": "Population née hors du pays au recensement",
+          "en": "Foreign-born enumerated population"
+        },
+        "method": {
+          "fr": "Analyse censitaire",
+          "en": "Census analysis"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et lieu de naissance distincts; proportion, pas stock.",
+          "en": "Nationality and birthplace differ; proportion, not a stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Sierra Leone Integrated Household Survey (SLIHS) Report 2018",
+        "institution": "Statistics Sierra Leone",
+        "url": "https://www.statistics.sl/images/StatisticsSL/Documents/SLIHS2018/Stats-SL-SLIHS-Report-2018_25Oct2019-Final-formatted-Version.pdf#page=179",
+        "portal": "https://www.statistics.sl/index.php/sierra-leone-integrated-household-survey-slihs.html",
+        "referenceDate": "2018",
+        "publicationDate": "2019-10-25",
+        "pageTable": "Table 5.16 p.124",
+        "indicator": {
+          "fr": "Part des personnes âgées de 15 ans ou plus nées hors de leur lieu de résidence actuel",
+          "en": "Share of people aged 15 and over born outside current place of residence"
+        },
+        "value": 25.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "In-migrants selon la définition de l’enquête; 0,8% return-migrants distincts.",
+          "en": "In-migrants as defined by survey; separate 0.8% return migrants."
+        },
+        "method": {
+          "fr": "Enquête budget des ménages, module migration J",
+          "en": "Household budget survey, migration module J"
+        },
+        "territorialScope": {
+          "fr": "Sierra Leone",
+          "en": "Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Mobilité entre lieux de résidence, non nécessairement internationale.",
+          "en": "Mobility between places of residence, not necessarily international."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Série exhaustive des permis valides non localisée.",
+      "en": "Comprehensive series of valid permits not located."
+    },
+    "sources": [
+      {
+        "title": "Sierra Leone National Population Policy 2018",
+        "institution": "Ministry of Planning and Economic Development",
+        "url": "https://moped.gov.sl/wp-content/uploads/2024/10/Sierra-Leone-National-Population-Policy-2018-2-3.pdf#page=15",
+        "portal": null,
+        "referenceDate": "2017",
+        "publicationDate": "2018",
+        "pageTable": "p.7",
+        "indicator": {
+          "fr": "Citoyens rapatriés par le gouvernement",
+          "en": "Nationals repatriated by government"
+        },
+        "value": 1100,
+        "valueRelation": "gt",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sierra-Léonais bloqués à l’étranger rapatriés en 2017",
+          "en": "Stranded Sierra Leonean nationals repatriated in 2017"
+        },
+        "method": {
+          "fr": "Bilan administratif",
+          "en": "Administrative reporting"
+        },
+        "territorialScope": {
+          "fr": "Retours vers Sierra Leone",
+          "en": "Returns to Sierra Leone"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Seuil inférieur, pas stock ni tous les retours.",
+          "en": "Lower bound, not stock or all returns."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

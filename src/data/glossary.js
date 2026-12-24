@@ -137,8 +137,8 @@ export const glossaryData = [
       {
         term: "Demandeur d’asile",
         en_term: "Asylum Seeker",
-        fr: "Individu ayant quitté son pays d’origine et formellement demandé une protection internationale, mais dont la demande de statut de réfugié n’a pas encore été statuée (HCR). Contrairement au réfugié, son statut juridique est en cours d’évaluation.",
-        en: "An individual who has left their country of origin and formally applied for international protection, but whose claim for refugee status has not yet been determined (UNHCR). Unlike a refugee, their legal status is pending assessment.",
+        fr: "Personne qui sollicite une protection internationale ou entend la solliciter et dont la demande n’a pas encore fait l’objet d’une décision définitive. La reconnaissance du statut de réfugié est déclaratoire.",
+        en: "Person seeking or intending to seek international protection whose claim has not been finally resolved. Recognition of refugee status is declaratory.",
         source: { fr: "HCR", en: "UNHCR" }
       },
       {
@@ -172,8 +172,8 @@ export const glossaryData = [
       {
         term: "Survivant de la traite",
         en_term: "Survivor of Human Trafficking",
-        fr: "Personne ayant subi une exploitation (travail forcé, exploitation sexuelle) via le recrutement ou le transfert par la menace, la force ou la tromperie (Protocole de Palerme). Le terme « survivant » (plutôt que victime) reconnaît l’agentivité de l’individu dans sa reconstruction.",
-        en: "A person who has experienced exploitation (forced labor, sexual exploitation) through recruitment or transfer by means of threat, force, or deception (Palermo Protocol). The term 'survivor' (rather than victim) acknowledges the individual’s agency in recovery."
+        fr: "Personne ayant fait l’objet d’un recrutement, transport, transfert, hébergement ou accueil à des fins d’exploitation par des moyens tels que la menace, la force, la tromperie ou l’abus de vulnérabilité (Protocole de Palerme, art. 3). Ces moyens ne sont pas requis pour les enfants ; le consentement est sans pertinence lorsque ces moyens sont utilisés. L’exploitation effective n’est pas une condition de qualification.",
+        en: "Person subjected to recruitment, transportation, transfer, harbouring or receipt for exploitation by means including threat, force, deception or abuse of vulnerability (Palermo Protocol, Art. 3). Such means are not required for children; consent is irrelevant where such means are used. Actual exploitation is not necessary to establish trafficking."
       ,
         source: "Protocole de Palerme (2000), art. 3 — ONUDC"
       }
@@ -228,13 +228,13 @@ export const glossaryData = [
         fr: "Instrument bilatéral ou régional par lequel un État s’engage à reprendre ses ressortissants — et parfois des ressortissants de pays tiers ayant transité par son territoire — éloignés depuis un autre État. Souvent négocié en contrepartie de facilités de visa, d’aide au développement ou de coopération commerciale.",
         en: "A bilateral or regional instrument by which a state undertakes to take back its nationals — and sometimes third-country nationals who transited its territory — removed from another state. Often negotiated in exchange for visa facilitation, development aid or trade cooperation.",
         source: { fr: "Pratique conventionnelle bilatérale ; voir Adamson & Tsourapas (2019) sur la diplomatie migratoire, en Bibliothèque", en: "Bilateral treaty practice; see Adamson & Tsourapas (2019) on migration diplomacy, in the Library" },
-        stakes: { fr: "La clause « ressortissants de pays tiers » transforme un État de transit en dépositaire de personnes qui n’en sont pas originaires. C’est le point où un accord technique produit des effets de séjour durables, sans qu’aucun droit de séjour n’ait été accordé.", en: "The \"third-country nationals\" clause turns a transit state into the custodian of people who are not from it. That is where a technical agreement produces lasting residence effects without any residence right having been granted." }
+        stakes: { fr: "La clause « ressortissants de pays tiers » transforme un État de transit en dépositaire de personnes qui n’en sont pas originaires. Une réadmission peut entraîner des effets de séjour durables ; les droits et obligations de protection préexistants demeurent applicables.", en: "The \"third-country nationals\" clause turns a transit state into the custodian of people who are not from it. Readmission may produce lasting residence effects; pre-existing protection rights and duties continue to apply." }
       },
       {
         term: "Visa (régime de)",
         en_term: "Visa (regime)",
-        fr: "Autorisation préalable d’entrée délivrée par un État. Trois régimes structurent les mobilités intra-africaines : le visa requis avant le départ, le visa à l’arrivée (délivré au poste-frontière) et l’exemption. La distinction est de nature : le visa préalable transfère la décision au consulat du pays de départ, c’est-à-dire hors de portée d’un recours dans le pays de destination.",
-        en: "A prior entry authorisation issued by a state. Three regimes structure intra-African mobility: visa required before departure, visa on arrival (issued at the border post), and exemption. The distinction is one of kind. A prior visa moves the decision to the consulate in the country of departure, beyond the reach of any appeal in the destination country.",
+        fr: "Autorisation préalable d’entrée délivrée par un État. Trois régimes structurent les mobilités intra-africaines : le visa requis avant le départ, le visa à l’arrivée (délivré au poste-frontière) et l’exemption. Le visa préalable implique une décision avant le voyage, auprès d’une autorité consulaire ou en ligne. Les voies de recours dépendent du droit applicable.",
+        en: "A prior entry authorisation issued by a state. Three regimes structure intra-African mobility: visa required before departure, visa on arrival (issued at the border post), and exemption. A prior visa requires a decision before travel, through a consular or online authority. Remedies depend on applicable law.",
         source: { fr: "BAD & CUA, Africa Visa Openness Report", en: "AfDB & AUC, Africa Visa Openness Report", url: "https://www.visaopenness.org/" }
       },
       {
@@ -247,22 +247,22 @@ export const glossaryData = [
       {
         term: "Principe de non-refoulement",
         en_term: "Non-Refoulement Principle",
-        fr: "Norme impérative (jus cogens) du droit international interdisant à un État d’expulser ou de renvoyer un individu vers un territoire où sa vie ou sa liberté seraient menacées (Art. 33 de la Convention de Genève 1951 ; Art. II(3) de la Convention de l’OUA 1969).",
-        en: "Peremptory norm (jus cogens) of international law prohibiting a state from expelling or returning an individual to a territory where their life or freedom would be threatened (Art. 33 of the 1951 Geneva Convention; Art. II(3) of the 1969 OAU Convention).",
+        fr: "Principe consacré par le droit international coutumier et les conventions : interdiction du renvoi vers un territoire où la vie ou la liberté seraient menacées pour les motifs visés. L’article 33(2) de la Convention de 1951 prévoit des exceptions étroites ; l’article II(3) de 1969 inclut le rejet à la frontière. L’interdiction de renvoyer vers un risque de torture est absolue (CAT, art. 3).",
+        en: "Principle recognised by customary international law and treaties: prohibition of return to a territory where life or freedom would be threatened on the relevant grounds. Article 33(2) of the 1951 Convention provides narrow exceptions; Article II(3) of the 1969 Convention includes rejection at the frontier. The prohibition on return to a risk of torture is absolute (CAT, Art. 3).",
         source: { fr: "Convention de Genève (1951), art. 33 ; Convention de l’OUA (1969), art. II(3)", en: "Geneva Convention (1951), Art. 33; OAU Convention (1969), Art. II(3)", url: "https://au.int/en/treaties/oau-convention-governing-specific-aspects-refugee-problems-africa" }
       },
       {
         term: "Trafic illicite de migrants",
         en_term: "Smuggling of Migrants",
-        fr: "Fait d’assurer, afin d’en tirer un avantage financier, l’entrée illégale d’une personne dans un État (Protocole de Palerme, 2000). Contrairement à la traite, le trafic implique le consentement initial du migrant et prend fin une fois la frontière franchie, bien que les risques d’abus soient immenses.",
-        en: "The procurement, for financial benefit, of the illegal entry of a person into a State (Palermo Protocol, 2000). Unlike trafficking, smuggling involves the initial consent of the migrant and ends once the border is crossed, though the risks of abuse are immense.",
+        fr: "Fait de procurer, en vue d’un avantage financier ou matériel direct ou indirect, l’entrée irrégulière d’une personne dans un État partie dont elle n’est ni ressortissante ni résidente permanente (Protocole de 2000, art. 3). Le consentement n’est pas un élément constitutif ; des abus ou une exploitation peuvent survenir, y compris après l’entrée.",
+        en: "Procurement, for direct or indirect financial or other material benefit, of irregular entry into a State Party of which the person is neither a national nor a permanent resident (2000 Protocol, Art. 3). Consent is not a constituent element; abuse or exploitation may occur, including after entry.",
         source: { fr: "Protocole de Palerme (2000)", en: "Palermo Protocol (2000)" }
       },
       {
         term: "Traite des êtres humains",
         en_term: "Human Trafficking",
-        fr: "Recrutement, transport, transfert ou hébergement de personnes par la force, la contrainte ou la tromperie à des fins d’exploitation (travail forcé, servitude, exploitation sexuelle). Elle n’implique pas nécessairement le franchissement d’une frontière internationale (Protocole de Palerme).",
-        en: "Recruitment, transportation, transfer, or harboring of persons by force, coercion, or deception for the purpose of exploitation (forced labor, servitude, sexual exploitation). It does not necessarily involve crossing an international border (Palermo Protocol).",
+        fr: "Recrutement, transport, transfert, hébergement ou accueil à des fins d’exploitation, avec des moyens tels que la force, la contrainte, la tromperie ou l’abus de vulnérabilité. Pour les enfants, ces moyens ne sont pas requis ; le consentement est sans pertinence lorsque ces moyens sont utilisés. Aucun franchissement de frontière n’est requis (Protocole de Palerme, art. 3).",
+        en: "Recruitment, transportation, transfer, harbouring or receipt for exploitation by means such as force, coercion, deception or abuse of vulnerability. Such means are not required for children; consent is irrelevant where such means are used. No international border crossing is required (Palermo Protocol, Art. 3).",
         source: { fr: "Protocole de Palerme (2000)", en: "Palermo Protocol (2000)" }
       },
       {
@@ -338,8 +338,8 @@ export const glossaryData = [
       {
         term: "Résidence (Droit de)",
         en_term: "Residence",
-        fr: "Statut légal accordé à un non-ressortissant pour séjourner légalement sur le territoire. Le Protocole de Kigali de l’UA (2018) promeut le droit de résidence pour l’emploi ou l’établissement commercial pour tous les citoyens africains.",
-        en: "Legal status granted to a non-citizen to lawfully stay in the territory. The AU Kigali Protocol (2018) promotes the right of residence for employment or business establishment for all African citizens.",
+        fr: "Statut légal accordé à un non-ressortissant pour séjourner légalement sur le territoire. Le protocole continental de l’UA (2018) promeut le droit de résidence pour l’emploi ou l’établissement commercial pour tous les citoyens africains.",
+        en: "Legal status granted to a non-citizen to lawfully stay in the territory. The AU Free Movement Protocol (2018) promotes the right of residence for employment or business establishment for all African citizens.",
         source: { fr: "Protocole de l’UA sur la libre circulation (2018)", en: "AU Free Movement Protocol (2018)", url: "https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons" }
       },
       {
@@ -587,10 +587,10 @@ export const glossaryData = [
       {
         term: "Protocole sur la libre circulation (2018)",
         en_term: "Free Movement Protocol (2018)",
-        fr: "Protocole au Traité d’Abuja relatif à la libre circulation des personnes, au droit de résidence et au droit d’établissement, adopté à Kigali en 2018. Il organise l’ouverture en trois phases successives — entrée, résidence, établissement — chacune conditionnant la suivante. Son entrée en vigueur requiert 15 ratifications ; il en compte 4 sur 54.",
-        en: "Protocol to the Abuja Treaty on Free Movement of Persons, Right of Residence and Right of Establishment, adopted in Kigali in 2018. It organises opening in three successive phases — entry, residence, establishment — each conditioning the next. Entry into force requires 15 ratifications; it stands at 4 of 54.",
+        fr: "Protocole au Traité d’Abuja relatif à la libre circulation des personnes, au droit de résidence et au droit d’établissement, adopté à Addis-Abeba le 29 janvier 2018. Il prévoit trois phases progressives : entrée, résidence et établissement. Son entrée en vigueur intervient 30 jours après le quinzième dépôt ; quatre dépôts sur 55 membres de l’UA figuraient dans la liste du 8 août 2023.",
+        en: "Protocol to the Abuja Treaty on Free Movement of Persons, Right of Residence and Right of Establishment, adopted in Addis Ababa on 29 January 2018. It provides three progressive phases: entry, residence and establishment. Entry into force occurs 30 days after the fifteenth deposit; four deposits among 55 AU members were on the list of 8 August 2023.",
         source: { fr: "Union africaine — texte du traité", en: "African Union — treaty text", url: "https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons" },
-        stakes: { fr: "Le découpage en phases est ce qui rend le texte signable : un État peut adhérer au principe d’entrée sans s’engager sur le droit d’établissement. C’est aussi ce qui permet de s’arrêter à la première phase indéfiniment.", en: "The phased design is what makes the text signable: a state can endorse entry without committing to establishment rights. It is also what allows stopping at phase one indefinitely." }
+        stakes: { fr: "La mise en œuvre progressive convenue à l’article 5 permet aussi une progression accélérée et des dispositions plus favorables. Le dépôt, l’entrée en vigueur et l’application restent distincts.", en: "Article 5 provides for progressive implementation, with accelerated progress and more favourable provisions possible. Deposit, entry into force and implementation remain distinct." }
       },
       {
         term: "MPFA (2018-2030)",

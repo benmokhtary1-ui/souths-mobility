@@ -1,0 +1,242 @@
+{
+  "iso2": "gw",
+  "countryFr": "Guinée-Bissau",
+  "countryEn": "Guinea-Bissau",
+  "checkedAt": "2026-12-24T03:00:01.796555+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 15064,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Guinea-Bissau",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "Pas de stock récent publié; migrations sur cinq ans et population totale distinctes.",
+      "en": "No recent published stock; five-year migration and total population differ."
+    }
+  },
+  "notes": {
+    "fr": "RGPH-4 numérique de 2026: résultats préliminaires, migration non ventilée. Une incohérence entre 2 191 202 habitants (communiqué et tableaux) et 1 191 202 (page indicateur INE) a été vérifiée; retenir les résultats RGPH dédiés.",
+    "en": "2026 digital census: preliminary results, no migration breakdown. Inconsistency between 2,191,202 (census release and tables) and 1,191,202 (INE indicator page) checked; use dedicated census release."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Aucun total comparable.",
+      "en": "No comparable total."
+    },
+    "sources": [
+      {
+        "title": "RGPH-4, resultados preliminares",
+        "institution": "INE",
+        "url": "https://ine.gw/ine-publica-resultados-preliminares-do-rgph-4/",
+        "portal": "https://ine.gw/rgph4/",
+        "referenceDate": "2026-06",
+        "publicationDate": "2026-08-14",
+        "pageTable": "Annonce",
+        "indicator": {
+          "fr": "Population recensée préliminaire",
+          "en": "Preliminary enumerated population"
+        },
+        "value": 2191202,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Tous habitants recensés.",
+          "en": "All enumerated inhabitants."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Guinée-Bissau",
+          "en": "Guinée-Bissau"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport INE reproduisant les résultats du RGPH 2009.",
+      "en": "INE report reproduces 2009 census results."
+    },
+    "sources": [
+      {
+        "title": "Projecção Demográfica 2030",
+        "institution": "INE",
+        "url": "https://ine.gw/wp-content/uploads/2026/12/Projeccao_demografica_2030.pdf#page=13",
+        "portal": null,
+        "referenceDate": "2004-03–2009-03",
+        "publicationDate": "2026 (fichier)",
+        "pageTable": "p.13",
+        "indicator": {
+          "fr": "Arrivées depuis l’étranger sur cinq ans",
+          "en": "Arrivals from abroad over five years"
+        },
+        "value": 37230,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Mobilités rétrospectives déclarées, non lieu de naissance exclusivement.",
+          "en": "Retrospective reported mobility, not exclusively place of birth."
+        },
+        "method": {
+          "fr": "RGPH 2009, analyse thématique 2011 citée.",
+          "en": "2009 census, cited 2011 thematic analysis."
+        },
+        "territorialScope": {
+          "fr": "Guinée-Bissau",
+          "en": "Guinée-Bissau"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Projecção Demográfica 2030",
+        "institution": "INE",
+        "url": "https://ine.gw/wp-content/uploads/2026/12/Projeccao_demografica_2030.pdf#page=13",
+        "portal": null,
+        "referenceDate": "2004-03–2009-03",
+        "publicationDate": "2026 (fichier)",
+        "pageTable": "p.13",
+        "indicator": {
+          "fr": "Départs à l’étranger rapportés sur cinq ans",
+          "en": "Reported departures abroad over five years"
+        },
+        "value": 186865,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Mobilités rétrospectives déclarées, non lieu de naissance exclusivement.",
+          "en": "Retrospective reported mobility, not exclusively place of birth."
+        },
+        "method": {
+          "fr": "RGPH 2009, analyse thématique 2011 citée.",
+          "en": "2009 census, cited 2011 thematic analysis."
+        },
+        "territorialScope": {
+          "fr": "Guinée-Bissau",
+          "en": "Guinée-Bissau"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Migração na Guiné-Bissau: Perfil Nacional 2018 (citant Mendes et al.)",
+        "institution": "INEP / OIM",
+        "url": "https://fmmwestafrica.vatebra.com/wp-content/uploads/2021/03/MP-Guine%CC%81-Bissau-2018_PT_P4.pdf#page=58",
+        "portal": "https://www.inep-bissau.org/Publica%C3%A7%C3%B5es/tabid/59/Default.aspx",
+        "referenceDate": "2017",
+        "publicationDate": "2018 (profil)",
+        "pageTable": "p.32 PDF p.58",
+        "indicator": {
+          "fr": "Immigrés CEDEAO interrogés déclarant ne pas disposer de documents",
+          "en": "Interviewed ECOWAS immigrants reporting no documentation"
+        },
+        "value": 26,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "514 immigrés CEDEAO interrogés; 26% sans documentation déclarée.",
+          "en": "514 interviewed ECOWAS immigrants; 26% reporting no documents."
+        },
+        "method": {
+          "fr": "Étude nationale citée dans profil OIM, original non retrouvé.",
+          "en": "National study cited in IOM profile; original not retrieved."
+        },
+        "territorialScope": {
+          "fr": "Guinée-Bissau",
+          "en": "Guinea-Bissau"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Échantillon; représentativité non établie; source secondaire.",
+          "en": "Sample; representativeness unestablished; secondary source."
+        },
+        "sourceStatus": "partial",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": {
+      "fr": "Série nationale de permis non localisée; estimation historique rapportée dans profil.",
+      "en": "National permit series not located; historical estimate reported in profile."
+    },
+    "sources": [
+      {
+        "title": "Migração na Guiné-Bissau: Perfil Nacional 2018 — entretien DGMF",
+        "institution": "DGMF, citée par OIM",
+        "url": "https://fmmwestafrica.vatebra.com/wp-content/uploads/2021/03/MP-Guine%CC%81-Bissau-2018_PT_P4.pdf#page=36",
+        "portal": null,
+        "referenceDate": "2018",
+        "publicationDate": "2018 (profil)",
+        "pageTable": "p.10 PDF p.36",
+        "indicator": {
+          "fr": "Étrangers en séjour régulier estimés (fourchette)",
+          "en": "Estimated regularly residing foreigners (range)"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Fourchette 17 000–18 000 étrangers résidant régulièrement, estimation de la DGMF.",
+          "en": "Range of 17,000–18,000 regularly residing foreigners, DGMF estimate."
+        },
+        "method": {
+          "fr": "Entretien cité dans profil, non registre.",
+          "en": "Interview cited in profile, not a registry."
+        },
+        "territorialScope": {
+          "fr": "Guinée-Bissau",
+          "en": "Guinea-Bissau"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Période, registre et chiffres détaillés non établis.",
+          "en": "Period, registry and detailed counts not established."
+        },
+        "sourceStatus": "partial",
+        "category": "administrative"
+      }
+    ]
+  }
+}

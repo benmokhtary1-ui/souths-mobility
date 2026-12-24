@@ -1,0 +1,271 @@
+{
+  "iso2": "bi",
+  "countryFr": "Burundi",
+  "countryEn": "Burundi",
+  "checkedAt": "2026-12-24T00:53:35.583568+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 387101,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Burundi",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "uncertain",
+    "reason": {
+      "fr": "No documented comparable denominator for the census indicator; survey has inconsistency.",
+      "en": "No documented comparable denominator for the census indicator; survey has inconsistency."
+    }
+  },
+  "notes": {
+    "fr": "Le recensement récent fournit une proportion d’immigrants ; l’effectif et le périmètre restent à confirmer. Divergence interne de l’enquête signalée.",
+    "en": "Recent census provides an immigrant share; count and scope remain to be confirmed. Internal discrepancy in the survey noted."
+  },
+  "census": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "RGPHAE 2024 — indicateurs clés",
+        "institution": "Institut National de la Statistique du Burundi (INSBU)",
+        "url": "https://www.insbu.bi/indicatorsPage",
+        "portal": "https://www.insbu.bi/resultatRGPHAE2024/",
+        "referenceDate": "2024",
+        "publicationDate": "2026-10-20",
+        "pageTable": "Indicateur 14",
+        "indicator": {
+          "fr": "Proportion des immigrants internationaux",
+          "en": "Share of international immigrants"
+        },
+        "value": 1.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Definition and denominator not documented on the indicator page",
+          "en": "Definition and denominator not documented on the indicator page"
+        },
+        "method": {
+          "fr": "National census results",
+          "en": "National census results"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Do not infer an absolute count without the exact denominator and definition",
+          "en": "Do not infer an absolute count without the exact denominator and definition"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPHAE 2024 — indicateurs clés",
+        "institution": "INSBU",
+        "url": "https://www.insbu.bi/indicatorsPage",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2026-10-20",
+        "pageTable": "Indicateur 15",
+        "indicator": {
+          "fr": "Proportion de migrants internes",
+          "en": "Share of internal migrants"
+        },
+        "value": 11.8,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Internal migrants as defined by census; detailed definition not on indicator page",
+          "en": "Internal migrants as defined by census; detailed definition not on indicator page"
+        },
+        "method": {
+          "fr": "National census",
+          "en": "National census"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Internal migration differs from international stock",
+          "en": "Internal migration differs from international stock"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "partial",
+    "note": null,
+    "sources": [
+      {
+        "title": "Bien-être et accès aux services de base, EICVMB 2019–2020",
+        "institution": "INSBU",
+        "url": "https://www.insbu.bi/wp-content/uploads/2024/06/BIEN-ETRE-ET-ACCES-AUX-SERVICES-DE-BASE_2021-RAPPPORT-FINAL_Rev.19.08.2022.pdf#page=45",
+        "portal": null,
+        "referenceDate": "2019–2020",
+        "publicationDate": "2022-08-19",
+        "pageTable": "Tableau 7 p.19 and summary",
+        "indicator": {
+          "fr": "Migration internationale",
+          "en": "International migration share"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Household survey; detailed definition not verified",
+          "en": "Household survey; detailed definition not verified"
+        },
+        "method": {
+          "fr": "Two-stage sample, 849 enumeration areas, 8,490 households, 18 provinces",
+          "en": "Two-stage sample, 849 enumeration areas, 8,490 households, 18 provinces"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Table reports 0.8% but summary and text 1.7%; not a range; verify before using",
+          "en": "Table reports 0.8% but summary and text 1.7%; not a range; verify before using"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Bien-être et accès aux services de base, EICVMB 2019–2020",
+        "institution": "INSBU",
+        "url": "https://www.insbu.bi/wp-content/uploads/2024/06/BIEN-ETRE-ET-ACCES-AUX-SERVICES-DE-BASE_2021-RAPPPORT-FINAL_Rev.19.08.2022.pdf#page=45",
+        "portal": null,
+        "referenceDate": "2019–2020",
+        "publicationDate": "2022-08-19",
+        "pageTable": "Table 7 p.19",
+        "indicator": {
+          "fr": "Migration interne",
+          "en": "Internal migration share"
+        },
+        "value": 26.6,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Household survey internal migration indicator",
+          "en": "Household survey internal migration indicator"
+        },
+        "method": {
+          "fr": "Two-stage stratified sample",
+          "en": "Two-stage stratified sample"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Not an international migrant stock",
+          "en": "Not an international migrant stock"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Annuaire statistique des domaines édition 2022",
+        "institution": "Ministère de l’Intérieur / CG Migrations",
+        "url": "https://mininterinfos.gov.bi/wp-content/uploads/2023/07/ANNUAIRE-STATISTIQUE-2022-TOP-FIN-FIN-FIN-PDF-SIGNE.pdf#page=136",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.122 / printed p.94",
+        "indicator": {
+          "fr": "Passages officiels",
+          "en": "Recorded border entries"
+        },
+        "value": 329642,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "events",
+          "en": "events"
+        },
+        "definition": {
+          "fr": "Entries/exits at official border posts, ports and airport",
+          "en": "Entries/exits at official border posts, ports and airport"
+        },
+        "method": {
+          "fr": "Administrative records",
+          "en": "Administrative records"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Repeated passages possible; informal movements not included",
+          "en": "Repeated passages possible; informal movements not included"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Annuaire statistique des domaines édition 2022",
+        "institution": "Ministère de l’Intérieur / CG Migrations",
+        "url": "https://mininterinfos.gov.bi/wp-content/uploads/2023/07/ANNUAIRE-STATISTIQUE-2022-TOP-FIN-FIN-FIN-PDF-SIGNE.pdf#page=136",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023",
+        "pageTable": "p.122 / printed p.94",
+        "indicator": {
+          "fr": "Passages officiels",
+          "en": "Recorded border exits"
+        },
+        "value": 391051,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "events",
+          "en": "events"
+        },
+        "definition": {
+          "fr": "Entries/exits at official border posts, ports and airport",
+          "en": "Entries/exits at official border posts, ports and airport"
+        },
+        "method": {
+          "fr": "Administrative records",
+          "en": "Administrative records"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Repeated passages possible; informal movements not included",
+          "en": "Repeated passages possible; informal movements not included"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

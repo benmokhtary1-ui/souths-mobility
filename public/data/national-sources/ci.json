@@ -1,0 +1,356 @@
+{
+  "iso2": "ci",
+  "countryFr": "Côte d’Ivoire",
+  "countryEn": "Côte d’Ivoire",
+  "checkedAt": "2026-12-24T01:58:00Z",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 2880839,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Côte d'Ivoire",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Les 2 234 800 migrants durée-de-vie en 2021 sont fondés sur la naissance, dans les ménages ordinaires seulement, contre la série DESA 2024 de type B R, avec ajustements protection; la différence n'est pas une mesure du flux migratoire. Les 6 460 062 étrangers au RGPH mesurent une autre population.",
+      "en": "2,234,800 lifetime migrants in 2021 are birthplace-based, ordinary households only, versus the 2024 UN DESA B R series with protection adjustment; the difference does not measure migration flow. The 6,460,062 census foreign nationals measure a different population."
+    }
+  },
+  "notes": {
+    "fr": "Rapports INS/ANStat et gouvernement national consultés. Ne pas additionner les stocks de naissance et nationalité.",
+    "en": "National INS/ANStat and government reports reviewed. Do not add birthplace and citizenship stocks."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "La nationalité différente ne suffit pas à établir un déplacement international.",
+      "en": "Foreign citizenship alone does not establish international migration."
+    },
+    "sources": [
+      {
+        "title": "RGPH 2021 — Résultats globaux définitifs",
+        "institution": "INS Côte d’Ivoire",
+        "url": "https://www.ins.ci/RGPH2021/RESULTATS%20DEFINITIFSRP21.pdf#page=43",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021-11-08/2021-12-14",
+        "publicationDate": "2022",
+        "pageTable": "§2.3.3, p. 43 PDF",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère",
+          "en": "Residents of foreign nationality"
+        },
+        "value": 6460062,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes recensées de nationalité autre qu'ivoirienne, 22 % de 29 389 150 résidents; 4 558 nationalités non précisées.",
+          "en": "Enumerated non-Ivorian nationals, 22% of 29,389,150 residents; 4,558 unspecified nationalities."
+        },
+        "method": {
+          "fr": "RGPH, population résidente des ménages ordinaires et collectifs et sans-abri.",
+          "en": "Population census, ordinary and collective households and homeless residents."
+        },
+        "territorialScope": {
+          "fr": "Côte d’Ivoire",
+          "en": "Côte d’Ivoire"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité et naissance ne sont pas équivalentes ; 66,5 % des étrangers sont nés en Côte d’Ivoire selon le rapport thématique.",
+          "en": "Nationality and birthplace are not equivalent; 66.5% of foreign nationals were born in Côte d’Ivoire per the thematic report."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport thématique sur données RGPH; 66,5 % des étrangers nés en Côte d’Ivoire.",
+      "en": "Census-based thematic report; 66.5% of foreign nationals born in Côte d’Ivoire."
+    },
+    "sources": [
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=17",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "Tableau 2.1, p. 17 PDF",
+        "indicator": {
+          "fr": "Migrants internationaux durée-de-vie",
+          "en": "Lifetime international migrants"
+        },
+        "value": 2234800,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés hors de Côte d’Ivoire, 7,6 % des ménages ordinaires.",
+          "en": "Residents born outside Côte d’Ivoire, 7.6% of ordinary household population."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=17",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "Tableau 2.1, p. 17 PDF",
+        "indicator": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 9830685,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées dans une autre sous-préfecture/commune du pays (33,6%).",
+          "en": "People born in a different in-country sub-prefecture/municipality (33.6%)."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=10",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "Tableau synoptique, p. 10 PDF",
+        "indicator": {
+          "fr": "Migrants internationaux récents",
+          "en": "Recent international migrants"
+        },
+        "value": 195616,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migration internationale pendant les douze mois précédant le recensement.",
+          "en": "International migration during the twelve months before the census."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=10",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "Tableau synoptique, p. 10 PDF",
+        "indicator": {
+          "fr": "Émigrés des cinq dernières années",
+          "en": "Emigrants in previous five years"
+        },
+        "value": 163995,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs internationaux durant les cinq dernières années, déclarés au recensement.",
+          "en": "International departures over the preceding five years, reported to the census."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Rapport thématique tome 2 : Migration — RGPH 2021",
+        "institution": "ANStat Côte d’Ivoire",
+        "url": "https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=10",
+        "portal": "https://www.anstat.ci/",
+        "referenceDate": "2021 (ou période de rappel indiquée)",
+        "publicationDate": "2025-07-14",
+        "pageTable": "Tableau synoptique, p. 10 PDF",
+        "indicator": {
+          "fr": "Migrants internationaux durée-de-vie de main-d’œuvre",
+          "en": "Lifetime international labour migrants"
+        },
+        "value": 1434440,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants de main-d’œuvre parmi les migrants internationaux durée-de-vie, 64,2 %.",
+          "en": "Labour migrants amongst lifetime international migrants, 64.2%."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2021, ménages ordinaires; ce rapport n’est pas une source indépendante du recensement.",
+          "en": "Analysis of 2021 census, ordinary households; not an independent source from the census."
+        },
+        "territorialScope": {
+          "fr": "29 276 660 résidents en ménages ordinaires",
+          "en": "29,276,660 residents in ordinary households"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Champ des ménages ordinaires et année 2021 distincts du stock international 2024; distinguer durée-de-vie et période récente.",
+          "en": "Ordinary-household scope and 2021 date differ from 2024 international stock; distinguish lifetime and recent migration."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Statistiques administratives de programmes et d’identification, non registre exhaustif de migrants.",
+      "en": "Administrative programme and identification statistics, not an exhaustive migrant register."
+    },
+    "sources": [
+      {
+        "title": "Assistance et réintégration des migrants",
+        "institution": "Ministère chargé de l’Intégration africaine et des Ivoiriens de l’extérieur",
+        "url": "https://www.gouv.ci/index.php/actualite/assistance-et-reintegration-des-migrants-plus-de-4-100-migrants-de-retour-pris-en-charge-a-fin-septembre-2026-6993",
+        "portal": null,
+        "referenceDate": "2026-09-30",
+        "publicationDate": "2026-10-29",
+        "pageTable": "Communiqué, premier paragraphe",
+        "indicator": {
+          "fr": "Migrants de retour pris en charge",
+          "en": "Return migrants supported"
+        },
+        "value": 4125,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Bénéficiaires de prise en charge ayant regagné le pays, à fin septembre 2026.",
+          "en": "Returnees supported by end September 2026."
+        },
+        "method": {
+          "fr": "Bilan ministériel du programme de réintégration.",
+          "en": "Ministerial reintegration programme reporting."
+        },
+        "territorialScope": {
+          "fr": "Côte d’Ivoire",
+          "en": "Côte d’Ivoire"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Bénéficiaires, ni stock de migrants, ni total des retours.",
+          "en": "Programme beneficiaries, neither migrant stock nor total returns."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Plan national de développement 2026–2030, tome 1 : Diagnostic stratégique",
+        "institution": "Gouvernement de Côte d’Ivoire",
+        "url": "https://www.commerce.gouv.ci/uploads/publications/178384727262.pdf#page=88",
+        "portal": null,
+        "referenceDate": "2025-01/2025-06",
+        "publicationDate": "2026",
+        "pageTable": "p. 69 imprimée, §371",
+        "indicator": {
+          "fr": "Personnes ayant reçu un NNI via des cartes de résident hors CEDEAO",
+          "en": "People assigned NNI through non-ECOWAS residence cards"
+        },
+        "value": 8880,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes ayant bénéficié du numéro national d’identification via la production de cartes de résidents hors CEDEAO.",
+          "en": "People assigned national identification numbers through production of non-ECOWAS resident cards."
+        },
+        "method": {
+          "fr": "Enregistrements administratifs du PND ; 5 908 via cartes CEDEAO sur la période.",
+          "en": "Administrative PND reporting; 5,908 via ECOWAS cards in same period."
+        },
+        "territorialScope": {
+          "fr": "Côte d’Ivoire",
+          "en": "Côte d’Ivoire"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Actes administratifs de la période, pas stock de cartes valides.",
+          "en": "Period administrative transactions, not stock of valid cards."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 // Refugee Data Finder — API publique api.unhcr.org, population par pays d’asile.
 // Recuperees pour les pays du perimetre de la plateforme, millesimes 2014 et 2024.
 //
-// Champs : refugees (refugies sous mandat), asylum (demandeurs d’asile),
+// Champs : refugees (catégorie statistique refugees selon HCR (statuts, protections complémentaires/temp.)), asylum (demandeurs d’asile),
 //          idps (deplaces internes suivis par le HCR), stateless (apatrides).
 //
 // Reserve : le HCR ne publie pas de ligne pour tous les pays chaque annee ;

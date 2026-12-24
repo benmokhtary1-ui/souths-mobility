@@ -1,0 +1,242 @@
+{
+  "iso2": "dz",
+  "countryFr": "Algérie",
+  "countryEn": "Algeria",
+  "checkedAt": "2026-12-24T02:59:02.946387+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 259458,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Algeria",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "uncertain",
+    "reason": {
+      "fr": "UN DESA B R 259 458 (1 juillet 2024), aucun chiffre national de stock avec définition correspondante identifié.",
+      "en": "UN DESA B R 259,458 (1 July 2024), no matching national stock count with documented definition located."
+    }
+  },
+  "notes": {
+    "fr": "Recherches ONS et ministérielles FR/AR; annonces de census 2022, avant-propos ONS 2008 et guide ministère du Travail consultés. Sources non trouvées ne signifient pas absence de données.",
+    "en": "French/Arabic searches of ONS and ministries; 2022 census notice, ONS 2008 overview and labour ministry guide consulted. Not located does not mean data do not exist."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Sixième opération documentée par décret et annonce; résultat migratoire national non identifié. Ne pas extrapoler le chiffre UN DESA 259 458 comme une observation ONS.",
+      "en": "Sixth census documented by decree and announcement; national migration result not located. Do not relabel UN DESA 259,458 as an ONS observation."
+    },
+    "sources": [
+      {
+        "title": "Décret fixant les modalités du sixième RGPH — Journal officiel n°62 de 2022",
+        "institution": "Gouvernement algérien / Journal officiel",
+        "url": "https://www.joradp.dz/FTP/JO-FRANCAIS/2022/F2022062.pdf#page=15",
+        "portal": null,
+        "referenceDate": "2022-09-24 à minuit; collecte prévue 25 sept.–9 oct.",
+        "publicationDate": "2022",
+        "pageTable": "art.1 à 3, p.15 PDF",
+        "indicator": {
+          "fr": "Effectif migratoire issu du RGPH 2022",
+          "en": "Migrant population from the 2022 census"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Date de référence nationale du recensement.",
+          "en": "National census reference date."
+        },
+        "method": {
+          "fr": "Décret organisant le recensement; document de préparation, non résultats.",
+          "en": "Decree organising the census; preparatory document, not results."
+        },
+        "territorialScope": {
+          "fr": "Territoire national algérien",
+          "en": "Algerian national territory"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Aucun tableau national public vérifié sur les nés à l’étranger ou ressortissants étrangers du RGPH 2022 trouvé.",
+          "en": "No verified public national table on foreign-born or foreign citizens from Census 2022 located."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Sixième recensement général de la population et de l’habitat 2022 — annonce institutionnelle",
+        "institution": "Ministère algérien des Affaires étrangères",
+        "url": "https://www.mfa.gov.dz/ar/announcements-and-publications/sixth-general-population-and-housing-census-2022",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2022",
+        "pageTable": "Présentation de l’opération",
+        "indicator": {
+          "fr": "Variables migration et émigration",
+          "en": "Migration and emigration variables"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "sans effectif publié",
+          "en": "no count published"
+        },
+        "definition": {
+          "fr": "Annonce la collecte de caractéristiques de mobilité/migration et de départs à l’étranger durant les cinq dernières années.",
+          "en": "Announces collection of migration/mobility characteristics and departures abroad in the preceding five years."
+        },
+        "method": {
+          "fr": "Annonce du questionnaire, ne démontre pas la publication des résultats.",
+          "en": "Survey announcement; does not establish publication of results."
+        },
+        "territorialScope": {
+          "fr": "Algérie",
+          "en": "Algeria"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Aucun effectif migratoire vérifié dans ce document.",
+          "en": "No migrant count verified in this document."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH 2008 — Avant-propos des résultats",
+        "institution": "Office national des statistiques (ONS)",
+        "url": "https://www.ons.dz/collections/Avant%20propos.html",
+        "portal": null,
+        "referenceDate": "2008-04-16/30",
+        "publicationDate": "2009 (publication décrite)",
+        "pageTable": "Avant-propos",
+        "indicator": {
+          "fr": "Résultats du cinquième RGPH",
+          "en": "Results of fifth census"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "effectif non localisé",
+          "en": "count not located"
+        },
+        "definition": {
+          "fr": "Présentation officielle des résultats exhaustifs et d’un sondage au dixième du RGPH 2008.",
+          "en": "Official overview of exhaustive results and one-tenth census sample."
+        },
+        "method": {
+          "fr": "Recensement et exploitation statistique; page de présentation.",
+          "en": "Census and statistical processing; overview page."
+        },
+        "territorialScope": {
+          "fr": "Algérie",
+          "en": "Algeria"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Aucun tableau chiffré national d’étrangers ou nés à l’étranger identifié dans les publications ONS consultées.",
+          "en": "No national table for foreign citizens or foreign-born located among consulted ONS releases."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "partial",
+    "note": {
+      "fr": "Conception HIMS documentée par l’ONS en 2015, mais aucun résultat d’enquête HIMS algérienne vérifié.",
+      "en": "HIMS design documented by ONS in 2015; no Algerian HIMS survey results verified."
+    },
+    "sources": [
+      {
+        "title": "Algérie HIMS — Enquête algérienne sur la migration internationale",
+        "institution": "Office national des statistiques (ONS)",
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/unpd_ws_201509_presentation_algeria.pdf#page=3",
+        "portal": null,
+        "referenceDate": "2015 (présentation du projet)",
+        "publicationDate": "2015-09",
+        "pageTable": "p. 3, 8",
+        "indicator": {
+          "fr": "Projet HIMS, effectifs non disponibles",
+          "en": "HIMS project, counts not available"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Projet d’enquête auprès des ménages, émigrés anciens membres du ménage âgés de 15 ans et plus.",
+          "en": "Household survey design, emigrants aged 15+ previously household members."
+        },
+        "method": {
+          "fr": "Présentation ONS hébergée par ONU, description du projet, non résultats.",
+          "en": "ONS presentation hosted by UN, project design, not results."
+        },
+        "territorialScope": {
+          "fr": "Algérie",
+          "en": "Algeria"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "L’OIT en 2023 confirme participation à la conception sans exécution HIMS algérienne identifiée à cette date (https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40africa/%40ro-abidjan/documents/publication/wcms_888228.pdf#page=33). Ne pas conclure que le projet est une enquête achevée.",
+          "en": "ILO in 2023 confirms design participation without identifying Algerian HIMS fieldwork by that time (same report p.33). Do not infer survey completion."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": {
+      "fr": "Aucun effectif vérifié de registre de séjour/travail ou rapport administratif migratoire national détecté; existence d’une procédure ≠ preuve de publication statistique.",
+      "en": "No verified count in a residence/work register or national administrative migration report located; a procedure does not imply published statistics."
+    },
+    "sources": [
+      {
+        "title": "Guide de procédures — permis de travail des étrangers",
+        "institution": "Ministère du Travail, de l’Emploi et de la Sécurité sociale",
+        "url": "https://www.mtess.gov.dz/fr/guide-de-procedures/",
+        "portal": null,
+        "referenceDate": "Guide en ligne, période non précisée",
+        "publicationDate": null,
+        "pageTable": "Cadre juridique et réglementaire; demande de titre de travail",
+        "indicator": {
+          "fr": "Titres de travail pour travailleurs étrangers",
+          "en": "Work authorisations for foreign workers"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "effectif non publié",
+          "en": "no count published"
+        },
+        "definition": {
+          "fr": "Procédures d’autorisation de travail d’étrangers avec exceptions.",
+          "en": "Foreign-worker authorisation procedures, with exceptions."
+        },
+        "method": {
+          "fr": "Guide administratif, non statistique.",
+          "en": "Administrative guide, not statistics."
+        },
+        "territorialScope": {
+          "fr": "Algérie",
+          "en": "Algeria"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Pas de série chiffrée sur titres délivrés ou valides dans la page consultée.",
+          "en": "No figures on issued or valid permits in the cited page."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

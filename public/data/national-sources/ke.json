@@ -1,0 +1,280 @@
+{
+  "iso2": "ke",
+  "countryFr": "Kenya",
+  "countryEn": "Kenya",
+  "checkedAt": "2026-12-24T03:00:01.797045+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 992536,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Kenya",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Lieu de naissance conceptuellement proche, dates et méthodes et ajustements réfugiés différents.",
+      "en": "Birthplace concept similar; dates, methods and refugee adjustments differ."
+    }
+  },
+  "notes": {
+    "fr": "Recensement de 2019; KMDHS 2025/26 champ femmes 15–49 ans; registre DRS.",
+    "en": "2019 census, 2025/26 KMDHS women aged 15–49; DRS registry."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport thématique KNBS, volume VIII.",
+      "en": "KNBS analytical report volume VIII."
+    },
+    "sources": [
+      {
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 (PDF p.51)",
+        "indicator": {
+          "fr": "Immigrants nés à l’étranger",
+          "en": "Foreign-born immigrants"
+        },
+        "value": 419135,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "0,88 % de la population recensée.",
+          "en": "0.88% of enumerated population."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Différence de date et couverture avec UN DESA 2024.",
+          "en": "Date and coverage differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 (PDF p.51)",
+        "indicator": {
+          "fr": "Migrants récents internationaux",
+          "en": "Recent international migrants"
+        },
+        "value": 100976,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidaient à l’étranger août 2018, recensés au Kenya août 2019.",
+          "en": "Resided abroad Aug 2018, enumerated in Kenya Aug 2019."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "2019 KPHC Analytical Report on Migration, Vol VIII",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Analytical-Report-on-Migration.pdf#page=51",
+        "portal": null,
+        "referenceDate": "2019-08-24/25",
+        "publicationDate": "2022-04",
+        "pageTable": "p.35 (PDF p.51)",
+        "indicator": {
+          "fr": "Émigrants signalés sur quinze ans",
+          "en": "Reported emigrants over fifteen years"
+        },
+        "value": 143664,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Départs rapportés rétrospectivement, non diaspora totale.",
+          "en": "Retrospective reported departures, not total diaspora."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "KMDHS 2025/26 : population ciblée.",
+      "en": "KMDHS 2025/26: target population."
+    },
+    "sources": [
+      {
+        "title": "Kenya KMDHS 2025/26",
+        "institution": "KNBS / Ministry of Health",
+        "url": "https://kdhsportal.knbs.or.ke/",
+        "portal": null,
+        "referenceDate": "2025/26",
+        "publicationDate": "2026",
+        "pageTable": "Chapitre 3 tables 3.6/3.6C",
+        "indicator": {
+          "fr": "Femmes 15–49 ans nées à l’étranger",
+          "en": "Foreign-born women ages 15–49"
+        },
+        "value": 3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "% ",
+          "en": "% "
+        },
+        "definition": {
+          "fr": "Femmes âgées de 15–49 ans, pas tous résidents.",
+          "en": "Women aged 15–49, not all residents."
+        },
+        "method": {
+          "fr": "Enquête nationale.",
+          "en": "National survey."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Registre administratif DRS et séries KNBS.",
+      "en": "DRS administrative registry and KNBS series."
+    },
+    "sources": [
+      {
+        "title": "Kenya Statistics Package",
+        "institution": "Department of Refugee Services",
+        "url": "https://refugee.go.ke/sites/default/files/2026-09/Kenya%20Statistics%20Package%20-%2031%20August%202026.pdf#page=1",
+        "portal": null,
+        "referenceDate": "2026-08-31",
+        "publicationDate": "2026-09",
+        "pageTable": "p.1",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile enregistrés",
+          "en": "Registered refugees and asylum seekers"
+        },
+        "value": 871568,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population de protection enregistrée.",
+          "en": "Registered protection population."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non comparable au stock ONU.",
+          "en": "Not comparable to UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "2026 Economic Survey",
+        "institution": "KNBS",
+        "url": "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf#page=494",
+        "portal": null,
+        "referenceDate": "2025",
+        "publicationDate": "2026-04",
+        "pageTable": "table 17.29",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile, provisoire",
+          "en": "Refugees and asylum seekers, provisional"
+        },
+        "value": 835793,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée dans registres, provisoire; 823 932 en 2024.",
+          "en": "Registered population, provisional; 823,932 in 2024."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Kenya",
+          "en": "Kenya"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Variations aussi liées à reprise des enregistrements et nettoyage données.",
+          "en": "Changes also reflect resumed registration and data cleaning."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

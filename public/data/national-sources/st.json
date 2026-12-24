@@ -1,0 +1,242 @@
+{
+  "iso2": "st",
+  "countryFr": "Sao Tomé-et-Principe",
+  "countryEn": "Sao Tome and Principe",
+  "checkedAt": "2026-12-24T05:00:41.143358+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 1955,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C",
+    "destinationName": "Sao Tome and Principe",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Nationalité d’origine dans le RGPH 2024 et estimation harmonisée UN DESA à mi-2024 ont des définitions et périmètres différents; écart non interprétable comme sous-dénombrement.",
+      "en": "Nationality of origin in 2024 census and harmonised mid-2024 UN DESA estimate have different definitions and scopes; no inference of undercount."
+    }
+  },
+  "notes": {
+    "fr": "RGPH 2024, INE et BCSTP officiels; complément Banque mondiale clairement signalé.",
+    "en": "2024 census, official INE and BCSTP; World Bank supplement explicitly labelled."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Tableau de nationalité d’origine dans ménages ordinaires; PDF ancien indexé, version catalogue récente non accessible.",
+      "en": "Nationality-of-origin table for ordinary households; earlier PDF indexed, latest catalogue version inaccessible."
+    },
+    "sources": [
+      {
+        "title": "Resultado V RGPH 2024",
+        "institution": "Instituto Nacional de Estatística (INE)",
+        "url": "https://ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024_antigo.pdf#page=15",
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "referenceDate": "2024-11-14 (date de référence émigration; recensement nov.-déc.)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "§1.1.6, tableaux 1.6–1.7 pp.13–16",
+        "indicator": {
+          "fr": "Résidents des ménages ordinaires de nationalité d’origine étrangère",
+          "en": "Ordinary-household residents of foreign nationality of origin"
+        },
+        "value": 7865,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Calcul 209 161 résidents en ménages ordinaires moins 201 296 de nationalité santoméenne; 6 401 nationalité portugaise, 495 angolaise, 269 gabonaise, 174 capverdienne; non déclaré nul dans tableau.",
+          "en": "Computed 209,161 ordinary-household residents minus 201,296 São Toméan nationals; 6,401 Portuguese, 495 Angolan, 269 Gabonese, 174 Cape Verdean; no unstated in table."
+        },
+        "method": {
+          "fr": "Recensement 2024, tableau de nationalité d’origine; soustraction des effectifs publiés.",
+          "en": "2024 census, nationality-of-origin table; subtraction from published counts."
+        },
+        "territorialScope": {
+          "fr": "Ménages ordinaires sur les deux îles",
+          "en": "Ordinary households on both islands"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "La nationalité d’origine n’établit pas le lieu de naissance ou le statut administratif; exclut 426 résidents collectifs et 20 sans abri. PDF antérieur indexé, version catalogue distincte non accessible.",
+          "en": "Nationality of origin does not establish birthplace or administrative status; excludes 426 collective-household residents and 20 homeless people. Earlier indexed PDF; separate catalogue version not accessible."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Emigration issue du même RGPH, complément IOF 2017 analysé par Banque mondiale; pas enquête indépendante récente exclusivement migratoire.",
+      "en": "Emigration from the same census, plus 2017 IOF analysed by World Bank; no recent standalone migration survey."
+    },
+    "sources": [
+      {
+        "title": "Resultado V RGPH 2024 — chapitre IV, Emigração",
+        "institution": "INE",
+        "url": "https://www.ine.st/phocadownload/userupload/Documentos/Recenseamentos/2024/Resultado_VRGPH%202024_antigo.pdf#page=56",
+        "portal": "https://mail.ine.st/index.php/publicacao/documentos/file/999-resultado-v-rgph-2024",
+        "referenceDate": "2019–2024 (collecte principale 2024-11/12; complément 2025-03)",
+        "publicationDate": "2025-06-26 (catalogue INE)",
+        "pageTable": "§4.1 tableau 3.7, p.56",
+        "indicator": {
+          "fr": "Émigrants déclarés lors des passages du RGPH",
+          "en": "Emigrants reported during census rounds"
+        },
+        "value": 12239,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "9 498 enregistrés au passage principal et 2 741 lors du recensement supplémentaire des logements vides; 3 505 départs datés 2024; 2 705 sans année de départ.",
+          "en": "9,498 recorded in main census and 2,741 during supplementary enumeration of vacant dwellings; 3,505 departures dated 2024; 2,705 with departure year unstated."
+        },
+        "method": {
+          "fr": "Même RGPH et passage complémentaire; déclarations des ménages/informateurs.",
+          "en": "Same census and supplementary round; household/informant reporting."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Les 12 239 incluent années non déclarées; pas diaspora totale, pas un flux annuel. Version indexée antérieure.",
+          "en": "The 12,239 include unstated years; not total diaspora or annual flow. Earlier indexed version."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Migration and Remittances in São Tomé and Príncipe (analyse Banque mondiale des données IOF et CSU nationales)",
+        "institution": "Banque mondiale — données INE, DPSSF et autres services nationaux",
+        "url": "https://documents1.worldbank.org/curated/en/099011525173038960/pdf/P5007721ea99500841bb0713daa1980e758.pdf",
+        "portal": "https://ine.st/",
+        "referenceDate": "2017",
+        "publicationDate": "2025-01",
+        "pageTable": "§35 p.16–17, figure 9",
+        "indicator": {
+          "fr": "Ménages déclarant recevoir des transferts de familles à l’étranger",
+          "en": "Households reporting remittances from family abroad"
+        },
+        "value": 15,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "% des ménages",
+          "en": "% of households"
+        },
+        "definition": {
+          "fr": "Part des ménages IOF 2017 recevant des remises de membres de la famille à l’étranger.",
+          "en": "Share of IOF 2017 households receiving remittances from family abroad."
+        },
+        "method": {
+          "fr": "Analyse Banque mondiale d’une enquête nationale INE par échantillonnage; non enquête indépendante de migration.",
+          "en": "World Bank analysis of national INE sample household survey; not an independent migration survey."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Donnée nationale publiée via une analyse internationale; ancien millésime, ne compte pas les personnes migrantes.",
+          "en": "National data published via international analysis; old reference year, does not count migrants."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Balance des paiements BCSTP et donnée SMF reproduite par Banque mondiale; titres valides non localisés.",
+      "en": "BCSTP balance of payments and SMF data reproduced by World Bank; valid permit series not located."
+    },
+    "sources": [
+      {
+        "title": "Relatório de Estabilidade Financeira 2025",
+        "institution": "Banco Central de São Tomé e Príncipe (BCSTP)",
+        "url": "https://bcstp.st/Upload/New_DOC/EE/Relat%C3%B3rio%20de%20Estabilidade%20Financeira%202025.pdf#page=112",
+        "portal": "https://www.bcstp.st/",
+        "referenceDate": "2025",
+        "publicationDate": "2026",
+        "pageTable": "Anexo XI Balança de Pagamentos, p.123",
+        "indicator": {
+          "fr": "Remises reçues des émigrants, données provisoires",
+          "en": "Emigrant remittances received, provisional data"
+        },
+        "value": 3.97,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "millions USD",
+          "en": "million USD"
+        },
+        "definition": {
+          "fr": "Ligne crédit remessas de emigrantes du revenu secondaire; 3,97 millions également en 2024.",
+          "en": "Secondary income credit line for emigrant remittances; also 3.97 million in 2024."
+        },
+        "method": {
+          "fr": "Balance des paiements, Direction des statistiques économiques BCSTP.",
+          "en": "Balance of payments, BCSTP Economic Statistics Directorate."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Flux monétaire, pas nombre de personnes; données provisoires.",
+          "en": "Monetary flow, not a count of people; provisional data."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Migration and Remittances in São Tomé and Príncipe — Figure 6",
+        "institution": "Service for Immigration and Customs (SMF), données reprises par Banque mondiale",
+        "url": "https://documents1.worldbank.org/curated/en/099011525173038960/pdf/P5007721ea99500841bb0713daa1980e758.pdf",
+        "portal": "https://www.smf.st/",
+        "referenceDate": "2023",
+        "publicationDate": "2025-01",
+        "pageTable": "Figure 6, p.12",
+        "indicator": {
+          "fr": "Départs par avion de ressortissants santoméens",
+          "en": "Air departures of São Toméan nationals"
+        },
+        "value": 24156,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "départs",
+          "en": "departures"
+        },
+        "definition": {
+          "fr": "Tous les départs aériens enregistrés de Santoméens, incluant voyages hors migration.",
+          "en": "All recorded air departures of São Toméans, including non-migration travel."
+        },
+        "method": {
+          "fr": "Données administratives SMF analysées par Banque mondiale; fichier national original non localisé.",
+          "en": "SMF administrative data analysed by World Bank; original national file not located."
+        },
+        "territorialScope": {
+          "fr": "São Tomé-et-Príncipe, périmètre national",
+          "en": "São Tomé and Príncipe, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Peut inclure répétitions et autres motifs de voyage; ne pas assimiler aux émigrants.",
+          "en": "May include repeat travel and other trips; not comparable to emigrant count."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

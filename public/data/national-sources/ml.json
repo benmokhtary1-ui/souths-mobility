@@ -1,0 +1,204 @@
+{
+  "iso2": "ml",
+  "countryFr": "Mali",
+  "countryEn": "Mali",
+  "checkedAt": "2026-12-24T03:59:19.359568+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 545323,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Mali",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Nationalité des ménages ordinaires en 2022, date et définition distinctes de UN DESA 2024; aucun écart contemporain interprétable.",
+      "en": "Ordinary-household nationality in 2022, distinct reference date and definition from UN DESA 2024; no interpretable contemporaneous gap."
+    }
+  },
+  "notes": {
+    "fr": "Sources nationales INSTAT et DNDS (DTM gérée par le gouvernement); pas de substitution des chiffres.",
+    "en": "National INSTAT and DNDS sources (government-managed DTM); no replacement of estimates."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "RGPH5 nationalité des ménages ordinaires, 2022.",
+      "en": "RGPH5 nationality of ordinary-household residents, 2022."
+    },
+    "sources": [
+      {
+        "title": "RGPH5 2022 — Rapport d’analyse des données : état et structure de la population",
+        "institution": "INSTAT/BCR",
+        "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf#page=136",
+        "portal": "https://www.instat-mali.org/fr/publications/recensement-general-de-la-population-et-de-lhabitat-rgph",
+        "referenceDate": "2022-06-15 à 2022-12-31",
+        "publicationDate": "2024-12",
+        "pageTable": "§6.6.1.1 tableau 6.17, PDF p.136",
+        "indicator": {
+          "fr": "Résidents de nationalités étrangères des ménages ordinaires",
+          "en": "Foreign nationals resident in ordinary households"
+        },
+        "value": 94919,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationalités étrangères, 0,4% des ménages ordinaires; Bamako 42 312; 613 apatrides comptés séparément.",
+          "en": "Foreign nationals, 0.4% of ordinary-household population; Bamako 42,312; 613 stateless persons counted separately."
+        },
+        "method": {
+          "fr": "RGPH 2022, résidence et nationalité juridique; estimation de zones non couvertes détaillée au §1.2.3.",
+          "en": "2022 census, residence and legal nationality; estimation for uncovered areas discussed in §1.2.3."
+        },
+        "territorialScope": {
+          "fr": "Mali, périmètre national; ménages ordinaires",
+          "en": "Mali, national coverage; ordinary households"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne couvre pas nécessairement ménages collectifs; nationalité différente de naissance; autre millésime.",
+          "en": "Does not necessarily cover collective households; nationality differs from birthplace; different reference year."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête INSTAT/OIM de 2023, périmètre ciblé.",
+      "en": "2023 INSTAT/IOM survey, targeted scope."
+    },
+    "sources": [
+      {
+        "title": "Enquête sur la présence de migrants dans les régions de Kayes, Koulikoro et Sikasso, juillet–août 2023",
+        "institution": "INSTAT et OIM",
+        "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/eq/rap-migrant-0823_eq.pdf#page=10",
+        "portal": "https://www.instat-mali.org/fr/publications/migration-au-mali",
+        "referenceDate": "2023-07 à 2023-08",
+        "publicationDate": "2024-03-05 (page INSTAT)",
+        "pageTable": "p.6 tableau 1",
+        "indicator": {
+          "fr": "Migrants nés à l’étranger dénombrés dans les localités ciblées",
+          "en": "Foreign-born migrants enumerated in selected localities"
+        },
+        "value": 2798,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "2 218 femmes adultes et 580 jeunes de 14–17 ans, vivant/exerçant une activité économique dans les localités choisies; 897 Kayes, 1 088 Koulikoro, 813 Sikasso.",
+          "en": "2,218 adult women and 580 youths aged 14–17, living or economically active in selected localities; 897 Kayes, 1,088 Koulikoro, 813 Sikasso."
+        },
+        "method": {
+          "fr": "Choix des localités à forte présence migratoire à partir EMOP et informateurs clés; dénombrement local, échantillon de 1 220 migrants, méthodes mixtes.",
+          "en": "Targeted localities with high migration presence chosen using EMOP and key informants; local enumeration, sample of 1,220 migrants, mixed methods."
+        },
+        "territorialScope": {
+          "fr": "Localités choisies dans Kayes, Koulikoro et Sikasso",
+          "en": "Selected localities in Kayes, Koulikoro and Sikasso"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ciblage femmes et jeunes, non représentatif de tous les migrants au Mali; dénombrement local, non stock national.",
+          "en": "Targets women and youth, not representative of all migrants in Mali; local enumeration, not national stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "DNDS: suivi national des déplacements et des retours, non registre complet de titres.",
+      "en": "DNDS: national displacement and return tracking, not comprehensive permit register."
+    },
+    "sources": [
+      {
+        "title": "Rapport sur les mouvements de populations, septembre 2025",
+        "institution": "Direction Nationale du Développement Social (DNDS), Ministère de la Santé et du Développement Social, OIM/HCR",
+        "url": "https://db.dnds.ml/media/reports/DTM_SEPTEMBRE_2025.pdf#page=15",
+        "portal": "https://db.dnds.ml/",
+        "referenceDate": "2025-09-30",
+        "publicationDate": "2025-12-30 (portail DNDS)",
+        "pageTable": "p.15 tableau 1, synthèse p.7",
+        "indicator": {
+          "fr": "Personnes déplacées internes identifiées",
+          "en": "Internally displaced persons identified"
+        },
+        "value": 414524,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes déplacées internes identifiées; 116 563 ménages, 58% enfants.",
+          "en": "Identified IDPs; 116,563 households, 58% children."
+        },
+        "method": {
+          "fr": "Matrice de suivi des déplacements administrée par la DNDS depuis transfert OIM 2014; identification et enregistrement.",
+          "en": "Displacement tracking matrix administered by DNDS since IOM transfer in 2014; identification and registration."
+        },
+        "territorialScope": {
+          "fr": "Mali, ensemble des régions couvertes",
+          "en": "Mali, all covered regions"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déplacement interne; non population immigrée internationale. L’accès humanitaire peut limiter couverture.",
+          "en": "Internal displacement; not international migrant stock. Humanitarian access may constrain coverage."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Rapport sur les mouvements de populations, septembre 2025",
+        "institution": "DNDS et partenaires OIM/HCR",
+        "url": "https://db.dnds.ml/media/reports/DTM_SEPTEMBRE_2025.pdf#page=7",
+        "portal": "https://db.dnds.ml/",
+        "referenceDate": "2012-09 à 2025-09",
+        "publicationDate": "2025-12-30 (portail DNDS)",
+        "pageTable": "Synthèse p.7",
+        "indicator": {
+          "fr": "PDI retournées identifiées depuis septembre 2012",
+          "en": "Returned IDPs identified since September 2012"
+        },
+        "value": 875681,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Retournés internes identifiés sur la période; distincts des PDI actuellement déplacées.",
+          "en": "Internal returnees identified over the period; distinct from currently displaced IDPs."
+        },
+        "method": {
+          "fr": "DTM nationale, identification et suivi.",
+          "en": "National DTM identification and tracking."
+        },
+        "territorialScope": {
+          "fr": "Mali, ensemble des régions couvertes",
+          "en": "Mali, all covered regions"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Cumul historique de retours; pas stock actuel, ni migration internationale.",
+          "en": "Historical return count, not current stock or international migration."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

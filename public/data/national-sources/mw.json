@@ -1,0 +1,318 @@
+{
+  "iso2": "mw",
+  "countryFr": "Malawi",
+  "countryEn": "Malawi",
+  "checkedAt": "2026-12-24T03:59:19.359554+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 186719,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Malawi",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Naissance en 2018, nationalité 2018 et enquête 2024 âge actif ne correspondent pas au stock harmonisé global 2024; aucun écart interprétable de même millésime.",
+      "en": "Birth-based 2018 census, nationality 2018 and working-age 2024 survey differ from harmonised all-age stock in 2024; no same-date interpretable gap."
+    }
+  },
+  "notes": {
+    "fr": "NSO sources officielles et rapport gouvernemental EPU; chiffres HCR complémentaires.",
+    "en": "Official NSO and government UPR report; complementary UNHCR figures."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Deux mesures du même RGPH, naissance et nationalité.",
+      "en": "Two measures from same census, birth and citizenship."
+    },
+    "sources": [
+      {
+        "title": "2018 Malawi Population and Housing Census — Migration Report",
+        "institution": "National Statistical Office (NSO)",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/03/Migration-Thematic-Report.pdf#page=24",
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "referenceDate": "2018-09-03 à 2018-09-23",
+        "publicationDate": "2020-07",
+        "pageTable": "§4.1.2 pp.14–15, tableau 4.2",
+        "indicator": {
+          "fr": "Immigrants durée de vie nés à l’étranger",
+          "en": "Lifetime foreign-born immigrants"
+        },
+        "value": 143996,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes nées dans un autre pays et dénombrées au Malawi; 0,8% de la population; 34 535 nées au Mozambique.",
+          "en": "People born in another country and enumerated in Malawi; 0.8% of population; 34,535 born in Mozambique."
+        },
+        "method": {
+          "fr": "RGPH 2018, rapport thématique; collecte CAPI, méthode de jure/de facto.",
+          "en": "2018 census thematic report, CAPI, de jure/de facto approach."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Année 2018 et mesure nationale de naissance, différentes de la série harmonisée 2024; ne pas calculer un écart contemporain.",
+          "en": "2018 reference year and national birthplace count differ from 2024 harmonised series; no same-date gap."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "2018 Malawi Population and Housing Census Main Report",
+        "institution": "NSO",
+        "url": "https://cms.nsomalawi.mw/api/download/270/2018-Malawi-Population-and-Housing-Census-Main-Report.pdf#page=28",
+        "portal": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+        "referenceDate": "2018-09",
+        "publicationDate": "2019-05",
+        "pageTable": "p.17 tableau 3.1",
+        "indicator": {
+          "fr": "Population de nationalité non malawienne",
+          "en": "Non-Malawian nationals"
+        },
+        "value": 57211,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population de nationalité non malawienne dénombrée, 0,33% du total; 12 127 Zambiens.",
+          "en": "Enumerated non-Malawian nationals, 0.33% of total; 12,127 Zambians."
+        },
+        "method": {
+          "fr": "Même recensement, mesure de nationalité, non source indépendante.",
+          "en": "Same census, nationality measurement, not independent evidence."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationalité != lieu de naissance; année différente de 2024.",
+          "en": "Citizenship differs from place of birth; different reference year."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête emploi 2024 distincte; âge actif seulement.",
+      "en": "Separate 2024 labour survey; working-age only."
+    },
+    "sources": [
+      {
+        "title": "Malawi Labour Force Survey Report 2024",
+        "institution": "NSO",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/06/Malawi-Labor-Force-Survey-Report-2024.pdf#page=42",
+        "portal": "https://nsomalawi.mw/statistical-report/malawi-labour-force-survey-2024/",
+        "referenceDate": "2024-05 à 2024-07",
+        "publicationDate": "2026 (mise en ligne NSO; date éditoriale non précisée)",
+        "pageTable": "p.34 tableau 11.1 et tableau 5.1",
+        "indicator": {
+          "fr": "Part des personnes nées à l’étranger âgées de 15–64 ans en emploi",
+          "en": "Employment-to-population ratio, foreign-born ages 15–64"
+        },
+        "value": 47.1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part de la population étrangère de naissance en âge de travailler occupée (contre 38,8% natifs).",
+          "en": "Employed share of working-age foreign-born population (versus 38.8% native-born)."
+        },
+        "method": {
+          "fr": "Enquête nationale auprès de 20 310 ménages dans 28 districts, estimation pondérée.",
+          "en": "National 20,310-household survey across 28 districts, weighted estimate."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure pas la totalité des migrants et pas un taux de chômage; population 15–64 ans.",
+          "en": "Not total migrant stock or unemployment rate; ages 15–64 only."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Malawi Labour Force Survey Report 2024",
+        "institution": "NSO",
+        "url": "https://nsomalawi.mw/wp-content/uploads/2026/06/Malawi-Labor-Force-Survey-Report-2024.pdf",
+        "portal": "https://nsomalawi.mw/statistical-report/malawi-labour-force-survey-2024/",
+        "referenceDate": "2024-05 à 2024-07",
+        "publicationDate": "2026 (mise en ligne NSO; date éditoriale non précisée)",
+        "pageTable": "Tableau 5.1 p.12",
+        "indicator": {
+          "fr": "Population d’âge actif née à l’étranger, 15–64 ans",
+          "en": "Working-age foreign-born population, ages 15–64"
+        },
+        "value": 55425,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Effectif pondéré des 15–64 ans nés à l’étranger, dénominateur du taux d’emploi 47,1%.",
+          "en": "Weighted age 15–64 foreign-born count, denominator of 47.1% employment ratio."
+        },
+        "method": {
+          "fr": "Enquête nationale auprès de ménages.",
+          "en": "National sample household survey."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne couvre ni enfants ni personnes âgées; non recensement.",
+          "en": "Excludes children and older people; not a census."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": {
+      "fr": "Rapport national EPU et registre protection HCR/autorités; aucun chiffre permis récent localisé.",
+      "en": "National UPR report and protection register UNHCR/authorities; no recent permit count located."
+    },
+    "sources": [
+      {
+        "title": "National report submitted pursuant to Human Rights Council resolutions — A/HRC/WG.6/50/MWI/1",
+        "institution": "Gouvernement du Malawi (rapport national EPU)",
+        "url": "https://digitallibrary.un.org/record/4088344/files/A_HRC_WG.6_50_MWI_1-EN.pdf#page=22",
+        "portal": "https://digitallibrary.un.org/",
+        "referenceDate": "2023",
+        "publicationDate": "2025",
+        "pageTable": "§153 p.22",
+        "indicator": {
+          "fr": "Personnes déplacées par le cyclone Freddy (plus de)",
+          "en": "People displaced by Cyclone Freddy (more than)"
+        },
+        "value": 1200000,
+        "valueRelation": "gt",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nombre supérieur à 1,2 million de personnes déplacées suite à Freddy en 2023; 776 camps créés, essentiellement au Sud.",
+          "en": "More than 1.2 million people displaced following Cyclone Freddy in 2023; 776 camps established, primarily in the south."
+        },
+        "method": {
+          "fr": "Rapport national gouvernemental présenté au Conseil des droits de l’homme; méthode détaillée du décompte non fournie.",
+          "en": "Government national report to Human Rights Council; counting methodology not stated."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Seuil inférieur déclaré; déplacement interne lié à un événement, pas stock présent en 2024 et pas migrants internationaux.",
+          "en": "Reported lower bound; event-related internal displacement, not a 2024 resident stock or international migrants."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Annual Results Report 2024 | Malawi",
+        "institution": "HCR, coopération autorités malawiennes",
+        "url": "https://www.unhcr.org/sites/default/files/2025-06/Malawi%20ARR%202024.pdf#page=4",
+        "portal": "https://www.unhcr.org/malawi.html",
+        "referenceDate": "2024-12-31",
+        "publicationDate": "2025-05-28",
+        "pageTable": "p.4 §1.1",
+        "indicator": {
+          "fr": "Réfugiés enregistrés",
+          "en": "Registered refugees"
+        },
+        "value": 35518,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés, distincts de 21 159 demandeurs d’asile et quatre autres personnes concernées dans le total de 56 681.",
+          "en": "Refugees, distinct from 21,159 asylum seekers and four other persons of concern within the total 56,681."
+        },
+        "method": {
+          "fr": "Enregistrement et suivi HCR avec autorités malawiennes.",
+          "en": "UNHCR registration and tracking with Malawi authorities."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Complément international de protection, sous-population; date fin décembre et non mi-année.",
+          "en": "International protection supplement, a subgroup; end-December, not mid-year."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Temporary Employee Permit",
+        "institution": "Department of Immigration and Citizenship Services",
+        "url": "https://www.immigration.gov.mw/permits/temporary-employee-permit/",
+        "portal": "https://www.immigration.gov.mw/annual-reports/",
+        "referenceDate": "consultation 2026-12-24",
+        "publicationDate": "date non indiquée",
+        "pageTable": "Page de procédure",
+        "indicator": {
+          "fr": "Permis de travail temporaires, nombre délivré",
+          "en": "Temporary employment permits, number issued"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "titres",
+          "en": "permits"
+        },
+        "definition": {
+          "fr": "Permis pour étrangers ayant reçu une offre d’emploi.",
+          "en": "Permits for foreign nationals with employment offer."
+        },
+        "method": {
+          "fr": "Procédure administrative nationale.",
+          "en": "National administrative procedure."
+        },
+        "territorialScope": {
+          "fr": "Malawi, périmètre national",
+          "en": "Malawi, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Aucun effectif ni série récente trouvée dans la page rapports annuels.",
+          "en": "No count or recent series located in annual reports page."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

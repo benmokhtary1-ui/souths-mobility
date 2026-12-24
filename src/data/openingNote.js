@@ -15,6 +15,9 @@ const references = {
   stockMethod: ['UN DESA · International Migrant Stock 2024 · methodology','https://www.un.org/development/desa/pd/content/international-migrant-stock'],
   stockDestination:[estimateReferences[1].label,estimateReferences[1].url],
   hcpForeign:[estimateReferences[2].label,estimateReferences[2].url],
+  stockFacts:[estimateReferences[3].label,estimateReferences[3].url],
+  nationalRegister:[['AMH · Registre des sources nationales','AMH · National sources register'],'https://souths-mobility.vercel.app/en/data/sources#national-sources','https://souths-mobility.vercel.app/fr/donnees/sources#national-sources'],
+  togoObservatory:[['Ministère togolais des Affaires étrangères · Atelier OAM, décembre 2026','Togo Ministry of Foreign Affairs · AMO workshop, December 2026'],'https://diplomatie.gouv.tg/actualites/atelier-national-sur-la-mise-en-place-et-loperationnalisation-de-lobservatoire-national-des-migrations-du-togo'],
   hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
   ghana: ['Ghana Statistical Service · 2021 census · thematic report on migration','https://census2021.statsghana.gov.gh/newspage.php?2021-PHC-Thematic-Report-on-Migration-Released=&readmorenews=MjQ1NDQwMjA5NS4wMTQ1'],
   mpfa: [['UA · Cadre de politique migratoire pour l’Afrique 2018–2030','AU · Migration Policy Framework for Africa 2018–2030'],'https://au.int/sites/default/files/documents/35956-doc-2018_mpfa_english_version.pdf'],
@@ -112,7 +115,7 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'La production des savoirs',
           paragraphs:[
-            'La production de données par les institutions africaines est centrale dans cette démarche. Les instituts africains de statistique produisent déjà recensements, enquêtes et analyses : le Maroc documente les mobilités internes au moyen du RGPH 2024 ; le Ghana a consacré un rapport thématique aux migrations à partir du recensement 2021. Les contraintes de financement, de couverture et de comparabilité sont réelles.',
+            'Les instituts africains de statistique produisent des recensements, enquêtes et analyses. Le registre du Hub recense ces travaux dans les 54 pays étudiés, avec leurs dates, couverture et limites. Les 7 et 8 décembre 2026, au Togo, un atelier avec l’Observatoire africain des migrations a porté sur la mise en place d’un observatoire national, alors en préparation.',
             `L’Observatoire africain des migrations, les instituts nationaux et les communautés régionales participent à la consolidation de cette connaissance. Le programme conjoint sur la migration de travail estime ainsi que la population active migrante en Afrique est passée de ${labour(2010)} millions en 2010 à ${labour(2022)} millions en 2022. Cette mesure, qui réunit personnes en emploi et au chômage, ne suffit pas à renseigner les conditions de travail ni la portabilité des droits sociaux. Les questions auxquelles les données ne répondent pas importent autant pour orienter la prochaine collecte.`,
             'Pour un ministère du travail, le nombre de travailleurs migrants doit pouvoir être rapproché des conditions de séjour et des droits sociaux ; pour une collectivité, le nombre de déplacés doit éclairer les besoins en services et en protection. Face aux changements environnementaux, il importe également de distinguer les départs contraints, les circulations d’adaptation et les situations d’immobilité. African Mobility Hub entend réunir et rendre discutables les connaissances nécessaires à ces choix, tout en prenant au sérieux la capacité d’action africaine, les asymétries internationales, les fragilités administratives et les atteintes aux droits.'
           ]
@@ -136,7 +139,7 @@ export function openingNote(language='fr') {
         {
           id:'geography',title:'Recovering the geography of mobility',
           paragraphs:[
-            `Geography offers a first point of reference. In ${year}, ${within} million of the ${total} million international migrants from the 54 countries studied lived in another of those countries: ${pct}%. In 2015, the figures were ${before} million (${priorPct}%). These resident stocks, drawn from the UN origin–destination matrix, do not measure movement within countries or repeated border crossings. A significant part of cross-border life lies outside this count.`,
+            `Geography offers a first point of reference. In ${year}, ${within} million of the ${total} million international migrants from the 54 countries studied lived in another of those countries: ${pct}%. In 2015, the figures were ${before} million (${priorPct}%). These resident stocks, drawn from the UN origin–destination matrix (birthplace or citizenship, depending on the series), do not measure movement within countries or repeated border crossings. A significant part of cross-border life lies outside this count.`,
             'The place of migration between African countries makes it important to distinguish circulation, settlement and protection. In public debates the term “invasion” conflates situations with different units of measure, timeframes and political implications. Risks along a journey, established residents and protection needs call for distinct public responses.'
           ]
         },
@@ -158,7 +161,7 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'The production of knowledge',
           paragraphs:[
-            'Data production by African institutions is central to this approach. African statistical offices already produce censuses, surveys and analysis: Morocco’s 2024 census documents internal mobility; Ghana published a migration report based on its 2021 census. Funding, coverage and comparability constraints are real.',
+            'African statistical offices produce censuses, surveys and analysis. The Hub’s register documents these publications across the 54 countries studied, recording their dates, coverage and limitations. On 7 and 8 December 2026, a workshop in Togo with the African Migration Observatory addressed the establishment of a national observatory, then still in preparation.',
             `The African Migration Observatory, national statistical offices and regional communities help consolidate this knowledge. The Joint Labour Migration Programme estimates that Africa’s international migrant labour force grew from ${labour(2010)} million in 2010 to ${labour(2022)} million in 2022. That measure includes employed and unemployed people; it does not establish working conditions or portability of social rights. The questions that data cannot answer matter just as much in guiding the next round of collection.`,
             'For a labour ministry, the number of migrant workers must be related to residence conditions and social rights; for a local authority, displacement figures should inform service and protection needs. In the context of environmental change, it also matters to distinguish forced departures, mobility as adaptation and situations of immobility. African Mobility Hub seeks to assemble knowledge relevant to these decisions and open it to scrutiny, taking seriously African agency as well as international asymmetries, administrative fragilities and rights violations.'
           ]
@@ -168,7 +171,7 @@ export function openingNote(language='fr') {
   };
   const sources={
     geography:refs('stock','cashShare','cashAmount'),rights:refs('refugees','kampala','status'),
-    integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census')
+    integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census','nationalRegister','togoObservatory')
   };
   const note=texts[lang];
   const economy=remittanceContext(lang);
@@ -182,9 +185,9 @@ export function openingNote(language='fr') {
     geography:[['stock'],[],['cashShare','cashAmount']],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
-    knowledge:[['hcp','ghana'],['stockMethod','stockDestination','hcpForeign'],['observatory','jlmp'],['coverage'],[]]
+    knowledge:[['nationalRegister','togoObservatory'],['stockMethod','stockDestination','hcpForeign','stockFacts'],['observatory','jlmp'],['coverage'],[]]
   };
   const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
   const referenceList=refs(...new Set([...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));
-  return {...note,orientationRefs:refs('stockMethod','hcp','ghana','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]})),paragraphRefs,figureRefs,referenceList};
+  return {...note,orientationRefs:refs('stockMethod','nationalRegister','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]})),paragraphRefs,figureRefs,referenceList};
 }

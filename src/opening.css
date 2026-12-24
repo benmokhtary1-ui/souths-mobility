@@ -596,3 +596,7 @@
 #contenu .method-vintage-table th,#contenu .method-vintage-table td{padding:.3rem .45rem;border-bottom:1px solid var(--rule);text-align:end;font-variant-numeric:tabular-nums}
 #contenu .method-vintage-table :is(th,td):first-child{text-align:start;width:42%}
 #contenu .method-vintage-table tfoot{font-weight:700;color:var(--accent-deep)}
+
+@media screen {
+  #contenu .framing-copy .framing-passage-title {font-size:1.2rem;line-height:1.35;font-weight:650;color:var(--accent-deep);margin:1rem 0 .35rem;padding:0}
+}

@@ -1,0 +1,280 @@
+{
+  "iso2": "km",
+  "countryFr": "Comores",
+  "countryEn": "Comoros",
+  "checkedAt": "2026-12-24T01:55:56.245877+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 12449,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B",
+    "destinationName": "Comoros",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Le stock de naissance du RGPH est 2017; Maore est exclue et traitée séparément. L’estimation UN DESA est de 2024; aucun écart de même millésime calculé.",
+      "en": "Birth-based census stock is from 2017; Maore excluded and handled separately. UN DESA estimate is for 2024; no same-date gap computed."
+    }
+  },
+  "notes": {
+    "fr": "Sources nationales INSEED et BCC; les statistiques de mobilité reliant Maore sont séparées des données internationales. RGPH05: https://www.inseed-comores.org/news/agenda-and-events/population-inseed-officially-launches-rgph05",
+    "en": "National INSEED and BCC sources; Maore mobility statistics separate from international data. RGPH05: https://www.inseed-comores.org/news/agenda-and-events/population-inseed-officially-launches-rgph05"
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Dernier RGPH publié 2017; RGPH05 lancé en 2026 sans résultats localisés.",
+      "en": "Latest published census 2017; RGPH05 launched in 2026 with no results located."
+    },
+    "sources": [
+      {
+        "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
+        "institution": "INSEED",
+        "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
+        "portal": "https://www.nada.inseed-comores.org/index.php/catalog/8",
+        "referenceDate": "2017–2018",
+        "publicationDate": "2020-03",
+        "pageTable": "p. 38, tableau 20",
+        "indicator": {
+          "fr": "Immigrants durée-de-vie, nés à l’étranger",
+          "en": "Lifetime immigrants born abroad"
+        },
+        "value": 10037,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger, Comoriens ou étrangers; 7 737 nés à Madagascar, 1 016 en France.",
+          "en": "Foreign-born residents, Comorian or foreign nationals; 7,737 born in Madagascar and 1,016 in France."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2017, non enquête indépendante.",
+          "en": "Analysis of the 2017 census, not an independent survey."
+        },
+        "territorialScope": {
+          "fr": "Trois îles recensées: Mwali, Ndzuwani et Ngazidja; Maore non dénombrée.",
+          "en": "Three enumerated islands: Mwali, Ndzuwani and Ngazidja; Maore not enumerated."
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Maore traitée séparément; année et périmètre différents de UN DESA 2024.",
+          "en": "Maore handled separately; year and scope differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport thématique INSEED tiré du même RGPH; non indépendant.",
+      "en": "INSEED thematic report based on same census; not independent."
+    },
+    "sources": [
+      {
+        "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
+        "institution": "INSEED",
+        "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
+        "portal": "https://www.nada.inseed-comores.org/index.php/catalog/8",
+        "referenceDate": "2017–2018",
+        "publicationDate": "2020-03",
+        "pageTable": "p. 39, tableau 21 et annexe p. 65",
+        "indicator": {
+          "fr": "Immigrants selon la dernière migration",
+          "en": "Immigrants by previous residence"
+        },
+        "value": 15218,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents dont la résidence précédente était à l’étranger.",
+          "en": "Residents whose previous residence was abroad."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2017, non enquête indépendante.",
+          "en": "Analysis of the 2017 census, not an independent survey."
+        },
+        "territorialScope": {
+          "fr": "Trois îles recensées: Mwali, Ndzuwani et Ngazidja; Maore non dénombrée.",
+          "en": "Three enumerated islands: Mwali, Ndzuwani and Ngazidja; Maore not enumerated."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne correspond pas à une définition par lieu de naissance.",
+          "en": "Not a country-of-birth definition."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
+        "institution": "INSEED",
+        "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
+        "portal": "https://www.nada.inseed-comores.org/index.php/catalog/8",
+        "referenceDate": "2017–2018",
+        "publicationDate": "2020-03",
+        "pageTable": "p. 40, tableau 22",
+        "indicator": {
+          "fr": "Émigrants déclarés par les ménages durant les cinq années précédentes",
+          "en": "Emigrants reported by households in the preceding five years"
+        },
+        "value": 14444,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes anciennement membres des ménages ayant quitté le pays pendant la période; 6 265 France, 1 648 Madagascar.",
+          "en": "Former household members reported to have left the country during the period; 6,265 France, 1,648 Madagascar."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2017, non enquête indépendante.",
+          "en": "Analysis of the 2017 census, not an independent survey."
+        },
+        "territorialScope": {
+          "fr": "Trois îles recensées: Mwali, Ndzuwani et Ngazidja; Maore non dénombrée.",
+          "en": "Three enumerated islands: Mwali, Ndzuwani and Ngazidja; Maore not enumerated."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Biais de mémoire et sous-dénombrement possibles; pas la diaspora totale.",
+          "en": "Possible recall bias and undercount; not total diaspora."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "RGPH 2017 — Thème 8 : Migration et urbanisme",
+        "institution": "INSEED",
+        "url": "https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf",
+        "portal": "https://www.nada.inseed-comores.org/index.php/catalog/8",
+        "referenceDate": "2017–2018",
+        "publicationDate": "2020-03",
+        "pageTable": "p. 22, tableau 4; annexe p. 65",
+        "indicator": {
+          "fr": "Migrants inter-îles durée-de-vie",
+          "en": "Lifetime inter-island migrants"
+        },
+        "value": 31856,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes résidant sur une île différente de leur île de naissance dans les trois îles.",
+          "en": "Residents of an island other than their birth island, within the three islands."
+        },
+        "method": {
+          "fr": "Analyse du RGPH 2017, non enquête indépendante.",
+          "en": "Analysis of the 2017 census, not an independent survey."
+        },
+        "territorialScope": {
+          "fr": "Trois îles recensées: Mwali, Ndzuwani et Ngazidja; Maore non dénombrée.",
+          "en": "Three enumerated islands: Mwali, Ndzuwani and Ngazidja; Maore not enumerated."
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Exclut mobilités intra-île et Maore; pas de flux annuel.",
+          "en": "Excludes within-island mobility and Maore; not an annual flow."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": {
+      "fr": "Registre de personnes non localisé; revue SSN et balance des paiements en complément.",
+      "en": "No person registry located; statistical-system review and balance of payments as supplements."
+    },
+    "sources": [
+      {
+        "title": "Programme d’Evaluation par les Pairs du Programme statistique panafricain aux Iles des Comores",
+        "institution": "Revue SSN par les pairs, Union africaine (hébergée INSEED)",
+        "url": "https://www.inseed-comores.org/backend/uploads/Rapport_revue_SSN_en_Union_des_Comores_par_les_Pairs_Union_Aficaine_26ce81b0d1.pdf#page=19",
+        "portal": "https://www.inseed-comores.org/",
+        "referenceDate": "date de revue non confirmée",
+        "publicationDate": "date non confirmée",
+        "pageTable": "p. 19 § IV.1.3.4",
+        "indicator": {
+          "fr": "Dispositif policier de statistiques migratoires envisagé",
+          "en": "Proposed police migration-statistics system"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Recommandation de collaboration police, centre biométrique et INSEED.",
+          "en": "Recommendation for cooperation among police, biometric centre and INSEED."
+        },
+        "method": {
+          "fr": "Évaluation institutionnelle; pas de données publiées dans la section.",
+          "en": "Institutional review; no data published in the section."
+        },
+        "territorialScope": {
+          "fr": "Union des Comores",
+          "en": "Union of the Comoros"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Absence de chiffres dans ce rapport ne signifie pas absence de registres.",
+          "en": "Lack of figures in this report does not mean absence of registers."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Rapport annuel 2025",
+        "institution": "Banque Centrale des Comores",
+        "url": "https://banque-comores.km/uploads/Rapport_Annuel_BCC_2025%283%29.pdf#page=34",
+        "portal": "https://banque-comores.km/",
+        "referenceDate": "2025",
+        "publicationDate": "2026",
+        "pageTable": "§ 3.1.4 Transferts courants",
+        "indicator": {
+          "fr": "Transferts courants reçus par le secteur privé",
+          "en": "Current transfers received by private sector"
+        },
+        "value": 163.2,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "milliards FC",
+          "en": "billion Comorian francs"
+        },
+        "definition": {
+          "fr": "Transferts courants reçus depuis l’étranger par le secteur privé; 158 milliards FC en 2024.",
+          "en": "Current transfers received from abroad by private sector; 158 billion FC in 2024."
+        },
+        "method": {
+          "fr": "Balance des paiements, données BCC.",
+          "en": "Balance of payments, BCC data."
+        },
+        "territorialScope": {
+          "fr": "Union des Comores",
+          "en": "Union of the Comoros"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Catégorie monétaire plus large que les seules remises migratoires; ne mesure pas des personnes.",
+          "en": "Monetary category broader than migrant remittances alone; does not count people."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

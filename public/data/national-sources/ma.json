@@ -1,0 +1,204 @@
+{
+  "iso2": "ma",
+  "countryFr": "Maroc",
+  "countryEn": "Morocco",
+  "checkedAt": "2026-12-24T00:53:19+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 111069,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C R",
+    "destinationName": "Morocco",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Écart brut 37 083; dates (1er juillet/1er septembre), périmètre territorial, couverture et ajustements distincts. Le code UN M49 732 est une ligne séparée (5 628, imputés) dans le fichier ONU; il n’est pas ajouté à la série AMH Maroc 504. Ne pas interpréter l’écart comme une sous-estimation documentée. Le Maroc ne figure pas parmi les 60 pays/territoires entièrement réévalués en 2024 (UN DESA, note 3, p.1); la méthode publiée indique une extrapolation de l’édition 2020 pour les autres.",
+      "en": "Raw difference 37,083; reference dates (1 July/1 September), geographic scope, coverage and adjustments differ. UN code 732 is a separate line (5,628, imputed) and is not added to the AMH Morocco 504 series. The difference is not evidence of underestimation. Morocco is not among the 60 countries/areas fully reassessed in 2024 (UN DESA, footnote 3, p.1); the published method indicates extrapolation of the 2020 edition for the remaining areas."
+    }
+  },
+  "notes": {
+    "fr": "Sources HCP, rapport administratif SNIA et table UN DESA originales lues.",
+    "en": "HCP publications, SNIA administrative report and original UN DESA table inspected."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "148 152, et non 147 000; le tableau légal et le rapport thématique reposent sur le même RGPH.",
+      "en": "148,152, not 147,000; the legal population table and thematic report are based on the same census."
+    },
+    "sources": [
+      {
+        "title": "Les résidents étrangers au Maroc — Analyse issue du RGPH de 2024",
+        "institution": "Haut-Commissariat au Plan (HCP)",
+        "url": "https://www.hcp.ma/file/246070/#page=4",
+        "portal": "https://www.hcp.ma/Les-residents-etrangers-au-Maroc-Analyse-issue-du-RGPH-de-2024-Novembre-2025_a4218.html",
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2025-11-27 (page publication HCP); PDF listing 2025-11-29",
+        "pageTable": "p. 3 (page PDF 4)",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère",
+          "en": "Residents of foreign nationality"
+        },
+        "value": 148152,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents ayant déclaré une nationalité autre que marocaine; 0,4 % de la population légale (36 828 330).",
+          "en": "Residents reporting a nationality other than Moroccan; 0.4% of the legal population (36,828,330)."
+        },
+        "method": {
+          "fr": "Recensement général, module immigration; inclusion visée quel que soit le statut administratif.",
+          "en": "Population census, immigration module; seeks coverage regardless of administrative status."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon le périmètre HCP",
+          "en": "National territory as defined by HCP"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Couverture exhaustive difficile, date et périmètre diffèrent de ceux d’UN DESA; code C R (citoyenneté + ajustement relatif aux populations de protection).",
+          "en": "Full coverage is difficult; date and geographic scope differ from UN DESA; code C R (citizenship plus protection-population adjustment)."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "La population légale du Royaume du Maroc – RGPH 2024",
+        "institution": "HCP",
+        "url": "https://www.hcp.ma/file/242342/#page=1",
+        "portal": null,
+        "referenceDate": "2024-09-01",
+        "publicationDate": "2024",
+        "pageTable": "Tableau national, ligne ensemble du territoire national",
+        "indicator": {
+          "fr": "Population légale de nationalité étrangère",
+          "en": "Foreign-national legal population"
+        },
+        "value": 148152,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Étrangers dans la population résidente recensée.",
+          "en": "Foreign nationals in the enumerated resident population."
+        },
+        "method": {
+          "fr": "Même RGPH, tableau national, non source indépendante.",
+          "en": "Same census, national table, not independent evidence."
+        },
+        "territorialScope": {
+          "fr": "Territoire national selon HCP",
+          "en": "National territory per HCP"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Date de référence confirmée par la note de synthèse RGPH, p. 7: https://www.hcp.ma/region-rabat/docs/docs/Note%20de%20synthese-%20Resultats%20du%20RGPH%202024.pdf#page=7",
+          "en": "Reference date confirmed by census summary, p. 7: https://www.hcp.ma/region-rabat/docs/docs/Note%20de%20synthese-%20Resultats%20du%20RGPH%202024.pdf#page=7"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête dédiée (HCP, première phase 2018–2019 sur MRE/retours/intentions; cette phase 2021 sur migrations forcées).",
+      "en": "Dedicated survey (HCP, phase one 2018–2019 on Moroccans abroad, return and intentions; 2021 phase on forced migration)."
+    },
+    "sources": [
+      {
+        "title": "La migration forcée au Maroc — Résultats de l’Enquête Nationale de 2021",
+        "institution": "HCP",
+        "url": "https://www.hcp.ma/file/230790/#page=5",
+        "portal": "https://www.hcp.ma/Note-sur-les-resultats-de-l-enquete-nationale-sur-la-migration-forcee-de-2021_a2715.html",
+        "referenceDate": "2021-Q1",
+        "publicationDate": "2021-09",
+        "pageTable": "Synthèse: p.5 (méthode); section 6, p.13 (emploi)",
+        "indicator": {
+          "fr": "Migrants forcés couverts exerçant une activité professionnelle",
+          "en": "Covered forced migrants in employment"
+        },
+        "value": 48,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Personnes de 15 ans ou plus dans la population dite de migration forcée par l’enquête, dont personnes régularisées, en situation irrégulière, réfugiés et demandeurs d’asile.",
+          "en": "Persons aged 15+ in the survey-defined forced migration population, including regularised and irregular migrants, refugees and asylum seekers."
+        },
+        "method": {
+          "fr": "Échantillon 3 000 (2 200 régularisés/irréguliers, 800 réfugiés/demandeurs); quotas et base HCR; entretiens téléphone/face à face.",
+          "en": "Sample of 3,000 (2,200 regularised/irregular migrants and 800 refugees/asylum seekers); quotas and UNHCR database; phone and in-person interviews."
+        },
+        "territorialScope": {
+          "fr": "Maroc, population ciblée par l’enquête",
+          "en": "Morocco, survey target population"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Exclut les résidents réguliers titulaires d’une carte de séjour permanente; non recensement de tous les étrangers, ni dénombrement du stock.",
+          "en": "Excludes regular migrants holding permanent residence cards; neither a census of all foreigners nor a stock estimate."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Aucune série publique récente de l’ensemble des titres de séjour valides ou du registre d’étrangers n’a été localisée; seul bilan historique identifié.",
+      "en": "No recent public series of all valid residence permits or foreign-resident register located; only historical programme data identified."
+    },
+    "sources": [
+      {
+        "title": "Politique Nationale d’Immigration et d’Asile — Rapport 2020, Bilan programmatique d’étape",
+        "institution": "Ministère chargé des Marocains résidant à l’étranger et des affaires de la migration",
+        "url": "https://marocainsdumonde.gov.ma/wp-content/uploads/2021/10/Programme-8.pdf#page=3",
+        "portal": null,
+        "referenceDate": "2014 et fin 2016–2017",
+        "publicationDate": "rapport 2020 (fichier 2021)",
+        "pageTable": "Action 8.4, p. 3",
+        "indicator": {
+          "fr": "Migrants régularisés au cours de deux opérations exceptionnelles (plus de)",
+          "en": "Migrants regularised during two exceptional operations (more than)"
+        },
+        "value": 50000,
+        "valueRelation": "gt",
+        "unit": {
+          "fr": "personnes (seuil inférieur publié)",
+          "en": "people (published lower bound)"
+        },
+        "definition": {
+          "fr": "Personnes dont la situation de séjour irrégulier a fait l’objet d’une régularisation dans les deux opérations.",
+          "en": "Persons whose irregular residence status was regularised in the two operations."
+        },
+        "method": {
+          "fr": "Bilan administratif des programmes, non registre exhaustif de résidents.",
+          "en": "Administrative programme reporting, not an exhaustive resident registry."
+        },
+        "territorialScope": {
+          "fr": "Maroc",
+          "en": "Morocco"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Le chiffre est « plus de 50 000 »; ne mesure ni un stock actuel ni le nombre de titres valides.",
+          "en": "Published as “more than 50,000”; does not measure a current stock or valid permits."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

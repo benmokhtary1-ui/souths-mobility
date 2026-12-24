@@ -1,0 +1,280 @@
+{
+  "iso2": "ug",
+  "countryFr": "Ouganda",
+  "countryEn": "Uganda",
+  "checkedAt": "2026-12-24T03:59:15.430411+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 2057759,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Uganda",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Dates, citoyenneté, durée de séjour et couverture de l’enregistrement différentes; aucun écart interprété comme sous-dénombrement.",
+      "en": "Different dates, citizenship, duration and registration coverage; no difference interpreted as undercount."
+    }
+  },
+  "notes": {
+    "fr": "Ouganda entièrement réévalué dans l’édition UN DESA 2024.",
+    "en": "Uganda fully reassessed in UN DESA 2024 edition."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Recensement mai 2024, rapport définitif UBOS.",
+      "en": "May 2024 census, UBOS final report."
+    },
+    "sources": [
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=129",
+        "portal": null,
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30 (listing)",
+        "pageTable": "§9.2 p.100 PDF129",
+        "indicator": {
+          "fr": "Immigrants selon définition censitaire",
+          "en": "Immigrants under census definition"
+        },
+        "value": 1022577,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Non-Ougandais résidant depuis au moins six mois à la date du recensement.",
+          "en": "Non-Ugandans residing for at least six months on census night."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "45,2 % Soudan du Sud; comparaison ONU limitée par base, durée et couverture.",
+          "en": "45.2% South Sudan; UN comparison limited by basis, duration and coverage."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "National Population and Housing Census 2024 Final Report vol I",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=130",
+        "portal": null,
+        "referenceDate": "2024-05-09",
+        "publicationDate": "2025-06-30",
+        "pageTable": "p.101 PDF130",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile recensés",
+          "en": "Refugees and asylum seekers enumerated"
+        },
+        "value": 805589,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population recensée, non registre OPM/UNHCR.",
+          "en": "Enumerated population, not OPM/UNHCR registry."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Indicateur différent du stock ONU.",
+          "en": "Different indicator from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête ménages 2023/24, comparaison réfugiés/hôtes.",
+      "en": "2023/24 household survey, refugee/host comparison."
+    },
+    "sources": [
+      {
+        "title": "Uganda National Household Survey 2023/24",
+        "institution": "UBOS",
+        "url": "https://www.ubos.org/wp-content/uploads/publications/Uganda-National-Household-Survey-Report-20232024.pdf#page=126",
+        "portal": null,
+        "referenceDate": "2023/24",
+        "publicationDate": "2025-07-05",
+        "pageTable": "Figure 9.5 PDF126",
+        "indicator": {
+          "fr": "Ratio emploi/population strate réfugiés Nord",
+          "en": "Employment-to-population ratio refugee stratum North"
+        },
+        "value": 22.9,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Strate Nord; 33,7% chez population hôte.",
+          "en": "Northern stratum; 33.7% host population."
+        },
+        "method": {
+          "fr": "Enquête ménages avec strates spécifiques.",
+          "en": "Household survey with specific strata."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Non stock et non ratio national.",
+          "en": "Not stock or national ratio."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Registre OPM et données PISCES distinctes.",
+      "en": "OPM registry and separate PISCES data."
+    },
+    "sources": [
+      {
+        "title": "Refugee statistics",
+        "institution": "Office of the Prime Minister",
+        "url": "https://opm.go.ug/refugees/",
+        "portal": null,
+        "referenceDate": "2025-10-31",
+        "publicationDate": "2025",
+        "pageTable": "Statistiques",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile enregistrés",
+          "en": "Registered refugees and asylum seekers"
+        },
+        "value": 1961518,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "1 921 017 réfugiés et 40 501 demandeurs.",
+          "en": "1,921,017 refugees and 40,501 asylum seekers."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Indicateur différent du stock ONU.",
+          "en": "Different indicator from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Uganda refugee data portal",
+        "institution": "OPM / UNHCR",
+        "url": "https://data.unhcr.org/en/country/uga",
+        "portal": null,
+        "referenceDate": "2026-10-31",
+        "publicationDate": "2026",
+        "pageTable": "Dashboard",
+        "indicator": {
+          "fr": "Total réfugiés et demandeurs enregistrés",
+          "en": "Registered refugees and asylum seekers"
+        },
+        "value": 2061006,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "1 972 339 réfugiés, 88 667 demandeurs.",
+          "en": "1,972,339 refugees, 88,667 asylum seekers."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Vérification des dossiers commencée sept. 2026; changements de stock ne sont pas tous des flux.",
+          "en": "Registration verification started Sept 2026; stock changes are not all flows."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Statistical Abstract 2025",
+        "institution": "UBOS / Ministry of Internal Affairs",
+        "url": "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=99",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2026-10",
+        "pageTable": "Table 6.1 PDF99",
+        "indicator": {
+          "fr": "Arrivées aux points de passage PISCES",
+          "en": "Arrivals at PISCES border points"
+        },
+        "value": 2061,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "milliers de passages",
+          "en": "thousand crossings"
+        },
+        "definition": {
+          "fr": "2 250 milliers de départs; passages et non personnes uniques.",
+          "en": "2,250 thousand departures; crossings not unique individuals."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Uganda",
+          "en": "Uganda"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Indicateur différent du stock ONU.",
+          "en": "Different indicator from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

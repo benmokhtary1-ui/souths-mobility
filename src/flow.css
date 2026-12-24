@@ -405,13 +405,13 @@
   #contenu mark.editorial-emphasis,.reader mark.editorial-emphasis {color:var(--accent-deep);background:var(--accent-soft);padding:.025em .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:inherit}
 }
 @media screen and (max-width:40rem) {
-  :root {--hub-chrome-offset:8rem}
+  :root {--hub-chrome-offset:8.25rem}
   html body .nav-chrome .hub-tabs {grid-template-columns:1.05fr .76fr 1.20fr 1.06fr .75fr;gap:.08rem}
   html body .nav-chrome .hub-tabs .nav-tab {min-height:58px;padding:.27rem .1rem!important}
   html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;gap:.10rem;justify-items:center}
   html body .nav-chrome .nav-stage-number {grid-column:1;grid-row:1;font-size:.65rem}
-  html body .nav-chrome .nav-stage-text strong {grid-column:1;grid-row:2;font-size:clamp(.69rem,2.95vw,.81rem);overflow-wrap:anywhere}
-  html body .nav-chrome .nav-stage-text small {grid-column:1;grid-row:3;font-size:.60rem;overflow-wrap:anywhere;max-width:100%}
+  html body .nav-chrome .nav-stage-text strong {grid-column:1;grid-row:2;font-size:clamp(.81rem,2.95vw,.92rem);overflow-wrap:anywhere}
+  html body .nav-chrome .nav-stage-text small {grid-column:1;grid-row:3;font-size:.75rem;overflow-wrap:anywhere;max-width:100%}
   html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {gap:.15rem;font-size:.69rem}
   html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch {gap:.22rem!important}
 }

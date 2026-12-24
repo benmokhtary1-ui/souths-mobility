@@ -1,0 +1,542 @@
+[
+  {
+    "iso2": "ma",
+    "id": "504",
+    "fr": "Maroc",
+    "en": "Morocco",
+    "unDesa2024": 111069,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Morocco",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "za",
+    "id": "710",
+    "fr": "Afrique du Sud",
+    "en": "South Africa",
+    "unDesa2024": 2631100,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "South Africa",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "dz",
+    "id": "12",
+    "fr": "Algérie",
+    "en": "Algeria",
+    "unDesa2024": 259458,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Algeria",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ao",
+    "id": "24",
+    "fr": "Angola",
+    "en": "Angola",
+    "unDesa2024": 676507,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Angola",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "bj",
+    "id": "204",
+    "fr": "Bénin",
+    "en": "Benin",
+    "unDesa2024": 418202,
+    "unDesa2024SourceType": "C B R",
+    "unDesaDestinationName": "Benin",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "bw",
+    "id": "72",
+    "fr": "Botswana",
+    "en": "Botswana",
+    "unDesa2024": 116402,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Botswana",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "bf",
+    "id": "854",
+    "fr": "Burkina Faso",
+    "en": "Burkina Faso",
+    "unDesa2024": 739820,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Burkina Faso",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "bi",
+    "id": "108",
+    "fr": "Burundi",
+    "en": "Burundi",
+    "unDesa2024": 387101,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Burundi",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "cv",
+    "id": "132",
+    "fr": "Cabo Verde",
+    "en": "Cabo Verde",
+    "unDesa2024": 16515,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Cabo Verde",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "cm",
+    "id": "120",
+    "fr": "Cameroun",
+    "en": "Cameroon",
+    "unDesa2024": 642948,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Cameroon",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "cf",
+    "id": "140",
+    "fr": "Centrafrique",
+    "en": "Central African Republic",
+    "unDesa2024": 94556,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Central African Republic",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "km",
+    "id": "174",
+    "fr": "Comores",
+    "en": "Comoros",
+    "unDesa2024": 12449,
+    "unDesa2024SourceType": "B",
+    "unDesaDestinationName": "Comoros",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "cg",
+    "id": "178",
+    "fr": "Congo",
+    "en": "Congo",
+    "unDesa2024": 385589,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Congo",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ci",
+    "id": "384",
+    "fr": "Côte d’Ivoire",
+    "en": "Côte d’Ivoire",
+    "unDesa2024": 2880839,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Côte d'Ivoire",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "dj",
+    "id": "262",
+    "fr": "Djibouti",
+    "en": "Djibouti",
+    "unDesa2024": 125996,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Djibouti",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "eg",
+    "id": "818",
+    "fr": "Égypte",
+    "en": "Egypt",
+    "unDesa2024": 1139820,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Egypt",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "er",
+    "id": "232",
+    "fr": "Érythrée",
+    "en": "Eritrea",
+    "unDesa2024": 12512,
+    "unDesa2024SourceType": "I R",
+    "unDesaDestinationName": "Eritrea",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "sz",
+    "id": "748",
+    "fr": "Eswatini",
+    "en": "Eswatini",
+    "unDesa2024": 33268,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Eswatini",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "et",
+    "id": "231",
+    "fr": "Éthiopie",
+    "en": "Ethiopia",
+    "unDesa2024": 1168455,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Ethiopia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ga",
+    "id": "266",
+    "fr": "Gabon",
+    "en": "Gabon",
+    "unDesa2024": 449746,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Gabon",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "gm",
+    "id": "270",
+    "fr": "Gambie",
+    "en": "Gambia",
+    "unDesa2024": 236137,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Gambia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "gh",
+    "id": "288",
+    "fr": "Ghana",
+    "en": "Ghana",
+    "unDesa2024": 532286,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Ghana",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "gn",
+    "id": "324",
+    "fr": "Guinée",
+    "en": "Guinea",
+    "unDesa2024": 117416,
+    "unDesa2024SourceType": "C B R",
+    "unDesaDestinationName": "Guinea",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "gq",
+    "id": "226",
+    "fr": "Guinée Équatoriale",
+    "en": "Equatorial Guinea",
+    "unDesa2024": 248930,
+    "unDesa2024SourceType": "C",
+    "unDesaDestinationName": "Equatorial Guinea",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "gw",
+    "id": "624",
+    "fr": "Guinée-Bissau",
+    "en": "Guinea-Bissau",
+    "unDesa2024": 15064,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Guinea-Bissau",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ke",
+    "id": "404",
+    "fr": "Kenya",
+    "en": "Kenya",
+    "unDesa2024": 992536,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Kenya",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ls",
+    "id": "426",
+    "fr": "Lesotho",
+    "en": "Lesotho",
+    "unDesa2024": 15039,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Lesotho",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "lr",
+    "id": "430",
+    "fr": "Libéria",
+    "en": "Liberia",
+    "unDesa2024": 72423,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Liberia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ly",
+    "id": "434",
+    "fr": "Libye",
+    "en": "Libya",
+    "unDesa2024": 897751,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Libya",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "mg",
+    "id": "450",
+    "fr": "Madagascar",
+    "en": "Madagascar",
+    "unDesa2024": 38625,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Madagascar",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "mw",
+    "id": "454",
+    "fr": "Malawi",
+    "en": "Malawi",
+    "unDesa2024": 186719,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Malawi",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ml",
+    "id": "466",
+    "fr": "Mali",
+    "en": "Mali",
+    "unDesa2024": 545323,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Mali",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "mu",
+    "id": "480",
+    "fr": "Maurice",
+    "en": "Mauritius",
+    "unDesa2024": 29142,
+    "unDesa2024SourceType": "C",
+    "unDesaDestinationName": "Mauritius",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "mr",
+    "id": "478",
+    "fr": "Mauritanie",
+    "en": "Mauritania",
+    "unDesa2024": 195937,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Mauritania",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "mz",
+    "id": "508",
+    "fr": "Mozambique",
+    "en": "Mozambique",
+    "unDesa2024": 353143,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Mozambique",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "na",
+    "id": "516",
+    "fr": "Namibie",
+    "en": "Namibia",
+    "unDesa2024": 116035,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Namibia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ne",
+    "id": "562",
+    "fr": "Niger",
+    "en": "Niger",
+    "unDesa2024": 449236,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Niger",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ng",
+    "id": "566",
+    "fr": "Nigéria",
+    "en": "Nigeria",
+    "unDesa2024": 1403281,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Nigeria",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ug",
+    "id": "800",
+    "fr": "Ouganda",
+    "en": "Uganda",
+    "unDesa2024": 2057759,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Uganda",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "cd",
+    "id": "180",
+    "fr": "R.D. Congo",
+    "en": "DR Congo",
+    "unDesa2024": 1085090,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Democratic Republic of the Congo",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "rw",
+    "id": "646",
+    "fr": "Rwanda",
+    "en": "Rwanda",
+    "unDesa2024": 513316,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Rwanda",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "st",
+    "id": "678",
+    "fr": "Sao Tomé-et-Principe",
+    "en": "Sao Tome and Principe",
+    "unDesa2024": 1955,
+    "unDesa2024SourceType": "C",
+    "unDesaDestinationName": "Sao Tome and Principe",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "sn",
+    "id": "686",
+    "fr": "Sénégal",
+    "en": "Senegal",
+    "unDesa2024": 281867,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Senegal",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "sc",
+    "id": "690",
+    "fr": "Seychelles",
+    "en": "Seychelles",
+    "unDesa2024": 13261,
+    "unDesa2024SourceType": "B",
+    "unDesaDestinationName": "Seychelles",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "sl",
+    "id": "694",
+    "fr": "Sierra Leone",
+    "en": "Sierra Leone",
+    "unDesa2024": 49997,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Sierra Leone",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "so",
+    "id": "706",
+    "fr": "Somalie",
+    "en": "Somalia",
+    "unDesa2024": 77972,
+    "unDesa2024SourceType": "I R",
+    "unDesaDestinationName": "Somalia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "sd",
+    "id": "729",
+    "fr": "Soudan",
+    "en": "Sudan",
+    "unDesa2024": 2397113,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Sudan",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "ss",
+    "id": "728",
+    "fr": "Soudan du Sud",
+    "en": "South Sudan",
+    "unDesa2024": 914001,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "South Sudan",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "tz",
+    "id": "834",
+    "fr": "Tanzanie",
+    "en": "Tanzania",
+    "unDesa2024": 462371,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "United Republic of Tanzania",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "td",
+    "id": "148",
+    "fr": "Tchad",
+    "en": "Chad",
+    "unDesa2024": 1269673,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Chad",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "tg",
+    "id": "768",
+    "fr": "Togo",
+    "en": "Togo",
+    "unDesa2024": 281994,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Togo",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "tn",
+    "id": "788",
+    "fr": "Tunisie",
+    "en": "Tunisia",
+    "unDesa2024": 63201,
+    "unDesa2024SourceType": "C R",
+    "unDesaDestinationName": "Tunisia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "zm",
+    "id": "894",
+    "fr": "Zambie",
+    "en": "Zambia",
+    "unDesa2024": 249205,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Zambia",
+    "unDesaReferenceDate": "2024-07-01"
+  },
+  {
+    "iso2": "zw",
+    "id": "716",
+    "fr": "Zimbabwe",
+    "en": "Zimbabwe",
+    "unDesa2024": 429108,
+    "unDesa2024SourceType": "B R",
+    "unDesaDestinationName": "Zimbabwe",
+    "unDesaReferenceDate": "2024-07-01"
+  }
+]

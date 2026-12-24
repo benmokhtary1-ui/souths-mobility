@@ -616,8 +616,8 @@
   }
   html body .nav-chrome .hub-tabs .nav-tab .journey-identity {display:grid;grid-column:1;grid-row:2;gap:.12rem;justify-items:center}
   .nav-chrome .journey-token {font-size:.69rem}
-  .nav-chrome .journey-identity strong {font-size:clamp(.69rem,2.6vw,.81rem)}
-  .nav-chrome .journey-identity small {font-size:.62rem;overflow-wrap:anywhere}
+  .nav-chrome .journey-identity strong {font-size:clamp(.81rem,2.6vw,.92rem)}
+  .nav-chrome .journey-identity small {font-size:.75rem;overflow-wrap:anywhere}
 }
 @media screen and (max-width:540px) {
   html body main#contenu[data-section=home] .home-proof .opening-data-focus {grid-template-columns:minmax(0,1fr) minmax(0,.48fr)!important;gap:.4rem}

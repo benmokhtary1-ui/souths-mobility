@@ -1,0 +1,157 @@
+{
+  "iso2": "cv",
+  "countryFr": "Cabo Verde",
+  "countryEn": "Cabo Verde",
+  "checkedAt": "2026-12-24T00:53:35.583775+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 16515,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Cabo Verde",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "2021 foreign-born 18,562 vs 2024 UN DESA estimate 16,515; date and estimation differ; nationality survey separate.",
+      "en": "2021 foreign-born 18,562 vs 2024 UN DESA estimate 16,515; date and estimation differ; nationality survey separate."
+    }
+  },
+  "notes": {
+    "fr": "Le recensement et l’enquête distinguent naissance et citoyenneté ; les régularisations sont des actes administratifs.",
+    "en": "Census and survey distinguish birthplace and citizenship; regularisations are administrative actions."
+  },
+  "census": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "V RGPH 2021 — Migrações",
+        "institution": "Instituto Nacional de Estatística (INE) Cabo Verde",
+        "url": "https://ine.cv/wp-content/uploads/2022/11/migracao.pdf#page=72",
+        "portal": null,
+        "referenceDate": "2021",
+        "publicationDate": "2022-11",
+        "pageTable": "Table 11 pp.71–72",
+        "indicator": {
+          "fr": "Résidents nés à l’étranger",
+          "en": "Foreign-born residents"
+        },
+        "value": 18562,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Residents born abroad, 3.8% of 491,233 residents; 11,604 men and 6,958 women",
+          "en": "Residents born abroad, 3.8% of 491,233 residents; 11,604 men and 6,958 women"
+        },
+        "method": {
+          "fr": "Census",
+          "en": "Census"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Comparable concept foreign-born, different reference year and estimation adjustments",
+          "en": "Comparable concept foreign-born, different reference year and estimation adjustments"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Inquérito à População Estrangeira e Imigrante 2022 (IPEI)",
+        "institution": "INE + Alta Autoridade para a Imigração",
+        "url": "https://ine.cv/wp-content/uploads/2024/02/relatorio-populacao-estrangeira-2022.pdf",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2023-12-18",
+        "pageTable": "Table 3",
+        "indicator": {
+          "fr": "Population étrangère résidente",
+          "en": "Foreign residents"
+        },
+        "value": 10869,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Citizenship-based survey with residence rule six months, 2.2% of population",
+          "en": "Citizenship-based survey with residence rule six months, 2.2% of population"
+        },
+        "method": {
+          "fr": "3,025 households stratified random sample; sex and age weights",
+          "en": "3,025 households stratified random sample; sex and age weights"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Citizenship and sample vs country-of-birth census stock and different date",
+          "en": "Citizenship and sample vs country-of-birth census stock and different date"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Boletim Oficial n°217 II Série, Despacho 237/GMAI/2025",
+        "institution": "Ministério da Administração Interna / Direção de Estrangeiros e Fronteiras",
+        "url": "https://boe.incv.cv/Bulletins/DownloadAct?id=88344#page=2",
+        "portal": null,
+        "referenceDate": "2022–2023",
+        "publicationDate": "2025-11-14",
+        "pageTable": "PDF p.2",
+        "indicator": {
+          "fr": "Étrangers régularisés",
+          "en": "Foreign nationals regularised"
+        },
+        "value": 6603,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons processed",
+          "en": "persons processed"
+        },
+        "definition": {
+          "fr": "Foreign nationals regularised over two years, excluding visas",
+          "en": "Foreign nationals regularised over two years, excluding visas"
+        },
+        "method": {
+          "fr": "Administrative acts",
+          "en": "Administrative acts"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Regularisation measures, not total resident stock",
+          "en": "Regularisation measures, not total resident stock"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

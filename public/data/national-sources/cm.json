@@ -1,0 +1,230 @@
+{
+  "iso2": "cm",
+  "countryFr": "Cameroun",
+  "countryEn": "Cameroon",
+  "checkedAt": "2026-12-24T00:53:35.583872+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 642948,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Cameroon",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Foreign-born 2005 vs UN DESA 2024 B R estimate; household departures and border counts not comparable.",
+      "en": "Foreign-born 2005 vs UN DESA 2024 B R estimate; household departures and border counts not comparable."
+    }
+  },
+  "notes": {
+    "fr": "Un recensement ancien et des données administratives infranationales existent ; ne pas confondre départs, passages et stocks.",
+    "en": "An older census and subnational administrative data exist; departures, crossings and stocks differ."
+  },
+  "census": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Factbook Cameroon 2025 · 3e RGPH 2005",
+        "institution": "Institut National de la Statistique / BUCREP",
+        "url": "https://ins-cameroun.cm/wp-content/uploads/2025/07/Factbook_Cameroon_Fr_2025_01_17.pdf#page=33",
+        "portal": "https://ins-cameroun.cm/wp-content/uploads/2025/07/Projections-demographiques-et-estimations-des-cibles-des-programmes-de-sante-1.pdf#page=17",
+        "referenceDate": "2005-11",
+        "publicationDate": "2025",
+        "pageTable": "Graph 2.2.2 PDF p.33",
+        "indicator": {
+          "fr": "Migrants internationaux",
+          "en": "Foreign-born residents"
+        },
+        "value": 482132,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Foreign-born residents enumerated, 2.76% of total population; BUCREP definition in health projections PDF p.17",
+          "en": "Foreign-born residents enumerated, 2.76% of total population; BUCREP definition in health projections PDF p.17"
+        },
+        "method": {
+          "fr": "2005 census, reproduced in 2025 factbook",
+          "en": "2005 census, reproduced in 2025 factbook"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "19-year difference and refugee/protection adjustments in UN DESA",
+          "en": "19-year difference and refugee/protection adjustments in UN DESA"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Deuxième session CNIS 2026 — état d’avancement",
+        "institution": "INS Cameroun",
+        "url": "https://ins-cameroun.cm/wp-content/uploads/2026/11/2e-Session-CNIS-Rev.DO_.pdf#page=1",
+        "portal": null,
+        "referenceDate": "2026-11-17",
+        "publicationDate": "2026-11-17",
+        "pageTable": "p.1",
+        "indicator": {
+          "fr": "Rapport d’avancement 4e RGPH",
+          "en": "Fourth census progress"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": null,
+        "definition": {
+          "fr": "Administrative update on census",
+          "en": "Administrative update on census"
+        },
+        "method": {
+          "fr": "Official progress report",
+          "en": "Official progress report"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "No newer published national census migrant count verified",
+          "en": "No newer published national census migrant count verified"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Rapport national sur l’état de la population — Émigration internationale au Cameroun : état des lieux et perspectives",
+        "institution": "BUCREP",
+        "url": "https://bucrep.org/download/25465/?tmstv=1779164838#page=14",
+        "portal": null,
+        "referenceDate": "2000–2005",
+        "publicationDate": "2012",
+        "pageTable": "§2.1 printed p.16",
+        "indicator": {
+          "fr": "Sorties de longue durée",
+          "en": "Long-term departures reported by households"
+        },
+        "value": 284863,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons reported",
+          "en": "persons reported"
+        },
+        "definition": {
+          "fr": "Long-term departures 2000–2005 reported by households in RGPH; 27% for studies, 25% job seeking",
+          "en": "Long-term departures 2000–2005 reported by households in RGPH; 27% for studies, 25% job seeking"
+        },
+        "method": {
+          "fr": "Retrospective household reports; report also draws on ECAM III 2007",
+          "en": "Retrospective household reports; report also draws on ECAM III 2007"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Recall and omission biases; households entirely gone excluded; not a resident stock",
+          "en": "Recall and omission biases; households entirely gone excluded; not a resident stock"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "partial",
+    "note": null,
+    "sources": [
+      {
+        "title": "Annuaire statistique Région Sud édition 2024",
+        "institution": "INS Cameroun / DRSN Sud",
+        "url": "https://ins-cameroun.cm/wp-content/uploads/2025/07/AN_SUD_2024_FR_Finale-1.pdf#page=253",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "Table 12.68 p.243 / PDF p.253",
+        "indicator": {
+          "fr": "Entrées à Kyé-Ossi",
+          "en": "Entries at Kyé-Ossi post"
+        },
+        "value": 10137,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "events",
+          "en": "events"
+        },
+        "definition": {
+          "fr": "Border entries at one official post",
+          "en": "Border entries at one official post"
+        },
+        "method": {
+          "fr": "Administrative records",
+          "en": "Administrative records"
+        },
+        "territorialScope": {
+          "fr": "Poste-frontière de Kyé-Ossi, région Sud",
+          "en": "Kyé-Ossi border post, South Region"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Subnational post; repeated events; 2023 missing; no national exhaustive register verified",
+          "en": "Subnational post; repeated events; 2023 missing; no national exhaustive register verified"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Annuaire statistique Région Sud édition 2024",
+        "institution": "INS Cameroun / DRSN Sud",
+        "url": "https://ins-cameroun.cm/wp-content/uploads/2025/07/AN_SUD_2024_FR_Finale-1.pdf#page=253",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025",
+        "pageTable": "Table 12.68 p.243 / PDF p.253",
+        "indicator": {
+          "fr": "Sorties à Kyé-Ossi",
+          "en": "Exits at Kyé-Ossi post"
+        },
+        "value": 11056,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "events",
+          "en": "events"
+        },
+        "definition": {
+          "fr": "Border exits at one official post",
+          "en": "Border exits at one official post"
+        },
+        "method": {
+          "fr": "Administrative records",
+          "en": "Administrative records"
+        },
+        "territorialScope": {
+          "fr": "Poste-frontière de Kyé-Ossi, région Sud",
+          "en": "Kyé-Ossi border post, South Region"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Subnational post; repeated events; no national exhaustive register verified",
+          "en": "Subnational post; repeated events; no national exhaustive register verified"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

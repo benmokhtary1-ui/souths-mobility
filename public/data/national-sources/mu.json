@@ -1,0 +1,280 @@
+{
+  "iso2": "mu",
+  "countryFr": "Maurice",
+  "countryEn": "Mauritius",
+  "checkedAt": "2026-12-24T03:59:33.522Z",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 29142,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C",
+    "destinationName": "Mauritius",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "41 855 résidents non mauriciens en 2022 contre 29 142 estimés au 1er juillet 2024 (C nationalité) ; vérifier date, couverture et extrapolation DESA, notamment travailleurs et critère de résidence. Ne pas interpréter l’écart comme un départ ou une sous-estimation démontrée.",
+      "en": "41,855 non-Mauritian residents in 2022 vs 29,142 estimated July 1, 2024 (C citizenship); check timing, coverage and extrapolation, notably workers and residence criterion. Gap not proof of departures or undercount."
+    }
+  },
+  "notes": {
+    "fr": "Recensement, rapport analytique de novembre 2026, enquête SEE et administration du travail consultés.",
+    "en": "Census, November 2026 analytical report, SEE survey and labour administration inspected."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Population résidente distincte de celle présente au recensement.",
+      "en": "Resident population distinct from census-night present population."
+    },
+    "sources": [
+      {
+        "title": "2022 Housing and Population Census — Table Report Volume II: Demographic and Fertility Characteristics",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=140",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2022-06-19/2022-08-01",
+        "publicationDate": "2024",
+        "pageTable": "Table D4, PDF p. 140",
+        "indicator": {
+          "fr": "Résidents de nationalité non mauricienne",
+          "en": "Non-Mauritian residents"
+        },
+        "value": 41855,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents non mauriciens de la République (sur 1 233 097 résidents); 32 254 hommes, 9 601 femmes. Critère résidence 12 mois passés ou intention de résider 12 mois.",
+          "en": "Non-Mauritian resident population (of 1,233,097 residents); 32,254 men, 9,601 women. Usual residence 12 months or intention to stay at least 12 months."
+        },
+        "method": {
+          "fr": "Recensement 2022, colonne distincte population résidente et population présente.",
+          "en": "2022 census, separates resident population from present population."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "59 022 non-Mauriciens présents la nuit du recensement ne constituent pas le stock résident ; dates 2022/2024 différentes; nationalité et naissance ne sont pas interchangeables.",
+          "en": "59,022 non-Mauritians present on census night are not resident stock; 2022/2024 dates differ; nationality and birthplace not interchangeable."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport thématique du RGPH 2022 publié novembre 2026, et enquête indépendante auprès des établissements.",
+      "en": "2022 census thematic report published November 2026, plus independent establishment survey."
+    },
+    "sources": [
+      {
+        "title": "2022 Population Census — Analytical Report Volume VII: Migration",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_AR_Vol7_Migration_Yr22_301126.pdf#page=15",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2017 et 2022",
+        "publicationDate": "2026-11",
+        "pageTable": "p. 14, tableau 11",
+        "indicator": {
+          "fr": "Résidents de 5 ans ou plus vivant à l’étranger en 2017",
+          "en": "Residents aged 5+ living abroad in 2017"
+        },
+        "value": 39214,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents 2022 de 5 ans ou plus déclarant résider hors du pays cinq ans plus tôt, 3 622 Mauriciens et 35 592 étrangers.",
+          "en": "Residents aged 5+ in 2022 who reported living abroad five years earlier, 3,622 Mauritian and 35,592 foreign nationals."
+        },
+        "method": {
+          "fr": "Comparaison résidence habituelle en 2017 et 2022, ou déclarations de ménage pour les membres à l’étranger.",
+          "en": "Comparison of usual residence in 2017 and 2022, or household reporting for members abroad."
+        },
+        "territorialScope": {
+          "fr": "Îles Maurice et Rodrigues (Agalega exclue)",
+          "en": "Mauritius and Rodrigues islands (Agalega excluded)"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne compte pas tous les mouvements intermédiaires ; pas un stock selon naissance ou nationalité. Pour les déménagements, personnes de 5 ans ou plus et exclusion des non-réponses (0,2%).",
+          "en": "Does not count intermediate moves; not a stock by birthplace or nationality. For moves, persons aged 5+ and exclusion of non-response (0.2%)."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "2022 Population Census — Analytical Report Volume VII: Migration",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_AR_Vol7_Migration_Yr22_301126.pdf#page=5",
+        "portal": "https://statsmauritius.govmu.org/Pages/Censuses%20and%20Surveys/Census/census_2022.aspx",
+        "referenceDate": "2017 et 2022",
+        "publicationDate": "2026-11",
+        "pageTable": "p. 4, tableau 1",
+        "indicator": {
+          "fr": "Migrants internes entre 2017 et 2022",
+          "en": "Internal migrants between 2017 and 2022"
+        },
+        "value": 46882,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes résidant à une adresse différente dans les deux îles à ces deux dates, 4,0% des résidents âgés de 5 ans ou plus.",
+          "en": "Persons residing at a different address on the two islands at the two dates, 4.0% of residents aged 5+."
+        },
+        "method": {
+          "fr": "Comparaison résidence habituelle en 2017 et 2022, ou déclarations de ménage pour les membres à l’étranger.",
+          "en": "Comparison of usual residence in 2017 and 2022, or household reporting for members abroad."
+        },
+        "territorialScope": {
+          "fr": "Îles Maurice et Rodrigues (Agalega exclue)",
+          "en": "Mauritius and Rodrigues islands (Agalega excluded)"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne compte pas tous les mouvements intermédiaires ; pas un stock selon naissance ou nationalité. Pour les déménagements, personnes de 5 ans ou plus et exclusion des non-réponses (0,2%).",
+          "en": "Does not count intermediate moves; not a stock by birthplace or nationality. For moves, persons aged 5+ and exclusion of non-response (0.2%)."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Survey of Employment and Earnings in Large Establishments — March 2026",
+        "institution": "Statistics Mauritius",
+        "url": "https://statsmauritius.govmu.org/Pages/Statistics/ESI/Labour/SEE/SEE_Mar26.aspx",
+        "portal": null,
+        "referenceDate": "2026-03",
+        "publicationDate": "2026",
+        "pageTable": "Highlights, point 5",
+        "indicator": {
+          "fr": "Travailleurs étrangers dans les établissements de 10 salariés ou plus",
+          "en": "Foreign workers in establishments employing 10 or more"
+        },
+        "value": 29370,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Emplois occupés par travailleurs étrangers dans les grands établissements enquêtés (contre 28 157 en mars 2025).",
+          "en": "Foreign workers employed in surveyed large establishments (28,157 in March 2025)."
+        },
+        "method": {
+          "fr": "Enquête établissements, résultats préliminaires.",
+          "en": "Establishment survey, preliminary results."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Champ grands établissements; ni tous les travailleurs étrangers, ni stock résident.",
+          "en": "Large-establishment coverage only; neither all foreign workers nor resident stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Permis de travail et permis d’occupation distincts; données récentes disponibles.",
+      "en": "Separate work permit and occupation permit categories; recent data available."
+    },
+    "sources": [
+      {
+        "title": "Workshop on ethical recruitment of migrant workers",
+        "institution": "Government Information Service; ministère du Travail et des Relations industrielles",
+        "url": "https://gis.govmu.org/gis/?id=2884&page_id=4008",
+        "portal": null,
+        "referenceDate": "2026-10-30",
+        "publicationDate": "2026-11-05",
+        "pageTable": "Déclaration du ministre",
+        "indicator": {
+          "fr": "Travailleurs étrangers détenteurs de permis de travail",
+          "en": "Foreign workers holding work permits"
+        },
+        "value": 51157,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Détenteurs de Work Permits, permis d’occupation (Occupation Permits) exclus.",
+          "en": "Holders of Work Permits, excluding Occupation Permit holders."
+        },
+        "method": {
+          "fr": "Compte administratif publié par le ministre.",
+          "en": "Administrative count reported by minister."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population administrative, distincte de l’ensemble des migrants ou du nombre de travailleurs recensés en 2022.",
+          "en": "Administrative subset, distinct from all migrants or 2022 enumerated workers."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "National Assembly Debate No. 36 of 2025",
+        "institution": "National Assembly, ministère du Travail",
+        "url": "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2025/11/Debate-No.-36-of-2025-UNREVISED-Tuesday-11-November-2025-4.pdf#page=144",
+        "portal": null,
+        "referenceDate": "2025-10-31",
+        "publicationDate": "2025-11-11",
+        "pageTable": "p. 144; réponse parlementaire",
+        "indicator": {
+          "fr": "Détenteurs de permis d’occupation",
+          "en": "Occupation Permit holders"
+        },
+        "value": 5049,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Occupation Permits, dont 77 Young Professionals.",
+          "en": "Occupation Permit holders including 77 Young Professionals."
+        },
+        "method": {
+          "fr": "Réponse parlementaire; compte de l'Economic Development Board.",
+          "en": "Parliamentary reply; Economic Development Board count."
+        },
+        "territorialScope": {
+          "fr": "République de Maurice",
+          "en": "Republic of Mauritius"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Autre catégorie et date que les permis de travail d’octobre 2026; ne pas additionner.",
+          "en": "Different permit category and date than October 2026 work permits; do not sum."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

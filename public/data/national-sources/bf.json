@@ -1,0 +1,195 @@
+{
+  "iso2": "bf",
+  "countryFr": "Burkina Faso",
+  "countryEn": "Burkina Faso",
+  "checkedAt": "2026-12-24T00:53:35.583308+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 739820,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Burkina Faso",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "2019 foreign-born census vs 2024 harmonised B R stock; changes and protection adjustment cannot be separated.",
+      "en": "2019 foreign-born census vs 2024 harmonised B R stock; changes and protection adjustment cannot be separated."
+    }
+  },
+  "notes": {
+    "fr": "Le recensement sépare les personnes nées à l’étranger de la nationalité étrangère. Les registres comptent des actes.",
+    "en": "Census separates foreign-born persons from foreign nationality. Administrative records count acts."
+  },
+  "census": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Rapport résultats définitifs du 5e RGPH 2019",
+        "institution": "INSD Burkina Faso",
+        "url": "https://www.insd.bf/sites/default/files/2022-10/Rapport%20resultats%20definitifs%20RGPH%202019.pdf#page=68",
+        "portal": null,
+        "referenceDate": "2019-11 to 2019-12",
+        "publicationDate": "2022",
+        "pageTable": "Table 26 p.68",
+        "indicator": {
+          "fr": "Immigrés internationaux durée de vie",
+          "en": "Lifetime immigrants born abroad"
+        },
+        "value": 390251,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Residents born abroad, including 349,867 Burkinabè and 40,384 non-Burkinabè",
+          "en": "Residents born abroad, including 349,867 Burkinabè and 40,384 non-Burkinabè"
+        },
+        "method": {
+          "fr": "Census",
+          "en": "Census"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "2019 vs 2024, INSD census vs UN DESA estimate adjusted for protected populations",
+          "en": "2019 vs 2024, INSD census vs UN DESA estimate adjusted for protected populations"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Tableau de bord démographique 2022",
+        "institution": "INSD Burkina Faso",
+        "url": "https://www.insd.bf/sites/default/files/2024-02/TBD%202022_VF_2023.pdf#page=40",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2023",
+        "pageTable": "PDF p.40",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère",
+          "en": "Foreign citizens"
+        },
+        "value": 40401,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Residency and foreign nationality",
+          "en": "Residency and foreign nationality"
+        },
+        "method": {
+          "fr": "Census-derived report",
+          "en": "Census-derived report"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Nationality criterion distinct from foreign birth",
+          "en": "Nationality criterion distinct from foreign birth"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "La migration de la main-d’œuvre au Burkina Faso",
+        "institution": "INSD",
+        "url": "https://www.insd.bf/sites/default/files/2024-07/Migration%20de%20la%20main%20d%20oeuvre%20au%20Burkina%20Faso%20VF_010724.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2019",
+        "publicationDate": "2024-07",
+        "pageTable": "Table 4.2 PDF p.28",
+        "indicator": {
+          "fr": "Part de migrants dans la population active",
+          "en": "Migrant share of labour force"
+        },
+        "value": 33.7,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "4,597,446 active persons; includes internal and international migrants",
+          "en": "4,597,446 active persons; includes internal and international migrants"
+        },
+        "method": {
+          "fr": "Analysis based on RGPH 2019; not an independent survey",
+          "en": "Analysis based on RGPH 2019; not an independent survey"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Internal and international combined",
+          "en": "Internal and international combined"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Annuaire statistique 2024 sécurité",
+        "institution": "DGESS / Ministère de la Sécurité",
+        "url": "https://cns.bf/media/statistiques/msec/Direction%20G%C3%A9n%C3%A9rale%20des%20%C3%89tudes%20et%20des%20Statistiques%20Sectorielles%20%28DGESS-MSEC%29/Annuaires%20statistiques/Annuaire%20statistique%202024.pdf#page=77",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "Table 93 p.75/PDF77",
+        "indicator": {
+          "fr": "Carnets de séjour visés",
+          "en": "Residence booklets endorsed"
+        },
+        "value": 3371,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "acts",
+          "en": "acts"
+        },
+        "definition": {
+          "fr": "Police and gendarmerie residence booklet endorsements",
+          "en": "Police and gendarmerie residence booklet endorsements"
+        },
+        "method": {
+          "fr": "Administrative records",
+          "en": "Administrative records"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Acts recorded, not unique persons or resident stock",
+          "en": "Acts recorded, not unique persons or resident stock"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "iso2": "et",
+  "countryFr": "Éthiopie",
+  "countryEn": "Ethiopia",
+  "checkedAt": "2026-12-24T01:56:08.516874+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 1168455,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Ethiopia",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "Recensement et enquête sur mobilités internes, administration de protection datée de 2025; UN DESA B R (naissance et ajustement de protection) mi-2024, pas de différence calculable.",
+      "en": "Census and survey concern internal mobility; administrative protection figure is from 2025; UN DESA B R (birthplace and protection adjustment) mid-2024, no comparable difference."
+    }
+  },
+  "notes": {
+    "fr": "ESS et RRS consultés; l'Éthiopie figure dans la liste des 60 pays réévalués en 2024.",
+    "en": "ESS and RRS consulted; Ethiopia is listed among 60 fully reassessed countries in 2024."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Dernier recensement national selon ESS : 2007; pas de stock international isolé dans le tableau vérifié.",
+      "en": "Last national census according to ESS: 2007; no separate international stock in verified table."
+    },
+    "sources": [
+      {
+        "title": "The 2007 Population and Housing Census of Ethiopia: Statistical Report at Country Level",
+        "institution": "Population Census Commission / Central Statistical Agency (ESS)",
+        "url": "https://ess.gov.et/wp-content/uploads/2007/09/Population-and-Housing-Census-2007-National_Statistical.pdf#page=306",
+        "portal": "https://ess.gov.et/population-census/",
+        "referenceDate": "2007-05-28; Afar et Somali novembre 2007",
+        "publicationDate": "2010 (rapport national diffusé par ESS)",
+        "pageTable": "Chapitre VII, p. 299–301; tableau 7.1",
+        "indicator": {
+          "fr": "Migrants recensés selon le lieu de résidence actuel et antérieur",
+          "en": "Census migrants by current and previous residence"
+        },
+        "value": 12218893,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "16,6 % de 73 757 955; changement de résidence depuis la naissance dans une autre localité/wereda que celle recensée.",
+          "en": "16.6% of 73,757,955; residence change since birth from another locality/wereda than the census locality."
+        },
+        "method": {
+          "fr": "Questionnaire long auprès des ménages échantillonnés, résultats pondérés.",
+          "en": "Long questionnaire to sampled households, weighted estimates."
+        },
+        "territorialScope": {
+          "fr": "Éthiopie, couverture nationale",
+          "en": "Ethiopia, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Migration principalement interne, non stock international. La question de zone/pays antérieur inclut certains pays voisins mais les résultats ne sont pas publiés, faute de traitement achevé.",
+          "en": "Primarily internal migration, not international stock. Previous zone/country question includes some neighbouring countries but results were not published because editing was unfinished."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Publication 2026 de l'enquête 2024/25; antérieure : LMS 2021 qui excluait le Tigray et certains groupes institutionnels (https://ess.gov.et/wp-content/uploads/2025/04/statistical-report-on-the-2021-labour-force-and-migration-survey.pdf).",
+      "en": "2026 release of 2024/25 survey; earlier 2021 LMS excluded Tigray and certain institutional populations."
+    },
+    "sources": [
+      {
+        "title": "National Integrated Household Survey Migration Statistics: Key Findings 2024/25",
+        "institution": "Ethiopian Statistical Service",
+        "url": "https://ess.gov.et/download/national-integrated-household-survey-labour-force-statistics-key-findings-2024-25/",
+        "portal": "https://ess.gov.et/households-2/",
+        "referenceDate": "2024/25",
+        "publicationDate": "2026-09-06; mise à jour 2026-12-15",
+        "pageTable": "Résumé officiel de la page de téléchargement",
+        "indicator": {
+          "fr": "Migrants internes récents",
+          "en": "Recent internal migrants"
+        },
+        "value": 5244131,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internes dits récents; 2 881 324 femmes (54,9 %), 2 873 475 urbains (54,8 %).",
+          "en": "Recent internal migrants; 2,881,324 women (54.9%), 2,873,475 urban (54.8%)."
+        },
+        "method": {
+          "fr": "Enquête ménages; 2 833/2 880 zones et 50 696/51 840 ménages répondants.",
+          "en": "Household survey; 2,833/2,880 enumeration areas and 50,696/51,840 responding households."
+        },
+        "territorialScope": {
+          "fr": "Éthiopie, zones couvertes",
+          "en": "Ethiopia, covered areas"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Résumé officiel lu; seuil de récence et PDF sous-jacent non confirmés. Ni migration internationale ni dénombrement exhaustif.",
+          "en": "Official summary inspected; recency threshold and underlying PDF not confirmed. Neither international migration nor exhaustive count."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Aucun registre exhaustif des étrangers retrouvé; donnée administrative de protection disponible.",
+      "en": "No exhaustive foreigners register located; protection administrative data available."
+    },
+    "sources": [
+      {
+        "title": "Refugee Response in Ethiopia at Breaking Point; 1.1 Million Lives at Risk as Funds Dry Up",
+        "institution": "Refugees and Returnees Service (RRS), UNHCR et WFP",
+        "url": "https://rrs.et/joint-press-release/",
+        "portal": "https://rrs.et/",
+        "referenceDate": "2025-12-19",
+        "publicationDate": "2025-12-19",
+        "pageTable": "Communiqué, premier paragraphe",
+        "indicator": {
+          "fr": "Réfugiés concernés par la réponse de protection (plus de)",
+          "en": "Refugees covered by the protection response (more than)"
+        },
+        "value": 1100000,
+        "valueRelation": "gt",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés accueillis dont l'assistance est menacée; seuil inférieur publié.",
+          "en": "Hosted refugees whose assistance is at risk; published lower bound."
+        },
+        "method": {
+          "fr": "Communication administrative conjointe RRS-HCR-PAM; service gouvernemental chargé de la protection et de l'enregistrement.",
+          "en": "Joint RRS-UNHCR-WFP administrative release; government protection and registration service."
+        },
+        "territorialScope": {
+          "fr": "Éthiopie",
+          "en": "Ethiopia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population de protection, non ensemble des étrangers/immigrants; date distincte de mi-2024.",
+          "en": "Protection population, not all foreigners/immigrants; date differs from mid-2024."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

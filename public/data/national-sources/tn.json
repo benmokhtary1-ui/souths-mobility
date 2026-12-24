@@ -1,0 +1,432 @@
+{
+  "iso2": "tn",
+  "countryFr": "Tunisie",
+  "countryEn": "Tunisia",
+  "checkedAt": "2026-12-24T05:54:30.925Z",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 63201,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C R",
+    "destinationName": "Tunisia",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "66 349 étrangers au recensement du 6 novembre 2024 contre 63 201 estimés à mi-2024 par UN DESA (C R citoyenneté + ajustement populations de protection). Écart brut de 3 148, non interprétable comme un flux ou une sous-estimation, dates et méthodes distinctes.",
+      "en": "66,349 foreign nationals at census on 6 November 2024 versus 63,201 estimated mid-2024 by UN DESA (C R citizenship plus protection adjustment). Raw gap 3,148, not interpretable as flow or undercount; differing dates and methods."
+    }
+  },
+  "notes": {
+    "fr": "Recensement 2024, Flash 2025, enquête nationale 2021, rapport parlementaire et sources OTE/ATCT vérifiés.",
+    "en": "2024 census, 2025 Flash, 2021 national survey, parliamentary and OTE/ATCT sources verified."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "RGPH 2024 et Flash thématique issu du même recensement ; non sources indépendantes.",
+      "en": "2024 census and thematic Flash from same census, not independent sources."
+    },
+    "sources": [
+      {
+        "title": "RGPH 2024 — Bilan démographique",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-05/Bilan_D%C3%A9mographique_0.pdf#page=7",
+        "portal": "https://www.ins.tn/enquetes/recensement-general-de-la-population-et-de-lhabitat-2024",
+        "referenceDate": "2024-11-06",
+        "publicationDate": "2025-05-17",
+        "pageTable": "p. 7, Population étrangère, tableau 1921–2024",
+        "indicator": {
+          "fr": "Population résidente de nationalité étrangère",
+          "en": "Resident population of foreign nationality"
+        },
+        "value": 66349,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Étrangers recensés en Tunisie, 0,55 % du total de 11 972 169 habitants ; 53 490 au recensement 2014.",
+          "en": "Foreign nationals enumerated in Tunisia, 0.55% of total 11,972,169 inhabitants; 53,490 in 2014 census."
+        },
+        "method": {
+          "fr": "Recensement général de la population et de l'habitat, effectif de nationalité étrangère.",
+          "en": "General population and housing census, foreign-national count."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité et non naissance; référence novembre 2024 contre juillet DESA, et ajustement protection DESA; aucune preuve de sous-dénombrement à partir de ce seul écart.",
+          "en": "Citizenship not birthplace; November 2024 vs July DESA and DESA protection adjustment; no evidence of undercount from difference alone."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=1",
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "p. 1, analyse des mobilités 2019–2024",
+        "indicator": {
+          "fr": "Entrants de nationalité étrangère 2019–2024",
+          "en": "Foreign-national entrants 2019–2024"
+        },
+        "value": 14553,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Entrants non tunisiens installés au cours des cinq années avant RGPH ; 61,8% hommes.",
+          "en": "Non-Tunisian entrants who settled in the five years before the census; 61.8% men."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déplacements sur une période; pas stock à une date fixe; ne compte pas tous déplacements multiples.",
+          "en": "Movement over a period, not point-in-time stock; not every multiple move counted."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=1",
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "p. 1, analyse des mobilités 2019–2024",
+        "indicator": {
+          "fr": "Tunisiens migrants de retour 2019–2024",
+          "en": "Tunisian return migrants 2019–2024"
+        },
+        "value": 20703,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Entrants de nationalité tunisienne de retour sur cinq ans ; total entrants toutes nationalités 35 256.",
+          "en": "Tunisian citizens returning over five years; all entrants totaled 35,256."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déplacements sur une période; pas stock à une date fixe; ne compte pas tous déplacements multiples.",
+          "en": "Movement over a period, not point-in-time stock; not every multiple move counted."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=1",
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "p. 1, analyse des mobilités 2019–2024",
+        "indicator": {
+          "fr": "Émigrants tunisiens sur cinq ans",
+          "en": "Tunisian emigrants over five years"
+        },
+        "value": 156497,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Tunisiens ayant quitté le pays pendant la période 2019–2024 selon RGPH.",
+          "en": "Tunisian nationals leaving country in 2019–2024 per census."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déplacements sur une période; pas stock à une date fixe; ne compte pas tous déplacements multiples.",
+          "en": "Movement over a period, not point-in-time stock; not every multiple move counted."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH 2024 — Flash Migration",
+        "institution": "INS Tunisie",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/PROD-Migration-BULLETIN-FR.pdf#page=1",
+        "portal": "https://www.ins.tn/publication/flash-migration",
+        "referenceDate": "2019-11/2024-11",
+        "publicationDate": "2025-09-28",
+        "pageTable": "p. 1, analyse des mobilités 2019–2024",
+        "indicator": {
+          "fr": "Personnes ayant changé de résidence à l’intérieur de la Tunisie",
+          "en": "Persons changing residence within Tunisia"
+        },
+        "value": 924782,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Mobilité interne sur cinq ans, y compris intra-délégation ; migrations au sens strict 160 953 intra-gouvernorat et 227 356 inter-gouvernorat.",
+          "en": "Internal mobility over five years including within delegation; migration in strict sense 160,953 within governorate and 227,356 between governorates."
+        },
+        "method": {
+          "fr": "Recensement 2024, comparaison des lieux de résidence ou départs sur la période.",
+          "en": "2024 census, comparison of residence locations or departures over the period."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déplacements sur une période; pas stock à une date fixe; ne compte pas tous déplacements multiples.",
+          "en": "Movement over a period, not point-in-time stock; not every multiple move counted."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête indépendante INS/ONM; 2021 date de publication originale malgré téléversement ultérieur du PDF.",
+      "en": "Independent INS/ONM survey; 2021 original release despite later PDF upload."
+    },
+    "sources": [
+      {
+        "title": "Rapport de l’enquête nationale sur la migration internationale Tunisia-HIMS",
+        "institution": "INS / Observatoire national de la migration",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport%20de%20l%27enqu%C3%AAte%20nationale%20sur%20la%20migration%20internationale%20Tunisia-HIMS.pdf#page=70",
+        "portal": "https://www.ins.tn/publication/rapport-de-lenquete-nationale-sur-la-migration-internationale-tunisia-hims",
+        "referenceDate": "2020-07/2021-03",
+        "publicationDate": "2021-12-07",
+        "pageTable": "p. 57 imprimée, tableau 46",
+        "indicator": {
+          "fr": "Étrangers résidant en Tunisie (estimation)",
+          "en": "Foreign residents in Tunisia (estimate)"
+        },
+        "value": 58990,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population de nationalité étrangère résidant depuis six mois ou avec intention de rester plus de six mois, indépendamment de l’autorisation de séjour.",
+          "en": "Foreign nationals resident six months or intending to stay longer than six months, irrespective of residence permit status."
+        },
+        "method": {
+          "fr": "Enquête nationale MED-HIMS sur la migration internationale, estimation sur échantillon.",
+          "en": "National MED-HIMS international migration survey, sample-based estimate."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Enquête estimative, seuil de six mois de résidence ou intention ; période pandémique et années de référence distinctes d'UN DESA 2024.",
+          "en": "Sample-based estimate, six-month residence/intention threshold; pandemic period and reference years differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Rapport de l’enquête nationale sur la migration internationale Tunisia-HIMS",
+        "institution": "INS / Observatoire national de la migration",
+        "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport%20de%20l%27enqu%C3%AAte%20nationale%20sur%20la%20migration%20internationale%20Tunisia-HIMS.pdf#page=14",
+        "portal": "https://www.ins.tn/publication/rapport-de-lenquete-nationale-sur-la-migration-internationale-tunisia-hims",
+        "referenceDate": "2020-07/2021-03",
+        "publicationDate": "2021-12-07",
+        "pageTable": "Résumé, p. 14 PDF",
+        "indicator": {
+          "fr": "Population immigrée originaire d’Afrique hors Maghreb",
+          "en": "Immigrants originating from Africa outside Maghreb"
+        },
+        "value": 21466,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Sous-groupe de résidents étrangers estimés en provenance d’Afrique hors Maghreb, selon enquête.",
+          "en": "Estimated subgroup of foreign residents originating from Africa outside the Maghreb."
+        },
+        "method": {
+          "fr": "Enquête nationale MED-HIMS sur la migration internationale, estimation sur échantillon.",
+          "en": "National MED-HIMS international migration survey, sample-based estimate."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Enquête estimative, seuil de six mois de résidence ou intention ; période pandémique et années de référence distinctes d'UN DESA 2024.",
+          "en": "Sample-based estimate, six-month residence/intention threshold; pandemic period and reference years differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Données parlementaires et d’administration nationale; registre exhaustif des titres de séjour valides non localisé.",
+      "en": "Parliamentary and national administrative reporting; exhaustive valid residence permit register not located."
+    },
+    "sources": [
+      {
+        "title": "Séance plénière conjointe, mission Affaires étrangères, Migration et Tunisiens à l’étranger",
+        "institution": "Assemblée des représentants du peuple / ministère des Affaires étrangères",
+        "url": "https://www.arp.tn/blog/1/post/9832",
+        "portal": null,
+        "referenceDate": "Jusqu’au 2026-11-17 (début de période non précisé)",
+        "publicationDate": "2026-11-17",
+        "pageTable": "Compte rendu, déclaration du ministre",
+        "indicator": {
+          "fr": "Cas de retour volontaire enregistrés",
+          "en": "Voluntary return cases recorded"
+        },
+        "value": 27342,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "cas",
+          "en": "cases"
+        },
+        "definition": {
+          "fr": "Cas de retour dans les programmes coordonnés avec l’OIM, jusqu’en novembre 2026, hors retours individuels.",
+          "en": "Return cases in programmes coordinated with IOM, through November 2026, excluding individual returns."
+        },
+        "method": {
+          "fr": "Bilan administratif déclaré par le ministre devant les deux chambres ; source parlementaire primaire.",
+          "en": "Administrative results reported by minister to both chambers; primary parliamentary source."
+        },
+        "territorialScope": {
+          "fr": "Tunisie",
+          "en": "Tunisia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Cas cumulés, pas population résidente ni total des retours ; début exact non précisé dans ce compte rendu.",
+          "en": "Cumulative cases, not resident population or total returns; exact start unspecified."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Coopération technique au cours de l’année 2024",
+        "institution": "Agence tunisienne de coopération technique (ATCT)",
+        "url": "https://www.atct.tn/sites/default/files/26808resultadec2024.pdf#page=1",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025",
+        "pageTable": "p. 1, tableau bilan annuel",
+        "indicator": {
+          "fr": "Coopérants recrutés par l’ATCT en 2024",
+          "en": "Technical cooperation recruits through ATCT in 2024"
+        },
+        "value": 3650,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nombre de recrutés (عدد المنتدبين), distinct des 2 717 personnes ayant rejoint leur affectation.",
+          "en": "Number of recruits, distinct from 2,717 who joined assignments."
+        },
+        "method": {
+          "fr": "Bilan administratif de l’agence de coopération technique.",
+          "en": "Technical cooperation agency administrative results."
+        },
+        "territorialScope": {
+          "fr": "Recrutements ATCT, Tunisie vers pays partenaires",
+          "en": "ATCT recruitment, Tunisia to partner countries"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Programme de recrutement, pas stock de migrants travailleurs ni total départs.",
+          "en": "Recruitment programme, not migrant-worker stock or total departures."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Aperçu général des Tunisiens à l’étranger (لمحة عامة عن التونسيين بالخارج)",
+        "institution": "Office des Tunisiens à l’étranger (OTE)",
+        "url": "https://ote.nat.tn/ar/%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/%D9%84%D9%85%D8%AD%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9/",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "Page non datée",
+        "pageTable": "Statistiques de 2022",
+        "indicator": {
+          "fr": "Tunisiens établis à l’étranger selon OTE",
+          "en": "Tunisians abroad according to OTE"
+        },
+        "value": 1816833,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Communauté tunisienne résidant à l’étranger selon statistiques OTE de 2022, dont 85,7 % en Europe.",
+          "en": "Tunisian community abroad per OTE 2022 statistics, of whom 85.7% in Europe."
+        },
+        "method": {
+          "fr": "Statistique d’office national, méthode et base de registre non précisées sur page.",
+          "en": "National office statistic; method and register basis unspecified on page."
+        },
+        "territorialScope": {
+          "fr": "Diaspora tunisienne mondiale",
+          "en": "Worldwide Tunisian diaspora"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Diaspora selon citoyenneté/communauté, pas nécessairement nés en Tunisie; ni stock entrant ni flux.",
+          "en": "Citizenship/community diaspora, not necessarily born in Tunisia; neither inward stock nor flow."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

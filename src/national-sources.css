@@ -41,3 +41,17 @@
   #contenu .national-observation-head {grid-template-columns:minmax(0,1fr)}
   #contenu .national-observation-head bdi {text-align:start;max-width:100%}
 }
+
+@media screen {
+  #contenu .national-scroll-hint {display:none}
+  #contenu .national-source-table th:first-child {position:sticky;inset-inline-start:0;background:var(--paper-raised,var(--paper));z-index:1}
+  #contenu .national-source-table thead th:first-child {z-index:2}
+}
+@media screen and (max-width:900px) {
+  #contenu .national-scroll-hint {display:block;margin-block:.4rem;line-height:1.4}
+  #contenu .national-source-table th:first-child {min-width:8rem}
+}
+
+@media screen {
+  #contenu .national-show-all {margin:.55rem 0;padding:.5rem .8rem;min-height:44px;border:1px solid var(--rule-strong);border-radius:.4rem;background:var(--paper-raised);color:var(--accent-deep);font-weight:650}
+}

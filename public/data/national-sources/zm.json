@@ -1,0 +1,204 @@
+{
+  "iso2": "zm",
+  "countryFr": "Zambie",
+  "countryEn": "Zambia",
+  "checkedAt": "2026-12-24T05:54:37.106299+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 249205,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Zambia",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "D14 : 121 243 nés hors du pays en 2022, DESA 249 205 mi-2024 (B R). Dates, univers de facto et ajustements protection diffèrent. D10 du même recensement affiche 110 860 nés hors de Zambie; raison de l’écart non établie.",
+      "en": "D14: 121,243 foreign-born in 2022, DESA 249,205 mid-2024 (B R). Dates, de facto universe and protection adjustments differ. D10 in same census gives 110,860 foreign-born; reason for difference not established."
+    }
+  },
+  "notes": {
+    "fr": "Recensement 2022, tableaux migration publiés avril 2026. Deux enquêtes indépendantes, données parlementaires protection; pas de série publique récente de permis valides localisée.",
+    "en": "2022 census, migration tables April 2026. Two independent surveys and parliamentary protection figures; no recent public valid permits series located."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Recensement numérique, nuit de référence 8 septembre 2022; de facto et de jure distingués.",
+      "en": "Digital census, reference midnight 8 September 2022; de facto and de jure distinguished."
+    },
+    "sources": [
+      {
+        "title": "2022 Census of Population and Housing: Migration Descriptive Tables",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Migration-Descriptive-Tables.pdf#page=40",
+        "portal": "https://www.zamstats.gov.zm/population-census/",
+        "referenceDate": "2022-09-08",
+        "publicationDate": "2026-04",
+        "pageTable": "Table D14 p.35",
+        "indicator": {
+          "fr": "Population née à l’étranger",
+          "en": "Foreign-born population"
+        },
+        "value": 121243,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nés hors de Zambie; 64 606 hommes, 56 637 femmes, 49 609 ruraux et 71 634 urbains.",
+          "en": "Born outside Zambia; 64,606 males, 56,637 females, 49,609 rural and 71,634 urban."
+        },
+        "method": {
+          "fr": "Tableau national par district, sexe et milieu; recensement CAPI.",
+          "en": "National tabulation by district, sex and area; CAPI census."
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Le tableau D10 p.23 donne 110 860 dans son croisement citoyenneté/naissance; cause non établie. Date/ajustements DESA diffèrent.",
+          "en": "Table D10 p.23 gives 110,860 in citizenship/birthplace cross-tab; reason not established. DESA date/adjustments differ."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Module migration de l’enquête trimestrielle emploi et enquête démographique 2024.",
+      "en": "Migration module of quarterly LFS and 2024 demographic survey."
+    },
+    "sources": [
+      {
+        "title": "2022 Labour Migration Report",
+        "institution": "ZamStats / Ministry of Labour and Social Security",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2024/11/2022-Labour-Migration-Report.pdf#page=21",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2024-11",
+        "pageTable": "Table 5.1, Lifetime Migration",
+        "indicator": {
+          "fr": "Migrants internationaux âgés de 15 ans ou plus",
+          "en": "International migrants aged 15 or over"
+        },
+        "value": 78009,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes estimées",
+          "en": "estimated people"
+        },
+        "definition": {
+          "fr": "Lieu de résidence habituelle différent du pays de naissance, 0,8 % des 10 377 385 personnes en âge de travailler.",
+          "en": "Usual residence differs from country of birth, 0.8% of 10,377,385 working-age people."
+        },
+        "method": {
+          "fr": "Module migration de la Quarterly Labour Force Survey",
+          "en": "Labour Migration Module of Quarterly Labour Force Survey"
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population 15+, estimation d’enquête, pas stock tous âges.",
+          "en": "Age 15+, survey estimate, not all-age stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Zambia Demographic and Health Survey 2024",
+        "institution": "ZamStats",
+        "url": "https://www.zamstats.gov.zm/wp-content/uploads/2025/11/Zambia-Demographic-and-Health-Survey-2024.pdf#page=74",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025-11",
+        "pageTable": "Section 3.10, Tables 3.18.1–3.18.2",
+        "indicator": {
+          "fr": "Femmes de 15–49 ans nées hors de Zambie",
+          "en": "Women aged 15–49 born outside Zambia"
+        },
+        "value": 1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des répondantes nées hors de Zambie; également 1 % chez les hommes interrogés.",
+          "en": "Share of women respondents born outside Zambia; likewise 1% among male respondents."
+        },
+        "method": {
+          "fr": "Enquête démographique et de santé",
+          "en": "Demographic and Health Survey"
+        },
+        "territorialScope": {
+          "fr": "Zambie, population couverte par l’enquête",
+          "en": "Zambia, survey-covered population"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pourcentage arrondi d’un sous-groupe, non stock national.",
+          "en": "Rounded subgroup percentage, not national stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport parlementaire protection; interruption administrative septembre 2024 a perturbé les nouveaux enregistrements et décisions.",
+      "en": "Parliamentary protection report; September 2024 administrative disruption affected new registrations and decisions."
+    },
+    "sources": [
+      {
+        "title": "Report of the Committee on Legal Affairs, Human Rights and Governance on the State of Refugees and Asylum Seekers in Zambia",
+        "institution": "National Assembly of Zambia",
+        "url": "https://www.parliament.gov.zm/sites/default/files/documents/committee_reports/REPORT%20OF%20THE%20COMMITTEE%20ON%20LEGAL%20AFFAIRS%2C%20HUMAN%20RIGHTS%20AND%20GOVERNANCE%20ON%20THE%20STATE%20OF%20REFUGEES%20AND%20ASYLUM%20SEEKERS%20IN%20ZAMBIA%20FOR%20THE%20FIFTH%20SESSION%20OF%20THE%20THIRTEENTH%20NATIONAL%20ASSEMBLY.pdf#page=5",
+        "portal": "https://www.mohais.gov.zm/?page_id=1567",
+        "referenceDate": "2025",
+        "publicationDate": "2026-04",
+        "pageTable": "Section 2.1.1 p.1",
+        "indicator": {
+          "fr": "Réfugiés et demandeurs d’asile accueillis",
+          "en": "Refugees and asylum seekers hosted"
+        },
+        "value": 113000,
+        "valueRelation": "gt",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population de protection accueillie en Zambie selon le rapport parlementaire.",
+          "en": "Protection population hosted in Zambia according to parliamentary report."
+        },
+        "method": {
+          "fr": "Rapport de commission; auditions institutionnelles",
+          "en": "Committee report; institutional submissions"
+        },
+        "territorialScope": {
+          "fr": "Zambie",
+          "en": "Zambia"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Seuil publié 'over 113,000'; date infra-annuelle non donnée; protection seulement.",
+          "en": "Published threshold 'over 113,000'; within-year date unspecified; protection only."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

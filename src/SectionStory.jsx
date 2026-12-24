@@ -84,8 +84,8 @@ export function MobilityStory({lang,view}){
     climat:{
       title:L('Mobilités environnementales et immobilité','Environmental mobility and immobility'),
       lead:mobilityAnalysis('climat',lang).lead,
-      proofs:[{value:overlap+'/'+countries.length,label:L('Pays avec les deux types de déplacement interne','Countries with both types of internal displacement'),detail:L('Conflits et catastrophes · fin 2025','Conflict and disasters · end of 2025')}],
-      limit:L('Le recoupement est national, non individuel. Les catastrophes incluent notamment les séismes.','The overlap is at country level, not individual level. Disasters include earthquakes.'),
+      proofs:[{value:overlap+'/'+countries.length,label:L('Pays avec stocks positifs documentés dans les deux catégories','Countries with documented positive stocks in both categories'),detail:L('Conflits et catastrophes · fin 2025','Conflict and disasters · end of 2025')}],
+      limit:L('Le recoupement est national, non individuel. Les catastrophes incluent notamment les séismes ; une valeur manquante ne signifie pas absence de déplacement.','The overlap is at country level, not individual level. Disasters include earthquakes; missing values do not mean absence of displacement.'),
       refs:mobilityAnalysis('climat',lang).refs,
       next:{href:L('/fr/gouvernance','/en/governance'),label:L('Examiner les engagements continentaux','Examine continental commitments')}
     }
@@ -131,7 +131,7 @@ export function DataStory({lang,mode}){
       proofs:[{value:'60/233',label:L('Pays et territoires intégralement réévalués par l’ONU','Countries and areas fully reassessed by the UN'),detail:L('Périmètre mondial · International Migrant Stock 2024','Worldwide scope · International Migrant Stock 2024')}],
       limit:L('Les autres estimations extrapolent l’édition 2020 ; cela ne signifie pas que les pays concernés ne produisent aucune donnée.','Remaining estimates extrapolate the 2020 edition; this does not mean those countries produce no data.'),
       refs:[source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')],
-      next:{href:L('/fr/donnees#comparateur','/en/data#comparateur'),label:L('Comparer les indicateurs','Compare indicators')}
+      next:{href:L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'),label:L('Consulter le registre national des 54 pays','View the 54-country national register')}
     },
     evidence:{
       kicker:L('VÉRIFICATION','ASSESSMENT'),title:L('Évaluation des affirmations','Assessment of claims'),

@@ -1,0 +1,195 @@
+{
+  "iso2": "bw",
+  "countryFr": "Botswana",
+  "countryEn": "Botswana",
+  "checkedAt": "2026-12-24T00:53:01.069296+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 116402,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Botswana",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "2022 citizenship/de facto census vs 2024 foreign-born estimate, no direct discrepancy calculation.",
+      "en": "2022 citizenship/de facto census vs 2024 foreign-born estimate, no direct discrepancy calculation."
+    }
+  },
+  "notes": {
+    "fr": "Le recensement, les arrivées récentes et les permis de travail documentent des univers distincts.",
+    "en": "Census, recent arrivals and employment permits cover distinct populations."
+  },
+  "census": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Botswana Population & Housing Census 2022: Analytical Report Volume 3",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=216",
+        "portal": null,
+        "referenceDate": "2022",
+        "publicationDate": "2025-05-14",
+        "pageTable": "p.210, table 1; p.201 definition",
+        "indicator": {
+          "fr": "Non-Batswana recensés",
+          "en": "Non-Batswana enumerated"
+        },
+        "value": 136637,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "People of non-Botswana citizenship present at census",
+          "en": "People of non-Botswana citizenship present at census"
+        },
+        "method": {
+          "fr": "De facto census; citizenship proxy",
+          "en": "De facto census; citizenship proxy"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Different date and citizenship vs foreign birth; persons present may include visitors",
+          "en": "Different date and citizenship vs foreign birth; persons present may include visitors"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Botswana Population & Housing Census 2022: Analytical Report Volume 3 · Migration",
+        "institution": "Statistics Botswana",
+        "url": "https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20%26%20Housing%20Census%202022-Analytical%20Report%20Volume%203%2C%20Gender%2C%20Disability%2C%20Nuptiality%2C%20Migration%20and%20%20Urbanization.pdf#page=197",
+        "portal": null,
+        "referenceDate": "five years before 2022 census",
+        "publicationDate": "2025-05-14",
+        "pageTable": "§5.2 p.191 fig.1",
+        "indicator": {
+          "fr": "Arrivés d’un autre pays depuis cinq ans",
+          "en": "international in-migrants in prior five years"
+        },
+        "value": 13050,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Arrived from another country in previous five years, present in 2022",
+          "en": "Arrived from another country in previous five years, present in 2022"
+        },
+        "method": {
+          "fr": "Same census; not independent of census",
+          "en": "Same census; not independent of census"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Does not count repeated movements or persons who died or left",
+          "en": "Does not count repeated movements or persons who died or left"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Work Permits Holders Quarter 2 2024",
+        "institution": "Statistics Botswana / Department of Labour and Social Security",
+        "url": "https://statsbots.org.bw/sites/default/files/Work%20Permits%20Holders%20Quarter%202%202024.pdf#page=5",
+        "portal": null,
+        "referenceDate": "2024-06-30",
+        "publicationDate": "2026-12-17",
+        "pageTable": "table 1.1a/b",
+        "indicator": {
+          "fr": "Titulaires d’un permis de travail valide",
+          "en": "Valid work permit holders"
+        },
+        "value": 3972,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Non-citizens holding valid work permits",
+          "en": "Non-citizens holding valid work permits"
+        },
+        "method": {
+          "fr": "Administrative register",
+          "en": "Administrative register"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Excludes migrants outside the permit system; administrative delays",
+          "en": "Excludes migrants outside the permit system; administrative delays"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Tourism International Visitor Arrivals Stats Brief 2024 Quarter 2–4",
+        "institution": "Statistics Botswana / Department of Immigration and Citizenship",
+        "url": "https://www.statsbots.org.bw/sites/default/files/publications/Tourism%20International%20Visitor%20Arrivals%20Stats%20Brief%202024%20Quarter%202-4.pdf#page=16",
+        "portal": null,
+        "referenceDate": "2024 Q4",
+        "publicationDate": "2026-04",
+        "pageTable": "PDF p.16",
+        "indicator": {
+          "fr": "Arrivées de non-citoyens",
+          "en": "Non-citizen arrivals"
+        },
+        "value": 557284,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "arrivals",
+          "en": "arrivals"
+        },
+        "definition": {
+          "fr": "Entries recorded at official border posts; 407,651 visitor arrivals",
+          "en": "Entries recorded at official border posts; 407,651 visitor arrivals"
+        },
+        "method": {
+          "fr": "Administrative forms",
+          "en": "Administrative forms"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Arrivals are events, not distinct resident migrants",
+          "en": "Arrivals are events, not distinct resident migrants"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

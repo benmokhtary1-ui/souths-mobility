@@ -1,0 +1,204 @@
+{
+  "iso2": "gh",
+  "countryFr": "Ghana",
+  "countryEn": "Ghana",
+  "checkedAt": "2026-12-24T02:59:57.780158+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 532286,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Ghana",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Comparabilité limitée par nationalité vs naissance/protection et 2021 vs 2024; ne pas calculer un écart interprétable comme sous-dénombrement.",
+      "en": "Limited comparability from citizenship vs birthplace/protection and 2021 vs 2024; do not interpret a difference as undercount."
+    }
+  },
+  "notes": {
+    "fr": "Sources officielles GSS et GIS. Rapport migratoire et recensement ne sont pas des sources indépendantes.",
+    "en": "Official GSS and GIS sources. Migration report and census are not independent sources."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Nationalité non ghanéenne d’après le RGPH 2021.",
+      "en": "Non-Ghanaian nationality from 2021 census."
+    },
+    "sources": [
+      {
+        "title": "2021 Population and Housing Census General Report, Volume 3 Highlights",
+        "institution": "Ghana Statistical Service (GSS)",
+        "url": "https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/Volume%203%20Highlights.pdf#page=36",
+        "portal": "https://census2021.statsghana.gov.gh/",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2021",
+        "pageTable": "Volume 3C, figures 3.1–3.2",
+        "indicator": {
+          "fr": "Population recensée de nationalité non ghanéenne",
+          "en": "Enumerated non-Ghanaian population"
+        },
+        "value": 294341,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nationaux étrangers recensés (1 % de la population); 270 838 originaires de la CEDEAO, 92 %.",
+          "en": "Enumerated foreign nationals (1% of population); 270,838 ECOWAS nationals, 92%."
+        },
+        "method": {
+          "fr": "Recensement de facto, toute personne présente la nuit du recensement; nationalité.",
+          "en": "De facto census, everyone present on census night; nationality."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité et non lieu de naissance; ne coïncide pas avec la série UN DESA B R et millésime 2024.",
+          "en": "Nationality rather than birthplace; does not coincide with UN DESA B R or 2024 reference year."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport thématique 2023 issu du RGPH; QLFS 2025 distincte sans valeur migrant extraite.",
+      "en": "2023 thematic report derived from census; separate 2025 QLFS with no extracted migrant count."
+    },
+    "sources": [
+      {
+        "title": "2021 PHC Thematic Report on Migration",
+        "institution": "GSS avec OIM",
+        "url": "https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf",
+        "portal": "https://census2021.statsghana.gov.gh/newspage.php?readmorenews=MjQ1NDQwMjA5NS4wMTQ1",
+        "referenceDate": "2021-06-27",
+        "publicationDate": "2023-03-09",
+        "pageTable": "Chapitre 5, tableau 5.4",
+        "indicator": {
+          "fr": "Émigrants déclarés par les anciens ménages au Ghana",
+          "en": "Emigrants reported by former households in Ghana"
+        },
+        "value": 293416,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes vivant à l’étranger signalées par leur ancien ménage; destinations : 33,3 % Afrique, 23,3 % CEDEAO.",
+          "en": "People living abroad reported by former household; destinations: 33.3% Africa, 23.3% ECOWAS."
+        },
+        "method": {
+          "fr": "Rapport thématique issu du recensement PHC, non enquête indépendante.",
+          "en": "Census-derived thematic report, not an independent survey."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-couverture des ménages entièrement partis ou ayant perdu contact; non diaspora totale.",
+          "en": "Undercoverage of fully emigrated households or those losing contact; not total diaspora."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "2025 Quarterly Labour Force Survey (Q1-Q3)",
+        "institution": "GSS",
+        "url": "https://microdata.statsghana.gov.gh/index.php/catalog/132/study-description",
+        "portal": "https://microdata.statsghana.gov.gh/index.php/catalog/132",
+        "referenceDate": "2025 Q1-Q3",
+        "publicationDate": "2026",
+        "pageTable": "Description, plan d’échantillon",
+        "indicator": {
+          "fr": "Module migration de l’enquête emploi",
+          "en": "Migration module in labour force survey"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Échantillon national représentatif de 13 920 ménages; variables migratoires incluses.",
+          "en": "Nationally representative sample of 13,920 households; migration variables included."
+        },
+        "method": {
+          "fr": "Panel trimestriel, 1 160 aires de dénombrement.",
+          "en": "Quarterly panel, 1,160 enumeration areas."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Effectif migrant non extrait d’un tableau publié; taille d’échantillon non assimilée au stock.",
+          "en": "No migrant count extracted from published table; sample size not treated as stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Bilan administratif permis/visas; absence de série de personnes uniques.",
+      "en": "Administrative visa/permit report; no unique person series located."
+    },
+    "sources": [
+      {
+        "title": "Ghana Immigration Service records major gains in first year of CGI Samuel Basintale Amadu",
+        "institution": "Ghana Immigration Service (GIS)",
+        "url": "https://gis.gov.gh/ghana-immigration-service-records-major-gains-in-first-year-of-cgi-samuel-basintale-amadu/",
+        "portal": "https://gis.gov.gh/",
+        "referenceDate": "environ mars 2025 à mars 2026 (première année du mandat)",
+        "publicationDate": "2026",
+        "pageTable": "Record Revenue and Operational Milestones",
+        "indicator": {
+          "fr": "Permis et visas délivrés",
+          "en": "Permits and visas issued"
+        },
+        "value": 186959,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "documents",
+          "en": "documents"
+        },
+        "definition": {
+          "fr": "Total combiné des permis et visas délivrés pendant la période, +32,5 % selon GIS.",
+          "en": "Combined number of permits and visas issued during period, up 32.5% according to GIS."
+        },
+        "method": {
+          "fr": "Bilan opérationnel administratif GIS.",
+          "en": "GIS administrative operational report."
+        },
+        "territorialScope": {
+          "fr": "Ghana, périmètre national",
+          "en": "Ghana, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ni titre de séjour valide, ni personnes uniques, ni stock migratoire. Dates exactes pas précisées sur le texte.",
+          "en": "Neither valid residence permits, unique people nor migrant stock. Exact dates not stated in article."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

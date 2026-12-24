@@ -1,0 +1,318 @@
+{
+  "iso2": "gn",
+  "countryFr": "Guinée",
+  "countryEn": "Guinea",
+  "checkedAt": "2026-12-24T02:59:51.605Z",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 117416,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C B R",
+    "destinationName": "Guinea",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "160 469 migrants internationaux durée-de-vie dans les ménages ordinaires en 2014, contre 117 416 estimés à mi-2024. Années, champ et type C B R (citoyenneté/naissance/ajustement lié aux populations protégées) diffèrent ; pas d'écart interprétable comme flux ou sous-estimation.",
+      "en": "160,469 lifetime migrants in ordinary households in 2014 vs 117,416 estimated mid-2024. Years, scope and C B R (citizenship/birthplace/protection adjustment) differ; gap not a flow or documented undercount."
+    }
+  },
+  "notes": {
+    "fr": "Découpage et publication préliminaire RGPH-4, rapport RGPH-3 et communications gouvernementales consultés.",
+    "en": "Preliminary RGPH-4 release, RGPH-3 report and government communications reviewed."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Dernier recensement 2025, son stock migrant détaillé non localisé ; dernière valeur détaillée vérifiée de 2014.",
+      "en": "Latest census 2025, detailed migrant stock not located; latest verified detailed value from 2014."
+    },
+    "sources": [
+      {
+        "title": "Cérémonie officielle de publication des résultats préliminaires du RGPH-4",
+        "institution": "INS Guinée",
+        "url": "https://www.stat-guinee.org/index.php/ins/historique/2-uncategorised/402-ceremonie-officielle-de-publication-des-resultats-preliminaires-du-rgph-4",
+        "portal": "https://www.stat-guinee.org/",
+        "referenceDate": "2025-07-01/2025-07-31",
+        "publicationDate": "2026-02-25",
+        "pageTable": "Résultats préliminaires; communiqué INS",
+        "indicator": {
+          "fr": "Population totale recensée",
+          "en": "Total enumerated population"
+        },
+        "value": 17521167,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population totale issue du quatrième recensement.",
+          "en": "Total population from fourth census."
+        },
+        "method": {
+          "fr": "RGPH-4 national, dénombrement juillet 2025; résultats préliminaires officialisés par décret le 6 mars 2026.",
+          "en": "National RGPH-4, enumeration July 2025; preliminary results made official by decree on 6 March 2026."
+        },
+        "territorialScope": {
+          "fr": "Guinée",
+          "en": "Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Pas de ventilation migratoire/nationalité publiée dans cette annonce; traitement des thèmes prévu.",
+          "en": "No migration/nationality breakdown in the release; thematic processing planned."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Migration et urbanisation — RGPH 2014",
+        "institution": "INS Guinée",
+        "url": "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/RGPH3/RGPH3_migration.pdf#page=23",
+        "portal": "https://www.stat-guinee.org/",
+        "referenceDate": "2014-03/2014-04",
+        "publicationDate": "2017",
+        "pageTable": "p. 23, tableaux 2.1–2.2",
+        "indicator": {
+          "fr": "Immigrants internationaux durée-de-vie",
+          "en": "Lifetime international immigrants"
+        },
+        "value": 160469,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés à l’étranger selon le statut migratoire durée-de-vie (1,5 % des ménages ordinaires).",
+          "en": "Residents born abroad per lifetime migration status (1.5% of ordinary household population)."
+        },
+        "method": {
+          "fr": "Analyse thématique du RGPH-3, lieux de naissance, de résidence actuelle et antérieure.",
+          "en": "Thematic analysis of census, birthplace and current and previous residence."
+        },
+        "territorialScope": {
+          "fr": "10 503 132 résidents des ménages ordinaires en Guinée",
+          "en": "10,503,132 ordinary-household residents in Guinea"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne mesure pas l’ensemble des déplacements effectués depuis la naissance ; date et population distinctes d'UN DESA 2024.",
+          "en": "Does not capture all moves since birth; date and population differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Rapport thématique du RGPH-3, pas enquête indépendante ni nouvelle donnée 2025.",
+      "en": "RGPH-3 thematic report, not an independent survey or new 2025 data."
+    },
+    "sources": [
+      {
+        "title": "Migration et urbanisation — RGPH 2014",
+        "institution": "INS Guinée",
+        "url": "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/RGPH3/RGPH3_migration.pdf#page=23",
+        "portal": "https://www.stat-guinee.org/",
+        "referenceDate": "2014-03/2014-04",
+        "publicationDate": "2017",
+        "pageTable": "p. 23, tableaux 2.1–2.2",
+        "indicator": {
+          "fr": "Migrants internes durée-de-vie",
+          "en": "Lifetime internal migrants"
+        },
+        "value": 1490495,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Changement de lieu en Guinée, statut migratoire durée-de-vie (14,2 %), distinct migrants de retour.",
+          "en": "Change of residence within Guinea, lifetime migration status (14.2%), distinct from return migrants."
+        },
+        "method": {
+          "fr": "Analyse thématique du RGPH-3, lieux de naissance, de résidence actuelle et antérieure.",
+          "en": "Thematic analysis of census, birthplace and current and previous residence."
+        },
+        "territorialScope": {
+          "fr": "10 503 132 résidents des ménages ordinaires en Guinée",
+          "en": "10,503,132 ordinary-household residents in Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure pas l’ensemble des déplacements effectués depuis la naissance ; date et population distinctes d'UN DESA 2024.",
+          "en": "Does not capture all moves since birth; date and population differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Migration et urbanisation — RGPH 2014",
+        "institution": "INS Guinée",
+        "url": "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/RGPH3/RGPH3_migration.pdf#page=23",
+        "portal": "https://www.stat-guinee.org/",
+        "referenceDate": "2014-03/2014-04",
+        "publicationDate": "2017",
+        "pageTable": "p. 23, tableaux 2.1–2.2",
+        "indicator": {
+          "fr": "Migrants internationaux selon dernière migration",
+          "en": "International migrants by previous residence"
+        },
+        "value": 329480,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidence antérieure située hors de Guinée, 3,1 %; aucune fenêtre de douze mois imposée.",
+          "en": "Previous residence outside Guinea, 3.1%; no 12-month window specified."
+        },
+        "method": {
+          "fr": "Analyse thématique du RGPH-3, lieux de naissance, de résidence actuelle et antérieure.",
+          "en": "Thematic analysis of census, birthplace and current and previous residence."
+        },
+        "territorialScope": {
+          "fr": "10 503 132 résidents des ménages ordinaires en Guinée",
+          "en": "10,503,132 ordinary-household residents in Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure pas l’ensemble des déplacements effectués depuis la naissance ; date et population distinctes d'UN DESA 2024.",
+          "en": "Does not capture all moves since birth; date and population differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Migration et urbanisation — RGPH 2014",
+        "institution": "INS Guinée",
+        "url": "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/RGPH3/RGPH3_migration.pdf#page=23",
+        "portal": "https://www.stat-guinee.org/",
+        "referenceDate": "2014-03/2014-04",
+        "publicationDate": "2017",
+        "pageTable": "p. 23, tableaux 2.1–2.2",
+        "indicator": {
+          "fr": "Migrants de retour durée-de-vie",
+          "en": "Lifetime return migrants"
+        },
+        "value": 498286,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants retournés dans leur région de naissance, 4,7 % des ménages ordinaires selon classification.",
+          "en": "Migrants returning to region of birth, 4.7% of ordinary household residents per classification."
+        },
+        "method": {
+          "fr": "Analyse thématique du RGPH-3, lieux de naissance, de résidence actuelle et antérieure.",
+          "en": "Thematic analysis of census, birthplace and current and previous residence."
+        },
+        "territorialScope": {
+          "fr": "10 503 132 résidents des ménages ordinaires en Guinée",
+          "en": "10,503,132 ordinary-household residents in Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure pas l’ensemble des déplacements effectués depuis la naissance ; date et population distinctes d'UN DESA 2024.",
+          "en": "Does not capture all moves since birth; date and population differ from UN DESA 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Données d'opérations de retour, absence de registre exhaustif des titres de séjour localisé.",
+      "en": "Return operation data; no exhaustive residence permit register located."
+    },
+    "sources": [
+      {
+        "title": "Retour au bercail : La Guinée érige un pont aérien pour rapatrier ses compatriotes de la Tunisie",
+        "institution": "Gouvernement de Guinée",
+        "url": "https://gouvernement.gov.gn/retour-au-bercail-la-guinee-erige-un-pont-aerien-pour-rapatrier-ses-compatriotes-de-la-tunisie/",
+        "portal": null,
+        "referenceDate": "2023-03-01",
+        "publicationDate": "2023-03",
+        "pageTable": "Premier paragraphe",
+        "indicator": {
+          "fr": "Guinéens rapatriés de Tunisie lors du premier convoi",
+          "en": "Guineans repatriated from Tunisia on first flight"
+        },
+        "value": 49,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Rapatriés volontaires du premier convoi reçu à Conakry le 1er mars 2023.",
+          "en": "Voluntary returnees on first flight arriving Conakry on 1 March 2023."
+        },
+        "method": {
+          "fr": "Bilan ponctuel d’une opération gouvernementale.",
+          "en": "One government operation report."
+        },
+        "territorialScope": {
+          "fr": "Guinée",
+          "en": "Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Un seul convoi; pas total des retours ou des résidents.",
+          "en": "One flight, not all returns or resident stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "MAEIAGE : le Gouvernement encore plus déterminé à secourir les Guinéens de l’étranger",
+        "institution": "Gouvernement de Guinée",
+        "url": "https://dev.gouvernement.gov.gn/maeiage-le-gouvernement-encore-plus-determine-a-secourir-les-guineens-de-letranger/",
+        "portal": null,
+        "referenceDate": "4 ans précédant février 2026",
+        "publicationDate": "2026-02-26",
+        "pageTable": "Déclaration du ministre, article",
+        "indicator": {
+          "fr": "Guinéens rapatriés depuis l’Allemagne sur quatre ans",
+          "en": "Guineans repatriated from Germany over four years"
+        },
+        "value": 120,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Rapatriements comptabilisés selon déclaration ministérielle.",
+          "en": "Repatriations tallied according to ministerial statement."
+        },
+        "method": {
+          "fr": "Communication gouvernementale, base administrative non détaillée.",
+          "en": "Government communication, administrative basis not detailed."
+        },
+        "territorialScope": {
+          "fr": "Guinée",
+          "en": "Guinea"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-groupe de retours, ni flux exhaustif ni stock; registre non publié.",
+          "en": "Subset of returns, neither exhaustive flow nor stock; register not published."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

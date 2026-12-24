@@ -1,0 +1,470 @@
+{
+  "iso2": "mr",
+  "countryFr": "Mauritanie",
+  "countryEn": "Mauritania",
+  "checkedAt": "2026-12-24T03:59:33.523Z",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 195937,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C R",
+    "destinationName": "Mauritania",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "88 661 étrangers recensés en 2013 contre 195 937 estimés mi-2024 (C R : citoyenneté + ajustement protection). Le stock migrant 2023 n'a pas été vérifié dans les documents accessibles. L'évolution réfugiée, les dates et la couverture diffèrent.",
+      "en": "88,661 foreign nationals enumerated 2013 vs 195,937 estimated mid-2024 (C R: citizenship plus protection adjustment). 2023 migrant stock not verified in accessible documents. Refugee changes, timing and coverage differ."
+    }
+  },
+  "notes": {
+    "fr": "Sources ANSADE, enquête conjointe ANSADE/OIM et rapports gouvernementaux consultés. Aucune extrapolation ad hoc.",
+    "en": "ANSADE, joint ANSADE/IOM survey and government reports reviewed. No ad hoc extrapolation."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Thèmes 15 et 16 RGPH-5 figurent au portail ANSADE; pages vides au contrôle (https://ansade.mr/fr/theme-15-migrations-internes-et-internationales/ et https://ansade.mr/fr/theme-16-population-etrangere-vivant-en-mauritanie/).",
+      "en": "RGPH-5 themes 15 and 16 listed on ANSADE portal; landing pages empty at check."
+    },
+    "sources": [
+      {
+        "title": "Résultats prioritaires RGPH 2023",
+        "institution": "ANSADE",
+        "url": "https://ansade.mr/wp-content/uploads/2024/09/Depliant-RGPH5-1.pdf#page=1",
+        "portal": "https://admin.ansade.mr/publications-rgph-5/",
+        "referenceDate": "2023-12-25/2024-01-08",
+        "publicationDate": "2024-09",
+        "pageTable": "Plaquette, p. 1",
+        "indicator": {
+          "fr": "Population résidente totale recensée",
+          "en": "Total enumerated resident population"
+        },
+        "value": 4927532,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Ensemble des résidents, autochtones, étrangers et réfugiés inclus.",
+          "en": "All residents including nationals, foreigners and refugees."
+        },
+        "method": {
+          "fr": "Cinquième recensement général de la population et de l’habitat.",
+          "en": "Fifth population and housing census."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Dénominateur, pas stock de migrants. Thème 16 population étrangère annoncé mais page officielle renvoie un contenu vide au contrôle.",
+          "en": "Population denominator, not migrant stock. Theme 16 on foreign population listed but official page returns empty content at check."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Synthèse des résultats définitifs du RGPH 2013",
+        "institution": "ANSADE / ONS",
+        "url": "https://documents.ansade.info/ANSADE_Synthese_Resultats_definitfs_RGPH_Mauritanie.pdf#page=55",
+        "portal": null,
+        "referenceDate": "2013",
+        "publicationDate": "2016",
+        "pageTable": "Tableau des indicateurs p. 55 PDF",
+        "indicator": {
+          "fr": "Étrangers et réfugiés recensés",
+          "en": "Enumerated foreign nationals and refugees"
+        },
+        "value": 88661,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "88 661 = 41 788 personnes de nationalité étrangère (hors réfugiés) et 46 873 réfugiés au camp de Mberra, 2,5 % de la population totale.",
+          "en": "88,661 = 41,788 foreign nationals (excluding refugees) and 46,873 refugees in Mberra camp, 2.5% of total population."
+        },
+        "method": {
+          "fr": "Recensement 2013, déclaration de nationalité.",
+          "en": "2013 census, nationality reporting."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Catégories distinctes dans le rapport thématique, p.122 : https://documents.ansade.info/ANSADE_Volume6_Migrations_fr.pdf#page=122 ; historique, non 2023.",
+          "en": "Separate categories in thematic report p.122; historical, not 2023."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH 2013 – Volume 6 Migrations",
+        "institution": "ANSADE / ONS",
+        "url": "https://documents.ansade.info/ANSADE_Volume6_Migrations_fr.pdf#page=124",
+        "portal": null,
+        "referenceDate": "2013",
+        "publicationDate": "2016",
+        "pageTable": "Tableau 7.3 p.124",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère hors réfugiés",
+          "en": "Foreign nationals resident excluding refugees"
+        },
+        "value": 41788,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Étrangers hors réfugiés dans le RGPH 2013.",
+          "en": "Foreign nationals excluding refugees in the 2013 census."
+        },
+        "method": {
+          "fr": "Recensement 2013, déclaration de nationalité.",
+          "en": "2013 census, nationality reporting."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Ne pas additionner au total 88 661; sous-ensemble.",
+          "en": "Do not add to 88,661 total; subset."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Thème 16 : Population étrangère vivant en Mauritanie",
+        "institution": "ANSADE / ONS",
+        "url": "https://ansade.mr/wp-content/uploads/2025/09/Theme-16-Population-etrangere-vivant-en-Mauritanie.pdf",
+        "portal": "https://admin.ansade.mr/publications-rgph-5/",
+        "referenceDate": "2023",
+        "publicationDate": "2025-09 (archive ANSADE)",
+        "pageTable": null,
+        "indicator": {
+          "fr": "Rapport thématique identifié, contenu non récupéré",
+          "en": "Thematic report identified, content not retrieved"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Rapport listé par ANSADE; lien PDF repéré dans archive.",
+          "en": "Report listed by ANSADE; PDF link identified in archive."
+        },
+        "method": {
+          "fr": "Lien direct non accessible au moment de la recherche.",
+          "en": "Direct link not accessible at research time."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Aucun effectif supplémentaire vérifié.",
+          "en": "No additional figure verified."
+        },
+        "sourceStatus": "partial",
+        "category": "census"
+      },
+      {
+        "title": "Thème 15 : Migrations internes et internationales",
+        "institution": "ANSADE / ONS",
+        "url": "https://ansade.mr/wp-content/uploads/2025/09/Theme-15-Migration-interne-et-internationale.pdf",
+        "portal": "https://admin.ansade.mr/publications-rgph-5/",
+        "referenceDate": "2023",
+        "publicationDate": "2025-09 (archive ANSADE)",
+        "pageTable": null,
+        "indicator": {
+          "fr": "Rapport thématique identifié, contenu non récupéré",
+          "en": "Thematic report identified, content not retrieved"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Rapport listé par ANSADE; lien PDF repéré dans archive.",
+          "en": "Report listed by ANSADE; PDF link identified in archive."
+        },
+        "method": {
+          "fr": "Lien direct non accessible au moment de la recherche.",
+          "en": "Direct link not accessible at research time."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Aucun effectif supplémentaire vérifié.",
+          "en": "No additional figure verified."
+        },
+        "sourceStatus": "partial",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête ciblée ANSADE/OIM dans deux villes; rapport national de projections explicite les limites.",
+      "en": "Targeted ANSADE/IOM survey in two cities; national projection report documents limitations."
+    },
+    "sources": [
+      {
+        "title": "Stratégie Nationale de Gestion de la Migration et Plan d’Action — enquête ANSADE/OIM 2021",
+        "institution": "ANSADE / OIM / Ministère de l'Intérieur",
+        "url": "https://dgat.interieur.gov.mr/sites/default/files/2025-06/SNGM%20ET%20PA%202021%2020230_0_0.pdf#page=8",
+        "portal": null,
+        "referenceDate": "2021",
+        "publicationDate": "Fichier mis en ligne 2025-06",
+        "pageTable": "p. 8, diagnostic migration",
+        "indicator": {
+          "fr": "Migrants originaires d’Afrique subsaharienne et du Maghreb résidant à Nouakchott",
+          "en": "Migrants from sub-Saharan Africa and the Maghreb living in Nouakchott"
+        },
+        "value": 105264,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Estimés résidents à Nouakchott, réguliers ou irréguliers; 73% hommes.",
+          "en": "Estimated residents of Nouakchott, regular or irregular; 73% men."
+        },
+        "method": {
+          "fr": "Enquête ANSADE/OIM DTM mars-avril 2021 ; différences méthodologiques par rapport à 2019.",
+          "en": "ANSADE/IOM DTM survey March-April 2021; method changes compared with 2019."
+        },
+        "territorialScope": {
+          "fr": "Nouakchott seulement",
+          "en": "Nouakchott only"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sélection de pays d’origine et d’une ville, pas stock national.",
+          "en": "Selected origins and one city only, not national stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Stratégie Nationale de Gestion de la Migration et Plan d’Action — enquête ANSADE/OIM 2021",
+        "institution": "ANSADE / OIM / Ministère de l'Intérieur",
+        "url": "https://dgat.interieur.gov.mr/sites/default/files/2025-06/SNGM%20ET%20PA%202021%2020230_0_0.pdf#page=9",
+        "portal": null,
+        "referenceDate": "2021",
+        "publicationDate": "Fichier mis en ligne 2025-06",
+        "pageTable": "p. 8-9, diagnostic migration",
+        "indicator": {
+          "fr": "Migrants originaires d’Afrique subsaharienne et du Maghreb résidant à Nouadhibou",
+          "en": "Migrants from sub-Saharan Africa and the Maghreb living in Nouadhibou"
+        },
+        "value": 15032,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents estimés à Nouadhibou, 68% hommes.",
+          "en": "Estimated residents in Nouadhibou, 68% men."
+        },
+        "method": {
+          "fr": "Enquête ANSADE/OIM DTM 2021.",
+          "en": "ANSADE/IOM DTM survey 2021."
+        },
+        "territorialScope": {
+          "fr": "Nouadhibou seulement",
+          "en": "Nouadhibou only"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Une ville, sous-population, pas stock national.",
+          "en": "One city, subset, not national stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Projections démographiques Mauritanie 2023–2053",
+        "institution": "ANSADE",
+        "url": "https://documents.ansade.info/ANSADE_2023RGPH_Projections_demographiques.pdf#page=11",
+        "portal": null,
+        "referenceDate": "RGPH 2023",
+        "publicationDate": "2025",
+        "pageTable": "p. 11, section 4.2.5",
+        "indicator": {
+          "fr": "Solde migratoire positif calculé selon RGPH (limites signalées)",
+          "en": "Positive migration balance calculated from census (limitations flagged)"
+        },
+        "value": 57506,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Solde 57 506 personnes communiqué; émigration recensée sur les cinq dernières années.",
+          "en": "Reported positive balance 57,506 people; census emigration covers previous five years."
+        },
+        "method": {
+          "fr": "Rapport de projection fondé sur RGPH; ANSADE conclut que ce solde ne permet pas d’hypothèses fiables et retient un solde nul pour les projections.",
+          "en": "Census-based projection report; ANSADE concludes balance is unreliable for assumptions and adopts zero net migration for projections."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Solde, non stock ; hypothèse de projection nulle ne signifie pas absence de migration. Présence de réfugiés maliens peut influencer le solde.",
+          "en": "Balance, not stock; zero projection assumption does not mean no migration. Presence of Malian refugees may affect balance."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Données ministérielles disponibles, périmètres et temporalités variables, ne pas additionner.",
+      "en": "Ministry data available, varying coverage and timing, do not sum."
+    },
+    "sources": [
+      {
+        "title": "Rapport sur la stratégie nationale de régulation de l'immigration",
+        "institution": "Ministère de l'Intérieur et de la Décentralisation",
+        "url": "https://dgat.interieur.gov.mr/node/359",
+        "portal": "https://dgat.interieur.gov.mr/",
+        "referenceDate": "2025-12",
+        "publicationDate": "2025-12",
+        "pageTable": "Communiqué, chiffres clés",
+        "indicator": {
+          "fr": "Résidents légaux déclarés par ministère",
+          "en": "Legal residents reported by ministry"
+        },
+        "value": 45000,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents légaux déclarés, dont 24 000 Sénégalais; autre communiqué décrit « plus de 45 000 ».",
+          "en": "Legal residents reported, including 24,000 Senegalese; companion statement says more than 45,000."
+        },
+        "method": {
+          "fr": "Bilan de l'administration de l'intérieur ; base de registre détaillée non publiée.",
+          "en": "Interior Ministry reporting; detailed underlying register unpublished."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Périmètre des personnes couvertes non détaillé; ne pas confondre avec régularisations cumulées, réfugiés ou ensemble des résidents.",
+          "en": "Coverage not detailed; distinct from cumulative regularisations, refugees and all residents."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Rapport sur la stratégie nationale de régulation de l'immigration",
+        "institution": "Ministère de l'Intérieur et de la Décentralisation",
+        "url": "https://dgat.interieur.gov.mr/node/359",
+        "portal": "https://dgat.interieur.gov.mr/",
+        "referenceDate": "Depuis mi-2022 jusqu’à décembre 2025 (période stratégie)",
+        "publicationDate": "2025-12",
+        "pageTable": "Communiqué, chiffres clés",
+        "indicator": {
+          "fr": "Étrangers régularisés lors d’une opération depuis mi-2022",
+          "en": "Foreign nationals regularised in operation since mid-2022"
+        },
+        "value": 136000,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Opération de régularisation de 136 000 étrangers de 85 nationalités selon communiqué.",
+          "en": "Regularisation operation covering 136,000 foreign nationals of 85 nationalities according to release."
+        },
+        "method": {
+          "fr": "Bilan de l'administration de l'intérieur ; base de registre détaillée non publiée.",
+          "en": "Interior Ministry reporting; detailed underlying register unpublished."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Bilan d’opération, pas stock actuel ; rapport d’État CMW/C/MRT/RQ/2 §189–190 dit « plus de 136 000 » et tableau 146 993, différence à documenter.",
+          "en": "Operation reporting, not current stock; State report CMW/C/MRT/RQ/2 §§189–190 says more than 136,000 and table 146,993, discrepancy to document."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Rapport annuel de mise en œuvre de la SCAPP 2024",
+        "institution": "Ministère des Affaires économiques",
+        "url": "https://www.economie.gov.mr/sites/default/files/2025-05/RAMO%20SCAPP%202024_0.pdf#page=12",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025-05",
+        "pageTable": "p. 12 PDF, gouvernance",
+        "indicator": {
+          "fr": "Réfugiés déclarés en 2024",
+          "en": "Refugees reported in 2024"
+        },
+        "value": 260000,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés selon rapport (150 000 en 2023).",
+          "en": "Refugees per annual report (150,000 in 2023)."
+        },
+        "method": {
+          "fr": "Rapport de mise en œuvre de stratégie nationale, source primaire de l'État mais méthodologie statistique non détaillée.",
+          "en": "National strategy implementation report, primary state source but statistical methodology not specified."
+        },
+        "territorialScope": {
+          "fr": "Mauritanie",
+          "en": "Mauritania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population réfugiée spécifique; millésime 2024 sans date de référence précise; pas stock global de migrants.",
+          "en": "Specific refugee population; 2024 without exact reference date; not overall migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

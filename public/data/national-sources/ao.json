@@ -1,0 +1,233 @@
+{
+  "iso2": "ao",
+  "countryFr": "Angola",
+  "countryEn": "Angola",
+  "checkedAt": "2026-12-24T00:53:01.068595+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 676507,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Angola",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "uncertain",
+    "reason": {
+      "fr": "No comparable national all-age foreign-born stock verified; DHS percentages and register not equivalent.",
+      "en": "No comparable national all-age foreign-born stock verified; DHS percentages and register not equivalent."
+    }
+  },
+  "notes": {
+    "fr": "Recensement national récent, enquête migratoire par âge et registre disponibles ; aucune valeur nationale directement comparable vérifiée.",
+    "en": "Recent national census, survey by age and administrative register available; no directly comparable national total verified."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Le questionnaire couvre les migrations ; aucun effectif national de migrants n’a été vérifié dans le rapport consulté.",
+      "en": "The questionnaire covers migration; no national migrant count was verified in the report consulted."
+    },
+    "sources": [
+      {
+        "title": "Resultados Definitivos RGPH 2024",
+        "institution": "Instituto Nacional de Estatística (INE)",
+        "url": "https://censo2024.ine.gov.ao/Relatorio_Resultados_Definitivos_Censo.pdf#page=18",
+        "portal": null,
+        "referenceDate": "2024-09-19",
+        "publicationDate": "2025-11-20",
+        "pageTable": "p. 18",
+        "indicator": {
+          "fr": "Population résidente totale",
+          "en": "Total resident population"
+        },
+        "value": 36604681,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Total population; not an international migrant count",
+          "en": "Total population; not an international migrant count"
+        },
+        "method": {
+          "fr": "Census",
+          "en": "Census"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "No national migrant count verified in this report",
+          "en": "No national migrant count verified in this report"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Censo 2024 · Cunene · questionário",
+        "institution": "INE Angola",
+        "url": "https://censo2024.ine.gov.ao/cunene.pdf#page=193",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": "2025",
+        "pageTable": "p. 193, section IV MI.01–09",
+        "indicator": {
+          "fr": "Variables migratoires",
+          "en": "Migration variables"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": null,
+        "definition": {
+          "fr": "Nationality, country of birth, arrival, residence in 2019, reason, documents",
+          "en": "Nationality, country of birth, arrival, residence in 2019, reason, documents"
+        },
+        "method": {
+          "fr": "Census questionnaire",
+          "en": "Census questionnaire"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "uncertain",
+        "limitation": {
+          "fr": "Questionnaire not a tabulation of the migration count",
+          "en": "Questionnaire not a tabulation of the migration count"
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "Inquérito de Indicadores Múltiplos e de Saúde 2023–24",
+        "institution": "INE/MINSA/MINPLAN/ICF",
+        "url": "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638818795475855073.pdf#page=115",
+        "portal": null,
+        "referenceDate": "2023–2024",
+        "publicationDate": "2025-05",
+        "pageTable": "Tables 3.16.1–2",
+        "indicator": {
+          "fr": "Nés à l’étranger (15–49 ans)",
+          "en": "Born abroad (15–49): women"
+        },
+        "value": 2,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Respondents aged 15–49 of specified sex, born outside Angola",
+          "en": "Respondents aged 15–49 of specified sex, born outside Angola"
+        },
+        "method": {
+          "fr": "Weighted sample survey",
+          "en": "Weighted sample survey"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Age- and sex-specific percentages, rounded; not an all-age stock",
+          "en": "Age- and sex-specific percentages, rounded; not an all-age stock"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Inquérito de Indicadores Múltiplos e de Saúde 2023–24",
+        "institution": "INE/MINSA/MINPLAN/ICF",
+        "url": "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638818795475855073.pdf#page=115",
+        "portal": null,
+        "referenceDate": "2023–2024",
+        "publicationDate": "2025-05",
+        "pageTable": "Tables 3.16.1–2",
+        "indicator": {
+          "fr": "Nés à l’étranger (15–49 ans)",
+          "en": "Born abroad (15–49): men"
+        },
+        "value": 1,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "percent",
+          "en": "percent"
+        },
+        "definition": {
+          "fr": "Respondents aged 15–49 of specified sex, born outside Angola",
+          "en": "Respondents aged 15–49 of specified sex, born outside Angola"
+        },
+        "method": {
+          "fr": "Weighted sample survey",
+          "en": "Weighted sample survey"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Age- and sex-specific percentages, rounded; not an all-age stock",
+          "en": "Age- and sex-specific percentages, rounded; not an all-age stock"
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": null,
+    "sources": [
+      {
+        "title": "43,66% dos estrangeiros em Angola encontra-se na condição de trabalhador",
+        "institution": "Ministério do Interior / SME",
+        "url": "https://minint.gov.ao/web/noticias/4366percent-dos-estrangeiros-em-angola-encontra-se-na-condicao-de-trabalhador",
+        "portal": null,
+        "referenceDate": "2025",
+        "publicationDate": "2026-11-03",
+        "pageTable": "official release",
+        "indicator": {
+          "fr": "Étrangers enregistrés",
+          "en": "Registered foreign citizens"
+        },
+        "value": 189651,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "persons",
+          "en": "persons"
+        },
+        "definition": {
+          "fr": "Foreign citizens registered by SME; includes workers, residents, temporary status",
+          "en": "Foreign citizens registered by SME; includes workers, residents, temporary status"
+        },
+        "method": {
+          "fr": "Administrative register",
+          "en": "Administrative register"
+        },
+        "territorialScope": {
+          "fr": "national",
+          "en": "national"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Registration/status-based coverage and precise reference date not specified",
+          "en": "Registration/status-based coverage and precise reference date not specified"
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

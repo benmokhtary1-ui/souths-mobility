@@ -1,0 +1,204 @@
+{
+  "iso2": "ng",
+  "countryFr": "Nigéria",
+  "countryEn": "Nigeria",
+  "checkedAt": "2026-12-24T03:59:46.488199+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 1403281,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C R",
+    "destinationName": "Nigeria",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Nationalité 2006 vs base C R 2024; rapport primaire détaillé non localisé, différences temporelles et réfugiés.",
+      "en": "2006 citizenship vs C R 2024; detailed primary census not located, dates and refugee adjustment differ."
+    }
+  },
+  "notes": {
+    "fr": "Dernier recensement 2006; étude nationale 2023 dix États et FCT; données NAPTIP.",
+    "en": "Latest census 2006; 2023 study ten states/territories; NAPTIP data."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Compte national republié dans profil conjoint; tableau NPopC original non localisé.",
+      "en": "National count republished in joint profile; original NPopC table not located."
+    },
+    "sources": [
+      {
+        "title": "Migration in Nigeria – A Country Profile 2014",
+        "institution": "Government of Nigeria / IOM",
+        "url": "https://publications.iom.int/system/files/pdf/mp_nigeria.pdf#page=42",
+        "portal": null,
+        "referenceDate": "2006",
+        "publicationDate": "2014",
+        "pageTable": "table4 pp22–23",
+        "indicator": {
+          "fr": "Résidents de nationalité étrangère",
+          "en": "Foreign nationals resident"
+        },
+        "value": 999273,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "513 308 CEDEAO, 158 788 autres Africains, 327 177 non-Africains.",
+          "en": "513,308 ECOWAS, 158,788 other Africans, 327,177 non-Africans."
+        },
+        "method": {
+          "fr": "Compte national NPopC reproduit dans profil.",
+          "en": "NPopC national count reproduced in profile."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Citoyenneté, non naissance; source primaire détaillée non localisée.",
+          "en": "Citizenship, not birthplace; detailed primary source not located."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête NBS sur migrants potentiels et de retour; non représentative de tous les résidents.",
+      "en": "NBS study of intending/returned migrants; not all residents."
+    },
+    "sources": [
+      {
+        "title": "Awareness and Perception of Intending and Returned Migrants on the Dangers of Irregular Migration 2023",
+        "institution": "NBS",
+        "url": "https://nigerianstat.gov.ng/pdfuploads/MIGRATION%20SURVEY%20REPORT%202023.pdf#page=38",
+        "portal": null,
+        "referenceDate": "2023",
+        "publicationDate": "2024",
+        "pageTable": "fig 5.6 PDF38",
+        "indicator": {
+          "fr": "Migrants de retour interrogés déclarant retour volontaire",
+          "en": "Surveyed return migrants reporting voluntary return"
+        },
+        "value": 94.3,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "3,5% retour volontaire assisté, 2,1% involontaire.",
+          "en": "3.5% assisted voluntary, 2.1% involuntary."
+        },
+        "method": {
+          "fr": "4 000 ménages ciblés dans dix États/territoires; sélection systématique.",
+          "en": "4,000 target households in ten states/territories; systematic selection."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Indicateur distinct du stock ONU.",
+          "en": "Indicator distinct from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Données NAPTIP dans publication statistique nationale.",
+      "en": "NAPTIP data in official statistical publication."
+    },
+    "sources": [
+      {
+        "title": "Demographic Bulletin 2023",
+        "institution": "NBS / NAPTIP",
+        "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392/Demographic%20Bulletin%202023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2023",
+        "publicationDate": "2025-12",
+        "pageTable": "table5.5 pp27–28",
+        "indicator": {
+          "fr": "Victimes nigérianes de traite retournées",
+          "en": "Nigerian trafficking victims returned"
+        },
+        "value": 423,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "80 hommes; 343 femmes.",
+          "en": "80 men; 343 women."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Activités de protection, non prévalence ou stock migrant.",
+          "en": "Protection activities, not prevalence or migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Demographic Bulletin 2023",
+        "institution": "NBS / NAPTIP",
+        "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/182/download/1392/Demographic%20Bulletin%202023.pdf#page=28",
+        "portal": null,
+        "referenceDate": "2023",
+        "publicationDate": "2025-12",
+        "pageTable": "table5.4",
+        "indicator": {
+          "fr": "Victimes interceptées",
+          "en": "Intercepted victims"
+        },
+        "value": 980,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "202 hommes, 778 femmes.",
+          "en": "202 men, 778 women."
+        },
+        "method": {
+          "fr": "Données administratives.",
+          "en": "Administrative data."
+        },
+        "territorialScope": {
+          "fr": "Nigeria",
+          "en": "Nigeria"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Indicateur distinct du stock ONU.",
+          "en": "Indicator distinct from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

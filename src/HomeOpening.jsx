@@ -48,7 +48,7 @@ export function OpeningArt({lang='fr'}) {
     </div>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
     <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans le périmètre africain','within the African scope')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors de ce périmètre','outside this scope')}</span></div></div>
-    <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · matrice origine–résidence · stock, non flux','AMH calculation · origin–residence matrix · stock, not flows')} <ExternalLink size={13} aria-hidden="true"/></a>
+    <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · origine par naissance ou, à défaut, citoyenneté · stock, non flux','AMH calculation · origin by birthplace or, where unavailable, citizenship · stock, not flows')} <ExternalLink size={13} aria-hidden="true"/></a>
   </figure>;
 }
 
@@ -126,7 +126,7 @@ export function ProjectAnalysis({lang,exportsBar}){
     <div className="framing-copy">
       {note.orientation.map((p,i)=><p key={i}>{p}</p>)}
       {note.chapters.map(({id,title,paragraphs})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
-        <span id={'story-title-'+id} className="framing-anchor" aria-hidden="true"/>
+        <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>
         {paragraphs.map((p,i)=><p key={i}>{p}{cite(note.paragraphRefs[id][i])}</p>)}
       </div>)}
       <p className="framing-outlook">{L('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar,','The project builds in part on Yassine Ben Mokhtar’s doctoral research,')} <cite>Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national</cite> {L('(Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','(International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')}</p>

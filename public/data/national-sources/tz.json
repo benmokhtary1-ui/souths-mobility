@@ -1,0 +1,204 @@
+{
+  "iso2": "tz",
+  "countryFr": "Tanzanie",
+  "countryEn": "Tanzania",
+  "checkedAt": "2026-12-24T05:00:45.161544+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 462371,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "United Republic of Tanzania",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Recensement 2022 par citoyenneté (77 235 non-Tanzaniens nés en Tanzanie); série DESA mi-2024 à périmètre et ajustements potentiellement différents; pas d'écart interprétable.",
+      "en": "2022 citizenship-based census (77,235 non-Tanzanians born in Tanzania); mid-2024 DESA series potentially different scope and adjustments; no interpretable gap."
+    }
+  },
+  "notes": {
+    "fr": "Le rapport thématique est daté de novembre 2025; mis en ligne en 2026. Les monographies dérivent du recensement.",
+    "en": "Monograph dated November 2025, uploaded in 2026; derived from the census."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "PHC 2022, Tanzanie continentale et Zanzibar.",
+      "en": "2022 PHC, Mainland Tanzania and Zanzibar."
+    },
+    "sources": [
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=93",
+        "portal": "https://sensa.nbs.go.tz/dissemination/results",
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "p.65 §3.3; résumé p.v PDF p.8",
+        "indicator": {
+          "fr": "Personnes recensées non-tanzaniennes",
+          "en": "Enumerated non-Tanzanians"
+        },
+        "value": 283267,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Citoyenneté non-tanzanienne, 0,5 % des recensés; inclut 77 235 personnes nées en Tanzanie.",
+          "en": "Non-Tanzanian citizenship, 0.5% of census population; includes 77,235 born in Tanzania."
+        },
+        "method": {
+          "fr": "Recensement numérique national PHC.",
+          "en": "National digital population census."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale (275 986) et Zanzibar (7 281).",
+          "en": "Mainland Tanzania (275,986) and Zanzibar (7,281)."
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Nationalité et lieu de naissance ne sont pas équivalents; date différente du stock ONU.",
+          "en": "Citizenship and birthplace are not equivalent; date differs from UN stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Migration and Urbanization in Tanzania",
+        "institution": "NBS / OCGS Zanzibar",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=8",
+        "portal": null,
+        "referenceDate": "2022-08-23",
+        "publicationDate": "2025-11",
+        "pageTable": "Résumé p.v, chap.4",
+        "indicator": {
+          "fr": "Migrants internes de travail âgés de 15 ans et plus",
+          "en": "Internal labour migrants aged 15+"
+        },
+        "value": 3280551,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Migrants internes de travail; 84,3% employés, 9,7% inactifs et 6% chômeurs.",
+          "en": "Internal labour migrants; 84.3% employed, 9.7% inactive and 6% unemployed."
+        },
+        "method": {
+          "fr": "Analyse PHC 2022.",
+          "en": "Analysis of PHC 2022."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie",
+          "en": "Tanzania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Sous-population de travailleurs/migration pour le travail; pas stock international.",
+          "en": "Labour migration subgroup; not international stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Plus récente ILFS2025 : module migration disponible au catalogue https://microdata.nbs.go.tz/index.php/catalog/65 ; aucune estimation pondérée de migration localisée.",
+      "en": "Newer 2025 ILFS has migration module; weighted migration estimates not located."
+    },
+    "sources": [
+      {
+        "title": "2020/21 Integrated Labour Force Survey Analytical Report",
+        "institution": "NBS / OCGS",
+        "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1705503839-2020_21_ILFS_Analytical_Report.pdf#page=40",
+        "portal": null,
+        "referenceDate": "2020-07–2021-06",
+        "publicationDate": "2022",
+        "pageTable": "Table 3.6 p.19 PDF p.40",
+        "indicator": {
+          "fr": "Part des 15 ans et plus ayant migré vers le lieu actuel",
+          "en": "Share of age 15+ who moved from another area"
+        },
+        "value": 20.5,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Résidence ailleurs auparavant; inclut mobilités internes.",
+          "en": "Previously resident elsewhere; includes internal mobility."
+        },
+        "method": {
+          "fr": "Sondage ménages ILFS national pondéré.",
+          "en": "Weighted national household labour-force survey."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie continentale et Zanzibar",
+          "en": "Mainland Tanzania and Zanzibar"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Proportion tous types de migration, âge 15+, pas stock international.",
+          "en": "All migration types age 15+, not migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Nombre de titres délivrés et non nombre de titulaires uniques.",
+      "en": "Permits issued, not unique permit holders."
+    },
+    "sources": [
+      {
+        "title": "Economic Survey 2024",
+        "institution": "Ministry of Finance",
+        "url": "https://www.mof.go.tz/uploads/documents/en-1757496956-ECONOMIC%20SURVEY%20BOOK%2C%202024%20SEPT_SENT%20FINAL.pdf#page=259",
+        "portal": "https://eservices.immigration.go.tz/online/web/permit/guidelines",
+        "referenceDate": "2024",
+        "publicationDate": "2025-09",
+        "pageTable": "p.238 §436",
+        "indicator": {
+          "fr": "Titres de séjour délivrés",
+          "en": "Residence permits issued"
+        },
+        "value": 22500,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "titres",
+          "en": "permits"
+        },
+        "definition": {
+          "fr": "Titres délivrés en 2024; 20 191 en 2023.",
+          "en": "Permits issued in 2024; 20,191 in 2023."
+        },
+        "method": {
+          "fr": "Bilan administratif des services d'immigration.",
+          "en": "Administrative immigration service reporting."
+        },
+        "territorialScope": {
+          "fr": "Tanzanie",
+          "en": "Tanzania"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Flux de délivrances pouvant comprendre renouvellements; ni stock ni personnes uniques.",
+          "en": "Issuance flow may include renewals; neither stock nor unique persons."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

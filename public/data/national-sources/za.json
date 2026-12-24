@@ -1,0 +1,166 @@
+{
+  "iso2": "za",
+  "countryFr": "Afrique du Sud",
+  "countryEn": "South Africa",
+  "checkedAt": "2026-12-24T00:53:19+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 2631100,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "South Africa",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Nés à l’étranger des deux côtés, mais dates et méthode diffèrent; UN DESA code B R. Écart brut 212 903, non mesure d’erreur.",
+      "en": "Foreign-born basis on both sides, but dates and methodology differ; UN DESA B R. Raw difference 212,903, not an error measure."
+    }
+  },
+  "notes": {
+    "fr": "Recensement officiel et rapport Stats SA sections 1 et 2 lues; 2,4 millions est le résultat précis du recensement, pas une projection.",
+    "en": "Official census and Stats SA report sections 1 and 2 inspected; 2.4 million is the actual census result, not a projection."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "Nuit de référence 2–3 février vérifiée dans Stats SA P0301.5, https://census.statssa.gov.za/assets/documents/2022/P030152022.pdf#page=54.",
+      "en": "Reference night 2–3 February verified in Stats SA P0301.5, https://census.statssa.gov.za/assets/documents/2022/P030152022.pdf#page=54."
+    },
+    "sources": [
+      {
+        "title": "Census 2022: Statistical Release P0301.4",
+        "institution": "Statistics South Africa (Stats SA)",
+        "url": "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf#page=41",
+        "portal": null,
+        "referenceDate": "2022-02-02/03 (census night)",
+        "publicationDate": "2023-10-10",
+        "pageTable": "p.29, Figure 3.1",
+        "indicator": {
+          "fr": "Population née hors d’Afrique du Sud",
+          "en": "Population born outside South Africa"
+        },
+        "value": 2418197,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes recensées nées à l’étranger, toutes nationalités.",
+          "en": "Census population born abroad, regardless of nationality."
+        },
+        "method": {
+          "fr": "Recensement de facto, modes CAPI/CAWI/CATI, ajustements de couverture via enquête post-censitaire.",
+          "en": "De facto census, CAPI/CAWI/CATI modes, coverage adjustments through post-enumeration survey."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Recensement février 2022, estimation UN DESA juillet 2024 B R et ajustement protection. Le recensement de facto et la couverture des migrants doivent être pris en compte.",
+          "en": "February 2022 census, July 2024 UN DESA B R estimate includes protection adjustment. De facto enumeration and migrant coverage require caution."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Le profil migratoire compile plusieurs sources; ne pas traiter sa réédition des données RGPH comme preuve indépendante.",
+      "en": "The profile compiles multiple sources; its republication of census results is not independent evidence."
+    },
+    "sources": [
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023, report 03-09-17",
+        "institution": "Stats SA (QLFS migration module)",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf",
+        "portal": null,
+        "referenceDate": "2022-Q3",
+        "publicationDate": "2024-03-26",
+        "pageTable": "p.27, Table 2.2",
+        "indicator": {
+          "fr": "Actifs occupés nés hors d’Afrique du Sud",
+          "en": "Employed persons born outside South Africa"
+        },
+        "value": 1396826,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes, estimation pondérée",
+          "en": "people, weighted estimate"
+        },
+        "definition": {
+          "fr": "Personnes en emploi âgées de 15–64 ans, nées à l’étranger; 8,9 % de l’emploi total (15 761 396).",
+          "en": "Employed people aged 15–64 born abroad; 8.9% of total employment (15,761,396)."
+        },
+        "method": {
+          "fr": "QLFS trimestrielle représentative d’environ 32 000 unités d’habitation; module migration tous les cinq ans.",
+          "en": "Quarterly representative QLFS of about 32,000 dwelling units; migration module every five years."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud, population en âge de travailler enquêtée",
+          "en": "South Africa, working-age survey population"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "L’échantillon peut manquer des migrants concentrés géographiquement; le résultat ne mesure que l’emploi et non le stock total.",
+          "en": "Sample may miss spatially clustered migrants; employment count is not the total migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Un chiffre administratif historique vérifié; une série nationale récente de l’ensemble des titres valides n’a pas été localisée.",
+      "en": "A verified historical administrative figure; no recent national series of all valid permits located."
+    },
+    "sources": [
+      {
+        "title": "Migration Profile Report for South Africa: A Country Profile 2023 — Section immigration administrative",
+        "institution": "Stats SA, d’après Documented Immigrants in SA (2016)",
+        "url": "https://www.statssa.gov.za/publications/03-09-17/03-09-172023.pdf",
+        "portal": null,
+        "referenceDate": "2015",
+        "publicationDate": "2024-03-26",
+        "pageTable": "p.14, Figure 1.1 / Figure 1.2",
+        "indicator": {
+          "fr": "Permis de séjour temporaire délivrés en 2015",
+          "en": "Temporary residence permits issued in 2015"
+        },
+        "value": 75076,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "permis délivrés",
+          "en": "permits issued"
+        },
+        "definition": {
+          "fr": "Nombre d’actes de délivrance de permis temporaires pendant l’année; le rapport recense également 6 397 permis permanents.",
+          "en": "Acts of temporary permit issuance during the year; the report also records 6,397 permanent permits."
+        },
+        "method": {
+          "fr": "Série administrative compilée dans le profil national, source Stats SA Documented Immigrants 2016.",
+          "en": "Administrative series compiled in national profile, based on Stats SA Documented Immigrants 2016."
+        },
+        "territorialScope": {
+          "fr": "Afrique du Sud",
+          "en": "South Africa"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Flux d’actes administratifs, anciens millésimes, ni stock de titulaires valides ni nombre total de migrants.",
+          "en": "Flows of administrative acts, historical dates, neither valid permit holder stock nor all migrants."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

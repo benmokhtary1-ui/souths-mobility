@@ -65,6 +65,8 @@ import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
 import './system.css';
 import './flow.css';
+import './national-sources.css';
+import {NationalSourceRegistry,NationalProfileSources} from './NationalSources.jsx';
 import './harmony.css'; // shared final visual grammar
 import Sources from './Sources.jsx';
 import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
@@ -675,7 +677,7 @@ const useAncresDeCitation = (lang, tab) => {
       const cible = document.getElementById(id) || (Object.hasOwn(editorialAnchors,id)?document.getElementById(editorialAnchors[id]):null);
       if (!cible) return false;
       for(let node=cible;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
-      if(cible.matches('[id^="term-"],[id^="source-"]')){
+      if(cible.matches('[id^="term-"],[id^="source-"],#national-sources,#national-profile-sources')){
         const focus=cible.querySelector('summary')||cible;
         if(!focus.hasAttribute('tabindex')&&focus.tagName!=='A')focus.tabIndex=-1;
         focus.focus({preventScroll:true});
@@ -3328,7 +3330,7 @@ const mapIndicators = [
     // zero ». `Number(null)` vaut zero et peindrait ces pays au bas de
     // l echelle, avec ceux qui n accueillent vraiment personne.
     unit: '', get: c => (c.refugees_hosted === null || c.refugees_hosted === undefined ? null : Number(c.refugees_hosted)),
-    hint: { fr: "Réfugiés sous mandat du HCR présents dans le pays (HCR, 2024).", en: "Refugees under UNHCR mandate present in the country (UNHCR, 2024)." },
+    hint: { fr: "Réfugiés présents dans le pays selon la catégorie statistique du HCR (2024), qui inclut certaines protections complémentaires ou temporaires.", en: "Refugees present in country under the UNHCR statistical category (2024), including certain complementary or temporary protection categories." },
     plain:{fr:"Effectif recensé par pays d’asile. Les Seychelles et São Tomé-et-Príncipe ne figurent pas dans cet extrait. Cabo Verde et la Sierra Leone ont une valeur publiée de zéro.",en:"Counts by country of asylum. Seychelles and São Tomé and Príncipe are absent from this extract. Cabo Verde and Sierra Leone have reported zeroes."},
   },
   ...Object.values(PAIRED_LAYERS).filter(m=>m.extra).map(m=>({key:m.key,label:m.label,unit:m.unit,get:c=>pairedValue(c,m.key)??NaN,hint:m.plain,plain:m.plain})),
@@ -5017,8 +5019,9 @@ const TabHome = ({ text, lang }) => (
     <PageHeader badge="AFRICAN MOBILITY HUB" front plate="Pl. II"
       lang={lang} title={text.headers.home.title} highlight={text.headers.home.highlight}
       desc={text.headers.home.desc} icon={Globe}/>
-    <HomeNote lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}}/>}/>
+    <HomeNote lang={lang}/>
     <ReadingJourney lang={lang}/>
+    <BarreSection lang={lang} report={{id:'home'}}/>
   </div>
 );
 
@@ -5383,14 +5386,14 @@ const stcSessions = [
   { num: { fr: "2e session", en: "2nd session" }, date: { fr: "16-21 oct. 2017, Kigali", en: "16-21 Oct. 2017, Kigali" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Libre circulation, MPFA, passeport africain", en: "Free movement, MPFA, African passport" }, outcome: { fr: "Tournant normatif : validation technique du Protocole sur la libre circulation des personnes, adoption du Cadre de politique migratoire révisé (MPFA 2018-2030) et de son plan d’action décennal.", en: "Normative turning point: technical validation of the Free Movement of Persons Protocol, adoption of the revised Migration Policy Framework (MPFA 2018-2030) and its ten-year action plan." } },
   { num: { fr: "3e session", en: "3rd session" }, date: { fr: "5-8 nov. 2019, Addis-Abeba", en: "5-8 Nov. 2019, Addis Ababa" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Réfugiés (thème de l’année), architecture institutionnelle", en: "Refugees (theme of the year), institutional architecture" }, outcome: { fr: "Densification par outillage : adoption des projets de statuts de quatre agences clés (OAM, AIR, COC, Agence humanitaire africaine) ; validation de la position sur l’apatridie.", en: "Densification through institution-building: adoption of draft statutes for four key agencies (AMO, AIR, COC, African Humanitarian Agency); validation of the position on statelessness." } },
   { num: { fr: "4e session", en: "4th session" }, date: { fr: "23-24 mai 2022, Malabo", en: "23-24 May 2022, Malabo" }, format: { fr: "Ministérielle (Sommet extraordinaire)", en: "Ministerial (Extraordinary Summit)" }, focus: { fr: "Urgence humanitaire, climat, nutrition", en: "Humanitarian emergency, climate, nutrition" }, outcome: { fr: "Traduction politique : préparation de la Déclaration de Malabo, conversion de l’agenda politique d’urgence en mandats techniques et mécanismes de suivi post-sommet.", en: "Political translation: preparation of the Malabo Declaration, converting the emergency political agenda into technical mandates and post-summit follow-up mechanisms." } },
-  { num: { fr: "5e session", en: "5th session" }, date: { fr: "10-14 nov. 2025, Addis-Abeba", en: "10-14 Nov. 2025, Addis Ababa" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Retour/réadmission/réintégration, GCM, traite et trafic", en: "Return/readmission/reintegration, GCM, trafficking and smuggling" }, outcome: { fr: "Virage opérationnel. Adoption des lignes directrices continentales sur le retour et la réintégration durable, des plans d’action sur la traite et le trafic, et du plan d’action africain de mise en œuvre du GCM. Examen des rapports de l’OAM, du COC et de l’ACSRM.", en: "Operational shift: adoption of continental guidelines on return and sustainable reintegration, action plans on trafficking and smuggling, and the African action plan for implementing the GCM; review of AMO, COC, and ACSRM reports." } },
+  { num: { fr: "5e session", en: "5th session" }, date: { fr: "10-14 nov. 2025, Addis-Abeba", en: "10-14 Nov. 2025, Addis Ababa" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Retour/réadmission/réintégration, GCM, traite et trafic", en: "Return/readmission/reintegration, GCM, trafficking and smuggling" }, outcome: { fr: "Validation par le CTS de lignes directrices sur le retour, la réadmission et la réintégration durable, puis aval du Conseil exécutif en février 2026 (EX.CL/Dec.1324(XLVIII), §10). Les ateliers d’août et novembre 2026 préparent la mise en œuvre ; ils n’établissent pas à eux seuls une réforme nationale. Examen des rapports de l’OAM, du COC et de l’ACSRM.", en: "STC validation of continental guidelines on return, readmission and sustainable reintegration, followed by Executive Council endorsement in February 2026 (EX.CL/Dec.1324(XLVIII), §10). Workshops in August and November 2026 prepare implementation; they do not in themselves establish national reform. Review of AMO, COC and ACSRM reports." } },
 ];
 
 const pafomSessions = [
   { num: "PAFoM 1", date: { fr: "Accra, 16-18 sept. 2015", en: "Accra, 16-18 Sept. 2015" }, focus: { fr: "Mobilité intrarégionale, libre circulation, migration de travail", en: "Intra-regional mobility, free movement, labour migration" }, outcome: { fr: "Point de départ du forum comme scène continentale de coordination ; nourrit la préparation africaine du Sommet de La Valette.", en: "Starting point for the forum as a continental coordination venue; fed into African preparation for the Valletta Summit." } },
   { num: "PAFoM 2", date: { fr: "Lusaka, 4-6 mai 2016", en: "Lusaka, 4-6 May 2016" }, focus: { fr: "Facilitation des mobilités, commerce, gestion intégrée des frontières", en: "Mobility facilitation, trade, integrated border management" }, outcome: { fr: "Prolonge la dynamique d’Accra en liant explicitement mobilité, commerce et intégration régionale.", en: "Extends the Accra momentum by explicitly linking mobility, trade, and regional integration." } },
   { num: "PAFoM 3", date: { fr: "Kampala, 15-17 mai 2017", en: "Kampala, 15-17 May 2017" }, focus: { fr: "Préparation de la position africaine sur le GCM", en: "Preparing the African position on the GCM" }, outcome: { fr: "Cadre initial de discussion et de consultation africaine sur le Pacte mondial pour les migrations.", en: "Initial framework for African discussion and consultation on the Global Compact for Migration." } },
-  { num: "PAFoM 4", date: { fr: "Djibouti, 19-21 nov. 2018", en: "Djibouti, 19-21 Nov. 2018" }, focus: { fr: "Libre circulation et bénéfices du régime continental", en: "Free movement and benefits of the continental regime" }, outcome: { fr: "Recentre les échanges sur les bénéfices de la libre circulation après l’adoption du Protocole de Kigali.", en: "Refocuses discussion on the benefits of free movement following the Kigali Protocol’s adoption." } },
+  { num: "PAFoM 4", date: { fr: "Djibouti, 19-21 nov. 2018", en: "Djibouti, 19-21 Nov. 2018" }, focus: { fr: "Libre circulation et bénéfices du régime continental", en: "Free movement and benefits of the continental regime" }, outcome: { fr: "Recentre les échanges sur les bénéfices de la libre circulation après l’adoption du protocole continental de 2018.", en: "Refocuses discussion on the benefits of free movement following the adoption of the 2018 continental protocol." } },
   { num: "PAFoM 5", date: { fr: "Le Caire, sept. 2019", en: "Cairo, Sept. 2019" }, focus: { fr: "Données migratoires et recherche pour des politiques fondées sur la preuve", en: "Migration data and research for evidence-based policy" }, outcome: { fr: "Déplace l’agenda vers la production de données comme condition d’une gouvernance migratoire outillée.", en: "Shifts the agenda toward data production as a precondition for well-equipped migration governance." } },
   { num: "PAFoM 6", date: { fr: "Dakar, 11-12 sept. 2021", en: "Dakar, 11-12 Sept. 2021" }, focus: { fr: "Gouvernance de la migration de travail en contexte pandémique", en: "Labour migration governance in the pandemic context" }, outcome: { fr: "Recentre le forum sur la migration de travail, la reprise socio-économique et l’intégration continentale.", en: "Refocuses the forum on labour migration, socio-economic recovery, and continental integration." } },
   { num: "PAFoM 7", date: { fr: "Kigali, 18-21 oct. 2022", en: "Kigali, 18-21 Oct. 2022" }, focus: { fr: "Changement climatique, mobilité humaine et déplacements", en: "Climate change, human mobility, and displacement" }, outcome: { fr: "Ouvre plus nettement le forum aux liens entre climat, mobilité et résilience des communautés.", en: "Opens the forum more clearly to the links between climate, mobility, and community resilience." } },
@@ -6204,7 +6207,8 @@ const TabForced = ({ text, lang, children }) => {
             "Côte d’Ivoire accounts for a large share of recorded cases. Counts also depend on identification and registration systems; missing observations do not establish the absence of statelessness."
           )}
         />
-
+        <Prose lang={lang}>{L('Le protocole africain relatif au droit à la nationalité et à l’éradication de l’apatridie a été adopté le 18 février 2024. Son entrée en vigueur requiert quinze dépôts ; le registre officiel ne l’indique pas en vigueur.', 'The African protocol on the right to nationality and eradication of statelessness was adopted on 18 February 2024. Entry into force requires fifteen deposits; the official register does not indicate it is in force.')}</Prose>
+        <Sources lang={lang} items={[{label:L('UA · Protocole sur la nationalité et l’apatridie','AU · Nationality and statelessness protocol'),url:'https://www.au.int/index.php/en/treaties/protocol-african-charter-human-and-peoples-rights-relating-specific-aspects-right'}]}/>
 </div>
         {/* Ce qu’un etat instantane masquait : la pente sur dix ans. */}
         <EditorialDepth continuous title={L('Évolution des populations suivies par le HCR · 2014–2024','Change in populations monitored by UNHCR · 2014–2024')}>
@@ -7408,7 +7412,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <CounterpointFacts items={[
                 { when: "2014", what: tr({ fr: "Le projet de passeport continental est arrêté comme projet phare de l’Agenda 2063.", en: "The continental passport is agreed as an Agenda 2063 flagship project." }, lang)},
                 { when: tr({ fr: "17 juil. 2016", en: "17 July 2016" }, lang), what: tr({ fr: "Lancement du passeport de l’UA à l’ouverture du 27e Sommet, à Kigali. La présidente de la Commission, Nkosazana Dlamini-Zuma, en remet les premiers exemplaires au président en exercice Idriss Déby Itno et au président Paul Kagame.", en: "The AU passport is launched at the opening of the 27th Summit in Kigali: the first copies are handed to AU Chairperson Idriss Déby Itno and President Paul Kagame by AUC Chairperson Nkosazana Dlamini-Zuma." }, lang)},
-                { when: "2018", what: tr({ fr: "Le Protocole sur la libre circulation des personnes est adopté à Kigali — c’est lui qui doit donner au passeport sa portée juridique.", en: "The Protocol on Free Movement of Persons is adopted in Kigali — it is what would give the passport its legal reach." }, lang)},
+                { when: "2018", what: tr({ fr: "Le Protocole sur la libre circulation des personnes est adopté à Addis-Abeba le 29 janvier — c’est lui qui doit donner au passeport sa portée juridique.", en: "The Protocol on Free Movement of Persons is adopted in Addis Ababa on 29 January — it is what would give the passport its legal reach." }, lang)},
               ]} />
 
               <Prose className="text-start" lang={lang}>{tr({"fr":"Le dépôt d’un instrument de ratification et l’entrée en vigueur du traité sont deux étapes distinctes. Les conditions figurent dans les clauses finales de chaque texte.","en":"Deposit and entry into force are distinct steps. Each instrument sets out its own conditions."}, lang)}</Prose>
@@ -7834,7 +7838,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     fullName={tr({ fr: "Centre d’études et de recherche sur les migrations", en: "African Centre for the Study and Research on Migration" }, lang)}
                     seat={tr({ fr: "Bamako, Mali", en: "Bamako, Mali" }, lang)}
                     founded={tr({ fr: "décidé 2020 — lancé 2021", en: "decided 2020 — launched 2021" }, lang)}
-                    source={{ url: "https://au.int/", label: tr({ fr: "Union africaine", en: "African Union" }, lang)}}
+                    source={{ url: "https://www.au.int/sites/default/files/decisions/46189-EX_CL_Decisions_E.pdf#page=38", label: tr({ fr: "Conseil exécutif · décision 1324, §9", en: "Executive Council · Decision 1324, §9" }, lang)}}
                   >
                     {tr({"fr": "Le Centre publie les African Migration Policy Briefs et accompagne les États et les communautés régionales dans le suivi des politiques migratoires.", "en": "The Centre publishes African Migration Policy Briefs and helps states and regional communities monitor migration policies."},lang)}
                   </AuAgencyCard>
@@ -7843,9 +7847,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     lang={lang}
                     acronym="COC"
                     fullName={tr({ fr: "Centre opérationnel continental de Khartoum", en: "Continental Operational Centre in Khartoum" }, lang)}
-                    seat={tr({ fr: "Khartoum, Soudan", en: "Khartoum, Sudan" }, lang)}
+                    seat={tr({ fr: "Siège statutaire : Khartoum ; relocalisation intérimaire au siège UA signalée en février 2026", en: "Statutory seat: Khartoum; interim relocation to AU headquarters reported in February 2026" }, lang)}
                     founded={tr({ fr: "statut propre", en: "own statute" }, lang)}
-                    source={{ url: "https://au.int/", label: tr({ fr: "Union africaine", en: "African Union" }, lang)}}
+                    source={{ url: "https://www.au.int/sites/default/files/decisions/46189-EX_CL_Decisions_E.pdf#page=38", label: tr({ fr: "Conseil exécutif · décision 1324, §9", en: "Executive Council · Decision 1324, §9" }, lang)}}
                   >
                     {tr({"fr": "Le Centre a pour mandat de faciliter la coopération policière entre États africains contre la traite des personnes et le trafic illicite de migrants.", "en": "The Centre’s mandate is to facilitate police cooperation among African states against human trafficking and migrant smuggling."},lang)}
                   </AuAgencyCard>
@@ -8606,6 +8610,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
         <Sources lang={lang} items={[{label:"UNSD · Measuring international migration · annexe 3",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"},{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
             </Reperes>
+
+      <NationalSourceRegistry lang={lang}/>
+      <Prose lang={lang}>{L('Le registre récent et la compilation historique suivante répondent à des questions différentes. Les questionnaires du cycle 2010 permettent d’examiner comment les migrations étaient mesurées à cette période, sans évaluer la qualité des recensements actuels.','The recent register and the historical compilation below address different questions. The 2010-round questionnaires show how migration was measured at that time; they do not assess current census quality.')}</Prose>
 
       <BandeChiffres lang={lang}
         chiffres={headline.map(h => ({ valeur: h.val, quoi: h.lbl, source: h.sub }))} />
@@ -9696,7 +9703,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const hash=location.hash;
   const keepHash=(tab==='home'&&(/^#(?:note|parcours|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
-    (tab==='sources'&&hash==='#data')||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps')||
+    (tab==='sources'&&['#data','#national-sources'].includes(hash))||(tab==='atlas'&&!!detail&&hash==='#national-profile-sources')||(tab==='data'&&hash==='#comparateur')||(corridorView&&hash==='#corridor-maps')||
     (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|methode|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
@@ -10788,6 +10795,8 @@ export default function App() {
                     en: 'No census series is recorded for this entity.',
                   }, lang)}</Prose>
                 )}
+
+                {display.iso2&&<NationalProfileSources iso2={display.iso2} lang={lang}/>}
 
                 <p className="fiche-reserve">
                   <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

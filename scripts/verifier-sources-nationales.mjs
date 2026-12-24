@@ -43,5 +43,35 @@ const bi=registry.records.find(c=>c.iso2==='bi');
 if(bi)assert.ok(bi.migration_survey_report.sources.some(s=>s.value===null&&/0.8|0,8/.test(s.limitation.en)));
 const csv=readFileSync(join(dir,'observations.csv'),'utf8');
 assert.ok(csv.startsWith('\ufeff"iso2"'));
-for(const c of registry.records)assert.ok(csv.includes('"'+c.iso2+'"'));
-console.log(registry.records.length+' pays, '+observations+' références/observations : périmètres, dates, bornes, données manquantes et série UN DESA vérifiés.');
+// RFC-style quoted cells: preserve escaped quotes, newlines, Unicode and
+// explicit missing values rather than using split(',').
+function parseCSV(text) {
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=1;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=false;}else cell+=c;}
+  else if(c==='"'){quoted=true;}
+  else if(c===','){row.push(cell);cell='';}
+  else if(c==='\r'&&text[i+1]==='\n'){row.push(cell);rows.push(row);row=[];cell='';i++;}
+  else cell+=c;
+ }
+ assert.equal(quoted,false);assert.equal(row.length,0);assert.equal(cell,'');return rows;
+}
+const [headers,...rows]=parseCSV(csv);
+const entries=rows.map(r=>{assert.equal(r.length,headers.length);return Object.fromEntries(headers.map((h,i)=>[h,r[i]]));});
+const expected=registry.records.flatMap(c=>cats.flatMap(k=>(c[k].sources.length?c[k].sources:[null]).map(s=>({c,k,s}))));
+assert.equal(entries.length,expected.length);
+const encoded=x=>x==null?'':typeof x==='string'&&/^[=+@-]/.test(x)?"'"+x:String(x);
+for(let i=0;i<expected.length;i++){
+ const {c,k,s}=expected[i],e=entries[i];
+ const fields={iso2:c.iso2,category:k,status:c[k].status,source_status:s?.sourceStatus,title:s?.title,url:s?.url,
+   value:s?.value,value_relation:s?.valueRelation,unit_fr:s?.unit?.fr,unit_en:s?.unit?.en,
+   reference_date:s?.referenceDate,publication_date:s?.publicationDate,definition_fr:s?.definition?.fr,
+   definition_en:s?.definition?.en,limitation_fr:s?.limitation?.fr,limitation_en:s?.limitation?.en,
+   un_desa_2024:c.unDesa2024.value,un_desa_reference_date:c.unDesa2024.referenceDate,
+   un_desa_source_type:c.unDesa2024.sourceType,un_desa_destination_name:c.unDesa2024.destinationName,
+   un_desa_url:c.unDesa2024.url,comparison_status:c.comparison.status,
+   comparison_reason_fr:c.comparison.reason?.fr,comparison_reason_en:c.comparison.reason?.en};
+ for(const [key,value] of Object.entries(fields))assert.equal(e[key],encoded(value),c.iso2+' CSV '+key);
+}
+console.log(registry.records.length+' pays, '+observations+' références/observations : périmètres, dates, bornes, données manquantes, série UN DESA et CSV vérifiés.');

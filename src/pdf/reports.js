@@ -359,7 +359,9 @@ export function buildReport(input,language) {
     table(l('Questions migratoires · cycle 2010','Migration questions · 2010 round'),[[l('Thème','Topic'),309],[l('Pays','Countries'),108],['%',100]],censusQuestionDepth.map(q=>[t(q.label),q.states+'/'+base2010,num(q.pctRound,1)]));
     cards(l('Périmètre','Scope'),[{title:'2005–2014 · '+strict2010+'/54',body:l('La compilation de Y. Ben Mokhtar (2024) inclut aussi deux opérations de 2015 (Guinée équatoriale et Sierra Leone). La présence des questions est calculée sur les 47 dossiers. Les indicateurs qui suivent sont des propositions de recherche.','The Y. Ben Mokhtar compilation (2024) also includes two 2015 censuses (Equatorial Guinea and Sierra Leone). Questions use all 47 records. The following indicators are research proposals.')}]);
     for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],body:i['desc_'+lang],note:i['method_'+lang]})));
-    cite('census');doc.sources.push([l('Indicateurs proposés par African Mobility Hub','Indicators proposed by African Mobility Hub'),site]);
+    cite('census');doc.sources.push([l('Indicateurs proposés par African Mobility Hub','Indicators proposed by African Mobility Hub'),site],
+      [l('Registre des sources nationales (54 pays)','National sources register (54 countries)'),site+l('fr/donnees/sources','en/data/sources')+'#national-sources'],
+      [l('Observations nationales : CSV','National observations: CSV'),site+'data/national-sources/observations.csv']);
   } else if(id==='method'||id==='about'){
     const about=id==='about';
     header(about?l('À propos de la plateforme','About the platform'):l('Méthodes et conventions','Methods and conventions'),count+'   /   '+l('Cinq régions','Five regions'),
@@ -421,7 +423,9 @@ export function buildReport(input,language) {
       cite('survey');
     }
     cite('stock','hcr','idp','cash','ilo','visa');
-    doc.sources.push([USD_SOURCE.label,USD_SOURCE.url],[POP_SOURCE.label,POP_SOURCE.url]);
+    const nationalSlug=name(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    doc.sources.push([USD_SOURCE.label,USD_SOURCE.url],[POP_SOURCE.label,POP_SOURCE.url],
+      [l('Observations statistiques nationales et définitions','National statistical observations and definitions'),site+lang+'/atlas/'+nationalSlug+'#national-profile-sources']);
     doc.lead+=' '+l('Protection : personnes / taux pour 100 000 habitants (population à mi-année : UN DESA 2024, WDI 2025).','Protection: people / rate per 100,000 residents (mid-year population: UN DESA 2024, WDI 2025).');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');

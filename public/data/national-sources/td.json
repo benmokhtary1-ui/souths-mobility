@@ -1,0 +1,204 @@
+{
+  "iso2": "td",
+  "countryFr": "Tchad",
+  "countryEn": "Chad",
+  "checkedAt": "2026-12-24T05:00:59.543886+00:00",
+  "status": "completed",
+  "unDesa2024": {
+    "value": 1269673,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "Chad",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "Le dernier tableau migratoire publié porte sur 2009 et ménages ordinaires sédentaires; RGPH3 collecté en 2026 mais résultats migratoires non localisés. Registre CNARR/HCR couvre la protection, pas les migrants tous statuts.",
+      "en": "Latest published migration table covers 2009 sedentary ordinary households; RGPH3 fieldwork done in 2026 but migration results not located. CNARR/UNHCR covers protection, not all migrants."
+    }
+  },
+  "notes": {
+    "fr": "INSEED confirme fin de collecte RGPH3 le 6 août 2026 et préparation des résultats préliminaires : https://inseed.td/actualites/rgph-3-le-bctr-s-attele-aux-resultats-preliminaires ; ECOSIT5 2022 repérée sans résultats migratoires localisés.",
+    "en": "INSEED confirms RGPH3 fieldwork closed 6 Aug 2026 and preliminary results being prepared; ECOSIT5 2022 found but migration results not located."
+  },
+  "census": {
+    "status": "verified",
+    "note": {
+      "fr": "RGPH3 réalisé 20 juin–6 août 2026; pas de résultats migratoires publics repérés.",
+      "en": "RGPH3 fieldwork 20 June–6 August 2026; no public migration results located."
+    },
+    "sources": [
+      {
+        "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
+        "portal": "https://anad.inseed.td/index.php/catalog/26",
+        "referenceDate": "2009",
+        "publicationDate": "2023-05",
+        "pageTable": "p.13 (rapport thématique RGPH2 2014)",
+        "indicator": {
+          "fr": "Immigrants durée de vie, ménages ordinaires sédentaires",
+          "en": "Lifetime immigrants in sedentary ordinary households"
+        },
+        "value": 102675,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Nés à l'étranger; 1% de la population résidente sédentaire des ménages ordinaires; 98,9 % nés en Afrique.",
+          "en": "Born abroad; 1% of sedentary ordinary-household residents; 98.9% born in Africa."
+        },
+        "method": {
+          "fr": "RGPH2 national, tableau rétrospectif INSEED.",
+          "en": "RGPH2 national census, retrospective INSEED table."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population spécifique; ne comprend pas toutes les populations des camps ni nomades; 2009, non 2024.",
+          "en": "Specific population; not all camp residents or nomadic populations; 2009, not 2024."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH2 Résultats définitifs",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/index.php/statistiques-sociales-et-demographiques/rpports-rgph/send/48-rapports-rgph/63-rapport-resultats2#page=21",
+        "portal": null,
+        "referenceDate": "2009-05–06",
+        "publicationDate": null,
+        "pageTable": "PDF p.21",
+        "indicator": {
+          "fr": "Réfugiés effectivement dénombrés",
+          "en": "Refugees actually enumerated"
+        },
+        "value": 270722,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés des pays voisins généralement en camps; 2,5% de la population effectivement dénombrée (10 941 682).",
+          "en": "Refugees from neighbour countries, generally in camps; 2.5% of actually enumerated residents (10,941,682)."
+        },
+        "method": {
+          "fr": "Recensement national.",
+          "en": "National census."
+        },
+        "territorialScope": {
+          "fr": "Tchad, zones recensées",
+          "en": "Chad, enumerated areas"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Réfugiés seuls; 98 191 résidents de zones peu accessibles sont estimés et non comptés.",
+          "en": "Refugees only; 98,191 residents in inaccessible areas estimated, not counted."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête ECOSIT4 2018, résultats communautaires publiés dans bulletin INSEED mai 2023.",
+      "en": "Independent ECOSIT4 2018, community results in May 2023 INSEED bulletin."
+    },
+    "sources": [
+      {
+        "title": "Production des données sur les migrations au Tchad : état des lieux et perspectives (Bulletin n°010)",
+        "institution": "INSEED",
+        "url": "https://www.inseed.td/inseed/index.php/documents-administratifs/bulletins-d-informations/send/52-bulletins-d-informations/476-bulletin-trimestriel-d-information-10-inseed#page=13",
+        "portal": "https://anad.inseed.td/index.php/catalog/18",
+        "referenceDate": "2018",
+        "publicationDate": "2023-05",
+        "pageTable": "p.13, ECOSIT4",
+        "indicator": {
+          "fr": "Libye parmi les destinations migratoires citées",
+          "en": "Libya among cited migration destinations"
+        },
+        "value": 11.2,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des destinations migratoires les plus fréquemment citées dans le questionnaire communautaire.",
+          "en": "Share of frequently cited destinations in community questionnaire."
+        },
+        "method": {
+          "fr": "Enquête conditions de vie, module communautaire.",
+          "en": "Living conditions survey, community module."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Citations communautaires, pas flux/stock de migrants individuels.",
+          "en": "Community citations, not individual migrant flows or stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Suivi humanitaire conjoint CNARR-HCR; population de protection distincte du stock migratoire.",
+      "en": "Joint CNARR-UNHCR humanitarian monitoring; protection population separate from migrant stock."
+    },
+    "sources": [
+      {
+        "title": "Tchad : personnes déplacées de force, novembre 2026",
+        "institution": "CNARR / HCR / Cluster CCCM / OIM-DTM",
+        "url": "https://data.unhcr.org/fr/documents/download/125123#page=1",
+        "portal": "https://data.unhcr.org/fr/country/tcd",
+        "referenceDate": "2026-11",
+        "publicationDate": "2026-12",
+        "pageTable": "p.1, chiffres clés",
+        "indicator": {
+          "fr": "Réfugiés recensés par le dispositif de protection",
+          "en": "Refugees recorded by protection mechanism"
+        },
+        "value": 1553396,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Réfugiés au Tchad; 9 538 demandeurs d'asile distincts; total protection internationale 1 562 934.",
+          "en": "Refugees in Chad; separate 9,538 asylum seekers; international protection total 1,562,934."
+        },
+        "method": {
+          "fr": "Registres et suivi opérationnel conjoint gouvernement/organisations internationales.",
+          "en": "Joint government/international organisation registration and operational monitoring."
+        },
+        "territorialScope": {
+          "fr": "Tchad",
+          "en": "Chad"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Réfugiés seulement, non ensemble des migrants; données novembre 2026.",
+          "en": "Refugees only, not all migrants; November 2026."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

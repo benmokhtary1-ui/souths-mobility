@@ -1,0 +1,356 @@
+{
+  "iso2": "tg",
+  "countryFr": "Togo",
+  "countryEn": "Togo",
+  "checkedAt": "2026-12-24T05:54:42.581895+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 281994,
+    "referenceDate": "2024-07-01",
+    "sourceType": "C R",
+    "destinationName": "Togo",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "partial",
+    "reason": {
+      "fr": "Le RGPH4 mesure 344 226 nés à l’étranger en 2010; les 241 212 de nationalité étrangère sont une autre définition. Le RGPH5 de 2022 ne fournit pas de ventilation migratoire dans les résultats localisés. Aucun écart comparable de même date avec UN DESA 2024.",
+      "en": "RGPH4 measures 344,226 foreign-born in 2010; the 241,212 foreign nationals are a different definition. RGPH5 2022 migration breakdown not found in accessible results. No comparable same-date difference with UN DESA 2024."
+    }
+  },
+  "notes": {
+    "fr": "Données nationales INSEED et PURS; OIM profil 2015 utilisé en complément historique. Atelier MAECIATE avec OAM décembre 2026 sur mise en place de l’observatoire.",
+    "en": "National INSEED and PURS data; IOM 2015 profile used as historical supplement. December 2026 MAECIATE/African Migration Observatory workshop on establishing national observatory."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "RGPH5 résultats globaux 2022; ventilation migratoire non localisée; détail historique 2010.",
+      "en": "RGPH5 2022 main population results; migration breakdown not located; historical 2010 detail."
+    },
+    "sources": [
+      {
+        "title": "Présentation des principaux résultats définitifs du RGPH-5",
+        "institution": "INSEED / Conseil national du recensement",
+        "url": "https://inseed.tg/wp-content/uploads/2023/04/Communique_de_presse_Resultats_RGPH5_20230404.pdf#page=1",
+        "portal": "https://inseed.tg/resultats-definitifs-du-rgph-5-novembre-2022/amp/",
+        "referenceDate": "2022-11",
+        "publicationDate": "2023-04-04",
+        "pageTable": "p.1, résultats globaux",
+        "indicator": {
+          "fr": "Population résidente totale recensée",
+          "en": "Total enumerated resident population"
+        },
+        "value": 8095498,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Population résidente totale, 4 150 988 femmes et 3 944 510 hommes. Le dénombrement concernait tous les résidents, dont étrangers.",
+          "en": "Total resident population, 4,150,988 women and 3,944,510 men. Enumeration targeted all residents including foreigners."
+        },
+        "method": {
+          "fr": "Cinquième recensement général, collecte numérique.",
+          "en": "Fifth national population census, digital collection."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Valeur totale non migratoire; la ventilation migratoire RGPH-5 par naissance ou nationalité n’a pas été localisée dans les résultats accessibles.",
+          "en": "Total non-migration population; RGPH-5 birthplace or nationality migrant breakdown not located in accessible results."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "RGPH4 — Mouvements migratoires, analyses des données novembre 2010",
+        "institution": "INSEED (rapport national, hébergé par UNFPA)",
+        "url": "https://togo.unfpa.org/sites/default/files/pub-pdf/TOGO_RGPH4_MOUVEMENTS%20MIGRATOIRES.pdf#page=57",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2010-11-06 à 2010-11-21",
+        "publicationDate": "2016",
+        "pageTable": "§4.2.1 pp.43–44 tableau 4.2, concepts pp.7–9",
+        "indicator": {
+          "fr": "Immigrants internationaux durée-de-vie",
+          "en": "Lifetime international immigrants"
+        },
+        "value": 344226,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Résidents nés dans un autre pays, y compris citoyens togolais nés à l’étranger; 151 232 hommes et 192 994 femmes.",
+          "en": "Residents born in another country, including Togolese nationals born abroad; 151,232 men and 192,994 women."
+        },
+        "method": {
+          "fr": "RGPH4 : définition durée-de-vie par comparaison lieu de naissance et résidence; séjour ou intention de séjour au moins six mois.",
+          "en": "RGPH4: lifetime migration based on birthplace and residence comparison; stay or intended stay of at least six months."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "partial",
+        "limitation": {
+          "fr": "Dernière ventilation migratoire de recensement vérifiée en source primaire; millésime ancien, non substituable à estimation UN DESA 2024.",
+          "en": "Latest census migration breakdown verified in primary source; old reference year, not a substitute for UN DESA 2024 estimate."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Migration au Togo : Profil national 2015",
+        "institution": "OIM (profil national, source RGPH4)",
+        "url": "https://publications.iom.int/system/files/pdf/mp_togo_fr.pdf#page=46",
+        "portal": "https://publications.iom.int/fr/books/migration-au-togo-profil-national-2015",
+        "referenceDate": "2010-11",
+        "publicationDate": "2016 (profil 2015)",
+        "pageTable": "§A.2.1, p.22",
+        "indicator": {
+          "fr": "Population de nationalité étrangère issue du RGPH4",
+          "en": "Foreign-national population from RGPH4"
+        },
+        "value": 241212,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Étrangers résidant au Togo selon profil migratoire fondé sur RGPH4 (4,05% indiqué par source).",
+          "en": "Foreign nationals resident in Togo according to migration profile based on RGPH4 (source reports 4.05%)."
+        },
+        "method": {
+          "fr": "Reprise secondaire du recensement 2010 par OIM; non nouvelle mesure indépendante.",
+          "en": "Secondary reproduction of 2010 census by IOM, not new independent measurement."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Différent de naissance étrangère; la part publiée 4,05% n’est pas recalculée faute de dénominateur détaillé; millésime ancien.",
+          "en": "Distinct from foreign-born population; published 4.05% not recalculated without precise denominator; old date."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "ERI-ESI nationale 2017; aucun agrégat migratoire récent issu de EHCVM-2 2021–2022 localisé.",
+      "en": "2017 national ERI-ESI; no recent migration aggregate from EHCVM-2 2021–2022 located."
+    },
+    "sources": [
+      {
+        "title": "Enquête Régionale Intégrée sur l’Emploi et le Secteur Informel (ERI-ESI) Togo 2017 — Rapport final",
+        "institution": "INSEED et AFRISTAT (rapport national officiel)",
+        "url": "https://www.afristat.org/wp-content/uploads/2023/03/ERI-ESI-Togo-Rapport-Final.pdf#page=43",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2017",
+        "publicationDate": "2019-10",
+        "pageTable": "Tableau 3.2 p.20",
+        "indicator": {
+          "fr": "Part de la population classée migration internationale",
+          "en": "Share of population classed as international migrants"
+        },
+        "value": 5.8,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part pondérée de la population couverte classée migration internationale, dénominateur 7 265 286; déplacements provenant de l’étranger.",
+          "en": "Weighted share of covered population classed as international migrants, denominator 7,265,286; moves from abroad."
+        },
+        "method": {
+          "fr": "Enquête régionale harmonisée sur emploi et secteur informel, réalisée par INSEED.",
+          "en": "Harmonised regional labour and informal sector household survey, conducted by INSEED."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Classification selon parcours migratoire; ne pas assimiler automatiquement à naissance étrangère ni à nationalité; millésime 2017.",
+          "en": "Migration-history classification; not automatically foreign-born or foreign-nationality, 2017 reference year."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      },
+      {
+        "title": "Enquête Régionale Intégrée sur l’Emploi et le Secteur Informel (ERI-ESI) Togo 2017 — Rapport final",
+        "institution": "INSEED et AFRISTAT",
+        "url": "https://www.afristat.org/wp-content/uploads/2023/03/ERI-ESI-Togo-Rapport-Final.pdf#page=44",
+        "portal": "https://inseed.tg/rapports-danalyse/",
+        "referenceDate": "2017",
+        "publicationDate": "2019-10",
+        "pageTable": "Tableau 3.3 p.21",
+        "indicator": {
+          "fr": "Part des 15 ans ou plus classés migration internationale",
+          "en": "International migration classification share, age 15+"
+        },
+        "value": 8.8,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Part des 15 ans ou plus avec migration internationale, 22,2% internes, 31% ensemble des migrants.",
+          "en": "International migration share of population age 15+; 22.2% internal, 31% all migrants."
+        },
+        "method": {
+          "fr": "Même enquête ménage ERI-ESI, estimations pondérées.",
+          "en": "Same ERI-ESI household survey, weighted estimates."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Âges restreints, classification migratoire, enquête de 2017; pas un stock international exhaustif.",
+          "en": "Age-restricted migration classification, 2017 survey; not all-age international stock."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Suivi gouvernemental du déplacement forcé et projet d’observatoire national; titres de séjour valides non localisés.",
+      "en": "Government forced-displacement tracking and national observatory project; valid residence permit series not located."
+    },
+    "sources": [
+      {
+        "title": "PURS — volet prévention 2026",
+        "institution": "Gouvernement du Togo / ministère des Finances",
+        "url": "https://finances.gouv.tg/wp-content/uploads/2026/06/PURS_-_VOLET_PREVENTION_2026_260616_161125.pdf#page=2",
+        "portal": "https://coordination.purs.gouv.tg/",
+        "referenceDate": "2026-02",
+        "publicationDate": "2026-06",
+        "pageTable": "p.2, contexte et positionnement",
+        "indicator": {
+          "fr": "Demandeurs d’asile et réfugiés liés au débordement de la crise du Sahel",
+          "en": "Asylum seekers and refugees linked to spillover of Sahel crisis"
+        },
+        "value": 49579,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Demandeurs d’asile et réfugiés, principalement burkinabè, accueillis hors camps.",
+          "en": "Asylum seekers and refugees, mainly from Burkina Faso, hosted outside camps."
+        },
+        "method": {
+          "fr": "Document gouvernemental opérationnel de planification PURS, suivi des personnes concernées.",
+          "en": "Government PURS operational planning document, tracking affected persons."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Population de protection liée à une crise spécifique, non ensemble des étrangers ou migrants internationaux.",
+          "en": "Protection population related to a specific crisis, not all foreigners or international migrants."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "PURS — volet prévention 2026",
+        "institution": "Gouvernement du Togo / ministère des Finances",
+        "url": "https://finances.gouv.tg/wp-content/uploads/2026/06/PURS_-_VOLET_PREVENTION_2026_260616_161125.pdf#page=2",
+        "portal": "https://coordination.purs.gouv.tg/",
+        "referenceDate": "2026-02",
+        "publicationDate": "2026-06",
+        "pageTable": "p.2, contexte et positionnement",
+        "indicator": {
+          "fr": "Personnes en déplacement interne",
+          "en": "Internally displaced people"
+        },
+        "value": 10171,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Personnes en situation de déplacement interne, distinctes des 49 579 réfugiés/demandeurs d’asile.",
+          "en": "Internally displaced population, distinct from 49,579 refugees/asylum seekers."
+        },
+        "method": {
+          "fr": "Même suivi gouvernemental PURS.",
+          "en": "Same PURS government tracking."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Déplacement à l’intérieur du Togo, non migration internationale.",
+          "en": "Displacement within Togo, not international migration."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Atelier national sur la mise en place et l’opérationnalisation de l’observatoire national des migrations du Togo",
+        "institution": "MAECIATE avec Observatoire africain des migrations (UA)",
+        "url": "https://diplomatie.gouv.tg/actualites/atelier-national-sur-la-mise-en-place-et-loperationnalisation-de-lobservatoire-national-des-migrations-du-togo",
+        "portal": "https://diplomatie.gouv.tg/",
+        "referenceDate": "2026-12-07 à 2026-12-08",
+        "publicationDate": "2026-12-11",
+        "pageTable": "Communiqué ministériel",
+        "indicator": {
+          "fr": "Données de registre migratoire centralisé disponibles",
+          "en": "Availability of centralised migration registry data"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Atelier préparatoire à la mise en place d’un observatoire; dispersion des données et absence d’harmonisation soulignées.",
+          "en": "Preparatory workshop to establish observatory; data dispersion and lack of harmonisation highlighted."
+        },
+        "method": {
+          "fr": "Communiqué national; diagnostic institutionnel, non décompte statistique.",
+          "en": "National statement; institutional diagnostic, not statistical count."
+        },
+        "territorialScope": {
+          "fr": "Togo, périmètre national",
+          "en": "Togo, national coverage"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne prouve pas l’opérationnalisation effective ni absence de données; aucun stock ni série de titres valides fourni.",
+          "en": "Does not establish operational status or absence of data; no stock or valid permit series provided."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}

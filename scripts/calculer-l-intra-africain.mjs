@@ -4,21 +4,20 @@
 // puis « 64 % ». Les deux chiffres sont publiés, les deux sont justes — et
 // aucun des deux ne décrit ce que la plateforme mesure. Le 64 % d'UN DESA porte
 // sur l'AFRIQUE SUBSAHARIENNE seule, un ensemble de 51 pays dont l'Afrique du
-// Nord est absente : la plateforme, elle, travaille sur les 54 États de l'Union
-// africaine. Reprendre un pourcentage parce qu'il traîne dans une publication,
+// Nord est absente : la plateforme, elle, publie 54 profils africains (55 codes UN DESA, dont 732). Reprendre un pourcentage parce qu'il traîne dans une publication,
 // sans vérifier sur quel périmètre il a été calculé, est exactement la faute
 // que ce dépôt ne peut pas se permettre.
 //
 // On recalcule donc à la source, sur le tableau 1 du fichier bilatéral
 // d'UN DESA — origine × destination, 2024, les deux sexes.
 //
-//   numérateur   : personnes nées dans un État de l'UA et résidant dans un
-//                  AUTRE État de l'UA ;
-//   dénominateur : personnes nées dans un État de l'UA et résidant hors de
-//                  leur pays de naissance, toutes destinations confondues.
+//   numérateur   : migrants originaires du périmètre et résidant dans un
+//                  AUTRE pays du périmètre ;
+//   dénominateur : migrants originaires du périmètre et résidant hors de
+//                  leur origine statistique, toutes destinations confondues.
 //
 // Le dénominateur se lit sur la ligne « World » de chaque origine : c'est le
-// total des personnes nées dans ce pays et vivant ailleurs. On évite ainsi
+// total des migrants originaires de ce pays et vivant ailleurs (naissance ou citoyenneté). On évite ainsi
 // d'avoir à distinguer, parmi 287 destinations, celles qui sont des pays de
 // celles qui sont des agrégats — une erreur qui doublerait les comptes.
 //
@@ -217,16 +216,16 @@ for (const [an, col] of Object.entries(MILLESIMES)) {
 }
 
 console.log('MATRICE BILATÉRALE UN DESA, 2024 — les deux sexes\n');
-console.log('périmètre : les 54 États de l’Union africaine tels que la plateforme les compte,');
+console.log('périmètre : 54 profils AMH, 55 codes statistiques UN DESA,');
 console.log('            Sahara occidental (code 732) versé au Maroc.\n');
-console.log('nés dans un État de l’UA et vivant hors de leur pays  :',
+console.log('migrants originaires du périmètre, résidant ailleurs :',
             depuisUA.toLocaleString('fr-FR').padStart(14));
-console.log('… dont dans un AUTRE État de l’UA                     :',
+console.log('… dont dans un AUTRE pays du périmètre                     :',
             versUA.toLocaleString('fr-FR').padStart(14));
-console.log('… dont hors du continent                              :',
+console.log('… dont hors du périmètre                              :',
             (depuisUA - versUA).toLocaleString('fr-FR').padStart(14));
 console.log('\nPART INTRA-AFRICAINE :', pct(versUA, depuisUA).toFixed(1).replace('.', ',') + ' %');
-console.log('part hors du continent :', pct(depuisUA - versUA, depuisUA).toFixed(1).replace('.', ',') + ' %');
+console.log('part hors du périmètre :', pct(depuisUA - versUA, depuisUA).toFixed(1).replace('.', ',') + ' %');
 console.log('résidents sur le même périmètre bilatéral :', residentsPerimetreBilateral.toLocaleString('fr-FR'), '(dont code 732 :', residentsCode732.toLocaleString('fr-FR') + ')');
 console.log('\npoids du code 732 dans le dénominateur :', poidsSahara.toLocaleString('fr-FR'),
             '(' + pct(poidsSahara, depuisUA).toFixed(2).replace('.', ',') + ' %)');

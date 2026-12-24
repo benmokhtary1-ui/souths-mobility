@@ -1,0 +1,280 @@
+{
+  "iso2": "ss",
+  "countryFr": "Soudan du Sud",
+  "countryEn": "South Sudan",
+  "checkedAt": "2026-12-24T05:01:26.889328+00:00",
+  "status": "partial",
+  "unDesa2024": {
+    "value": 914001,
+    "referenceDate": "2024-07-01",
+    "sourceType": "B R",
+    "destinationName": "South Sudan",
+    "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+  },
+  "comparison": {
+    "status": "no",
+    "reason": {
+      "fr": "Origine autre que le Soudan unifié en 2008 ne correspond pas à la frontière actuelle; enquête 2021 exclut réfugiés étrangers; UN DESA B R 2024 inclut ajustements de protection.",
+      "en": "Origin outside unified Sudan in 2008 does not match current boundary; 2021 survey excludes foreign refugees; UN DESA B R includes protection adjustments."
+    }
+  },
+  "notes": {
+    "fr": "Pas de recensement exhaustif post-indépendance localisé. Enquête population 2021 et données protection/travail distinctes.",
+    "en": "No complete post-independence census located. 2021 population survey and protection/labour data distinct."
+  },
+  "census": {
+    "status": "partial",
+    "note": {
+      "fr": "Recensement 2008 sous Soudan unifié, estimation 2021 non censitaire.",
+      "en": "2008 census under unified Sudan, 2021 estimate not a census."
+    },
+    "sources": [
+      {
+        "title": "Priority Results from 5th Sudan Population and Housing Census - 2008",
+        "institution": "National Bureau of Statistics, South Sudan",
+        "url": "https://www.nbs.gov.ss/surveys/Population_Census.php",
+        "portal": null,
+        "referenceDate": "2008",
+        "publicationDate": "2009",
+        "pageTable": "Population by Region of Origin",
+        "indicator": {
+          "fr": "Population d'origine 'Not Sudan' dans le Sud du Soudan",
+          "en": "Population of 'Not Sudan' regional origin in Southern Sudan"
+        },
+        "value": 35244,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "0,4% du total 8 260 490; origine régionale, pas nécessairement naissance/nationalité.",
+          "en": "0.4% of total 8,260,490; regional origin, not necessarily birthplace/citizenship."
+        },
+        "method": {
+          "fr": "Recensement historique avant indépendance.",
+          "en": "Historic pre-independence census."
+        },
+        "territorialScope": {
+          "fr": "Sud du Soudan unifié",
+          "en": "Southern part of united Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Ne mesure pas immigration dans les frontières actuelles.",
+          "en": "Does not measure immigration within current borders."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      },
+      {
+        "title": "Population Estimation Survey 2021, official press release",
+        "institution": "National Bureau of Statistics South Sudan",
+        "url": "https://nbs.gov.ss/wp-content/uploads/2023/04/PRESS-RELEASE1.pdf#page=1",
+        "portal": null,
+        "referenceDate": "2021-05-28–2021-06-15",
+        "publicationDate": "2023-04-13",
+        "pageTable": "p.1",
+        "indicator": {
+          "fr": "Stock de migrants étrangers",
+          "en": "Foreign migrant stock"
+        },
+        "value": null,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Estimation totale 12 444 018; inclut PDI, exclut réfugiés étrangers et réfugiés sud-soudanais à l'étranger.",
+          "en": "Total population estimate 12,444,018; includes IDPs, excludes foreign refugees and South Sudanese refugees abroad."
+        },
+        "method": {
+          "fr": "Sites échantillonnés et modélisation satellite.",
+          "en": "Sample-site enumeration and satellite modelling."
+        },
+        "territorialScope": {
+          "fr": "10 États et trois zones administratives",
+          "en": "10 states and three administrative areas"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Estimation population, pas recensement ni stock migrant.",
+          "en": "Population estimate, not census or migrant stock."
+        },
+        "sourceStatus": "verified",
+        "category": "census"
+      }
+    ]
+  },
+  "migration_survey_report": {
+    "status": "verified",
+    "note": {
+      "fr": "Enquête NBS/UNHCR de déplacement forcé.",
+      "en": "Joint NBS/UNHCR forced displacement survey."
+    },
+    "sources": [
+      {
+        "title": "Forced Displacement Survey South Sudan 2023",
+        "institution": "UNHCR / Government of South Sudan / NBS",
+        "url": "https://www.jointdatacenter.org/wp-content/uploads/2024/07/FDS-SSD-Report.pdf#page=22",
+        "portal": null,
+        "referenceDate": "2023-04–2023-12",
+        "publicationDate": "2024",
+        "pageTable": "p.22 figure 4; sample p.20",
+        "indicator": {
+          "fr": "Réfugiés enregistrés de plus de 15 ans dans le Nord nés au Soudan",
+          "en": "Registered refugees over age 15 in North born in Sudan"
+        },
+        "value": 93,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "%",
+          "en": "%"
+        },
+        "definition": {
+          "fr": "Naissance au Soudan, distincte de la nationalité.",
+          "en": "Born in Sudan, distinct from citizenship."
+        },
+        "method": {
+          "fr": "Enquête probabiliste pondérée, 3 078 ménages ruraux dont 2 086 réfugiés et 992 hôtes.",
+          "en": "Weighted probability survey, 3,078 rural households including 2,086 refugee and 992 host households."
+        },
+        "territorialScope": {
+          "fr": "Nord, Ruweng et Maban/Upper Nile",
+          "en": "North, Ruweng and Maban/Upper Nile"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Cible population réfugiée mars 2023; exclut arrivées post-avril et réfugiés urbains de Juba.",
+          "en": "Target March 2023 refugee population; excludes post-April arrivals and urban Juba refugees."
+        },
+        "sourceStatus": "verified",
+        "category": "migration_survey_report"
+      }
+    ]
+  },
+  "administrative": {
+    "status": "verified",
+    "note": {
+      "fr": "Portail NBS: données nationales administratives par agence.",
+      "en": "NBS portal: national administrative data by agency."
+    },
+    "sources": [
+      {
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / DCRNPI",
+        "url": "https://nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "Key Migration Indicators, Total Entries",
+        "indicator": {
+          "fr": "Entrées enregistrées toutes frontières",
+          "en": "Registered entries at all borders"
+        },
+        "value": 917291,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "entrées",
+          "en": "entries"
+        },
+        "definition": {
+          "fr": "Franchissements d'entrée enregistrés.",
+          "en": "Recorded border entry events."
+        },
+        "method": {
+          "fr": "Registres DCRNPI compilés par NBS.",
+          "en": "DCRNPI records compiled by NBS."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Événements, pas personnes distinctes ni stock.",
+          "en": "Events, not unique persons or stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / Ministry of Labour",
+        "url": "https://nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "Work Permit Statistics",
+        "indicator": {
+          "fr": "Permis de travail délivrés",
+          "en": "Work permits issued"
+        },
+        "value": 3479,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "permis",
+          "en": "permits"
+        },
+        "definition": {
+          "fr": "Permis émis en 2024 (7 334 en 2023).",
+          "en": "Permits issued in 2024 (7,334 in 2023)."
+        },
+        "method": {
+          "fr": "Registres du ministère, compilation NBS.",
+          "en": "Ministry records, NBS compilation."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Permis émis, pas travailleurs uniques ni stock.",
+          "en": "Issued permits, not unique workers or stock."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      },
+      {
+        "title": "Migration and Displacement Statistics",
+        "institution": "NBS / Relief and Rehabilitation Commission & IOM",
+        "url": "https://nbs.gov.ss/statistics/Migration_Statistics.php",
+        "portal": null,
+        "referenceDate": "2024",
+        "publicationDate": null,
+        "pageTable": "Key Migration Indicators / IDP trends",
+        "indicator": {
+          "fr": "Personnes déplacées internes selon indicateur du portail",
+          "en": "Internally displaced persons per portal indicator"
+        },
+        "value": 710815,
+        "valueRelation": "eq",
+        "unit": {
+          "fr": "personnes",
+          "en": "people"
+        },
+        "definition": {
+          "fr": "Total PDI 2024 affiché par NBS, date précise non indiquée.",
+          "en": "2024 IDP total displayed by NBS, exact date not stated."
+        },
+        "method": {
+          "fr": "Données conjointes RRC/IOM compilées par NBS.",
+          "en": "Joint RRC/IOM data compiled by NBS."
+        },
+        "territorialScope": {
+          "fr": "Soudan du Sud",
+          "en": "South Sudan"
+        },
+        "comparability": "no",
+        "limitation": {
+          "fr": "Interne; pas stock international ni flux annuel.",
+          "en": "Internal; not international stock or annual flow."
+        },
+        "sourceStatus": "verified",
+        "category": "administrative"
+      }
+    ]
+  }
+}
