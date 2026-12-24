@@ -12,7 +12,7 @@
 //   node scripts/verifier-les-comptes.mjs
 import { readFileSync } from 'node:fs';
 
-const src = readFileSync('src/App.jsx', 'utf8').replace(/\r\n/g, '\n');
+const src = ['App','PageGovernance','PageMobility','PageData'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n').replace(/\r\n/g, '\n');
 const lire = (f) => { try { return readFileSync(f, 'utf8').replace(/\r\n/g, '\n'); } catch { return ''; } };
 
 // --- Ce que les données contiennent réellement -----------------------------

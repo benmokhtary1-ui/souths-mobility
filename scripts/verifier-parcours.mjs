@@ -24,8 +24,12 @@ console.log('4 étapes, 79 affirmations et 2 862 couples × 8 millésimes · lie
 
 // Refined user-requested order: country measures first, then paired indicators and
 // transparent coverage and survey context. The comparator remains the third tab.
-const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
-const dataView=app.split('const TabDataStats =')[1].split('const DispersionMillesimes =')[0];
+const main=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+const mobility=readFileSync(new URL('../src/PageMobility.jsx',import.meta.url),'utf8');
+const data=readFileSync(new URL('../src/PageData.jsx',import.meta.url),'utf8');
+const governance=readFileSync(new URL('../src/PageGovernance.jsx',import.meta.url),'utf8');
+const app=[main,mobility,data,governance].join('\n');
+const dataView=data.split('const TabDataStats =')[1];
 const coverage=dataView.indexOf('<Coverage lang={lang}'),survey=dataView.indexOf('<SurveyPanel lang={lang}'),comparison=dataView.indexOf('<EvidenceLab lang={lang}');
 const nationalComparison=dataView.indexOf('<NationalComparisonExplorer lang={lang}');
 assert.ok(nationalComparison>=0 && nationalComparison<comparison && comparison<coverage && coverage<survey,'national comparison → comparator → coverage → survey');
@@ -120,9 +124,9 @@ assert.ok(app.includes('afterDownloads={<NextReading lang={lang} tab={activeTab}
 assert.ok(pageExports.indexOf('id="telechargements"')<pageExports.indexOf('{afterDownloads}'));
 assert.equal((app.match(/<NextReading /g)||[]).length,1);
 assert.ok(pageExports.indexOf('{children}')<pageExports.indexOf('id="telechargements"'));
-const labour=app.split('const TabLabour =')[1].split('const TabClimat =')[0];
+const labour=mobility.split('const TabLabour =')[1].split('const TabClimat =')[0];
 assert.ok(labour.indexOf('14,5 millions')>labour.indexOf('<LabourTrend')&&labour.indexOf('14,5 millions')<labour.indexOf('<EditorialDepth'),'revisions explained with series');
-const corridors=app.split('const TabCorridors =')[1].split('function RecIdentityMark')[0];
+const corridors=mobility.split('const TabCorridors =')[1];
 assert.ok(corridors.indexOf('Une personne née au Mali')<corridors.indexOf('</Reperes>'));
 assert.ok(!corridors.includes('title={L("Stocks migratoires et limites de la cartographie"'));
 assert.equal(editorialAnchors['stocks-migratoires-et-limites-de-la-cartographie'],'corridors-routes-et-stocks-bilateraux');

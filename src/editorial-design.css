@@ -1290,3 +1290,14 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .library-collection-heading{background:var(--pastel-jade);border-block-end:1px solid var(--rule)!important;border-radius:.3rem;padding:.5rem .65rem!important}
  #contenu .glossary-collection>.gloss-category-title{background:var(--pastel-jade);border-block-end:1px solid var(--rule)!important;border-radius:.3rem;padding:.5rem .65rem!important}
 }
+
+/* The compact country PDF action keeps its light jade surface in night mode. */
+@media screen {
+  html[data-theme=nuit] body main#contenu.profile-page .fiche-pied button.bg-slate-900 {
+    background:#bcebd6!important;
+    color:#102e27!important;
+  }
+  html[data-theme=nuit] body main#contenu.profile-page .fiche-pied button.bg-slate-900 :is(span,svg) {
+    color:#102e27!important;
+  }
+}

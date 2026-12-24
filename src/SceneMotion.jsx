@@ -1,27 +1,8 @@
-import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {Pause, Play, RotateCcw, X} from 'lucide-react';
+import React, {useLayoutEffect, useRef, useState} from 'react';
+import {X} from 'lucide-react';
 import {faireL} from './i18n/tr';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export function SectionMark({icon: Icon}) {
-  return <span className="chapter-mark" aria-hidden="true"><Icon size={19} strokeWidth={1.7}/></span>;
-}
-
-// Only move the decorative layer. Text and interactive targets remain stationary.
-export function followLight(e) {
-  if (e.pointerType !== 'mouse' || reduced()) return;
-  const el = e.currentTarget;
-  const box = el.getBoundingClientRect();
-  const x = (e.clientX - box.left) / box.width;
-  const y = (e.clientY - box.top) / box.height;
-  el.style.setProperty('--scene-x', (x - .5)*22+'px');
-  el.style.setProperty('--scene-y', (y - .5)*15+'px');
-  el.style.setProperty('--light-at', x*100+'% '+y*100+'%');
-}
-export function resetLight(e) {
-  for (const key of ['--scene-x','--scene-y','--light-at']) e.currentTarget.style.removeProperty(key);
-}
 
 // Interpolate the actual projected frame. A second selection starts at the current frame.
 export function useMapCamera(target) {
@@ -46,40 +27,6 @@ export function useMapCamera(target) {
     return () => cancelAnimationFrame(frame);
   },[target]);
   return {ref,viewBox:first.current};
-}
-
-export function DeckControls({lang,total,pos,select,playing,setPlaying,stage}) {
-  const L = faireL(lang);
-  const step = useRef(select);
-  useLayoutEffect(()=>{ step.current=select; },[select]);
-  useEffect(()=>{
-    if (!playing) return;
-    const stop = () => setPlaying(false);
-    const timer = setTimeout(()=>{
-      if (pos+1 >= total) stop();
-      else step.current(pos+1);
-    },6500);
-    const observer = typeof IntersectionObserver === 'undefined' ? null :
-      new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) stop(); });
-    if (stage.current) observer?.observe(stage.current);
-    document.addEventListener('visibilitychange',stop);
-    return ()=>{ clearTimeout(timer); observer?.disconnect(); document.removeEventListener('visibilitychange',stop); };
-  },[playing,pos,total,setPlaying,stage]);
-  const end = pos >= total-1;
-  const Icon = playing ? Pause : end ? RotateCcw : Play;
-  const label = playing ? L('Pause','Pause') : end ?
-    L('Revoir les cartes','Replay cards') :
-    L('Défilement automatique','Play cards');
-  return <>
-    <button className="rail-fleche deck-play" type="button" title={label} aria-label={label}
-      onClick={() => { if (!playing && end) select(0); setPlaying(!playing); }}>
-      <Icon size={16} aria-hidden="true" />
-    </button>
-    <input type="range" className="deck-slider" dir="ltr" min={1} max={total} value={Math.min(pos+1,total)}
-      aria-label={L('Aller à la carte','Go to card')}
-      aria-valuetext={(pos+1)+' / '+total}
-      onChange={e=>{ setPlaying(false); select(+e.target.value-1); }} />
-  </>;
 }
 
 // Compare values only inside a single series, with its own scale and units.

@@ -655,8 +655,6 @@ nav :focus-visible, footer :focus-visible { outline-color: var(--accent-light); 
 /* ---------- Barres de defilement au ton du papier ------------------------ */
 
 * { scrollbar-color: var(--rule-strong) transparent; scrollbar-width: thin; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: var(--rule-strong); border-radius: 999px;
   border: 3px solid var(--paper); background-clip: padding-box;
@@ -1143,20 +1141,6 @@ main { view-transition-name: page; }
    Le rail a defilement a laisse la place au carrousel (voir « LE
    FEUILLETAGE », plus bas). Ses fleches, elles, restent : elles servent
    maintenant a caler la carte suivante ou precedente au centre. */
-.rail-fleche {
-  display: inline-flex; align-items: center; justify-content: center;
-  /* 1,75 rem valait 28 px : sous le plancher des cibles, et les deux seules du
-     site à y être. Une flèche de rail se vise comme un bouton. */
-  width: 2.5rem; height: 2.5rem;
-  border: 1px solid var(--rule-strong);
-  color: var(--accent-deep);
-  background: var(--paper-raised);
-  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-.rail-fleche:is(:hover, :focus-visible):not(:disabled) {
-  background: var(--accent-soft); border-color: var(--accent);
-}
-.rail-fleche:disabled { opacity: .35; cursor: default; }
 
 
 /* ---------- Justification : les paragraphes, et rien d'autre -------------- */
@@ -2612,14 +2596,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
    remontait chercher deux flèches dans un coin. Sous la pile et centrées, il
    descend de la carte à la commande. Le compteur les accompagne — il dit où
    l'on en est, sa place est à côté de ce qui fait avancer.                  */
-.carrousel-commandes--pied {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pas-1);
-  margin-top: var(--pas-3);
-}
-.carrousel-commandes--pied .carrousel-compte { margin-inline-end: var(--pas-1); }
 
 /* ---------- LE BANDEAU DES SOURCES : UNE BANDE QUI DÉFILE ------------------
    Vingt-trois logos dans une grille qui se replie, c’est trois rangées
@@ -3395,7 +3371,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 .scene-flux    { border-radius: 16px; }
 .atlas-scene   { border-radius: 12px; }
 .couche-btn    { border-radius: 999px; }
-.rail-fleche   { border-radius: 999px; }
 .terme[aria-expanded="true"] { border-radius: 3px; }
 .terme-pop     { border-radius: 10px; }
 :is(main, .reader) .bg-white { border-radius: 10px; }
@@ -4451,7 +4426,7 @@ main[data-section] .en-clair { background: var(--accent-lavis); border-color: va
    `@starting-style` decrit ce qu'etait l'element avant d'exister. Aucune
    classe a poser, aucun observateur : le style suffit.                     */
 @media (prefers-reduced-motion: no-preference) {
-  .panneau-pays, .terme-pop, .rail-fleche {
+  .panneau-pays, .terme-pop {
     transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
   }
   @starting-style {
@@ -5714,44 +5689,8 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    typographie serrée où l'étiquette est petite et l'énoncé large.
    ========================================================================== */
 
-.carrousel { position: relative; }
-
-.carrousel-tete {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: var(--pas-2); margin-bottom: var(--pas-2);
-}
-.carrousel-commandes { display: flex; align-items: center; gap: 8px; }
-.carrousel-compte {
-  font-size: calc(13px * var(--corps));
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
 /* La fenêtre déborde de la colonne des deux côtés : on doit voir que le
    feuilletage continue au-delà du bord, sinon rien n'invite à le tirer. */
-.carrousel-fenetre {
-  overflow: hidden;
-  /* La perspective est courte : au-delà, la rotation devient un effet et non
-     plus une indication de profondeur. */
-  perspective: 1400px;
-  padding-block: var(--pas-2) var(--pas-3);
-  margin-inline: calc(-1 * var(--pas-carte));
-  padding-inline: var(--pas-carte);
-}
-
-.carrousel-piste {
-  display: flex;
-  column-gap: var(--pas-2);
-  align-items: stretch;
-  cursor: grab;
-  /* Sur téléphone, le doigt doit pouvoir tirer horizontalement SANS que la
-     page défile en même temps ; le geste vertical, lui, reste à la page. */
-  touch-action: pan-y;
-  will-change: transform;
-}
-.carrousel-piste:active { cursor: grabbing; }
-
-.feuillet-place { flex: 0 0 min(78vw, 21rem); min-width: 0; }
 /* `position: relative` N'EST PAS DÉCORATIF ICI : SANS LUI, `z-index` NE FAIT
    RIEN. La carte portait bien 10 au centre, 9 et 8 sur ses voisines — la
    valeur se calculait, se lisait, et n'était jamais appliquée, parce qu'un
@@ -5760,32 +5699,10 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    l'inverse de ce que le chevauchement doit dire.
    `preserve-3d` part avec la rotation qu'il servait : il n'y a plus de plan à
    préserver, et il ouvrait un contexte d'empilement de plus. */
-.feuillet { height: 100%; position: relative; }
 
 /* --- La carte ------------------------------------------------------------ */
-.feuillet-carte {
-  display: flex; flex-direction: column; gap: var(--pas-2);
-  width: 100%; height: 100%;
-  padding: var(--pas-2);
-  text-align: start;
-  background: var(--paper-raised);
-  border: 1px solid var(--rule);
-  /* Le verdict éditorial combine couleur, texte et pictogramme. */
-  border-inline-start: 3px solid var(--teinte-cran, var(--rule-strong));
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(14, 17, 22, .04);
-  cursor: pointer;
-  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-.feuillet[data-actif='true'] .feuillet-carte {
-  border-color: var(--accent);
-  border-inline-start-color: var(--teinte-cran, var(--accent));
-  box-shadow: 0 10px 24px -14px rgba(14, 17, 22, .38), 0 0 0 1px var(--accent-filet);
-}
-.feuillet-carte:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* --- Les pastilles de données -------------------------------------------- */
-.feuillet-etiquettes { display: flex; flex-wrap: wrap; gap: 6px; }
 .pastille {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 3px 10px;
@@ -5808,44 +5725,18 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
 }
 
 /* --- L'énoncé ------------------------------------------------------------ */
-.feuillet-enonce {
-  font-size: calc(15px * var(--corps));
-  line-height: 1.45;
-  font-weight: 500;
-  color: var(--ink);
-  /* Quatre lignes au plus : au-delà, les cartes cessent d'avoir la même
-     hauteur et le carrousel perd son assise. L'énoncé complet est dans la
-     fiche, à un clic. */
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.feuillet-pied {
-  display: inline-flex; align-items: center; gap: 6px;
-  margin-top: auto;
-  font-size: calc(13px * var(--corps));
-  font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--accent-deep);
-}
-.feuillet[data-actif='true'] .feuillet-pied svg { transform: translateX(2px); }
-.feuillet-pied svg { transition: transform var(--dur) var(--ease); }
 
 /* --- Mouvement réduit -----------------------------------------------------
    On ne coupe pas la fonction, seulement le mouvement : plus de perspective,
    plus d'échelle, plus de rotation. Le carrousel se tire et se cale toujours,
    d'un seul coup. */
 @media (prefers-reduced-motion: reduce) {
-  .carrousel-fenetre { perspective: none; }
-  .feuillet { transform: none !important; opacity: 1 !important; }
-  .feuillet-pied svg, .feuillet-carte { transition: none; }
 }
 
 @media (max-width: 639px) {
-  .carrousel-fenetre { margin-inline: calc(-1 * var(--pas-2)); padding-inline: var(--pas-2); }
-  .feuillet-place { flex-basis: min(82vw, 19rem); }
 }
 
-@media print { .carrousel { display: none; } }
+@media print { }
 
 /* Le logotype ramène à l'accueil
    -------------------------------------------------------------------------
@@ -5877,41 +5768,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    et porte le repère de la moyenne continentale. Sans ce repère, 0,504 et
    0,463 se ressemblent, alors que l'un est au-dessus de la moyenne et l'autre
    en dessous : c'est toute la lecture qui change. */
-.feuillet-titre-cer { display: flex; flex-direction: column; gap: 4px; }
-
-.feuillet-sigle {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 700;
-  font-size: calc(22px * var(--corps));
-  line-height: 1.15;
-  color: var(--ink);
-}
-.feuillet-tag {
-  font-size: calc(13px * var(--corps));
-  line-height: 1.45;
-  color: var(--label);
-}
-
-.feuillet-mesure { display: flex; flex-direction: column; gap: 6px; }
-.feuillet-piste {
-  position: relative;
-  display: block;
-  height: 16px;
-  background: var(--paper-sunk);
-  overflow: hidden;
-}
-.feuillet-part { display: block; height: 100%; }
-.feuillet-moyenne {
-  position: absolute;
-  inset-block: 0;
-  width: 1px;
-  background: var(--rule-strong);
-}
-.feuillet-echelle {
-  font-size: calc(13px * var(--corps));
-  line-height: 1.45;
-  color: var(--label);
-}
 
 
 /* --- La gouttiere des cartes, sur un ecran etroit -------------------------
@@ -5972,7 +5828,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    couleur de fond. La barre garde sa valeur exacte et gagne un sens de
    lecture — on voit d ou elle part.
    La frise de Gouvernance mesure vers le haut : sa lumiere est verticale. */
-.bar-fill, .classement-jauge > span, .feuillet-part {
+.bar-fill, .classement-jauge > span {
   background-image: linear-gradient(90deg,
     rgba(255, 255, 255, .20) 0%,
     rgba(255, 255, 255, .06) 42%,
@@ -6020,7 +5876,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    un 15,6 px hors echelle pour trois pixels de mieux : le site n'a que sept
    corps, et c'est ce qui le tient. */
 :is(main, .reader) .barre-section { justify-content: center; }
-:is(main, .reader) .carrousel-commandes { justify-content: center; }
 
 /* CENTRER LA BANDE NE SUFFIT PAS : une commande a icones vit presque toujours
    dans une RANGEE, aux cotes de son libelle — « Robustesse » et ses crans, le
@@ -6046,9 +5901,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    colonne — le carrousel, les onglets d’À propos — et ne fait rien sur ce qui
    partage sa ligne. Les bandes à icônes, elles, sont centrées par
    `.barre-section` juste au-dessus, et le sont sur les six sections.        */
-:is(main, .reader) :is(div, nav, header, p):has(> .bascule-groupe),
-:is(main, .reader) :is(div, nav, header, p):has(> .carrousel-commandes),
-:is(main, .reader) .carrousel-tete {
+:is(main, .reader) :is(div, nav, header, p):has(> .bascule-groupe), :is(main, .reader) :is(div, nav, header, p):has(> .carrousel-commandes) {
   justify-content: center;
 }
 :is(main, .reader) .bascule-groupe { margin-inline: auto; }
@@ -6189,10 +6042,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    vit dans une grille. */
 :is(main, .reader) :is(.hub-card, .carte-constat) { padding: var(--pas-2); }
 :is(main, .reader) :is(.hub-card, .carte-constat) > h3 { margin-bottom: var(--pas-1); }
-:is(main, .reader) :is(.hub-card, .carte-constat) > :is(.hub-card-cta, button) {
-  margin-top: var(--pas-2);
-  margin-bottom: 0;
-}
 @media (max-width: 767px) {
   :is(main, .reader) :is(.hub-card, .carte-constat) { padding: var(--pas-2); }
 }

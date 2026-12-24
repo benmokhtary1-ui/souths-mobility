@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const app=readFileSync('src/App.jsx','utf8'),css=readFileSync('src/harmony.css','utf8'),pdf=readFileSync('src/pdf/renderReport.js','utf8');
+const app=['App','PageGovernance','PageMobility','PageData'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n'),css=readFileSync('src/harmony.css','utf8'),pdf=readFileSync('src/pdf/renderReport.js','utf8');
 const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,n,i)=>s+n*[.2126,.7152,.0722][i],0);
 const contrast=(x,y)=>(Math.max(lum(x),lum(y))+.05)/(Math.min(lum(x),lum(y))+.05);
 for(const token of ['--amh-control-height','--amh-control-radius','--amh-search-wash','--amh-search-rule','--amh-h2','--amh-h3','--amh-h4','--amh-section-gap']) assert.ok(css.includes(token),token);

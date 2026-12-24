@@ -14,7 +14,7 @@
 //   node scripts/relever-les-chiffres.mjs 54,4       (une valeur precise)
 import { readFileSync } from 'node:fs';
 
-const FICHIERS = ['src/App.jsx', 'src/narrativesData.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js',
                   'src/data/library.js', 'src/data/mondeData.js'];
 
 const dedire = (s) => s

@@ -24,7 +24,7 @@
 import { readFileSync } from 'node:fs';
 import { MONDE_2024, INTRA_AFRICAIN_UA, RESTE_DANS_SA_REGION } from '../src/data/mondeData.js';
 
-const FICHIERS = ['src/App.jsx', 'src/narrativesData.js', 'src/data/library.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js', 'src/data/library.js',
                   'src/data/genericDesc.js', 'src/data/glossary.js',
                   'src/data/methodConventions.js'];
 

@@ -81,3 +81,15 @@ Voir `LICENSE` pour le code. Les fichiers et données de tiers restent soumis au
 conditions de leurs producteurs ; la licence du code ne vaut pas autorisation
 de redistribution de ces sources. Tout archivage scientifique doit vérifier
 ces conditions fichier par fichier.
+
+### Code et chargement
+
+Les pages lourdes (mobilités, gouvernance et données) sont chargées à la demande
+depuis `src/PageMobility.jsx`, `src/PageGovernance.jsx` et `src/PageData.jsx`.
+Les utilitaires communs, liens permanents et exports restent partagés. Le build
+vérifie un plafond de 1,15 Mo de JavaScript initial (380 ko gzip), sans déplacer
+ni tronquer les dossiers nationaux. Les sources documentaires et les archives
+téléchargeables restent produites à partir du corpus canonique des 54 pays.
+
+Les fichiers pays comprimés pour le transport sont vérifiés octet pour octet
+contre les JSON originaux. Les liens JSON, CSV et archives existants restent disponibles.

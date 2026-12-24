@@ -20,7 +20,7 @@
 //   node scripts/relever-les-negations.mjs
 import { readFileSync } from 'node:fs';
 
-const FICHIERS = ['src/App.jsx', 'src/narrativesData.js', 'src/data/countries.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js', 'src/data/countries.js',
                   'src/data/glossary.js', 'src/data/library.js', 'src/data/mondeData.js'];
 
 // La négation contrastive : une négation suivie, dans la même phrase, d'une

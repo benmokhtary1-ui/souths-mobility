@@ -25,7 +25,7 @@ export default function ReadingIndex({ lang, section }) {
         setLocalIndex(explicit);
         nodes = explicit?[]: [...root.querySelectorAll('h2,h3,summary[data-chapter]')].filter(el =>
           (el.tagName==='SUMMARY' && el.getClientRects().length && !el.parentElement?.parentElement?.closest('details:not([open])')) ||
-          el.getClientRects().length && !el.closest('button,summary,[aria-hidden="true"],.sr-only,[role="dialog"],.feuillet,details:not([open])') &&
+          el.getClientRects().length && !el.closest('button,summary,[aria-hidden="true"],.sr-only,[role="dialog"],details:not([open])') &&
           (el.tagName==='H2' || el.querySelector('[data-hors-ancre]') || el.matches('.surtitre,[data-chapter]')));
         const rows=nodes.map(el=>{
           const copy=el.cloneNode(true);

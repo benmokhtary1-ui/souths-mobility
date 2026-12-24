@@ -17,7 +17,7 @@
 //         --tout inclut les 302 et les 403 dans le detail.
 import fs from 'fs';
 
-const FICHIERS = ['src/App.jsx', 'src/narrativesData.js', 'src/censusData.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js', 'src/censusData.js',
                   'src/data/library.js', 'src/data/glossary.js', 'src/data/countries.js',
                   'src/data/methodConventions.js'];
 

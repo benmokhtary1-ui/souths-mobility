@@ -637,18 +637,6 @@
   .hub-index > button bdi { color:#abeacc; font-size:.8em; font-variant-numeric:tabular-nums }
   .hub-index-list button bdi { font:600 .8rem var(--sans); color:var(--accent-deep); margin-inline-end:.25rem }
   .hub-index-list button[aria-current] { background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent); font-weight:650 }
-  #contenu .carrousel-fenetre { margin-inline:0; border-radius:1.25rem; padding-block:1.65rem;
-    background:radial-gradient(ellipse at 50% 105%,#37966c42,transparent 75%),linear-gradient(145deg,#0c1b30,#133836);
-    box-shadow:inset 0 0 0 1px #a4eff52e }
-  #contenu .feuillet-carte { position:relative; border-radius:1rem; padding:1.25rem; gap:1rem; overflow-wrap:anywhere }
-  #contenu .feuillet[data-actif=true] .feuillet-carte { box-shadow:0 15px 30px -12px #0008,0 0 0 2px #a0ebc3; border-color:transparent; border-inline-start-color:var(--teinte-cran,var(--accent)) }
-  #contenu .feuillet-carte:focus-visible { outline:3px solid #ffbc76; outline-offset:4px }
-  #contenu .feuillet-enonce { font-size:clamp(1.04rem,1.4vw,1.24rem); line-height:1.38 }
-  #contenu .feuillet-etiquettes .pastille { max-width:100%; white-space:normal; text-align:start }
-  #contenu .carrousel-commandes--pied { justify-content:center; flex-wrap:wrap; margin:1rem auto; gap:.65rem }
-  #contenu .carrousel-commandes .rail-fleche { display:inline-grid; place-items:center; padding:0; border-radius:50%; width:2.75rem; height:2.75rem; border:1px solid var(--rule-strong) }
-  #contenu .carrousel-commandes .deck-play { background:var(--degrade); color:white }
-  #contenu .deck-slider { flex:1; max-width:16rem; min-width:4rem; width:0; cursor:ew-resize; height:2.5rem; accent-color:var(--accent) }
   .compare-bars { margin:.65rem auto 1.5rem; font-variant-numeric:tabular-nums }
   .compare-header,.compare-header button,.filter-clear { display:flex; align-items:center; gap:.5rem; color:var(--accent-deep); font-size:.87rem }
   .compare-header { justify-content:space-between; background:var(--accent-soft); padding:.5rem .85rem; border-radius:.75rem; min-height:3rem; margin-bottom:.3rem }
@@ -682,10 +670,6 @@
 }
 @media screen and (max-width:850px) {
   #contenu .hub-front .orbit-stage { height:auto; aspect-ratio:1.03; max-width:23rem }
-  #contenu .carrousel-commandes--pied { gap:.4rem }
-  #contenu .feuillet-place { flex-basis:min(82%,20rem) }
-  #contenu .carrousel-fenetre { padding-inline:0 }
-  #contenu .feuillet-carte { padding:1rem }
   #contenu .compare-line { font-size:.86rem; padding:.7rem .4rem }
 }
 @media print {
@@ -705,14 +689,10 @@
     content:""; position:absolute; inset:0; pointer-events:none; z-index:1; opacity:0; transition:opacity .45s;
     background:radial-gradient(circle 14rem at var(--light-at,75% 40%),#7affe214,transparent) }
   #contenu :is(.page-bandeau:not(.hub-front),.scene-flux):hover::after { opacity:1 }
-  #contenu .feuillet-carte, #contenu .rail-fleche, #contenu a[data-reference],#contenu .glossaire-rubrique,
-  .hub-index .chapter-next svg, #contenu .compare-line, .reader .fiche-bloc {
+  #contenu a[data-reference], #contenu .glossaire-rubrique, .hub-index .chapter-next svg, #contenu .compare-line, .reader .fiche-bloc {
     transition:translate .28s, border-color .26s, box-shadow .26s, background-color .25s }
-  #contenu .feuillet[data-actif=true] .feuillet-carte:is(:hover,:focus-visible),
   #contenu a[data-reference]:is(:hover,:focus-visible), #contenu .glossaire-rubrique:hover { translate:0 -4px }
-  #contenu .feuillet[data-actif=true] .feuillet-part { transform-origin:left; animation:ink-fill .6s ease-out }
   .hub-index .chapter-next:hover svg { translate:0 3px }
-  #contenu .rail-fleche:hover { translate:0 -2px }
   #contenu .compare-track > span { transform-origin:left; animation:ink-fill .55s ease-out }
   #contenu .compare-gap,#contenu .term-card[open] > :not(summary),#contenu .panneau-pays { animation:hub-focus .24s ease-out }
   #contenu .atlas-bins button { transition:translate .22s, background .22s }

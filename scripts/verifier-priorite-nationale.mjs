@@ -59,7 +59,7 @@ for(const layer of ['national-coverage','national-birth','national-citizenship']
 }
 const app=readFileSync('src/App.jsx','utf8');assert.ok(app.indexOf('<NationalProfileSummary record={nationalRecord}')>app.indexOf('id="fiche-m2"'));
 assert.match(app,/toCSV\(\[\.\.\.nationalRows,\.\.\.intlRows\]\)/);
-assert.match(app,/NationalComparisonExplorer/);assert.ok(!app.includes('<NationalThematicSnapshot'));assert.match(app,/id="national-thematic-evidence"/);
+assert.match(app,/NationalComparisonExplorer/);assert.ok(!app.includes('<NationalThematicSnapshot'));for(const page of ["PageGovernance","PageMobility"])assert.match(readFileSync("src/"+page+".jsx","utf8"),/id="national-thematic-evidence"/);
 for(const s of ['national-coverage','national-birth','national-citizenship'])assert.ok(app.includes(s));
 console.log('54 pays, '+totals.observations+' observations; index, 3 couches nationales, écarts same-year, ' +count+' PDF enrichis (max '+largestSummary+' pages synthèse, '+largest+' pages intégrales), exports et priorité nationale contrôlés.');
 

@@ -25,7 +25,7 @@
 //   node scripts/confronter-les-versions.mjs --tout    (sans filtrer les ordinaux)
 import { readFileSync } from 'node:fs';
 
-const FICHIERS = ['src/App.jsx', 'src/narrativesData.js', 'src/data/library.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js', 'src/data/library.js',
                   'src/data/mondeData.js', 'src/data/methodConventions.js',
                   'src/data/genericDesc.js', 'src/data/glossary.js'];
 

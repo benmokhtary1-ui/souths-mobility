@@ -23,10 +23,31 @@ const referenceStatus=(s,lang)=>({verified:lang==='fr'?'Référence documentée'
 const comparisonName=(s,lang)=>({direct:lang==='fr'?'Comparable à définition et date alignées':'Comparable at aligned definition and date',partial:lang==='fr'?'Rapprochement partiel':'Partial comparison',no:lang==='fr'?'Non comparable au stock UN DESA':'Not comparable with UN DESA stock',uncertain:lang==='fr'?'Comparabilité non établie':'Comparability not established'}[s]||missing(lang));
 const formatValue=nationalValue;
 const sourceStore=new Map(),pendingRecords=new Map();
+// Read an exact gzip copy where available. A proxy may have decoded the
+// response already, so check the gzip signature before decompressing.
+async function fetchNationalFile(file){
+ if(import.meta.env.PROD&&/^[a-z]{2}\.json$/.test(file)&&typeof DecompressionStream==='function'){
+  try{
+   const response=await fetch(root+file+'.gz');
+   if(!response.ok)throw Error('compressed dossier unavailable');
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   const blob=new Blob([bytes]);
+   const data=bytes[0]===0x1f&&bytes[1]===0x8b
+    ? await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).json()
+    : JSON.parse(await blob.text());
+   // A misconfigured CDN or non-JSON fallback must not replace a country.
+   if(data.iso2!==file.slice(0,2)||!data.census||!data.migration_survey_report||!data.administrative)throw Error('invalid compressed dossier');
+   return data;
+  }catch{ /* The raw public URL remains a lossless fallback. */ }
+ }
+ const response=await fetch(root+file);
+ if(!response.ok)throw Error('unavailable');
+ return response.json();
+}
 function loadNationalFile(file){
  if(sourceStore.has(file)){const d=sourceStore.get(file);sourceStore.delete(file);sourceStore.set(file,d);return Promise.resolve(d);}
  if(!pendingRecords.has(file)){
-  const task=fetch(root+file).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()})
+  const task=fetchNationalFile(file)
    .then(d=>{sourceStore.set(file,d);const countries=[...sourceStore.keys()].filter(k=>/^[a-z]{2}\.json$/.test(k));while(countries.length>3)sourceStore.delete(countries.shift());return d}).finally(()=>pendingRecords.delete(file));
   pendingRecords.set(file,task);
  }

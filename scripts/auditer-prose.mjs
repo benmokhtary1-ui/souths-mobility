@@ -26,7 +26,7 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DETAIL = process.argv.includes('--detail');
 
 const FICHIERS = [
-  'src/App.jsx',
+  'src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx',
   'src/narrativesData.js',
   'src/data/glossary.js',
   'src/data/library.js',

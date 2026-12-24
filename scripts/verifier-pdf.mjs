@@ -15,7 +15,7 @@ import { treatyLists } from '../src/data/treatyLists.js';
 import { pairs } from '../src/data/comparisons.js';
 
 const countries=Object.values(countryData).flat();
-const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+const app=['App','PageGovernance','PageMobility','PageData'].map(n=>readFileSync(new URL('../src/'+n+'.jsx',import.meta.url),'utf8')).join('\n');
 assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,13);
 assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home'\}\}/g)||[]).length,2);
 const samples=[
