@@ -2,10 +2,10 @@
 // checked claims, definitions and references. Bilingual aliases are
 // deliberate: a French query can find a page while the Hub is in English.
 export const SEARCH_PAGES = [
-  ['home',null,'Accueil · note de projet','Home · project note','présentation projet parcours accueil introduction','project overview introduction journey home'],
+  ['home',null,'Accueil · découvrir le projet','Home · explore the project','présentation projet parcours accueil introduction','project overview introduction journey home'],
   ['evidence',null,'Vérification des affirmations','Evidence check','preuves vérification fact check discours médias affirmation verdict infox','evidence claims facts misinformation media verdict'],
-  ['sources',null,'Sources et couverture','Sources and coverage','recensement questionnaire capacité statistique enquête données sources shasa','census questionnaire statistical coverage survey data methods shasa'],
-  ['data',null,'Comparateur d’indicateurs','Indicator comparison','comparateur corrélation population graphique taux comparer indicateurs','comparison correlation population chart rates compare indicators'],
+  ['sources',null,'Base de données','Database','base de données statistiques pays recensements rgph questionnaire enquête sources rapports téléchargement shasa','database country statistics census register survey source reports download datasets shasa'],
+  ['data',null,'Comparer les indicateurs','Compare indicators','comparateur corrélation population graphique taux comparer indicateurs','comparison correlation population chart rates compare indicators'],
   ['atlas',null,'Atlas des mobilités africaines','Atlas of African mobility','carte cartographie atlas pays région géographie classement visa réfugiés','map cartography atlas country region geography rankings visas refugees'],
   ['mobilites','corridors','Territoires et corridors','Places and corridors','corridors routes flux stocks bilatéraux transhumance circulation mobilité interne','corridors routes flows bilateral stocks transhumance internal mobility'],
   ['mobilites','travail','Migration de travail','Labour migration','travail emploi salaire compétences travailleurs emploi portabilité transferts fonds','labour labor work employment wages skills workers portability remittances'],
@@ -18,7 +18,7 @@ export const SEARCH_PAGES = [
   ['governance','gcm','Pacte mondial sur les migrations','Global Compact for Migration','GCM pacte migrations marrakech position africaine commune','GCM compact migration marrakech common african position'],
   ['governance','gcr','Pacte mondial sur les réfugiés','Global Compact on Refugees','GCR pacte réfugiés partage responsabilité protection','GCR compact refugees responsibility sharing protection'],
   ['about','about','Compter depuis l’Afrique · note de cadrage','Counting from Africa · project note','concept philosophie cadrage projet auteur Yassine Ben Mokhtar recherche','concept philosophy framing project author Yassine Ben Mokhtar research'],
-  ['about','methodology','Méthode et calculs','Method and calculations','méthodologie méthode sources définitions indicateurs calculs limites millésimes convention','methodology methods sources definitions indicators calculations limits dates conventions'],
+  ['about','methodology','Méthode et sources','Methods and sources','méthodologie méthode sources définitions indicateurs calculs limites millésimes convention','methodology methods sources definitions indicators calculations limits dates conventions'],
   ['about','library','Bibliothèque','Library','bibliothèque documentation rapports publications références sources bibliographie','library documents reports publications references sources bibliography'],
   ['about','glossary','Glossaire','Glossary','glossaire vocabulaire termes définitions concepts','glossary vocabulary terms definitions concepts'],
 ].map(([tab,view,fr,en,keywordsFr,keywordsEn])=>({

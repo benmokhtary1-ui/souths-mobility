@@ -22,13 +22,13 @@ assert.equal(readCorridor('?pair=999-999&year=2024'),null);
 assert.equal(readCorridor('?pair=12-24&year=2026'),null);
 console.log('4 étapes, 79 affirmations et 2 862 couples × 8 millésimes · liens FR/EN vérifiés.');
 
-// User-requested second-cycle order: an operational comparison first, then
+// Refined user-requested order: country measures first, then paired indicators and
 // transparent coverage and survey context. The comparator remains the third tab.
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
 const dataView=app.split('const TabDataStats =')[1].split('const DispersionMillesimes =')[0];
 const coverage=dataView.indexOf('<Coverage lang={lang}'),survey=dataView.indexOf('<SurveyPanel lang={lang}'),comparison=dataView.indexOf('<EvidenceLab lang={lang}');
 const nationalComparison=dataView.indexOf('<NationalComparisonExplorer lang={lang}');
-assert.ok(comparison>=0 && comparison<nationalComparison && nationalComparison<coverage && coverage<survey,'comparator → national comparison → coverage → survey');
+assert.ok(nationalComparison>=0 && nationalComparison<comparison && comparison<coverage && coverage<survey,'national comparison → comparator → coverage → survey');
 const media=app.split('const authorMedia = [')[1].split('const mediaKindStyle')[0];
 const appearances=[...media.matchAll(/\brole: \{/g)].length;
 assert.ok(appearances>=13);
@@ -44,7 +44,7 @@ const pageKeys=SEARCH_PAGES.map(p=>[p.tab,p.view||''].join('/'));
 assert.equal(new Set(pageKeys).size,19,'unique reading destinations');
 assert.deepEqual(new Set(pageKeys),new Set(['home/','evidence/','sources/','data/','atlas/','mobilites/corridors','mobilites/travail','mobilites/contraintes','mobilites/climat','governance/au','governance/recs','governance/matrix','governance/sdgs','governance/gcm','governance/gcr','about/about','about/methodology','about/library','about/glossary']));
 assert.ok(SEARCH_PAGES.every(p=>p.title.fr&&p.title.en&&p.keywords.length>10),'bilingual search');
-assert.ok(app.includes('SEARCH_PAGES.forEach')&&app.includes('if(page){'),'reading pages are searchable and navigable');
+assert.ok(app.includes('SEARCH_PAGES.forEach')&&app.includes('function searchResultPath')&&app.includes('href={searchResultPath(r,lang)}'),'reading pages are searchable and navigable');
 console.log('19 destinations éditoriales accessibles par la recherche globale.');
 
 
@@ -109,7 +109,7 @@ console.log('Alignement optique du logo web/favicon/PDF et analyses intégrées 
 // Latest user's no-regression checks: the method is visible and downloads
 // close the reading; old anchors still resolve to the merged subjects.
 const pageExports=readFileSync(new URL('../src/PageExports.jsx',import.meta.url),'utf8');
-assert.ok(app.indexOf('<NextReading lang={lang} tab={activeTab}/>')<app.indexOf('</PageExports>'));
+assert.ok(app.indexOf('<NextReading lang={lang} tab={activeTab} go=')<app.indexOf('</PageExports>'));
 assert.ok(pageExports.indexOf('{children}')<pageExports.indexOf('id="telechargements"'));
 const labour=app.split('const TabLabour =')[1].split('const TabClimat =')[0];
 assert.ok(labour.indexOf('14,5 millions')>labour.indexOf('<LabourTrend')&&labour.indexOf('14,5 millions')<labour.indexOf('<EditorialDepth'),'revisions explained with series');

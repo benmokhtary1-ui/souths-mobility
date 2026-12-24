@@ -39,7 +39,7 @@ function AfricaSilhouette() {
 export function OpeningArt({lang='fr'}) {
   const L=faireL(lang);
   return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
-    <figcaption><span className="opening-data-label">{L('Résidence des migrants internationaux originaires d’Afrique','Residence of international migrants originating in Africa')}</span><span>{million(intra.partants,lang)} · {intra.annee}</span></figcaption>
+    <figcaption><span className="opening-data-label">{L('Migrants internationaux · pays de résidence','International migrants · countries of residence')}</span><span>{million(intra.partants,lang)} {L('de personnes','people')} · {intra.annee}</span></figcaption>
     <div className="opening-data-focus">
       <div className="opening-data-metric">
         <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
@@ -48,45 +48,45 @@ export function OpeningArt({lang='fr'}) {
       <AfricaSilhouette />
     </div>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
-    <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans le périmètre africain','within the African scope')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors de ce périmètre','outside this scope')}</span></div></div>
-    <a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('Calcul AMH · origine par naissance ou, à défaut, citoyenneté · stock, non flux','AMH calculation · origin by birthplace or, where unavailable, citizenship · stock, not flows')} <ExternalLink size={13} aria-hidden="true"/></a>
+    <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans un autre des 54 pays','in another of the 54 countries')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors des 54 pays','outside the 54 countries')}</span></div></div>
+    <div className="opening-data-caption"><a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('UN DESA 2024 · calcul AMH','UN DESA 2024 · AMH calculation')} <ExternalLink size={13} aria-hidden="true"/></a><span>{L('Origine : pays de naissance ou, à défaut, citoyenneté. Personnes résidentes à cette date, non nombre de déplacements.','Origin: country of birth or, where unavailable, citizenship. People resident at that date, not the number of journeys.')}</span></div>
   </figure>;
 }
 
-function EvidenceFigure({id,lang}) {
+function EvidenceFigure({id,lang,sources}) {
   const L=faireL(lang);
   if(id==='geography') return <figure className="chapter-figure">
-    <figcaption>{L('Une majorité intra-africaine','A majority within Africa')} <span>2015–2024</span></figcaption>
+    <figcaption>{L('Part des migrants des 54 pays résidant dans un autre de ces pays','Share of migrants from the 54 countries living in another of them')} <span>2015–2024</span></figcaption>
     <div className="proof-rows">{intra.serie.map(r=><div className="proof-row" key={r.annee}>
       <div className="proof-row-label"><b>{r.annee}</b><strong>{percent(r.part,lang)}</strong></div>
       <div className="proof-track proof-track--split" aria-hidden="true"><i style={{width:r.part+'%'}}/><i style={{width:(100-r.part)+'%'}}/></div>
-      <small>{million(r.intra,lang)} / {million(r.partants,lang)}</small>
+      <small>{million(r.intra,lang)} / {million(r.partants,lang)} {L('de personnes','people')}</small>
     </div>)}</div>
     <div className="proof-key"><span>{L('Dans les 54 pays étudiés','Within the 54-country scope')}</span><span>{L('Hors de ce périmètre','Outside this scope')}</span></div>
     <p className="proof-limit">{L('Stocks de personnes à trois dates. Les passages répétés et les mobilités de courte durée ne sont pas mesurés.','Stocks of people at three dates. Repeated crossings and short-term mobility are not measured.')}</p>
-  </figure>;
+  {sources}</figure>;
   if(id==='rights') return <figure className="chapter-figure">
-    <figcaption>{L('Un patrimoine normatif africain','An African normative legacy')} <span>1969–2009</span></figcaption>
+    <figcaption>{L('Conventions africaines de protection','African protection conventions')} <span>1969–2009</span></figcaption>
     <div className="proof-timeline"><div><b>1969</b><span>{L('Convention de l’OUA sur les réfugiés','OAU Refugee Convention')}</span><small>{L('Protection transfrontalière élargie','Broader cross-border protection')}</small></div><div><b>2009</b><span>{L('Convention de Kampala','Kampala Convention')}</span><small>{L('Protection des déplacés internes','Protection of internally displaced persons')}</small></div></div>
     <div className="proof-row"><div className="proof-row-label"><span>{L('Dépôts recensés pour Kampala','Recorded Kampala deposits')}</span><strong>{deposits('kampala')}/{countryScope.length}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:deposits('kampala')/countryScope.length*100+'%'}}/></div><small>{L('Liste UA du 8 juillet 2024','AU list dated 8 July 2024')}</small></div>
     <p className="proof-limit">{L('Le dépôt documente un engagement juridique, pas l’accès effectif à la protection.','A deposit documents a legal commitment, not effective access to protection.')}</p>
-  </figure>;
+  {sources}</figure>;
   if(id==='integration') return <figure className="chapter-figure">
-    <figcaption>{L('L’ambition et l’expérience','Ambition and experience')} <span>2024–2025</span></figcaption>
+    <figcaption>{L('Opinions et engagements pour la libre circulation','Views and commitments on free movement')} <span>2023 · 2024–2025</span></figcaption>
     <div className="proof-rows">
       {[[L('Soutiennent la libre circulation régionale','Support regional free movement'),56],[L('Jugent difficile le passage pour travailler ou commercer','Find crossing for work or trade difficult'),63]].map(([label,value])=><div className="proof-row" key={label}><div className="proof-row-label"><span>{label}</span><strong>{percent(value,lang)}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:value+'%'}}/></div></div>)}
       <small>Afrobarometer · {Object.keys(voices).length} {L('pays','countries')}</small>
     </div>
     <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts','Free Movement Protocol · deposits')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
     <p className="proof-limit">{L('Deux questions d’enquête distinctes ; aucune inférence individuelle. Les accords régionaux peuvent déjà conférer des droits.','Two distinct survey questions; no individual-level inference. Regional agreements may already confer rights.')}</p>
-  </figure>;
+  {sources}</figure>;
   const rows=censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key));
   return <figure className="chapter-figure">
-    <figcaption>{L('Ce que les recensements demandent','What censuses ask')} <span>{base2010} {L('dossiers · cycle 2010','records · 2010 round')}</span></figcaption>
+    <figcaption>{L('Questions migratoires dans les recensements','Migration questions in census questionnaires')} <span>{base2010} {L('dossiers · cycle 2010','records · 2010 round')}</span></figcaption>
     <div className="proof-rows">{rows.map(r=><div className="proof-row" key={r.key}><div className="proof-row-label"><span>{r.label[lang]||r.label.fr}</span><strong>{r.states}/{base2010}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:r.pctRound+'%'}}/></div></div>)}</div>
     <small>{L('Compilation Y. Ben Mokhtar (2024) d’après l’UNSD · calcul AMH','Y. Ben Mokhtar compilation (2024) from UNSD · AMH calculation')}</small>
     <p className="proof-limit">{L('Une question présente ne prouve ni l’exhaustivité des réponses ni la qualité du codage.','The presence of a question establishes neither response completeness nor coding quality.')}</p>
-  </figure>;
+  {sources}</figure>;
 }
 
 // The landing page is deliberately an editorial introduction, not a dashboard.
@@ -118,9 +118,9 @@ export function ProjectAnalysis({lang,exportsBar}){
   const note=openingNote(lang);
   const references=note.referenceList;
   const refNumbers=Object.fromEntries(references.map((r,i)=>[r.id,i+1]));
-  const cite=(ids=[])=>ids.length>0&&<span className="framing-cites" aria-label={L('Références','References')}>{ids.map(id=>{
+  const cite=(ids=[],labels=false)=>ids.length>0&&<span className={labels?'framing-figure-sources':'framing-cites'} aria-label={L('Références','References')}>{ids.map(id=>{
     const ref=references.find(r=>r.id===id);
-    return <a key={id} href={ref.url} target="_blank" rel="noreferrer" title={ref.label} aria-label={L('Référence ','Reference ')+refNumbers[id]+': '+ref.label}>{refNumbers[id]}</a>;
+    return <a key={id} href={ref.url} target="_blank" rel="noreferrer" title={ref.label} aria-label={L('Référence ','Reference ')+refNumbers[id]+': '+ref.label}>{labels?refNumbers[id]+'. '+ref.label:refNumbers[id]}</a>;
   })}</span>;
   return <article id="note" className="project-analysis framing-essay" aria-labelledby="full-note-title">
     <header className="project-intro-heading">
@@ -145,7 +145,7 @@ export function ProjectAnalysis({lang,exportsBar}){
     <section className="framing-evidence-block" aria-labelledby="framing-evidence-title">
       <header><h2 id="framing-evidence-title">{L('Repères empiriques et institutionnels','Empirical and institutional evidence')}</h2></header>
       <div className="framing-evidence">
-        {note.chapters.map(({id})=><div className="framing-evidence-item" key={id}><EvidenceFigure id={id} lang={lang}/><div className="framing-figure-ref">{L('Source','Source')}{cite(note.figureRefs[id])}</div></div>)}
+        {note.chapters.map(({id})=><div className="framing-evidence-item" key={id}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></div>)}
       </div>
     </section>
     <section className="framing-references" aria-labelledby="framing-references-title">

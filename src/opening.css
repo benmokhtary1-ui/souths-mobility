@@ -600,3 +600,37 @@
 @media screen {
   #contenu .framing-copy .framing-passage-title {font-size:1.2rem;line-height:1.35;font-weight:650;color:var(--accent-deep);margin:1rem 0 .35rem;padding:0}
 }
+
+/* Task 9: adjacent live citations need individual touch targets, while
+   remaining typographically attached to the paragraph they document. */
+@media screen {
+  html body #contenu .framing-cites {
+    display:inline-flex;flex-wrap:wrap;gap:.18rem;max-width:100%;
+    vertical-align:middle;margin-inline-start:.22rem;
+  }
+  html body #contenu .framing-cites>a {
+    min-inline-size:24px!important;min-block-size:24px!important;
+    display:inline-flex;align-items:center;justify-content:center;
+    text-underline-offset:.15em;
+  }
+  html body #contenu .framing-cites>a:focus-visible {
+    outline:2px solid var(--accent-deep);outline-offset:1px;
+  }
+}
+
+/* Long reading: a steady editorial measure, with citations at the relevant
+   figure rather than cryptic detached numbers. Keep the complete bibliography. */
+@media screen {
+  #contenu .framing-evidence-item{grid-template-rows:1fr}
+  #contenu .framing-evidence-item .framing-figure-ref{padding:.45rem 0 0;border-top:1px solid var(--rule);margin-top:.45rem}
+  #contenu .framing-figure-sources{display:flex;flex-direction:column;gap:.12rem;min-width:0}
+  #contenu .framing-figure-sources>a{display:flex;align-items:center;min-height:24px;color:var(--accent-deep);line-height:1.35;text-decoration:underline;text-underline-offset:.14em;overflow-wrap:anywhere}
+  #contenu .opening-data-caption{display:grid;gap:.15rem;font-size:var(--reference-size);line-height:1.45;color:#c9e9d7}
+  #contenu .opening-data-caption>.opening-data-source{display:inline-flex;align-items:center;gap:.2rem;min-height:24px;justify-self:start}
+}
+@media screen and (min-width:900px){
+  html body #contenu :is(.framing-essay,.framing-method)>header,
+  html body #contenu :is(.framing-copy,.framing-conventions){max-width:76ch}
+  html body #contenu .framing-copy p{line-height:1.7!important}
+  html body #contenu .framing-copy .framing-passage-title{margin-block-start:1.25rem}
+}

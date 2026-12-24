@@ -4,7 +4,7 @@ import {faireL} from './i18n/tr.js';
 // Editorial links to stable headings; no additional route or panel state.
 export default function DossierIndex({lang,items}){
   const L=faireL(lang);
-  return <nav className="reading-index print:hidden" aria-label={L('Dans ce dossier','In this dossier')}>
+  return <nav id="reading-contents" className="reading-index print:hidden" tabIndex={-1} aria-label={L('Dans ce dossier','In this dossier')}>
     <span className="reading-index-label">{L('Dans ce dossier','In this dossier')}</span>
     <ul>{items.map(([id,fr,en])=><li key={id}><a href={'#'+id} onClick={e=>{
       if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;

@@ -5,6 +5,7 @@ import React, {useState} from 'react';
 import {faireL,tr} from './i18n/tr';
 import {countryData} from './data/countries.js';
 import './readings.css';
+import './data-visuals.css';
 import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,surveyCSV} from './data/africanEvidence.js';
 import MenuSheet from './MenuSheet.jsx';
 import {comparison,measures,pairs,producers,comparisonSources,questions,matchedMeasurePairs,measureUnit} from './data/comparisons.js';
@@ -89,7 +90,7 @@ export function LabourTrend({lang,exportRows}){
       <div className="labour-composition-value"><bdi>{L('13,1','13.1')} M</bdi><span>{L('actifs sur 20,4 M','in the labour force out of 20.4 M')}</span></div>
       <div className="labour-composition-track" aria-hidden="true"><i style={{width:'64%'}}/><span>64 %</span></div>
       <div className="labour-composition-key"><span>{L('En emploi ou au chômage','Employed or unemployed')}</span><span>{L('Hors population active','Outside the labour force')}</span></div>
-      <small>{L('Taux d’activité publié : 64 %. UA · JLMP · 4e édition, fig. 3.6–3.7.','Published labour force participation rate: 64%. AU · JLMP · 4th edition, fig. 3.6–3.7.')}</small>
+      <small>{L('Taux d’activité publié : 64 %.','Published labour force participation rate: 64%.')} {link(labourURL+'#page=47',L('UA · JLMP · 4e édition, fig. 3.6–3.7.','AU · JLMP · 4th edition, fig. 3.6–3.7.'))}</small>
     </figure>
     <p>{L('En 2022, 13,1 des 20,4 millions de migrants internationaux en âge de travailler étaient actifs (64 % selon le JLMP), dont 6,1 millions âgés de 15 à 35 ans. La population active comprend les personnes en emploi et au chômage.','In 2022, 13.1 of 20.4 million working-age international migrants were in the labour force (64% according to JLMP), including 6.1 million aged 15–35. The labour force includes employed and unemployed people.')}</p>
     <h3>{L('Évolution de la population active migrante · 2010–2022','Change in migrant labour force · 2010–2022')}</h3>
@@ -101,7 +102,7 @@ export function LabourTrend({lang,exportRows}){
         </span>)}
       </div>
       <div className="trend-canvas" dir="ltr" aria-hidden="true">
-        {[0,5,10,15].map(n=><span key={n} style={{bottom:n/15*100+'%'}}>{n}</span>)}
+        {[0,5,10,15].map(n=><span key={n} style={{bottom:n/15*100+'%'}}>{n}{n===15?' M':''}</span>)}
         <svg viewBox="0 0 120 15" preserveAspectRatio="none" width="100%" height="100%">
           {['total','female','male'].map(k=><polyline key={k} className={'trace-'+k} vectorEffect="non-scaling-stroke"
             points={labourSeries.map(r=>[(r.year-2010)*10,15-r[k]].join(',')).join(' ')} />)}
@@ -153,18 +154,19 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     if(near) setSpot(near.iso);
   }
   const tick=n=>n.toLocaleString(lang,{notation:n>=100000?'compact':'standard',maximumFractionDigits:2});
+  const regionControl=<label className="control-select comparison-region"><span>{L('Limiter à une région','Limit to a region')}</span><select value={region} onChange={e=>setRegion(e.target.value)}>{areas.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>;
   return <section id="comparateur" className="evidence-panel" tabIndex={-1}>
     <h2>{L('Comparer deux indicateurs','Compare two indicators')}</h2>
+    <a className="note-source" href="#national-comparison">{L('Comparer des mesures par pays','Compare measures by country')} ↑</a>
     <div className="evidence-links">
       <MenuSheet lang={lang} kind="browse-pairs" current={pair} items={groupedOptions} onChoose={setPair}
         title={L('Choisir deux indicateurs','Choose two indicators')}
-        label={question}/>
-      <MenuSheet lang={lang} kind="browse-region" current={region} onChoose={setRegion}
-        title={L('Région','Region')} label={areas.find(r=>r.key===region).label} items={areas}/>
+        label={L('Comparaison : ','Comparison: ')+question}/>
     </div>
+    {!hit && regionControl}
     {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.')}</p>}
     {hit && <>
-      <p>{L('Chaque point représente un pays. Sélectionnez-le sur le graphique ou dans la liste pour lire ses deux valeurs.','Each dot represents a country. Select it on the chart or in the list to read both values.')}</p>
+      <p>{L('Un point par pays. Sélectionnez-le sur le graphique ou dans la liste pour lire ses valeurs.','One dot per country. Select it on the chart or in the list to read its values.')}</p>
       <div className="lab-scene">
       <figure className="pair-chart" aria-label={label(x)+' × '+label(y)}>
       <figcaption>{label(y)} ↑</figcaption>
@@ -183,11 +185,12 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
       </figure>
       <div className="lab-readout">
         <MenuSheet lang={lang} kind="browse-point" current={hit.iso} onChoose={setSpot}
-          title={L('Choisir un pays','Choose a country')} label={hit.name}
+          title={L('Choisir un pays','Choose a country')} label={L('Pays : ','Country: ')+hit.name}
           items={valid.map(r=>({key:r.iso,label:r.name,hint:r.iso})).sort((a,b)=>a.label.localeCompare(b.label,lang))}/>
-        <span>{label(x)} <b>{readingValue(x,hit.x)}</b>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
-        <span>{label(y)} <b>{readingValue(y,hit.y)}</b>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
+        <span>{label(x)} <b>{readingValue(x,hit.x)}</b><small className="plot-producer">{producers[x]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
+        <span>{label(y)} <b>{readingValue(y,hit.y)}</b><small className="plot-producer">{producers[y]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
       </div></div>
+      {regionControl}
       <p className="pair-example" aria-live="polite">{leaders
       ? <>{L('Sur les ','Among the ')}{valid.length}{L(' pays comparables : ',' comparable countries: ')}
       <strong>{leaders.x[0].name}{leaders.x.length>1?' ('+leaders.x.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(x,leaders.x[0].x)}) {L('pour le premier indicateur ; ','for the first indicator; ')}
@@ -195,6 +198,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
       : example}</p>
       <p>{L(fr,en)} {interpretation}</p>
     </>}
+
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values')}</dt><dd>{valid.length} / {rows.length}</dd></div>
       <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd></div>

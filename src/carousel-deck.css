@@ -1,0 +1,128 @@
+/* A deck of evidence, not a slideshow: adjacent real claims are previews,
+   the selected claim remains a full, readable sheet with its sources. */
+@media screen {
+  html body main#contenu[data-section=evidence] .claim-carousel {
+    background:var(--accent-lavis)!important;
+    padding:clamp(.5rem,1.3vw,.95rem)!important;
+    border-color:var(--editorial-line)!important;
+    padding-bottom:1rem!important;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-current {
+    background:var(--paper-raised)!important;
+    border:1px solid var(--editorial-bronze)!important;
+    border-radius:.65rem!important;
+    box-shadow:0 5px 0 -2px var(--accent-lavis),0 6px 0 -2px var(--editorial-bronze),0 12px 19px -14px #102b25a0!important;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-current:focus-visible {
+    outline:2px solid var(--accent-deep);outline-offset:3px;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-meter {
+    height:3px;max-width:15rem;width:100%;margin:.25rem auto .75rem!important;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-position{
+    font-size:.8rem;letter-spacing:.03em;font-weight:600;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-direction svg {color:var(--editorial-bronze)}
+}
+@media screen and (min-width:1050px) {
+  html body main#contenu[data-section=evidence] .claim-carousel:has(.claim-carousel-track[data-single=false]) {
+    display:grid;grid-template-columns:minmax(8rem,.18fr) minmax(0,1fr) minmax(8rem,.18fr);
+    gap:0 .7rem;align-items:center;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav[data-single=false],
+  html body main#contenu[data-section=evidence] .claim-carousel-track[data-single=false] {display:contents!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-position {grid-column:1/-1;grid-row:1;justify-self:center}
+  html body main#contenu[data-section=evidence] .claim-carousel-meter {grid-column:1/-1;grid-row:2}
+  html body main#contenu[data-section=evidence] .claim-carousel-track[data-single=false] .claim-carousel-current {grid-column:2;grid-row:3;align-self:stretch;z-index:1}
+  html body main#contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav[data-single=false] .claim-neighbor {
+    grid-row:3!important;min-height:11rem;min-width:0;display:flex;flex-direction:column;
+    justify-content:center;gap:.65rem;
+    padding:.8rem .65rem!important;
+    border:1px solid var(--editorial-line)!important;border-radius:.55rem!important;
+    background:var(--paper-raised)!important;
+    box-shadow:0 4px 0 -2px var(--accent-lavis),0 5px 0 -2px var(--editorial-line);
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor[data-side=previous]{grid-column:1;transform:rotate(-1.3deg)}
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor[data-side=next]{grid-column:3;transform:rotate(1.3deg)}
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor:not(:disabled):is(:hover,:focus-visible){transform:none;border-color:var(--editorial-bronze)!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor:disabled{
+    opacity:1;background:transparent!important;box-shadow:none;border-style:dashed!important;transform:none;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-category{
+    display:block;color:var(--ink-mute)!important;font-size:.72rem;line-height:1.4;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-title{
+    -webkit-line-clamp:4;display:-webkit-box;line-height:1.35;font-weight:650;font-size:.85rem;
+  }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor {transition:none!important;transform:none!important}
+}
+
+/* Paired figures are two labeled readings, not two differently valued
+   sources. The first claim has mutually exclusive destinations; claim 2
+   deliberately has no bar because its populations overlap. */
+#contenu .claim-share--split figcaption {margin:0!important;line-height:1.25}
+#contenu .claim-share-labels,.claim-populations {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem;min-width:0}
+#contenu .claim-share-labels {align-items:start;margin:.4rem 0}
+#contenu .claim-share-labels>div,.claim-populations>div{display:grid;gap:.2rem;min-width:0}
+#contenu .claim-share-labels>div:last-child {text-align:end}
+#contenu .claim-share-labels strong,.claim-populations strong {font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.02;color:var(--editorial-jade);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#contenu .claim-share-labels>div:last-child strong{font-size:clamp(1.15rem,1.9vw,1.55rem);color:var(--ink-soft)}
+#contenu .claim-share-labels span,.claim-populations span,.claim-populations figcaption,.claim-populations small {font-size:var(--reference-size);line-height:1.35;color:var(--ink-soft)}
+#contenu .claim-share--split .analytic-share{height:13px}
+#contenu .claim-populations {padding:.5rem .55rem;margin:.3rem 0 .65rem;border-block:1px solid var(--rule)}
+#contenu .claim-populations>figcaption,#contenu .claim-populations>small{grid-column:1/-1}
+#contenu .claim-populations>div+div{border-inline-start:1px solid var(--rule);padding-inline-start:.5rem}
+@media screen and (min-width:1050px) {
+  html body main#contenu[data-section=evidence] .claim-carousel:has(.claim-carousel-track[data-single=false]) {
+    grid-template-columns:minmax(8.5rem,.205fr) minmax(0,1fr) minmax(8.5rem,.205fr);
+    gap:0 .45rem;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav[data-single=false] .claim-neighbor {
+    min-height:13rem;
+    justify-content:flex-start;
+    padding:1rem .7rem!important;
+    border-radius:.65rem!important;
+    box-shadow:0 6px 0 -3px var(--accent-lavis),0 7px 0 -3px var(--editorial-line),0 12px 20px -16px #16372c99;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-category{
+    border-block-start:1px solid var(--rule);padding-top:.6rem;width:100%;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-category>b{
+    font-size:1rem;font-variant-numeric:tabular-nums;color:var(--accent-deep);
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-title{
+    -webkit-line-clamp:5;
+    font-size:.92rem;line-height:1.34;
+  }
+}
+@media screen and (max-width:600px) {
+  html body main#contenu[data-section=evidence] .claim-carousel {padding:.35rem!important;padding-bottom:.75rem!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-meter {margin:.1rem auto .4rem!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-current .citation-examinee{
+    font-size:calc(1.16rem*var(--corps,1))!important;
+    line-height:1.2!important;
+    margin:.38rem 0 .22rem!important;
+  }
+  html body main#contenu[data-section=evidence] .claim-carousel-current .claim-heading{padding:.5rem!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-current .claim-result--plate{padding:.55rem!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-current .claim-metadata{margin-block-end:.25rem!important}
+  html body main#contenu[data-section=evidence] .claim-carousel-current .claim-result--plate .surtitre{margin-block-end:.35rem!important}
+  #contenu .claim-share--split{padding:.25rem .35rem!important}
+  #contenu .claim-share-labels strong,#contenu .claim-populations strong{font-size:1.5rem}
+  #contenu .claim-share-labels>div:last-child strong{font-size:1.2rem}
+}
+/* One compact row for the always-accessible search and optional filters.
+   With filters open or a reset action needed, both regain full width. */
+#contenu .claim-filter-short {display:none}
+@media screen and (max-width:600px){
+  html body main#contenu[data-section=evidence] .claim-tools:not(:has(details[open],.claim-reset)) {
+    grid-template-columns:minmax(0,1fr) auto;gap:.3rem;
+  }
+  html body main#contenu[data-section=evidence] .claim-tools:not(:has(details[open],.claim-reset)) .claim-filter-full {display:none}
+  html body main#contenu[data-section=evidence] .claim-tools:not(:has(details[open],.claim-reset)) .claim-filter-short {display:inline}
+  html body main#contenu[data-section=evidence] .claim-tools .claim-filter-disclosure>summary {min-height:44px;padding-inline:.2rem!important}
+  #contenu[data-section=evidence] .claim-tools .claim-filter-count{font-size:var(--reference-size)}
+}

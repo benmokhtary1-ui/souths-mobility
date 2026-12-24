@@ -1,0 +1,87 @@
+/* Visual explanation layer, not a new palette for institutions. Counts,
+   percentages, category legends and rank plots keep their own units. */
+@media screen {
+  #contenu .national-comparison-grid{align-items:start}
+  #contenu .national-comparison-grid article{background:var(--paper-raised);border-color:var(--rule);padding:clamp(.65rem,1.4vw,1rem)}
+  #contenu .national-comparison-grid .national-comparison-figure,
+  #contenu .national-comparison-grid .national-comparison-figure--international{
+    background:transparent!important;border:0!important;border-block-start:1px solid var(--rule)!important;
+    margin:.4rem 0!important;padding:.6rem .1rem!important
+  }
+  #contenu .national-comparison-grid .national-comparison-figure>strong{font-size:clamp(1.35rem,2.2vw,1.85rem);font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.015em}
+  #contenu .national-comparison-grid .national-comparison-figure>span{font-size:var(--reference-size);font-weight:650;color:var(--ink-mute)}
+  #contenu .national-comparison-grid .national-comparison-figure>p{max-width:68ch;line-height:1.45!important}
+  #contenu .national-comparison-grid .national-comparison-figure>a{overflow-wrap:anywhere;text-underline-offset:.18em}
+  #contenu .mobility-bars{display:grid;gap:.55rem}
+  #contenu .mobility-bar{gap:.2rem .6rem}
+  #contenu .mobility-bar>bdi{font-variant-numeric:tabular-nums;font-weight:750;line-height:1.25}
+  #contenu .mobility-bar>div{height:.8rem!important;border-radius:2px!important}
+  #contenu .mobility-bar[data-variable=conflict] i{background:#a96a35!important}
+  #contenu .mobility-bar[data-variable=disaster] i{background:var(--accent)!important}
+  html[data-theme=nuit] #contenu .mobility-bar[data-variable=conflict] i{background:#d9a86e!important}
+  #contenu .mobility-scale{display:flex;justify-content:space-between;color:var(--ink-mute);font-size:var(--reference-size);font-variant-numeric:tabular-nums;line-height:1.2}
+  #contenu .mobility-bars figcaption{border-bottom:1px solid var(--rule);padding-bottom:.35rem}
+  #contenu .bilateral-coverage-caption{font-size:var(--reference-size);font-weight:650;margin:.5rem 0 .2rem!important;line-height:1.35}
+  #contenu .bilateral-coverage-track{display:flex;gap:0;height:11px;border:1px solid #b7d3c7;border-radius:2px;overflow:hidden;background:#355047}
+  #contenu .bilateral-coverage-track i{min-width:0}
+  #contenu .bilateral-coverage-track .coverage-segment-0{background:#8fe4b9}
+  #contenu .bilateral-coverage-track .coverage-segment-1{background:#ffd198}
+  #contenu .bilateral-coverage-track .coverage-segment-2{background:repeating-linear-gradient(135deg,#91a59b 0 2px,#4d645a 2px 5px)}
+  #contenu .bilateral-coverage{margin-top:.4rem!important;border-top:0!important;padding-top:.15rem!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+  #contenu .bilateral-coverage>span{border-inline-start:3px solid #8fe4b9;padding-inline-start:.35rem;min-width:0}
+  #contenu .bilateral-coverage>span:nth-child(2){border-color:#ffd198}
+  #contenu .bilateral-coverage>span:nth-child(3){border-color:#91a59b}
+  #contenu .bilateral-coverage small{line-height:1.25;font-size:.78rem}
+  #contenu .bilateral-trend-source{display:block;line-height:1.4;margin-bottom:.35rem;font-size:var(--reference-size)}
+  #contenu .bilateral-trend-source a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:.18em}
+  #contenu .bilateral-trend svg text{font-variant-numeric:tabular-nums;font-size:12px}
+  #contenu .trend-canvas{margin-inline:3.1rem 1.4rem}
+  #contenu .trend-canvas span{text-indent:-2.5rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #contenu .trend-dates{margin-inline:3.1rem 1.4rem}
+  #contenu .trend-values .trace-male{border-inline-start-style:dashed}
+  #contenu .trend-values .trace-female{border-inline-start-style:dotted}
+  #contenu .lab-readout .plot-producer{display:block;color:#c7ded4!important;font-size:.76rem!important;line-height:1.3;margin-top:.15rem}
+  #contenu .pair-chart figcaption,#contenu .pair-chart>div:last-child{line-height:1.35;overflow-wrap:anywhere}
+  #contenu .pair-chart :is(.pair-x,.pair-y){font-variant-numeric:tabular-nums}
+  #contenu .claim-share .analytic-share,#contenu .story-proof .analytic-share{height:11px}
+  #contenu .analytic-threshold i{border-radius:1px}
+  #contenu .atlas-legend .choro-cran{font-variant-numeric:tabular-nums}
+  #contenu .atlas-legend .choro-compte{font-weight:750}
+  #contenu .profile-measures .fiche-releve-ligne dd{font-variant-numeric:tabular-nums}
+}
+@media screen and (max-width:420px){
+ #contenu .bilateral-coverage small{font-size:.73rem;overflow-wrap:anywhere}
+ #contenu .bilateral-coverage>span{padding-inline-start:.2rem}
+ #contenu .mobility-bar>span{font-weight:650;line-height:1.3}
+ #contenu .national-comparison-grid .national-comparison-figure>strong{font-size:1.3rem}
+ #contenu .lab-scene .pair-chart .evidence-plot{margin-inline:3.2rem 1.25rem!important}
+ #contenu .lab-scene .pair-chart .pair-x,#contenu .lab-scene .pair-chart .pair-y{font-size:.74rem!important}
+}
+@media screen and (min-width:850px){
+ #contenu .lab-scene{align-items:start!important;gap:clamp(.8rem,1.5vw,1.2rem)!important;padding:clamp(.8rem,1.6vw,1.3rem)!important}
+ #contenu .lab-scene .pair-chart .evidence-plot{height:clamp(12.5rem,21vh,16rem)!important;margin-block:1.4rem 2rem!important}
+ #contenu .lab-scene .lab-readout{align-self:start;gap:.6rem!important}
+ #contenu .lab-scene .lab-readout span{padding-top:.4rem!important}
+}
+@media screen and (max-width:600px){
+ #contenu .lab-scene .pair-chart .evidence-plot{height:clamp(11.5rem,46vw,15rem)!important;margin-block:1.3rem 2rem!important}
+ #contenu .lab-scene{padding:.8rem!important;gap:.7rem!important}
+}
+
+/* More compact readings in the interactive chart; the country and
+   actual units remain in the selected-value legend. */
+@media screen and (max-width:600px) {
+  #contenu .lab-scene .pair-chart figcaption,#contenu .lab-scene .pair-chart>div:last-child{
+    font-size:var(--reference-size);line-height:1.3;
+  }
+  #contenu .lab-scene .lab-readout>span{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .6rem;align-items:start;font-size:var(--reference-size);
+  }
+  #contenu .lab-scene .lab-readout>span>b {margin:0;align-self:start;text-align:end;white-space:nowrap;}
+  #contenu .lab-scene .lab-readout>span>.plot-producer,#contenu .lab-scene .lab-readout>span>.lab-rank{
+    grid-column:1/-1;
+  }
+  #contenu .trend-values {grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem .35rem}
+  #contenu .trend-values>strong {grid-column:1/-1;font-size:1.55rem}
+  #contenu .trend-values>span{padding-inline-start:.35rem;font-size:var(--reference-size);gap:.1rem}
+}

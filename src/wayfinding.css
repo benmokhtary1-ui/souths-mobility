@@ -1,0 +1,45 @@
+/* Route navigation, not visual/data layout. Real page links share the control
+   grammar with other view selectors; the active section is discoverable. */
+@media screen {
+ html body .nav-chrome .hub-tabs .nav-tab[aria-current="location"]{color:#abf7e7!important;background:#76ead71b!important}
+ html body .nav-chrome .hub-tabs .nav-tab[aria-current]{box-shadow:inset 0 -2px #b1e6cc}
+ html body #contenu[data-section] .section-switch>a.couche-btn{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px;width:100%;min-width:0;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+ html body #contenu[data-section] .section-switch>a[aria-current]{font-weight:650}
+ html body #contenu[data-section] .section-switch>a:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+ html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=data] .journey-identity small{font-size:.73rem!important}
+ html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=data] .journey-identity small::after{content:none!important}
+}
+@media screen and (max-width:850px){
+ html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=data] .nav-mobile-label{white-space:normal!important;line-height:1.05!important;max-width:6rem}
+}
+
+/* Link destinations must clear sticky chrome, including on small phones. */
+@media screen {
+ html body #contenu :is(#comparateur,#national-comparison,#national-divergences,#reading-contents){scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + 1rem)!important}
+ .hub-index>.contents-return {display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .7rem;border:1px solid var(--rule);border-radius:.6rem;color:var(--ink);background:var(--paper-raised);font-size:.8rem;text-decoration:none}
+ .hub-index>.contents-return:focus-visible {outline:2px solid var(--accent-deep)}
+}
+
+@media screen and (max-width:640px){
+ html body .nav-chrome .prefs-btn>svg{display:none!important}
+ html body .nav-chrome .prefs-btn::before{content:"Aa";font-size:1rem;line-height:1;font-weight:650}
+ html body .nav-chrome :is(.prefs-btn,.recherche-btn)[aria-expanded=true]{background:#76ead71b!important}
+}
+
+/* Task 9: all native route choices in a navigation row share one visual
+   height, even when a translated label occupies a second line. */
+@media screen {
+  html body #contenu[data-section] nav.section-switch {
+    align-items:stretch!important;
+  }
+  html body #contenu[data-section] nav.section-switch>.couche-btn {
+    align-self:stretch!important;display:flex!important;
+    align-items:center!important;justify-content:center!important;
+    min-height:44px;text-align:center;min-width:0;
+  }
+}
+
+/* Search results are native links with the same touch and keyboard targets. */
+.recherche-liste li>a {display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.1rem 8px;width:100%;min-height:44px;padding:8px;text-align:start;border-inline-start:2px solid transparent;text-decoration:none;overflow-wrap:anywhere}
+.recherche-liste li>a:hover{background:var(--paper-sunk);border-inline-start-color:var(--accent)}
+.recherche-liste li>a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}

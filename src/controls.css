@@ -1,0 +1,34 @@
+/* A single visible picker per task. Expert controls stay with the result they change. */
+@media screen {
+ html body main#contenu[data-section] .atlas-tools .browse-atlas{
+  display:flex;grid-column:1/-1;width:100%;justify-content:space-between;gap:.65rem;padding:.65rem .85rem;
+  line-height:1.35;color:var(--accent-deep);background:var(--accent-lavis);border:1px solid var(--accent-filet);border-radius:var(--hub-radius,.75rem);font-weight:600;
+ }
+ #contenu .browse-atlas span{flex:1;overflow-wrap:anywhere;text-align:start}
+ #contenu .control-select{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;color:var(--ink-soft);font-weight:600;min-width:0}
+ #contenu .control-select>span{font-size:var(--compact-size,.9rem)}
+ #contenu .control-select>select{flex:1 1 14rem;min-width:0;max-width:100%;min-height:44px;font-size:var(--body-size,1rem);border:1px solid var(--rule);background:var(--paper-raised);color:var(--ink);border-radius:.55rem;padding:.4rem .6rem}
+ #contenu .control-and-count{display:grid;gap:.35rem;margin-block:.65rem}
+ #contenu .control-disclosure{border:1px solid var(--rule);border-radius:var(--hub-radius,.7rem);background:var(--paper-raised);min-width:0;margin-block:.65rem}
+ html body #contenu[data-section] .control-disclosure>summary{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .6rem;align-items:center;cursor:pointer;min-height:44px;padding:.7rem .85rem;line-height:1.4;font-weight:650;color:var(--accent-deep)}
+ #contenu .control-disclosure>summary small{grid-column:1;grid-row:2;display:block;font-size:var(--compact-size,.9rem);font-weight:400;color:var(--ink-soft);overflow-wrap:anywhere}
+ #contenu .control-disclosure>summary::after{grid-column:2;grid-row:1/3}
+ #contenu .control-disclosure-body{padding:.75rem .85rem;border-top:1px solid var(--rule);display:grid;gap:.7rem;min-width:0}
+ #contenu .control-check{display:flex;align-items:center;gap:.65rem;min-height:44px;color:var(--ink);cursor:pointer;font-size:var(--compact-size,.9rem)}
+ #contenu .control-check input{accent-color:var(--accent-deep);width:1.2rem;height:1.2rem;flex:none}
+ #contenu .comparison-region{margin-block:.3rem;max-width:32rem}
+ #contenu .national-advanced .national-profile-filter{margin:0!important}
+ #contenu .bilateral-explore .bilateral-list{margin:0}
+}
+@media screen and (max-width:650px){
+ #contenu .control-select{gap:.25rem}
+ #contenu .control-select>span{flex:1 1 100%}
+ #contenu .control-select>select{flex:1 1 100%}
+ #contenu .corridor-subject{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem}
+ #contenu .control-disclosure>summary small{padding-inline-start:0}
+}
+@media screen and (min-width:851px){
+ html body main#contenu[data-section=atlas] div.atlas-tools{grid-template-columns:minmax(0,1.65fr) minmax(0,.8fr) minmax(0,1fr)!important;align-items:end}
+ html body main#contenu[data-section=atlas] .atlas-tools>.browse-atlas{grid-column:auto!important;align-self:end}
+ html body main#contenu[data-section=atlas] .atlas-tools>.browse-atlas:only-child{grid-column:1/-1!important}
+}

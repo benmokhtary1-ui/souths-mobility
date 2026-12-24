@@ -28,17 +28,21 @@ export function ReadingJourney({lang}){
     </li>})}</ol>
   </nav>;
 }
-export function NextReading({lang,tab}){
-  const current=journeyStage(tab);
-  if(current<0)return null;
-  const L=faireL(lang);
-  const next=JOURNEY_STEPS[current+1]||ABOUT_STEP;
-  const d=next[lang]||next.fr;
-  const last=current===JOURNEY_STEPS.length-1;
-  return <nav aria-label={L('Navigation du parcours','Journey navigation')} className="next-reading print:hidden">
-    <a href={d.path} className="journey-next">
-      <span>{!last&&<small>{L('Étape suivante','Next step')+' '+String(current+2).padStart(2,'0')+'/'+JOURNEY_STEPS.length}</small>}
-      <strong>{d.verb} · {d.subject}</strong></span><ArrowRight size={18} aria-hidden="true"/>
-    </a>
-  </nav>;
+// Within the evidence family, establish the data before moving to geography.
+const EVIDENCE_NEXT={
+ evidence:{key:'sources',fr:{path:'/fr/donnees/sources',verb:'Consulter',subject:'la base de données'},en:{path:'/en/data/sources',verb:'Explore',subject:'the database'}},
+ sources:{key:'data',fr:{path:'/fr/donnees',verb:'Comparer',subject:'les indicateurs'},en:{path:'/en/data',verb:'Compare',subject:'the indicators'}}
+};
+export function NextReading({lang,tab,go}){
+ const current=journeyStage(tab);
+ if(current<0)return null;
+ const L=faireL(lang),inside=EVIDENCE_NEXT[tab],next=inside||JOURNEY_STEPS[current+1]||ABOUT_STEP,d=next[lang]||next.fr;
+ const key=next.key||'about';
+ return <nav aria-label={L('Suite de la consultation','Continue reading')} className="next-reading print:hidden">
+ <a href={d.path} className="journey-next" onClick={e=>{
+   if(!go||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();go(key);
+ }}>
+  <span><small>{L('Poursuivre','Continue')}</small><strong>{d.action||d.verb+' '+d.subject}</strong></span><ArrowRight size={18} aria-hidden="true"/>
+ </a></nav>;
 }
