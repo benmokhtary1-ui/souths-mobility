@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildNationalDivergences} from './national-divergences.mjs';
-import {nationalRegistrySummary,nationalSnapshotCounts,nationalMethodKind} from '../src/data/nationalSummary.js';
+import {nationalRegistrySummary,nationalSnapshotCounts,nationalMethodKind,nationalSnapshotRows,nationalCategorySummarySource,nationalDocumentPortal} from '../src/data/nationalSummary.js';
 import {nationalIndex,nationalTotals} from '../src/data/nationalIndex.js';
 import {nationalObservations,nationalPrimary,nationalStockMeasure} from '../src/data/nationalIndicators.js';
 const base='public/data/national-sources/';
@@ -12,7 +12,9 @@ assert.deepEqual(summary,{...nationalRegistrySummary(full),exports:JSON.parse(re
 assert.deepEqual(summary.totals,full.totals);
 assert.deepEqual(nationalTotals,full.totals);
 assert.equal(summary.records.length,54);
-const cases=JSON.parse(readFileSync(base+'divergences.json'));assert.deepEqual(cases,buildNationalDivergences(full.records));assert.equal(cases.length,4);
+const cases=JSON.parse(readFileSync(base+'divergences.json'));assert.deepEqual(cases,buildNationalDivergences(full.records));assert.equal(cases.length,8);
+assert.deepEqual(cases.find(c=>c.iso2==='mr').sources.map(s=>s.value),[125933,141857,116288]);
+assert.deepEqual(cases.find(c=>c.iso2==='dj').sources.map(s=>s.value),[83279,72123,60482,162408]);
 assert.equal(cases.find(c=>c.iso2==='tz').sources[1].observationId,'tz-census-8');
 assert.match(cases.find(c=>c.iso2==='tz').interpretation.en,/does not measure birthplace/);
 assert.equal(cases.find(c=>c.iso2==='za').sources[1].observationId,'za-migration_survey_report-1');
@@ -30,7 +32,7 @@ for(const r of full.records){
   if(source){
    const original=r[cat].sources.find(x=>x.observationId===source.observationId);
    assert.ok(original,r.iso2+': exact selected source');
-   for(const k of ['observationId','reportKey','title','institution','url','indicator','value','unit','referenceDate','publicationDate','pageTable','valueRelation','sourceOrigin','comparability','sourceStatus'])assert.deepEqual(source[k],original[k]??null);
+   for(const k of ['observationId','reportKey','title','institution','url','portal','documentAccess','indicator','value','unit','referenceDate','publicationDate','pageTable','valueRelation','sourceOrigin','comparability','sourceStatus'])assert.deepEqual(source[k],original[k]??null);
    assert.equal(source.methodKind,nationalMethodKind(original));
   }
  }
@@ -40,7 +42,7 @@ for(const r of full.records){
   assert.equal(idx[key]?.source.url,x?.source.url);
  }
 }
-const ui=readFileSync('src/NationalSources.jsx','utf8');
+const ui=readFileSync('src/NationalSources.jsx','utf8')+'\n'+readFileSync('src/NationalProfileCore.jsx','utf8');
 assert.match(ui,/useRecord\('summary\.json'/);
 assert.doesNotMatch(ui,/useRecord\('registry\.json'/);
 assert.doesNotMatch(ui,/fetch\([^\n]*registry\.json/);
@@ -49,4 +51,29 @@ assert.match(ui,/root\+'registry\.json'/);
 assert.equal(nationalMethodKind({method:{fr:'Projection démographique fondée sur RGPH'}}),'projection');
 assert.equal(nationalMethodKind({method:{en:'Population estimates based on prior census'}}),'estimate');
 assert.equal(nationalMethodKind({method:{fr:'Méthode non précisée'}}),null);
+for(const [iso,cat,index,kind] of [
+ ['ma','census',0,'census_data'],['za','census',0,'census_data'],['km','census',0,'census_data'],
+ ['dj','census',3,'census_data'],['dj','census',6008,'projection'],['mr','census',10,'census_data'],
+ ['tn','census',13,'census_derived'],['tg','census',12,'census_data'],['ci','migration_survey_report',0,'census_data']]){
+ const source=full.records.find(x=>x.iso2===iso)[cat].sources[index];
+ assert.equal(nationalMethodKind(source),kind,iso+' '+index+' method production, not keywords in limitations');
+}
+assert.equal(nationalMethodKind({title:'Labour Force Survey',method:{fr:'Enquête ménages utilisant le recensement comme base'}}),'survey');
+assert.equal(nationalMethodKind({title:'RGPH-5',method:{fr:'Recensement; ajustement via enquête post-censitaire'}}),'census_data');
 console.log('Registre synthétique '+compactBytes.length+' octets : 54 pays, '+full.totals.observations+' observations exactes ; index thématique, pointeurs, lots et chargement par pays contrôlés.');
+
+// Thematic snapshots must not equate a broad theme with a corridor or work measure.
+const src=(id,indicator,theme)=>({observationId:id,indicator:{en:indicator},value:1,theme,sourceStatus:'verified',sourceOrigin:'national'});
+const fixture={census:{sources:[src('test-census-0','Total population','demography'),src('test-census-1','Women aged 15–49','demography'),src('test-census-2','Internal migration stock','mobility'),src('test-census-3','Border crossings','administration'),src('test-census-4','Workers remittances received','economy'),src('test-census-5','Unemployment rate','economy'),src('test-census-6','Drought-related loss of income','economy'),src('test-census-7','Work permits issued','administration')]},metricPointers:{population_total:'test-census-0'}};
+assert.equal(nationalCategorySummarySource(fixture.census,fixture,'census').observationId,'test-census-0');
+assert.deepEqual(nationalSnapshotRows(fixture,'corridors').map(r=>r.source.observationId),['test-census-3']);
+assert.deepEqual(nationalSnapshotRows(fixture,'labour').map(r=>r.source.observationId),['test-census-5','test-census-7']);
+assert.deepEqual(nationalSnapshotRows(fixture,'climate').map(r=>r.source.observationId),['test-census-6']);
+assert.deepEqual(nationalSnapshotRows(fixture,'governance').map(r=>r.source.observationId),['test-census-7']);
+
+const access={url:'https://official.example/doc.pdf#page=3',portal:'https://official.example/publications',documentAccess:'direct_unconfirmed'};
+assert.equal(nationalDocumentPortal(access),access.portal);
+assert.equal(nationalDocumentPortal({...access,documentAccess:'available'}),null);
+assert.equal(nationalDocumentPortal({...access,portal:'https://official.example/doc.pdf'}),null);
+assert.equal(nationalDocumentPortal({...access,portal:'javascript:alert(1)'}),null);
+assert.equal(nationalDocumentPortal({...access,portal:'https://user:pass@official.example/publications'}),null);

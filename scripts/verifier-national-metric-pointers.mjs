@@ -22,7 +22,7 @@ for(const r of records){
   }
  }
 }
-assert.equal(Object.keys(NATIONAL_METRIC_DEFINITIONS).length,58);
+assert.equal(Object.keys(NATIONAL_METRIC_DEFINITIONS).length,75);
 // Explicitly synthetic validation fixture: no fake values are added to datasets.
 const fixture={iso2:'zz',census:{sources:[
  {observationId:'zz-census-0',indicator:{fr:'Population',en:'Population'},value:42,unit:{fr:'personnes',en:'people'},referenceDate:'2025'},

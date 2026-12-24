@@ -12,7 +12,8 @@
     "female_population": "cf-census-53",
     "older_population_share": "cf-census-40",
     "fertility_rate": "cf-census-47",
-    "unemployment_rate": "cf-census-57"
+    "unemployment_rate": "cf-census-57",
+    "foreign_citizens_share": "cf-census-102"
   },
   "cg": {
     "population_total": "cg-census-0",
@@ -46,7 +47,8 @@
     "employed": "et-migration_survey_report-70",
     "unemployment_rate": "et-migration_survey_report-73",
     "youth_unemployment_rate": "et-migration_survey_report-85",
-    "emigrant_stock_household": "et-migration_survey_report-1"
+    "emigrant_stock_household": "et-migration_survey_report-1",
+    "remittance_receiving_households": "et-migration_survey_report-46"
   },
   "gw": {
     "population_total": "gw-census-0",
@@ -57,7 +59,9 @@
   },
   "cd": {
     "refugee_stock": "cd-administrative-3",
-    "asylum_stock": "cd-administrative-4"
+    "asylum_stock": "cd-administrative-4",
+    "refugees_asylum_combined": "cd-administrative-2",
+    "population_total": "cd-census-2"
   },
   "so": {
     "refugee_stock": "so-administrative-0",
@@ -65,13 +69,13 @@
     "idp_stock": "so-migration_survey_report-0",
     "border_entries": "so-administrative-2",
     "border_exits": "so-administrative-6",
-    "work_permits": "so-administrative-1",
-    "remittances_personal_received": "so-administrative-98",
     "remittances_gdp": "so-administrative-97",
     "labour_force": "so-migration_survey_report-48",
     "employed": "so-migration_survey_report-49",
     "unemployment_rate": "so-migration_survey_report-3",
-    "youth_unemployment_rate": "so-migration_survey_report-4"
+    "youth_unemployment_rate": "so-migration_survey_report-4",
+    "individual_inward_remittances": "so-administrative-98",
+    "labour_migrant_registrations": "so-administrative-1"
   },
   "sd": {
     "population_total": "sd-census-20",
@@ -125,9 +129,9 @@
     "worker_remittances_received": "bf-administrative-1",
     "labour_participation_rate": "bf-census-170",
     "employment_population_ratio": "bf-census-169",
-    "remittance_net": "bf-administrative-3",
     "foreign_citizens_male": "bf-census-240",
-    "foreign_citizens_female": "bf-census-241"
+    "foreign_citizens_female": "bf-census-241",
+    "net_workers_remittances": "bf-administrative-3"
   },
   "ci": {
     "population_total": "ci-census-123",
@@ -147,7 +151,7 @@
     "worker_remittances_received": "ci-administrative-2",
     "labour_participation_rate": "ci-migration_survey_report-25",
     "employment_population_ratio": "ci-migration_survey_report-24",
-    "remittance_net": "ci-administrative-4"
+    "net_workers_remittances": "ci-administrative-4"
   },
   "cm": {
     "foreign_citizens_male": "cm-census-3",
@@ -181,7 +185,8 @@
     "foreign_birth_female_share": "gn-census-4",
     "internal_migrant_stock": "gn-migration_survey_report-0",
     "prior_residence_abroad": "gn-migration_survey_report-1",
-    "unemployment_rate": "gn-migration_survey_report-3"
+    "unemployment_rate": "gn-migration_survey_report-3",
+    "net_workers_remittances": "gn-administrative-15"
   },
   "ke": {
     "population_total": "ke-census-574",
@@ -190,14 +195,22 @@
     "foreign_birth_male": "ke-census-4",
     "foreign_birth_female": "ke-census-5",
     "recent_immigration": "ke-census-1",
-    "recent_emigration": "ke-census-328",
     "emigrant_stock_household": "ke-census-2",
-    "employed": "ke-migration_survey_report-25",
+    "employed": "ke-migration_survey_report-362",
     "work_permits": "ke-administrative-6",
     "refugee_stock": "ke-administrative-210",
     "asylum_stock": "ke-administrative-211",
     "diaspora_transfers_received": "ke-administrative-209",
-    "refugees_asylum_combined": "ke-administrative-0"
+    "refugees_asylum_combined": "ke-administrative-0",
+    "retrospective_emigration_including_returnees": "ke-census-328",
+    "working_age_population": "ke-migration_survey_report-359",
+    "labour_force": "ke-migration_survey_report-360",
+    "employment_population_ratio": "ke-migration_survey_report-363",
+    "unemployed": "ke-migration_survey_report-364",
+    "unemployment_rate": "ke-migration_survey_report-365",
+    "labour_underutilization_lu3": "ke-migration_survey_report-367",
+    "labour_participation_rate": "ke-migration_survey_report-372",
+    "youth_neet_share": "ke-migration_survey_report-375"
   },
   "km": {
     "population_total": "km-census-322",
@@ -229,7 +242,16 @@
     "labour_force": "sz-migration_survey_report-3",
     "employed": "sz-migration_survey_report-9",
     "labour_participation_rate": "sz-migration_survey_report-12",
-    "foreign_birth_employed": "sz-migration_survey_report-15"
+    "foreign_birth_employed": "sz-migration_survey_report-15",
+    "male_population": "sz-census-183",
+    "female_population": "sz-census-184",
+    "population_total": "sz-census-185",
+    "urban_population": "sz-census-188",
+    "rural_population": "sz-census-191",
+    "urban_share": "sz-census-354",
+    "youth_unemployment_rate": "sz-migration_survey_report-105",
+    "unemployment_rate": "sz-migration_survey_report-106",
+    "employment_population_ratio": "sz-migration_survey_report-107"
   },
   "za": {
     "population_total": "za-census-958",
@@ -254,7 +276,6 @@
     "foreign_birth_male": "mw-census-2",
     "foreign_birth_female": "mw-census-3",
     "foreign_birth_share": "mw-census-7",
-    "recent_emigration": "mw-census-24",
     "urban_share": "mw-migration_survey_report-1280",
     "population_total": "mw-census-2098",
     "female_population": "mw-census-2100",
@@ -262,7 +283,8 @@
     "youth_neet_share": "mw-migration_survey_report-230",
     "foreign_citizens_male": "mw-census-2161",
     "foreign_citizens_female": "mw-census-2162",
-    "foreign_citizens_share": "mw-census-2169"
+    "foreign_citizens_share": "mw-census-2169",
+    "emigrant_stock_household": "mw-census-24"
   },
   "na": {
     "population_total": "na-census-7",
@@ -289,7 +311,8 @@
     "border_entries": "na-administrative-26",
     "border_exits": "na-administrative-29",
     "border_crossings": "na-administrative-32",
-    "refugee_status_grants": "na-administrative-51"
+    "refugee_status_grants": "na-administrative-51",
+    "remittance_net": "na-administrative-2"
   },
   "ne": {
     "internal_migrant_stock": "ne-census-81",
@@ -313,7 +336,8 @@
     "foreign_citizens_male": "rw-census-410",
     "foreign_citizens_female": "rw-census-411",
     "foreign_citizens_share": "rw-census-508",
-    "recent_immigration": "rw-census-194"
+    "recent_immigration": "rw-census-194",
+    "secondary_income_remittances_received": "rw-administrative-4"
   },
   "sl": {
     "population_total": "sl-census-72",
@@ -363,7 +387,6 @@
     "foreign_birth_share": "tg-census-5",
     "internal_migrant_stock": "tg-census-6",
     "recent_internal_migration": "tg-census-7",
-    "refugees_asylum_combined": "tg-administrative-0",
     "idp_stock": "tg-administrative-1",
     "female_population": "tg-census-199",
     "female_population_share": "tg-census-1460",
@@ -371,7 +394,8 @@
     "youth_unemployment_rate": "tg-migration_survey_report-9",
     "worker_remittances_received": "tg-administrative-3",
     "working_age_share": "tg-census-1535",
-    "unemployment_rate": "tg-migration_survey_report-2"
+    "unemployment_rate": "tg-migration_survey_report-2",
+    "refugees_asylum_sahel_spillover": "tg-administrative-0"
   },
   "tz": {
     "recent_immigration": "tz-census-1861",
@@ -379,7 +403,7 @@
     "foreign_citizens_male": "tz-census-2",
     "foreign_citizens_female": "tz-census-3",
     "foreign_citizens_share": "tz-census-5",
-    "unemployment_rate": "tz-migration_survey_report-694",
+    "unemployment_rate": "tz-migration_survey_report-753",
     "population_total": "tz-census-2561",
     "female_population": "tz-census-2563",
     "urban_share": "tz-census-2738",
@@ -399,8 +423,8 @@
     "urban_share": "bj-census-224",
     "labour_participation_rate": "bj-migration_survey_report-125",
     "worker_remittances_received": "bj-administrative-1",
-    "remittance_net": "bj-administrative-3",
-    "unemployment_rate": "bj-migration_survey_report-99"
+    "unemployment_rate": "bj-migration_survey_report-99",
+    "net_workers_remittances": "bj-administrative-3"
   },
   "bw": {
     "population_total": "bw-census-7",
@@ -417,7 +441,7 @@
     "unemployment_rate": "bw-migration_survey_report-33",
     "unemployment_rate_broad": "bw-migration_survey_report-36",
     "youth_unemployment_rate": "bw-migration_survey_report-39",
-    "work_permits": "bw-administrative-0"
+    "work_permit_holders": "bw-administrative-0"
   },
   "gh": {
     "population_total": "gh-census-14",
@@ -451,7 +475,8 @@
     "foreign_birth_share": "gm-census-102",
     "foreign_birth_male": "gm-census-103",
     "foreign_birth_female": "gm-census-104",
-    "internal_migrant_stock": "gm-census-169"
+    "internal_migrant_stock": "gm-census-169",
+    "fx_market_remittances_received": "gm-administrative-3"
   },
   "ls": {
     "female_population": "ls-census-6",
@@ -468,7 +493,8 @@
     "unemployment_rate": "ls-migration_survey_report-624",
     "youth_unemployment_rate": "ls-migration_survey_report-630",
     "urban_share": "ls-census-383",
-    "working_age_share": "ls-census-384"
+    "working_age_share": "ls-census-384",
+    "profile_remittances_received": "ls-administrative-257"
   },
   "ly": {
     "population_total": "ly-census-2",
@@ -487,7 +513,7 @@
     "unemployment_rate": "ly-administrative-172",
     "youth_unemployment_rate": "ly-administrative-175",
     "worker_remittances_received": "ly-administrative-433",
-    "remittance_net": "ly-administrative-435"
+    "net_workers_remittances": "ly-administrative-435"
   },
   "ml": {
     "foreign_citizens_male": "ml-census-4",
@@ -500,14 +526,14 @@
     "older_population_share": "ml-census-148",
     "fertility_rate": "ml-census-545",
     "worker_remittances_received": "ml-administrative-73",
-    "remittance_net": "ml-administrative-75",
     "female_population": "ml-census-555",
     "population_total": "ml-census-556",
     "foreign_birth_male": "ml-census-695",
     "foreign_birth_female": "ml-census-696",
     "recent_immigration": "ml-census-697",
     "unemployment_rate": "ml-migration_survey_report-1",
-    "employment_population_ratio": "ml-migration_survey_report-2"
+    "employment_population_ratio": "ml-migration_survey_report-2",
+    "net_workers_remittances": "ml-administrative-75"
   },
   "mu": {
     "population_total": "mu-census-17",
@@ -520,8 +546,8 @@
     "unemployment_rate": "mu-migration_survey_report-10",
     "remittances_personal_received": "mu-administrative-2",
     "worker_remittances_received": "mu-administrative-5",
-    "work_permits": "mu-administrative-0",
-    "prior_residence_abroad": "mu-migration_survey_report-0"
+    "recent_immigration": "mu-migration_survey_report-0",
+    "work_permit_holders": "mu-administrative-0"
   },
   "zm": {
     "foreign_citizens_male": "zm-census-3968",
@@ -536,11 +562,11 @@
     "youth_unemployment_rate": "zm-migration_survey_report-4",
     "labour_force": "zm-migration_survey_report-7",
     "employed": "zm-migration_survey_report-8",
-    "remittance_net": "zm-administrative-2",
     "refugees_asylum_combined": "zm-administrative-0",
     "female_population": "zm-census-6055",
     "urban_share": "zm-census-6077",
-    "foreign_birth_employed": "zm-migration_survey_report-48"
+    "foreign_birth_employed": "zm-migration_survey_report-48",
+    "operator_remittance_net": "zm-administrative-2"
   },
   "zw": {
     "population_total": "zw-census-664",
@@ -567,10 +593,11 @@
     "internal_migrant_stock": "mz-migration_survey_report-133",
     "recent_internal_migration": "mz-migration_survey_report-397",
     "recent_immigration": "mz-migration_survey_report-572",
-    "remittance_net": "mz-administrative-3",
     "male_population": "mz-census-12",
     "employment_population_ratio": "mz-migration_survey_report-646",
-    "unemployment_rate": "mz-migration_survey_report-680"
+    "unemployment_rate_adapted": "mz-migration_survey_report-680",
+    "unemployment_rate_broad": "mz-migration_survey_report-656",
+    "net_family_support_remittances": "mz-administrative-3"
   },
   "ng": {
     "fertility_rate": "ng-migration_survey_report-1381",
@@ -588,12 +615,12 @@
     "refugees_asylum_combined": "ng-administrative-439",
     "idp_stock": "ng-administrative-440",
     "remittances_personal_received": "ng-administrative-474",
-    "remittance_net": "ng-administrative-476"
+    "net_personal_transfers": "ng-administrative-476"
   },
   "sc": {
-    "foreign_citizens_male": "sc-census-8",
-    "foreign_citizens_female": "sc-census-10",
-    "foreign_citizens_share": "sc-census-907",
+    "foreign_citizens_male": "sc-census-909",
+    "foreign_citizens_female": "sc-census-910",
+    "foreign_citizens_share": "sc-census-911",
     "employed": "sc-census-546",
     "unemployed": "sc-census-555",
     "labour_force": "sc-census-573",
@@ -608,7 +635,8 @@
     "work_permits": "sc-administrative-153",
     "youth_unemployment_rate": "sc-migration_survey_report-38",
     "unemployment_rate": "sc-migration_survey_report-92",
-    "youth_neet_share": "sc-migration_survey_report-121"
+    "youth_neet_share": "sc-migration_survey_report-121",
+    "remittances_outbound_estimated": "sc-administrative-80"
   },
   "tn": {
     "female_population": "tn-census-65",
@@ -633,9 +661,9 @@
     "fertility_rate": "tn-migration_survey_report-27",
     "emigrant_stock_household": "tn-migration_survey_report-111",
     "remittances_personal_received": "tn-administrative-105",
-    "remittance_net": "tn-administrative-107",
     "worker_remittances_received": "tn-administrative-108",
-    "diaspora_transfers_received": "tn-administrative-104"
+    "diaspora_transfers_received": "tn-administrative-104",
+    "net_personal_transfers": "tn-administrative-107"
   },
   "ug": {
     "population_total": "ug-census-18",
@@ -664,7 +692,6 @@
     "foreign_citizens_male": "ao-census-3",
     "foreign_citizens_female": "ao-census-4",
     "foreign_citizens_share": "ao-census-7",
-    "prior_residence_abroad": "ao-migration_survey_report-2",
     "population_total": "ao-census-71",
     "male_population": "ao-census-72",
     "female_population": "ao-census-73",
@@ -681,7 +708,8 @@
     "unemployed": "ao-migration_survey_report-542",
     "unemployment_rate": "ao-migration_survey_report-545",
     "youth_unemployment_rate": "ao-migration_survey_report-572",
-    "foreign_workers_registered": "ao-administrative-1"
+    "foreign_workers_registered": "ao-administrative-1",
+    "recent_returning_nationals": "ao-migration_survey_report-2"
   },
   "bi": {
     "male_population": "bi-census-172",
@@ -697,7 +725,6 @@
     "unemployment_rate": "bi-census-1429",
     "youth_unemployment_rate": "bi-census-1430",
     "remittances_personal_received": "bi-administrative-14",
-    "remittance_net": "bi-administrative-16",
     "border_entries": "bi-administrative-0",
     "border_exits": "bi-administrative-1",
     "labour_participation_rate": "bi-migration_survey_report-94",
@@ -706,7 +733,8 @@
     "employed": "bi-migration_survey_report-152",
     "fertility_rate": "bi-census-1435",
     "refugee_stock": "bi-administrative-809",
-    "labour_underutilization_lu3": "bi-migration_survey_report-98"
+    "labour_underutilization_lu3": "bi-migration_survey_report-98",
+    "net_personal_transfers": "bi-administrative-16"
   },
   "dj": {
     "foreign_birth_male": "dj-census-4",
@@ -823,7 +851,8 @@
     "labour_force": "mr-census-4976",
     "employed": "mr-census-4977",
     "unemployed": "mr-census-4978",
-    "labour_underutilization_lu3": "mr-migration_survey_report-8"
+    "labour_underutilization_lu3": "mr-migration_survey_report-8",
+    "private_transfers_net": "mr-administrative-7"
   },
   "st": {
     "population_total": "st-census-1",
@@ -834,6 +863,8 @@
     "unemployment_rate": "st-migration_survey_report-722",
     "older_population_share": "st-census-1259",
     "diaspora_transfers_received": "st-administrative-0",
-    "emigrant_stock_household": "st-migration_survey_report-0"
+    "emigrant_stock_household": "st-migration_survey_report-0",
+    "foreign_citizens_male": "st-census-1261",
+    "foreign_citizens_female": "st-census-1262"
   }
 }

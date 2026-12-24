@@ -1,0 +1,286 @@
+{
+  "rows": 105978,
+  "numeric": 105919,
+  "distinctURLDocuments": 531,
+  "origins": {
+    "national": 102784,
+    "joint": 2964,
+    "national_republication": 91,
+    "unknown": 6,
+    "research": 127,
+    "international": 6
+  },
+  "countries": {
+    "ao": {
+      "rows": 1872,
+      "numeric": 1871,
+      "documentURLs": 8
+    },
+    "bf": {
+      "rows": 268,
+      "numeric": 268,
+      "documentURLs": 10
+    },
+    "bi": {
+      "rows": 2534,
+      "numeric": 2533,
+      "documentURLs": 18
+    },
+    "bj": {
+      "rows": 620,
+      "numeric": 618,
+      "documentURLs": 9
+    },
+    "bw": {
+      "rows": 823,
+      "numeric": 823,
+      "documentURLs": 7
+    },
+    "cd": {
+      "rows": 98,
+      "numeric": 97,
+      "documentURLs": 6
+    },
+    "cf": {
+      "rows": 163,
+      "numeric": 161,
+      "documentURLs": 9
+    },
+    "cg": {
+      "rows": 222,
+      "numeric": 221,
+      "documentURLs": 5
+    },
+    "ci": {
+      "rows": 184,
+      "numeric": 184,
+      "documentURLs": 9
+    },
+    "cm": {
+      "rows": 510,
+      "numeric": 509,
+      "documentURLs": 9
+    },
+    "cv": {
+      "rows": 303,
+      "numeric": 303,
+      "documentURLs": 8
+    },
+    "dj": {
+      "rows": 12246,
+      "numeric": 12244,
+      "documentURLs": 13
+    },
+    "dz": {
+      "rows": 118,
+      "numeric": 111,
+      "documentURLs": 14
+    },
+    "eg": {
+      "rows": 558,
+      "numeric": 557,
+      "documentURLs": 25
+    },
+    "er": {
+      "rows": 49,
+      "numeric": 46,
+      "documentURLs": 9
+    },
+    "et": {
+      "rows": 141,
+      "numeric": 141,
+      "documentURLs": 9
+    },
+    "ga": {
+      "rows": 1470,
+      "numeric": 1469,
+      "documentURLs": 9
+    },
+    "gh": {
+      "rows": 3323,
+      "numeric": 3322,
+      "documentURLs": 12
+    },
+    "gm": {
+      "rows": 438,
+      "numeric": 436,
+      "documentURLs": 7
+    },
+    "gn": {
+      "rows": 345,
+      "numeric": 345,
+      "documentURLs": 9
+    },
+    "gq": {
+      "rows": 2556,
+      "numeric": 2555,
+      "documentURLs": 10
+    },
+    "gw": {
+      "rows": 43,
+      "numeric": 42,
+      "documentURLs": 5
+    },
+    "ke": {
+      "rows": 3761,
+      "numeric": 3761,
+      "documentURLs": 9
+    },
+    "km": {
+      "rows": 513,
+      "numeric": 512,
+      "documentURLs": 7
+    },
+    "lr": {
+      "rows": 3709,
+      "numeric": 3709,
+      "documentURLs": 13
+    },
+    "ls": {
+      "rows": 1386,
+      "numeric": 1386,
+      "documentURLs": 4
+    },
+    "ly": {
+      "rows": 1235,
+      "numeric": 1235,
+      "documentURLs": 7
+    },
+    "ma": {
+      "rows": 4060,
+      "numeric": 4059,
+      "documentURLs": 12
+    },
+    "mg": {
+      "rows": 217,
+      "numeric": 216,
+      "documentURLs": 7
+    },
+    "ml": {
+      "rows": 806,
+      "numeric": 806,
+      "documentURLs": 9
+    },
+    "mr": {
+      "rows": 5003,
+      "numeric": 4997,
+      "documentURLs": 19
+    },
+    "mu": {
+      "rows": 3289,
+      "numeric": 3289,
+      "documentURLs": 12
+    },
+    "mw": {
+      "rows": 3472,
+      "numeric": 3471,
+      "documentURLs": 9
+    },
+    "mz": {
+      "rows": 768,
+      "numeric": 768,
+      "documentURLs": 10
+    },
+    "na": {
+      "rows": 1026,
+      "numeric": 1026,
+      "documentURLs": 5
+    },
+    "ne": {
+      "rows": 302,
+      "numeric": 301,
+      "documentURLs": 7
+    },
+    "ng": {
+      "rows": 7913,
+      "numeric": 7912,
+      "documentURLs": 18
+    },
+    "rw": {
+      "rows": 548,
+      "numeric": 548,
+      "documentURLs": 7
+    },
+    "sc": {
+      "rows": 1491,
+      "numeric": 1490,
+      "documentURLs": 11
+    },
+    "sd": {
+      "rows": 153,
+      "numeric": 152,
+      "documentURLs": 15
+    },
+    "sl": {
+      "rows": 678,
+      "numeric": 677,
+      "documentURLs": 7
+    },
+    "sn": {
+      "rows": 191,
+      "numeric": 191,
+      "documentURLs": 10
+    },
+    "so": {
+      "rows": 344,
+      "numeric": 343,
+      "documentURLs": 6
+    },
+    "ss": {
+      "rows": 92,
+      "numeric": 91,
+      "documentURLs": 11
+    },
+    "st": {
+      "rows": 5914,
+      "numeric": 5914,
+      "documentURLs": 8
+    },
+    "sz": {
+      "rows": 690,
+      "numeric": 690,
+      "documentURLs": 7
+    },
+    "td": {
+      "rows": 168,
+      "numeric": 168,
+      "documentURLs": 8
+    },
+    "tg": {
+      "rows": 1572,
+      "numeric": 1571,
+      "documentURLs": 10
+    },
+    "tn": {
+      "rows": 13543,
+      "numeric": 13531,
+      "documentURLs": 24
+    },
+    "tz": {
+      "rows": 3524,
+      "numeric": 3524,
+      "documentURLs": 8
+    },
+    "ug": {
+      "rows": 2400,
+      "numeric": 2400,
+      "documentURLs": 7
+    },
+    "za": {
+      "rows": 1472,
+      "numeric": 1472,
+      "documentURLs": 10
+    },
+    "zm": {
+      "rows": 6135,
+      "numeric": 6135,
+      "documentURLs": 9
+    },
+    "zw": {
+      "rows": 719,
+      "numeric": 718,
+      "documentURLs": 7
+    }
+  },
+  "metricPointers": 760
+}

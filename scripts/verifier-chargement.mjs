@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const html=readFileSync('dist/index.html','utf8');
 const entry=[...new Set([...html.matchAll(/["']\/assets\/([^"']+\.js)["']/g)].map(m=>m[1]))];
 const assets=readdirSync('dist/assets');
-for(const name of ['narrativesData','library','glossary','BilateralExplorer']){
+for(const name of ['narrativesData','library','glossary','BilateralExplorer','NationalSources']){
   const chunks=assets.filter(f=>f.startsWith(name+'-')&&f.endsWith('.js'));
   assert.ok(chunks.length>0,`${name}: corpus must have its own chunk`);
   assert.ok(chunks.every(f=>!entry.includes(f)),`${name}: not required by the first HTML entry`);

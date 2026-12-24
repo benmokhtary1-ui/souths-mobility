@@ -66,7 +66,14 @@ import './hub.css';
 import './system.css';
 import './flow.css';
 import './national-sources.css';
-import {NationalSourceRegistry,NationalProfileSources,NationalProfileSummary,NationalThemeEvidence,NationalComparisonExplorer,NationalThematicSnapshot,useNationalProfile,loadNationalRecord} from './NationalSources.jsx';
+import {NationalProfileSummary,useNationalProfile,loadNationalRecord} from './NationalProfileCore.jsx';
+// Preserve immediate, citation-backed country headlines. The registry,
+// thematic detail, comparison and long source tables are route-level chunks.
+const deferredNational=name=>{
+ const View=React.lazy(()=>import('./NationalSources.jsx').then(m=>({default:m[name]})));
+ return function DeferredNational(props){return <React.Suspense fallback={<p role="status" className="note-source">{props.lang==='en'?'Loading national sources…':'Chargement des sources nationales…'}</p>}><View {...props}/></React.Suspense>};
+};
+const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),NationalProfileSources=deferredNational('NationalProfileSources'),NationalThemeEvidence=deferredNational('NationalThemeEvidence'),NationalComparisonExplorer=deferredNational('NationalComparisonExplorer'),NationalThematicSnapshot=deferredNational('NationalThematicSnapshot');
 import {nationalIndex,nationalTotals,nationalCountryCSVFields} from './data/nationalIndex.js';
 import {nationalMetricKeyForObservation} from './data/nationalMetrics.js';
 import {nationalValue,nationalObservations,readBi} from './data/nationalIndicators.js';
@@ -4520,7 +4527,7 @@ const NATIONAL_ATLAS_LAYERS=[
   plain:{fr:'Les couleurs indiquent les types de mesure documentés, pas la qualité statistique ni un dénombrement harmonisé. Chaque fiche donne la date et le champ.',en:'Colours indicate documented measurement types, not statistical quality or a harmonised count. Profiles give dates and scope.'}
  })},
  ...['birth','citizenship'].map(basis=>({
-  cle:'national-'+basis,question:basis==='birth'?{fr:'Recensements : naissance à l’étranger / durée de vie',en:'Censuses: foreign-born / lifetime migration'}:{fr:'Recensements : nationalité étrangère',en:'Censuses: foreign citizenship'},
+  cle:'national-'+basis,question:basis==='birth'?{fr:'Sources nationales : naissance à l’étranger / durée de vie',en:'National sources: foreign-born / lifetime migration'}:{fr:'Sources nationales : nationalité étrangère',en:'National sources: foreign citizenship'},
   ind:()=>({key:'national-'+basis,label:basis==='birth'?{fr:'Effectif national : naissance / durée de vie',en:'National count: birthplace / lifetime'}:{fr:'Effectif national : nationalité étrangère',en:'National count: foreign citizenship'},unit:'',
     get:c=>nationalIndex[c.iso2]?.[basis]?.source.value??NaN,
     hint:{fr:'Dernières observations nationales identifiées ; millésimes, population et champs différents.',en:'Latest located national observations; years, population and scope differ.'},
@@ -4813,8 +4820,8 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         titre={{ fr: "Indicateurs et sources des fiches pays",
                  en: 'Country profile indicators and sources' }}
         chapeau={{
-          fr: "Choisissez un pays pour consulter ses données ou une région pour voir comment les résultats de plusieurs pays se combinent.",
-          en: "Choose a country to see its figures or a region to see how national observations are combined.",
+          fr: "Choisissez un pays pour ses données ou une région pour les agrégats harmonisés. Les observations nationales gardent leur champ.",
+          en: "Choose a country to see its figures or a region to see how harmonised series are combined. National observations retain their own scope.",
         }}
         notions={[
           {mot:{fr:"Stock de migrants internationaux",en:"International migrant stock"},sens:{fr:"Nombre de résidents à une date donnée. Une variation du stock ne mesure pas les entrées de l’année.",en:"Residents at a given date. A change in stock does not measure annual arrivals."}},
@@ -5161,7 +5168,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, w
         {!withoutResult&&<ClaimSources fiche={fiche} lang={lang}/>}
         <section className="claim-limits">
           <p className="surtitre flex items-center gap-1.5"><ShieldAlert size={15} aria-hidden="true"/>{L('Limites méthodologiques','Methodological limits')}</p>
-          <Prose lang={lang}>{tr(fiche.limits,lang)}</Prose>
+          <Prose lang={lang}>{tr(fiche.limits,lang)}</Prose><p className="note-source"><a href={lang==='fr'?'/fr/donnees/sources#national-sources':'/en/data/sources#national-sources'}>{L('Confronter les preuves aux dossiers nationaux documentés','Cross-check evidence against documented national dossiers')}</a></p>
         </section>
         <section className="claim-notes">
           <div className="depth-content">

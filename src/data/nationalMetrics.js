@@ -2,6 +2,23 @@
 // Keys distinguish concepts; all selected values retain the source's units,
 // date, coverage, definitions, limitations and provenance.
 export const NATIONAL_METRIC_DEFINITIONS={
+ recent_returning_nationals:{"fr":"Ressortissants revenus de l’étranger (période de référence)","en":"Returning nationals from abroad (reference period)","themes":["mobility"]},
+ individual_inward_remittances:{"fr":"Remises individuelles reçues (banques et opérateurs)","en":"Individual inward remittances (banks and transfer operators)","themes":["economy"]},
+ labour_migrant_registrations:{"fr":"Enregistrements administratifs de travailleurs migrants","en":"Administrative labour migrant registrations","themes":["economy","administration"]},
+ unemployment_rate_adapted:{"fr":"Taux de chômage adapté, sans exigence de recherche active","en":"Adapted unemployment rate, without active job-search requirement","themes":["economy"]},
+ work_permit_holders:{"fr":"Personnes titulaires de permis de travail valides","en":"Holders of valid work permits","themes":["economy","administration"]},
+ retrospective_emigration_including_returnees:{"fr":"Personnes ayant émigré, retours inclus (période de rappel)","en":"Persons who emigrated, including returnees (recall period)","themes":["mobility"]},
+ operator_remittance_net:{"fr":"Solde net des remises via opérateurs","en":"Net remittance balance through transfer operators","themes":["economy"]},
+ net_workers_remittances:{"fr":"Solde net des envois de fonds des travailleurs","en":"Net workers’ remittance balance","themes":["economy"]},
+ net_personal_transfers:{"fr":"Solde net des transferts personnels","en":"Net personal transfer balance","themes":["economy"]},
+ net_family_support_remittances:{"fr":"Solde net des remises destinées au soutien familial","en":"Net family-support remittance balance","themes":["economy"]},
+ refugees_asylum_sahel_spillover:{"fr":"Réfugiés et demandeurs d’asile liés à la crise sahélienne","en":"Refugees and asylum seekers linked to the Sahel crisis","themes":["protection"]},
+ fx_market_remittances_received:{"fr":"Remises reçues sur le marché des changes","en":"Remittance inflows through the foreign exchange market","themes":["economy"]},
+ secondary_income_remittances_received:{"fr":"Remises reçues, rubrique revenus secondaires","en":"Remittances received, secondary-income item","themes":["economy"]},
+ private_transfers_net:{"fr":"Solde net des transferts privés (ensemble)","en":"Net private transfers (all categories)","themes":["economy"]},
+ remittances_outbound_estimated:{"fr":"Remises sortantes estimées","en":"Estimated outbound remittances","themes":["economy"]},
+ profile_remittances_received:{"fr":"Remises reçues selon le profil migratoire national","en":"Remittances received as defined by national migration profile","themes":["economy"]},
+ remittance_receiving_households:{"fr":"Ménages recevant des remises","en":"Households receiving remittances","themes":["economy","demography"]},
  population_total:{fr:'Population totale',en:'Total population',themes:['demography']},
  urban_share:{fr:'Part de la population urbaine',en:'Urban population share',themes:['demography']},
  foreign_birth_female:{fr:'Femmes nées à l’étranger',en:'Women born abroad',themes:['demography','mobility']},
@@ -62,7 +79,8 @@ export const NATIONAL_METRIC_DEFINITIONS={
  private_transfers_received:{fr:'Transferts privés reçus',en:'Private transfers received',themes:['economy']}
 };
 const categories=['census','migration_survey_report','administrative'];
-const shareKeys=new Set(['urban_share','foreign_birth_share','foreign_citizens_share','foreign_birth_female_share','foreign_citizens_female_share','working_age_share','older_population_share','remittances_gdp','unemployment_rate','youth_unemployment_rate','unemployment_rate_broad','labour_participation_rate','employment_population_ratio','female_population_share','youth_neet_share','labour_underutilization_lu3']);
+const signedNetKeys=new Set(['remittance_net','operator_remittance_net','net_workers_remittances','net_personal_transfers','net_family_support_remittances','private_transfers_net']);
+const shareKeys=new Set(['unemployment_rate_adapted','urban_share','foreign_birth_share','foreign_citizens_share','foreign_birth_female_share','foreign_citizens_female_share','working_age_share','older_population_share','remittances_gdp','unemployment_rate','youth_unemployment_rate','unemployment_rate_broad','labour_participation_rate','employment_population_ratio','female_population_share','youth_neet_share','labour_underutilization_lu3']);
 const knownMetric=k=>Object.hasOwn(NATIONAL_METRIC_DEFINITIONS,k);
 const plainObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function rowById(record,id){
@@ -89,7 +107,7 @@ export function validateNationalMetricPointers(config,records,{allowPartial=fals
    if(!r&&allowPartial)continue;
    const row=rowById(r,id);
    if(!row||row.source.value==null||!Number.isFinite(row.source.value))throw new Error('Metric pointer must resolve to an existing numerical observation: '+iso+' '+key+' '+id);
-   if(key==='remittance_net'){
+   if(signedNetKeys.has(key)){
     const indicator=Object.values(typeof row.source.indicator==='object'?row.source.indicator:{text:row.source.indicator}).join(' ');
     if(row.source.valueDomain!=='signed'||!/solde|net(?:te?s?)?\b|balance/i.test(indicator))throw new Error('Net remittance requires explicitly signed balance observation: '+iso+' '+id);
    }else if(row.source.value<0)throw new Error('Non-negative metric cannot point to negative value: '+iso+' '+key+' '+id);

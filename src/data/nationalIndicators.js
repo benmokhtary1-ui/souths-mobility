@@ -1,21 +1,21 @@
-import {nationalMetricThemes} from './nationalMetrics.js';
+import {nationalMetricThemes,nationalMetricMeasure,NATIONAL_METRIC_DEFINITIONS} from './nationalMetrics.js';
 // Census first, then a documented national survey/register where no census
 // count exists. The pointer identifies a specific observation, not a blended
 // estimate. A separate statistical universe stays separate.
 const C='census', S='migration_survey_report', A='administrative';
 export const NATIONAL_PRIMARY = {
  za:[C,0,'birth'], dz:null, ao:[C,2,'citizenship'], bj:[C,235,'citizenship'], bw:[C,6,'citizenship'],
- bf:[C,0,'birth'], bi:[C,0,'share'], cv:[C,0,'birth'], cm:[C,95,'birth'], cf:null,
- km:[C,0,'birth'], cg:[C,1,'birth'], ci:[S,0,'restricted'], dj:[C,3,'birth'], eg:null,
+ bf:[C,0,'birth'], bi:[C,0,'share'], cv:[C,0,'birth'], cm:[C,95,'birth'], cf:[C,101,'citizenship'],
+ km:[C,0,'birth'], cg:[C,1,'birth'], ci:[S,0,'restricted'], dj:[C,3,'restricted'], eg:null,
  er:null, sz:[C,0,'birth'], et:null, ga:[C,37,'citizenship'], gm:[C,0,'citizenship'],
  gh:[C,0,'citizenship'], gn:[C,1,'restricted'], gq:[C,0,'share'], gw:[C,1,'restricted'], ke:[C,0,'birth'],
  ls:[C,1,'citizenship'], lr:[C,0,'uncertain'], ly:[C,0,'citizenship'], mg:[C,1,'birth'],
  mw:[C,0,'birth'], ml:[C,0,'restricted'], ma:[C,0,'citizenship'], mu:[C,0,'citizenship'],
  mr:[C,10,'citizenship'], mz:[C,0,'citizenship'], na:[C,0,'birth'], ne:[C,5,'restricted'],
- ng:[C,0,'citizenship'], ug:[C,0,'census'], cd:null, rw:[C,0,'birth'], st:[C,0,'restricted'],
- sn:[C,0,'restricted'], sc:[C,0,'citizenship'], sl:[C,0,'birth'], so:null, sd:null, ss:null,
+ ng:[C,0,'citizenship'], ug:[C,0,'census'], cd:[C,1,'citizenship'], rw:[C,0,'birth'], st:[C,0,'restricted'],
+ sn:[C,0,'restricted'], sc:[C,908,'citizenship'], sl:[C,0,'birth'], so:null, sd:null, ss:null,
  tz:[C,0,'citizenship'], td:[C,0,'restricted'], tg:[C,1,'birth'], tn:[C,0,'citizenship'],
- zm:[C,0,'birth'], zw:[C,0,'birth']
+ zm:[C,0,'birth'], zw:[C,0,'restricted']
 };
 export const readBi=(v,lang)=>typeof v==='string'?v:v?.[lang]??v?.fr??v?.en??'';
 const relation={eq:'',gt:'> ',gte:'≥ ',lt:'< ',lte:'≤ ',approx:'≈ '};
@@ -82,8 +82,16 @@ export function nationalSummaryMeasures(record,limit=3){
   &&!/^(UNECA|UNHCR|UNDP|UNFPA|EUI|IOM|OIM|Banque mondiale|World Bank)(?:\s*(?:\(|$))/i.test(s.institution||''))
   .sort((a,b)=>nationalOriginPriority(a.source)-nationalOriginPriority(b.source)||score(b.source)-score(a.source));
  const seen=new Set(),out=[];
+ // Explicit national measures take precedence over automatically ranked
+ // subgroups. Keep at most one measure per broad theme and no synthetic sum.
+ const keys=['population_total','recent_immigration','recent_emigration','internal_migrant_stock','emigrant_stock_household','prior_residence_abroad','border_crossings','border_entries','refugee_stock','refugees_asylum_combined','idp_stock','idp_conflict','idp_disaster','asylum_stock','unemployment_rate','unemployment_rate_broad','employed','labour_force','worker_remittances_received','remittances_personal_received','diaspora_transfers_received','private_transfers_received','work_permits','work_visas'];
+ for(const key of keys){
+  const m=nationalMetricMeasure(record,key),theme=NATIONAL_METRIC_DEFINITIONS[key]?.themes[0];
+  if(!m||seen.has(theme)||m.source.sourceStatus!=='verified'||nationalOriginPriority(m.source)>1)continue;
+  seen.add(theme);out.push({...m,theme});if(out.length>=limit)return out;
+ }
  for(const choice of choices){
-  if(seen.has(choice.theme))continue;
+  if(seen.has(choice.theme)||out.some(r=>r.source.observationId===choice.source.observationId))continue;
   seen.add(choice.theme);out.push(choice);if(out.length>=limit)break;
  }
  return out;
@@ -93,7 +101,7 @@ export function nationalSummaryMeasures(record,limit=3){
 // observations concern households or other restricted universes; retain them
 // in the table, do not treat them as precisely comparable national totals.
 const BIRTH_STOCK={ga:[C,42],dj:[C,3],mz:[C,7],gm:[C,101],ml:[C,284],cg:[C,1],za:[C,0],bf:[C,0],cv:[C,0],cm:[C,95],km:[C,0],ci:[S,0],sz:[C,0],gn:[C,1],ke:[C,0],mg:[C,1],ma:[C,74],mw:[C,0],na:[C,0],ne:[C,5],rw:[C,0],sn:[C,0],sl:[C,0],td:[C,0],tg:[C,1],zm:[C,0],zw:[C,0]};
-const CITIZEN_STOCK={ao:[C,2],ga:[C,37],mr:[C,10],dj:[C,13],zm:[C,3967],sn:[C,175],cv:[S,0],cm:[C,2],gw:[C,1],bj:[C,235],bw:[C,6],bf:[C,242],ci:[C,0],sz:[C,1],gm:[C,0],gh:[C,0],ls:[C,1],ly:[C,0],mg:[C,0],mw:[C,1],ml:[C,0],ma:[C,0],mu:[C,0],mz:[C,0],na:[C,1],ne:[C,0],ng:[C,0],ug:[C,14],rw:[C,1],sc:[C,0],tz:[C,0],tn:[C,0],zw:[C,2]};
+const CITIZEN_STOCK={cd:[C,1],cf:[C,101],st:[C,1260],lr:[C,3388],ao:[C,2],ga:[C,37],mr:[C,10],dj:[C,13],zm:[C,3967],sn:[C,175],cv:[S,0],cm:[C,2],gw:[C,1],bj:[C,235],bw:[C,6],bf:[C,242],ci:[C,0],sz:[C,1],gm:[C,0],gh:[C,0],ls:[C,1],ly:[C,0],mg:[C,0],mw:[C,1],ml:[C,0],ma:[C,0],mu:[C,0],mz:[C,0],na:[C,1],ne:[C,0],ng:[C,0],ug:[C,0],rw:[C,1],sc:[C,908],tz:[C,0],tn:[C,0],zw:[C,2]};
 export const NATIONAL_STOCK_POINTERS={birth:BIRTH_STOCK,citizenship:CITIZEN_STOCK};
 export function nationalStockMeasure(record,basis){
  const p=NATIONAL_STOCK_POINTERS[basis]?.[record?.iso2];if(!p)return null;

@@ -1,7 +1,7 @@
 import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalSummaryMeasures,nationalOriginLabel,nationalOriginPriority,readBi} from '../data/nationalIndicators.js';
 import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nationalMetrics.js';
 import {nationalMethodLabel} from '../data/nationalSummary.js';
-import {nationalIndex} from '../data/nationalIndex.js';
+import {nationalIndex,nationalTotals} from '../data/nationalIndex.js';
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import {strategicMobility} from '../data/strategicMobility.js';
@@ -383,6 +383,7 @@ export function buildReport(input,language) {
       {title:l('Vérifier et citer','Verify and cite'),body:l('Pour réutiliser les données, mentionner le producteur, la série et l’année observée. Préciser le calcul de la plateforme lorsque le chiffre est dérivé.','When reusing data, cite the producer, series and observation year. Identify calculations made by the platform for derived figures.')},
       {title:l('Origine du projet','Research background'),body:en?authorThesis.refEn:authorThesis.ref,note:t(authorThesis.accessNote)}
     ]);
+    if(!about)cards(l('Corpus national documenté','Documented national corpus'),[{title:num(nationalTotals.observations)+' · '+l('Observations et références','Observations and references'),body:l('54 dossiers : recensements, enquêtes et registres, sans agrégation de mesures incompatibles.','54 dossiers: censuses, surveys and registers, without aggregating incompatible measures.'),url:site+l('fr/donnees/sources','en/data/sources')+'#national-sources'}]);
     if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('Sources et comparabilité','Sources and comparability'),paragraphs:[
       t(methodNarrative[0]),t(methodNarrative[1]),
       remittanceContext(lang).vintage,t(estimationCompact)

@@ -8,6 +8,7 @@ import {labourSeries, voicesURL} from './data/africanEvidence.js';
 import {visa2026, visaSource} from './data/visa2026.js';
 import {treatyLists} from './data/treatyLists.js';
 import {BILATERAL_META} from './data/bilateralMeta.js';
+import {nationalTotals} from './data/nationalIndex.js';
 import {recNames} from './data/communities.js';
 
 const countries=scopeCountries('all');
@@ -128,7 +129,7 @@ export function DataStory({lang,mode}){
     sources:{
       kicker:L('STATISTIQUES','STATISTICS'),title:L('Production et couverture des données','Data production and coverage'),
       lead:L('Les instituts nationaux, les observatoires et les administrations africaines produisent des recensements, des enquêtes et des registres. Ils alimentent aussi les séries harmonisées des institutions internationales. Comme ailleurs dans le monde, observations et estimations coexistent. La décision publique dépend de la connaissance de leur provenance, de leur couverture et des usages qu’elles autorisent.','African national institutes, observatories and administrations produce censuses, surveys and registers. They also contribute to harmonised international series. As elsewhere in the world, observations and estimates coexist. Public decisions depend on understanding their origin, coverage and appropriate uses.'),
-      proofs:[{value:'60/233',label:L('Pays et territoires intégralement réévalués par l’ONU','Countries and areas fully reassessed by the UN'),detail:L('Périmètre mondial · International Migrant Stock 2024','Worldwide scope · International Migrant Stock 2024')}],
+      proofs:[{value:fmt(nationalTotals.observations,lang,0),label:L('Observations et références documentaires','Observations and documentary references'),detail:L('54 dossiers nationaux · AMH','54 national dossiers · AMH')},{value:'60/233',label:L('Pays et territoires intégralement réévalués par l’ONU','Countries and areas fully reassessed by the UN'),detail:L('Périmètre mondial · International Migrant Stock 2024','Worldwide scope · International Migrant Stock 2024')}],
       limit:L('Les autres estimations extrapolent l’édition 2020 ; cela ne signifie pas que les pays concernés ne produisent aucune donnée.','Remaining estimates extrapolate the 2020 edition; this does not mean those countries produce no data.'),
       refs:[source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')],
       next:{href:L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'),label:L('Consulter le registre national des 54 pays','View the 54-country national register')}

@@ -9,57 +9,8 @@ import {PageExport} from './PageExports.jsx';
 import {nationalPrimary,nationalStockMeasure,nationalValue,nationalGap,nationalObservations,nationalSummaryMeasures,nationalOriginPriority,nationalOriginLabel,readBi} from './data/nationalIndicators.js';
 import {faireL} from './i18n/tr.js';
 
-const root='/data/national-sources/';
-const categories=[
- ['census','Recensements et données dérivées','Censuses and derived data'],
- ['migration_survey_report','Enquêtes et rapports (dont recensements)','Surveys and reports (including census reports)'],
- ['administrative','Registres et bilans administratifs','Registers and administrative reports']
-];
-const pick=(value,lang)=>typeof value==='string'?value:value?.[lang]??value?.fr??value?.en??'';
-const fmt=(value,lang)=>new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(value);
-const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const countrySlug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const relations={eq:'',gt:'> ',gte:'≥ ',lt:'< ',lte:'≤ ',approx:'≈ '};
-const missing=(lang)=>lang==='fr'?'Non renseigné':'Not reported';
-const statusName=(s,lang)=>({verified:lang==='fr'?'Source vérifiée':'Source verified',partial:lang==='fr'?'Documentation partielle':'Partial documentation',notLocated:lang==='fr'?'Source non localisée':'Source not located',inaccessible:lang==='fr'?'Source inaccessible':'Source inaccessible'}[s]||missing(lang));
-const codeLabel=(s,lang)=>String(s||'').split(/\s+/).map(x=>({B:lang==='fr'?'pays de naissance':'country of birth',C:lang==='fr'?'citoyenneté':'citizenship',I:lang==='fr'?'imputation':'imputation',R:lang==='fr'?'ajustement protection':'protection adjustment'}[x]||x)).join(' · ');
-const referenceStatus=(s,lang)=>({verified:lang==='fr'?'Référence documentée':'Documented reference',partial:lang==='fr'?'Vérification partielle':'Partial verification',notLocated:lang==='fr'?'Non localisée':'Not located',inaccessible:lang==='fr'?'Document inaccessible':'Document inaccessible'}[s]||missing(lang));
-const comparisonName=(s,lang)=>({direct:lang==='fr'?'Comparable à définition et date alignées':'Comparable at aligned definition and date',partial:lang==='fr'?'Rapprochement partiel':'Partial comparison',no:lang==='fr'?'Non comparable au stock UN DESA':'Not comparable with UN DESA stock',uncertain:lang==='fr'?'Comparabilité non établie':'Comparability not established'}[s]||missing(lang));
-const formatValue=nationalValue;
-const sourceStore=new Map(),pendingRecords=new Map();
-function loadNationalFile(file){
- if(sourceStore.has(file))return Promise.resolve(sourceStore.get(file));
- if(!pendingRecords.has(file)){
-  const task=fetch(root+file).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()})
-   .then(d=>{sourceStore.set(file,d);return d}).finally(()=>pendingRecords.delete(file));
-  pendingRecords.set(file,task);
- }
- return pendingRecords.get(file);
-}
-export function loadNationalRecord(iso){
- if(!/^[a-z]{2}$/.test(iso))return Promise.reject(new Error('invalid country'));
- return loadNationalFile(iso+'.json');
-}
-function useRecord(file,initialData){
- const [state,setState]=useState({file,data:sourceStore.get(file)||null,error:false});
- useEffect(()=>{
-  if(initialData||!file)return;
-  let active=true;
-  if(sourceStore.has(file)){setState({file,data:sourceStore.get(file),error:false});return;}
-  setState({file,data:null,error:false});
-  // Coalesce concurrent reads across the profile, export and thematic view.
-  // Do not let a slower response overwrite a newer country selection.
-  (/^([a-z]{2})\.json$/.test(file)?loadNationalRecord(file.slice(0,2)):loadNationalFile(file)).then(data=>{if(active)setState({file,data,error:false});})
-   .catch(()=>{if(active)setState({file,data:null,error:true});});
-  return ()=>{active=false;};
- },[file,initialData]);
- if(initialData)return {file,data:initialData,error:false};
- return state.file===file?state:{file,data:sourceStore.get(file)||null,error:false};
-}
-function sourceName(s){return [s?.institution,s?.title].filter(Boolean).join(' · ');}
-function SourceLink({source}){
- return <a href={source.url} rel="noopener noreferrer">{sourceName(source)} <ExternalLink size={13} aria-hidden="true"/></a>;
-}
+import {root,categories,pick,fmt,norm,countrySlug,relations,missing,statusName,codeLabel,referenceStatus,comparisonName,formatValue,useRecord,sourceName,SourceLink,PortalLink,ErrorOrLoading,categoryLabel,useNationalProfile} from './NationalProfileCore.jsx';
+export {NationalProfileSummary,useNationalProfile,loadNationalRecord} from './NationalProfileCore.jsx';
 const archiveSize=(entry,lang)=>entry?.bytes?' · '+new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(entry.bytes/1e6)+(lang==='fr'?' Mo':' MB'):'';
 function SummaryCell({cat,lang}){
  const L=faireL(lang),s=cat?.source;
@@ -68,63 +19,11 @@ function SummaryCell({cat,lang}){
    {Number.isFinite(s.value)?<strong>{formatValue(s,lang)}</strong>:<small>{missing(lang)}</small>}
    <span>{pick(s.indicator,lang)}</span>
    <small>{s.referenceDate||L('Date non documentée','Reference date not documented')}</small>
-   <SourceLink source={s}/>
+   <SourceLink source={s} lang={lang}/>
    <small>{[nationalMethodLabel(s,lang),nationalOriginLabel(s,lang),comparisonName(s.comparability,lang)].filter(Boolean).join(' · ')}</small>
    {s.sourceStatus!=='verified'&&<small>{referenceStatus(s.sourceStatus,lang)}</small>}
    {cat.count>1&&<small>+ {cat.count-1} {L('références/observations','references/observations')}</small>}
  </td>;
-}
-function ErrorOrLoading({error,lang}){
- const L=faireL(lang);return <p role="status" className="note-source">{error?L('Registre national indisponible pour le moment.','National register temporarily unavailable.'):L('Chargement des sources nationales…','Loading national sources…')}</p>;
-}
-export function useNationalProfile(iso2,initialData){return useRecord(iso2?iso2+'.json':null,initialData)}
-const nationalKinds={
- birth:['Lieu de naissance','Country of birth'],citizenship:['Nationalité','Citizenship'],
- census:['Définition du recensement','Census definition'],share:['Part publiée, pas effectif','Published share, not count'],
- registered:['Registre administratif, champ propre','Administrative register, specific coverage'],
- restricted:['Champ ou définition spécifique','Specific scope or definition'],uncertain:['Définition à vérifier','Definition to verify']};
-const categoryLabel=(key,lang)=>{const c=categories.find(x=>x[0]===key);return c?c[lang==='fr'?1:2]:key};
-function OtherNationalMeasures({rows,lang}){
- const L=faireL(lang);
- return rows?.length>0?<div className="national-supplementary">
-  <h3>{L('Autres mesures documentées (hors stock de synthèse)','Other documented measures (not a headline stock)')}</h3>
-  <dl className="national-quick-list">{rows.map(({source,category,index})=><div key={source.observationId||category+'-'+index}><dt>{pick(source.indicator,lang)}<small>{source.referenceDate||missing(lang)} · {[nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')} · <SourceLink source={source}/></small></dt><dd>{nationalValue(source,lang)}</dd></div>)}</dl>
-  <p className="note-source">{L('Ces mesures gardent leur origine, leur champ et leur date ; elles ne sont pas assimilables au stock international de référence.','These measures retain their origins, scope and date; they cannot be equated with the international reference stock.')}</p>
- </div>:null;
-}
-export function NationalProfileSummary({record,iso2,lang='fr',error=false,compact=false}){
- const L=faireL(lang),primary=nationalPrimary(record);
- if(!record){
-  const entry=nationalIndex[iso2],p=entry?.primary;
-  return <section className="national-primary"><h2>{L('Données nationales en priorité','National data first')}</h2>{entry&&<div className="national-dual"><div className="national-primary-number"><span className="surtitre">{L('Observation nationale','National observation')}</span><strong>{p?nationalValue(p.source,lang):L('Stock non localisé','Stock not located')}</strong>{p&&<><span>{pick(p.source.indicator,lang)}</span><small>{p.source.referenceDate} · {p.source.institution} · {[nationalMethodLabel(p.source,lang),nationalOriginLabel(p.source,lang)].filter(Boolean).join(' · ')}</small><SourceLink source={p.source}/></>}</div><div className="national-international-number"><span className="surtitre">UN DESA · 2024</span><strong>{fmt(entry.unDesa2024,lang)}</strong><small>{L('Estimation internationale','International estimate')}</small></div></div>}{entry&&!p&&<OtherNationalMeasures rows={entry.supplementary||[]} lang={lang}/>}<ErrorOrLoading error={error} lang={lang}/></section>;
- }
- const gap=nationalGap(record);
- const all=nationalObservations(record);
- // Named national observations in the country header. A selected census count
- // never changes the denominator of a UN DESA share or its female count.
- const central=all.filter(r=>r.category==='census'&&r.source.referenceDate===primary?.source.referenceDate&&r.index!==primary?.index&&(/part des (résidents|immigrants|migrants|étrangers)|foreign.national share|immigrant share|international migrant share|femmes.*(étrang|migrant|nées)|women.*(foreign|migrant|born)|migrants internationaux durée.de.vie|résidents de nationalité étrangère|résidents nés à l’étranger/i.test(readBi(r.source.indicator,'fr')+' '+readBi(r.source.indicator,'en'))));
- const alternative=['birth','citizenship'].map(basis=>nationalStockMeasure(record,basis)).filter(r=>r&&(r.category!==primary?.category||r.index!==primary?.index));
- const mainExtras=central.filter((r,i,a)=>a.findIndex(x=>x.source.value===r.source.value&&readBi(x.source.indicator,'fr')===readBi(r.source.indicator,'fr'))===i).filter(r=>r.source.value!==primary?.source.value&&!alternative.some(x=>x.category===r.category&&x.index===r.index)).slice(0,compact?2:5);
- return <section className={'national-primary'+(compact?' national-primary--compact':'')} aria-label={L('Données nationales prioritaires','National data first')}>
-  <h2>{L('Données nationales en priorité','National data first')}</h2>
-  <div className="national-dual">
-   <div className="national-primary-number">
-    <span className="surtitre">{L('Observation nationale','National observation')}</span>
-    {primary?<><strong>{nationalValue(primary.source,lang)}</strong><span>{pick(primary.source.indicator,lang)}</span><small>{nationalKinds[primary.kind]?.[lang==='fr'?0:1]} · {primary.source.referenceDate||missing(lang)} · {[nationalMethodLabel(primary.source,lang),nationalOriginLabel(primary.source,lang)].filter(Boolean).join(' · ')}</small><SourceLink source={primary.source}/></>:<><strong>{L('Stock non localisé','Stock not located')}</strong><span>{L('Aucun stock national de synthèse retenu dans les sources examinées. Les autres mesures nationales restent présentées ci-dessous.','No national headline stock selected from sources reviewed. Other national measures remain available below.')}</span></>}
-    {alternative.length>0&&<div className="national-alternatives">{alternative.map(({source,basis})=><div key={basis}><strong>{nationalValue(source,lang)}</strong><span>{pick(source.indicator,lang)}</span><small>{source.referenceDate} · {L('Autre définition statistique','Different statistical definition')} · {[nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')}</small><SourceLink source={source}/></div>)}</div>}
-   </div>
-   <div className="national-international-number">
-    <span className="surtitre">{L('Estimation internationale de référence','International reference estimate')}</span>
-    <strong>{fmt(record.unDesa2024.value,lang)}</strong><span>{L('Migrants internationaux estimés','Estimated international migrants')}</span><small>UN DESA · {record.unDesa2024.referenceDate} · {codeLabel(record.unDesa2024.sourceType,lang)}</small><a href={record.unDesa2024.url}>UN DESA · International Migrant Stock</a>
-   </div>
-  </div>
-
-  {!primary&&<OtherNationalMeasures rows={nationalSummaryMeasures(record)} lang={lang}/>}
-  {gap!==null&&<p className="national-gap"><strong>{L('Écart brut national – ONU :','Raw national – UN difference:')} {new Intl.NumberFormat(lang,{signDisplay:'always'}).format(gap)} {L('personnes','people')}</strong> {L('Il compare des observations de dates et couvertures différentes, et ne mesure pas un taux d’erreur.','This compares observations with different dates and coverage; it is not an error rate.')}</p>}
-  {!compact&&<p className="national-comparison-note">{pick(record.comparison?.reason,lang)}</p>}
-  {mainExtras.length>0&&<dl className="national-quick-list">{mainExtras.map(({source,index})=><div key={index}><dt>{pick(source.indicator,lang)} <small>{source.referenceDate} · {source.institution}</small></dt><dd>{nationalValue(source,lang)}</dd></div>)}</dl>}
-  {!compact&&<p className="note-source">{all.length} {L('observations chiffrées du dossier national, réparties dans les rubriques de cette fiche. Leur origine de production est précisée.','numerical observations in the national dossier, organised by profile section. Their production origin is shown.')} <a href="#national-profile-sources">{L('Voir toutes les références et définitions','View all references and definitions')}</a></p>}
- </section>;
 }
 const themeNames={
  mobility:['Mobilités · données nationales','Mobility · national data'],
@@ -137,7 +36,7 @@ function NationalMetricReferenceRows({measures,lang}){
  const L=faireL(lang);
  if(!measures.length)return null;
  return <div className="national-metric-reference"><h4>{L('Mesures nationales de référence','National reference measures')}</h4>
-  <dl className="national-quick-list">{measures.map(({key,source})=><div key={key} data-national-metric={key}><dt><strong>{metricName(key,lang)}</strong><small>{pick(source.indicator,lang)} · {source.referenceDate||missing(lang)} · {[nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')} · <SourceLink source={source}/></small><small>{pick(source.definition,lang)} {pick(source.territorialScope,lang)} {pick(source.limitation,lang)}</small></dt><dd>{nationalValue(source,lang)}</dd></div>)}</dl>
+  <dl className="national-quick-list">{measures.map(({key,source})=><div key={key} data-national-metric={key}><dt><strong>{metricName(key,lang)}</strong><small>{pick(source.indicator,lang)} · {source.referenceDate||missing(lang)} · {[nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')} · <SourceLink source={source} lang={lang}/></small><small>{pick(source.definition,lang)} {pick(source.territorialScope,lang)} {pick(source.limitation,lang)}</small></dt><dd>{nationalValue(source,lang)}</dd></div>)}</dl>
   <p className="note-source">{L('Chaque mesure conserve sa période et sa définition propres, sans harmonisation ni substitution.','Each measure retains its own period and definition, without harmonisation or substitution.')}</p>
  </div>;
 }
@@ -153,7 +52,7 @@ export function NationalThemeEvidence({record,lang='fr',theme}){
  return <section className="national-theme-evidence">
   <h3>{themeNames[theme]?.[lang==='fr'?0:1]}</h3>
   <NationalMetricReferenceRows measures={references} lang={lang}/>
-  {shown.length>0&&<dl className="national-quick-list">{shown.map(({source,category,index})=><div key={category+'-'+index}><dt>{pick(source.indicator,lang)}<small>{source.referenceDate||missing(lang)} · <a href={source.url}>{source.institution}</a> · {categoryLabel(category,lang)} · {[nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')}</small></dt><dd>{nationalValue(source,lang)}</dd></div>)}</dl>}
+  {shown.length>0&&<dl className="national-quick-list">{shown.map(({source,category,index})=><div key={category+'-'+index}><dt>{pick(source.indicator,lang)}<small>{source.referenceDate||missing(lang)} · <a href={source.url}>{source.institution}</a><PortalLink source={source} lang={lang}/> · {categoryLabel(category,lang)} · {[nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')}</small></dt><dd>{nationalValue(source,lang)}</dd></div>)}</dl>}
   {remaining.length>shown.length&&<p><a href="#national-profile-sources">{L('Consulter les','View all')} {rows.length} {L('observations et leurs définitions','observations and definitions')}</a></p>}
  </section>;
 }
@@ -269,14 +168,14 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
      <NationalPagination page={visible} setPage={setPage} total={rows.length} lang={lang}/>
      {!rows.length&&<p>{L('Aucune observation ne correspond aux filtres.','No observation matches these filters.')}</p>}
      {reports.map(({source,rows:reportRows,tables})=><section className="national-document" key={source.reportKey||source.url}>
-       <header><h4><SourceLink source={source}/></h4><small>{L('Publication','Published')}: {source.publicationDate||missing(lang)} · {reportRows.length} {L('observations','observations')}</small></header>
+       <header><h4><SourceLink source={source} lang={lang}/></h4><small>{L('Publication','Published')}: {source.publicationDate||missing(lang)} · {reportRows.length} {L('observations','observations')}</small></header>
        {[...tables.entries()].map(([table,tableRows])=><div className="national-document-table" key={table}>
         <h5>{table}</h5>
         <div className="national-table-scroll" role="region" tabIndex={0} aria-label={table}>
         <table className="national-source-table national-observation-table">
          <thead><tr><th scope="col">{L('Indicateur / période','Indicator / period')}</th><th scope="col">{L('Valeur','Value')}</th><th scope="col">{L('Définition, périmètre et limites','Definition, coverage and limitations')}</th></tr></thead>
          <tbody>{tableRows.map(({source:s,category:k,index})=><tr key={s.observationId||k+index} id={'national-observation-'+s.observationId}>
-           <th scope="row">{pick(s.indicator,lang)}<small>{s.referenceDate||missing(lang)} · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a></th>
+           <th scope="row">{pick(s.indicator,lang)}<small>{s.referenceDate||missing(lang)} · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/></th>
            <td><strong>{formatValue(s,lang)}</strong></td>
            <td>{pick(s.definition,lang)} {pick(s.method,lang)} {pick(s.territorialScope,lang)}<small>{nationalOriginLabel(s,lang)} · {comparisonName(s.comparability,lang)}. {pick(s.limitation,lang)} · {referenceStatus(s.sourceStatus,lang)}</small></td>
          </tr>)}</tbody>
@@ -305,6 +204,7 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
  const initialRecords=initialData?.records&&!initialData.summaryVersion?initialData.records:null;
  const initialMetricIndex=useMemo(()=>initialRecords?nationalMetricIndex(initialRecords):null,[initialRecords]);
  const {data:metricIndex}=useRecord(metricMode?'metric-index.json':null,metricMode?initialMetricIndex:null);
+ const {data:stockSummary}=useRecord(metricMode?'': 'summary.json',metricMode?null:nationalRegistrySummary(initialData));
  const aData=useNationalProfile(metricMode?a:null,metricMode?initialRecords?.find(c=>c.iso2===a):null);
  const bData=useNationalProfile(metricMode?b:null,metricMode?initialRecords?.find(c=>c.iso2===b):null);
  const available=metricMode?metricIndex?.counts[basis]:countries.filter(c=>c.stockMeasures[basis]).length;
@@ -317,9 +217,9 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
     {[[a,setA,L('Premier pays','First country')],[b,setB,L('Second pays','Second country')]].map(([v,set,label])=><label key={label}>{label}<select value={v} onChange={e=>set(e.target.value)}>{countries.map(c=><option key={c.iso2} value={c.iso2}>{lang==='fr'?c.countryFr:c.countryEn}</option>)}</select></label>)}
    </div>
    <p className="note-source">{available==null?L('Chargement de la couverture…','Loading coverage…'):available+' / '+countries.length+' '+L('pays avec une valeur nationale documentée pour cette définition.','countries with a documented national value under this definition.')}</p>
-   <div className="national-comparison-grid">{selected.map((c,i)=>{const state=i===0?aData:bData,n=metricMode?nationalMetricMeasure(state.data,basis):c.stockMeasures[basis];const intl=metricMode?nationalInternationalReference(c.iso2,basis,c.unDesa2024.sourceType):null;return <article key={c.iso2+i}>
+   <div className="national-comparison-grid">{selected.map((c,i)=>{const state=i===0?aData:bData,n=metricMode?nationalMetricMeasure(state.data,basis):c.stockMeasures[basis];const detail=stockSummary?.records?.find(r=>r.iso2===c.iso2)?.stockDetails?.[basis];const intl=metricMode?nationalInternationalReference(c.iso2,basis,c.unDesa2024.sourceType):null;return <article key={c.iso2+i}>
     <h3><a href={'/'+lang+'/atlas/'+countrySlug(lang==='fr'?c.countryFr:c.countryEn)}>{lang==='fr'?c.countryFr:c.countryEn}</a></h3>
-    <div className="national-comparison-figure"><span>{L('Source nationale','National source')}</span><strong>{n?nationalValue(n.source,lang):metricMode&&!state.data&&!state.error?L('Chargement…','Loading…'):L('Non localisée','Not located')}</strong>{n&&<><p>{pick(n.source.indicator,lang)} · {n.source.referenceDate} · {[nationalMethodLabel(n.source,lang),nationalOriginLabel(n.source,lang)].filter(Boolean).join(' · ')}</p><SourceLink source={n.source}/><p>{metricMode&&pick(n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>}</div>
+    <div className="national-comparison-figure"><span>{L('Source nationale','National source')}</span><strong>{n?nationalValue(n.source,lang):metricMode&&!state.data&&!state.error?L('Chargement…','Loading…'):L('Non localisée','Not located')}</strong>{n&&<><p>{pick(n.source.indicator,lang)} · {n.source.referenceDate} · {[nationalMethodLabel(n.source,lang),nationalOriginLabel(n.source,lang)].filter(Boolean).join(' · ')}</p><SourceLink source={detail?.observationId===n.source.observationId?{...n.source,...detail}:n.source} lang={lang}/><p>{pick(detail?.observationId===n.source.observationId?detail.definition:n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>}</div>
     {intl&&<div className="national-comparison-figure national-comparison-figure--international"><span>{L('Référence internationale distincte','Separate international reference')} · {intl.date}</span><strong>{nationalValue({value:intl.value,unit:intl.unit},lang)}</strong><p>{pick(intl.definition,lang)}</p><a href={intl.source.url}>{intl.source.label}</a>{basis.startsWith('foreign_')&&<p>{L('Source de stock','Stock source')}: {codeLabel(c.unDesa2024.sourceType,lang)}</p>}</div>}
     {!metricMode&&<><div className="national-comparison-figure national-comparison-figure--international"><span>UN DESA · {c.unDesa2024.referenceDate}</span><strong>{fmt(c.unDesa2024.value,lang)}</strong><p>{codeLabel(c.unDesa2024.sourceType,lang)} · {comparisonName(n?.source.comparability||'uncertain',lang)}</p></div>{n&&((basis==='birth'&&/^B(?: R)?$/.test(c.unDesa2024.sourceType))||(basis==='citizenship'&&/^C(?: R)?$/.test(c.unDesa2024.sourceType)))&&n.source.comparability==='partial'&&n.source.valueRelation==='eq'&&/^2024(?:\b|[-–])/.test(n.source.referenceDate||'')&&<p><strong>{L('Écart brut national – ONU','Raw national – UN difference')}: {new Intl.NumberFormat(lang,{signDisplay:'always'}).format(n.source.value-c.unDesa2024.value)} {L('personnes','people')}</strong></p>}</>}
     <p className="note-source">{metricMode?L('Vérifier les unités, périodes et périmètres : aucun écart ni classement n’est calculé.','Check units, periods and coverage: no difference or ranking is calculated.'):L('Ne pas interpréter la différence comme une erreur de mesure : vérifier la définition, la date et le champ.','Do not interpret the difference as measurement error: check definition, reference date and coverage.')}</p>

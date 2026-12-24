@@ -16,9 +16,9 @@ assert.equal(censusByCountry.cg.r2020,'17/05/2023');assert.equal(censusByCountry
 assert.equal(censusRoundMeta.find(r=>r.key==='r2020').conducted,38);assert.equal(censusRoundMeta.find(r=>r.key==='r2030').conducted,7);
 assert.equal(Object.values(census2020Status).reduce((n,v)=>n+v.count,0),54);assert.equal(Object.keys(NATIONAL_PRIMARY).length,54);assert.deepEqual(nationalTotals,totals);
 assert.equal(Object.keys(nationalIndex).length,54);
-const expected={cg:[202147,202147,null],gw:[1933,null,1933],ma:[148152,253392,148152],mr:[125933,null,125933],ga:[287379,228979,287379],dj:[83279,83279,72123],ao:[586480,null,586480],tz:[283267,null,283267],ci:[2234800,2234800,6460062],rw:[366794,366794,117375],tn:[66349,null,66349]};
+const expected={cd:[637605,null,637605],cf:[69880,null,69880],sc:[18468,null,18468],st:[7865,null,2637],lr:[102074,null,102074],ug:[1022577,null,1022577],cg:[202147,202147,null],gw:[1933,null,1933],ma:[148152,253392,148152],mr:[125933,null,125933],ga:[287379,228979,287379],dj:[83279,83279,72123],ao:[586480,null,586480],tz:[283267,null,283267],ci:[2234800,2234800,6460062],rw:[366794,366794,117375],tn:[66349,null,66349]};
 for(const [iso,items] of Object.entries(expected)){const c=byIso[iso];assert.deepEqual([nationalPrimary(c)?.source.value??null,nationalStockMeasure(c,'birth')?.source.value??null,nationalStockMeasure(c,'citizenship')?.source.value??null],items,iso);}
-for(const iso of ['dz','cf','er','et','eg','cd','so','sd','ss'])assert.equal(nationalPrimary(byIso[iso]),null,'No national stock falsely supplied: '+iso);
+for(const iso of ['dz','er','et','eg','so','sd','ss'])assert.equal(nationalPrimary(byIso[iso]),null,'No national stock falsely supplied: '+iso);
 assert.equal(nationalGap(byIso.ma),37083);assert.equal(nationalGap(byIso.tn),3148);assert.equal(nationalGap(byIso.rw),null,'Different years cannot imply measurement difference');
 let count=0,largest=0,largestSummary=0;
 for(const c of records){

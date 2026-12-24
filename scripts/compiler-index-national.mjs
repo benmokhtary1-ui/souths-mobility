@@ -24,7 +24,7 @@ const minimal=(measure,supplementary=false)=>{
  const keys=['observationId','institution','url','referenceDate','value','valueRelation','indicator','unit','sourceOrigin'];
  // Supplemental cards only use the citation, value, date and production method.
  // Full definitions, scopes and limits remain in every country JSON and export.
- if(!supplementary)keys.push('title','reportKey','comparability','territorialScope','limitation');
+ if(!supplementary)keys.push('reportKey','comparability','territorialScope','limitation');
  if(!sourcePool[id]||!supplementary)sourcePool[id]={...Object.fromEntries(keys.map(k=>[k,s[k]??null])),methodKind:nationalMethodKind(s)};
  return {category:measure.category,index:measure.index,kind:measure.kind||measure.basis,sourceId:id};
 };
