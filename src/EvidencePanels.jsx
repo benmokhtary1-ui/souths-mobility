@@ -84,7 +84,7 @@ export function LabourTrend({lang,exportRows}){
   const fmt=n=>n.toLocaleString(lang,{minimumFractionDigits:1});
   return <section className="evidence-panel">
     <h2>{L('Population active migrante en Afrique','Migrant labour force in Africa')}</h2>
-    <p>{L('En 2022, sur 20,4 millions de migrants internationaux en âge de travailler, 13,1 millions faisaient partie de la population active. Sont compris les actifs en emploi et au chômage.','In 2022, 13.1 million of the 20.4 million working-age international migrants were in the labour force, including both employed and unemployed people.')}</p>
+    <p>{L('En 2022, 13,1 des 20,4 millions de migrants internationaux en âge de travailler étaient actifs (64 % selon le JLMP), dont 6,1 millions âgés de 15 à 35 ans. La population active comprend les personnes en emploi et au chômage.','In 2022, 13.1 of 20.4 million working-age international migrants were in the labour force (64% according to JLMP), including 6.1 million aged 15–35. The labour force includes employed and unemployed people.')}</p>
     <div className="trend-stage">
       <div className="trend-values" aria-live="polite">
         <strong>{year}</strong>
@@ -109,7 +109,7 @@ export function LabourTrend({lang,exportRows}){
       <input type="range" dir="ltr" min="2010" max="2022" value={year} onChange={e=>setYear(+e.target.value)}
         aria-label={L('Année observée','Observation year')}/>
     </div>
-    <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme. Une personne peut relever de plusieurs communautés régionales. Additionner leurs effectifs la compterait plusieurs fois.','Revised fourth-edition series, in millions. Rounding can affect sums. Memberships overlap, so adding regional community totals can count people more than once.')}</small>
+    <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme.','Revised fourth-edition series, in millions. Rounding can affect sums.')}</small>
     <Sources lang={lang} items={[{url:labourURL+'#page=47',label:'UA · JLMP · 2022 · fig. 3.6–3.7'}]}/>
     <PageExport><button type="button" onClick={()=>exportRows('JLMP_2010-2022.csv',labourSeries.map(r=>({...r,unit:'million',edition:4,figure:'3.6',source:labourURL})))}>2010–2022 · CSV</button></PageExport>
   </section>;

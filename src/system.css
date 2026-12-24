@@ -496,22 +496,101 @@
    right; keep the column headings and source paragraphs legible, without
    repeating the spacing of editorial paragraphs on every observation. */
 @media screen {
-  html body :is(#contenu[data-section],.reader) table tbody :is(th,td) {
-    padding-block:4px!important;
-    line-height:1.35!important;
+  /* Étalon de la matrice des dépôts : une réglure horizontale, un en-tête
+     jade discret et un interligne commun. Les couleurs de statut et les
+     valeurs de la matrice thermique restent des informations, pas un décor. */
+  html body :is(#contenu[data-section],.reader) {
+    --table-row-pad:3px;
+    --table-cell-pad:clamp(5px,.65vw,9px);
+    --table-head-pad:5px;
+    --table-leading:1.3;
+    --table-head:var(--paper-sunk);
+    --table-rule:var(--rule);
   }
-  html body :is(#contenu[data-section],.reader) table thead th {
-    padding-block:6px!important;
-    line-height:1.3!important;
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) {
+    width:100%;
+    border-collapse:collapse;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
   }
-  html body :is(#contenu[data-section],.reader) table :is(td,th) p {
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) :is(th,td) {
+    padding-inline:var(--table-cell-pad)!important;
+    line-height:var(--table-leading)!important;
+    letter-spacing:normal!important;
+    text-transform:none!important;
+    vertical-align:middle;
+  }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) tbody :is(th,td) {
+    padding-block:var(--table-row-pad)!important;
+    border-block-end:1px solid var(--table-rule)!important;
+  }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) thead th {
+    padding-block:var(--table-head-pad)!important;
+    background:var(--table-head)!important;
+    color:var(--accent-deep)!important;
+    border-block-end:1px solid var(--rule-strong)!important;
+    font-weight:600!important;
+  }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) th[scope=row] {
+    font-weight:500!important;
+  }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) tfoot :is(th,td) {
+    padding-block:var(--table-head-pad)!important;
+    background:var(--table-head);
+    border-block-start:1px solid var(--rule-strong);
+    font-weight:600!important;
+  }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) caption {
+    caption-side:top;
+    color:var(--ink-mute);
+    text-align:start;
+    font-size:var(--reference-size);
+    line-height:1.4;
+    padding:0 var(--table-cell-pad) 6px;
+    margin:0;
+  }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) :is(td,th) p {
     margin-block:2px 0!important;
     font-size:inherit!important;
     line-height:inherit!important;
   }
-  html body :is(#contenu[data-section],.reader) table :is(td,th):has(> :is(button,select,input,summary,[role=button])) {
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) :is(td,th):has(> :is(button,select,input,summary,[role=button])) {
     padding-block:3px!important;
   }
+  html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) tbody tr:is(:hover,:focus-within) > :is(th,td) {
+    box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--accent) 5%,transparent);
+  }
+  /* Scroll local aux tableaux larges : pas de double cadre ni de gouttière
+     ajoutée. Les colonnes numériques gardent leur alignement propre. */
+  html body :is(#contenu[data-section],.reader) :is(.overflow-x-auto,.regional-corridor-scroll):has(>table) {
+    max-width:100%;
+    overflow-x:auto;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+  html body #contenu[data-section] table.deposit-matrix {
+    min-width:0;
+    table-layout:auto;
+  }
+  html body #contenu[data-section] table.deposit-matrix :is(th,td):not(:first-child,:last-child) {
+    padding-inline:clamp(3px,.42vw,6px)!important;
+  }
+  html body #contenu[data-section] table.deposit-matrix .dot {
+    width:9px!important;height:9px!important;
+  }
+  html body #contenu[data-section] table.deposit-matrix .tri-col {
+    flex-wrap:wrap;justify-content:center;gap:2px 4px;
+  }
+  html body #contenu[data-section] table.deposit-matrix th:first-child .tri-col {justify-content:flex-start}
+  html body #contenu[data-section] table.deposit-matrix th:last-child .tri-col {justify-content:flex-end}
+  /* Les teintes de la matrice régionale codent les stocks. On conserve
+     cette exception graphique tout en reprenant la réglure et l'interligne. */
+  html body #contenu[data-section] .regional-corridor-matrix table {border-collapse:separate;border-spacing:2px}
+  html body #contenu[data-section] .regional-corridor-matrix table td {border:1px solid var(--table-rule)!important}
+
   /* Horizontal bar groups only: match their repeated row shape, never a
      generic space-y utility used by an essay, story, or source list. */
   html body :is(#contenu[data-section],.reader) :is(.figure-row,.vintage-row,.flex.items-center:has(> :is(div,span) > .bar-fill)) {
@@ -541,6 +620,8 @@
    screens keep the existing large control targets. */
 @media screen and (pointer:coarse), screen and (max-width:640px) {
   html body :is(#contenu[data-section],.reader) table :is(button,select,input,summary,[role=button]) {min-height:44px}
+  html body #contenu[data-section] .regional-corridor-matrix table :is(th,td) {padding-inline:2px!important}
+  html body #contenu[data-section] table.deposit-matrix {min-width:32rem}
 }
 
 /* Reading first. Every page has one export destination, after secondary material;
@@ -959,4 +1040,53 @@
   #contenu .rec-profile-identity {gap:.55rem;align-items:start;}
   #contenu .rec-identity-mark.is-large img {width:3.5rem;height:3.5rem;}
   #contenu .rec-identity-mark.is-large:not(.has-logo)>span {font-size:.74rem;padding:.7rem .35rem;}
+}
+
+/* Rang parmi les pays renseignés : un seul repère bronze, la médiane
+   reste distincte. Même traitement pour les trois indicateurs des fiches,
+   sans modifier les séries, les rangs ou le positionnement du repère. */
+@media screen {
+  html body #contenu[data-section] .rang-figure {
+    background:var(--accent-lavis)!important;
+    border:0!important;
+    border-radius:.5rem;
+    margin-block:.7rem!important;
+    padding:.6rem .8rem!important;
+  }
+  html body #contenu[data-section] .rang-figure .rang-heading {
+    gap:.2rem .7rem;
+    margin-block:0 .5rem!important;
+  }
+  html body #contenu[data-section] .rang-figure .rang-value {
+    color:var(--journey-bronze-ink)!important;
+  }
+  html body #contenu[data-section] .rang-figure .rang-rail {height:18px}
+  html body #contenu[data-section] .rang-figure .rang-piste {
+    height:3px;
+    border-radius:2px;
+    background:color-mix(in srgb,var(--accent) 45%,var(--accent-lavis));
+  }
+  html body #contenu[data-section] .rang-figure .rang-mediane {
+    width:2px;background:var(--ink-mute);border-radius:1px;
+  }
+  html body #contenu[data-section] .rang-figure .rang-point {
+    width:13px;height:13px;margin-top:-6.5px;
+    background:var(--journey-bronze)!important;
+    border:1px solid var(--journey-bronze-ink);
+    box-shadow:0 0 0 2px var(--accent-lavis);
+    transform:translateX(-50%);animation:none;
+  }
+  html body #contenu[data-section] .rang-figure .rang-bornes {
+    margin-block:3px 0!important;
+  }
+}
+
+/* Developments in the mobility openings are prose, not extra cards. */
+@media screen {
+  html body #contenu[data-section] .section-story--analysis {align-items:start}
+  html body #contenu[data-section] .section-story--analysis .story-copy p+p,
+  html body #contenu[data-section] .mobility-remittance-analysis p+p {margin-top:.65rem!important}
+}
+@media screen and (min-width:850px) {
+  html body #contenu[data-section] .section-story--analysis {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 }

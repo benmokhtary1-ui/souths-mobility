@@ -1,6 +1,7 @@
 import {paintAtlas} from './atlasMap.js';
 import {africaCountryPaths} from '../africaMapPaths.js';
-// A4 vector pages. Only the three built-in Latin fonts and HTTPS links are used.
+// A4 vector pages. The built-in Helvetica family and HTTPS links are used;
+// the palette and horizontal table rules follow the web visual standard.
 // Object offsets and stream lengths are byte counts: all PDF syntax stays ASCII.
 const WIN = '€_‚ƒ„…†‡ˆ‰Š‹Œ_Ž__‘’“”•–—˜™š›œ_žŸ';
 const clean = value => String(value ?? '').normalize('NFC')
@@ -19,9 +20,9 @@ function literal(s) {
 }
 const rgb = hex => hex.match(/../g).map(n=>(parseInt(n,16)/255).toFixed(3)).join(' ');
 const W=595, H=842, X=39, width=W-X*2, bottom=773;
-const ink='112F3E', teal='086C67', gold='C48B40', soft='ECF4F2', muted='44616B', line='CADBD9', white='FFFFFF';
+const ink='10262D', teal='116447', gold='B2773C', soft='EDF8F2', muted='465D60', line='D7E2DC', white='FFFFFF';
 const base='https://souths-mobility.vercel.app/';
-const fonts=['Helvetica','Helvetica-Bold','Times-Bold'];
+const fonts=['Helvetica','Helvetica-Bold','Helvetica-Bold'];
 
 // The website's own emblem (BrandMark / favicon.svg): same opening, arrows,
 // point and continental paths. Dark-mode palette from theme.css (OKLab mixes).
@@ -109,7 +110,7 @@ export function renderReport(doc, tightFlow=false) {
     for(const ch of clean(s)){
       const code=ch.charCodeAt(0);
       const idx=(code<=255 ? code : 128+WIN.indexOf(ch))-32;
-      sum+=widths[font-1][idx]||1000;
+      sum+=widths[font===3?1:font-1][idx]||1000;
     }
     return sum*size/1000;
   };
@@ -145,16 +146,17 @@ export function renderReport(doc, tightFlow=false) {
   const start=()=>{
     page={ops:[],links:[]};pages.push(page);
     const first=pages.length===1;
-    rect(0,0,W,first?114:62,'0C0E12');
-    rect(0,0,6,first?114:62,gold);
+    const bandeau=first?(doc.directory?98:114):62;
+    rect(0,0,W,bandeau,'0B2230');
+    rect(0,0,6,bandeau,gold);
     page.ops.push('q .31 0 0 .31 37 '+(H-46)+' cm /Brand Do Q');
     text('African Mobility Hub',74,36,15,3,white,171);
     text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'AFE0D8',289);
     if(first){
-      text(doc.title,X,82,28,3,white);
-      text(doc.subtitle,X,101,10,1,'C6DFE2');
+      text(doc.title,X,doc.directory?72:82,doc.directory?24:28,3,white);
+      text(doc.subtitle,X,doc.directory?87:101,10,1,'C6DFE2');
     }
-    y=first?(doc.brief?129:139):(doc.brief?75:87);
+    y=first?(doc.directory?113:doc.brief?129:139):(doc.directory?73:doc.brief?75:87);
   };
   const room=h=>{if(y+h>bottom)start();};
   start();
@@ -251,16 +253,60 @@ export function renderReport(doc, tightFlow=false) {
       start();
     }
   }
-  for(const block of doc.blocks){
+  // Dense catalogues are references rather than essays. Two independent
+  // columns preserve all entries, including long definitions, and clickable
+  // links. No truncation or tiny type. A section heading repeats on a new column.
+  function renderDirectory(){
+    const gap=15,colWidth=(width-gap)/2,inner=colWidth-7;
+    let col=0,columnTop=y,leftEnd=y;
+    const x=()=>X+col*(colWidth+gap);
+    const advance=()=>{
+      if(col===0){leftEnd=y;col=1;y=columnTop;}
+      else {start();col=0;columnTop=y;leftEnd=y;}
+    };
+    function drawRows(rows,size,font,color,step,indent=0){
+      for(const row of rows){text(row,x()+indent,y+size,size,font,color,inner-indent);y+=step;}
+    }
+    for(const block of doc.blocks){
+      if(!block.cards?.length)throw new Error('Directory blocks must consist of entries');
+      let needHeading=true;
+      const head=wrap(block.title,11.8,2,inner-8),headH=head.length*14+7;
+      for(const card of block.cards){
+        const title=wrap(card.title,10.5,2,inner-8);
+        const body=(card.paragraphs||[card.body]).flatMap(p=>wrap(p,9.7,1,inner));
+        const note=wrap(card.note,8.9,1,inner);
+        const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9,1,inner-9)}));
+        const h=title.length*12.6+body.length*11.8+note.length*10.8+refs.reduce((sum,r)=>sum+r.rows.length*11.1+2,0)+10;
+        if(h+headH>bottom-columnTop)throw new Error('Directory entry exceeds a column');
+        if(y+h+(needHeading?headH:0)>bottom){advance();needHeading=true;}
+        if(needHeading){
+          rect(x(),y+1,2,head.length*14,gold);
+          drawRows(head,11.8,2,ink,14,7);y+=7;needHeading=false;
+        }
+        rect(x(),y,colWidth,.5,line);y+=3;
+        const top=y;drawRows(title,10.5,2,teal,12.6);
+        if(card.url){text('>',x()+colWidth-7,top+10,9.5,2,gold,7);link(card.url,x(),top,colWidth,y-top+1);}
+        drawRows(body,9.7,1,ink,11.8);
+        if(note.length)drawRows(note,8.9,1,muted,10.8);
+        for(const r of refs){y+=2;const top=y;text('>',x(),y+9,9,2,gold);drawRows(r.rows,9,1,teal,11.1,9);link(r.url,x(),top,colWidth,y-top);}
+        y+=7;
+      }
+    }
+    if(col===1)y=Math.max(y,leftEnd);
+  }
+  if(doc.directory)renderDirectory();
+  else for(const block of doc.blocks){
     if(block.rows?.length){
       const {cols,rows}=block;
+      const numericColumns=cols.map((_,j)=>j>0&&rows.every(r=>r[j]==null||/^[\d\s.,%/–—:+-]+$/.test(String(r[j]))));
       // Long country tables retain the original 9.2-point type, with a
       // slightly tighter line rhythm. Small analytical tables stay generous.
-      const rowHeight=rows.length>25?(tightFlow?17:17.5):20;
+      const rowHeight=rows.length>25?(tightFlow?16.5:17):18.5;
       const head=()=>{
         heading(block.title,22+Math.min(3,rows.length)*rowHeight);
-        rect(X,y,width,21,ink);
-        let x=X;for(const [label,w] of cols){text(label,x+6,y+14,8.6,2,white,w-12);x+=w;}y+=21;
+        rect(X,y,width,21,soft);
+        rect(X,y+20.4,width,.6,line);
+        let x=X;for(const [j,[label,w]] of cols.entries()){const labelWidth=Math.min(w-10,measure(label,8.6,2));text(label,numericColumns[j]?x+w-5-labelWidth:x+5,y+14,8.6,2,teal,w-10);x+=w;}y+=21;
       };
       head();
       rows.forEach((row,i)=>{
@@ -269,15 +315,19 @@ export function renderReport(doc, tightFlow=false) {
           if(guide){start();guide();page.plotGuide=guide;}
           head();
         }
-        if(i%2===0)rect(X,y,width,rowHeight,'F1F6F5');
+        rect(X,y+rowHeight-.4,width,.4,line);
         let x=X;
         cols.forEach(([,w],j)=>{
           const value=row[j];
           if(typeof value==='object' && value){
             const bar=Math.max(0,Math.min(1,value.bar));
-            rect(x+6,y+(rowHeight-5)/2,w-12,5,'D7E5E3');
-            if(bar>0)rect(x+6,y+(rowHeight-5)/2,(w-12)*bar,5,teal);
-          }else text(value??'–',x+6,y+rowHeight/2+3.5,9.2,j===0?2:1,j===0?ink:muted,w-12);
+            rect(x+5,y+(rowHeight-5)/2,w-10,5,line);
+            if(bar>0)rect(x+5,y+(rowHeight-5)/2,(w-10)*bar,5,teal);
+          }else {
+            const v=value??'–', f=j===0?2:1, wText=Math.min(w-10,measure(v,9.2,f));
+            const numeric=numericColumns[j];
+            text(v,numeric?x+w-5-wText:x+5,y+rowHeight/2+3.3,9.2,f,j===0?ink:muted,w-10);
+          }
           x+=w;
         });y+=rowHeight;
       });

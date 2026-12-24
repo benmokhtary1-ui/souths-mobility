@@ -1,5 +1,6 @@
 import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
+import {mobilityAnalysis} from './data/mobilityAnalysis.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
@@ -62,6 +63,7 @@ import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
 import './system.css';
 import './flow.css';
+import './harmony.css'; // shared final visual grammar
 import Sources from './Sources.jsx';
 import { tr, faireL, pluriel, appliquerLangue, catalogue } from './i18n/tr';
 import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
@@ -997,7 +999,7 @@ const ordinal = (n, lang) => {
 // Reste donc ce que le lecteur cherche : où se place ce pays, et de quel côté
 // de la médiane. Le rang s'écrit en toutes lettres, la médiane est nommée là
 // où elle tombe, et les deux bouts portent leur rang plutôt qu'un superlatif.
-const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700', encre = 'text-blue-800' }) => {
+const RangContinental = ({ valeur, serie, libelle, lang }) => {
   const v = nombreOuNull(valeur);
   const valeurs = (serie || []).map(nombreOuNull).filter(x => x !== null).sort((a, b) => b - a);
   if (v === null || valeurs.length < 5) return null;
@@ -1023,10 +1025,10 @@ const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700',
   }, lang);
 
   return (
-    <div className="mt-5 pt-4 border-t border-slate-100 print:mt-3 print:pt-2 print:break-inside-avoid">
+    <div className="rang-figure mt-5 pt-4 border-t border-slate-100 print:mt-3 print:pt-2 print:break-inside-avoid">
       <div className="rang-heading flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
         <span className="surtitre">{libelle} · {tr({ fr: 'rang parmi les pays renseignés', en: 'rank among reporting countries' }, lang)}</span>
-        <span className={`text-sm font-serif font-bold tabular-nums ${encre}`}>
+        <span className="rang-value text-sm font-serif font-bold tabular-nums text-slate-900">
           {ordinal(rang, lang)} <span className="text-slate-400 text-xs font-sans font-semibold">/ {n}</span>
           {' '}<span className="ms-1 text-[11px] font-sans font-semibold text-slate-500">{cote}</span>
         </span>
@@ -1037,7 +1039,7 @@ const RangContinental = ({ valeur, serie, libelle, lang, teinte = 'bg-blue-700',
       <div className="rang-rail" role="img" aria-label={lecture}>
         <span className="rang-piste" aria-hidden="true" />
         <span className="rang-mediane" aria-hidden="true" style={{ insetInlineStart: `${posMed}%` }} />
-        <span aria-hidden="true" className={`rang-point ${teinte} print:!bg-slate-900`}
+        <span aria-hidden="true" className="rang-point print:!bg-slate-900"
               style={{ insetInlineStart: `${posRang}%` }} />
       </div>
 
@@ -2044,7 +2046,7 @@ const MOUVEMENTS_FICHE = [
 ];
 
 function ProfileHeading({index,lang}) {
-  return <h3 className="profile-title" tabIndex={-1}>{tr(MOUVEMENTS_FICHE[index].title,lang)}</h3>;
+  return <h2 className="profile-title" tabIndex={-1}>{tr(MOUVEMENTS_FICHE[index].title,lang)}</h2>;
 }
 
 // Use the contact already provided by the site's Dataset metadata.
@@ -2174,7 +2176,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
 
 
 // Generate the report on demand. Browser printing remains a separate action.
-const ReportButton = ({ lang, report, compact = false }) => {
+const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
   const [state, setState] = useState('ready');
   const busy = state === 'busy';
   const done = state === 'done';
@@ -2189,7 +2191,11 @@ const ReportButton = ({ lang, report, compact = false }) => {
     report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
-    report.id==='corridors' ? tr({fr:'Synthèse des corridors · 2024 (PDF)',en:'Corridor summary · 2024 (PDF)'},lang) :
+    report.id==='corridors' ? tr({fr:'Corridors · synthèse et données (PDF)',en:'Corridors · summary and data (PDF)'},lang) :
+    report.id==='evidence' ? report.items?.length>1?tr({fr:'Registre · '+report.items.length+' affirmations (PDF)',en:'Register · '+report.items.length+' claims (PDF)'},lang):tr({fr:'Fiche de l’affirmation (PDF)',en:'Claim brief (PDF)'},lang) :
+    report.id==='library' ? tr({fr:'Bibliographie (PDF)',en:'Bibliography (PDF)'},lang) :
+    report.id==='glossary' ? tr({fr:'Lexique (PDF)',en:'Glossary (PDF)'},lang) :
+    report.id==='matrix' ? tr({fr:'Registre des séjours (PDF)',en:'Stay register (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
   const start = async () => {
     if (busy || empty) return;
@@ -2207,7 +2213,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
   return <>
     <button type="button" disabled={busy || empty} onClick={start} aria-busy={busy} data-export-state={state} aria-live="polite"
       className={compact ? 'inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-sm text-xs font-bold' :
-        'barre-section-pdf inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
+        (secondary?'barre-section-csv':'barre-section-pdf')+' inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
       {done ? <Check className="w-4 h-4" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
       <span>{done && !compact ? tr({fr:'PDF généré',en:'PDF ready'},lang) : empty ? tr({fr:'Aucun résultat',en:'No results'},lang) : busy ?
         tr({fr:'Préparation du PDF…',en:'Building PDF…'},lang) : label}</span>
@@ -3556,6 +3562,58 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
     <div className="carte-continent grid lg:grid-cols-[1fr_15rem] gap-4 items-start"
          ref={cadre}
          data-brossage={classeActive !== null ? 'true' : 'false'}>
+      {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
+          nomment une par une — les confondre ferait passer un statut pour
+          une grandeur. */}
+      <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label={tr(indicator.label,lang)}>
+        <span className="surtitre" style={{ color: 'var(--label)' }}>
+          {categoriel?L("Catégories de la carte","Map categories"):L("Classes de la carte","Map classes")}
+        </span>
+        {categoriel ? (
+          indicator.categories.map(c => (
+            <button key={c.key} {...brosser(String(c.key))}>
+              <span className="w-3.5 h-2.5 rounded-[1px] shrink-0" style={{ background: c.color }} />
+              <span className="text-[11px]" style={{ color: 'var(--ink-soft)' }}>{tr(c.label, lang)}</span>
+              {comptes[String(c.key)] > 0 && <em className="choro-compte">{comptes[String(c.key)]}</em>}
+            </button>
+          ))
+        ) : (
+          <>
+            <span className="atlas-bins">
+              {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
+                <button key={i} {...brosser(String(i))}
+                      title={scaleLabel(buckets,i,fmt)}
+                      aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
+                  <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
+                    <em className="choro-compte">{comptes[String(i)] || 0}</em>
+                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(buckets.length-1,i)],lang)}</bdi>}
+                </button>
+              ))}
+            </span>
+            <span className="text-[11px] font-semibold" style={{ color: 'var(--label)' }}>
+              {L('faible → élevé', 'low → high')}
+            </span>
+          </>
+        )}
+        {/* Ce que le brossage vient de répondre, dit en toutes lettres : sans cela,
+            l'utilisateur voit la carte s'éteindre sans savoir ce qu'il a demandé. */}
+        {classeActive !== null && (
+          <span className="choro-brosse-dit">
+            {L(`${comptes[classeActive] || 0} pays dans cette classe`,
+               `${comptes[classeActive] || 0} countries in this class`)}
+            {classeEpinglee !== null && (
+              <button type="button" className="choro-liberer"
+                      onClick={() => setClasseEpinglee(null)}>
+                {L('Afficher tous les pays', 'show all')}
+              </button>
+            )}
+          </span>
+        )}
+        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
+          <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
+          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
+        </span>}
+      </div>
       <svg {...camera} preserveAspectRatio="xMidYMid meet" data-quantitative={!categoriel}
            className="w-full h-auto block"
            data-cadre={region ? 'region' : 'continent'}
@@ -3572,7 +3630,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           const nom = tr(countryById[id]?.name, lang) || id;
           return (
             <path
-                key={id} data-current={isLu || isSel}
+                key={id} data-current={isLu || isSel} data-duo={enDuo?(duo[0]===id?'first':duo[1]===id?'second':undefined):undefined}
               data-country-id={hors||petit?undefined:id}
               d={d}
               fill={hors ? CHORO_NODATA : colorFor(v)}
@@ -3615,7 +3673,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           const nom = tr(countryById[id]?.name, lang) || id;
           return (
             <circle
-              key={'amorce-' + id} data-country-id={id}
+              key={'amorce-' + id} data-country-id={id} data-duo={enDuo?(duo[0]===id?'first':duo[1]===id?'second':undefined):undefined}
               cx={cx} cy={cy} r={isSel || isLu ? 11 : 8.5}
               fill={colorFor(v)}
               stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#FFFFFF'}
@@ -3670,65 +3728,14 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         </span>
       )}
 
-      {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
-          nomment une par une — les confondre ferait passer un statut pour
-          une grandeur. */}
-      <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span className="surtitre" style={{ color: 'var(--label)' }}>
-          {tr(indicator.label, lang)}
-        </span>
-        {categoriel ? (
-          indicator.categories.map(c => (
-            <button key={c.key} {...brosser(String(c.key))}>
-              <span className="w-3.5 h-2.5 rounded-[1px] shrink-0" style={{ background: c.color }} />
-              <span className="text-[11px]" style={{ color: 'var(--ink-soft)' }}>{tr(c.label, lang)}</span>
-              {comptes[String(c.key)] > 0 && <em className="choro-compte">{comptes[String(c.key)]}</em>}
-            </button>
-          ))
-        ) : (
-          <>
-            <span className="atlas-bins">
-              {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
-                <button key={i} {...brosser(String(i))}
-                      title={scaleLabel(buckets,i,fmt)}
-                      aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
-                  <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
-                    <em className="choro-compte">{comptes[String(i)] || 0}</em>
-                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(buckets.length-1,i)],lang)}</bdi>}
-                </button>
-              ))}
-            </span>
-            <span className="text-[11px] font-semibold" style={{ color: 'var(--label)' }}>
-              {L('faible → élevé', 'low → high')}
-            </span>
-          </>
-        )}
-        {/* Ce que le brossage vient de répondre, dit en toutes lettres : sans cela,
-            l'utilisateur voit la carte s'éteindre sans savoir ce qu'il a demandé. */}
-        {classeActive !== null && (
-          <span className="choro-brosse-dit">
-            {L(`${comptes[classeActive] || 0} pays dans cette classe`,
-               `${comptes[classeActive] || 0} countries in this class`)}
-            {classeEpinglee !== null && (
-              <button type="button" className="choro-liberer"
-                      onClick={() => setClasseEpinglee(null)}>
-                {L('Afficher tous les pays', 'show all')}
-              </button>
-            )}
-          </span>
-        )}
-        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
-          <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
-          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{L('sans donnée', 'no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
-        </span>}
-        <p className="atlas-definition">{tr(indicator.plain,lang)}</p>
-      </div>
+      <div className="atlas-map-note"><p className="atlas-definition">{tr(indicator.plain,lang)}</p></div>
+
       <div className="atlas-reading-panel">
         {enDuo ? <aside className="atlas-insight atlas-duo" aria-live="polite" aria-label={L('Comparaison de deux pays','Two-country comparison')}>
           <div className="atlas-insight-head"><h3>{L('Deux pays, mêmes mesures','Two countries, same measures')}</h3>
             <button type="button" className="panneau-fermer" aria-label={L('Fermer la comparaison','Close comparison')} onClick={()=>setDuo([])}><X size={17}/></button>
           </div>
-          <div className="duo-tete">{duo.map(id=><span key={id} className="duo-nom">{tr(countryById[id]?.name,lang)}</span>)}</div>
+          <div className="duo-tete">{duo.map((id,i)=><span key={id} data-duo={i===0?'first':'second'} className="duo-nom">{tr(countryById[id]?.name,lang)}</span>)}</div>
           <dl className="duo-corps">{lignesDe(duo[0]).map((ra,i)=>{
             const rb=lignesDe(duo[1])[i],a=ra.brut,b=rb?.brut;
             const both=Number.isFinite(a)&&Number.isFinite(b);
@@ -4298,6 +4305,16 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         </div>
       )}
       {rank&&<small className="atlas-pair-note">{L('Rangs sur les pays renseignés pour les deux mesures (rang moyen en cas d’égalité).','Ranks among countries reporting both measures (mean rank for ties).')}</small>}
+      <div className="atlas-panel-actions">
+      {onCompare&&<button type="button" className="atlas-insight-link" onClick={compareFirst?onCancelCompare:onCompare}>
+        {compareFirst?L('Annuler la comparaison','Cancel comparison'):L('Comparer avec un autre pays','Compare with another country')} {compareFirst?<X size={14}/>:<ArrowRight size={14}/>}
+      </button>}
+      <button type="button" onClick={() => onFiche(pays.id)} className="panneau-fiche" aria-label={L('Ouvrir la fiche complète','Open the full profile')}>
+        {L('Fiche pays','Country profile')}
+        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
+      </div>
+      {compareFirst&&<p className="atlas-pair-note" role="status">{L('Choisissez un second pays sur la carte ou dans le classement.','Choose a second country on the map or in the ranking.')}</p>}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mt-4">
         {releve.map((r, i) => (
           <div key={i}>
@@ -4332,14 +4349,6 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
         )}
       </div>
 
-      {onCompare&&<button type="button" className="atlas-insight-link" onClick={compareFirst?onCancelCompare:onCompare}>
-        {compareFirst?L('Annuler la comparaison','Cancel comparison'):L('Comparer avec un autre pays','Compare with another country')} {compareFirst?<X size={14}/>:<ArrowRight size={14}/>}
-      </button>}
-      {compareFirst&&<p className="atlas-pair-note" role="status">{L('Choisissez un second pays sur la carte ou dans le classement.','Choose a second country on the map or in the ranking.')}</p>}
-      <button type="button" onClick={() => onFiche(pays.id)} className="panneau-fiche">
-        {L('Ouvrir la fiche complète', 'Open the full profile')}
-        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-      </button>
     </aside>
   );
 };
@@ -4639,7 +4648,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             aria-label={L('Chercher un pays sur la carte', 'Search for a country on the map')}
             placeholder={L('Chercher un pays…', 'Search a country…')}
             className="w-full text-[13px] ps-9 pe-3 py-2 border"
-            style={{ backgroundColor: 'var(--paper-raised)', borderColor: 'var(--rule)', borderRadius: 999 }}
+            
           />
           {searchTerm.trim().length>=2 && !suggestions.length && <p className="atlas-no-match" role="status">
             {L('Aucun pays trouvé dans cette zone.','No country found in this area.')}
@@ -4856,13 +4865,13 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   );
 };
 
-const AtlasJump = ({lang,layer}) => {
+const AtlasJump = ({lang,layer,label}) => {
   const go = React.useContext(AtlasNavigation);
   const L=faireL(lang);
   const entry=atlasLayers.find(c=>c.cle===layer);
   return <a className="atlas-jump" href={'/'+lang+'/atlas?couche='+encodeURIComponent(layer)}
     onClick={e=>{if(go && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && e.button===0){e.preventDefault();go(layer)}}}>
-    <MapIcon size={14} aria-hidden="true"/><span>{L('Carte dans l’Atlas','Map in the Atlas')} : {tr(entry?.question,lang)}</span><ArrowRight size={14} aria-hidden="true"/>
+    <MapIcon size={14} aria-hidden="true"/><span>{label||L('Atlas','Atlas')+' · '+tr(entry?.question,lang)}</span><ArrowRight size={14} aria-hidden="true"/>
   </a>;
 };
 
@@ -5279,7 +5288,6 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
               aria-label={L('Rechercher parmi les affirmations v\u00e9rifi\u00e9es', 'Search the fact-checked claims')}
               placeholder={L("Rechercher une affirmation, une donn\u00e9e, un th\u00e8me\u2026", "Search a claim, a figure, a theme\u2026")}
               className="w-full ps-9 pe-3 py-2.5 text-sm bg-transparent border border-slate-200 focus:outline-none"
-              style={{ borderRadius: 999 }}
             />
           </div>
           <span className="claim-filter-count" role="status" aria-label={L('Affirmations correspondantes','Matching claims')}>{results.length}/{evidenceCheckData.length}</span>
@@ -5333,7 +5341,8 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
         </div>
       )}
 
-      <BarreSection lang={lang} report={{id:'evidence',items:results}}>
+      <BarreSection lang={lang} report={{id:'evidence',items:selected?[selected]:[]}}>
+        {results.length>1 && <ReportButton secondary lang={lang} report={{id:'evidence',items:results}}/>}
         {results.length>0 && <CsvButton onClick={()=>exportEvidenceCSV(results)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
       </BarreSection>
 
@@ -5794,7 +5803,7 @@ const AnchoringMatrix = ({ lang }) => {
             </div>
   
             <div className="overflow-x-auto border border-slate-200">
-              <table className="w-full text-[12px]">
+              <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
                   {L('Dépôts pour les six instruments continentaux, pays par pays. Sélectionnez un en-tête pour trier.',
                      'Deposits for the six continental instruments, country by country. Click a header to sort.')}
@@ -6117,28 +6126,8 @@ const TabForced = ({ text, lang, children }) => {
             quoi: {fr:'pays avec dépôt pour la Convention de 1969 seulement, parmi ces deux textes',en:'countries with a deposit for the 1969 Convention alone among the two treaties'},
             source:L('Listes de l’UA · 2019 et 2024','AU status lists · 2019 and 2024') }
         ]} />
-      </Reveal>
-
-      {/* Le cadrage */}
-      <Reveal delay={20} className="bg-white border border-slate-200 p-8 md:p-10">
-        <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Cadres de protection internationale et interne',
-             'International and internal protection frameworks')}
-        </h2>
-        <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
-          <Prose className="lede" lang={lang}>{L(
-            "Un déplacement forcé peut rester interne. Pour une personne qui a quitté son pays, les circonstances du départ et les risques encourus au retour comptent pour apprécier le besoin de protection. Le tableau compare les dépôts enregistrés sur deux listes de l’UA à des dates différentes. Le nombre de réfugiés accueillis ne renseigne pas les délais d’enregistrement, les moyens des collectivités, les recours ni l’accès à l’école et aux soins. Ces dimensions doivent être documentées séparément.",
-            "Forced displacement may remain internal. For people outside their country, circumstances of departure and risks on return matter when assessing protection needs. The figures compare deposits on two AU lists from different dates. Refugee counts do not establish registration delays, local authority resources, access to remedies, schooling or health care. These dimensions require separate evidence."
-            )}</Prose>
-          <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
-        </div>
-      </Reveal>
-
-      {/* Le continent d’abord : la masse du deplacement interne se voit d’un
-          coup d’oeil, la ou une liste de chiffres demande un effort. */}
-      <Reveal delay={15}>
-<AtlasJump lang={lang} layer="deplace"/>
-
+        <p className="note-source">{L('Les dépôts concernent deux listes officielles à des dates distinctes ; ils ne renseignent pas la mise en œuvre des droits.','Deposits refer to two official lists at different dates; they do not establish implementation of rights.')}</p>
+        <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
       </Reveal>
 
       {/* Classements */}
@@ -6154,6 +6143,7 @@ const TabForced = ({ text, lang, children }) => {
         <nav className="chart-select" aria-label={L('Population à comparer','Population to compare')}>
           {[[ 'refugees',L('Réfugiés accueillis','Refugees hosted')],['conflict',L('Déplacés · conflits','Displaced · conflict')],['disaster',L('Déplacés · catastrophes','Displaced · disasters')],['stateless',L('Apatridie','Statelessness')]].map(([key,label])=><button type="button" key={key} className="couche-btn" aria-pressed={series===key} onClick={()=>setSeries(key)}>{label}</button>)}
         </nav>
+        {series!=='stateless'&&<AtlasJump lang={lang} layer={series==='conflict'?'deplace':series==='disaster'?'climat':'refugies'}/>}
 <div className="metric-view" data-inactive={series!=='conflict'}>        <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
           {L('Déplacés internes par un conflit', 'Internally displaced by conflict')}
         </p>
@@ -6181,20 +6171,17 @@ const TabForced = ({ text, lang, children }) => {
         <CompareBars lang={lang} format={fmt} rows={data.stateless.map(r=>({name:r.n,value:r.v,color:'var(--bad)'}))}
           unitTotal={data.totalStateless}
           note={L(
-            "L’apatridie recensée sur le continent est écrasée par un seul pays. Ce chiffre a une histoire : la Côte d’Ivoire concentre l’héritage des migrations de main-d’œuvre coloniales et post-coloniales dont les descendants n’ont jamais obtenu de nationalité. Ailleurs, l’apatridie est probablement sous-recensée plutôt qu’absente — elle ne se compte que là où un État accepte de la mesurer.",
-            "Recorded statelessness on the continent is dominated by a single country. That figure has a history: Côte d’Ivoire concentrates the legacy of colonial and post-colonial labour migrations whose descendants never obtained nationality. Elsewhere statelessness is likely under-recorded rather than absent — it is only counted where a state agrees to measure it."
+            "La Côte d’Ivoire concentre une part importante des effectifs recensés. Les chiffres dépendent aussi des dispositifs d’identification et d’enregistrement ; une absence d’observation ne démontre pas l’absence d’apatridie.",
+            "Côte d’Ivoire accounts for a large share of recorded cases. Counts also depend on identification and registration systems; missing observations do not establish the absence of statelessness."
           )}
         />
 
 </div>
         {/* Ce qu’un etat instantane masquait : la pente sur dix ans. */}
-        <EditorialDepth continuous title={L('Évolution 2014–2024','Change over 2014–2024')}>
-        <div className="mt-8 pt-6" style={{ borderTop: '1px solid var(--rule)' }}>
-          <p className="surtitre">
-            {L('Une décennie de bascule (HCR, 2014 → 2024)', 'A decade of shift (UNHCR, 2014 → 2024)')}
-          </p>
+        <EditorialDepth continuous title={L('Évolution des populations suivies par le HCR · 2014–2024','Change in populations monitored by UNHCR · 2014–2024')}>
+        <div className="comparison-register">
           <Prose className="text-xs text-slate-500 mb-4" lang={lang}>{L('HCR · 49 pays communs aux deux années. Les autres restent consultables dans le tableau PDF.','UNHCR · 49 countries observed in both years. The PDF table retains the other countries.')}</Prose>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 stagger">
+          <div className="editorial-columns editorial-columns--four">
             {[
               { k: 'idps', l: L('Déplacés internes suivis', 'IDPs monitored'), tone: 'figure-warn' },
               { k: 'refugees', l: L('Réfugiés accueillis', 'Refugees hosted'), tone: 'figure-ok' },
@@ -6205,7 +6192,7 @@ const TabForced = ({ text, lang, children }) => {
               const [a,b]=[2014,2024].map(year=>common.reduce((s,r)=>s+r[year][x.k],0));
               const mult = a ? b / a : 0;
               return (
-                <div key={x.k} className="border border-slate-200 rounded p-4 lift">
+                <div key={x.k} className="editorial-column">
                   <p className="surtitre" style={{ color: 'var(--label)' }}>{x.l}</p>
                   <div className={`text-xl font-serif font-bold tabular-nums leading-none ${x.tone}`}>{fmt(b)}</div>
                   <div className="flex items-baseline gap-2 mt-2">
@@ -6225,10 +6212,7 @@ const TabForced = ({ text, lang, children }) => {
         </div></EditorialDepth>
 
 
-        <Sources lang={lang} items={[L(
-            "IDMC (Global Report on Internal Displacement) pour le déplacement interne par cause, intégré à la base pays ; HCR (Refugee Data Finder, API publique) pour les réfugiés, demandeurs d’asile, apatrides et personnes déplacées internes suivis. Les totaux de personnes déplacées internes des deux institutions diffèrent — périmètres de suivi et méthodes distincts. Les deux sont affichés plutôt qu’harmonisés.",
-            'IDMC (Global Report on Internal Displacement) for internal displacement by cause, integrated into the country base; UNHCR (Refugee Data Finder, public API) for refugees, asylum seekers, stateless persons and monitored IDPs. The two institutions\' IDP totals differ — distinct monitoring perimeters and methods. Both are shown rather than reconciled.'
-        )]}/>
+        <Sources lang={lang} items={[{label:'UNHCR · Refugee Data Finder · 2014 / 2024',url:UNHCR_SOURCE.url},{label:'IDMC · GRID 2026',url:'https://www.internal-displacement.org/global-report/grid2026/'}]}/>
       </Reveal>
 
       {/* Solutions durables */}
@@ -6236,21 +6220,21 @@ const TabForced = ({ text, lang, children }) => {
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
                  {tr({"fr": "Solutions durables pour les personnes déplacées", "en": "Durable solutions for displaced people"},lang)}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
+        <div className="editorial-columns">
           {[
             { t: L('Rapatriement volontaire', 'Voluntary repatriation'), d: L("Le retour au pays d’origine, librement consenti et dans la sécurité. Suppose que la cause du départ ait cessé — condition rarement réunie dans les situations prolongées.", 'Return to the country of origin, freely consented and in safety. Presupposes that the cause of flight has ceased — a condition rarely met in protracted situations.') },
             { t: L('Intégration locale', 'Local integration'), d: L("L’installation durable dans le pays d’asile, avec accès à un statut, au travail et aux services. Fréquente dans les faits, rarement consacrée par le droit.", 'Durable settlement in the country of asylum, with access to status, work and services. Common in fact, seldom enshrined in law.') },
             { t: L('Réinstallation', 'Resettlement'), d: L("Le transfert vers un pays tiers. Les places offertes chaque année couvrent une fraction des besoins : un dispositif de protection ciblée.", 'Transfer to a third country. The places offered each year cover a fraction of the need: a targeted protection mechanism.') },
           ].map((x, i) => (
-            <div key={i} className="border border-slate-200 p-5 lift">
+            <div key={i} className="editorial-column">
               <span className="block font-serif font-bold text-slate-900 mb-2">{x.t}</span>
               <p className="text-xs text-slate-600 leading-relaxed text-start">{x.d}</p>
             </div>
           ))}
         </div>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mt-6" lang={lang}>{L(
-            "Tant qu’aucune des trois n’aboutit, la situation devient un déplacement prolongé : non plus une urgence, mais un régime d’attente institutionnalisé. La nuance décide du type de financement mobilisable : humanitaire et court d’un côté, développement et long de l’autre. Nommer une situation « prolongée » suppose toutefois de reconnaître une présence durable, ce que les États d’accueil hésitent souvent à faire. Voir le Glossaire.",
-            'As long as none of the three is achieved, the situation becomes protracted displacement: no longer an emergency but an institutionalised regime of waiting. The nuance decides what funding can be mobilised: humanitarian and short on one side, development and long on the other. Naming a situation "protracted" does, however, require acknowledging a lasting presence, which host states are often reluctant to do. See the Glossary.'
+            "Lorsque le déplacement se prolonge, l’urgence humanitaire peut coexister avec des besoins durables : logement, emploi, services publics et moyens des collectivités d’accueil. L’accès à une solution durable nécessite d’apprécier les droits et la situation des personnes concernées.",
+            'When displacement becomes prolonged, emergency humanitarian assistance may coexist with longer-term needs: housing, employment, public services and the resources of receiving communities. Durable solutions require assessment of the rights and circumstances of those affected.'
           )}</Prose>
       </Reveal>
 
@@ -6343,8 +6327,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "L’état atmosphérique moyen d’une région sur le long terme : températures, précipitations, humidité. Une sécheresse pluriannuelle en relève.",
                       en: "A region’s long-run average atmospheric state: temperature, rainfall, humidity. A multi-year drought belongs here." } },
             { mot: { fr: 'Environnement', en: 'Environment' },
-              sens: { fr: "Plus large : écosystèmes, sols, eau, qualité de l’air. Une nappe épuisée par surexploitation en relève, et se corrige localement.",
-                      en: 'Broader: ecosystems, soil, water, air quality. A water table drained by over-extraction belongs here, and is corrected locally.' } },
+              sens: { fr: "Plus large : écosystèmes, sols, eau, qualité de l’air. Une nappe épuisée par surexploitation en relève.",
+                      en: 'Broader: ecosystems, soil, water, air quality. A water table drained by over-extraction belongs here.' } },
             // LA DÉFINITION AVAIT ÉTÉ ÉCRITE DANS LE CHAMP DU MOT.
             // Cette entrée portait, en guise de terme, le paragraphe entier —
             // « Un événement soudain ou lent — inondation, sécheresse… » — que
@@ -6367,11 +6351,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             // stock de personnes. La clause a donc été retirée plutôt que
             // vérifiée à la hâte.
             { mot: { fr: 'Déplacement lié aux catastrophes', en: 'Disaster displacement' },
-              sens: { fr: "Le départ contraint qu’impose un événement soudain ou lent — inondation, cyclone, séisme, sécheresse pluriannuelle — lorsque les personnes chassées de chez elles restent à l’intérieur des frontières de leur pays. C’est cette grandeur que l’IDMC mesure, et que ce volet rapporte.",
-                      en: 'The forced departure imposed by a sudden or slow-onset event — flood, cyclone, earthquake, multi-year drought — where the people driven from their homes remain inside their country’s borders. It is this quantity that IDMC measures, and that this section reports.' } },
+              sens: { fr: "Déplacement interne lié à une catastrophe soudaine ou progressive, comme une inondation, un cyclone, un séisme ou une sécheresse. Le Hub présente le stock de personnes encore déplacées à la fin de l’année.",
+                      en: 'Internal displacement due to a sudden or slow-onset disaster, such as flooding, cyclones, earthquakes or drought. The Hub reports people still displaced at year-end.' } },
             { mot: { fr: 'Mobilité induite', en: 'Induced mobility' },
-              sens: { fr: "Le facteur environnemental est déterminant sans jamais agir seul : il opère à travers des conditions économiques, sociales et politiques qui décident, à exposition égale, de qui part et de qui reste. Un même épisode de sécheresse ne produit donc pas la même mobilité selon le lieu où il survient, ce qui interdit d’en faire une cause au sens strict et justifie le terme d’« induite ».",
-                      en: 'The environmental factor is decisive without ever acting alone: it works through economic, social and political conditions which decide, at equal exposure, who leaves and who stays. The same drought episode therefore does not produce the same mobility depending on where it strikes, which rules out treating it as a cause in the strict sense and warrants the term "induced".' } },
+              sens: { fr: "Mobilité à laquelle contribuent des changements environnementaux, en interaction avec les ressources, les conditions économiques et les institutions. À exposition comparable, les possibilités de partir et de rester diffèrent.",
+                      en: 'Mobility influenced by environmental changes interacting with resources, economic conditions and institutions. At comparable exposure, opportunities to move or stay differ.' } },
             { mot: { fr: 'Populations immobilisées', en: 'Trapped populations' },
               sens: { fr: "Le manque de ressources peut empêcher certaines personnes de quitter des zones à risque. L’absence de déplacement enregistré ne renseigne pas sur la possibilité réelle de partir.",
                       en: 'A lack of resources may prevent some people from leaving at-risk areas. The absence of recorded displacement does not establish whether departure was genuinely possible.' } },
@@ -6393,14 +6377,14 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "Pour l’OIT, la définition varie selon l’instrument : les conventions n° 97 et n° 143 visent notamment les personnes se déplaçant entre pays pour occuper un emploi salarié. La première partie de la n° 143 prévoit aussi des protections en situation irrégulière, tandis que sa deuxième partie traite notamment des travailleurs légalement présents.",
                       en: 'For the ILO, the definition depends on the instrument: Conventions No. 97 and No. 143 concern, in particular, people moving across countries for paid employment other than self-employment. Part I of No. 143 also addresses protections for workers in an irregular situation, while Part II concerns workers lawfully present.' } },
             { mot: { fr: 'Emploi informel', en: 'Informal employment' },
-              sens: { fr: "Un emploi sans contrat écrit, sans couverture sociale, ou dans une unité non enregistrée. L’emploi informel représente une part importante de l’emploi en Afrique et demeure difficile à documenter, notamment pour les travailleurs migrants.",
-                      en: 'Work without a written contract, without social coverage, or in an unregistered unit. Informal work accounts for a large share of employment in Africa and remains difficult to document, particularly among migrant workers.' } },
+              sens: { fr: "Emploi qui n’est pas couvert, en droit ou en pratique, par les dispositifs formels pertinents de protection ou d’enregistrement. La mesure dépend du statut professionnel et des critères statistiques utilisés.",
+                      en: 'Employment not covered in law or practice by relevant formal protection or registration arrangements. Measurement depends on employment status and statistical criteria.' } },
             { mot: { fr: 'Convention ratifiée', en: 'Ratified convention' },
               sens: { fr: "La ratification d’une convention de l’OIT, enregistrée dans NORMLEX, exprime le consentement de l’État à être lié par cet instrument. Les obligations conventionnelles s’appliquent selon ses conditions d’entrée en vigueur. La ratification ne démontre ni l’application effective de ces droits ni leur opposabilité en droit interne ; ce volet mesure l’engagement conventionnel.",
                       en: 'Ratification of an ILO convention, recorded in NORMLEX, expresses a state’s consent to be bound by the instrument. Treaty obligations apply in accordance with its entry-into-force provisions. Ratification proves neither the effective implementation of these rights nor their domestic enforceability; this section measures formal treaty commitments.' } },
             { mot: { fr: 'Gaspillage de compétences', en: 'Brain waste' },
-              sens: { fr: "Un migrant hautement qualifié occupant un emploi sans rapport avec ses diplômes, faute de reconnaissance de ses qualifications. Cette inadéquation peut limiter l’emploi des qualifications dans les pays d’origine et de destination.",
-                      en: 'A highly qualified migrant holding a job unrelated to their credentials, for want of recognition of their qualifications. This mismatch can limit the use of qualifications in origin and destination countries.' } },
+              sens: { fr: "Inadéquation entre les qualifications d’une personne migrante et l’emploi exercé, qui peut notamment tenir à leur reconnaissance ou à des restrictions d’accès au marché du travail.",
+                      en: 'Mismatch between a migrant’s qualifications and occupation, which may reflect credential recognition or restrictions on labour-market access.' } },
           ]}
           pied={{
             fr: "Sources : OIT, conventions n° 97 et n° 143 et base NORMLEX ; Glossaire de la plateforme pour le gaspillage de compétences.",
@@ -6439,11 +6423,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             // seule, sans verbe, entre deux phrases construites : deux titres
             // d’instruments jetés là, que le lecteur devait rattacher lui-même
             // au statut décrit avant et à son effet décrit après.
-            sens: { fr: "Aucun État ne le reconnaît comme son ressortissant, au sens de la Convention de 1954 que la Déclaration d’Abidjan (2015) engage l’Afrique de l’Ouest à mettre en œuvre. Sans nationalité, souvent sans papiers, il n’apparaît que là où un État accepte de le recenser.",
-                    en: 'No state recognises them as a national, in the sense of the 1954 Convention which the Abidjan Declaration (2015) commits West Africa to implementing. Without nationality, often without papers, they appear only where a state agrees to count them.' } },
-          { mot: { fr: 'Travailleur migrant', en: 'Migrant worker' },
-            sens: { fr: "Exerce une activité rémunérée dans un État dont il n’a pas la nationalité. Cette catégorie ne précise ni la durée ni le motif du déplacement.",
-                    en: 'Holds paid work in a state of which they are not a national. This category does not specify duration or reason for moving.' } },
+            sens: { fr: "Personne qu’aucun État ne considère comme son ressortissant par application de sa législation (Convention de 1954). La Déclaration d’Abidjan de 2015 inscrit cette question dans le cadre régional ouest-africain.",
+                    en: 'A person whom no state considers its national under the operation of its law (1954 Convention). The 2015 Abidjan Declaration situates the issue in West Africa’s regional framework.' } },
+          { mot: { fr: 'Demandeur d’asile', en: 'Asylum seeker' },
+            sens: { fr: "Personne qui sollicite une protection internationale et dont la demande n’a pas encore fait l’objet d’une décision définitive.",
+                    en: 'A person seeking international protection whose claim has not yet received a final decision.' } },
         ]}
         colonnes={[
           { fr: 'Producteur de données', en: 'Data producer' },
@@ -6455,14 +6439,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             mesure: { fr: "Réfugiés, demandeurs d’asile, apatrides recensés, et une part des personnes déplacées internes.", en: 'Refugees, asylum seekers, recorded stateless people, and part of the internally displaced.' },
             angle: { fr: "Personnes non enregistrées par les dispositifs couverts.", en: 'People not recorded by the systems covered.' } },
           { source: { fr: 'IDMC', en: 'IDMC' },
-            mesure: { fr: "Déplacés internes chaque année, par conflit et par catastrophe, séparément.", en: 'Internally displaced each year, by conflict and by disaster, separately.' },
+            mesure: { fr: "Personnes encore déplacées en fin d’année, par conflit et par catastrophe, séparément.", en: 'People still internally displaced at year-end, by conflict and disaster, separately.' },
             angle: { fr: "Conditions de réinstallation et accès aux services après le retour.", en: 'Resettlement conditions and access to services following return.' } },
-          { source: { fr: 'OIT', en: 'ILO' },
-            mesure: { fr: "Travailleurs migrants, par branche et par sexe.", en: 'Migrant workers, by sector and by sex.' },
-            angle: { fr: "Le travail informel, où se trouve l’essentiel de l’emploi africain.", en: 'Informal work, where most African employment sits.' } },
-          { source: { fr: 'Banque mondiale', en: 'World Bank' },
-            mesure: { fr: "Transferts de fonds passés par un canal déclaré.", en: 'Remittances sent through a declared channel.' },
-            angle: { fr: "Transferts informels en espèces non couverts par la série.", en: 'Informal cash transfers outside the series’ coverage.' } },
         ]}
         pied={{
           fr: "Une même personne peut changer de statut au cours de son parcours. Additionner les effectifs de plusieurs dates risque de la compter plusieurs fois.",
@@ -6532,17 +6510,9 @@ const TabLabour = ({ text, lang, children }) => {
 
       <BarreSection lang={lang} report={{id:'labour'}} />
       {children}
-      <div className="max-w-4xl mx-auto text-sm leading-relaxed">
-        <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
-        <p>{remittanceContext(lang).example}</p>
-        <Sources lang={lang} items={remittanceReferences}/>
-        <div className="flex flex-wrap justify-center gap-3"><AtlasJump lang={lang} layer="argent"/><AtlasJump lang={lang} layer="argent-usd"/></div>
-      </div>
-
-              <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
+      <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
 
       <LabourTrend lang={lang} exportRows={exportRows} />
-      <Prose lang={lang}>{L('En 2022, les 15–35 ans représentent 6,1 millions de ces actifs. Pour mesurer leur accès à l’emploi, il faudrait distinguer les personnes occupées des personnes au chômage et rapporter chaque effectif à la population pertinente du même âge.','In 2022, 6.1 million of these labour force participants were aged 15–35. Measuring access to employment requires separating employment from unemployment and identifying the relevant population in that age group.')}</Prose>
       <div className="inline-reading-note" id={L('comparabilite-des-editions-statistiques','comparability-across-statistical-editions')}>
         <Prose className="text-start" lang={lang}>{L(
             "La troisième édition estimait à 14,5 millions le nombre de migrants internationaux actifs en 2019. La quatrième révise cette même année à 12,9 millions. Dans cette série révisée, l’effectif atteint 13,1 millions en 2022. Comparer directement 14,5 et 13,1 millions confondrait évolution et révision.",
@@ -6559,19 +6529,7 @@ const TabLabour = ({ text, lang, children }) => {
               ), url: "https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
           ]}/>
       </div>
-      <EditorialDepth title={L('Tableau comparatif et chiffres complémentaires','Comparative table and further figures')}>      <Reveal>
-        <BandeChiffres lang={lang} className="stagger" chiffres={[
-          { valeur: '64', unite: { fr: '%', en: '%' },
-            quoi: { fr: 'des migrants en âge de travailler sont dans la population active', en: 'of working-age migrants are in the labour force' },
-            source: { fr: 'sur 20,4 millions de migrants en âge de travailler', en: 'of 20.4 million working-age migrants' } },
-          { valeur: `${ilo.complet.length}/${ilo.total}`,
-            quoi: { fr: 'États ont ratifié les onze instruments fondamentaux de l’OIT', en: 'states have ratified all eleven fundamental ILO instruments' },
-            source: { fr: 'OIT, base NORMLEX', en: 'ILO, NORMLEX database' } },
-          { valeur: formatNumber(19.1,lang), unite: { fr: '%', en: '%' },
-            quoi: { fr: 'de la population totale d’Afrique couverte par au moins une prestation monétaire de protection sociale', en: 'of Africa’s total population covered by at least one cash social protection benefit' },
-            source: { fr: 'données 2023 · 52,4 % mondial — OIT', en: '2023 data · 52.4% worldwide — ILO' } },
-        ]} />
-      </Reveal>
+      <EditorialDepth title={L('Comparaison des deux éditions statistiques du JLMP','Comparison of the two JLMP statistical editions')}>
       {/* Migration de travail : exploitation directe des deux dernieres editions. */}
 <Reveal delay={25}>
         <div className="labour-supplement">
@@ -6615,56 +6573,54 @@ const TabLabour = ({ text, lang, children }) => {
             </table>
           </div>
 
+        </div>
+      </Reveal>
+      </EditorialDepth>
+      <div className="mobility-remittance-analysis max-w-4xl mx-auto text-sm leading-relaxed">
+        <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
+        <p>{remittanceContext(lang).example}</p>
+        {mobilityAnalysis('remittances',lang).lead.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+        <Sources lang={lang} items={[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}/>
+        <AtlasJump lang={lang} layer="argent-usd" label={L("Atlas · Transferts : montants et part du PIB","Atlas · Remittances: amounts and GDP share")}/>
+      </div>
+      <section className="labour-policy-reading">
+        <h2>{L("Intégration régionale et droits sociaux","Regional integration and social rights")}</h2>
           <div>
             <p className="surtitre">
-              {L("Couverture de l’enquête", "Survey coverage")}
+              {L("Libre circulation et ZLECAf", "Free movement and the AfCFTA")}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
-          "Le résultat porte sur les dix pays observés. La couverture ne permet pas d’en déduire une proportion pour les 54 pays.",
-          "The result covers the ten countries observed. Coverage does not support an estimate for all 54 countries."
-              )}</Prose>
-          </div>
-
-          <div>
-            <p className="surtitre">
-              {L("Le lien avec la libre circulation et la ZLECAf", "The link with free movement and the AfCFTA")}
-            </p>
-            <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
-                "La 4e édition établit elle-même le lien. L’augmentation du nombre de travailleurs migrants « pourrait être liée à l’assouplissement des restrictions migratoires et à la mise en œuvre des dispositions de libre circulation entre pays africains ».\n\nElle en donne un cas mesuré — au sein de la Communauté d’Afrique de l’Est, les travailleurs migrants passent de 1,14 million en 2008 à 2,69 millions en 2019. Et elle constate que l’Ouest, l’Est et le Sud, où les protocoles CEDEAO, CAE et SADC fonctionnent, concentrent 77,3 % des migrants internationaux du continent.",
-                "The 4th edition draws the link itself: the rise in migrant worker numbers \"might be linked to relaxed migration restrictions and to the implementation of free movement provisions between African countries\".\n\nIt gives one measured case — within the East African Community, migrant workers rise from 1.14 million in 2008 to 2.69 million in 2019. And it notes that West, East and Southern Africa, where the ECOWAS, EAC and SADC protocols operate, concentrate 77.3% of the continent’s international migrants."
+                "La quatrième édition du rapport JLMP avance l’hypothèse que la facilitation des mobilités contribue à la progression de la population active migrante. Au sein de la Communauté d’Afrique de l’Est, les effectifs cités passent de 1,14 million en 2008 à 2,69 millions en 2019. Les régions Ouest, Est et Sud concentrent 77,3 % des migrants internationaux du continent. Ces observations ne suffisent pas à isoler l’effet des protocoles régionaux.",
+                "The fourth JLMP edition suggests facilitated mobility may contribute to growth in the migrant labour force. In the East African Community, the cited figures rise from 1.14 million in 2008 to 2.69 million in 2019. West, East and Southern Africa account for 77.3% of the continent’s international migrants. These observations do not isolate the effect of regional protocols."
               )}</Prose>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start mt-3" lang={lang}>{L(
                 "Sur le périmètre des 54 pays documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent également des cadres régionaux et nationaux.",
                 "Within the Hub’s 54-country scope, the official lists record 48 deposits for the AfCFTA agreement (22 May 2026), compared with four for the Protocol on Free Movement of Persons (8 August 2023). Across the African Union’s institutional membership, the AfCFTA has 49 deposits out of 55. The contrast reflects a gap in formal treaty commitments. Migrant workers’ rights and mobility practices also depend on regional and national frameworks."
               )}</Prose>
             <Sources lang={lang} items={[
+              {label:'UA · JLMP · 4th edition',url:'https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf'},
               {label:L('UA · ZLECAf · liste du 22 mai 2026','AU · AfCFTA · list dated 22 May 2026'),url:'https://au.int/sites/default/files/treaties/36437-sl-AGREEMENT_ESTABLISHING_THE_AFRICAN_CONTINENTAL_FREE_TRADE_AREA_1.pdf'},
               {label:L('UA · Libre circulation · liste du 8 août 2023','AU · Free movement · list dated 8 August 2023'),url:'https://au.int/sites/default/files/treaties/36403-sl-PROTOCOL_TO_THE_TREATY_ESTABLISHING_THE_AFRICAN_ECONOMIC_COMMUNITY_RELATING_TO_FREE_MOVEMENT_OF_PERSONS-1.pdf'}
             ]}/>
           </div>
 
-          <div className="p-5" style={{ backgroundColor: 'var(--warn-soft)', border: '1px solid #E4CFA4' }}>
-            <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
+          <div className="policy-reading-part">
+            <p className="surtitre">
               {L("Couverture et portabilité de la protection sociale", "Social protection coverage and portability")}
             </p>
-            <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--warn-ink)' }} lang={lang}>{L(
+            <Prose lang={lang}>{L(
                 "Selon le Rapport mondial sur la protection sociale 2024–2026 de l’OIT, en 2023, 19,1 % de la population totale d’Afrique bénéficie d’au moins une prestation monétaire de protection sociale (ODD 1.3.1), contre 52,4 % dans le monde. Ce taux concerne la population générale, pas les seuls travailleurs migrants. La portabilité des droits des migrants doit être examinée séparément, par exemple à travers le traitement d’une demande de pension, depuis la preuve des cotisations dans le pays d’emploi jusqu’au paiement dans le pays de retour.",
                 "According to the ILO World Social Protection Report 2024–2026, in 2023, 19.1% of Africa’s total population was covered by at least one cash social protection benefit (SDG 1.3.1), against 52.4% worldwide. This rate concerns the general population, not migrant workers alone. Portability of migrant entitlements requires separate evidence, for example tracking a pension claim from proof of contributions in the country of employment to payment in the country of return."
               )}</Prose>
             <Sources lang={lang} items={[{label:"ILO · World Social Protection Report 2024–26 · Fig. 2.3a",url:"https://www.ilo.org/media/593496/download#page=71"}]}/>
           </div>
-        </div>
-      </Reveal>
-</EditorialDepth>
+      </section>
 
       {/* Les conventions de l’OIT : le meme motif que l’ancrage continental */}
       <Reveal delay={35}>
         <Chapitre lang={lang}>
           <section className="bg-white" style={{ borderStyle: 'solid', borderColor: 'var(--rule)', borderWidth: 1, borderTopWidth: 2, borderTopColor: 'var(--warn-ink)' }}>
             <div className="px-6 md:px-8 pt-6 pb-5 border-b border-slate-200">
-              <span className="surtitre surtitre--reserve">
-                {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
-              </span>
               <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
                 {L("Ratification des instruments de l’OIT par pays",
                    'Ratification of ILO instruments by country')}
@@ -6679,7 +6635,7 @@ const TabLabour = ({ text, lang, children }) => {
   
               <div>
                 <p className="surtitre">
-                  {L('Combien des 11 instruments fondamentaux, et combien de pays', 'How many of the 11 fundamental instruments, and how many countries')}
+                  {L('Nombre d’instruments fondamentaux ratifiés', 'Number of fundamental instruments ratified')}
                 </p>
           <CompareBars lang={lang} format={fmt} unit={L('pays','countries')}
             rows={ilo.buckets.map(b=>({name:b.k+'/11',value:b.v,
@@ -6687,14 +6643,14 @@ const TabLabour = ({ text, lang, children }) => {
 
 
                 <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }}>
-                  <span className="surtitre">{L('Socle complet :', 'Full floor:')}</span>{' '}
+                  <span className="surtitre">{L(`${ilo.complet.length}/${ilo.total} pays avec 11 instruments :`,`${ilo.complet.length}/${ilo.total} countries with all 11 instruments:`)}</span>{' '}
                   {ilo.complet.map(r => r.n).join(', ')}.
                 </p>
               </div>
   
               <div className="aparte aparte--reserve">
                 <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
-                  {L('Le volume ne dit pas la protection', 'Volume does not equal protection')}
+                  {L('Portée des ratifications', 'Scope of ratifications')}
                 </p>
                 <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
           "Le total des ratifications varie aussi selon l’ancienneté de l’adhésion à l’OIT et les conventions considérées. Pour étudier les droits des travailleurs migrants, vérifiez les instruments pertinents et les observations des organes de contrôle.",
@@ -6826,14 +6782,13 @@ const TabClimat = ({ text, lang, children }) => {
         icon={Leaf}
       />
       {children}
-      <AtlasJump lang={lang} layer="climat"/>
       <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:filtre}}>
         <CsvButton onClick={exporter} label={L('Pays du filtre · fin 2025 (CSV)', 'Filtered countries · end 2025 (CSV)')} />
       </BarreSection>
       <FieldNotes lang={lang} topic="climate"/>
 
       {/* Les trois chiffres qui cadrent le volet. */}
-      <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
+      <Reveal className="editorial-columns">
         {[
           { v: formatNumber(totalCata, lang), l: L('Déplacés par une catastrophe', 'Displaced by disaster'),
             s:L('fin 2025 · IDMC · '+coverageCata+'/'+pays.length+' pays renseignés','end of 2025 · IDMC · '+coverageCata+'/'+pays.length+' countries reported') },
@@ -6842,7 +6797,7 @@ const TabClimat = ({ text, lang, children }) => {
           { v: nbDomine + '/' + nbComparables, l: L('Pays où les déplacements liés aux catastrophes sont plus nombreux', 'Countries with more disaster-related displacement'),
             s:L('parmi les pays renseignés pour les deux causes','among countries with both causes reported') },
         ].map((k, i) => (
-          <div key={i} className="bg-white border border-slate-200 p-5 lift">
+          <div key={i} className="editorial-column editorial-column--metric">
             <span className="num block font-serif font-bold text-slate-900 text-2xl">{k.v}</span>
             <span className="block text-xs font-bold text-slate-700 mt-1">{k.l}</span>
             <span className="block text-[11px] mt-1" style={{ color: 'var(--label)' }}>{k.s}</span>
@@ -6861,6 +6816,7 @@ const TabClimat = ({ text, lang, children }) => {
 
         )}</Prose>
 
+        <AtlasJump lang={lang} layer="climat"/>
         <nav className="flex flex-wrap gap-2 mb-5" aria-label={L('Filtrer le classement', 'Filter the ranking')}>
           {filtres.map(f => (
             <button key={f.cle} type="button" onClick={() => setFiltre(f.cle)}
@@ -6908,14 +6864,14 @@ const TabClimat = ({ text, lang, children }) => {
             'Une sécheresse peut réduire les revenus agricoles, inciter une partie du ménage à chercher du travail ailleurs ou priver la famille des moyens de partir. Les effets dépendent notamment des ressources, des réseaux et de l’accès aux services.',
             'Drought can reduce farm income, lead a household member to seek work elsewhere or leave a family unable to afford a move. Outcomes depend in part on assets, networks and access to services.'
           )}</Prose>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 stagger">
+          <div className="editorial-columns">
             {[
               {t:L('Déplacement','Displacement'),d:L('Après une inondation, distinguer les évacuations immédiates des situations qui se prolongent après la décrue.','After flooding, distinguish immediate evacuations from displacement that persists after waters recede.')},
               {t:L('Mobilité saisonnière','Seasonal mobility'),d:L('Dans les espaces pastoraux, les itinéraires varient avec l’eau, les pâturages et les conditions d’accès aux terres.','In pastoral areas, routes vary with water, pasture and access to land.')},
               {t:L('Immobilité','Immobility'),d:L('Rester peut relever d’un choix ou de contraintes de coût, de santé ou de sécurité.','Staying may reflect a preference or constraints such as cost, health or safety.')},
 
             ].map((x, i) => (
-              <div key={i} className="border border-slate-200 p-5 lift">
+              <div key={i} className="editorial-column">
                 <span className="block font-serif font-bold text-slate-900 mb-2">{x.t}</span>
                 <p className="text-xs text-slate-600 leading-relaxed text-start">{x.d}</p>
               </div>
@@ -7006,14 +6962,14 @@ const TabCorridors = ({ text, lang, children }) => {
           trier, et l'ordre place l'Europe devant l'Afrique. */}
       <EditorialDepth continuous title={L('Les mobilités africaines dans le contexte mondial','African mobility in the global context')}>
 <BandeChiffres lang={lang} chiffres={[
-        { valeur: '≈ 25', unite: { fr: 'millions', en: 'million' },
+        { valeur: formatNumber(Math.round(INTRA_AFRICAIN_UA.dansUnAutreEtatUA/1e5)/10,lang), unite: { fr: 'millions', en: 'million' },
           quoi: { fr: 'de migrants originaires des 54 pays résident dans un autre pays du périmètre', en: 'migrants originating from the 54 countries live in another country within that scope' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
-        { valeur: '+ 17', unite: { fr: '%', en: '%' },
+        { valeur: '+'+formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang), unite: { fr: '%', en: '%' },
           quoi: { fr: 'de plus qu’en 2020. La part intra-africaine est passée de 51,9 % en 2015 à 53,0 % en 2020 et 54,4 % en 2024',
                   en: 'more than in 2020 — and the intra-African share is rising: 51.9% in 2015, 53.0% in 2020, 54.4% in 2024' },
           source: { fr: 'Calcul sur la matrice bilatérale d’UN DESA, 2024', en: 'Computed from UN DESA’s bilateral matrix, 2024' } },
-        { valeur: '45,7', unite: { fr: 'millions', en: 'million' },
+        { valeur: formatNumber(Math.round(INTRA_AFRICAIN_UA.partants/1e5)/10,lang), unite: { fr: 'millions', en: 'million' },
           quoi: { fr: 'de migrants internationaux originaires des 54 pays étudiés, toutes destinations confondues', en: 'international migrants originating from the 54 countries studied, all destinations' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
       ]} />
@@ -7729,20 +7685,20 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <AnchoringMatrix lang={lang} />
               <GovernanceCross lang={lang}/>
               <EditorialDepth continuous title={L("Institutions et programmes de mise en œuvre","Implementation institutions and programmes")}>
-<div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
+<div className="institution-register">
                 <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
                   <Landmark className="w-5 h-5 me-2 text-emerald-700" />
                  {tr({"fr": "Institutions chargées du suivi des politiques migratoires", "en": "Institutions responsible for migration policy monitoring"},lang)}
                 </h3>
-                <div className="space-y-4">
-                  <div className="bg-emerald-50/50 rounded-lg border border-emerald-100 overflow-hidden">
-                    <div className="px-6 pt-6 pb-2">
+                <div className="institution-groups">
+                  <div className="institution-group">
+                    <div className="institution-group-heading">
                       <div className="flex items-start justify-between gap-4 flex-wrap">
                         <h4 className="font-bold text-emerald-900">
                           {tr({ fr: "Comité technique spécialisé sur la migration, les réfugiés et les personnes déplacées (STC-MRIDPs)", en: "Specialized Technical Committee on Migration, Refugees & IDPs (STC-MRIDPs)" }, lang)}
                         </h4>
                         <span className="flex items-center gap-2 shrink-0">
-                          <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-sm uppercase tracking-widest">
+                          <span className="institution-count">
                             {tr({ fr: "5 sessions depuis 2015", en: "5 sessions since 2015" }, lang)}
                           </span>
                         </span>
@@ -7750,31 +7706,31 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     </div>
                     {/* Le paragraphe reste hors du bouton : ses termes de glossaire
                         sont eux-memes cliquables. */}
-                    <div className="px-6 pb-6"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
+                    <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
                     </div>
 
-                      <div className="px-6 pb-6 pt-2 border-t border-emerald-100 space-y-3 animate-in fade-in duration-300">
+                      <ul className="institution-sessions">
                         {stcSessions.map((s, idx) => (
-                          <div key={idx} className="bg-white p-4 rounded-lg border border-slate-200">
+                          <li key={idx} className="institution-session">
                             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
                               <span className="font-bold text-slate-900 text-xs">{tr(s.num, lang)} — {tr(s.date, lang)}</span>
                               <span className="surtitre">{tr(s.format, lang)}</span>
                             </div>
-                            <Prose className="text-xs text-emerald-700 font-bold mb-1.5" lang={lang}>{tr(s.focus, lang)}</Prose>
+                            <Prose className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
                             <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
                   </div>
-                  <div className="bg-amber-50/50 rounded-lg border border-amber-100 overflow-hidden">
-                    <div className="px-6 pt-6 pb-2">
+                  <div className="institution-group">
+                    <div className="institution-group-heading">
                       <div className="flex items-start justify-between gap-4 flex-wrap">
                         <h4 className="font-bold text-amber-900">
                           {tr({ fr: "Forum panafricain sur la migration (PAFoM)", en: "Pan-African Forum on Migration (PAFoM)" }, lang)}
                         </h4>
                         <span className="flex items-center gap-2 shrink-0">
-                          <span className="text-[9px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-sm uppercase tracking-widest">
+                          <span className="institution-count">
                             {tr({ fr: "9 sessions depuis 2015", en: "9 sessions since 2015" }, lang)}
                           </span>
                         </span>
@@ -7782,20 +7738,20 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     </div>
                     {/* Le paragraphe reste hors du bouton : ses termes de glossaire
                         sont eux-memes cliquables. */}
-                    <div className="px-6 pb-6"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Créé en 2006 par la décision EX.CL/276(IX) du Conseil exécutif, le PAFoM est le processus consultatif continental de référence. Il s’est réuni pour la première fois à Accra en 2015. Il rassemble les États membres de l’UA, les CER, les processus régionaux de Rabat et de Khartoum et les agences onusiennes, pour façonner les politiques migratoires africaines.", en: "Created by Executive Council Decision EX.CL/276(IX) in 2006, PAFoM is the continent’s flagship consultative process; it first convened in Accra in 2015. It brings together AU member states, RECs, regional processes such as Rabat and Khartoum, and UN agencies to shape African migration policy." }, lang)}</Prose>
+                    <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Créé en 2006 par la décision EX.CL/276(IX) du Conseil exécutif, le PAFoM est le processus consultatif continental de référence. Il s’est réuni pour la première fois à Accra en 2015. Il rassemble les États membres de l’UA, les CER, les processus régionaux de Rabat et de Khartoum et les agences onusiennes, pour façonner les politiques migratoires africaines.", en: "Created by Executive Council Decision EX.CL/276(IX) in 2006, PAFoM is the continent’s flagship consultative process; it first convened in Accra in 2015. It brings together AU member states, RECs, regional processes such as Rabat and Khartoum, and UN agencies to shape African migration policy." }, lang)}</Prose>
                     </div>
 
-                      <div className="px-6 pb-6 pt-2 border-t border-amber-100 space-y-3 animate-in fade-in duration-300">
+                      <ul className="institution-sessions">
                         {pafomSessions.map((s, idx) => (
-                          <div key={idx} className="bg-white p-4 rounded-lg border border-slate-200">
+                          <li key={idx} className="institution-session">
                             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
                               <span className="font-bold text-slate-900 text-xs">{s.num} — {tr(s.date, lang)}</span>
                             </div>
-                            <Prose className="text-xs text-amber-700 font-bold mb-1.5" lang={lang}>{tr(s.focus, lang)}</Prose>
+                            <Prose className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
                             <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
                   </div>
                 </div>
@@ -7811,7 +7767,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </h3>
 
               {/* JLMP */}
-              <div className="inset-note bg-blue-50 p-6 md:p-7 rounded-xl border border-blue-200 shadow-sm">
+              <div className="programme-register">
                 <div className="flex items-start gap-4 mb-5">
                   <Activity className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
                   <div>
@@ -7819,7 +7775,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <Prose className="text-sm" lang={lang}>{tr({"fr": "La Commission de l’Union africaine, l’OIT, l’OIM et la CEA travaillent ensemble sur la reconnaissance des compétences, la portabilité des droits à la sécurité sociale, le recrutement équitable et la protection des travailleurs migrants.", "en": "The African Union Commission, ILO, IOM and ECA work together on skills recognition, portability of social security rights, fair recruitment and the protection of migrant workers."},lang)}</Prose>
                   </div>
                 </div>
-                <div className="bg-white/70 p-4 rounded-lg border border-blue-100">
+                <div className="programme-detail">
                   <span className="surtitre text-blue-600">{tr({ fr: "Trois phases, et une évaluation indépendante entre les deux dernières", en: "Three phases, and an independent evaluation between the last two" }, lang)}</span>
                   <Prose className="text-xs text-blue-900 leading-relaxed" lang={lang}>{tr({ fr: "Déploiement ciblé dans cinq États membres — Cameroun, Côte d’Ivoire, Éthiopie, Malawi, Maroc — et deux CER partenaires, la CEEAC et le COMESA. JLMP Action s’est achevée en décembre 2024, JLMP Lead en juin 2025 ; les deux ont fait l’objet d’une évaluation indépendante conjointe portant sur juin 2021 – juin 2025. Le déploiement, lui, était un choix pilote, financé par la SIDA depuis la phase « JLMP Priority » en 2018.\n\nUne troisième phase a été lancée le 30 avril 2026 à Addis-Abeba, dotée de 16 millions de dollars et portée par la Commission de l’Union africaine avec l’OIM, l’OIT et la GIZ.", en: "Targeted rollout in five member states — Cameroon, Côte d’Ivoire, Ethiopia, Malawi, Morocco — and two partner RECs, ECCAS and COMESA. JLMP Action closed in December 2024, JLMP Lead in June 2025; both were covered by a joint independent evaluation running from June 2021 to June 2025. The rollout itself was a pilot approach, funded by SIDA since the \"JLMP Priority\" phase in 2018.\n\nA third phase was launched on 30 April 2026 in Addis Ababa, endowed with USD 16 million and carried by the African Union Commission with IOM, ILO and GIZ." }, lang)}</Prose>
                 </div>
@@ -7830,7 +7786,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   séparés par un filet. Les organes de pilotage et les agences,
                   eux, restent des blocs à part — tout fondre en un seul pavé
                   reviendrait à remplacer le morcellement par l’entassement. */}
-              <div className="mt-8 pt-8 border-t" style={{ borderColor: 'color-mix(in oklab, var(--accent) 26%, var(--paper))' }}>
+              <div className="programme-partnerships">
                 <div className="flex items-start gap-4 mb-5">
                   <Briefcase className="w-6 h-6 text-teal-700 shrink-0 mt-1" />
                   <div>
@@ -7838,16 +7794,16 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Au-delà des cadres continentaux, des accords bilatéraux appliquent déjà le modèle du « partenariat de compétences » entre États africains et européens. La formation y est financée conjointement avant le départ, de sorte que le pays d’origine reçoit une part de la valeur créée par la qualification, au lieu de la perdre entièrement au moment du départ. Le dispositif n’en est plus au stade de la proposition : il est documenté sur des promotions achevées.", en: "Beyond continental frameworks, bilateral agreements are already applying the \"skills partnership\" model between African and European states. Training is jointly funded before departure, so that the country of origin receives a share of the value the qualification creates instead of losing all of it at the moment of departure. The arrangement is no longer at the proposal stage: it is documented on completed cohorts." }, lang)}</Prose>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
+                <div className="editorial-columns">
+                  <div className="editorial-column">
                     <span className="surtitre surtitre--accent">{tr({ fr: "PALIM — Maroc ↔ Belgique (depuis 2019)", en: "PALIM — Morocco ↔ Belgium (since 2019)" }, lang)}</span>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "120 diplômés formés aux métiers du numérique, dont 40 sont partis travailler en Flandre et 80 sont restés au Maroc. Cette répartition décrit la mise en œuvre du dispositif ; elle ne mesure pas son impact économique ou professionnel.", en: "120 graduates trained in digital occupations, of whom 40 went to work in Flanders and 80 stayed in Morocco. This split describes programme delivery; it does not measure economic or employment impact." }, lang)}</Prose>
                   </div>
-                  <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
+                  <div className="editorial-column">
                     <span className="surtitre surtitre--accent">{tr({ fr: "THAMM / THAMM Plus (2019-2027)", en: "THAMM / THAMM Plus (2019-2027)" }, lang)}</span>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Développement de compétences en Égypte, au Maroc et en Tunisie, avec des passerelles de mobilité vers la Belgique, la France et l’Allemagne.", en: "Skills development in Egypt, Morocco, and Tunisia, with mobility pathways to Belgium, France, and Germany." }, lang)}</Prose>
                   </div>
-                  <div className="bg-white/70 p-4 rounded-lg border border-teal-100">
+                  <div className="editorial-column">
                     <span className="surtitre surtitre--accent">{tr({ fr: "Sénégal / Ghana ↔ Allemagne (dès 2026)", en: "Senegal / Ghana ↔ Germany (from 2026)" }, lang)}</span>
                     <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Formation professionnelle dans le secteur du bâtiment, avec un premier départ de candidats prévu durant l’été 2026.", en: "Vocational training in the construction sector, with the first candidates' departure planned for summer 2026." }, lang)}</Prose>
                   </div>
@@ -7856,8 +7812,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </div>
 
               {/* Agences et Infrastructures */}
-              <div className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-                <h3 className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
+              <div className="institution-agencies">
+                <h3 className="flex items-center gap-2">
                   <Database className="w-5 h-5 me-2 text-indigo-700" />
                   {tr({fr:"Institutions africaines chargées des migrations et des statistiques",en:"African institutions working on migration and statistics"},lang)}
                 </h3>
@@ -7977,7 +7933,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
             {/* VUE : TABLEAU */}
             {matrixView === 'table' && (
-              <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden animate-in fade-in">
+              <div className="min-w-0 animate-in fade-in">
                 <div className="overflow-x-auto">
                   <table className="w-full text-start">
                     {/* La légende nomme ce que le tableau montre. Elle est aussi son
@@ -8398,7 +8354,7 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
   const st = census2020Status[rec.status2020] || census2020Status.none;
 
   return (
-    <div className={compact ? '' : 'bg-white p-7 rounded-lg border border-slate-200 shadow-sm'}>
+    <div className={compact ? 'census-register' : 'bg-white p-7 rounded-lg border border-slate-200 shadow-sm'}>
       {!compact && (
         <>
           <h3 className="font-serif font-bold text-slate-900 mb-1.5 flex items-center text-lg">
@@ -8471,17 +8427,12 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
           </ul>
         );
       })()}
-      {!compact && (
-        <Sources
-          lang={lang}
-          items={[
-            L("Division de statistique des Nations unies (UNSD)", "United Nations Statistics Division (UNSD)"),
-            L("UN DESA", "UN DESA"),
-          ]}
-          note={L("Compilation de l’auteur (Ben Mokhtar, 2024) ; statuts du cycle 2020 vérifiés en août 2026 auprès des instituts nationaux.",
-                  "Author’s own compilation (Ben Mokhtar, 2024); 2020-round statuses verified in August 2026 against national statistical institutes.")}
-        />
-      )}
+      <Sources
+        lang={lang}
+        items={[{label:'UNSD · Population and housing censuses',url:'https://unstats.un.org/unsd/demographic-social/census/censusdates/'},{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url}]}
+        note={L("Compilation de l’auteur (Ben Mokhtar, 2024) ; statuts du cycle 2020 vérifiés en août 2026 auprès des instituts nationaux.",
+                "Author’s own compilation (Ben Mokhtar, 2024); 2020-round statuses verified in August 2026 against national statistical institutes.")}
+      />
     </div>
   );
 };
@@ -8682,6 +8633,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
               "Seven countries are absent from the 2010 series — " + censusNoRound2010En.join(", ") + ". This says nothing about the availability of surveys or registers."
             )}</Prose>
         </div>
+        <AtlasJump lang={lang} layer="compte"/>
       </Reveal>
 
 <EditorialDepth title={L("Calendrier des recensements et opérations tardives","Census timing and late operations")}>
@@ -8695,12 +8647,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       </Reveal>
 
 </EditorialDepth>
-      {/* La meme information en geographie. Un statut n’est pas une grandeur :
-          la carte est donc categorielle, pas en degrade. */}
-      <Reveal delay={19}>
-<AtlasJump lang={lang} layer="compte"/>
 
-      </Reveal>
 
       {/* L'Afrique comparee. Le recit d'une Afrique « sans donnees » ne se
           refute pas par une affirmation contraire : il se verifie sur la seule
@@ -9806,7 +9753,7 @@ export default function App() {
     const cible = document.getElementById(`fiche-${cle}`);
     if (!cible || !corpsFiche.current) return;
     cible.scrollIntoView({block:'start',behavior:'instant'});
-    cible.querySelector('h3')?.focus({preventScroll:true});
+    cible.querySelector('.profile-title')?.focus({preventScroll:true});
     setMouvementLu(cle);
   }, []);
 
@@ -10596,7 +10543,7 @@ export default function App() {
 
                   </div>}
                 </div>
-{!display.isRegion && <p className="fiche-note">{countryReading(display,lang)}</p>}
+{!display.isRegion && <p className="fiche-note">{countryReading(display,lang,true)}</p>}
 
                 {!display.isRegion && <div className="fiche-sous">
                   <span className="surtitre">{text.modal.idp_title}</span>
@@ -10630,7 +10577,7 @@ export default function App() {
                     {!display.isRegion && (
                       <RangContinental valeur={display.evolution} serie={seriesContinentales.part}
                                        libelle={tr({ fr: 'Part des migrants dans la population', en: 'Migrants as a share of population' }, lang)}
-                                       lang={lang} teinte="bar-fill" encre="text-slate-900" />
+                                       lang={lang} />
                     )}
                   </div>}
 
@@ -10643,7 +10590,7 @@ export default function App() {
                     {!display.isRegion && (
                       <RangContinental valeur={display.female} serie={seriesContinentales.female}
                                        libelle={tr({ fr: 'Part des femmes dans le stock migratoire', en: 'Women in the migrant stock' }, lang)}
-                                       lang={lang} teinte="bar-fill" encre="text-slate-900" />
+                                       lang={lang} />
                     )}
                   </div>
                 </div>
@@ -10656,19 +10603,30 @@ export default function App() {
               <section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
                 <ProfileHeading index={2} lang={lang} />
 
-                <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
-                  <span className="fiche-mesure-quoi">{display.remittances!=null?tr({fr:'du PIB',en:'of GDP'},lang):display.isRegion?tr({fr:'Non renseigné en 2024',en:'Not reported in 2024'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
-                <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)}</span><span className="fiche-mesure-quoi"> {tr({fr:'millions USD courants',en:'million current USD'},lang)} · {display.isRegion?2024:display.remittances_usd_year||'—'}{display.isRegion && ' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang)}</span></p>
+                <div className="profile-remittance-pair">
+                  <div>
+                    <span className="surtitre">{tr({fr:'Part du PIB',en:'Share of GDP'},lang)}</span>
+                    <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
+                      <span className="fiche-mesure-quoi">{display.remittances_year||(display.isRegion?tr({fr:'Non renseigné en 2024',en:'Not reported in 2024'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang))}</span></p>
+                  </div>
+                  <div>
+                    <span className="surtitre">{tr({fr:'Montant reçu',en:'Amount received'},lang)}</span>
+                    <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)}</span>
+                      <span className="fiche-mesure-quoi">{tr({fr:'M USD courants',en:'million current USD'},lang)} · {display.isRegion?2024:display.remittances_usd_year||tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.isRegion?' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang):''}</span></p>
+                  </div>
+                </div>
+                {!display.isRegion&&display.remittances_year!=null&&display.remittances_usd_year!=null&&display.remittances_year!==display.remittances_usd_year&&<p className="fiche-note">{tr({fr:'Dernières observations disponibles à des dates différentes ; elles ne constituent pas un couple comparable.',en:'Latest available observations have different reference years; they cannot be compared as a matched pair.'},lang)}</p>}
                 {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
-                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url},USD_SOURCE]} />
+
                 {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Dernière observation ancienne : elle ne décrit pas la situation actuelle.',en:'Older last observation: it does not describe the current situation.'},lang)}</p>}
 
                 {!display.isRegion && display.remittances != null && display.remittances_year != null && (
                   <RangContinental valeur={display.remittances} serie={seriesContinentales.remittances(display.remittances_year)}
                                    libelle={tr({ fr: 'Transferts reçus, en part du PIB', en: 'Remittances received as a share of GDP' }, lang)}
-                                   lang={lang} teinte="bar-fill" encre="text-slate-900" />
+                                   lang={lang} />
                 )}
 
+                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url},USD_SOURCE]} />
                 <p className="fiche-note">{tr({fr:'La série inclut les transferts personnels et la rémunération des salariés. Les circuits informels peuvent être sous-estimés.',en:'The series includes personal transfers and compensation of employees. Informal transfers may be undercounted.'},lang)}</p>
 
 
@@ -10703,8 +10661,7 @@ export default function App() {
                         <span className="ratif-sur"> / {INSTRUMENTS.length}</span>
                           <span className="ratif-dit">{tr({ fr: 'dépôts enregistrés', en: 'recorded deposits' }, lang)}</span>
                       </p>
-                      <details className="hub-disclosure"><summary>{tr({fr:'Voir les instruments',en:'View instruments'},lang)}<ChevronDown size={18} aria-hidden="true" /></summary>
-                      <ul className="ratif-liste">
+                      <ul className="ratif-liste profile-treaty-register">
                         {ranges.map((t) => {
                           const ratified = !!display.au_treaties[t.key];
                           return (
@@ -10718,7 +10675,6 @@ export default function App() {
                           );
                         })}
                       </ul>
-                      </details>
                       <p className="fiche-note">{tr({fr:'Chaque lien ouvre la liste officielle. Un dépôt plus récent peut ne pas y figurer.',en:'Each link opens the official list. Later deposits may be missing.'},lang)}</p>
                     </div>
                   );
@@ -10824,7 +10780,7 @@ export default function App() {
                 <ProfileHeading index={4} lang={lang} />
 
                 {display.iso2 && censusByCountry[display.iso2] ? (
-                  <CensusTimeline iso2={display.iso2} lang={lang} />
+                  <CensusTimeline iso2={display.iso2} lang={lang} compact/>
                 ) : (
                   <Prose className="fiche-note" lang={lang}>{tr({
                     fr: 'Aucune série de recensements n’est enregistrée pour cette entité.',
@@ -10857,11 +10813,7 @@ export default function App() {
               <div className="flex items-center space-x-2 w-full sm:w-auto justify-end">
                 <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />
                 {display.iso2 && <ReportButton lang={lang} compact report={{id:'country',iso:display.iso2}}/>}
-                <button type="button" onClick={() => window.print()} aria-label={tr({fr:'Imprimer la fiche',en:'Print profile'},lang)}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold">
-                  <Printer className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">{tr({fr:'Imprimer',en:'Print'},lang)}</span>
-                </button>
+                {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>
             </div>
           </article>

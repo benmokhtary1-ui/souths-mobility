@@ -1,10 +1,10 @@
 import React, {useId} from 'react';
 import {ArrowDown, ArrowRight} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
+import {mobilityAnalysis} from './data/mobilityAnalysis.js';
 import Sources from './Sources.jsx';
 import {scopeCountries} from './data/atlasScope.js';
-import {labourSeries, labourURL, voicesURL} from './data/africanEvidence.js';
-import {UNHCR_SOURCE} from './unhcrData.js';
+import {labourSeries, voicesURL} from './data/africanEvidence.js';
 import {visa2026, visaSource} from './data/visa2026.js';
 import {treatyLists} from './data/treatyLists.js';
 import {BILATERAL_META} from './data/bilateralMeta.js';
@@ -32,10 +32,10 @@ function jumpTo(id){
 function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
   const generatedId=useId();
   const id=headingId||generatedId;
-  return <section className="section-story" aria-labelledby={id}>
+  return <section className={'section-story'+(Array.isArray(lead)?' section-story--analysis':'')} aria-labelledby={id}>
     <div className="story-copy">
         <h2 id={id}>{title}</h2>
-      <p>{lead}</p>
+      {(Array.isArray(lead)?lead:[lead]).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
       {jump && <button onClick={()=>jumpTo(jump.id)} type="button" className="story-jump print:hidden">{jump.label}<ArrowDown size={16} aria-hidden="true"/></button>}
       {next && <a href={next.href} className="story-jump print:hidden">{next.label}<ArrowRight size={16} aria-hidden="true"/></a>}
     </div>
@@ -59,34 +59,34 @@ export function MobilityStory({lang,view}){
   const items={
     contraintes:{
       title:L('Accueil et protection des personnes déplacées','Reception and protection of displaced people'),
-      lead:L('L’accueil des personnes déplacées engage des collectivités, des administrations et des communautés. Les effectifs renseignent les besoins de planification des services. Pour apprécier la portée des cadres africains de protection, il faut aussi documenter l’enregistrement, la reconnaissance du statut et l’accès aux soins, à l’école ou au travail.','Reception of displaced people involves local authorities, administrations and communities. Population counts inform service planning. Assessing the reach of African protection frameworks also requires evidence on registration, status recognition and access to healthcare, education or work.'),
+      lead:mobilityAnalysis('contraintes',lang).lead,
       proofs:[{value:million(sum(countRefugees)/1e6,2),label:L('Réfugiés accueillis en 2024','Refugees hosted in 2024'),detail:L(countRefugees.length+'/'+countries.length+' pays documentés par le HCR',countRefugees.length+'/'+countries.length+' countries with UNHCR data')}],
       limit:L('Ce stock ne mesure pas l’accès aux droits ; les pays sans observation sont exclus du calcul.','This stock does not measure access to rights; countries without observations are excluded.'),
-      refs:[source('UNHCR · Refugee Data Finder · 2024',UNHCR_SOURCE.url)],
+      refs:mobilityAnalysis('contraintes',lang).refs,
       next:{href:L('/fr/gouvernance/pacte-refugies','/en/governance/refugee-compact'),label:L('Examiner les cadres de protection','Examine the protection frameworks')}
     },
     travail:{
       title:L('Population active migrante et protection sociale','Migrant labour force and social protection'),
-      lead:L('Les économies africaines sont traversées par des marchés du travail qui dépassent souvent les frontières nationales. La taille de la population active migrante fournit un repère ; les emplois occupés, la reconnaissance des qualifications et la continuité des droits sociaux éclairent ensuite les conditions concrètes de cette participation, y compris au retour.','Labour markets across African economies often extend beyond national borders. The size of the migrant labour force provides a starting point; occupations, recognition of qualifications and continuity of social rights then shed light on the conditions of participation, including after return.'),
+      lead:mobilityAnalysis('travail',lang).lead,
       proofs:[{value:million(first.total)+' → '+million(last.total),label:L('Migrants internationaux dans la population active','International migrants in the labour force'),detail:first.year+' → '+last.year+' · '+L('Afrique','Africa')}],
       limit:L('Actifs en emploi et au chômage ; cette série ne mesure ni la qualité de l’emploi ni la portabilité des droits.','Includes employed and unemployed people; the series measures neither employment quality nor portability of rights.'),
-      refs:[source('AU · JLMP · 4th edition · Fig. 3.6',labourURL)],
+      refs:mobilityAnalysis('travail',lang).refs,
       next:{href:L('/fr/gouvernance/matrice','/en/governance/matrix'),label:L('Consulter les règles d’entrée et de séjour','Explore entry and stay rules')}
     },
     corridors:{
       title:L('Circulations transfrontalières et résidence','Cross-border mobility and residence'),
-      lead:L('Les marchés, les réseaux familiaux et les circulations pastorales organisent des territoires qui dépassent les frontières nationales. Les liens entre naissance et résidence situent une partie de ces mobilités. Pour aménager un poste-frontière, un marché ou des transports, il faut également documenter la fréquence, les motifs et les conditions des passages.','Markets, family networks and pastoral movement organise territories across national borders. Links between birthplace and residence locate part of these mobilities. Planning border posts, markets or transport also requires observations of the frequency, purpose and conditions of crossings.'),
+      lead:mobilityAnalysis('corridors',lang).lead,
       proofs:[{value:fmt(BILATERAL_META.coverage[2024].positive,lang,0),label:L('Liaisons bilatérales avec un stock estimé positif','Bilateral links with a positive estimated stock'),detail:L('UN DESA · matrice 2024 · 54 pays','UN DESA · 2024 matrix · 54 countries')}],
       limit:L('Sur les '+fmt(BILATERAL_META.pairs,lang,0)+' couples orientés possibles, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' sont renseignés. Les autres ne sont pas assimilés à zéro.','Of '+fmt(BILATERAL_META.pairs,lang,0)+' possible directed pairs, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' are reported. Missing pairs are not treated as zero.'),
-      refs:[source('UN DESA · International Migrant Stock 2024 · Table 1',BILATERAL_META.url)],
+      refs:mobilityAnalysis('corridors',lang).refs,
       jump:{id:'corridor-maps',label:L('Explorer les cartes','Explore maps')}
     },
     climat:{
       title:L('Mobilités environnementales et immobilité','Environmental mobility and immobility'),
-      lead:L('Les catastrophes, les conflits, les conditions d’existence et les choix d’aménagement peuvent se conjuguer dans un même territoire. Pour orienter la prévention, la protection et l’adaptation, il importe de documenter les circonstances du déplacement, sa durée et les possibilités réelles de rester, de partir ou de revenir.','Disasters, conflict, living conditions and planning decisions may interact in the same territory. Prevention, protection and adaptation require evidence on the circumstances and duration of displacement and on people’s actual options to stay, move or return.'),
+      lead:mobilityAnalysis('climat',lang).lead,
       proofs:[{value:overlap+'/'+countries.length,label:L('Pays avec les deux types de déplacement interne','Countries with both types of internal displacement'),detail:L('Conflits et catastrophes · fin 2025','Conflict and disasters · end of 2025')}],
       limit:L('Le recoupement est national, non individuel. Les catastrophes incluent notamment les séismes.','The overlap is at country level, not individual level. Disasters include earthquakes.'),
-      refs:[source('IDMC · GRID 2026','https://www.internal-displacement.org/global-report/grid2026/')],
+      refs:mobilityAnalysis('climat',lang).refs,
       next:{href:L('/fr/gouvernance','/en/governance'),label:L('Examiner les engagements continentaux','Examine continental commitments')}
     }
   };
