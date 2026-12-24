@@ -160,6 +160,8 @@ export const INTRA_AFRICAIN_UA = {
   annee: 2024,
   partants: 45_740_765,          // nés dans un État de l'UA, vivant hors de leur pays
   dansUnAutreEtatUA: 24_895_606,
+  residentsPerimetreBilateral: 28_900_886, // Table 1 bilatérale, origine World ; code 732 inclus (5 628).
+  residentsCode732: 5_628,                 // distinct de la somme des 54 profils nationaux.
   horsDuContinent: 20_845_159,
   part: 54.4,                    // %
   partHorsContinent: 45.6,

@@ -1,6 +1,7 @@
 import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 import {mobilityAnalysis} from './data/mobilityAnalysis.js';
+import {strategicMobility,youthLabourChange,strategicReferences} from './data/strategicMobility.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
@@ -6030,6 +6031,38 @@ const CounterpointFacts = ({ items }) => (
 // Mobilites contraintes. Tout ce qui est chiffre ici est calcule en direct
 // depuis la base pays de la plateforme : aucun total n’est saisi a la main.
 // ---------------------------------------------------------------------------
+// Analytical development stays in the reading sequence, beside the evidence.
+const StrategicMobilityReading = ({view,lang}) => {
+  const L=faireL(lang), item=strategicMobility(view,lang);
+  const refNumber=url=>item.refs.findIndex(r=>r.url===url)+1;
+  const cite=refs=><sup className="strategic-citations">{refs.map(ref=><a key={ref.url} href={ref.url} title={ref.label} aria-label={ref.label} target="_blank" rel="noopener noreferrer">[{refNumber(ref.url)}]</a>)}</sup>;
+  return <section className="strategic-reading" aria-labelledby={'strategic-'+view}>
+    <h2 id={'strategic-'+view}>{item.title}</h2>
+    {item.parts.map((part,i)=><React.Fragment key={part.title}>
+      <div className="strategic-paragraph">
+        <h3>{part.title}</h3>
+        <p>{part.text} {cite(part.refs)}</p>
+      </div>
+      {view==='travail'&&i===0&&<figure className="strategic-figure" aria-labelledby="youth-labour-figure-title">
+        <figcaption id="youth-labour-figure-title">
+          <strong>{L('Variation projetée de la population active des 15–24 ans','Projected change in the labour force aged 15–24')}</strong>
+          <span>{L('2023–2050 · millions de personnes · taux d’activité de 2023 maintenus','2023–2050 · million people · 2023 participation rates held constant')}</span>
+        </figcaption>
+        <div className="strategic-axis" aria-hidden="true"><span/><div><span>−40</span><span>0</span><span>+40</span><span>+80</span></div><span/></div>
+        <ul className="strategic-bars">
+          {youthLabourChange.map(([fr,en,n])=><li key={en} data-africa={fr.startsWith('Afrique')?'true':undefined}>
+            <span>{L(fr,en)}</span>
+            <span className="strategic-track" aria-hidden="true"><i style={{left:(n<0?(40+n):40)/120*100+'%',width:Math.abs(n)/120*100+'%',background:n<0?'var(--journey-bronze)':'var(--accent-deep)'}}/></span>
+            <bdi>{n>0?'+':n<0?'−':''}{formatNumber(Math.abs(n),lang)}</bdi>
+          </li>)}
+        </ul>
+        <p className="note-source">{L('Il s’agit d’un exercice conditionnel de l’OIT à partir de World Population Prospects 2022, et non d’un bilan de postes vacants ou de départs.','This ILO conditional exercise uses World Population Prospects 2022; it does not measure vacancies or departures.')} {cite([strategicReferences.youth])}</p>
+      </figure>}
+    </React.Fragment>)}
+    <div className="strategic-references"><Sources lang={lang} items={item.refs.map((r,i)=>({...r,label:(i+1)+'. '+r.label}))}/></div>
+  </section>;
+};
+
 const TabForced = ({ text, lang, children }) => {
   const L = faireL(lang);
   const [series,setSeries]=useState("refugees");
@@ -6215,6 +6248,8 @@ const TabForced = ({ text, lang, children }) => {
         <Sources lang={lang} items={[{label:'UNHCR · Refugee Data Finder · 2014 / 2024',url:UNHCR_SOURCE.url},{label:'IDMC · GRID 2026',url:'https://www.internal-displacement.org/global-report/grid2026/'}]}/>
       </Reveal>
 
+      <StrategicMobilityReading view="contraintes" lang={lang} />
+
       {/* Solutions durables */}
       <Reveal delay={50} className="bg-white border border-slate-200 p-8 md:p-10">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
@@ -6232,10 +6267,7 @@ const TabForced = ({ text, lang, children }) => {
             </div>
           ))}
         </div>
-        <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mt-6" lang={lang}>{L(
-            "Lorsque le déplacement se prolonge, l’urgence humanitaire peut coexister avec des besoins durables : logement, emploi, services publics et moyens des collectivités d’accueil. L’accès à une solution durable nécessite d’apprécier les droits et la situation des personnes concernées.",
-            'When displacement becomes prolonged, emergency humanitarian assistance may coexist with longer-term needs: housing, employment, public services and the resources of receiving communities. Durable solutions require assessment of the rights and circumstances of those affected.'
-          )}</Prose>
+
       </Reveal>
 
     </div>
@@ -6512,6 +6544,7 @@ const TabLabour = ({ text, lang, children }) => {
       {children}
       <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
 
+      <StrategicMobilityReading view="travail" lang={lang} />
       <LabourTrend lang={lang} exportRows={exportRows} />
       <div className="inline-reading-note" id={L('comparabilite-des-editions-statistiques','comparability-across-statistical-editions')}>
         <Prose className="text-start" lang={lang}>{L(
@@ -6832,9 +6865,9 @@ const TabClimat = ({ text, lang, children }) => {
 
         {classement.length===0&&<p role="status">{L('Aucun effectif positif dans cette sélection.','No positive count in this selection.')}</p>}
         <ol className="space-y-1.5">
-          {classement.map((c, i) => (
+          {classement.map(c => (
             <li key={c.id} className="flex items-center gap-3">
-              <span className="text-[11px] w-6 text-end shrink-0 tabular-nums" style={{ color: 'var(--label)' }}>{i + 1}</span>
+              <span className="text-[11px] w-6 text-end shrink-0 tabular-nums" style={{ color: 'var(--label)' }}>{classement.findIndex(r=>r.cata===c.cata)+1}</span>
               <span className="text-xs font-bold text-slate-800 w-24 sm:w-40 shrink-0 break-words">{c.nom}</span>
               <span className="flex-1 h-2.5 rounded-sm overflow-hidden" style={{ backgroundColor: 'var(--paper-sunk)' }}>
                 <span className="block h-full bar-fill" style={{ width: (100 * c.cata / maxCata) + '%', backgroundColor: 'var(--accent)' }} />
@@ -6849,38 +6882,8 @@ const TabClimat = ({ text, lang, children }) => {
         ]} />
       </Reveal>
 
-      {/* L’ecart entre l’engagement continental et les instruments nationaux. */}
-      <Reveal delay={50}>
-        <AfricanCounterpoint
-          lang={lang}
-          kicker={L('Environnement et mobilités','Environment and mobility')}
-          title={L('Facteurs de vulnérabilité et d’adaptation', 'Vulnerability and adaptation factors')}
-          sources={[
-            {label:L('GIEC (2022), groupe II, chapitre 9, Afrique','IPCC (2022), Working Group II, Chapter 9, Africa'),url:'https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/'},
-            'Black et al. (2011). The effect of environmental change on human migration. Global Environmental Change, 21, S3–S11.',
-          ]}
-        >
-          <Prose lang={lang}>{L(
-            'Une sécheresse peut réduire les revenus agricoles, inciter une partie du ménage à chercher du travail ailleurs ou priver la famille des moyens de partir. Les effets dépendent notamment des ressources, des réseaux et de l’accès aux services.',
-            'Drought can reduce farm income, lead a household member to seek work elsewhere or leave a family unable to afford a move. Outcomes depend in part on assets, networks and access to services.'
-          )}</Prose>
-          <div className="editorial-columns">
-            {[
-              {t:L('Déplacement','Displacement'),d:L('Après une inondation, distinguer les évacuations immédiates des situations qui se prolongent après la décrue.','After flooding, distinguish immediate evacuations from displacement that persists after waters recede.')},
-              {t:L('Mobilité saisonnière','Seasonal mobility'),d:L('Dans les espaces pastoraux, les itinéraires varient avec l’eau, les pâturages et les conditions d’accès aux terres.','In pastoral areas, routes vary with water, pasture and access to land.')},
-              {t:L('Immobilité','Immobility'),d:L('Rester peut relever d’un choix ou de contraintes de coût, de santé ou de sécurité.','Staying may reflect a preference or constraints such as cost, health or safety.')},
+      <StrategicMobilityReading view="climat" lang={lang} />
 
-            ].map((x, i) => (
-              <div key={i} className="editorial-column">
-                <span className="block font-serif font-bold text-slate-900 mb-2">{x.t}</span>
-                <p className="text-xs text-slate-600 leading-relaxed text-start">{x.d}</p>
-              </div>
-            ))}
-          </div>
-          <Prose lang={lang}>{L('Pour comparer les politiques nationales, examinez les plans d’adaptation, les budgets et les évaluations locales. La mention d’une mesure dans un plan renseigne sur son objectif. Son financement et ses effets demandent des sources complémentaires.','Compare adaptation plans, budgets and local evaluations. A plan documents intended measures. Funding and outcomes require additional evidence.')}</Prose>
-
-        </AfricanCounterpoint>
-      </Reveal>
     </div>
   );
 };

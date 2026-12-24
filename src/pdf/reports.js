@@ -1,5 +1,6 @@
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
+import {strategicMobility} from '../data/strategicMobility.js';
 import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from '../data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
@@ -60,6 +61,12 @@ export function buildReport(input,language) {
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
+  const strategicCard=(view,path)=>{
+    const analysis=strategicMobility(view,lang);
+    cards(analysis.title,[{title:l('Synthèse et portée','Findings and scope'),body:analysis.brief,refs:analysis.refs}]);
+    doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
+    doc.sources.push([l('Analyse complète sur le Hub','Full analysis on the Hub'),site+path+'#strategic-'+view]);
+  };
   const cite=(...ids)=>doc.sources.push(...ids.map(k=>sources[k]));
   const ordered=list=>[...list].sort((a,b)=>name(a).localeCompare(name(b),lang));
   const bar=(v,max)=>valid(v)&&max>0?{bar:Number(v)/max}:missing;
@@ -113,7 +120,7 @@ export function buildReport(input,language) {
       intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
     cards(l('Périmètre et lecture','Scope and interpretation'),[{
       title:l('Deux dénominateurs, une même population intra-africaine','Two denominators, the same intra-African population'),
-      body:l('En '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' personnes représentent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' % des migrants originaires des 54 pays vivant à l’étranger et '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+' % des migrants internationaux résidant dans ces pays. Les tableaux se recoupent : ces effectifs ne s’additionnent pas.','In '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' people represent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+'% of migrants from the 54 countries living abroad and '+num(intra.dansUnAutreEtatUA/total(all,'stock')*100,1)+'% of international migrants residing in these countries. The tables overlap: their totals cannot be added.')
+      body:l('En '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' personnes représentent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+' % des migrants originaires des 54 pays vivant à l’étranger et '+num(intra.dansUnAutreEtatUA/intra.residentsPerimetreBilateral*100,1)+' % des '+num(intra.residentsPerimetreBilateral)+' migrants internationaux résidents sur le même périmètre bilatéral (code 732 inclus). Ces effectifs ne s’additionnent pas.','In '+intra.annee+', '+num(intra.dansUnAutreEtatUA)+' people represent '+num(intra.dansUnAutreEtatUA/intra.partants*100,1)+'% of migrants from the 54 countries living abroad and '+num(intra.dansUnAutreEtatUA/intra.residentsPerimetreBilateral*100,1)+'% of the '+num(intra.residentsPerimetreBilateral)+' international migrants residing within the same bilateral scope (including code 732). These totals cannot be added.')
     }]);
   } else if(id==='atlas' && input.community){
     const r=input.community;
@@ -206,6 +213,7 @@ export function buildReport(input,language) {
       const max=Math.max(0,...rows.filter(c=>valid(c.idp_disaster)).map(c=>Number(c.idp_disaster)));
       table(l('Personnes déplacées à la fin de 2025','People displaced at end 2025'),[[country,151],[l('Conflits','Conflict'),103],[l('Catastrophes','Disasters'),106],[l('Catastrophes · échelle','Disasters · scale')+' '+num(max),157]],ordered(rows).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster),bar(c.idp_disaster,max)]));cite('idp');
     }
+    strategicCard(forced?'contraintes':'climat',forced?l('fr/mobilites','en/mobilities'):l('fr/mobilites/climat','en/mobilities/climate'));
   } else if(id==='labour'){
     header(l('Travail et migrations','Labour and migration'),count+'   /   NORMLEX 2025',
       l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne mesure pas l’accès effectif aux droits. La portabilité d’une pension suppose notamment de documenter les cotisations et leur prise en compte dans le pays de retour.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts do not measure access to rights. Assessing pension portability requires evidence on contributions and their recognition in the country of return.'));
@@ -217,6 +225,7 @@ export function buildReport(input,language) {
     doc.lead+=' '+l('La troisième édition estimait 14,5 millions de migrants internationaux actifs en 2019 ; la quatrième a révisé cet effectif à 12,9 millions. Dans la série révisée, il atteint 13,1 millions en 2022. Comparer les estimations de deux éditions différentes confondrait évolution et révision.','The third edition estimated 14.5 million international migrants in the labour force in 2019; the fourth revised the figure to 12.9 million. In the revised series, it reaches 13.1 million in 2022. Comparing estimates from different editions would mix change over time with revision.');
     doc.sources.push(['AU · Labour Migration Statistics in Africa · 3rd edition','https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf']);
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
+    strategicCard('travail',l('fr/mobilites/travail','en/mobilities/labour'));
     cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact+' '+mobilityAnalysis('remittances',lang).brief,refs:[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}]);
   } else if(id==='corridors'){
     const coverage=BILATERAL_META.coverage[2024];

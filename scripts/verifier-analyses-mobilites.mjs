@@ -47,3 +47,28 @@ assert.ok(forced.includes("series==='conflict'?'deplace'")&&forced.includes('edi
 assert.ok(!forced.includes('Une décennie de bascule'));
 assert.ok(!libraryData.flatMap(g=>g.items).some(i=>i.desc?.fr?.includes('le déficit ne se situe pas dans la collecte')));
 console.log('Ordre de lecture, sources, liens contextuels et suppression des doublons vérifiés.');
+
+// Strategic horizon: all sources are in the documentary library, scenario
+// and observation periods remain explicit, and PDF summaries link to the text.
+const {strategicMobility,strategicReferences,youthLabourChange}=await import('../src/data/strategicMobility.js');
+assert.equal(youthLabourChange.length,11);
+assert.deepEqual(youthLabourChange.slice(0,2).map(r=>r[2]),[72.6,3.3]);
+assert.equal(youthLabourChange.at(-1)[2],-32.7);
+for(const [view,id] of [['travail','labour'],['contraintes','forced'],['climat','climate']]){
+ for(const lang of ['fr','en']){
+  const a=strategicMobility(view,lang);
+  assert.ok(a.parts.length>=3&&a.parts.every(p=>p.title&&p.text.length>200&&p.refs.length>0));
+  assert.ok(a.refs.every(r=>known.has(normalize(r.url))),view+' source absent de la bibliothèque');
+  const pdf=buildReport({id},lang);
+  assert.ok(pdf.blocks.some(b=>b.title===a.title&&b.cards?.[0]?.body===a.brief));
+  assert.ok(a.refs.every(r=>pdf.sources.some(([,u])=>u===r.url)));
+  assert.ok(pdf.sources.some(([,u])=>u.endsWith('#strategic-'+view)));
+ }
+ assert.ok(app.includes('StrategicMobilityReading view="'+view+'"'));
+}
+assert.ok(strategicReferences.youth.url.includes('GET_2024_EN.pdf#page=79'));
+assert.ok(strategicMobility('travail','fr').parts[0].text.includes('taux d’activité des jeunes constant'));
+assert.ok(strategicMobility('climat','en').parts[1].text.includes('not observed counts'));
+assert.ok(strategicMobility('contraintes','fr').parts[0].text.includes('Ils ne s’additionnent pas'));
+assert.match(app,/classement\.findIndex\(r=>r\.cata===c\.cata\)\+1/);
+console.log('Prospective stratégique FR/EN, 11 variations de population active jeune, sources, limites et synthèses PDF vérifiées.');

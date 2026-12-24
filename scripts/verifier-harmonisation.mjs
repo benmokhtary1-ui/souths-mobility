@@ -25,3 +25,12 @@ for(const i of [0,3]){
  assert.ok(contrast(colors[i],colors[i+2])>=4.5,'Search text/ink contrast');
 }
 console.log('Direction artistique : recherches bronze jour/nuit, 4 navigations, 2 chronologies, colonnes ouvertes, tableaux et PDF cohérents. Contrastes vérifiés.');
+
+// The physical reading shell is distinct from the line-length preference.
+assert.match(css,/--amh-shell:88rem/);
+assert.match(css,/--amh-gutter:clamp\(1rem,2.35vw,2rem\)/);
+assert.match(css,/main#contenu\.reader\.profile-page,[\s\S]*?footer>\.max-w-7xl,[\s\S]*?max-width:var\(--amh-shell\)/);
+assert.match(css,/header\.page-bandeau:not\(\.hub-front\)[\s\S]*?min-height:0!important/);
+assert.match(css,/footer>\.max-w-7xl \{padding-block:clamp\(1.4rem,2.4vw,2.15rem\)/);
+assert.match(css,/nav-chrome \.marque-accueil \{transform:scale\(\.83\)\}/);
+console.log('Mesure commune, bandeaux courts, pied compact et logo agrandi avec seuil mobile.');

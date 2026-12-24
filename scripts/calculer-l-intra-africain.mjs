@@ -176,12 +176,18 @@ for (const l of lignes) {
 let depuisUA = 0;       // dénominateur : tous les partants nés dans l'UA
 let versUA = 0;         // numérateur : ceux qui résident dans un autre État de l'UA
 let poidsSahara = 0;
+let residentsPerimetreBilateral = 0;
+let residentsCode732 = 0;
 const parOrigine = new Map();
 
 for (const l of lignes) {
   const d = String(l[COL.dest]).trim();
   const o = String(l[COL.orig]).trim();
   const v = nombre(l[COL.valeur]);
+  if (o === '900' && UA.has(d)) {
+    residentsPerimetreBilateral += v;
+    if (d === SAHARA) residentsCode732 = v;
+  }
   if (!UA.has(o)) continue;
   if (d === '900') {                     // ligne « World » : le total des partants
     depuisUA += v;
@@ -221,6 +227,7 @@ console.log('… dont hors du continent                              :',
             (depuisUA - versUA).toLocaleString('fr-FR').padStart(14));
 console.log('\nPART INTRA-AFRICAINE :', pct(versUA, depuisUA).toFixed(1).replace('.', ',') + ' %');
 console.log('part hors du continent :', pct(depuisUA - versUA, depuisUA).toFixed(1).replace('.', ',') + ' %');
+console.log('résidents sur le même périmètre bilatéral :', residentsPerimetreBilateral.toLocaleString('fr-FR'), '(dont code 732 :', residentsCode732.toLocaleString('fr-FR') + ')');
 console.log('\npoids du code 732 dans le dénominateur :', poidsSahara.toLocaleString('fr-FR'),
             '(' + pct(poidsSahara, depuisUA).toFixed(2).replace('.', ',') + ' %)');
 console.log('origines trouvées dans la matrice :', parOrigine.size, 'sur', UA.size, 'attendues');

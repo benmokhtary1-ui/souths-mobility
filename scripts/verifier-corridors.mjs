@@ -24,6 +24,14 @@ for(const [i,y] of BILATERAL_YEARS.entries()){
   assert.equal(values.reduce((a,v)=>a+(v??0),0),cov.total);
 }
 assert.equal(BILATERAL_META.coverage[2024].total,INTRA_AFRICAIN_UA.dansUnAutreEtatUA);
+// Resident denominator uses exactly the source codes included in the
+// bilateral perimeter, not just the 54 separate country profile rows.
+const {countryData}=await import('../src/data/countries.js');
+const profileTotal=Object.values(countryData).flat().reduce((a,c)=>a+Number(c.stock),0);
+assert.equal(profileTotal,28_895_258);
+assert.equal(INTRA_AFRICAIN_UA.residentsPerimetreBilateral,profileTotal+INTRA_AFRICAIN_UA.residentsCode732);
+assert.equal(INTRA_AFRICAIN_UA.residentsPerimetreBilateral,28_900_886);
+
 assert.equal(BILATERAL_META.coverage[2024].observed,733);
 assert.equal(BILATERAL_META.coverage[2024].missing,2129);
 assert.equal(BILATERAL_META.coverage[2024].zero,7);
