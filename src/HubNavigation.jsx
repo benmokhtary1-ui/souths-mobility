@@ -41,6 +41,7 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
               else go(id);
             }}>
             {step?<JourneyIdentity stage={stage} step={step}/>:<><Icon size={15} aria-hidden="true"/><span>{tr(label,lang)}</span></>}
+            <span className="nav-mobile-label" aria-hidden="true">{id==='data'?L('Preuves','Evidence'):tr(label,lang)}</span>{id==='governance'&&<span className="nav-mobile-abbrev" aria-hidden="true">{L('Gouv.','Gov.')}</span>}
           </a>;
         })}
       </div>

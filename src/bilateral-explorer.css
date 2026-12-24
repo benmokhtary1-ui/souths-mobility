@@ -138,3 +138,11 @@
  #contenu .regional-corridor-matrix td,#contenu .regional-corridor-matrix th{padding:.35rem .12rem;font-size:.75rem;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
  #contenu .regional-corridor-matrix td small{font-size:.65rem}
 }
+@media screen {
+ #contenu .bilateral-focal .bilateral-map svg{height:clamp(16rem,38vw,26rem)}
+ #contenu .corridor-explore{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;border-top:1px solid var(--rule);padding-top:.8rem}
+}
+@media screen and (max-width:850px){
+ #contenu .bilateral-focal .bilateral-map-selected{margin:.65rem .8rem 0;line-height:1.3;padding-bottom:.4rem}
+ #contenu .bilateral-focal .bilateral-map-reverse{margin-top:0;color:#d3e9e2;font-size:var(--compact-size)}
+}

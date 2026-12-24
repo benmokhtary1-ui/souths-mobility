@@ -19,8 +19,8 @@
     --sans:var(--hub-type); --serif:var(--hub-type); --accent:var(--hub-green); --accent-deep:#0b573e;
     --accent-light:var(--hub-mint); --accent-2:#10674a; --accent-soft:#def3e8; --accent-lavis:#edf8f2;
     --accent-voile:#e2f4ea; --accent-filet:#b2ddc9; --label:#465d60;
-    --rule:#d7e2dc; --paper-raised:#fff; --paper:#f7f7f3; --paper-sunk:#edf3f0;
-    --ink:#10262d; --ink-soft:#30464d; --ink-mute:#51656b;
+    --rule:#d8ded4; --paper-raised:#fffdf8; --paper:#f7f5ef; --paper-sunk:#efede5;
+    --ink:#142d29; --ink-soft:#304941; --ink-mute:#52635e;
     --body-size:calc(1rem * var(--corps,1)); --compact-size:calc(.92rem * var(--corps,1));
     --reference-size:calc(.875rem * var(--corps,1));
     font-family:var(--hub-type);
@@ -29,7 +29,7 @@
     --accent:#87deaf; --accent-deep:#a6f2cd; --accent-2:#96e4b9;
     --accent-soft:#1a4039; --accent-lavis:#153730; --accent-voile:#173d34;
     --accent-filet:#31534a; --label:#b8cfc8; --rule:#30494b;
-    --paper-raised:#14272e; --paper:#0c191f; --paper-sunk:#112127;
+    --paper-raised:#172a25; --paper:#101d1a; --paper-sunk:#14221e;
     --ink:#f1faf6; --ink-soft:#d1e1dc; --ink-mute:#a8bfbc;
   }
   html body :is(#contenu,.reader,.nav-chrome,footer,.hub-index) :is(h1,h2,h3,h4,h5,h6,p,li,a,button,summary,select,input,label,td,th,small,span,dt,dd,strong,bdi,blockquote,.font-serif,.font-mono,.titre-reprise):not(.flag-emoji) {
@@ -279,7 +279,7 @@
 
 /* AMH visual system — compact chrome; the science and chart encodings remain unchanged. */
 @media screen {
-  html:not([data-theme=nuit]) {--paper:#f7f7f3;}
+  html:not([data-theme=nuit]) {--paper:#f7f5ef;}
   html[data-theme=nuit] {--hub-map:#d2ded8;}
   nav.nav-chrome > .border-b > div {height:3.65rem!important;}
   .nav-chrome .marque-accueil {transform:scale(.86);transform-origin:left center;}

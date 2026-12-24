@@ -42,8 +42,8 @@ function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
     </div>
     <div className="story-evidence">
       <div className={'story-proofs'+(proofs.length>1?' story-proofs--pair':'')}>
-        {proofs.map(({value,label,detail})=><div className="story-proof" key={label}>
-          <strong>{value}</strong><span>{label}</span>{detail && <small>{detail}</small>}
+        {proofs.map(({value,label,detail,share,steps})=><div className="story-proof" key={label}>
+          <strong>{value}</strong><span>{label}</span>{detail && <small>{detail}</small>}{share!=null&&<div aria-hidden="true" className="analytic-share" style={{'--share':share+'%'}}/>}{steps&&<div className="analytic-threshold" aria-hidden="true">{Array.from({length:steps[1]},(_,i)=><i key={i} data-filled={i<steps[0]}/>)}</div>}
         </div>)}
       </div>
       <p className="story-limit">{limit}</p>
@@ -108,15 +108,15 @@ export function GovernanceStory({lang,view='au'}){
     headingId={L('visas-en-afrique-edition-2026','visa-openness-in-africa-2026')}
     title={L('Visas en Afrique · édition 2026','Visa openness in Africa · 2026')}
     lead={L('L’exemption de visa facilite l’entrée, mais ne confère pas automatiquement un droit de résidence ou de travail. En 2026, le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités africaines selon l’indice. Consultez ensuite les règles nationales de séjour.','Visa exemptions facilitate entry but do not automatically confer residence or employment rights. In 2026, Benin, The Gambia, Rwanda and Togo grant this exemption to all 53 other African nationalities according to the index. Next, consult national stay rules.')}
-    proofs={[{value:percent(100*visaFree/pairs,lang),label:L('Combinaisons nationalité–destination sans visa en 2026','Visa-free nationality–destination pairs in 2026'),detail:L('28,2 % en 2025','28.2% in 2025')}]}
+    proofs={[{value:percent(100*visaFree/pairs,lang),share:100*visaFree/pairs,label:L('Combinaisons nationalité–destination sans visa en 2026','Visa-free nationality–destination pairs in 2026'),detail:L('28,2 % en 2025','28.2% in 2025')}]}
     limit={L('Chaque combinaison compte une fois, indépendamment du nombre de voyageurs ; une formalité d’entrée peut subsister. Cette mesure ne compte pas les passages.','Each pair counts once, regardless of traveller numbers; other entry formalities may still apply. This measure does not count crossings.')}
     refs={[source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)]}/>;
   return <Story lang={lang} kicker={L('GOUVERNANCE','GOVERNANCE')}
     title={L('Mise en œuvre des engagements continentaux','Implementation of continental commitments')}
     lead={L('L’Union africaine formule des engagements communs, les communautés économiques régionales organisent des formes de circulation propres à leurs membres et les États en traduisent la portée dans leurs règles et procédures. Cet « entre-deux national » est un espace d’action, d’arbitrage et parfois de blocage. Les engagements ne se traduisent pas automatiquement en droits effectifs.','The African Union formulates shared commitments, regional economic communities organise mobility arrangements for their members, and states translate their reach into rules and procedures. This “national in-between” is a space for action, trade-offs and sometimes obstruction. Commitments do not automatically become effective rights.')}
     proofs={[
-      {value:deposits+'/15',label:L('Dépôts · Protocole de libre circulation','Deposits · Free Movement Protocol'),detail:L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')},
-      {value:percent(100*visaFree/pairs,lang),label:L('Combinaisons permettant une entrée sans visa','Nationality–destination pairs allowing visa-free entry'),detail:fmt(pairs,lang,0)+' '+L('combinaisons · AVOI 2026','pairs · AVOI 2026')}
+      {value:deposits+'/15',steps:[deposits,15],label:L('Dépôts · Protocole de libre circulation','Deposits · Free Movement Protocol'),detail:L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')},
+      {value:percent(100*visaFree/pairs,lang),share:100*visaFree/pairs,label:L('Combinaisons permettant une entrée sans visa','Nationality–destination pairs allowing visa-free entry'),detail:fmt(pairs,lang,0)+' '+L('combinaisons · AVOI 2026','pairs · AVOI 2026')}
     ]}
     limit={L('Deux mesures distinctes : ni les dépôts ni les dispenses de visa ne comptent les voyages, le droit de séjour ou l’accès à l’emploi.','Two different measures: neither deposits nor visa exemptions measure actual journeys, residence rights or access to employment.')}
     refs={[source('AU · Free Movement Protocol · 2023',treatyLists.free_movement.url),source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)]}

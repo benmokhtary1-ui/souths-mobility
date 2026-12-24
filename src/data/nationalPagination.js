@@ -1,5 +1,5 @@
 import {nationalOriginPriority} from './nationalIndicators.js';
-export const NATIONAL_PAGE_SIZE=100;
+export const NATIONAL_PAGE_SIZE=25;
 export const nationalReportKey=s=>s.reportKey||s.url.split('#')[0];
 export function groupNationalRows(rows,lang='fr',sort=true){
  const grouped=new Map();

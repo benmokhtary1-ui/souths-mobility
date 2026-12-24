@@ -631,3 +631,47 @@
   html body #contenu #parcours li>a {min-height:64px;gap:.28rem .5rem;padding:.55rem .7rem!important}
   #contenu #parcours .journey-token {font-size:1.2rem}
 }
+
+/* Documentary collections are a focused reading selection, with the complete
+   directory always available through search, scope controls and exports. */
+@media screen {
+ html body #contenu .resource-index {display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch}
+ html body #contenu .resource-index>button {display:flex;gap:.5rem;align-items:center;justify-content:space-between;min-width:0;min-height:44px;padding:.4rem .65rem;border:1px solid var(--rule-strong);border-radius:.4rem;background:var(--paper-raised);color:var(--ink);font-size:var(--compact-size);font-weight:650}
+ html body #contenu .resource-index>button[aria-pressed=true] {background:var(--accent-lavis);border-color:var(--accent-deep);color:var(--accent-deep)}
+ html body #contenu .resource-index>button b {font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+ html body #contenu .glossary-term-list {display:grid;gap:.35rem}
+ html body #contenu .glossary-collection {padding:1rem!important;margin-block:.55rem!important}
+ html body #contenu .reading-index {display:flex;align-items:baseline;gap:.35rem .85rem;flex-wrap:wrap;padding:.3rem 0 .5rem;margin-block:.35rem 0!important;color:var(--ink-soft);font-size:var(--compact-size);line-height:1.35}
+ html body #contenu .reading-index-label {font-weight:700;color:var(--ink);white-space:nowrap}
+ html body #contenu .reading-index ul {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .85rem;list-style:none;padding:0;margin:0;min-width:0}
+ html body #contenu .reading-index li {margin:0;padding:0}
+ html body #contenu .reading-index a {display:inline-flex;align-items:center;min-height:28px;color:var(--accent-deep);font-weight:650;text-decoration:underline;text-underline-offset:.16em}
+ html body #contenu .reading-index a:focus-visible {outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:.2rem}
+ html body #contenu :is(#framing-evidence-title,#framing-references-title,#methode) {scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1.65rem)!important}
+}
+@media screen and (max-width:550px){
+ html body #contenu .resource-index>button {flex:1 1 42%;padding:.4rem .5rem}
+ html body #contenu .glossary-collection {padding:.65rem!important}
+}
+
+/* Final evidence-first long dossiers: stable targets and dates attached to the measure. */
+@media screen {
+  html body #contenu :is(.dossier-anchor,#communaute,#gcm-objectives-title,#note-exports,#telechargements) {
+    scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1.65rem)!important;
+  }
+  html body #contenu .frise-source-date {
+    display:flex;justify-content:center;align-items:center;min-height:24px;
+    color:var(--accent-deep);font-size:clamp(10px,1.1vw,12px);font-variant-numeric:tabular-nums;
+    text-decoration:underline;text-underline-offset:.12em;white-space:nowrap;
+  }
+}
+@media screen and (max-width:680px) {
+  html body #contenu .frise-source-date {grid-column:1/-1;grid-row:3;justify-self:start;text-align:start;white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:var(--compact-size);}
+}
+/* Anchors below governance chapters must use their actual height, not the
+   historic 620px intrinsic placeholder (which expands on mobile scrolling). */
+@media screen {
+  html body main#contenu[data-section=governance] .chapitre {
+    content-visibility:visible;contain-intrinsic-size:none;
+  }
+}

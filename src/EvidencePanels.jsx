@@ -82,9 +82,17 @@ export function LabourTrend({lang,exportRows}){
     setYear(2010+Math.round(12*Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))));
   }
   const fmt=n=>n.toLocaleString(lang,{minimumFractionDigits:1});
-  return <section className="evidence-panel">
+  return <section id="labour-series" tabIndex={-1} className="evidence-panel">
     <h2>{L('Population active migrante en Afrique','Migrant labour force in Africa')}</h2>
+    <figure className="labour-composition">
+      <figcaption>{L('Migrants internationaux en âge de travailler · 2022','Working-age international migrants · 2022')}</figcaption>
+      <div className="labour-composition-value"><bdi>{L('13,1','13.1')} M</bdi><span>{L('actifs sur 20,4 M','in the labour force out of 20.4 M')}</span></div>
+      <div className="labour-composition-track" aria-hidden="true"><i style={{width:'64%'}}/><span>64 %</span></div>
+      <div className="labour-composition-key"><span>{L('En emploi ou au chômage','Employed or unemployed')}</span><span>{L('Hors population active','Outside the labour force')}</span></div>
+      <small>{L('Taux d’activité publié : 64 %. UA · JLMP · 4e édition, fig. 3.6–3.7.','Published labour force participation rate: 64%. AU · JLMP · 4th edition, fig. 3.6–3.7.')}</small>
+    </figure>
     <p>{L('En 2022, 13,1 des 20,4 millions de migrants internationaux en âge de travailler étaient actifs (64 % selon le JLMP), dont 6,1 millions âgés de 15 à 35 ans. La population active comprend les personnes en emploi et au chômage.','In 2022, 13.1 of 20.4 million working-age international migrants were in the labour force (64% according to JLMP), including 6.1 million aged 15–35. The labour force includes employed and unemployed people.')}</p>
+    <h3>{L('Évolution de la population active migrante · 2010–2022','Change in migrant labour force · 2010–2022')}</h3>
     <div className="trend-stage">
       <div className="trend-values" aria-live="polite">
         <strong>{year}</strong>

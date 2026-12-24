@@ -56,11 +56,11 @@
 /* Shared screen layout. Keep the print stylesheet independent. */
 @media screen {
   :root:not([data-theme="nuit"]) {
-    --paper:#f6f8fa; --paper-sunk:#ebf0f4; --ink:#101e2c; --ink-soft:#2e4153;
+    --paper:#f7f5ef; --paper-sunk:#eeebe3; --ink:#142d29; --ink-soft:#304941;
     --ink-mute:#526372; --muted:#526372; --rule:#dce4e9; --rule-strong:#b8c7d1;
   }
   :root[data-theme="nuit"] {
-    --paper:#0d1620; --paper-raised:#152331; --paper-sunk:#0a111a;
+    --paper:#101d1a; --paper-raised:#172a25; --paper-sunk:#0e1916;
     --ink:#f4f7f8; --ink-soft:#d3dfe9; --ink-mute:#acbdcc; --muted:#acbdcc;
     --rule:#304353; --rule-strong:#4d6375;
   }
@@ -81,7 +81,7 @@
   #contenu .overflow-x-auto:focus-visible { border-radius:.65rem; outline:2px solid var(--accent) }
 
   /* Navigation */
-  nav.nav-chrome { background:#0b1725 !important; box-shadow:0 3px 18px #00162e12 !important; color:#fff }
+  nav.nav-chrome { background:#102a24 !important; box-shadow:0 3px 18px #00162e12 !important; color:#fff }
   .nav-chrome > .border-b { border-color:#ffffff19 !important }
   .nav-chrome > .border-b > div { height:4.4rem }
   .barre-outils :is(.prefs-btn,.recherche-btn), .hub-language, .hub-all {

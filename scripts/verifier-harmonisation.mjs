@@ -39,7 +39,11 @@ console.log('Mesure commune, bandeaux courts, pied compact et logo agrandi avec 
 const home=readFileSync('src/HomeOpening.jsx','utf8'),journey=readFileSync('src/ReadingJourney.jsx','utf8'),nav=readFileSync('src/HubNavigation.jsx','utf8');
 const homeComponent=home.slice(home.indexOf('export function HomeNote'),home.indexOf('export function ProjectAnalysis'));
 assert.equal((homeComponent.match(/<OpeningArt /g)||[]).length,1);
-assert.ok(homeComponent.indexOf('project-intro-text')<homeComponent.indexOf('<OpeningArt'));
+assert.ok(homeComponent.indexOf('project-intro-teaser')<homeComponent.indexOf('<OpeningArt'));
+assert.ok(homeComponent.indexOf('<OpeningArt')<homeComponent.indexOf('project-intro-text'));
+assert.match(homeComponent,/note\.home\[0\]\.slice\(0,leadEnd\)/);
+assert.match(homeComponent,/note\.home\[0\]\.slice\(leadEnd\)\.trim\(\),\.\.\.note\.home\.slice\(1\)/);
+assert.match(homeComponent,/remaining\.map/);
 assert.ok(!app.includes('function AtlasPreview'));
 assert.ok(app.indexOf('<HomeNote lang={lang}')<app.indexOf('<ReadingJourney lang={lang}'));
 assert.ok(journey.includes('export function JourneyIdentity')&&journey.includes('context="home"')&&nav.includes('<JourneyIdentity stage={stage}'));

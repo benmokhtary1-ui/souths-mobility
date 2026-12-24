@@ -1,5 +1,5 @@
 import React,{useId} from 'react';
-import {ArrowDown, ArrowRight, ExternalLink} from 'lucide-react';
+import {ArrowRight, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
@@ -8,6 +8,7 @@ import {voices} from './data/africanEvidence.js';
 import {censusQuestionDepth, base2010} from './data/measurement.js';
 import {africaCountryPaths,AFRICA_VIEWBOX} from './africaMapPaths.js';
 import './opening.css';
+import DossierIndex from './DossierIndex.jsx';
 
 const format=(value,lang,maximumFractionDigits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits}).format(value);
 const percent=(value,lang)=>format(value,lang)+(lang==='fr'?' %':'%');
@@ -94,15 +95,19 @@ function EvidenceFigure({id,lang}) {
 export function HomeNote({lang,exportsBar}){
   const L=faireL(lang);
   const note=openingNote(lang);
+  const leadEnd=note.home[0].indexOf('. ')+1;
+  const lead=note.home[0].slice(0,leadEnd), remaining=[note.home[0].slice(leadEnd).trim(),...note.home.slice(1)];
   return <article id="note" className="project-intro" aria-labelledby="opening-title" tabIndex={-1}>
     <header className="project-intro-heading">
       <span className="essay-kicker">{L('Note de projet','Project note')}</span>
       <h2 id="opening-title">{note.title}</h2>
+      <a className="opening-first-proof" href={L('/fr/verification','/en/evidence')}>{L('Commencer par les preuves','Start with the evidence')}<ArrowRight size={16} aria-hidden="true"/></a>
     </header>
     <div className="project-intro-copy">
-      <div className="project-intro-text">{note.home.map((p,i)=><p key={i}>{p}</p>)}</div>
-      <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a>
+      <p className="project-intro-teaser">{lead}</p>
       <div className="home-proof"><OpeningArt lang={lang}/></div>
+      <div className="project-intro-text">{remaining.map((p,i)=><p key={i}>{p}</p>)}
+      <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a></div>
     </div>
     {exportsBar}
   </article>;
@@ -119,9 +124,15 @@ export function ProjectAnalysis({lang,exportsBar}){
   })}</span>;
   return <article id="note" className="project-analysis framing-essay" aria-labelledby="full-note-title">
     <header className="project-intro-heading">
-      <div className="framing-meta"><span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span><a href="#methode">{L('Accéder à la méthode','Go to method')}<ArrowDown size={14} aria-hidden="true"/></a></div>
+      <div className="framing-meta"><span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span></div>
       <h1 id="full-note-title">{note.title}</h1>
       <p className="project-lead">{note.lead}</p>
+      <DossierIndex lang={lang} items={[
+        ['framing-evidence-title','Repères empiriques','Empirical evidence'],
+        ['framing-references-title','Références','References'],
+        ['methode','Méthode','Method'],
+        ['telechargements','Téléchargements','Downloads']
+      ]}/>
     </header>
     <div className="framing-copy">
       {note.orientation.map((p,i)=><p key={i}>{p}</p>)}

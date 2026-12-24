@@ -22,12 +22,13 @@ assert.equal(readCorridor('?pair=999-999&year=2024'),null);
 assert.equal(readCorridor('?pair=12-24&year=2026'),null);
 console.log('4 étapes, 79 affirmations et 2 862 couples × 8 millésimes · liens FR/EN vérifiés.');
 
-// User-requested reading order: the evidence needed to interpret the chart
-// precedes the comparison itself. No implicit reorder through rendering.
+// User-requested second-cycle order: an operational comparison first, then
+// transparent coverage and survey context. The comparator remains the third tab.
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
 const dataView=app.split('const TabDataStats =')[1].split('const DispersionMillesimes =')[0];
 const coverage=dataView.indexOf('<Coverage lang={lang}'),survey=dataView.indexOf('<SurveyPanel lang={lang}'),comparison=dataView.indexOf('<EvidenceLab lang={lang}');
-assert.ok(coverage>=0 && coverage<survey && survey<comparison,'coverage → survey → comparator');
+const nationalComparison=dataView.indexOf('<NationalComparisonExplorer lang={lang}');
+assert.ok(comparison>=0 && comparison<nationalComparison && nationalComparison<coverage && coverage<survey,'comparator → national comparison → coverage → survey');
 const media=app.split('const authorMedia = [')[1].split('const mediaKindStyle')[0];
 const appearances=[...media.matchAll(/\brole: \{/g)].length;
 assert.ok(appearances>=13);
@@ -129,7 +130,7 @@ console.log('Non-régression : ordre des téléchargements, révisions JLMP visi
 // its claim, and the critical apparatus follows without repeating the answer.
 // Printed records must still contain the full result and source references.
 const carousel=app.split('function EvidenceCarousel(')[1].split('const TabEvidenceCheck')[0];
-assert.ok(carousel.includes('<ClaimHeading fiche={selected} lang={lang}/>'));
+assert.ok(carousel.includes('<ClaimHeading fiche={selected} lang={lang} plate/>'));
 assert.ok(carousel.includes('<ClaimResult fiche={selected} lang={lang} plate/>'));
 assert.ok(carousel.includes('<ClaimSources fiche={selected} lang={lang}/>'));
 assert.ok(carousel.indexOf('claim-carousel-nav')<carousel.indexOf('key={selected.id} data-direction'));
@@ -148,3 +149,13 @@ assert.ok(app.includes('pairedRanksFor(scope')&&app.includes('compareFirst:duo[0
 assert.ok(app.indexOf('<ClassementCouche')<app.indexOf('Indicateurs et sources des fiches pays'));
 assert.ok(flow.includes('.atlas-reading-panel>aside{display:block!important}'));
 console.log('Atlas : carte stable, comparaison de pays, légende visible et classement avant méthode.');
+
+// Country views are independent of exports; previous documentary anchors remain permanent.
+assert.match(app,/const PROFILE_VIEWS=\[/);
+for(const pair of [['demography','m2'],['geography','m1'],['economy','m3']])assert.ok(app.includes("key:'"+pair[0]+"',anchor:'"+pair[1]+"'"));
+for(const m of ['m1','m2','m3','m4','m5'])assert.ok(app.includes('id="fiche-'+m+'"'));
+assert.ok(app.indexOf('<NationalProfileSummary record={nationalRecord}')>app.indexOf('id="fiche-m2"'));
+assert.ok(!app.includes('<NationalThematicSnapshot'));
+assert.equal((app.match(/<NationalComparisonExplorer lang=\{lang\}\//g)||[]).length,1);
+assert.ok(app.includes('id="source-methods"')&&app.includes('id="profile-downloads"'));
+console.log('Three actual country views, unified measures, register and canonical comparison checked.');

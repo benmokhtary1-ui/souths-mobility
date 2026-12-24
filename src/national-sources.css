@@ -155,3 +155,35 @@
 #contenu .national-divergences article{padding:.6rem 0;border-bottom:1px solid var(--amh-rule, #a1a1a1)}
 #contenu .national-divergences h4{font-size:1rem;margin:0 0 .3rem}
 #contenu .national-divergences ul{padding-left:1.25rem;margin:.3rem 0;font-size:.9rem}
+
+/* One statistical layout regardless of producer, with three always-visible country views. */
+@media screen {
+ html body main#contenu.reader.profile-page .profile-tabs.profile-three {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;align-items:stretch;padding:.45rem}
+ html body main#contenu.reader.profile-page .profile-tabs.profile-three>button {display:block!important;min-width:0;min-height:44px;white-space:normal;line-height:1.2;font-size:clamp(.78rem,2.8vw,.95rem);padding:.4rem .15rem;text-align:center;overflow-wrap:anywhere}
+ #contenu .profile-measures .fiche-releve-ligne {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:baseline;gap:.5rem;min-width:0;padding-block:.4rem}
+ #contenu .profile-measures .fiche-releve-ligne>dd {overflow-wrap:anywhere;white-space:normal;text-align:end;font-size:clamp(1.08rem,2vw,1.45rem);line-height:1.25}
+ #contenu .profile-measures .fiche-releve-ligne>dd small {display:block;font:400 .74rem/1.35 var(--sans);color:var(--ink-mute)}
+ #contenu .profile-measures .fiche-releve-ligne>dt {min-width:0;font-weight:600}
+ #contenu .profile-measures .national-compact-source {display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .35rem;font-size:.73rem;margin-top:.15rem}
+ #contenu .profile-measures a {color:var(--accent-deep);text-decoration:underline;text-underline-offset:.14em;overflow-wrap:anywhere}
+ #contenu .profile-measures:empty {display:none}
+ #contenu .profile-register-link {padding:.45rem 1rem;margin:0}
+ #contenu :is(#national-thematic-evidence,#profile-downloads,#source-methods,#national-lot-history){scroll-margin-block-start:calc(var(--hub-chrome-offset,7rem) + .7rem)}
+}
+@media screen and (max-width:850px){
+ #profile-chapters{scroll-margin-block-start:calc(var(--hub-chrome-offset,6rem) + .6rem)}
+}
+@media screen {
+ #contenu .source-reading-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+ #contenu .source-reading-views>a{display:flex;min-height:44px;align-items:center;justify-content:center;padding:.4rem;text-align:center;border:1px solid var(--rule);border-radius:.4rem}
+ #contenu .source-reading-views>a[aria-current=page]{background:var(--accent-lavis);font-weight:700;color:var(--accent-deep);border-color:var(--accent-deep)}
+ #contenu .national-country-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:.75rem}
+ #contenu .national-country-card{min-width:0;background:var(--paper-raised);border:1px solid var(--rule);border-radius:.6rem;padding:.8rem}
+ #contenu .national-country-card>header{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+ #contenu .country-register-measures>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.4rem;padding:.45rem 0;border-bottom:1px solid var(--rule);align-items:baseline}
+ #contenu .country-register-measures dt{font-size:.86rem;line-height:1.35}
+ #contenu .country-register-measures small{display:block;font-size:.72rem;line-height:1.3;color:var(--ink-mute)}
+ #contenu .country-register-measures dd{font-weight:700;text-align:end;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ #contenu .country-register-counts{display:flex;flex-wrap:wrap;gap:.3rem .6rem;font-size:.76rem;padding-top:.35rem}
+ #contenu .national-country-card a{color:var(--accent-deep);text-decoration:underline}
+}
