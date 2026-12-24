@@ -3557,7 +3557,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
                 </button>
               ))}
             </span>
-            <span className="text-[11px] font-semibold" style={{ color: 'var(--label)' }}>
+            <span className="text-[11px] font-semibold atlas-scale-direction" style={{ color: 'var(--label)' }}>
               {L('faible → élevé', 'low → high')}
             </span>
           </>
@@ -3576,7 +3576,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             )}
           </span>
         )}
-        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5">
+        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5 atlas-no-data">
           <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
           <span className="text-[11px]" style={{ color: 'var(--label)' }}>{indicator.key?.startsWith('national-')?L('effectif non localisé','count not located'):L('sans donnée','no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
         </span>}
@@ -5540,7 +5540,7 @@ const GovernanceCross = ({ lang }) => {
 
             )}</Prose>
   
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 gov-coefficients">
             {[
               { v: fmt(d.rhoGovAvoi), l: L('Gouvernance × ouverture visa', 'Governance × visa openness'),
                 s: 'ρ · Spearman · n = '+d.pts.length, tone: 'figure-ok' },
@@ -5549,7 +5549,7 @@ const GovernanceCross = ({ lang }) => {
               { v: fmt(d.rhoAvoiAnchor), l: L('Ouverture visa × ancrage', 'Visa openness × anchoring'),
                 s: 'ρ · Spearman · n = '+d.pts.length, tone: 'figure-ok' },
             ].map((k, i) => (
-              <div key={i} className="border border-slate-200 rounded p-4 lift">
+              <div key={i} className="gov-coefficient">
                 <div className={`text-2xl font-serif font-bold tabular-nums leading-none ${k.tone}`}>{k.v}</div>
                 <span className="surtitre mt-2" style={{ color: 'var(--label)' }}>{k.l}</span>
                 <span className="block text-[11px] mt-1" style={{ color: 'var(--label)' }}>{k.s}</span>
@@ -5563,8 +5563,8 @@ const GovernanceCross = ({ lang }) => {
   
           {/* Nuage de points : gouvernance en abscisse, ouverture en ordonnee,
               ancrage porte par la teinte. */}
-          <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+          <div className="gov-chart-reading">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5 gov-chart-legend">
               <span className="surtitre">
                 {L('Chaque point est un État', 'Each dot is a state')}
               </span>
@@ -5804,7 +5804,7 @@ const AnchoringMatrix = ({ lang }) => {
   
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
-            <p className="note-source matrix-scroll-hint">{L('Faites défiler le tableau dans les deux sens. Cliquez sur un en-tête pour trier.','Scroll the table in both directions. Select a column heading to sort.')}</p>
+            <p className="note-source matrix-scroll-hint">{L('Vert : dépôt enregistré ; gris : pas de dépôt enregistré. Trier par colonne.','Green: recorded deposit; grey: no recorded deposit. Sort by column.')}</p>
             <div className="overflow-x-auto border border-slate-200 deposit-scroll" tabIndex={0} role="region" aria-label={L("Matrice des dépôts, défilement vertical et horizontal","Deposit matrix, vertical and horizontal scrolling")}>
               <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
@@ -5821,8 +5821,8 @@ const AnchoringMatrix = ({ lang }) => {
                       <th scope="col" key={i.key} aria-sort={ordreDe(i.key)}
                           className="px-2 py-2 font-semibold text-slate-700 text-center whitespace-nowrap">
                         <button type="button" className="tri-col" onClick={() => setSortBy(i.key)}
-                                title={`${tr(i.full, lang)} — ${totals.find(t => t.key === i.key)?.n || 0}/${total}`}>
-                          {tr(i.short, lang)}
+                                title={`${tr(i.full, lang)} — ${totals.find(t => t.key === i.key)?.n || 0}/${total}`} aria-label={`${tr(i.full,lang)} · ${totals.find(t=>t.key===i.key)?.n||0}/${total}`}>
+                          <span className="matrix-full-label">{tr(i.short,lang)}</span><span className="matrix-compact-label" aria-hidden="true">{({constitutive:L('Acte','Act'),refugees_1969:'1969',kampala:'Kamp.',free_movement:L('Libre','Free')})[i.key]||tr(i.short,lang)}</span>
                           <em className="tri-compte">{totals.find(t => t.key === i.key)?.n || 0}</em>
                         </button>
                       </th>
@@ -5853,7 +5853,7 @@ const AnchoringMatrix = ({ lang }) => {
                   ))}
                 </tbody>
               </table>
-              {!filtered.length&&<p className="note-source matrix-empty" role="status">{L('Aucun pays correspondant.','No matching country.')}</p>}
+
             </div>
           </div>
         </div>
@@ -7304,7 +7304,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
   }
   const sharedStayGroups=[...stayGroups.values()].filter(group=>group.countries.length>1)
     .map(group=>({...group,id:'stay-common-'+group.countries[0].iso2}));
-  const stayScopeNote=c=>{const group=sharedStayGroups.find(g=>g.countries.includes(c));return group?<a className="stay-common-link" href={'#'+group.id}>{L('Champ commun (ci-dessus)','Shared scope (above)')} ↑</a>:tr(c.tableNotes,lang);};
+  const stayScopeNote=c=>{const group=sharedStayGroups.find(g=>g.countries.includes(c));return group?<a className="stay-common-link" href={'#'+group.id}>{L('Champ commun','Shared scope')} ↓</a>:tr(c.tableNotes,lang);};
   const exportRecsCSV = () => {
     const rows = recsClasses.map((r,i) => ({
       rec_id: r.id, name_fr: r.name.fr, name_en: r.name.en,
@@ -7507,10 +7507,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{tr({ fr: "Le principe de souveraineté laisse aux États une marge d’appréciation dans le respect du droit international. L’application de chaque mesure doit être appréciée au regard de l’ensemble des obligations pertinentes.", en: "The sovereignty principle leaves states a margin of discretion within international law. Each measure must be assessed against all relevant obligations." }, lang)}</Prose>
               </div>
 
-              <div>
-                <p className="surtitre">
-                  {tr({ fr: "Les dix principes directeurs (par. 15)", en: "The ten cross-cutting and interdependent guiding principles (para. 15)" }, lang)}
-                </p>
+              <EditorialDepth title={L("Les dix principes directeurs (par. 15)","Ten guiding principles (para. 15)")}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
                   {(tr({ fr: [
                     ["Centré sur les personnes", "traite les migrants comme des sujets de droit"],
@@ -7547,7 +7544,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                   ))}
                 </div>
                 <Prose className="text-xs text-slate-500 mt-3 leading-relaxed text-start" lang={lang}>{tr({ fr: "Ces dix principes forment la grille d’interprétation des 23 objectifs qui suivent, et aucun objectif ne se lit indépendamment d’eux. Comme le Pacte n’impose ni hiérarchie entre les principes ni méthode d’arbitrage lorsqu’ils entrent en tension, deux États peuvent appliquer le même objectif de bonne foi et parvenir à des politiques opposées, selon le principe auquel ils donnent le pas.", en: "These ten principles form the interpretive grid for the 23 objectives that follow, and no objective can be read independently of them. Since the Compact sets neither a hierarchy among the principles nor a method for arbitrating between them when they pull in opposite directions, two states may apply the same objective in good faith and arrive at opposed policies, depending on which principle they let prevail." }, lang)}</Prose>
-              </div>
+              </EditorialDepth>
 
 
             </AfricanCounterpoint>
@@ -7726,8 +7723,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                         )}
                       </div>
                       <div className="treaty-art">
-                        <span className="surtitre">{tr(fw.article.ref, lang)}</span>
-                        <Prose className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
+                        <EditorialDepth title={tr(fw.article.ref,lang)}>
+                          <Prose className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
+                        </EditorialDepth>
                         {fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
                       </div>
                     </article>
@@ -7766,6 +7764,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
                     </div>
 
+                      <EditorialDepth title={L("Chronologie des sessions","Session chronology")}>
                       <ul className="institution-sessions">
                         {stcSessions.map((s, idx) => (
                           <li key={idx} className="institution-session">
@@ -7778,6 +7777,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                           </li>
                         ))}
                       </ul>
+                      </EditorialDepth>
 
                   </div>
                   <div className="institution-group">
@@ -7798,6 +7798,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Créé en 2006 par la décision EX.CL/276(IX) du Conseil exécutif, le PAFoM est le processus consultatif continental de référence. Il s’est réuni pour la première fois à Accra en 2015. Il rassemble les États membres de l’UA, les CER, les processus régionaux de Rabat et de Khartoum et les agences onusiennes, pour façonner les politiques migratoires africaines.", en: "Created by Executive Council Decision EX.CL/276(IX) in 2006, PAFoM is the continent’s flagship consultative process; it first convened in Accra in 2015. It brings together AU member states, RECs, regional processes such as Rabat and Khartoum, and UN agencies to shape African migration policy." }, lang)}</Prose>
                     </div>
 
+                      <EditorialDepth title={L("Chronologie des sessions","Session chronology")}>
                       <ul className="institution-sessions">
                         {pafomSessions.map((s, idx) => (
                           <li key={idx} className="institution-session">
@@ -7809,6 +7810,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                           </li>
                         ))}
                       </ul>
+                      </EditorialDepth>
 
                   </div>
                 </div>
@@ -7986,14 +7988,6 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             </div>
 
             {!visibleCount&&<p role="status">{L('Aucun cas correspondant à la recherche.','No case matches the search.')} <button type="button" onClick={()=>setStayFilter('')}>{L('Effacer la recherche','Clear search')}</button></p>}
-            {!!sharedStayGroups.length&&<div className="stay-shared-notes">
-              {sharedStayGroups.map(group=><section id={group.id} className="stay-common dossier-anchor" key={group.id} tabIndex={-1}>
-                <h3>{tr(group.reference.instrument,lang)}</h3>
-                <p className="note-source">{L('Cas affichés concernés :','Displayed cases covered:')} {group.countries.map(c=>tr(c.name,lang)).join(' · ')}</p>
-                <p>{tr(group.reference.tableNotes,lang)}</p>
-                <Sources lang={lang} items={[{label:tr(group.reference.instrument,lang),url:group.reference.url}]}/>
-              </section>)}
-            </div>}
             {/* VUE : TABLEAU */}
             {matrixView === 'table' && (
               <div className="min-w-0 animate-in fade-in">
@@ -8116,6 +8110,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               </div>
             )}
             {visibleCount>12&&!stayFilter.trim()&&<button type="button" className="national-show-all" aria-expanded={allStayCases} onClick={()=>{setAllStayCases(!allStayCases);if(allStayCases)document.getElementById('stay-cases')?.scrollIntoView({block:'start'})}}>{allStayCases?L('Revenir aux 12 premiers cas','Return to the first 12 cases'):L('Afficher les '+visibleCount+' cas','Show all '+visibleCount+' cases')}</button>}
+            {!!sharedStayGroups.length&&<div className="stay-shared-notes">
+              {sharedStayGroups.map(group=><section id={group.id} className="stay-common dossier-anchor" key={group.id} tabIndex={-1}>
+                <h3>{tr(group.reference.instrument,lang)}</h3>
+                <p className="note-source">{L('Cas affichés concernés :','Displayed cases covered:')} {group.countries.map(c=>tr(c.name,lang)).join(' · ')}</p>
+                <p>{tr(group.reference.tableNotes,lang)}</p>
+                <Sources lang={lang} items={[{label:tr(group.reference.instrument,lang),url:group.reference.url}]}/>
+              </section>)}
+            </div>}
             <p id="national-thematic-evidence" className="note-source" tabIndex={-1}><a href={lang==='fr'?'/fr/donnees/sources':'/en/data/sources'}>{L('Dossiers nationaux et sources à télécharger','National dossiers and downloadable sources')} →</a></p>
 
           </div>

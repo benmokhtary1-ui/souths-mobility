@@ -41,7 +41,7 @@ const homeComponent=home.slice(home.indexOf('export function HomeNote'),home.ind
 assert.equal((homeComponent.match(/<OpeningArt /g)||[]).length,1);
 assert.ok(homeComponent.indexOf('project-intro-teaser')<homeComponent.indexOf('<OpeningArt'));
 assert.ok(homeComponent.indexOf('<OpeningArt')<homeComponent.indexOf('project-intro-text'));
-assert.ok(homeComponent.includes('intro.desc')&&homeComponent.includes('note.lead'));
+assert.ok(homeComponent.includes('intro.desc')&&homeComponent.includes('note.home[0]')&&homeComponent.includes('note.home[1]')&&home.includes('note.lead'));
 assert.ok(homeComponent.includes('id="home-title"')&&homeComponent.includes('id="note"'));
 assert.ok(homeComponent.indexOf('href="#reading-guide"')<homeComponent.indexOf('<OpeningArt'));
 assert.match(homeComponent,/<ReadingGuide lang=\{lang\}\/>/);
@@ -62,7 +62,8 @@ const {moroccoComparison,estimationNote,estimateReferences}=await import('../src
 assert.equal(JOURNEY_STEPS.length,4);
 for(const lang of ['fr','en']){
  const note=openingNote(lang);
- assert.ok(note.home[1].includes('?'));
+ assert.match(note.home[0],lang==='fr'?/projet indépendant.*gouvernance/:/independent research.*governance/);
+ assert.match(note.home[1],lang==='fr'?/recensements.*estimations internationales.*normes africaines/:/national censuses.*international estimates.*African norms/);
  assert.equal(note.referenceList.length,22);
  const guide=readingGuide(lang), keys=rows=>rows.flat().filter(Array.isArray).map(x=>x[0]);
  assert.equal(guide.short.length,7);assert.equal(guide.long.length,4);

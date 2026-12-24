@@ -82,8 +82,8 @@ export function openingNote(language='fr') {
       title:'Compter depuis l’Afrique',
       lead:'La manière de nommer, de mesurer et de représenter les mobilités participe déjà à leur gouvernance. Une meilleure connaissance des réalités africaines peut éclairer les choix publics.',
       home:[
-        'African Mobility Hub est une initiative indépendante de recherche et de données ouvertes. Son point de départ est l’Afrique, ses sociétés, ses territoires et ses institutions. Le travail, le commerce, les études, la vie familiale et la recherche de protection inscrivent les mobilités dans la vie quotidienne. Pour les étudier, le Hub rassemble des séries statistiques, des textes africains et internationaux et des observations de terrain.',
-        'Où vivent les personnes qui ont quitté leur pays ? Les stocks de migrants éclairent une partie des mobilités liées au travail, au commerce, aux études, à la vie familiale ou à la protection. Les déplacements internes, les passages frontaliers et l’exercice des droits exigent d’autres données.',
+        'Le débat sur les migrations africaines se construit souvent depuis les frontières des pays de destination, notamment européens. La place des mobilités entre pays africains invite à élargir ce regard. African Mobility Hub est un projet indépendant de recherche et de données ouvertes qui prend au sérieux ces réalités et la capacité d’action africaine en matière de gouvernance.',
+        'Le projet rapproche les recensements, les enquêtes et les registres des pays, les estimations internationales et les normes africaines. Il permet d’examiner les chiffres et leurs limites, mais aussi les réponses élaborées aux échelles nationale, régionale et continentale. L’ambition est de mieux éclairer les choix publics à partir de ces connaissances.',
         'Le Hub s’adresse aux décideurs publics, chercheurs, enseignants, étudiants, acteurs économiques et citoyens. Chacun peut confronter une affirmation aux sources, situer les mobilités dans le temps et l’espace, en étudier les enjeux pour les territoires et distinguer les engagements juridiques de leur application. Les données sont téléchargeables avec leurs unités, leurs dates et leurs limites, pour être examinées et réutilisées.'
       ],
       orientation:[
@@ -128,8 +128,8 @@ export function openingNote(language='fr') {
       title:'Counting from Africa',
       lead:'The way mobility is named, measured and represented is already part of its governance. A better understanding of African realities can inform public decisions.',
       home:[
-        'African Mobility Hub is an independent research and open-data initiative. Its starting point is Africa, its societies, territories and institutions. Work, trade, study, family life and the search for protection make mobility part of everyday life. To study these movements, the Hub brings together statistical series, African and international instruments and field observations.',
-        'Where do people who have left their country live? Migrant stocks illuminate some of the movements connected to work, trade, study, family life or protection. Internal displacement, border crossings and the exercise of rights require other data.',
+        'Debates on African migration often begin at the borders of destination countries, notably in Europe. The scale of mobility between African countries calls for a broader perspective. African Mobility Hub is an independent research and open-data project that takes these realities and African agency in migration governance seriously.',
+        'The project brings together national censuses, surveys and registers, international estimates and African norms. It enables readers to examine figures and their limits, alongside responses developed at national, regional and continental levels. Its ambition is to better inform public choices through that knowledge.',
         'The Hub is intended for public decision-makers, researchers, educators, students, economic actors and citizens. Readers can test claims against their sources, place mobility in time and space, consider its implications for different territories, and distinguish legal commitments from their implementation. Data can be downloaded with their units, dates and limitations for further examination and reuse.'
       ],
       orientation:[

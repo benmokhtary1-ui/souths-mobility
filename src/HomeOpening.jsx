@@ -33,13 +33,13 @@ export function OpeningArt({lang='fr'}) {
     <div className="opening-data-focus">
       <div className="opening-data-metric">
         <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
-        <p>{L('vivent dans un autre pays africain de ce périmètre.','live in another African country within this scope.')}</p>
+        <p>{L('résident dans un autre des 54 pays.','live in another of the 54 countries.')}</p>
       </div>
       <AfricaSilhouette />
     </div>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
     <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans un autre des 54 pays','in another of the 54 countries')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors des 54 pays','outside the 54 countries')}</span></div></div>
-    <div className="opening-data-caption"><a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('UN DESA 2024 · calcul AMH','UN DESA 2024 · AMH calculation')} <ExternalLink size={13} aria-hidden="true"/></a><span>{L('Origine : naissance ou, à défaut, citoyenneté. Stock de résidents, pas nombre de déplacements.','Origin: birth or, where unavailable, citizenship. Resident stock, not number of journeys.')}</span><a className="opening-data-source opening-proof-link" href={L('/fr/verification/001','/en/evidence/001')}>{L('Examiner ce chiffre','Examine this figure')} <ArrowRight size={15} aria-hidden="true"/></a></div>
+    <div className="opening-data-caption"><a className="opening-data-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">{L('UN DESA 2024 · calcul AMH','UN DESA 2024 · AMH calculation')} <ExternalLink size={13} aria-hidden="true"/></a><span>{L('Origine : naissance ou, à défaut, citoyenneté. Stock de résidents, pas nombre de déplacements.','Origin: birth or, where unavailable, citizenship. Resident stock, not number of journeys.')}</span><a className="opening-data-source opening-proof-link" href={L('/fr/verification/001','/en/evidence/001')}>{L('Vérifier le calcul','Verify the calculation')} <ArrowRight size={15} aria-hidden="true"/></a></div>
   </figure>;
 }
 
@@ -115,8 +115,8 @@ export function HomeNote({lang,intro,exportsBar}){
       <div className="project-intro-text">
         <span className="essay-kicker">{L('Note de projet','Project note')}</span>
         <h2 id="opening-title">{note.title}</h2>
+        <p>{note.home[0]}</p>
         <p>{note.home[1]}</p>
-        <p>{note.lead}</p>
         <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de projet complète','Read the full project note')} <ArrowRight size={17} aria-hidden="true"/></a>
       </div>
       <ReadingGuide lang={lang}/>

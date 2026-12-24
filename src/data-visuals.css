@@ -137,3 +137,59 @@
 @media screen and (max-width:850px){
   #contenu .compare-bars .compare-axis,#contenu .compare-bars[data-reference=true] .compare-axis,#contenu .compare-denominator{margin-inline:.4rem!important}
 }
+
+/* A common scientific reading scale: calm surface, fixed axis meanings,
+   centered plot and adjacent values instead of a full-width cinematic panel. */
+@media screen {
+  html body #contenu #comparateur .lab-scene{
+    max-width:64rem;width:100%;margin-inline:auto!important;
+    background:var(--accent-lavis)!important;color:var(--ink)!important;
+    border:1px solid var(--rule);border-radius:.4rem!important
+  }
+  html body #contenu #comparateur .lab-scene .pair-chart{
+    color:var(--ink)!important
+  }
+  html body #contenu #comparateur .lab-scene .evidence-plot{
+    --rule:color-mix(in srgb,var(--ink-mute) 20%,transparent);
+    --ink:var(--ink-mute);--paper:var(--paper-raised);--accent:var(--accent-deep);
+    border-color:var(--ink-mute);height:clamp(12rem,24vh,15rem)!important
+  }
+  html body #contenu #comparateur .lab-scene .evidence-plot i{width:9px;height:9px;background:var(--accent-deep)}
+  html body #contenu #comparateur .lab-scene .evidence-plot i[data-hit=true]{
+    background:var(--journey-bronze,#98612f);outline-color:var(--ink);box-shadow:0 0 0 3px #b77b3940
+  }
+  html body #contenu #comparateur .lab-scene :is(.probe-x,.probe-y){background:var(--journey-bronze-ink,#765025);opacity:.55}
+  html body #contenu #comparateur .lab-scene .probe-iso{background:#f3d9b6;color:#42270e}
+  html body #contenu #comparateur .lab-readout :is(.plot-producer,.lab-rank){color:var(--ink-soft)!important}
+  html body #contenu #comparateur .lab-readout>span{border-color:var(--rule);color:var(--ink)}
+  html body #contenu #comparateur .lab-readout>span b{color:var(--accent-deep)!important}
+  html body #contenu #comparateur .lab-readout :is(button,select){color:var(--ink)!important;background:var(--paper-raised)!important;border-color:var(--rule-strong)!important}
+  html body #contenu #comparateur .lab-stats{max-width:64rem;margin-inline:auto!important;align-items:start}
+  html body #contenu #comparateur .lab-stats>div{display:grid!important;align-content:start;justify-content:start;justify-items:start;gap:.3rem}
+  html body #contenu #comparateur .lab-stats>div>dt{line-height:1.35}
+  html body #contenu #comparateur .lab-stats>div>dd{margin:0!important}
+  html body #contenu #comparateur .lab-stats .rho-scale{max-width:100%}
+  html body #contenu #au-cross-comparison .gov-coefficients{max-width:50rem;margin-inline:auto;gap:1rem}
+  html body #contenu #au-cross-comparison .gov-coefficient{border-block-start:1px solid var(--rule);padding:.65rem 0;display:grid;gap:.2rem;align-content:start}
+  html body #contenu #au-cross-comparison .gov-coefficient :is(.surtitre,.block){margin:0!important}
+  html body #contenu #au-cross-comparison :is(.gov-chart-legend,.gov-plot-note,.gov-plot){max-width:50rem;margin-inline:auto!important}
+  html body #contenu #au-cross-comparison .gov-chart-legend{gap:.35rem .75rem;justify-content:space-between}
+  html body #contenu #au-cross-comparison .gov-plot{background:var(--accent-lavis);border-radius:.4rem}
+  html body #contenu #au-cross-comparison .gov-scatter{height:clamp(11rem,24vh,15.5rem);max-width:100%;margin:1.1rem 1rem 1.8rem 2.35rem}
+  html body #contenu #au-cross-comparison .gov-plot>figcaption{margin-inline-start:2.35rem}
+  html body #contenu #au-cross-comparison .gov-plot .gov-x-label{text-align:center!important}
+}
+@media screen and (max-width:600px){
+ html body #contenu #comparateur .lab-scene .evidence-plot{height:clamp(11rem,46vw,14rem)!important}
+ html body #contenu #comparateur .lab-scene .evidence-plot i{width:8px;height:8px}
+ html body #contenu #comparateur .lab-stats>div{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+ html body #contenu #comparateur .lab-stats>div>.rho-scale{grid-column:1/-1}
+ html body #contenu #au-cross-comparison .gov-coefficients{gap:.25rem}
+ html body #contenu #au-cross-comparison .gov-scatter{height:11.5rem;margin-inline:1.85rem .45rem}
+ html body #contenu #au-cross-comparison .gov-plot>figcaption{margin-inline-start:1.85rem}
+}
+@media screen{
+ html body #contenu #comparateur .lab-stats{width:100%!important}
+ html body #contenu #au-cross-comparison .gov-chart-reading>button{display:block;min-height:44px;margin-inline:auto!important}
+ html body #contenu#contenu #au-cross-comparison .gov-plot p.gov-x-label{text-align:center!important}
+}

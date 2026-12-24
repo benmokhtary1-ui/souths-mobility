@@ -168,8 +168,8 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
           {focal&&reverse&&<div className="bilateral-map-selected bilateral-map-reverse"><span>{label(reverse)}</span><bdi>{fmt(reverse[at])}</bdi></div>}
         <svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={L('Carte des stocks bilatéraux sélectionnés. Les liens peuvent être sélectionnés dans la liste.','Map of selected bilateral stocks. Links can be selected in the list.')}>
           <defs>
-            <marker id={uid+'-arrow'} markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L16 8 L0 16 Z" fill="#76c0a5"/></marker>
-            <marker id={uid+'-active'} markerWidth="22" markerHeight="22" refX="19" refY="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L22 11 L0 22 Z" fill="#ffcc86"/></marker>
+            <marker id={uid+'-arrow'} markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L16 8 L0 16 Z" fill="#24634e"/></marker>
+            <marker id={uid+'-active'} markerWidth="22" markerHeight="22" refX="19" refY="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L22 11 L0 22 Z" fill="#976128"/></marker>
           </defs>
           <g className="bilateral-land">{Object.entries(africaCountryPaths).map(([id,path])=><path key={id} d={path} data-highlight={selected&&String(selected[0])===id?"origin":selected&&String(selected[1])===id?"destination":undefined}/>)}</g>
           {drawn.filter(r=>r!==selected).concat(drawn.includes(selected)?[selected]:[]).map(r=>{

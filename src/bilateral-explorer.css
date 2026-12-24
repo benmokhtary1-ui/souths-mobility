@@ -146,3 +146,34 @@
  #contenu .bilateral-focal .bilateral-map-selected{margin:.65rem .8rem 0;line-height:1.3;padding-bottom:.4rem}
  #contenu .bilateral-focal .bilateral-map-reverse{margin-top:0;color:#d3e9e2;font-size:var(--compact-size)}
 }
+
+/* Cartography, not a cinematic panel. A large, flat white Africa is centered
+   within its geographic viewport; endpoint and arrow conventions are unchanged. */
+@media screen {
+  html body #contenu .bilateral-map{background:var(--paper-raised)!important;color:var(--ink)!important;border:1px solid var(--rule)!important;box-shadow:none!important}
+  html body #contenu .bilateral-map svg{background:#e5eee7!important;box-sizing:border-box;display:block;width:100%;height:clamp(25rem,50vw,38rem);padding:.6rem 0;max-height:none}
+  html body #contenu .bilateral-focal .bilateral-map svg{height:clamp(25rem,48vw,36rem)}
+  html body #contenu .bilateral-land{filter:drop-shadow(0 2px 2px #263f3526)}
+  html body #contenu .bilateral-land path{fill:#fff;stroke:#628073;stroke-width:.75}
+  html body #contenu .bilateral-land path[data-highlight=origin]{fill:#b5dfca;stroke:#24634e;stroke-width:1.3}
+  html body #contenu .bilateral-land path[data-highlight=destination]{fill:#f5d8ad;stroke:#976128;stroke-width:1.3}
+  html body #contenu .bilateral-trace{stroke:#24634e}
+  html body #contenu .bilateral-link[data-active=true] .bilateral-trace{stroke:#976128}
+  html body #contenu .bilateral-link circle{fill:#976128;stroke:#fff}
+  html body #contenu .bilateral-map figcaption{color:var(--ink)!important;background:var(--paper-raised)!important;border-color:var(--rule);padding:.65rem .8rem!important}
+  html body #contenu .bilateral-map-selected{color:var(--ink)!important;border-color:var(--rule)}
+  html body #contenu .bilateral-map-selected bdi{color:var(--accent-deep)!important}
+  html body #contenu .bilateral-legend .origin-swatch{background:#b5dfca;border-color:#24634e}
+  html body #contenu .bilateral-legend .residence-swatch{background:#f5d8ad;border-color:#976128}
+  html body #contenu .bilateral-coverage :is(bdi,small){color:var(--ink)!important}
+  html body #contenu .bilateral-coverage-track{background:var(--paper-sunk);border-color:var(--rule)}
+  html body #contenu .bilateral-coverage-track .coverage-segment-0{background:#37775b}
+  html body #contenu .bilateral-coverage-track .coverage-segment-1{background:#b27b42}
+  html body #contenu .bilateral-coverage-track .coverage-segment-2{background:repeating-linear-gradient(135deg,#d4dcd7 0 2px,#7b9184 2px 5px)}
+  html body #contenu .bilateral-coverage>span{border-color:#37775b}
+  html body #contenu .bilateral-coverage>span:nth-child(2){border-color:#b27b42}
+  html body #contenu .bilateral-coverage>span:nth-child(3){border-color:#7b9184}
+}
+@media screen and (max-width:850px){
+  html body #contenu :is(.bilateral-map,.bilateral-focal .bilateral-map) svg{height:clamp(23rem,128vw,36rem);padding:.5rem 0}
+}

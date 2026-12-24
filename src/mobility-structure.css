@@ -42,3 +42,32 @@
   #contenu[data-section=mobilites] :is(select,summary){scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + 1rem)}
   #contenu[data-section=mobilites] .corridor-subject{margin-block:.3rem .55rem}
 }
+
+/* Labour charts: a modest reading width and a low, legible plotting field. */
+@media screen {
+  html body #contenu #labour-series :is(.trend-stage,.labour-composition){
+    width:100%;max-width:50rem;margin-inline:auto!important
+  }
+  html body #contenu #labour-series .trend-canvas{height:clamp(7.5rem,17vw,11rem);margin-block:1.4rem .4rem}
+  html body #contenu #labour-series .trend-values{gap:.45rem 1rem}
+  html body #contenu #labour-series .trend-values strong{font-size:1.55rem}
+  html body #contenu #labour-series .labour-composition-value bdi{font-size:clamp(1.8rem,3vw,2.65rem)}
+  html body #contenu #labour-series .labour-composition-track{height:1.55rem}
+  html body #contenu[data-section=mobilites] .strategic-reading .strategic-figure{max-width:50rem}
+}
+
+/* Both alternative corridor views use the same quiet geographic plate. */
+@media screen {
+  html body main#contenu[data-section=mobilites] .atlas-route-stage svg{
+    background:#e5eee7!important;height:clamp(25rem,48vw,36rem)!important;padding:.6rem 0!important;border-radius:.25rem
+  }
+  #contenu[data-section=mobilites] .atlas-route-stage .flux-continent{filter:drop-shadow(0 2px 2px #263f3526)}
+  #contenu[data-section=mobilites] .atlas-route-stage .flux-continent path{fill:#fff;stroke:#628073;stroke-width:1.2}
+  #contenu[data-section=mobilites] .atlas-route-stage .flux-corridors path{stroke:#24634e}
+  #contenu[data-section=mobilites] .atlas-route-stage .flux-corridors path.deplacement{stroke:#976128}
+  #contenu[data-section=mobilites] .atlas-route-stage .flux-escales circle{fill:#976128}
+  #contenu[data-section=mobilites] .atlas-route-stage .flux-grains circle{fill:#976128}
+}
+@media screen and (max-width:850px){
+  html body main#contenu[data-section=mobilites] .atlas-route-stage svg{height:clamp(23rem,128vw,36rem)!important;padding:.5rem 0!important}
+}

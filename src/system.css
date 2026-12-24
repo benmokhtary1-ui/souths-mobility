@@ -500,10 +500,10 @@
      jade discret et un interligne commun. Les couleurs de statut et les
      valeurs de la matrice thermique restent des informations, pas un décor. */
   html body :is(#contenu[data-section],.reader) {
-    --table-row-pad:3px;
+    --table-row-pad:1.5px;
     --table-cell-pad:clamp(5px,.65vw,9px);
-    --table-head-pad:5px;
-    --table-leading:1.3;
+    --table-head-pad:3px;
+    --table-leading:1.2;
     --table-head:var(--paper-sunk);
     --table-rule:var(--rule);
   }
@@ -1089,4 +1089,9 @@
 }
 @media screen and (min-width:850px) {
   html body #contenu[data-section] .section-story--analysis {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+}
+
+/* Dense rows must not shrink independent source-link targets. */
+@media screen{
+ html body #contenu table .coverage-source a{display:inline-block;min-height:26px;max-width:100%;padding-block:3px;vertical-align:middle;line-height:1.25!important}
 }
