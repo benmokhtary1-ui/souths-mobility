@@ -146,16 +146,17 @@ export function renderReport(doc, tightFlow=false) {
   const start=()=>{
     page={ops:[],links:[]};pages.push(page);
     const first=pages.length===1;
-    rect(0,0,W,first?114:62,'0B2230');
-    rect(0,0,6,first?114:62,gold);
+    const bandeau=first?(doc.directory?98:114):62;
+    rect(0,0,W,bandeau,'0B2230');
+    rect(0,0,6,bandeau,gold);
     page.ops.push('q .31 0 0 .31 37 '+(H-46)+' cm /Brand Do Q');
     text('African Mobility Hub',74,36,15,3,white,171);
     text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'AFE0D8',289);
     if(first){
-      text(doc.title,X,82,28,3,white);
-      text(doc.subtitle,X,101,10,1,'C6DFE2');
+      text(doc.title,X,doc.directory?72:82,doc.directory?24:28,3,white);
+      text(doc.subtitle,X,doc.directory?87:101,10,1,'C6DFE2');
     }
-    y=first?(doc.brief?129:139):(doc.brief?75:87);
+    y=first?(doc.directory?113:doc.brief?129:139):(doc.directory?73:doc.brief?75:87);
   };
   const room=h=>{if(y+h>bottom)start();};
   start();
@@ -252,7 +253,49 @@ export function renderReport(doc, tightFlow=false) {
       start();
     }
   }
-  for(const block of doc.blocks){
+  // Dense catalogues are references rather than essays. Two independent
+  // columns preserve all entries, including long definitions, and clickable
+  // links. No truncation or tiny type. A section heading repeats on a new column.
+  function renderDirectory(){
+    const gap=15,colWidth=(width-gap)/2,inner=colWidth-7;
+    let col=0,columnTop=y,leftEnd=y;
+    const x=()=>X+col*(colWidth+gap);
+    const advance=()=>{
+      if(col===0){leftEnd=y;col=1;y=columnTop;}
+      else {start();col=0;columnTop=y;leftEnd=y;}
+    };
+    function drawRows(rows,size,font,color,step,indent=0){
+      for(const row of rows){text(row,x()+indent,y+size,size,font,color,inner-indent);y+=step;}
+    }
+    for(const block of doc.blocks){
+      if(!block.cards?.length)throw new Error('Directory blocks must consist of entries');
+      let needHeading=true;
+      const head=wrap(block.title,11.8,2,inner-8),headH=head.length*14+7;
+      for(const card of block.cards){
+        const title=wrap(card.title,10.5,2,inner-8);
+        const body=(card.paragraphs||[card.body]).flatMap(p=>wrap(p,9.7,1,inner));
+        const note=wrap(card.note,8.9,1,inner);
+        const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9,1,inner-9)}));
+        const h=title.length*12.6+body.length*11.8+note.length*10.8+refs.reduce((sum,r)=>sum+r.rows.length*11.1+2,0)+10;
+        if(h+headH>bottom-columnTop)throw new Error('Directory entry exceeds a column');
+        if(y+h+(needHeading?headH:0)>bottom){advance();needHeading=true;}
+        if(needHeading){
+          rect(x(),y+1,2,head.length*14,gold);
+          drawRows(head,11.8,2,ink,14,7);y+=7;needHeading=false;
+        }
+        rect(x(),y,colWidth,.5,line);y+=3;
+        const top=y;drawRows(title,10.5,2,teal,12.6);
+        if(card.url){text('>',x()+colWidth-7,top+10,9.5,2,gold,7);link(card.url,x(),top,colWidth,y-top+1);}
+        drawRows(body,9.7,1,ink,11.8);
+        if(note.length)drawRows(note,8.9,1,muted,10.8);
+        for(const r of refs){y+=2;const top=y;text('>',x(),y+9,9,2,gold);drawRows(r.rows,9,1,teal,11.1,9);link(r.url,x(),top,colWidth,y-top);}
+        y+=7;
+      }
+    }
+    if(col===1)y=Math.max(y,leftEnd);
+  }
+  if(doc.directory)renderDirectory();
+  else for(const block of doc.blocks){
     if(block.rows?.length){
       const {cols,rows}=block;
       const numericColumns=cols.map((_,j)=>j>0&&rows.every(r=>r[j]==null||/^[\d\s.,%/–—:+-]+$/.test(String(r[j]))));

@@ -29,12 +29,15 @@ const deposits=k=>all.filter(c=>c.au_treaties[k]).length;
 const depth=key=>censusQuestionDepth.find(c=>c.key===key).states;
 const pct=(a,b)=>100*a/b;
 
-export function countryReading(c,lang){
+export function countryReading(c,lang,compact=false){
   const start=Number(c.history?.find(row=>row.year===1990)?.value);
   const end=Number(c.history?.find(row=>row.year===2024)?.value);
   if(!start || !Number.isFinite(end))return '';
   const rate=pct(end-start,start);
   const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:1,signDisplay:'exceptZero'});
+  if(compact)return lang==='en'
+    ? 'The difference of '+fmt(end-start)+' residents between the two estimates reflects movements, deaths and possible changes in counting methods. It does not establish the effect of border policy.'
+    : 'L’écart de '+fmt(end-start)+' résidents entre les deux estimations tient aux mobilités, aux décès et aux éventuels changements de méthode. Il ne mesure pas l’effet d’une politique frontalière.';
   return lang==='en'
     ? 'Change in the international migrant population from 1990 to 2024, '+fmt(end-start)+' people ('+fmt(rate)+'% relative to 1990). This difference reflects arrivals, departures and deaths, as well as possible changes in how residents were counted. It cannot establish the effect of a border policy.'
     : 'Variation du nombre de migrants internationaux entre 1990 et 2024, '+fmt(end-start)+' personnes ('+fmt(rate)+' % par rapport à 1990). Cet écart tient aux arrivées, aux départs, aux décès et parfois aux méthodes de dénombrement. Il ne suffit pas à établir l’effet d’une politique frontalière.';

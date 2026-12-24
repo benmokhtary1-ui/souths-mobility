@@ -319,3 +319,86 @@
 @media screen and (max-width:420px) {
   #contenu .editorial-columns--four {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Country files are reading documents, not stacked dashboards. Preserve the
+   navigation and quick access; leave data in place and remove nested chrome. */
+@media screen {
+  html body main#contenu.reader.profile-page .fiche-mvt {
+    padding:var(--amh-section-gap) clamp(.65rem,2vw,1.5rem)!important;
+  }
+  html body main#contenu.reader.profile-page .fiche-mvt+.fiche-mvt {
+    border-block-start:1px solid var(--rule)!important;
+  }
+  html body main#contenu.reader.profile-page .profile-title {
+    color:var(--ink)!important;font-size:var(--amh-h2)!important;line-height:var(--amh-heading-line)!important;
+    margin:0 0 .55rem!important;text-align:start;
+  }
+  html body main#contenu.reader.profile-page .profile-title::before {
+    content:'';width:4px;height:1em;border:0;border-radius:0;background:var(--journey-bronze);padding:0;
+  }
+  html body main#contenu.reader.profile-page .profile-summary {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 var(--amh-section-gap)!important;
+    background:var(--accent-lavis);border-block:1px solid var(--accent-filet);
+  }
+  html body main#contenu.reader.profile-page .profile-summary button {
+    border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+    padding:.65rem .8rem!important;min-height:44px;animation:none!important;
+  }
+  html body main#contenu.reader.profile-page .profile-summary button+button {border-inline-start:1px solid var(--accent-filet)!important}
+  html body main#contenu.reader.profile-page .profile-summary button:is(:hover,:focus-visible) {background:var(--accent-soft)!important}
+  html body main#contenu.reader.profile-page .profile-summary button bdi {font-size:clamp(1.25rem,2.2vw,1.8rem)!important}
+  html body main#contenu.reader.profile-page .fiche-mvt :is(.fiche-bloc,.fiche-sous) {
+    background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+    padding:.5rem 0!important;margin-block:.3rem!important;
+  }
+  html body main#contenu.reader.profile-page .fiche-mvt>.fiche-sous,
+  html body main#contenu.reader.profile-page .fiche-mvt>.fiche-bloc {
+    border-block-start:1px solid var(--rule)!important;
+  }
+  html body main#contenu.reader.profile-page .fiche-paire {gap:.65rem 1rem}
+  html body main#contenu.reader.profile-page .fiche-paire>.fiche-bloc+.fiche-bloc {
+    border-inline-start:1px solid var(--rule)!important;padding-inline-start:1rem!important;
+  }
+  html body main#contenu.reader.profile-page .profile-remittance-pair {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule);
+    margin:.35rem 0 .55rem;min-width:0;
+  }
+  html body main#contenu.reader.profile-page .profile-remittance-pair>div {min-width:0;padding:.6rem .8rem}
+  html body main#contenu.reader.profile-page .profile-remittance-pair>div+div {border-inline-start:1px solid var(--rule)}
+  html body main#contenu.reader.profile-page .profile-remittance-pair .fiche-mesure {
+    display:grid;gap:.2rem;margin:0!important;align-items:start;text-align:start;
+  }
+  html body main#contenu.reader.profile-page .profile-remittance-pair .fiche-mesure-n {
+    font-size:clamp(1.3rem,2.6vw,1.95rem)!important;line-height:1.16!important;overflow-wrap:anywhere;
+  }
+  html body main#contenu.reader.profile-page .profile-treaty-register {
+    margin:.55rem 0!important;border-block-start:1px solid var(--rule);padding:0!important;
+  }
+  html body main#contenu.reader.profile-page .profile-treaty-register .ratif-ligne {padding-block:.42rem!important}
+}
+@media screen and (max-width:640px) {
+  html body main#contenu.reader.profile-page .profile-summary {grid-template-columns:minmax(0,1fr)}
+  html body main#contenu.reader.profile-page .profile-summary button {padding:.4rem .65rem!important}
+  html body main#contenu.reader.profile-page .profile-summary button+button {
+    border-inline-start:0!important;border-block-start:1px solid var(--accent-filet)!important;
+  }
+  html body main#contenu.reader.profile-page .fiche-paire>.fiche-bloc+.fiche-bloc {
+    border-inline-start:0!important;border-block-start:1px solid var(--rule)!important;padding-inline-start:0!important;
+  }
+  html body main#contenu.reader.profile-page .profile-remittance-pair>div {padding:.55rem .4rem}
+}
+
+@media screen {
+  html body main#contenu.reader.profile-page .profile-tabs>button:not(.browse-profile) {
+    border-radius:var(--amh-control-radius)!important;min-height:44px;
+    font-size:var(--compact-size)!important;font-weight:600!important;
+  }
+  html body main#contenu.reader.profile-page .profile-tabs>button[aria-current]:not(.browse-profile) {
+    background:var(--accent-soft)!important;color:var(--accent-deep)!important;
+    box-shadow:inset 0 -2px var(--accent)!important;
+  }
+  html body main#contenu.reader.profile-page .census-register>div.grid {gap:3px}
+  html body main#contenu.reader.profile-page .census-register>div.grid>div {
+    min-width:0;border-radius:.35rem!important;padding:.35rem .2rem!important;
+  }
+}

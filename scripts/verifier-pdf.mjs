@@ -68,6 +68,16 @@ for(const lang of ['fr','en']){
       if(input.items.length===1)assert.equal(pageCount,1,'individual claim remains one page');
     }
     if(input.id==='gcr')assert.equal(pageCount,1,'compact refugee compact');
+    if(input.id==='gcm'||input.id==='sdgs')assert.ok(pageCount<=2,input.id+' compact synthesis '+lang);
+    if(input.id==='library')assert.ok(pageCount<=7,'compact bibliography '+lang);
+    if(input.id==='glossary')assert.ok(pageCount<=8,'compact glossary '+lang);
+    if(input.id==='matrix'&&input.items.length>1)assert.ok(pageCount<=5,'compact stay register '+lang);
+    if(input.id==='evidence'&&input.items.length>1){
+      assert.ok(pageCount<=6,'compact claim register '+lang);
+      assert.ok(report.directory&&report.blocks[0].cards.every(c=>c.url?.startsWith('https://souths-mobility.vercel.app/')));
+      assert.ok((s.match(/\/Subtype \/Link/g)||[]).length>=input.items.length,'one permanent link per claim');
+    }
+    if(input.id==='evidence'&&input.items.length===1)assert.ok(report.url?.includes(input.items[0].id),'claim-specific citation');
     if(input.id==='about'||input.id==='library'){
       const thesis=report.blocks.flatMap(b=>b.cards||[]).find(c=>(c.title||'').includes(authorThesis.title)||(c.body||'').includes(authorThesis.title));
       assert.ok(thesis,'thesis bibliographic citation');

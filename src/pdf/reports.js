@@ -237,8 +237,18 @@ export function buildReport(input,language) {
     table(l('Ouganda · passages enregistrés en 2024, milliers','Uganda · recorded crossings in 2024, thousands'),[[l('Point de passage','Crossing point'),217],[l('Entrées','Arrivals'),150],[l('Sorties','Departures'),150]],ugandaBorders.map(r=>[r.post==='Others'?l('Autres','Others'):r.post,num(r.arrivals),num(r.departures)]));
     cards(l('Unité de compte','Counting unit'),[{title:'PISCES · 2024',body:l('Une personne peut traverser plusieurs fois. Les sommes peuvent différer par arrondi. Les temps d’attente et les coûts des trajets sont aussi nécessaires pour étudier la mobilité commerciale.','A person can cross multiple times. Published totals can differ due to rounding. Studying trade mobility also requires evidence on waiting times and journey costs.')}]);cite('uganda');
   } else if(id==='evidence'){
-    header(l('Vérification des affirmations','Evidence check'),size(items.length,'affirmations','claims'),l('Chaque notice distingue l’affirmation examinée, le verdict éditorial et les limites des données. La robustesse des preuves n’est pas évaluée séparément. Deux publications exploitant une même enquête ne constituent pas deux confirmations indépendantes.','Each entry separates the claim, the editorial verdict and the limits of the evidence. Evidence strength is not assessed separately. Two publications using the same survey do not constitute independent corroboration.'));
-    cards(l('Résultats et références','Results and references'),items.map((f,i)=>({
+    const index=items.length>1;
+    doc.brief=!index;
+    if(index){
+      doc.directory=true;
+      header(l('Registre des affirmations','Claim register'),size(items.length,'affirmations','claims'),l('Index de la sélection : énoncé, verdict et thème. Chaque titre ouvre le dossier complet en ligne, avec données, interprétation, limites et références. Les verdicts ne mesurent pas la fréquence des affirmations.','Selection index: claim, verdict and theme. Each heading links to the full online dossier with evidence, interpretation, limits and references. Verdicts do not measure claim frequency.'));
+      cards(l('Affirmations et verdicts','Claims and verdicts'),items.map(f=>({
+        title:f.id+'. '+t(f.narrative),body:t(f.verdict),note:t(f.category),url:new URL(claimPath(lang,f.id),site).href
+      })));
+    }else{
+      if(items.length===1)doc.url=new URL(claimPath(lang,items[0].id),site).href;
+      header(l('Vérification d’une affirmation','Evidence check'),items.length===1?l('Dossier','Claim')+' '+items[0].id:size(items.length,'affirmations','claims'),l('Le verdict porte sur les données examinées. La robustesse des preuves n’est pas cotée séparément.','The verdict concerns the evidence examined. Evidence strength is not rated separately.'));
+      cards(l('Résultat, limites et références','Result, limits and references'),items.map((f,i)=>({
       title:f.id+'. '+t(f.narrative),paragraphs:[
         t(f.verdict)+'   /   '+t(f.reality),
         l('Limites méthodologiques : ','Methodological limits: ')+t(f.limits),
@@ -246,8 +256,11 @@ export function buildReport(input,language) {
         ...(t(f.why_persists)?.length?[l('Pistes d’interprétation : ','Possible explanations: ')+t(f.why_persists).join(' · ')]:[])
       ],note:[...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),
       refs:[...(f.source_links||[]),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
-    })));
+      })));
+    }
   } else if(id==='library'||id==='glossary'){
+    doc.directory=true;
+
     const lib=id==='library';
     const n=items.reduce((s,x)=>s+(lib?x.items:x.terms).length,0);
     header(lib?l('Bibliothèque','Library'):l('Lexique','Glossary'),num(n)+' '+(lib?l('références','references'):l('définitions','definitions')),
@@ -257,6 +270,8 @@ export function buildReport(input,language) {
       else cards(t(group.category),group.terms.map(x=>({title:en?x.en_term:x.term,body:t(x),note:t(x.source),url:x.source?.url})));
     }
   } else if(id==='matrix'){
+    // Country legal entries are an annex, not a brief; keep all cases in a compact register.
+    doc.directory=items.reduce((n,g)=>n+g.countries.length,0)>1;
     const n=items.reduce((s,g)=>s+g.countries.length,0);
     header(l('Entrée et séjour','Entry and stay'),size(n,'pays','countries')+'   /   '+l('Sélection documentaire','Documentary selection'),
       l('Chaque cas concerne une démarche ou une catégorie de voyageurs. La validité du visa, le séjour autorisé et le délai pour demander la résidence ont des significations distinctes. Consulter le lien de chaque notice avant un déplacement.','Each case covers a procedure or a category of travellers. Visa validity, authorised stay and application deadlines are distinct. Consult the linked authority before travel.'));
@@ -279,6 +294,8 @@ export function buildReport(input,language) {
       ordered(all).map(c=>[name(c),...keys.map(k=>c.au_treaties[k]?'1':'0')]));
     for(const k of keys)doc.sources.push([treatyNames[k]+'   ·   '+treatyLists[k].asOf,treatyLists[k].url]);
   } else if(['sdgs','gcm','gcr'].includes(id)){
+    doc.brief=true;
+    doc.compact=true;
     const [title,rows,lead,url]={
       sdgs:[l('Objectifs de développement durable','Sustainable Development Goals'),input.pacts.sdg_points,input.pacts.sdg_desc,'https://www.un.org/sustainabledevelopment/'],
       gcm:[l('Pacte mondial sur les migrations','Global Compact for Migration'),input.pacts.gcm_objectives_list,input.pacts.gcm_desc,'https://www.iom.int/global-compact-migration'],
@@ -398,6 +415,9 @@ export function buildReport(input,language) {
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');
   if(['forced','climate','labour','corridors'].includes(id)) doc.sources=[...new Map(doc.sources.map(r=>[r[1],r])).values()];
+  if(doc.directory)doc.series=l('Registre documentaire','Documentary register');
+  else if(id==='evidence')doc.series=l('Fiche de vérification','Evidence brief');
+  else if(doc.brief)doc.series=l('Fiche de synthèse','Briefing note');
   return doc;
 }
 
@@ -425,7 +445,7 @@ export function downloadReport(input,language,page=new URL(window.location.href)
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
-  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
+  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
   document.body.appendChild(a);
   try { a.click(); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
 }

@@ -2046,7 +2046,7 @@ const MOUVEMENTS_FICHE = [
 ];
 
 function ProfileHeading({index,lang}) {
-  return <h3 className="profile-title" tabIndex={-1}>{tr(MOUVEMENTS_FICHE[index].title,lang)}</h3>;
+  return <h2 className="profile-title" tabIndex={-1}>{tr(MOUVEMENTS_FICHE[index].title,lang)}</h2>;
 }
 
 // Use the contact already provided by the site's Dataset metadata.
@@ -2176,7 +2176,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
 
 
 // Generate the report on demand. Browser printing remains a separate action.
-const ReportButton = ({ lang, report, compact = false }) => {
+const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
   const [state, setState] = useState('ready');
   const busy = state === 'busy';
   const done = state === 'done';
@@ -2191,7 +2191,11 @@ const ReportButton = ({ lang, report, compact = false }) => {
     report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
-    report.id==='corridors' ? tr({fr:'Synthèse des corridors · 2024 (PDF)',en:'Corridor summary · 2024 (PDF)'},lang) :
+    report.id==='corridors' ? tr({fr:'Corridors · synthèse et données (PDF)',en:'Corridors · summary and data (PDF)'},lang) :
+    report.id==='evidence' ? report.items?.length>1?tr({fr:'Registre · '+report.items.length+' affirmations (PDF)',en:'Register · '+report.items.length+' claims (PDF)'},lang):tr({fr:'Fiche de l’affirmation (PDF)',en:'Claim brief (PDF)'},lang) :
+    report.id==='library' ? tr({fr:'Bibliographie (PDF)',en:'Bibliography (PDF)'},lang) :
+    report.id==='glossary' ? tr({fr:'Lexique (PDF)',en:'Glossary (PDF)'},lang) :
+    report.id==='matrix' ? tr({fr:'Registre des séjours (PDF)',en:'Stay register (PDF)'},lang) :
     tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
   const start = async () => {
     if (busy || empty) return;
@@ -2209,7 +2213,7 @@ const ReportButton = ({ lang, report, compact = false }) => {
   return <>
     <button type="button" disabled={busy || empty} onClick={start} aria-busy={busy} data-export-state={state} aria-live="polite"
       className={compact ? 'inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-sm text-xs font-bold' :
-        'barre-section-pdf inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
+        (secondary?'barre-section-csv':'barre-section-pdf')+' inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
       {done ? <Check className="w-4 h-4" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
       <span>{done && !compact ? tr({fr:'PDF généré',en:'PDF ready'},lang) : empty ? tr({fr:'Aucun résultat',en:'No results'},lang) : busy ?
         tr({fr:'Préparation du PDF…',en:'Building PDF…'},lang) : label}</span>
@@ -5337,7 +5341,8 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
         </div>
       )}
 
-      <BarreSection lang={lang} report={{id:'evidence',items:results}}>
+      <BarreSection lang={lang} report={{id:'evidence',items:selected?[selected]:[]}}>
+        {results.length>1 && <ReportButton secondary lang={lang} report={{id:'evidence',items:results}}/>}
         {results.length>0 && <CsvButton onClick={()=>exportEvidenceCSV(results)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
       </BarreSection>
 
@@ -8349,7 +8354,7 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
   const st = census2020Status[rec.status2020] || census2020Status.none;
 
   return (
-    <div className={compact ? '' : 'bg-white p-7 rounded-lg border border-slate-200 shadow-sm'}>
+    <div className={compact ? 'census-register' : 'bg-white p-7 rounded-lg border border-slate-200 shadow-sm'}>
       {!compact && (
         <>
           <h3 className="font-serif font-bold text-slate-900 mb-1.5 flex items-center text-lg">
@@ -8422,17 +8427,12 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
           </ul>
         );
       })()}
-      {!compact && (
-        <Sources
-          lang={lang}
-          items={[
-            L("Division de statistique des Nations unies (UNSD)", "United Nations Statistics Division (UNSD)"),
-            L("UN DESA", "UN DESA"),
-          ]}
-          note={L("Compilation de l’auteur (Ben Mokhtar, 2024) ; statuts du cycle 2020 vérifiés en août 2026 auprès des instituts nationaux.",
-                  "Author’s own compilation (Ben Mokhtar, 2024); 2020-round statuses verified in August 2026 against national statistical institutes.")}
-        />
-      )}
+      <Sources
+        lang={lang}
+        items={[{label:'UNSD · Population and housing censuses',url:'https://unstats.un.org/unsd/demographic-social/census/censusdates/'},{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url}]}
+        note={L("Compilation de l’auteur (Ben Mokhtar, 2024) ; statuts du cycle 2020 vérifiés en août 2026 auprès des instituts nationaux.",
+                "Author’s own compilation (Ben Mokhtar, 2024); 2020-round statuses verified in August 2026 against national statistical institutes.")}
+      />
     </div>
   );
 };
@@ -9753,7 +9753,7 @@ export default function App() {
     const cible = document.getElementById(`fiche-${cle}`);
     if (!cible || !corpsFiche.current) return;
     cible.scrollIntoView({block:'start',behavior:'instant'});
-    cible.querySelector('h3')?.focus({preventScroll:true});
+    cible.querySelector('.profile-title')?.focus({preventScroll:true});
     setMouvementLu(cle);
   }, []);
 
@@ -10543,7 +10543,7 @@ export default function App() {
 
                   </div>}
                 </div>
-{!display.isRegion && <p className="fiche-note">{countryReading(display,lang)}</p>}
+{!display.isRegion && <p className="fiche-note">{countryReading(display,lang,true)}</p>}
 
                 {!display.isRegion && <div className="fiche-sous">
                   <span className="surtitre">{text.modal.idp_title}</span>
@@ -10603,11 +10603,21 @@ export default function App() {
               <section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
                 <ProfileHeading index={2} lang={lang} />
 
-                <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
-                  <span className="fiche-mesure-quoi">{display.remittances!=null?tr({fr:'du PIB',en:'of GDP'},lang):display.isRegion?tr({fr:'Non renseigné en 2024',en:'Not reported in 2024'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.remittances_year && " · "+display.remittances_year}</span></p>
-                <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)}</span><span className="fiche-mesure-quoi"> {tr({fr:'millions USD courants',en:'million current USD'},lang)} · {display.isRegion?2024:display.remittances_usd_year||'—'}{display.isRegion && ' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang)}</span></p>
+                <div className="profile-remittance-pair">
+                  <div>
+                    <span className="surtitre">{tr({fr:'Part du PIB',en:'Share of GDP'},lang)}</span>
+                    <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances == null ? '—' : pourCent(display.remittances,lang)}</span>
+                      <span className="fiche-mesure-quoi">{display.remittances_year||(display.isRegion?tr({fr:'Non renseigné en 2024',en:'Not reported in 2024'},lang):tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang))}</span></p>
+                  </div>
+                  <div>
+                    <span className="surtitre">{tr({fr:'Montant reçu',en:'Amount received'},lang)}</span>
+                    <p className="fiche-mesure"><span className="fiche-mesure-n">{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)}</span>
+                      <span className="fiche-mesure-quoi">{tr({fr:'M USD courants',en:'million current USD'},lang)} · {display.isRegion?2024:display.remittances_usd_year||tr({fr:'Non renseigné depuis 2015',en:'Not reported since 2015'},lang)}{display.isRegion?' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang):''}</span></p>
+                  </div>
+                </div>
+                {!display.isRegion&&display.remittances_year!=null&&display.remittances_usd_year!=null&&display.remittances_year!==display.remittances_usd_year&&<p className="fiche-note">{tr({fr:'Dernières observations disponibles à des dates différentes ; elles ne constituent pas un couple comparable.',en:'Latest available observations have different reference years; they cannot be compared as a matched pair.'},lang)}</p>}
                 {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
-                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url},USD_SOURCE]} />
+
                 {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Dernière observation ancienne : elle ne décrit pas la situation actuelle.',en:'Older last observation: it does not describe the current situation.'},lang)}</p>}
 
                 {!display.isRegion && display.remittances != null && display.remittances_year != null && (
@@ -10616,6 +10626,7 @@ export default function App() {
                                    lang={lang} />
                 )}
 
+                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url},USD_SOURCE]} />
                 <p className="fiche-note">{tr({fr:'La série inclut les transferts personnels et la rémunération des salariés. Les circuits informels peuvent être sous-estimés.',en:'The series includes personal transfers and compensation of employees. Informal transfers may be undercounted.'},lang)}</p>
 
 
@@ -10650,8 +10661,7 @@ export default function App() {
                         <span className="ratif-sur"> / {INSTRUMENTS.length}</span>
                           <span className="ratif-dit">{tr({ fr: 'dépôts enregistrés', en: 'recorded deposits' }, lang)}</span>
                       </p>
-                      <details className="hub-disclosure"><summary>{tr({fr:'Voir les instruments',en:'View instruments'},lang)}<ChevronDown size={18} aria-hidden="true" /></summary>
-                      <ul className="ratif-liste">
+                      <ul className="ratif-liste profile-treaty-register">
                         {ranges.map((t) => {
                           const ratified = !!display.au_treaties[t.key];
                           return (
@@ -10665,7 +10675,6 @@ export default function App() {
                           );
                         })}
                       </ul>
-                      </details>
                       <p className="fiche-note">{tr({fr:'Chaque lien ouvre la liste officielle. Un dépôt plus récent peut ne pas y figurer.',en:'Each link opens the official list. Later deposits may be missing.'},lang)}</p>
                     </div>
                   );
@@ -10771,7 +10780,7 @@ export default function App() {
                 <ProfileHeading index={4} lang={lang} />
 
                 {display.iso2 && censusByCountry[display.iso2] ? (
-                  <CensusTimeline iso2={display.iso2} lang={lang} />
+                  <CensusTimeline iso2={display.iso2} lang={lang} compact/>
                 ) : (
                   <Prose className="fiche-note" lang={lang}>{tr({
                     fr: 'Aucune série de recensements n’est enregistrée pour cette entité.',
@@ -10804,11 +10813,7 @@ export default function App() {
               <div className="flex items-center space-x-2 w-full sm:w-auto justify-end">
                 <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />
                 {display.iso2 && <ReportButton lang={lang} compact report={{id:'country',iso:display.iso2}}/>}
-                <button type="button" onClick={() => window.print()} aria-label={tr({fr:'Imprimer la fiche',en:'Print profile'},lang)}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold">
-                  <Printer className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">{tr({fr:'Imprimer',en:'Print'},lang)}</span>
-                </button>
+                {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>
             </div>
           </article>
