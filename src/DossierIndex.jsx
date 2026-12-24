@@ -1,3 +1,4 @@
+import {rememberReadingPosition} from './navigationHistory.js';
 import React from 'react';
 import {faireL} from './i18n/tr.js';
 
@@ -11,7 +12,7 @@ export default function DossierIndex({lang,items}){
       const el=document.getElementById(id);
       if(!el)return; // Native fragment navigation remains the fallback.
       e.preventDefault();
-      if(window.location.hash!=='#'+id)window.history.pushState(window.history.state,'',window.location.pathname+window.location.search+'#'+id);
+      if(window.location.hash!=='#'+id){rememberReadingPosition();window.history.pushState({...window.history.state,amhScroll:0},'',window.location.pathname+window.location.search+'#'+id);}
       for(let node=el;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
       if(!el.hasAttribute('tabindex'))el.tabIndex=-1;
       el.focus({preventScroll:true});

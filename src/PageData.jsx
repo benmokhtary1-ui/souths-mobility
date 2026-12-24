@@ -372,9 +372,31 @@ const IndicatorsMatrix = ({ text, lang, expandedIndicator, setExpandedIndicator,
 
 const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => {
   const L = faireL(lang);
-  const reading=()=>location.hash&&!['#data','#national-sources','#national-lot-history','#telechargements'].includes(location.hash)?'methods':'register';
+  const reading=()=>{
+    const hash=location.hash;
+    if(['#national-sources','#national-lot-history'].includes(hash))return 'register';
+    if(hash&&hash!=='#telechargements')return 'methods';
+    return new URLSearchParams(location.search).get('sourceview')==='methods'?'methods':'register';
+  };
   const [sourceReading,setSourceReading]=useState(reading);
-  useEffect(()=>{const sync=()=>setSourceReading(reading());sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);};},[mode]);
+  useEffect(()=>{
+    if(mode==='data')return;
+    const sync=()=>{
+      // A delegated route click emits popstate before this page unmounts.
+      // Never transfer source-view preferences to the destination page.
+      if(!/\/(?:donnees|data)\/sources\/?$/.test(location.pathname)&&!(/\/(?:donnees|data)\/?$/.test(location.pathname)&&location.hash==='#data'))return;
+      const view=reading();
+      setSourceReading(view);
+      // Both readings share the download anchor. Keep the active reading in
+      // the address so back, reload and language changes don't switch views.
+      const url=new URL(location.href);
+      if(view==='methods')url.searchParams.set('sourceview','methods');
+      else url.searchParams.delete('sourceview');
+      if(url.href!==location.href)history.replaceState(history.state,'',url);
+    };
+    sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
+    return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);};
+  },[mode]);
   const headline = [
     {val:base2010+'/54',lbl:L('Pays rattachés au cycle 2010','Countries assigned to the 2010 round'),sub:L('Compilation du Hub','Hub compilation')},
     {val:strict2010+'/54',lbl:L('Recensements datés de 2005 à 2014','Censuses dated 2005–2014'),sub:L('Fenêtre stricte','Strict window')},
@@ -467,7 +489,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <BandeChiffres lang={lang}
         chiffres={headline.map(h => ({ valeur: h.val, quoi: h.lbl, source: h.sub }))} />
 
-      <Reveal className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
+      <Reveal anchor="census-coverage" className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
           {L('Période de référence du cycle 2010', 'Reference period for the 2010 census round')}
         </h2>

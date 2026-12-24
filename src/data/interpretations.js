@@ -152,5 +152,5 @@ export function readingFor(key,lang,scope=all){
 
 function censusRef(lang){
   return [lang==='en'?'Hub · Census compilation · 2010 round':'Hub · Compilation des recensements · cycle 2010',
-    'https://souths-mobility.vercel.app/'+(lang==='en'?'en/data/sources':'fr/donnees/sources')+'#data'];
+    'https://souths-mobility.vercel.app/'+(lang==='en'?'en/data/sources':'fr/donnees/sources')+'#census-coverage'];
 }

@@ -1,3 +1,4 @@
+import {rememberReadingPosition} from './navigationHistory.js';
 import MenuSheet from './MenuSheet.jsx';
 import {createPortal} from 'react-dom';
 import {useEffect,useState} from 'react';
@@ -61,15 +62,21 @@ export default function ReadingIndex({ lang, section }) {
     if (!el?.isConnected) return;
     if(el.tagName==='SUMMARY')el.parentElement.open=true;
     else if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+    // A section selected in the reading menu is a shareable place, just like
+    // a section selected in an explicit page contents list.
+    if(el.id){
+      const hash=el.id==='contenu'?'':'#'+el.id;
+      if(location.hash!==hash){rememberReadingPosition();history.pushState({...history.state,amhScroll:0},'',location.pathname+location.search+hash);}
+    }
     el.focus({preventScroll:true});
-    if (el.id === 'contenu') window.scrollTo(0,0);
-    else el.scrollIntoView({block:'start'});
+    if (el.id === 'contenu') window.scrollTo({top:0,behavior:'instant'});
+    else el.scrollIntoView({block:'start',behavior:'instant'});
   };
   const title=L('Sommaire','Contents');
   const actions=[{icon:ChevronsUp,label:L('Haut de page','Back to top'),run:()=>jump(document.getElementById('contenu'))}];
   const group=typeof document!=='undefined' && document.getElementById('telechargements');
   if(group)actions.push({icon:Download,label:L('Téléchargements','Downloads'),
-    run:()=>jump(group.querySelector('button.barre-section-pdf:enabled,button:enabled') || group)});
+    run:()=>{jump(group);group.querySelector('button.barre-section-pdf:enabled,button:enabled')?.focus({preventScroll:true});}});
   const menu=kind=><MenuSheet kind={kind} lang={lang} title={title} subtitle={section}
     icon={List} label={title} numbered quiet current={index} onChoose={i=>jump(chapters[i].el)}
     items={chapters.map(({label},i)=>({key:i,label}))} actions={actions}

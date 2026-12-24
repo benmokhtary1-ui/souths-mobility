@@ -1,3 +1,4 @@
+import {rememberReadingPosition} from './navigationHistory.js';
 import {lazy,Suspense,useEffect,useState} from 'react';
 import {ChevronDown,Languages} from 'lucide-react';
 import { ACTIVES, LANGUES } from './i18n/langues';
@@ -32,7 +33,7 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
               if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
               e.preventDefault();
               if(page===id)window.scrollTo(0,0);
-              else go(id);
+              else {rememberReadingPosition();go(id);}
             }}>
             {tr(label,lang)}
           </a>;

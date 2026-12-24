@@ -1,3 +1,4 @@
+import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from './navigationHistory.js';
 import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 
@@ -552,7 +553,7 @@ const useAncresDeCitation = (lang, tab) => {
 
     const poser = () => {
       const reserved=new Set([...main.querySelectorAll('[id]')].map(e=>e.id));
-      for (const t of main.querySelectorAll('h2, h3')) {
+      for (const t of [...main.querySelectorAll('h2, h3'),...main.querySelectorAll('summary[data-chapter]')]) {
         // Le compte d entrees colle au titre dans le texte : « Typologie des
         // mobilites » + « 14 ». Le prendre dans l identifiant liait l ancre au
         // nombre de termes, et ajouter une entree cassait tout lien deja
@@ -575,11 +576,19 @@ const useAncresDeCitation = (lang, tab) => {
           texte = (t.textContent || '').trim();
         }
         if (texte.length < 3) continue;
-        if (!t.id) {
-          const base = ardoise(texte) || 'analyse';
+        const base=ardoise(texte)||'analyse';
+        const previous=t.dataset.amhGeneratedAnchor;
+        // React reuses the heading element when language or the displayed
+        // metric changes. Only update IDs generated here, never explicit IDs.
+        if(!t.id||(previous===t.id&&t.dataset.amhAnchorLabel!==base)){
+          const old=t.id;
+          if(old)reserved.delete(old);
           let n=1,id=base;
           while(reserved.has(id))id=base+'-'+(++n);
-          t.id=id;reserved.add(id);
+          t.id=id;t.dataset.amhGeneratedAnchor=id;t.dataset.amhAnchorLabel=base;reserved.add(id);
+          if(old&&decodeRoute(location.hash.slice(1))===old&&old!==id){
+            history.replaceState(history.state,'',location.pathname+location.search+'#'+id);
+          }
         }
         // Le signe visible a été retiré à la demande : le titre porte son
         // identifiant, rien de plus. L'ancrage profond continue de fonctionner —
@@ -590,7 +599,7 @@ const useAncresDeCitation = (lang, tab) => {
     poser();
     let frame=0;
     const obs = new MutationObserver(records=>{
-      if(!records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.matches?.('h2,h3')||n.querySelector?.('h2,h3'))||r.target.closest?.('h2,h3')))return;
+      if(!records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.matches?.('h2,h3,summary[data-chapter]')||n.querySelector?.('h2,h3,summary[data-chapter]'))||r.target.closest?.('h2,h3,summary[data-chapter]')))return;
       if(!frame)frame=requestAnimationFrame(()=>{frame=0;poser()});
     });
     obs.observe(main, { childList: true, subtree: true });
@@ -647,10 +656,35 @@ const useAncresDeCitation = (lang, tab) => {
   // donc le chapitre qui la contient avant de s'y rendre. Le délai laisse la
   // section finir son rendu — la cible n'existe pas encore à l'instant du montage.
   useEffect(() => {
+    let alignObserver=null,alignFrame=0,alignTimer=0;
+    const stopAlignment=()=>{
+      alignObserver?.disconnect();alignObserver=null;
+      cancelAnimationFrame(alignFrame);clearTimeout(alignTimer);
+      for(const name of ['wheel','touchstart','pointerdown','keydown'])window.removeEventListener(name,stopAlignment);
+    };
+    const alignTarget=target=>{
+      stopAlignment();
+      const hash=location.hash;
+      const place=()=>{
+        alignFrame=0;
+        if(target.isConnected&&location.hash===hash)target.scrollIntoView({block:'start',behavior:'instant'});
+      };
+      const schedule=()=>{if(!alignFrame)alignFrame=requestAnimationFrame(place);};
+      schedule();
+      const main=document.getElementById('contenu');
+      // The download rail exists before the lazy data above it. Keep a deep
+      // link aligned while that layout settles, without fighting the reader.
+      if(main&&typeof ResizeObserver==='function'){
+        alignObserver=new ResizeObserver(schedule);alignObserver.observe(main);
+      }
+      for(const name of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(name,stopAlignment,{passive:true,once:true});
+      alignTimer=setTimeout(stopAlignment,4000);
+    };
     const aller = () => {
       const id = decodeRoute(location.hash.slice(1));
       if (!id) return true;
       let cible = document.getElementById(id) || (Object.hasOwn(editorialAnchors,id)?document.getElementById(editorialAnchors[id]):null);
+      if(!cible&&/^national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(id))cible=document.getElementById('national-profile-sources');
       // Legacy export group fragments land on the visible downloads section,
       // since the portal groups themselves use display:contents.
       if(cible?.matches('#note-exports,#method-exports,#section-exports')&&!cible.getClientRects().length)cible=cible.closest('.page-downloads')||cible;
@@ -664,24 +698,22 @@ const useAncresDeCitation = (lang, tab) => {
       }
       const chapitre = cible.closest('.chapitre[data-replie="true"]');
       if (chapitre) chapitre.querySelector('.chapitre-pliure')?.click();
-      requestAnimationFrame(() => cible.scrollIntoView({
-        block: 'start',
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      }));
+      alignTarget(cible);
       return true;
     };
-    let observer=null;
+    let observer=null,expiry=0;
     const attendre=()=>{
-      observer?.disconnect();
+      observer?.disconnect();clearTimeout(expiry);stopAlignment();
       if(aller())return;
       const main=document.getElementById('contenu');
       if(!main)return;
       observer=new MutationObserver(()=>{if(aller())observer?.disconnect();});
       observer.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['id']});
+      expiry=setTimeout(()=>observer?.disconnect(),30000);
     };
     const t = setTimeout(attendre, 420);
     window.addEventListener('hashchange', attendre);
-    return () => { clearTimeout(t);observer?.disconnect();window.removeEventListener('hashchange', attendre); };
+    return () => { clearTimeout(t);clearTimeout(expiry);observer?.disconnect();stopAlignment();window.removeEventListener('hashchange', attendre); };
   }, [lang, tab]);
 };
 
@@ -3016,13 +3048,7 @@ function searchResultPath(result,lang){
  if(tab==='evidence')return claimPath(lang,id);
  return viewPath({lang,tab,detail:segmentDuVolet(tab,view,lang)})+'#'+resourceAnchor(view,id);
 }
-function followSearchResult(href){
- const before=location.href,next=new URL(href,location.origin);
- if(before!==next.href)window.history.pushState(null,'',href);
- window.dispatchEvent(new PopStateEvent('popstate'));
- window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:before,newURL:next.href}));
- if(!next.hash)requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:'instant'});document.getElementById('contenu')?.focus({preventScroll:true});});
-}
+function followSearchResult(href){followReadingLink(href);}
 const RechercheGlobale = ({ lang }) => {
   const L = faireL(lang);
   const [q, setQ] = useState('');
@@ -4351,7 +4377,7 @@ function RouteChoice({href,current,onChoose,children,...props}){
     if(current==='page'&&location.hash)return; // Reset a deep fragment via its canonical link.
     e.preventDefault();
     if(current==='page')window.scrollTo({top:0,behavior:'instant'});
-    else onChoose();
+    else {rememberReadingPosition();onChoose();}
   }}>{children}</a>;
 }
 const DataSwitch = ({lang,mode,go}) => (
@@ -5864,13 +5890,17 @@ function nextSubsection(lang,tab,topic){
 const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false) => {
   const url=new URL(viewPath({lang,tab,detail,couche,region,rec}),window.location.origin);
   const q=url.searchParams;
-  if (tab==='data') {
+  const current=lireURL();
+  const topic=voletDuSegment(tab,detail)||defautDe(tab);
+  const sameTopic=current.tab===tab&&(
+    ['mobilites','governance','about'].includes(tab)?(voletDuSegment(tab,current.detail)||defautDe(tab))===topic:
+    tab==='atlas'?(!current.detail&&!detail||Boolean(current.detail&&detail&&paysParSlug(current.detail)?.id===paysParSlug(detail)?.id)):
+    tab==='evidence'?(current.detail||corpusManifest.claimIds[0])===(detail||corpusManifest.claimIds[0]):true);
+  if (tab==='data'&&sameTopic) {
     const incoming=new URLSearchParams(window.location.search);
     for(const key of ['comparaison','zone','pays','nmetric','na','nb']) if(incoming.has(key))q.set(key,incoming.get(key));
   }
-  const current=lireURL();
-  const topic=voletDuSegment(tab,detail)||defautDe(tab);
-  const sameTopic=current.tab===tab&&(tab==='mobilites'||tab==='governance'?((voletDuSegment(tab,current.detail)||defautDe(tab))===topic):true);
+  if(tab==='sources'&&sameTopic&&new URLSearchParams(location.search).get('sourceview')==='methods')q.set('sourceview','methods');
   const choice=tab==='mobilites'?(topic==='contraintes'?'population':topic==='climat'?'displacement':null):tab==='governance'&&topic==='matrix'?'stayview':null;
   if(choice&&sameTopic){const v=readChoice(choice,location.search);if(v!==readChoice(choice,''))q.set(choice,v);}
   const corridorView=(tab==='mobilites'&&detail==='corridors')||(tab==='atlas'&&couche==='corridors');
@@ -5878,10 +5908,10 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   if(corridor){q.set('pair',corridor.pair);q.set('year',String(corridor.year));}
   const hash=location.hash;
   const localAnchor=sameTopic&&(['mobilites','governance','data'].includes(tab)&&['#reading-contents','#telechargements'].includes(hash)||tab==='mobilites'&&/^#(?:corridor|labour|forced|climate)-/.test(hash)||tab==='governance'&&(/^#(?:au|rec|stay|sdg|gcm|gcr)-/.test(hash)||hash==='#communaute')||tab==='data'&&hash==='#comparison-coverage');
-  const keepHash=localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
+  const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
-    (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
-    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
+    (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer||(tab==='evidence'&&!detail&&current.detail===corpusManifest.claimIds[0])?'replaceState':'pushState']({lang,tab,detail,couche,region,...(sameTopic&&topic==='matrix'&&typeof history.state?.staySearch==='string'?{staySearch:history.state.staySearch}:{}),...(sameTopic&&tab==='sources'&&history.state?.nationalRegister?{nationalRegister:history.state.nationalRegister}:{})},'',cible);
@@ -5931,6 +5961,7 @@ export default function App() {
   const profileReturn = useRef(null);
   const setShowModal = useCallback(next => {
     if(next && !profileOpen.current) {
+      rememberReadingPosition();
       const map = document.getElementById('contenu');
       profileReturn.current = map?.dataset.section==='atlas'
         ? {y:window.scrollY, focus:document.activeElement} : null;
@@ -5947,7 +5978,7 @@ export default function App() {
     const targetId=fromTabs&&window.matchMedia('(max-width:850px)').matches?'profile-chapters':'fiche-'+cle;
     pendingProfileAnchor.current=targetId;
     const hash='#fiche-'+cle;
-    if(window.location.hash!==hash)window.history.pushState(window.history.state,'',window.location.pathname+window.location.search+hash);
+    if(window.location.hash!==hash){rememberReadingPosition();window.history.pushState({...window.history.state,amhScroll:0},'',window.location.pathname+window.location.search+hash);}
     if(mouvementLu===cle){
       const cible=document.getElementById(targetId);cible?.scrollIntoView({block:'start',behavior:'instant'});cible?.querySelector(targetId==='profile-chapters'?'[aria-current]':'.profile-title')?.focus({preventScroll:true});
       pendingProfileAnchor.current=null;
@@ -6010,6 +6041,7 @@ export default function App() {
   const [coucheAtlas, setCoucheAtlas] = useState(depart.tab==='atlas' && depart.couche || 'national-citizenship');
 
   const allerVers = useCallback((tab) => {
+    rememberReadingPosition();
     const appliquer = () => { setShowModal(false); setActiveTab(tab); };
     if (typeof document === 'undefined' || !document.startViewTransition || prefersReducedMotion() || ['mobilites','governance','data','sources'].includes(tab)) {
       appliquer();
@@ -6080,9 +6112,29 @@ export default function App() {
   // region, et l URL reste sur l etat precedent.
   }, [lang, activeTab, segmentDetail, coucheAtlas, activeSubRegion,expandedRec]);
 
+  // Link clicks use the existing route reader instead of starting the app again.
+  // Native browser history retains the place where the previous page was read.
+  const pendingReadingPosition=useRef(null);
+  const [readingRestore,setReadingRestore]=useState(0);
+  useEffect(()=>{
+    let timer=0;
+    const save=()=>{clearTimeout(timer);timer=setTimeout(rememberReadingPosition,180)};
+    const cancel=()=>clearTimeout(timer);
+    const click=e=>{const url=readerNavigationTarget(e);if(!url)return;e.preventDefault();followReadingLink(url.href);};
+    window.addEventListener('scroll',save,{passive:true});
+    window.addEventListener('popstate',cancel);
+    window.addEventListener('pagehide',rememberReadingPosition);
+    document.addEventListener('click',click);
+    return ()=>{cancel();window.removeEventListener('scroll',save);window.removeEventListener('popstate',cancel);window.removeEventListener('pagehide',rememberReadingPosition);document.removeEventListener('click',click);};
+  },[]);
+
   // Precedent / suivant du navigateur.
   useEffect(() => {
-    const surRetour = () => {
+    const surRetour = (event) => {
+      const saved=event.isTrusted&&!location.hash?history.state?.amhScroll:null;
+      pendingReadingPosition.current=Number.isFinite(saved)&&saved>=0?saved:null;
+      if(pendingReadingPosition.current!==null)setReadingRestore(n=>n+1);
+
       const e = lireURL();
       setLang(e.lang);
       setActiveTab(e.tab);
@@ -6112,7 +6164,7 @@ export default function App() {
   useEffect(()=>{
     const changed=previousSection.current!==readingPage;
     previousSection.current=readingPage;
-    if(!changed||showModal)return;
+    if(!changed||showModal||pendingReadingPosition.current!==null)return;
     // The destination can be a deliberate deep link, not a request for the
     // beginning of the reading page. Those targets manage their own scroll.
     if((activeTab==='about'&&activeResourceTab==='methodology')||
@@ -6120,6 +6172,30 @@ export default function App() {
     window.scrollTo({top:0,behavior:'instant'});
     document.getElementById('contenu')?.focus({preventScroll:true});
   },[readingPage,showModal,activeTab,activeResourceTab]);
+  useEffect(()=>{
+    const y=pendingReadingPosition.current;
+    if(y===null)return;
+    pendingReadingPosition.current=null;
+    let frame=0,stopped=false;
+    const start=performance.now();
+    const stop=()=>{stopped=true;cancelAnimationFrame(frame);};
+    const restore=now=>{
+      if(stopped)return;
+      const main=document.getElementById('contenu');
+      const limit=document.documentElement.scrollHeight-window.innerHeight;
+      // Suspense and the national dossiers may still be filling the page.
+      if((main?.querySelector('h1')&&limit>=y-3)||now-start>2500){
+        window.scrollTo({top:Math.min(y,Math.max(0,limit)),behavior:'instant'});
+        return;
+      }
+      frame=requestAnimationFrame(restore);
+    };
+    frame=requestAnimationFrame(restore);
+    window.addEventListener('wheel',stop,{passive:true,once:true});
+    window.addEventListener('touchstart',stop,{passive:true,once:true});
+    return ()=>{stop();window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop);};
+  },[readingRestore,readingPage,showModal,activeSubTab]);
+
   // Un repli a chaque niveau : une langue partiellement traduite affiche du
   // francais la ou il manque, au lieu de faire tomber la page.
   const text = useMemo(() => {
