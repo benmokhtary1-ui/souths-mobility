@@ -20,7 +20,8 @@ function literal(s) {
 }
 const rgb = hex => hex.match(/../g).map(n=>(parseInt(n,16)/255).toFixed(3)).join(' ');
 const W=595, H=842, X=39, width=W-X*2, bottom=773;
-const ink='10262D', teal='116447', gold='B2773C', soft='EDF8F2', muted='465D60', line='D7E2DC', white='FFFFFF';
+// Resolved web editorial tokens (system.css / editorial-design.css), on paper.
+const ink='142D29', teal='0D5B44', gold='A36832', soft='EDF8F2', muted='52635E', line='D8DED4', white='FFFFFF';
 const base='https://souths-mobility.vercel.app/';
 const fonts=['Helvetica','Helvetica-Bold','Helvetica-Bold'];
 
@@ -40,18 +41,18 @@ function brandForm() {
     }
     return out.join(' ');
   };
-  ops.push(rgb('25282F')+' rg '+circleArc(50,50,39,30,330)+' 50 50 l h f');
-  ops.push(rgb('50555F')+' RG .9 w '+circleArc(50,50,49.6,36,324)+' S');
-  // The SVG dark gradient runs vertically from #686e7a to #929aa9;
+  ops.push(rgb('305349')+' rg '+circleArc(50,50,39,30,330)+' 50 50 l h f');
+  ops.push(rgb('5F937E')+' RG .9 w '+circleArc(50,50,49.6,36,324)+' S');
+  // The computed jade navigation gradient runs vertically from #79b69b to #a6f2cd;
   // interpolate small vector arc segments, including the two arrowheads.
-  const ringColor=y=>[104,110,122].map((v,i)=>Math.round(v+([146,154,169][i]-v)*(1-y/100)).toString(16).padStart(2,'0')).join('');
+  const ringColor=y=>[121,182,155].map((v,i)=>Math.round(v+([166,242,205][i]-v)*(1-y/100)).toString(16).padStart(2,'0')).join('');
   ops.push('3 w 1 J');
   for(let a=30;a<330;a+=10){
     ops.push(rgb(ringColor(50+46*Math.sin((a+5)*Math.PI/180)))+' RG '+circleArc(50,50,46,a,a+10)+' S');
   }
   ops.push('0 J '+rgb(ringColor(70))+' rg 95.09 63.91 m 94.34 75.6 l 90.84 71.27 l 85.33 70.4 l h f');
   ops.push(rgb(ringColor(30))+' rg 95.09 36.09 m 85.33 29.6 l 90.84 28.73 l 94.34 24.4 l h f');
-  ops.push(rgb('A5ABB8')+' rg '+circleArc(96,50,6.3,0,360)+' h f');
+  ops.push(rgb('B7F5D6')+' rg '+circleArc(96,50,6.3,0,360)+' h f');
   ops.push('q .04796 0 0 .04796 25.87444 21.12067 cm '+rgb('FFFDF9')+' rg '+rgb('FFFDF9')+' RG 4 w 1 J 1 j');
   for(const path of Object.values(africaCountryPaths)){
     const cmds=path.replace(/([ML])(-?[\d.]+),(-?[\d.]+)|Z/g,(_,op,a,b)=>op?a+' '+b+(op==='M'?' m ':' l '):'h ');
@@ -147,14 +148,14 @@ export function renderReport(doc, tightFlow=false) {
     page={ops:[],links:[]};pages.push(page);
     const first=pages.length===1;
     const bandeau=first?(doc.directory?98:114):62;
-    rect(0,0,W,bandeau,'0B2230');
+    rect(0,0,W,bandeau,'102A24');
     rect(0,0,6,bandeau,gold);
     page.ops.push('q .31 0 0 .31 37 '+(H-46)+' cm /Brand Do Q');
     text('African Mobility Hub',74,36,15,3,white,171);
-    text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'AFE0D8',289);
+    text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'A6F2CD',289);
     if(first){
       text(doc.title,X,doc.directory?72:82,doc.directory?24:28,3,white);
-      text(doc.subtitle,X,doc.directory?87:101,10,1,'C6DFE2');
+      text(doc.subtitle,X,doc.directory?87:101,10,1,'D0E0D7');
     }
     y=first?(doc.directory?113:doc.brief?129:139):(doc.directory?73:doc.brief?75:87);
   };

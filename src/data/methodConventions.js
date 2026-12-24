@@ -3,19 +3,19 @@
 
 export const methodConventions = [
   {
-    label: { fr: "Périmètre et découpage", en: "Perimeter and breakdown" },
+    label: { fr: "Périmètre géographique", en: "Geographical coverage" },
     value: { fr: "54 pays, 5 régions", en: "54 countries, 5 regions" },
     detail: {
-      fr: "Les 54 pays documentés par la plateforme sont regroupés selon les cinq régions de l’Union africaine, qui compte officiellement 55 membres. Le périmètre documentaire et la convention cartographique de la plateforme sont distincts du périmètre institutionnel de l’Union africaine. Le dénominateur de chaque série dépend de sa source. Les tracés issus de Natural Earth (1:50 millions) sont projetés en Eckert IV, méridien central 16° E, pour conserver les proportions de superficie. Le Burundi relève de l’Afrique centrale, le Rwanda de l’Est et l’Angola de l’Afrique australe.",
-      en: "The 54 countries covered by the platform are grouped using the five African Union regions. The African Union officially has 55 members. The platform’s data coverage and cartographic convention are distinct from the African Union’s institutional membership. Each series uses its source-specific denominator. The Natural Earth outlines (1:50 million) are projected in Eckert IV, central meridian 16° E, to preserve relative areas. Burundi is in Central Africa, Rwanda in Eastern Africa and Angola in Southern Africa."
+      fr: "Le Hub documente 54 pays répartis selon les cinq régions de l’Union africaine (55 membres). Ce champ documentaire et la convention cartographique ne se confondent pas avec la composition institutionnelle de l’Union. Chaque série conserve le dénominateur de sa source. Les tracés de Natural Earth (1:50 millions) sont projetés en Eckert IV, méridien central 16° E, pour conserver les proportions de superficie. Le Burundi est rattaché à l’Afrique centrale, le Rwanda à l’Afrique de l’Est et l’Angola à l’Afrique australe.",
+      en: "The Hub covers 54 countries grouped according to the five African Union regions (55 members). This data coverage and cartographic convention are distinct from the Union’s institutional membership. Each series retains its source-specific denominator. The Natural Earth outlines (1:50 million) are projected in Eckert IV, central meridian 16° E, to preserve relative areas. Burundi is grouped with Central Africa, Rwanda with Eastern Africa and Angola with Southern Africa."
     }
   },
   {
     label: { fr: "Appartenance aux CER", en: "REC membership" },
     value: {fr:"Adhésions multiples",en:"Overlapping memberships"},
     detail: {
-      fr: "L’appartenance simultanée à plusieurs CER est la règle et non l’exception : elle est représentée telle quelle. Les retraits récents ou en cours sont signalés et datés plutôt que silencieusement appliqués.",
-      en: "Simultaneous membership in several RECs is the rule, not the exception: it is represented as such. Recent or ongoing withdrawals are flagged and dated rather than silently applied."
+      fr: "Les appartenances à plusieurs communautés économiques régionales sont fréquentes et restent toutes visibles. Les retraits récents ou en cours sont signalés avec leur date.",
+      en: "Membership of multiple regional economic communities is common; all memberships remain visible. Recent or ongoing withdrawals are identified and dated."
     }
   },
   {
@@ -35,19 +35,19 @@ export const methodConventions = [
     }
   },
   {
-    label: { fr: "Millésimes", en: "Vintages" },
+    label: { fr: "Années de référence", en: "Reference years" },
     value: {fr:"Année propre à chaque série",en:"Series-specific years"},
     detail: {
-      fr: "Les séries ne partagent pas toutes la même année de référence. Les deux séries de transferts (USD courants et % du PIB) portent chacune leur dernière année d’observation. Un même pays peut avoir deux millésimes différents. Chaque liste de traités indique sa date de publication ou de mise à jour.",
-      en: "Series do not all share a reference year. The two remittance series (current USD and % of GDP) each carry their latest observation year. A single country may have different reference years. Each treaty list has its own publication or revision date."
+      fr: "Les années de référence varient selon les séries. Pour les transferts, les montants en USD courants et les parts du PIB portent chacun leur dernière année d’observation disponible ; ces années peuvent différer pour un même pays. Chaque liste de traités indique sa date de publication ou de mise à jour.",
+      en: "Reference years vary by series. For remittances, amounts in current USD and shares of GDP each carry their latest available observation year; these years can differ for a single country. Each treaty list has its publication or revision date."
     }
   },
   {
-    label: { fr: "Chiffres non vérifiables", en: "Unverifiable figures" },
+    label: { fr: "Valeurs manquantes ou anciennes", en: "Missing or earlier values" },
     value: {fr:"Dernière valeur confirmée",en:"Last confirmed value"},
     detail: {
-      fr: "Une valeur confirmée à une date antérieure n’est affichée comme telle qu’avec son millésime. Si la source ne renseigne pas l’indicateur pour la période indiquée, la cellule demeure manquante. Une estimation ou un arrondi doit être attribué à sa source.",
-      en: "A value confirmed for an earlier reference year is shown as such with its date. If the source does not report an indicator for the stated period, the cell remains missing. Estimates and rounded figures must be traceable to their source."
+      fr: "Une valeur confirmée pour une année antérieure reste affichée avec cette année. Si la source ne renseigne pas l’indicateur pour la période indiquée, la cellule demeure non renseignée. Les estimations et les arrondis conservent leur attribution.",
+      en: "A value confirmed for an earlier year remains identified by that year. If the source does not report the indicator for the stated period, the cell remains missing. Estimates and rounded figures retain their attribution."
     }
   },
   {
@@ -60,18 +60,18 @@ export const methodConventions = [
   },
   {
     label: { fr: "Dénomination des pays", en: "Country naming" },
-    value: { fr: "Variantes réconciliées", en: "Reconciled variants" },
+    value: { fr: "Correspondance des noms", en: "Matching country names" },
     detail: {
-      fr: "Un même État peut porter des libellés différents selon le jeu de données (« RDC » / « R.D. Congo », « Cap-Vert » / « Cabo Verde »). Les deux formes restent affichées telles quelles ; la correspondance est assurée par une table d’alias, sans renommage des sources.",
-      en: "A single state may carry different labels depending on the dataset (\"DRC\" / \"D.R. Congo\", \"Cape Verde\" / \"Cabo Verde\"). Both forms remain displayed as-is; matching is handled by an alias table, without renaming the sources."
+      fr: "Le nom d’un État peut varier selon la source (« RDC » / « R.D. Congo », « Cap-Vert » / « Cabo Verde »). Une table de correspondance identifie le même pays sous ces variantes, sans modifier les libellés des sources.",
+      en: "The same state may have different names depending on the source (\"DRC\" / \"D.R. Congo\", \"Cape Verde\" / \"Cabo Verde\"). A lookup table matches these variants without altering the names used in the source."
     }
   },
   {
     label: { fr: "Affirmations évaluées", en: "Assessed claims" },
     value: { fr: "Formulées par l’auteur", en: "Authored in-house" },
     detail: {
-      fr: "Les affirmations examinées dans Evidence Check sont rédigées par l’auteur à des fins d’analyse, sans mesure de leur fréquence, sans reprendre les mots d’un média ou d’une institution identifiés. Seules les sections « ce que montrent les données » portent une source institutionnelle.",
-      en: "The claims examined in Evidence Check are written by the author for analysis, without measuring their prevalence, without quoting any identified outlet or institution. Only the \"what the data shows\" sections carry institutional sourcing."
+      fr: "Les affirmations de la rubrique Vérification sont formulées par l’auteur pour examiner des énoncés sur les mobilités. Elles ne sont ni des citations d’un média ou d’une institution identifiés ni une mesure de leur fréquence. Les sources institutionnelles documentent les résultats de la vérification.",
+      en: "The claims in Evidence Check are formulated by the author to examine statements about mobility. They are neither quotations from identified outlets or institutions nor a measure of how common those statements are. Institutional sources document the findings of the assessment."
     }
   },
   {
@@ -86,7 +86,7 @@ export const methodConventions = [
 
 // Shared with the downloadable methodology note.
 export const methodNarrative = [
-  {fr:"La démarche du Hub procède par rapprochements documentés. Chaque observation est rattachée à un producteur, à une série, à une population de référence, à une unité et à un millésime. Les recensements décrivent des populations résidentes ; les registres administratifs renseignent des actes ou des passages ; les enquêtes documentent des expériences et des intentions. Lorsque des données sont estimées, elles gardent le statut et la définition que leur donne la source. La comparaison repose sur cette distinction.",en:"The Hub works through documented comparisons. Each observation is tied to a producer, series, reference population, unit and vintage. Censuses describe resident populations; administrative registers capture acts or crossings; surveys document experiences and intentions. Estimates retain the status and definition assigned by their source. Comparison depends on these distinctions."},
-  {fr:"Les séries sont rapprochées à l’échelle des 54 pays documentés et des cinq régions, en conservant leurs années propres. Les valeurs absentes restent absentes ; deux publications issues d’une même observation ne constituent pas deux preuves indépendantes. Les calculs du Hub (parts, ratios et agrégations) indiquent leur dénominateur. Effectifs et proportions répondent à des questions différentes : les premiers renseignent les volumes, les secondes leur poids au sein d’une population ou d’une économie. Les deux mesures sont présentées ensemble lorsqu’une base de comparaison appropriée existe. Les affirmations de la rubrique Vérification sont formulées à des fins d’analyse, confrontées aux données disponibles et assorties des limites de la démonstration. Une corrélation entre pays ne permet pas de conclure à une causalité, ni à une relation identique à l’échelle individuelle.",en:"Series are aligned to the 54 countries covered and five regions while retaining their own reference years. Missing values remain missing; two publications derived from the same observation are not independent evidence. Hub calculations (shares, ratios and aggregates) identify their denominator. Counts and proportions answer different questions: counts describe volumes, while proportions situate them within a population or economy. Both appear together whenever a suitable basis for comparison exists. Evidence Check claims are formulated for analysis, tested against available data and accompanied by the limits of the evidence. A cross-country correlation establishes neither causation nor an identical individual-level relationship."},
-  {fr:"Le travail juridique distingue les textes, la signature, les dépôts, l’entrée en vigueur et les règles nationales documentées. La matrice n’établit pas l’effectivité d’un droit ni les formalités d’une démarche individuelle. Les données décrivent une situation datée : la comparabilité impose de préserver l’année de référence, même lorsqu’elle diffère entre pays. Pour chaque série, les sources, les réserves et les calculs doivent pouvoir être retrouvés. Les exports CSV reprennent les données des tableaux ; les PDF en indiquent le périmètre et les références. Les conditions de réutilisation demeurent celles des producteurs.",en:"Legal analysis distinguishes instruments, signatures, deposits, entry into force and documented national rules. The matrix establishes neither effective access to a right nor the requirements of an individual application. Data describe dated situations: comparison requires retaining the reference year even when it differs by country. Each series should be traceable to its sources, caveats and calculations. CSV exports contain the table data; PDFs identify their scope and references. Producers’ reuse conditions continue to apply."}
+  {fr:"Le Hub rapproche des observations en conservant ce qui leur donne sens : le producteur, la série, la population de référence, l’unité et l’année. Les recensements dénombrent les populations selon leurs critères de résidence ou de présence, les registres administratifs renseignent des actes ou des passages et les enquêtes documentent des expériences et des intentions. Les estimations conservent le statut et la définition que leur attribue la source. Ces distinctions fondent la comparaison.",en:"The Hub compares observations while retaining what gives them meaning: producer, series, reference population, unit and year. Censuses count populations according to their rules of residence or presence, administrative registers record acts or crossings, and surveys document experiences and intentions. Estimates retain the status and definition assigned by their source. These distinctions underpin comparison."},
+  {fr:"Les séries sont comparées pour les 54 pays documentés et les cinq régions en conservant leurs années de référence. Les valeurs manquantes restent telles quelles et deux publications fondées sur la même observation ne constituent pas deux preuves indépendantes. Les parts, ratios et agrégats calculés par le Hub indiquent leur dénominateur. Un effectif renseigne sur un volume ; une proportion éclaire son poids dans une population ou une économie. Les deux mesures sont présentées ensemble lorsqu’une base de comparaison appropriée le permet. Les affirmations de la rubrique Vérification sont confrontées aux données disponibles, avec les limites de chaque démonstration. Une corrélation entre pays ne permet de conclure ni à une causalité ni à une relation identique à l’échelle individuelle.",en:"Series are compared across the 54 countries covered and five regions, retaining their reference years. Missing values remain missing, and two publications based on the same observation are not independent evidence. Shares, ratios and aggregates calculated by the Hub identify their denominator. A count describes a volume; a proportion places it in relation to a population or economy. Both appear together whenever there is a suitable basis for comparison. Claims in Evidence Check are assessed against the available data, with the limits of each assessment. A cross-country correlation establishes neither causation nor an identical individual-level relationship."},
+  {fr:"La lecture juridique distingue les textes, la signature, le dépôt, l’entrée en vigueur et les règles nationales documentées. La matrice ne permet d’établir ni l’accès effectif à un droit ni les formalités d’une démarche individuelle. Toute donnée décrit une situation à une date précise : l’année de référence reste visible lorsqu’elle diffère entre pays. Les sources, les limites et les calculs de chaque série doivent pouvoir être retrouvés. Les CSV reprennent les données des tableaux ; les PDF précisent leur périmètre et leurs références. Les conditions de réutilisation restent celles des producteurs.",en:"Legal analysis distinguishes instruments, signatures, deposits, entry into force and documented national rules. The matrix establishes neither effective access to a right nor the requirements of an individual application. Data describe a situation at a given date: the reference year remains visible even when it differs by country. Each series should be traceable to its sources, limitations and calculations. CSV exports contain table data; PDFs identify their scope and references. Producers’ reuse conditions continue to apply."}
 ];

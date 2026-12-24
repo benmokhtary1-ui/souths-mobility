@@ -39,11 +39,11 @@ function AfricaSilhouette() {
 export function OpeningArt({lang='fr'}) {
   const L=faireL(lang);
   return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
-    <figcaption><span className="opening-data-label">{L('Migrants internationaux · pays de résidence','International migrants · countries of residence')}</span><span>{million(intra.partants,lang)} {L('de personnes','people')} · {intra.annee}</span></figcaption>
+    <figcaption><span className="opening-data-label">{L('Migrants internationaux originaires des 54 pays','International migrants from the 54 countries')}</span><span>{million(intra.partants,lang)} {L('de personnes','people')} · {intra.annee}</span></figcaption>
     <div className="opening-data-focus">
       <div className="opening-data-metric">
         <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
-        <p>{L('des migrants internationaux originaires des 54 pays étudiés vivent dans un autre de ces pays.','of international migrants from the 54 countries studied live in another of those countries.')}</p>
+        <p>{L('vivent dans un autre de ces pays.','live in another of these countries.')}</p>
       </div>
       <AfricaSilhouette />
     </div>

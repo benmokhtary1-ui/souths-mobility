@@ -85,3 +85,55 @@
   #contenu .trend-values>strong {grid-column:1/-1;font-size:1.55rem}
   #contenu .trend-values>span{padding-inline-start:.35rem;font-size:var(--reference-size);gap:.1rem}
 }
+
+/* Chart grammars: explicit units, denominators and zero origins. */
+@media screen {
+  #contenu .mobility-bar[data-variable=neutral] i{background:var(--accent-deep)!important}
+  #contenu .mobility-bar[data-missing=true]>div{background:repeating-linear-gradient(135deg,var(--rule) 0 2px,var(--paper-raised) 2px 5px)}
+  #contenu .mobility-bar[data-missing=true] bdi{font-size:var(--reference-size);font-weight:500;color:var(--ink-mute)}
+  #contenu .mobility-scale{gap:.5rem}
+  #contenu .compare-denominator{font-size:var(--reference-size);color:var(--ink-mute);margin:.4rem .8rem .25rem!important;line-height:1.35}
+  #contenu .compare-axis{display:flex;justify-content:space-between;gap:.4rem;font-size:var(--reference-size);color:var(--ink-mute);margin:.25rem .8rem 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+  #contenu .compare-bars[data-reference=false] .compare-track{margin-inline-end:0;grid-column:1/-1}
+  #contenu .compare-bars[data-reference=true] .compare-axis{margin-inline-end:calc(.8rem + min(8.5rem,46%))}
+  #contenu .compare-bars[data-reference=true] .compare-axis>span:last-child{text-align:end}
+  #contenu .rho-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;font-size:var(--reference-size);line-height:1.25;color:var(--ink-mute);font-variant-numeric:tabular-nums;width:100%;min-width:0;margin:.25rem 0 0}
+  #contenu .rho-scale>div{grid-column:1/-1;position:relative;height:.45rem;background:var(--rule);border-radius:2px}
+  #contenu .rho-scale>div::before{content:"";position:absolute;left:50%;height:100%;border-inline-start:1px solid var(--ink-mute)}
+  #contenu .rho-scale>div>i{position:absolute;display:block;top:50%;transform:translate(-50%,-50%);height:.8rem;width:.8rem;border-radius:50%;background:var(--accent-deep);border:1px solid var(--paper-raised)}
+  #contenu .rho-scale>span:nth-of-type(2){text-align:center}
+  #contenu .rho-scale>span:last-child{text-align:end}
+  #contenu .gov-plot-note{font-size:var(--reference-size);color:var(--ink-mute);line-height:1.4;margin:.5rem 0!important}
+  #contenu .gov-plot-note>i{display:inline-block;vertical-align:middle;border-top:2px dashed var(--ink-mute);width:1.5rem;margin-inline-end:.5rem}
+  #contenu .evolution-ecart small{display:block;font-size:var(--reference-size);font-weight:500;line-height:1.2;color:var(--ink-mute)}
+}
+@media screen {
+  /* Keep the same zero-to-maximum track when a reference is selected.
+     The gap follows the bar, rather than shortening its scale. */
+  #contenu .compare-bars[data-reference=true] .compare-axis{margin-inline-end:.8rem}
+  #contenu .compare-bars[data-reference=true] .compare-line{grid-template-rows:auto minmax(.8rem,auto) auto;row-gap:.3rem}
+  #contenu .compare-bars[data-reference=true] .compare-track{margin-inline-end:0}
+  #contenu .compare-bars[data-reference=true] .compare-line .compare-gap{grid-row:3;grid-column:1/-1;max-width:none;justify-self:end;font-size:var(--reference-size)}
+}
+/* Responsive governance scatter: geometry expressed in percentages,
+   rather than shrinking or clipping a fixed SVG viewBox. */
+#contenu .gov-plot{background:var(--paper-raised);border:1px solid var(--rule);border-radius:.4rem;padding:1rem;margin:.5rem 0;min-width:0}
+#contenu .gov-plot>figcaption,#contenu .gov-x-label{font-size:var(--reference-size);color:var(--ink-soft);line-height:1.35}
+#contenu .gov-scatter{position:relative;height:clamp(11rem,28vw,19rem);max-width:42rem;margin:1.1rem auto 1.8rem;margin-inline-start:max(2.1rem,calc((100% - 42rem)/2));margin-inline-end:max(.5rem,calc((100% - 42rem)/2));border-left:1px solid var(--ink-mute);border-bottom:1px solid var(--ink-mute);background:repeating-linear-gradient(to top,var(--rule) 0 1px,transparent 1px 25%)}
+#contenu .gov-y-tick,#contenu .gov-x-tick{position:absolute;font-size:var(--reference-size);line-height:1;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+#contenu .gov-y-tick{right:100%;padding-right:.45rem;transform:translateY(50%)}
+#contenu .gov-x-tick{top:100%;padding-top:.4rem;transform:translateX(-50%)}
+#contenu .gov-median-x,#contenu .gov-median-y{position:absolute;display:block;border-color:var(--ink-mute);opacity:.75}
+#contenu .gov-median-x{top:0;height:100%;border-left:1px dashed var(--ink-mute)}
+#contenu .gov-median-y{left:0;width:100%;border-top:1px dashed var(--ink-mute)}
+#contenu .gov-point{display:block;position:absolute;width:9px;height:9px;transform:translate(-50%,50%);border-radius:50%;border:1px solid var(--paper-raised);opacity:.88}
+#contenu .gov-point:hover{z-index:1;opacity:1;outline:1px solid var(--ink)}
+#contenu .gov-x-label{text-align:center;margin:0!important}
+@media (max-width:600px){
+  #contenu .gov-plot{padding:.6rem .5rem}
+  #contenu .gov-scatter{height:11.5rem;margin-inline:2rem .45rem}
+  #contenu .gov-point{width:7px;height:7px}
+}
+@media screen and (max-width:850px){
+  #contenu .compare-bars .compare-axis,#contenu .compare-bars[data-reference=true] .compare-axis,#contenu .compare-denominator{margin-inline:.4rem!important}
+}

@@ -4,14 +4,15 @@ import {faireL} from './i18n/tr.js';
 // Editorial links to stable headings; no additional route or panel state.
 export default function DossierIndex({lang,items}){
   const L=faireL(lang);
-  return <nav id="reading-contents" className="reading-index print:hidden" tabIndex={-1} aria-label={L('Dans ce dossier','In this dossier')}>
-    <span className="reading-index-label">{L('Dans ce dossier','In this dossier')}</span>
+  return <nav id="reading-contents" className="reading-index print:hidden" tabIndex={-1} aria-label={L('Accès rapide','Jump to a section')}>
+    <span className="reading-index-label">{L('Accès rapide','Jump to a section')}</span>
     <ul>{items.map(([id,fr,en])=><li key={id}><a href={'#'+id} onClick={e=>{
       if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       const el=document.getElementById(id);
       if(!el)return; // Native fragment navigation remains the fallback.
       e.preventDefault();
       if(window.location.hash!=='#'+id)window.history.pushState(window.history.state,'',window.location.pathname+window.location.search+'#'+id);
+      for(let node=el;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
       if(!el.hasAttribute('tabindex'))el.tabIndex=-1;
       el.focus({preventScroll:true});
       el.scrollIntoView({block:'start',behavior:'instant'});

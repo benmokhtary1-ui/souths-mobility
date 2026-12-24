@@ -201,7 +201,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
 
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values')}</dt><dd>{valid.length} / {rows.length}</dd></div>
-      <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd></div>
+      <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd>{Number.isFinite(rho)&&<div className="rho-scale" aria-hidden="true"><div><i style={{left:((rho+1)/2*100)+'%'}}/></div><span>−1</span><span>0</span><span>+1</span></div>}</div>
       <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time')}</dt><dd dir="ltr">{range?range.map(coeff).join(' … '):'—'}</dd></div>
     </dl>
     <div className="comparison-method" id={L('methode-et-valeurs-par-pays','method-and-country-values')}>
@@ -234,16 +234,16 @@ export function FieldNotes({lang,topic,exportRows}){
   const label=r=>r.post==='Others'?L('Autres postes','Other posts'):r.post;
   if(topic==='borders')return <section className="evidence-panel">
     <h2>{L('Ouganda · Passages frontaliers enregistrés','Uganda · Recorded border crossings')}</h2>
-    <p>{L('En 2024, les autorités ont enregistré 2 061 000 entrées et 2 250 000 sorties. Une même personne peut traverser plusieurs fois. La différence entre les deux volumes ne donne donc pas le solde migratoire.','In 2024, authorities recorded 2,061,000 arrivals and 2,250,000 departures. Repeat crossings count each time. The difference does not measure net migration.')}</p>
+    <p>{L('En 2024, les autorités ougandaises ont enregistré 2 060 795 entrées et 2 250 389 sorties aux points suivis par PISCES (tableau A.10). Une même personne peut traverser plusieurs fois ; l’écart ne donne donc pas le solde migratoire.','In 2024, Ugandan authorities recorded 2,060,795 arrivals and 2,250,389 departures at PISCES-monitored points (Table A.10). Repeat crossings count each time; the difference does not measure net migration.')}</p>
     <select aria-label={L('Point de passage','Crossing point')} value={post} onChange={e=>setPost(e.target.value)}>
       {ugandaBorders.map(r=><option value={r.post} key={r.post}>{label(r)}</option>)}
     </select>
     <dl aria-live="polite">
-      <div><dt>{L('Entrées','Arrivals')}</dt><dd>{(row.arrivals*1000).toLocaleString(lang)}</dd></div>
-      <div><dt>{L('Sorties','Departures')}</dt><dd>{(row.departures*1000).toLocaleString(lang)}</dd></div>
+      <div><dt>{L('Entrées','Arrivals')}</dt><dd>{row.arrivals.toLocaleString(lang)} {L('milliers de passages','thousand crossings')}</dd></div>
+      <div><dt>{L('Sorties','Departures')}</dt><dd>{row.departures.toLocaleString(lang)} {L('milliers de passages','thousand crossings')}</dd></div>
     </dl>
-    <small>{L('Le fichier détaille les passages par sexe, en milliers. Les totaux publiés sont arrondis séparément. La valeur des exportations informelles, estimée à 610,1 millions de dollars en 2024, ne renseigne pas sur le nombre de commerçantes et commerçants.','The file breaks down crossings by sex in thousands. Totals are independently rounded. Informal exports worth an estimated USD 610.1 million in 2024 do not tell us how many traders crossed.')}</small>
-    <Sources lang={lang} items={[{url:ugandaURL+'#page=100',label:'UBOS · PISCES · 6.3'},{url:ugandaURL+'#page=122',label:'UBOS · 8.2'}]}/>
+    <small>{L('Le tableau 6.3 détaille les passages par poste et sexe en milliers arrondis, distincts des effectifs annuels non arrondis du tableau A.10. La valeur des exportations informelles, estimée à 610,1 millions de dollars en 2024, ne renseigne pas sur le nombre de commerçantes et commerçants.','Table 6.3 breaks down crossings by post and sex in rounded thousands, distinct from the unrounded annual counts in Table A.10. Informal exports worth an estimated USD 610.1 million in 2024 do not tell us how many traders crossed.')}</small>
+    <Sources lang={lang} items={[{url:ugandaURL+'#page=231',label:'UBOS · PISCES · A.10 (annual counts)'},{url:ugandaURL+'#page=100',label:'UBOS · PISCES · 6.3'},{url:ugandaURL+'#page=122',label:'UBOS · 8.2'}]}/>
     <PageExport><button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button></PageExport>
   </section>;
   if(topic==='climate')return <section className="evidence-panel">

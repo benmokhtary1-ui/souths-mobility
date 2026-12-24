@@ -43,3 +43,12 @@
 .recherche-liste li>a {display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.1rem 8px;width:100%;min-height:44px;padding:8px;text-align:start;border-inline-start:2px solid transparent;text-decoration:none;overflow-wrap:anywhere}
 .recherche-liste li>a:hover{background:var(--paper-sunk);border-inline-start-color:var(--accent)}
 .recherche-liste li>a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+@media screen{
+ html body #contenu :is(#corridor-maps,#corridor-cases,#corridor-global-context,#labour-series,#labour-remittances,#labour-rights,#comparison-coverage,#climate-context){scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + 1rem)!important}
+}
+
+/* Keep established citation fragments fully beneath sticky navigation. */
+@media screen {
+ html body #contenu :is(#repartition-geographique-des-populations-concernees,#geographical-distribution-of-the-populations-concerned,#deplacements-internes-par-pays,#internal-displacement-by-country,#cibles-de-lagenda-2030-relatives-aux-mobilites,#agenda-2030-targets-related-to-mobility,#objectifs-du-pacte-et-responsabilites-des-pays-daccueil,#compact-objectives-and-responsibilities-of-host-countries){scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + 2rem)!important}
+}

@@ -6,14 +6,14 @@ const intros = {
     ['African Mobility Hub','An African perspective','on mobility','Open data, legal texts and analysis grounded in the realities of 54 African countries, to inform public debate and decision-making.'],
     ['African Mobility Hub']],
   atlas: [
-    ['Atlas','Mobilités et','comparaisons nationales','Cartographie des indicateurs et fiches détaillées des 54 pays.'],
-    ['Atlas','Mobility and','country comparisons','Indicator maps and detailed profiles for the 54 countries.']],
+    ['Atlas','Mobilités et','comparaisons nationales','Cartes des mobilités, comparaisons et fiches de données pour les 54 pays.'],
+    ['Atlas','Mobility and','country comparisons','Mobility maps, country comparisons and data profiles for the 54 countries.']],
   evidence: [
-    ['Vérification','Vérification des','affirmations','{enonces} affirmations examinées à partir des données disponibles, avec verdict, références et limites méthodologiques.'],
-    ['Evidence check','Evidence','assessment','{enonces} claims assessed against the available data, with a verdict, references and methodological limitations.']],
+    ['Vérification','Vérification des','affirmations','Pour chacune des {enonces} affirmations examinées : une conclusion, les sources et les limites de la démonstration.'],
+    ['Evidence check','Evidence','assessment','For each of the {enonces} claims examined: a finding, the sources and the limits of the evidence.']],
   data: [
-    ['Données','Sources et','couverture statistique','Recensements, enquêtes, registres et couverture des indicateurs de mobilité.'],
-    ['Data','Sources and','statistical coverage','Censuses, surveys, registers and coverage of mobility indicators.']],
+    ['Données','Sources et','couverture statistique','Recensements, enquêtes et registres : les mesures et les sources disponibles par pays.'],
+    ['Data','Sources and','statistical coverage','Censuses, surveys and registers: available measures and sources by country.']],
   forced: [
     ['Mobilités · Déplacements forcés','Déplacements forcés','et protection','Déplacements internes, réfugiés, demandeurs d’asile et apatridie.'],
     ['Mobility · Forced displacement','Forced displacement','and protection','Internal displacement, refugees, asylum seekers and statelessness.']],
@@ -33,14 +33,14 @@ const intros = {
     ['À propos','African Mobility Hub','— projet et méthode','Cadre de recherche, méthode et indépendance éditoriale.'],
     ['About','African Mobility Hub','— project and method','Research framework, method and editorial independence.']],
   library: [
-    ['Bibliothèque','Bibliothèque','documentaire','Publications, bases de données et instruments juridiques utilisés dans les analyses.'],
+    ['Bibliothèque','Bibliothèque','de références','Publications, bases de données et instruments juridiques utilisés dans les analyses.'],
     ['Library','Reference','library','Publications, datasets and legal instruments used in the analyses.']],
   glossary: [
     ['Glossaire','Glossaire des','mobilités','Définitions juridiques, statistiques et théoriques, avec leurs références.'],
     ['Glossary','Mobility','glossary','Legal, statistical and theoretical definitions, with their references.']],
   methodology: [
-    ['Méthode','Méthode et','conventions statistiques','Définitions, périmètres, années de référence et limites des mesures.'],
-    ['Method','Method and','statistical conventions','Definitions, coverage, reference years and limitations of the measures.']],
+    ['Méthode','Méthode et','conventions statistiques','Les définitions, les dates, les populations observées et les limites des mesures.'],
+    ['Method','Method and','statistical conventions','Definitions, reference dates, populations observed and limitations of the measures.']],
 };
 
 export function sectionIntro(key, lang) {

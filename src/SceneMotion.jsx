@@ -88,7 +88,7 @@ export function CompareBars({rows,lang,unitTotal,unit,format,note}) {
   const [anchor,setAnchor] = useState(null);
   const base = rows.find(r=>r.name===anchor);
   const max = Math.max(1,...rows.map(r=>r.value));
-  return <div className="compare-bars">
+  return <div className="compare-bars" data-reference={!!base}>
     <div className="compare-header print:hidden">
       <span aria-live="polite">{base ? L('Référence','Reference')+' · '+base.name :
         L('Choisissez une barre pour comparer les écarts.','Select a bar to compare differences.')}</span>
@@ -96,6 +96,8 @@ export function CompareBars({rows,lang,unitTotal,unit,format,note}) {
         <X size={14} aria-hidden="true"/>{L('Effacer','Clear')}
       </button>}
     </div>
+    {unitTotal>0&&<p className="compare-denominator">{L('Parts du total des effectifs renseignés :','Shares of total reported counts:')} <bdi>{format(unitTotal)}</bdi> {unit||L('personnes','people')}</p>}
+    <div className="compare-axis" aria-hidden="true"><span>0</span><span>{format(max)} {unit||L('personnes','people')}</span></div>
     {rows.map(r=>{
       const delta = base ? r.value-base.value : 0;
       return <button key={r.name} type="button" className="compare-line"
