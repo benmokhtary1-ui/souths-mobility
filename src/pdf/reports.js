@@ -1,3 +1,4 @@
+import {treatyTextReferences,treatyDateNote} from '../data/treatyTextSources.js';
 import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalSummaryMeasures,nationalOriginLabel,nationalOriginPriority,readBi} from '../data/nationalIndicators.js';
 import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nationalMetrics.js';
 import {nationalMethodLabel} from '../data/nationalSummary.js';
@@ -311,7 +312,7 @@ export function buildReport(input,language) {
     header(l('Engagements continentaux','Continental commitments'),count+'   /   '+l('Six instruments','Six instruments'),l('La matrice compte les dépôts enregistrés dans les listes datées de l’Union africaine. Les listes peuvent précéder des évolutions ultérieures. L’application nationale suppose d’identifier les services compétents, les preuves exigées et les recours.','The matrix counts deposits in dated African Union lists. Later changes may not appear. National implementation requires identifying the responsible authorities, evidence requirements and avenues of appeal.'));
     const keys=Object.keys(treatyNames);
     chart(l('Instrument','Instrument'),keys.map(k=>[treatyNames[k],all.filter(c=>c.au_treaties[k]).length]),l('Dépôts','Deposits'),l('Participation par instrument','Participation by instrument'),54);
-    cards(l('Textes et cadres','Instruments and frameworks'),items.map(f=>({title:t(f.title),body:t(f.desc),note:t(f.article.ref),url:f.source||f.stats?.[0]?.source})));
+    cards(l('Textes et cadres','Instruments and frameworks'),items.map(f=>({title:t(f.title),body:t(f.desc),note:[t(f.article.ref),treatyDateNote(f.sourceKey,lang)].filter(Boolean).join(' · '),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)})));
     table(l('Dépôts par pays · 1 enregistré, 0 non recensé','Deposits by country · 1 recorded, 0 not listed'),
       [[country,151],...[l('Acte','Act'),'Abuja','1969','Kampala',l('Circul.','Move.'),l('ZLECAf','AfCFTA')].map(k=>[k,61])],
       ordered(all).map(c=>[name(c),...keys.map(k=>c.au_treaties[k]?'1':'0')]));

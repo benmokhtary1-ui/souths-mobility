@@ -1090,3 +1090,20 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu[data-section=home] :is(.home-hero,.home-project-note){grid-template-columns:minmax(0,1fr);gap:1rem}
  html body #contenu[data-section=home] .home-hero h1>span{font-size:.91em}
 }
+
+/* Four distinct file types, one aligned download rail on the country profile. */
+@media screen{
+ html body main#contenu.reader #profile-downloads{
+   background:var(--accent-lavis)!important;color:var(--ink)!important;
+   border:1px solid var(--rule)!important;border-radius:.4rem!important;padding:.7rem!important;gap:.6rem!important
+ }
+ html body main#contenu.reader #profile-downloads>span{display:block!important;color:var(--ink)!important;font-weight:650;font-size:var(--compact-size)}
+ html body main#contenu.reader #profile-downloads>div>:is(a,button){min-height:44px;white-space:normal!important;line-height:1.28!important;text-align:center;justify-content:center}
+ html body main#contenu.reader #profile-downloads>div>a{display:inline-flex;align-items:center;padding:.45rem .7rem}
+}
+@media screen and (max-width:760px){
+ html body main#contenu.reader #profile-downloads{align-items:stretch!important}
+ html body main#contenu.reader #profile-downloads>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem!important;width:100%!important}
+ html body main#contenu.reader #profile-downloads>div>:is(a,button){width:100%!important;min-width:0;padding:.4rem .35rem!important}
+ html body main#contenu.reader #profile-downloads>div>[role=alert]{grid-column:1/-1}
+}

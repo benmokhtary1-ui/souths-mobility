@@ -2149,7 +2149,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
   }, [done]);
   const empty = report.items?.length === 0;
   const label = report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
-    report.id==='comparison' ? tr({fr:'Télécharger la comparaison PDF',en:'Download comparison PDF'},lang) :
+    report.id==='comparison' ? tr({fr:'Comparaison (PDF)',en:'Comparison (PDF)'},lang) :
     report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
@@ -2158,7 +2158,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
     report.id==='library' ? tr(report.selection?{fr:'Références affichées (PDF)',en:'Shown references (PDF)'}:{fr:'Bibliothèque intégrale (PDF)',en:'Full library (PDF)'},lang) :
     report.id==='glossary' ? tr(report.selection?{fr:'Termes affichés (PDF)',en:'Shown terms (PDF)'}:{fr:'Glossaire intégral (PDF)',en:'Full glossary (PDF)'},lang) :
     report.id==='matrix' ? tr({fr:'Registre des séjours (PDF)',en:'Stay register (PDF)'},lang) :
-    tr({fr:'Télécharger le dossier PDF',en:'Download PDF report'},lang);
+    (sectionIntro(report.id==='climate'?'climat':report.id,lang).badge||governanceTitle(report.id,lang))+' (PDF)';
   const start = async () => {
     if (busy || empty) return;
     setState('busy');
@@ -2177,8 +2177,9 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
       className={compact ? 'inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-sm text-xs font-bold' :
         (secondary?'barre-section-csv':'barre-section-pdf')+' inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold disabled:opacity-50'}>
       {done ? <Check className="w-4 h-4" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
-      <span>{done && !compact ? tr({fr:'PDF généré',en:'PDF ready'},lang) : empty ? tr({fr:'Aucun résultat',en:'No results'},lang) : busy ?
+      <span>{empty ? tr({fr:'Aucun résultat',en:'No results'},lang) : busy ?
         tr({fr:'Préparation du PDF…',en:'Building PDF…'},lang) : label}</span>
+      {done&&<span className="sr-only">{tr({fr:'PDF généré',en:'PDF ready'},lang)}</span>}
     </button>
     {state === 'error' && <span className="text-xs" role="alert">
       {tr({fr:'Le PDF n’a pas pu être généré. Réessayer.',en:'PDF generation failed. Try again.'},lang)}
@@ -6186,8 +6187,8 @@ const TabForced = ({ text, lang, children, context }) => {
                  {tr({"fr": "Pays d’accueil et de déplacement", "en": "Countries of asylum and displacement"},lang)}
         </h2>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
-            "Les stocks disponibles de déplacement lié aux conflits sont très concentrés. Une donnée manquante n’est pas un zéro.",
-            'Available conflict-displacement stocks are concentrated. Missing data do not mean zero.'
+            "Les stocks disponibles de déplacement lié aux conflits sont très concentrés. Donnée manquante ≠ zéro.",
+            'Available conflict-displacement stocks are concentrated. Missing data ≠ zero.'
           )}</Prose>
 
         <label className="control-select population-selector"><span>{L('Population à comparer','Population to compare')}</span><select value={series} onChange={e=>setSeries(e.target.value)}>
@@ -6531,7 +6532,7 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
         : volet === 'corridors' ? <TabCorridors text={text} lang={lang} context={contexte}>{bascule}</TabCorridors>
         : volet === 'travail' ? <TabLabour text={text} lang={lang} context={contexte}>{bascule}</TabLabour>
         : <TabForced text={text} lang={lang} context={contexte}>{bascule}</TabForced>}
-      <p id="national-thematic-evidence" className="note-source" tabIndex={-1}><a href={lang==='fr'?'/fr/donnees/sources':'/en/data/sources'}>{L('Base de données : consulter et télécharger les dossiers par pays','Data register: browse and download country dossiers')} →</a></p>
+      <p id="national-thematic-evidence" className="note-source" tabIndex={-1}><a href={lang==='fr'?'/fr/donnees/sources':'/en/data/sources'}>{L('Consulter et télécharger les dossiers par pays','Browse and download country dossiers')} →</a></p>
     </div>
   );
 };
@@ -6889,8 +6890,8 @@ const TabClimat = ({ text, lang, children, context }) => {
           {L('Déplacements internes par pays', 'Internal displacement by country')}
         </h2>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mb-5" lang={lang}>{L(
-          "Personnes encore déplacées dans leur pays fin 2025. Les catastrophes incluent les séismes : aucun lien climatique individuel ne peut être déduit. La coexistence des deux causes ne démontre pas un cumul pour les mêmes ménages. Une donnée manquante n’est pas un zéro.",
-          "People still displaced within their country at end-2025. Disasters include earthquakes: individual climate attribution is not possible. Both causes in a country do not establish overlap among households. Missing data do not mean zero."
+          "Personnes encore déplacées dans leur pays fin 2025. Les catastrophes incluent les séismes : aucun lien climatique individuel ne peut être déduit. La coexistence des deux causes ne démontre pas un cumul pour les mêmes ménages. Donnée manquante ≠ zéro.",
+          "People still displaced within their country at end-2025. Disasters include earthquakes: individual climate attribution is not possible. Both causes in a country do not establish overlap among households. Missing data ≠ zero."
 
         )}</Prose>
 
@@ -7144,6 +7145,7 @@ const DossierCER = ({ rec, lang, onSelect, list }) => {
   </section>;
 };
 
+const TreatyTextSources=React.lazy(()=>import('./TreatyTextSources.jsx'));
 const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRec, setExpandedRec }) => {
   const L=faireL(lang);
   const focusRec=()=>{
@@ -7197,6 +7199,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     },
     {
       title: { fr: "Le Traité d’Abuja (1991)", en: "The Abuja Treaty (1991)" },
+      sourceKey:"abuja",
       tag: {fr:'Intégration économique',en:'Economic integration'},
       badge: { fr: "En vigueur depuis le 12 mai 1994", en: "In force since 12 May 1994" },
       desc: {
@@ -7211,6 +7214,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     },
     {
       title: {fr:'Protocole sur la libre circulation des personnes (2018)',en:'Free Movement of Persons Protocol (2018)'},
+      sourceKey:"free_movement",
       tag: {fr:'Mobilité régionale',en:'Regional mobility'},
       stats: depositsFor('free_movement', null),
       desc: {
@@ -7225,11 +7229,12 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     },
     {
       title: {fr:'ZLECAf et commerce des services (2018)', en:'AfCFTA and trade in services (2018)'},
+      sourceKey:"zlecaf",
       tag: {fr:'Fourniture de services',en:'Supply of services'},
       stats: depositsFor('zlecaf','2019-05-30'),
       desc: {
-        fr: "Le mode 4 concerne la présence de personnes physiques pour fournir un service sur le territoire d’un autre État partie. Les conditions d’accès dépendent des engagements pris dans chaque secteur.",
-        en: "Mode 4 covers the presence of individuals supplying a service in another state party’s territory. Market access depends on sector-specific commitments."
+        fr: "Le mode 4 concerne la présence de personnes physiques pour fournir un service sur le territoire d’un autre État partie. L’accès dépend des engagements sectoriels.",
+        en: "Mode 4 covers the presence of individuals supplying a service in another state party’s territory. Access depends on sectoral commitments."
       },
       article: {
         ref: {fr:'Protocole sur le commerce des services · Synthèse de l’article 1 (p) (iv)',en:'Protocol on Trade in Services · Article 1(p)(iv) summary'},
@@ -7239,6 +7244,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     },
     {
       title: { fr: "La Convention de l’OUA sur les Réfugiés (1969)", en: "The OAU Refugee Convention (1969)" },
+      sourceKey:"refugees_1969",
       tag: { fr: "Asile Élargi", en: "Broadened Asylum" },
       stats: depositsFor('refugees_1969','1974-06-20'),
       desc: {
@@ -7253,6 +7259,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     },
     {
       title: { fr: "La Convention de Kampala (2009)", en: "The Kampala Convention (2009)" },
+      sourceKey:"kampala",
       tag: { fr: "Protection des PDI", en: "IDP Protection" },
       stats: depositsFor('kampala','2012-12-06'),
       desc: {
@@ -7726,7 +7733,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                         <EditorialDepth title={tr(fw.article.ref,lang)}>
                           <Prose className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
                         </EditorialDepth>
-                        {fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
+                        {fw.sourceKey?<React.Suspense fallback={null}><TreatyTextSources kind={fw.sourceKey} lang={lang}/></React.Suspense>:fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
                       </div>
                     </article>
                   ))}
@@ -8592,7 +8599,7 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
 
 const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => {
   const L = faireL(lang);
-  const reading=()=>location.hash&&!['#data','#national-sources','#national-lot-history'].includes(location.hash)?'methods':'register';
+  const reading=()=>location.hash&&!['#data','#national-sources','#national-lot-history','#telechargements'].includes(location.hash)?'methods':'register';
   const [sourceReading,setSourceReading]=useState(reading);
   useEffect(()=>{const sync=()=>setSourceReading(reading());sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);};},[mode]);
   const headline = [
@@ -10691,8 +10698,8 @@ export default function App() {
             <div id="profile-downloads" className="fiche-pied px-6 py-3 flex flex-col sm:flex-row justify-between items-center gap-3 print:hidden">
               <span className="hidden md:block">{tr({fr:'Télécharger la fiche',en:'Download profile'},lang)}</span>
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                <CsvButton onClick={exportCountryProfileCSV} label={text.modal.export_csv} className="flex-1 sm:flex-none justify-center" />{display.iso2&&profileExportError===display.iso2&&<p className="note-source w-full" role="alert">{tr({fr:'Export complet interrompu : dossier national indisponible. Réessayez, ou téléchargez le fichier national directement.',en:'Full export stopped: national dossier unavailable. Retry, or download the national file directly.'},lang)} <a href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a>.</p>}
-                {display.iso2 && <><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
+                <CsvButton onClick={exportCountryProfileCSV} label={tr({fr:"Profil complet (CSV)",en:"Full profile (CSV)"},lang)} className="flex-1 sm:flex-none justify-center" />{display.iso2&&profileExportError===display.iso2&&<p className="note-source w-full" role="alert">{tr({fr:'Dossier national indisponible.',en:'National dossier unavailable.'},lang)} <a href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a>.</p>}
+                {display.iso2 && <><a className="barre-section-csv" href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
                 {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>
             </div>

@@ -187,3 +187,11 @@
  #contenu .country-register-counts{display:flex;flex-wrap:wrap;gap:.3rem .6rem;font-size:.76rem;padding-top:.35rem}
  #contenu .national-country-card a{color:var(--accent-deep);text-decoration:underline}
 }
+
+@media screen{
+ #contenu .registry-card-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.15rem .55rem}
+ #contenu .registry-card-actions a{display:inline-flex;align-items:center;gap:.2rem;min-height:28px;white-space:nowrap}
+ #contenu .national-download{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.4rem;margin-block:.35rem}
+ #contenu .registry-result-line{gap:.4rem .7rem;flex-wrap:wrap}
+ #contenu .registry-result-line>a{display:inline-flex;align-items:center;min-height:28px}
+}
