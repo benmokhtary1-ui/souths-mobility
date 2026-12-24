@@ -523,3 +523,111 @@
   #contenu .strategic-axis {grid-template-columns:1fr}
   #contenu .strategic-axis>span {display:none}
 }
+
+/* Landing: editorial banner, project note, measured evidence, then journey. */
+@media screen {
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front {
+    width:100%;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:0!important;min-height:0!important;padding:clamp(1.1rem,2.5vw,1.9rem) clamp(1rem,3.2vw,2.4rem)!important;
+  }
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front>.relative {max-width:100%!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {
+    max-width:100%!important;font-size:calc(clamp(2.3rem,4.4vw,3.9rem)*var(--corps,1))!important;
+    margin-block:.45rem .5rem!important;line-height:1.08!important;
+  }
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 .titre-reprise {display:inline!important}
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>p {
+    max-width:84ch!important;font-size:calc(clamp(1.02rem,1.35vw,1.18rem)*var(--corps,1))!important;
+    margin:.3rem 0 0!important;
+  }
+  html body main#contenu[data-section=home] .project-intro {
+    width:100%;max-width:100%!important;padding:clamp(1rem,2.5vw,1.75rem) clamp(.85rem,3vw,2.2rem)!important;
+  }
+  html body main#contenu[data-section=home] :is(.project-intro-heading,.project-intro-copy,.project-intro-text) {
+    width:100%;max-width:min(100%,98ch);margin-inline:auto!important;
+  }
+  html body main#contenu[data-section=home] .project-intro-copy {margin-top:.65rem;gap:.65rem}
+  html body main#contenu[data-section=home] .project-intro-text p {max-width:98ch!important;line-height:1.6!important}
+  html body main#contenu[data-section=home] .home-proof {
+    width:100%;min-width:0;max-width:100%;margin:.35rem 0 0;
+  }
+  html body main#contenu[data-section=home] .home-proof .opening-data {
+    width:100%;container-type:inline-size;color:#e6f9ef;
+    background:radial-gradient(ellipse at 85% 28%,#2d786456,transparent 65%),linear-gradient(120deg,#0c2825,#124638)!important;
+    border:1px solid #6c9c8580!important;border-radius:var(--amh-panel-radius)!important;
+    box-shadow:none!important;padding:clamp(.75rem,1.8vw,1.15rem) clamp(.75rem,2vw,1.4rem)!important;
+  }
+  html body main#contenu[data-section=home] .home-proof .opening-data figcaption {flex-wrap:wrap;gap:.3rem;font-size:var(--reference-size);letter-spacing:normal}
+  #contenu[data-section=home] .home-proof .opening-data-label {letter-spacing:normal;text-transform:none}
+  html body main#contenu[data-section=home] .home-proof .opening-data-focus {
+    display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.65fr);align-items:center;gap:.75rem;margin:.35rem 0 .55rem;
+  }
+  #contenu[data-section=home] .home-proof .opening-data-number {margin:.4rem 0 .3rem;gap:.4rem .75rem}
+  #contenu[data-section=home] .home-proof .opening-data-number>span:first-child {font-size:clamp(2.9rem,5.6vw,4.65rem);line-height:1}
+  html body main#contenu[data-section=home] .home-proof .opening-data .opening-data-metric p {
+    max-width:65ch!important;color:#e5f7ed!important;font-size:var(--body-size)!important;line-height:1.45!important;margin:0!important;
+  }
+  #contenu[data-section=home] .home-proof .opening-silhouette {display:block;max-height:8.4rem;width:100%;height:auto}
+  #contenu[data-section=home] .home-proof .opening-data-legend {margin:.4rem 0 .55rem;gap:.55rem}
+  #contenu[data-section=home] .home-proof .opening-data-legend b {font-size:1.22rem;line-height:1.2;color:#effff7}
+  #contenu[data-section=home] .home-proof .opening-data-legend span {font-size:.83rem;color:#cce9dc}
+  #contenu[data-section=home] .home-proof .opening-data-source {color:#c9e9d7!important}
+  #contenu[data-section=home] .home-proof .opening-proportion {height:10px}
+  /* Same gold index and two-level label in the navigation and landing journey. */
+  .journey-token {font-variant-numeric:tabular-nums;font-weight:750;line-height:1;letter-spacing:-.035em}
+  .journey-identity {display:grid;min-width:0;gap:.12rem;line-height:1.2}
+  .journey-identity strong {font-weight:700}
+  .journey-identity small {font-size:.78em;font-weight:500;line-height:1.25}
+  html body #contenu[data-section=home] #parcours {width:100%;max-width:100%!important;padding:.7rem 0 .2rem!important}
+  html body #contenu #parcours ol {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;background:var(--accent-lavis)}
+  html body #contenu #parcours li {min-width:0;border:0!important}
+  html body #contenu #parcours li+li {border-inline-start:1px solid var(--accent-filet)!important}
+  html body #contenu #parcours li>a {
+    display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+    align-items:start;text-align:start;gap:.45rem .6rem;padding:.75rem .7rem!important;
+    min-height:92px;border:0!important;border-radius:0!important;background:transparent;
+  }
+  #contenu #parcours .journey-token {font-size:1.55rem;color:var(--journey-bronze-ink);margin-top:.15rem}
+  #contenu #parcours .journey-identity strong {font-size:1rem;color:var(--accent-deep)}
+  #contenu #parcours .journey-identity small {color:var(--ink-soft);font-size:var(--reference-size)}
+  html body #contenu #parcours .journey-question {
+    grid-column:1/-1;grid-row:2;margin:0!important;line-height:1.4!important;
+    font-size:var(--compact-size)!important;color:var(--ink-soft);text-align:start!important;
+  }
+  #contenu #parcours li>a>svg {grid-area:1/3;color:var(--journey-bronze-ink)}
+  html body #contenu #parcours li>a:is(:hover,:focus-visible) {background:var(--accent-soft);outline-offset:-2px}
+  html body .nav-chrome .hub-tabs .nav-tab:has(.journey-token) {display:flex;align-items:center;justify-content:center;gap:.42rem;text-align:start}
+  .nav-chrome .journey-token {font-size:.85rem;color:#d6b688}
+  .nav-chrome .journey-identity strong {font-size:.93rem}
+  .nav-chrome .journey-identity small {font-size:.72rem;color:#c4dad0}
+  .nav-chrome .nav-tab[aria-current=page] .journey-token {color:#835321}
+  .nav-chrome .nav-tab[aria-current=page] .journey-identity small {color:#365c4c}
+}
+@media screen and (max-width:850px) {
+  html body #contenu #parcours ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body #contenu #parcours li:nth-child(odd) {border-inline-start:0!important}
+  html body #contenu #parcours li:nth-child(n+3) {border-block-start:1px solid var(--accent-filet)!important}
+}
+@media screen and (max-width:640px) {
+  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {font-size:calc(clamp(1.95rem,7.5vw,3.05rem)*var(--corps,1))!important}
+  html body .nav-chrome .hub-tabs .nav-tab:has(.journey-token) {
+    display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+    gap:.12rem;justify-items:center;text-align:center;
+  }
+  html body .nav-chrome .hub-tabs .nav-tab .journey-identity {display:grid;grid-column:1;grid-row:2;gap:.12rem;justify-items:center}
+  .nav-chrome .journey-token {font-size:.69rem}
+  .nav-chrome .journey-identity strong {font-size:clamp(.69rem,2.6vw,.81rem)}
+  .nav-chrome .journey-identity small {font-size:.62rem;overflow-wrap:anywhere}
+}
+@media screen and (max-width:540px) {
+  html body main#contenu[data-section=home] .home-proof .opening-data-focus {grid-template-columns:minmax(0,1fr) minmax(0,.48fr)!important;gap:.4rem}
+  #contenu[data-section=home] .home-proof .opening-data-number>span:first-child {font-size:clamp(2rem,8.6vw,3rem)!important}
+  #contenu[data-section=home] .home-proof .opening-silhouette {max-height:6.5rem}
+  #contenu[data-section=home] .home-proof .opening-data-legend {gap:.4rem}
+}
+@media screen and (max-width:420px) {
+  html body #contenu #parcours ol {grid-template-columns:minmax(0,1fr)}
+  html body #contenu #parcours li+li {border-inline-start:0!important;border-block-start:1px solid var(--accent-filet)!important}
+  html body #contenu #parcours li>a {min-height:64px;gap:.28rem .5rem;padding:.55rem .7rem!important}
+  #contenu #parcours .journey-token {font-size:1.2rem}
+}

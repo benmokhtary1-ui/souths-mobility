@@ -34,11 +34,11 @@ function AfricaSilhouette() {
   </svg>;
 }
 
-// The hero is a measured stock distribution, not a map of inferred flows.
+// The note closes with a measured stock distribution, not a map of inferred flows.
 export function OpeningArt({lang='fr'}) {
   const L=faireL(lang);
   return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
-    <figcaption><span className="opening-data-label">{L('MIGRANTS INTERNATIONAUX','INTERNATIONAL MIGRANTS')}</span><span>{intra.annee} · UN DESA</span></figcaption>
+    <figcaption><span className="opening-data-label">{L('Résidence des migrants internationaux originaires d’Afrique','Residence of international migrants originating in Africa')}</span><span>{million(intra.partants,lang)} · {intra.annee}</span></figcaption>
     <div className="opening-data-focus">
       <div className="opening-data-metric">
         <div className="opening-data-number"><span>{percent(intra.part,lang)}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
@@ -100,8 +100,9 @@ export function HomeNote({lang,exportsBar}){
       <h2 id="opening-title">{note.title}</h2>
     </header>
     <div className="project-intro-copy">
-      <div className="project-intro-text">{note.home.map((p,i)=><p key={i}>{p}{i===1&&<> <a className="framing-inline-source" href={SOURCE_MONDE.url} target="_blank" rel="noreferrer">(UN DESA, {intra.annee})</a></>}</p>)}</div>
+      <div className="project-intro-text">{note.home.map((p,i)=><p key={i}>{p}</p>)}</div>
       <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a>
+      <div className="home-proof"><OpeningArt lang={lang}/></div>
     </div>
     {exportsBar}
   </article>;

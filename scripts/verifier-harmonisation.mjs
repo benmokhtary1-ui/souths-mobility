@@ -34,3 +34,28 @@ assert.match(css,/header\.page-bandeau:not\(\.hub-front\)[\s\S]*?min-height:0!im
 assert.match(css,/footer>\.max-w-7xl \{padding-block:clamp\(1.4rem,2.4vw,2.15rem\)/);
 assert.match(css,/nav-chrome \.marque-accueil \{transform:scale\(\.83\)\}/);
 console.log('Mesure commune, bandeaux courts, pied compact et logo agrandi avec seuil mobile.');
+
+// Opening order and navigation identity are shared, without an extra step.
+const home=readFileSync('src/HomeOpening.jsx','utf8'),journey=readFileSync('src/ReadingJourney.jsx','utf8'),nav=readFileSync('src/HubNavigation.jsx','utf8');
+const homeComponent=home.slice(home.indexOf('export function HomeNote'),home.indexOf('export function ProjectAnalysis'));
+assert.equal((homeComponent.match(/<OpeningArt /g)||[]).length,1);
+assert.ok(homeComponent.indexOf('project-intro-text')<homeComponent.indexOf('<OpeningArt'));
+assert.ok(!app.includes('function AtlasPreview'));
+assert.ok(app.indexOf('<HomeNote lang={lang}')<app.indexOf('<ReadingJourney lang={lang}'));
+assert.ok(journey.includes('export function JourneyIdentity')&&journey.includes('context="home"')&&nav.includes('<JourneyIdentity stage={stage}'));
+assert.match(css,/home-proof \.opening-data-focus/);
+assert.match(css,/#parcours ol \{grid-template-columns:minmax\(0,1fr\)\}/);
+const {openingNote}=await import('../src/data/openingNote.js');
+const {JOURNEY_STEPS}=await import('../src/data/readingJourney.js');
+const {moroccoComparison,estimationNote,estimateReferences}=await import('../src/data/estimationNote.js');
+assert.equal(JOURNEY_STEPS.length,4);
+for(const lang of ['fr','en']){
+ const note=openingNote(lang);
+ assert.ok(note.home[1].includes('?'));
+ assert.ok(note.chapters.find(c=>c.id==='knowledge').paragraphs.includes(estimationNote[lang]));
+ assert.ok(estimateReferences.slice(1).every(r=>note.referenceList.some(x=>x.url===r.url)));
+ assert.ok(JOURNEY_STEPS.every(s=>s[lang].text.endsWith('?')));
+}
+assert.equal(moroccoComparison.nationalityResidents-moroccoComparison.undesaStock,37083);
+assert.equal(moroccoComparison.comparison,'partial');
+console.log('Accueil : récit avant preuve unique, identité 01–04 partagée, estimations et exemple Maroc traçables.');

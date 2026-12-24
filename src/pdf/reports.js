@@ -1,6 +1,7 @@
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import {strategicMobility} from '../data/strategicMobility.js';
+import {estimationCompact,estimateReferences} from '../data/estimationNote.js';
 import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from '../data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
@@ -99,8 +100,9 @@ export function buildReport(input,language) {
     // One continuous synthesis, with the empirical tables underneath.
     const summary=[
       note.home[0],note.chapters[0].paragraphs[0],
-      l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances. Les estimations sont une pratique mondiale : l’ONU a intégralement réévalué 60 des 233 pays et territoires en 2024.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production. Estimation is a global practice: the UN fully reassessed 60 of 233 countries and areas in 2024.'),
+      l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production.'),
       remittanceContext(lang).compact,
+      t(estimationCompact),
       t(coverageCaveat),note.home[2],
     ];
     cards(l('Le projet et sa démarche','The project and its approach'),[{title:l('Note de cadrage','Framing note'),paragraphs:summary}]);
@@ -369,8 +371,8 @@ export function buildReport(input,language) {
     ]);
     if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('Sources et comparabilité','Sources and comparability'),paragraphs:[
       t(methodNarrative[0]),t(methodNarrative[1]),
-      remittanceContext(lang).vintage
-    ]}]);
+      remittanceContext(lang).vintage,t(estimationCompact)
+    ],refs:estimateReferences}]);
     cards(l('Portée du Hub','Scope of the Hub'),[{title:l('Une sélection de connaissances','A selection of knowledge'),body:t(coverageCaveat),refs:[coverageReference]}]);
     // The online method contains the full conventions. Its printable edition
     // regroups them rather than repeating the same instructions ten times.

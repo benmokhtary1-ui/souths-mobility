@@ -14,12 +14,17 @@ export function JourneyMarker({lang}){
   </span>;
 }
 
+// Shared identity for the four journey links, on the landing and in the header.
+export function JourneyIdentity({stage,step,context='nav'}){
+  const home=context==='home';
+  return <><span className={'journey-token '+(home?'journey-number':'nav-stage-number')} aria-hidden={home?undefined:'true'}>{String(stage+1).padStart(2,'0')}</span><span className={'journey-identity '+(home?'journey-label':'nav-stage-text')}><strong>{step.verb}</strong><small>{step.subject}</small></span></>;
+}
 export function ReadingJourney({lang}){
   const L=faireL(lang);
   return <nav id="parcours" className="reading-journey print:hidden" aria-label={L('Parcours de lecture suggéré','Suggested reading journey')}>
     <div className="journey-heading"><h2>{L('Parcours de consultation','Reading sequence')}</h2></div>
     <ol>{JOURNEY_STEPS.map((s,i)=>{const step=s[lang]||s.fr;return <li key={s.key}>
-      <a href={step.path}><span className="journey-number">{String(i+1).padStart(2,'0')}</span><span className="journey-label"><strong>{step.verb} <span className="journey-subject">· {step.subject}</span></strong><small>{step.text}</small></span><ArrowRight size={16} aria-hidden="true"/></a>
+      <a href={step.path}><JourneyIdentity stage={i} step={step} context="home"/><p className="journey-question">{step.text}</p><ArrowRight size={16} aria-hidden="true"/></a>
     </li>})}</ol>
   </nav>;
 }

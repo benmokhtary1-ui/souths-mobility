@@ -2,6 +2,7 @@ import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 import {mobilityAnalysis} from './data/mobilityAnalysis.js';
 import {strategicMobility,youthLabourChange,strategicReferences} from './data/strategicMobility.js';
+import {estimationNote,estimateReferences} from './data/estimationNote.js';
 import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
@@ -18,7 +19,7 @@ import {corridorCaveat,corridorReferences} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
-import {HomeNote, OpeningArt,ProjectAnalysis} from './HomeOpening.jsx';
+import {HomeNote,ProjectAnalysis} from './HomeOpening.jsx';
 import {CorridorCases} from './CorridorCases.jsx';
 import {MobilityStory, GovernanceStory, DataStory} from './SectionStory.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
@@ -2097,7 +2098,7 @@ function SceneHeading({view,lang}) {
   </>;
 }
 
-const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, preview, lang = 'fr', icon: Icon = Globe }) => {
+const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, front=false, lang = 'fr', icon: Icon = Globe }) => {
   const journeyTab=React.useContext(JourneyContext);
   const intro = (
     <div className="relative z-10 max-w-4xl">
@@ -2110,7 +2111,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
       {/* La marque ouvre la planche a la place du folio, et sur la MEME
           ligne que l’etiquette : le bandeau perd une rangee entiere.
           Elle prend la teinte de la section comme tout le reste. */}
-      {journeyStage(journeyTab)>=0?<JourneyMarker lang={lang}/>:<span className="hub-kicker">{!preview && <SectionMark icon={Icon}/>}{badge}</span>}
+      {journeyStage(journeyTab)>=0?<JourneyMarker lang={lang}/>:<span className="hub-kicker">{!front && <SectionMark icon={Icon}/>}{badge}</span>}
 
       <h1
         className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]"
@@ -2145,7 +2146,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
        gamme de la section — l’accent en haut à gauche, sa variante claire en
        bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
        là que la couleur de section doit se voir. */
-    className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${preview ? " hub-front" : ""}`}
+    className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${front ? " hub-front" : ""}`}
       onPointerMove={followLight} onPointerLeave={resetLight}>
     {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
     <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
@@ -2154,7 +2155,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
           section à l’autre au lieu de rester bleu partout. */}
       <span className="trait-trace trait-trace--ouverture" />
     </div>
-    {!preview && <div className="hub-orbits" aria-hidden="true"/>}
+    {!front && <div className="hub-orbits" aria-hidden="true"/>}
     {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
         traverser le titre.
 
@@ -2168,7 +2169,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, prev
       style={{ background: 'linear-gradient(90deg, var(--plan-encre) 18%, color-mix(in oklab, var(--plan-encre) 72%, transparent) 45%, transparent 78%)' }}
     />
 
-    {preview ? <AtlasPreview {...preview} lang={lang} intro={intro} /> : intro}
+    {intro}
 
 
   </header>
@@ -5011,14 +5012,9 @@ const indicatorThemes = [
 // 3. COMPOSANTS DES ONGLETS
 // ============================================================================
 
-// Each layer links to the equivalent Atlas question, with its own unit and scale.
-function AtlasPreview({ lang, intro }) {
-  return <>{intro}<div className="opening-view print:hidden"><OpeningArt lang={lang}/></div></>;
-}
-
 const TabHome = ({ text, lang }) => (
   <div className="space-y-8 animate-in fade-in duration-500">
-    <PageHeader badge="AFRICAN MOBILITY HUB" preview={{}} plate="Pl. II"
+    <PageHeader badge="AFRICAN MOBILITY HUB" front plate="Pl. II"
       lang={lang} title={text.headers.home.title} highlight={text.headers.home.highlight}
       desc={text.headers.home.desc} icon={Globe}/>
     <HomeNote lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}}/>}/>
@@ -9116,6 +9112,8 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => (
 
     <div className="framing-copy method-narrative">
       {methodNarrative.map((paragraph,i)=><p key={i}>{tr(paragraph,lang)}</p>)}
+      <p>{tr(estimationNote,lang)}</p>
+      <Sources lang={lang} items={estimateReferences}/>
     </div>
     <section className="framing-conventions">
       <h3>{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</h3>

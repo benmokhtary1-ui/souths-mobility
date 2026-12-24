@@ -5,6 +5,7 @@ import { ChevronDown, Languages, List, ChevronsUp, Download } from 'lucide-react
 import { ACTIVES, LANGUES } from './i18n/langues';
 import { faireL, tr } from './i18n/tr';
 import { JOURNEY_STEPS, journeyStage } from './data/readingJourney.js';
+import {JourneyIdentity} from './ReadingJourney.jsx';
 
 export function LanguagePicker({ lang, setLang }) {
   return (
@@ -39,7 +40,7 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
               if(page===id)window.scrollTo(0,0);
               else go(id);
             }}>
-            {step?<><span className="nav-stage-number" aria-hidden="true">{String(stage+1).padStart(2,'0')}</span><span className="nav-stage-text"><strong>{step.verb}</strong><small>{step.subject}</small></span></>:<><Icon size={15} aria-hidden="true"/><span>{tr(label,lang)}</span></>}
+            {step?<JourneyIdentity stage={stage} step={step}/>:<><Icon size={15} aria-hidden="true"/><span>{tr(label,lang)}</span></>}
           </a>;
         })}
       </div>

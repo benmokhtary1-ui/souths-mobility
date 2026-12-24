@@ -6,12 +6,15 @@ import {scopeCountries} from './atlasScope.js';
 import {voices,labourURL,labourSeries} from './africanEvidence.js';
 import {coverageCaveat,coverageReference} from './knowledgeLimits.js';
 import {remittanceContext,remittanceReferences} from './remittanceContext.js';
+import {estimationNote,estimateReferences} from './estimationNote.js';
 
 const references = {
   cashShare:[['Banque mondiale · WDI · Transferts reçus (% PIB), 2024','World Bank · WDI · Remittances received (% GDP), 2024'],remittanceReferences[0].url],
   cashAmount:[['Banque mondiale · WDI · Transferts reçus (USD courants), 2024','World Bank · WDI · Remittances received (current USD), 2024'],remittanceReferences[1].url],
   coverage:[coverageReference.label,coverageReference.url],
   stockMethod: ['UN DESA · International Migrant Stock 2024 · methodology','https://www.un.org/development/desa/pd/content/international-migrant-stock'],
+  stockDestination:[estimateReferences[1].label,estimateReferences[1].url],
+  hcpForeign:[estimateReferences[2].label,estimateReferences[2].url],
   hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
   ghana: ['Ghana Statistical Service · 2021 census · thematic report on migration','https://census2021.statsghana.gov.gh/newspage.php?2021-PHC-Thematic-Report-on-Migration-Released=&readmorenews=MjQ1NDQwMjA5NS4wMTQ1'],
   mpfa: [['UA · Cadre de politique migratoire pour l’Afrique 2018–2030','AU · Migration Policy Framework for Africa 2018–2030'],'https://au.int/sites/default/files/documents/35956-doc-2018_mpfa_english_version.pdf'],
@@ -75,9 +78,9 @@ export function openingNote(language='fr') {
       title:'Compter depuis l’Afrique',
       lead:'Connaître les mobilités pour éclairer la décision publique. La manière dont nous les nommons, les mesurons et les représentons engage déjà la façon de les gouverner.',
       home:[
-        'African Mobility Hub est une initiative indépendante de recherche et de données ouvertes qui propose de saisir les mobilités humaines depuis les réalités africaines. Les circulations de travail, de commerce, d’étude, de famille ou de protection participent depuis longtemps à la formation des sociétés et des territoires du continent. Leur diversité historique, sociale, politique et environnementale appelle des connaissances et des réponses adaptées.',
-        `En ${year}, ${within} des ${total} millions de migrants internationaux originaires des 54 pays étudiés résidaient dans un autre de ces pays (${pct} %). Cette géographie invite à resituer les débats sur la migration au-delà des seules relations avec l’Europe. Les réalités de vulnérabilité et de violence aux frontières demeurent essentielles. Il importe tout autant de reconnaître la capacité des sociétés et des institutions africaines à produire leurs propres savoirs, catégories et instruments d’action, ainsi que les contraintes qui en limitent la portée.`,
-        'Le Hub met ces connaissances à la disposition des décideurs publics, chercheurs, enseignants, étudiants et citoyens. Le rapprochement des observations, des normes et des pratiques doit permettre de mieux définir les problèmes publics, de situer les écarts entre territoires et d’éclairer des réponses adaptées aux réalités africaines.'
+        'African Mobility Hub est une initiative indépendante de recherche et de données ouvertes. Elle documente les mobilités humaines depuis les réalités africaines. Les circulations de travail, de commerce, d’études, de famille ou de protection participent à la formation des sociétés et des territoires. Pour les étudier, le Hub rassemble des séries statistiques, des instruments africains et internationaux et des observations de terrain.',
+        'Où résident les personnes qui ont quitté leur pays ? Qu’est-ce que les stocks de migrants nous apprennent sur les mobilités, et que laissent-ils hors de leur champ ? Quels besoins démographiques et économiques se dessinent à l’horizon 2050 ? Comment les droits de circuler, de travailler ou d’être protégé se traduisent-ils dans les pratiques ? Ces questions demandent de tenir compte des histoires politiques, des économies et des conditions environnementales du continent, tout autant que des inégalités, violences et vulnérabilités.',
+        'Le Hub s’adresse aux décideurs publics, chercheurs, enseignants, étudiants, acteurs économiques et citoyens. Les dossiers de vérification confrontent les affirmations à leurs sources ; les cartes et comparateurs situent les données dans le temps et l’espace ; les analyses éclairent les mobilités et les besoins des territoires ; les matrices juridiques distinguent les engagements de leur application. Les séries restent téléchargeables, avec leurs unités, dates et limites, afin que chacun puisse les interroger et les réutiliser.'
       ],
       orientation:[
         'African Mobility Hub propose de documenter les réalités, les catégories et les données sur lesquelles peuvent s’appuyer les politiques publiques de mobilité en Afrique. Dans les espaces médiatiques et diplomatiques, la question migratoire est souvent ramenée à ses manifestations les plus spectaculaires, aux frontières des pays de destination ou aux rapports entre l’Afrique et l’Europe. Cette focale laisse dans l’ombre une part considérable des mobilités du continent et les réponses que les institutions africaines élaborent à leur égard.',
@@ -109,7 +112,7 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'La production des savoirs',
           paragraphs:[
-            'La production de données par les institutions africaines est centrale dans cette démarche. Les instituts africains de statistique produisent déjà recensements, enquêtes et analyses : le Maroc documente les mobilités internes au moyen du RGPH 2024 ; le Ghana a consacré un rapport thématique aux migrations à partir du recensement 2021. Les contraintes de financement, de couverture et de comparabilité sont réelles. Elles s’inscrivent cependant dans une pratique mondiale de l’estimation : l’édition 2024 des stocks migratoires de l’ONU a intégralement réévalué 60 des 233 pays et territoires ; les autres estimations extrapolent l’édition 2020.',
+            'La production de données par les institutions africaines est centrale dans cette démarche. Les instituts africains de statistique produisent déjà recensements, enquêtes et analyses : le Maroc documente les mobilités internes au moyen du RGPH 2024 ; le Ghana a consacré un rapport thématique aux migrations à partir du recensement 2021. Les contraintes de financement, de couverture et de comparabilité sont réelles.',
             `L’Observatoire africain des migrations, les instituts nationaux et les communautés régionales participent à la consolidation de cette connaissance. Le programme conjoint sur la migration de travail estime ainsi que la population active migrante en Afrique est passée de ${labour(2010)} millions en 2010 à ${labour(2022)} millions en 2022. Cette mesure, qui réunit personnes en emploi et au chômage, ne suffit pas à renseigner les conditions de travail ni la portabilité des droits sociaux. Les questions auxquelles les données ne répondent pas importent autant pour orienter la prochaine collecte.`,
             'Pour un ministère du travail, le nombre de travailleurs migrants doit pouvoir être rapproché des conditions de séjour et des droits sociaux ; pour une collectivité, le nombre de déplacés doit éclairer les besoins en services et en protection. Face aux changements environnementaux, il importe également de distinguer les départs contraints, les circulations d’adaptation et les situations d’immobilité. African Mobility Hub entend réunir et rendre discutables les connaissances nécessaires à ces choix, tout en prenant au sérieux la capacité d’action africaine, les asymétries internationales, les fragilités administratives et les atteintes aux droits.'
           ]
@@ -121,9 +124,9 @@ export function openingNote(language='fr') {
       title:'Counting from Africa',
       lead:'Understanding mobilities to inform public decisions. How we name, measure and represent them already shapes how they are governed.',
       home:[
-        'African Mobility Hub is an independent research and open-data initiative that approaches human mobility from African realities. Movement for work, trade, study, family and protection has long shaped societies and territories across the continent. Their historical, social, political and environmental diversity calls for knowledge and responses grounded in context.',
-        `In ${year}, ${within} million of the ${total} million international migrants originating in the 54 countries studied lived in another of those countries (${pct}%). This geography invites us to place migration debates in a wider context than relations with Europe alone. Vulnerability and violence at borders remain essential concerns. Equally important is recognising the ability of African societies and institutions to produce their own knowledge, categories and policy instruments, as well as the constraints on their reach.`,
-        'The Hub makes this knowledge available to public decision-makers, researchers, educators, students and citizens. Relating observations, legal norms and practice helps define public policy problems, situate territorial differences and inform responses grounded in African realities.'
+        'African Mobility Hub is an independent research and open-data initiative. It documents human mobility from African realities. Movement for work, trade, study, family and protection helps shape societies and territories. To study these forms of mobility, the Hub brings together statistical series, African and international instruments and field observations.',
+        'Where do people who have left their country live? What can migrant stocks establish about mobility, and what lies outside their scope? What demographic and economic needs are emerging towards 2050? How do rights to move, work or receive protection translate into practice? These questions require attention to the continent’s political histories, economies and environmental conditions as well as inequalities, violence and vulnerability.',
+        'The Hub serves public decision-makers, researchers, educators, students, economic actors and citizens. Verification dossiers test claims against sources; maps and comparators locate evidence in time and space; analyses contextualise mobility and territorial needs; legal matrices distinguish commitments from implementation. The series are downloadable, with their units, dates and limitations, so readers can interrogate and reuse them.'
       ],
       orientation:[
         'African Mobility Hub documents the realities, categories and evidence on which public mobility policies in Africa can draw. In media and diplomatic arenas, migration is often reduced to its most visible manifestations, destination-country borders or relations between Africa and Europe. This focus obscures much of the continent’s mobility and the responses African institutions develop.',
@@ -155,7 +158,7 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'The production of knowledge',
           paragraphs:[
-            'Data production by African institutions is central to this approach. African statistical offices already produce censuses, surveys and analysis: Morocco’s 2024 census documents internal mobility; Ghana published a migration report based on its 2021 census. Funding, coverage and comparability constraints are real. They exist, however, within a worldwide practice of estimation: the UN’s 2024 migrant stock edition fully reassessed 60 of 233 countries and areas; estimates for the remainder extrapolate the 2020 edition.',
+            'Data production by African institutions is central to this approach. African statistical offices already produce censuses, surveys and analysis: Morocco’s 2024 census documents internal mobility; Ghana published a migration report based on its 2021 census. Funding, coverage and comparability constraints are real.',
             `The African Migration Observatory, national statistical offices and regional communities help consolidate this knowledge. The Joint Labour Migration Programme estimates that Africa’s international migrant labour force grew from ${labour(2010)} million in 2010 to ${labour(2022)} million in 2022. That measure includes employed and unemployed people; it does not establish working conditions or portability of social rights. The questions that data cannot answer matter just as much in guiding the next round of collection.`,
             'For a labour ministry, the number of migrant workers must be related to residence conditions and social rights; for a local authority, displacement figures should inform service and protection needs. In the context of environmental change, it also matters to distinguish forced departures, mobility as adaptation and situations of immobility. African Mobility Hub seeks to assemble knowledge relevant to these decisions and open it to scrutiny, taking seriously African agency as well as international asymmetries, administrative fragilities and rights violations.'
           ]
@@ -173,12 +176,13 @@ export function openingNote(language='fr') {
   // than relegating them to an expandable methodological footnote.
   note.chapters.find(c=>c.id==='geography').paragraphs.push(economy.example);
   note.chapters.find(c=>c.id==='knowledge').paragraphs.splice(2,0,coverageCaveat[lang]);
+  note.chapters.find(c=>c.id==='knowledge').paragraphs.splice(1,0,estimationNote[lang]);
   // One citation map for both languages, ordered by first use in the text.
   const paragraphRefs={
     geography:[['stock'],[],['cashShare','cashAmount']],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
-    knowledge:[['hcp','ghana','stockMethod'],['observatory','jlmp'],['coverage'],[]]
+    knowledge:[['hcp','ghana'],['stockMethod','stockDestination','hcpForeign'],['observatory','jlmp'],['coverage'],[]]
   };
   const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
   const referenceList=refs(...new Set([...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));
