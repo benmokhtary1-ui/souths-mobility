@@ -4861,13 +4861,13 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   );
 };
 
-const AtlasJump = ({lang,layer}) => {
+const AtlasJump = ({lang,layer,label}) => {
   const go = React.useContext(AtlasNavigation);
   const L=faireL(lang);
   const entry=atlasLayers.find(c=>c.cle===layer);
   return <a className="atlas-jump" href={'/'+lang+'/atlas?couche='+encodeURIComponent(layer)}
     onClick={e=>{if(go && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && e.button===0){e.preventDefault();go(layer)}}}>
-    <MapIcon size={14} aria-hidden="true"/><span>{L('Carte dans l’Atlas','Map in the Atlas')} : {tr(entry?.question,lang)}</span><ArrowRight size={14} aria-hidden="true"/>
+    <MapIcon size={14} aria-hidden="true"/><span>{label||L('Atlas','Atlas')+' · '+tr(entry?.question,lang)}</span><ArrowRight size={14} aria-hidden="true"/>
   </a>;
 };
 
@@ -6121,28 +6121,8 @@ const TabForced = ({ text, lang, children }) => {
             quoi: {fr:'pays avec dépôt pour la Convention de 1969 seulement, parmi ces deux textes',en:'countries with a deposit for the 1969 Convention alone among the two treaties'},
             source:L('Listes de l’UA · 2019 et 2024','AU status lists · 2019 and 2024') }
         ]} />
-      </Reveal>
-
-      {/* Le cadrage */}
-      <Reveal delay={20} className="bg-white border border-slate-200 p-8 md:p-10">
-        <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
-          {L('Cadres de protection internationale et interne',
-             'International and internal protection frameworks')}
-        </h2>
-        <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
-          <Prose className="lede" lang={lang}>{L(
-            "Un déplacement forcé peut rester interne. Pour une personne qui a quitté son pays, les circonstances du départ et les risques encourus au retour comptent pour apprécier le besoin de protection. Le tableau compare les dépôts enregistrés sur deux listes de l’UA à des dates différentes. Le nombre de réfugiés accueillis ne renseigne pas les délais d’enregistrement, les moyens des collectivités, les recours ni l’accès à l’école et aux soins. Ces dimensions doivent être documentées séparément.",
-            "Forced displacement may remain internal. For people outside their country, circumstances of departure and risks on return matter when assessing protection needs. The figures compare deposits on two AU lists from different dates. Refugee counts do not establish registration delays, local authority resources, access to remedies, schooling or health care. These dimensions require separate evidence."
-            )}</Prose>
-          <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
-        </div>
-      </Reveal>
-
-      {/* Le continent d’abord : la masse du deplacement interne se voit d’un
-          coup d’oeil, la ou une liste de chiffres demande un effort. */}
-      <Reveal delay={15}>
-<AtlasJump lang={lang} layer="deplace"/>
-
+        <p className="note-source">{L('Les dépôts concernent deux listes officielles à des dates distinctes ; ils ne renseignent pas la mise en œuvre des droits.','Deposits refer to two official lists at different dates; they do not establish implementation of rights.')}</p>
+        <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
       </Reveal>
 
       {/* Classements */}
@@ -6158,6 +6138,7 @@ const TabForced = ({ text, lang, children }) => {
         <nav className="chart-select" aria-label={L('Population à comparer','Population to compare')}>
           {[[ 'refugees',L('Réfugiés accueillis','Refugees hosted')],['conflict',L('Déplacés · conflits','Displaced · conflict')],['disaster',L('Déplacés · catastrophes','Displaced · disasters')],['stateless',L('Apatridie','Statelessness')]].map(([key,label])=><button type="button" key={key} className="couche-btn" aria-pressed={series===key} onClick={()=>setSeries(key)}>{label}</button>)}
         </nav>
+        {series!=='stateless'&&<AtlasJump lang={lang} layer={series==='conflict'?'deplace':series==='disaster'?'climat':'refugies'}/>}
 <div className="metric-view" data-inactive={series!=='conflict'}>        <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
           {L('Déplacés internes par un conflit', 'Internally displaced by conflict')}
         </p>
@@ -6185,20 +6166,17 @@ const TabForced = ({ text, lang, children }) => {
         <CompareBars lang={lang} format={fmt} rows={data.stateless.map(r=>({name:r.n,value:r.v,color:'var(--bad)'}))}
           unitTotal={data.totalStateless}
           note={L(
-            "L’apatridie recensée sur le continent est écrasée par un seul pays. Ce chiffre a une histoire : la Côte d’Ivoire concentre l’héritage des migrations de main-d’œuvre coloniales et post-coloniales dont les descendants n’ont jamais obtenu de nationalité. Ailleurs, l’apatridie est probablement sous-recensée plutôt qu’absente — elle ne se compte que là où un État accepte de la mesurer.",
-            "Recorded statelessness on the continent is dominated by a single country. That figure has a history: Côte d’Ivoire concentrates the legacy of colonial and post-colonial labour migrations whose descendants never obtained nationality. Elsewhere statelessness is likely under-recorded rather than absent — it is only counted where a state agrees to measure it."
+            "La Côte d’Ivoire concentre une part importante des effectifs recensés. Les chiffres dépendent aussi des dispositifs d’identification et d’enregistrement ; une absence d’observation ne démontre pas l’absence d’apatridie.",
+            "Côte d’Ivoire accounts for a large share of recorded cases. Counts also depend on identification and registration systems; missing observations do not establish the absence of statelessness."
           )}
         />
 
 </div>
         {/* Ce qu’un etat instantane masquait : la pente sur dix ans. */}
-        <EditorialDepth continuous title={L('Évolution 2014–2024','Change over 2014–2024')}>
-        <div className="mt-8 pt-6" style={{ borderTop: '1px solid var(--rule)' }}>
-          <p className="surtitre">
-            {L('Une décennie de bascule (HCR, 2014 → 2024)', 'A decade of shift (UNHCR, 2014 → 2024)')}
-          </p>
+        <EditorialDepth continuous title={L('Évolution des populations suivies par le HCR · 2014–2024','Change in populations monitored by UNHCR · 2014–2024')}>
+        <div className="comparison-register">
           <Prose className="text-xs text-slate-500 mb-4" lang={lang}>{L('HCR · 49 pays communs aux deux années. Les autres restent consultables dans le tableau PDF.','UNHCR · 49 countries observed in both years. The PDF table retains the other countries.')}</Prose>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 stagger">
+          <div className="editorial-columns editorial-columns--four">
             {[
               { k: 'idps', l: L('Déplacés internes suivis', 'IDPs monitored'), tone: 'figure-warn' },
               { k: 'refugees', l: L('Réfugiés accueillis', 'Refugees hosted'), tone: 'figure-ok' },
@@ -6209,7 +6187,7 @@ const TabForced = ({ text, lang, children }) => {
               const [a,b]=[2014,2024].map(year=>common.reduce((s,r)=>s+r[year][x.k],0));
               const mult = a ? b / a : 0;
               return (
-                <div key={x.k} className="border border-slate-200 rounded p-4 lift">
+                <div key={x.k} className="editorial-column">
                   <p className="surtitre" style={{ color: 'var(--label)' }}>{x.l}</p>
                   <div className={`text-xl font-serif font-bold tabular-nums leading-none ${x.tone}`}>{fmt(b)}</div>
                   <div className="flex items-baseline gap-2 mt-2">
@@ -6229,10 +6207,7 @@ const TabForced = ({ text, lang, children }) => {
         </div></EditorialDepth>
 
 
-        <Sources lang={lang} items={[L(
-            "IDMC (Global Report on Internal Displacement) pour le déplacement interne par cause, intégré à la base pays ; HCR (Refugee Data Finder, API publique) pour les réfugiés, demandeurs d’asile, apatrides et personnes déplacées internes suivis. Les totaux de personnes déplacées internes des deux institutions diffèrent — périmètres de suivi et méthodes distincts. Les deux sont affichés plutôt qu’harmonisés.",
-            'IDMC (Global Report on Internal Displacement) for internal displacement by cause, integrated into the country base; UNHCR (Refugee Data Finder, public API) for refugees, asylum seekers, stateless persons and monitored IDPs. The two institutions\' IDP totals differ — distinct monitoring perimeters and methods. Both are shown rather than reconciled.'
-        )]}/>
+        <Sources lang={lang} items={[{label:'UNHCR · Refugee Data Finder · 2014 / 2024',url:UNHCR_SOURCE.url},{label:'IDMC · GRID 2026',url:'https://www.internal-displacement.org/global-report/grid2026/'}]}/>
       </Reveal>
 
       {/* Solutions durables */}
@@ -6253,8 +6228,8 @@ const TabForced = ({ text, lang, children }) => {
           ))}
         </div>
         <Prose className="text-sm text-slate-700 leading-relaxed text-start max-w-4xl mt-6" lang={lang}>{L(
-            "Tant qu’aucune des trois n’aboutit, la situation devient un déplacement prolongé : non plus une urgence, mais un régime d’attente institutionnalisé. La nuance décide du type de financement mobilisable : humanitaire et court d’un côté, développement et long de l’autre. Nommer une situation « prolongée » suppose toutefois de reconnaître une présence durable, ce que les États d’accueil hésitent souvent à faire. Voir le Glossaire.",
-            'As long as none of the three is achieved, the situation becomes protracted displacement: no longer an emergency but an institutionalised regime of waiting. The nuance decides what funding can be mobilised: humanitarian and short on one side, development and long on the other. Naming a situation "protracted" does, however, require acknowledging a lasting presence, which host states are often reluctant to do. See the Glossary.'
+            "Lorsque le déplacement se prolonge, l’urgence humanitaire peut coexister avec des besoins durables : logement, emploi, services publics et moyens des collectivités d’accueil. L’accès à une solution durable nécessite d’apprécier les droits et la situation des personnes concernées.",
+            'When displacement becomes prolonged, emergency humanitarian assistance may coexist with longer-term needs: housing, employment, public services and the resources of receiving communities. Durable solutions require assessment of the rights and circumstances of those affected.'
           )}</Prose>
       </Reveal>
 
@@ -6347,8 +6322,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "L’état atmosphérique moyen d’une région sur le long terme : températures, précipitations, humidité. Une sécheresse pluriannuelle en relève.",
                       en: "A region’s long-run average atmospheric state: temperature, rainfall, humidity. A multi-year drought belongs here." } },
             { mot: { fr: 'Environnement', en: 'Environment' },
-              sens: { fr: "Plus large : écosystèmes, sols, eau, qualité de l’air. Une nappe épuisée par surexploitation en relève, et se corrige localement.",
-                      en: 'Broader: ecosystems, soil, water, air quality. A water table drained by over-extraction belongs here, and is corrected locally.' } },
+              sens: { fr: "Plus large : écosystèmes, sols, eau, qualité de l’air. Une nappe épuisée par surexploitation en relève.",
+                      en: 'Broader: ecosystems, soil, water, air quality. A water table drained by over-extraction belongs here.' } },
             // LA DÉFINITION AVAIT ÉTÉ ÉCRITE DANS LE CHAMP DU MOT.
             // Cette entrée portait, en guise de terme, le paragraphe entier —
             // « Un événement soudain ou lent — inondation, sécheresse… » — que
@@ -6371,11 +6346,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             // stock de personnes. La clause a donc été retirée plutôt que
             // vérifiée à la hâte.
             { mot: { fr: 'Déplacement lié aux catastrophes', en: 'Disaster displacement' },
-              sens: { fr: "Le départ contraint qu’impose un événement soudain ou lent — inondation, cyclone, séisme, sécheresse pluriannuelle — lorsque les personnes chassées de chez elles restent à l’intérieur des frontières de leur pays. C’est cette grandeur que l’IDMC mesure, et que ce volet rapporte.",
-                      en: 'The forced departure imposed by a sudden or slow-onset event — flood, cyclone, earthquake, multi-year drought — where the people driven from their homes remain inside their country’s borders. It is this quantity that IDMC measures, and that this section reports.' } },
+              sens: { fr: "Déplacement interne lié à une catastrophe soudaine ou progressive, comme une inondation, un cyclone, un séisme ou une sécheresse. Le Hub présente le stock de personnes encore déplacées à la fin de l’année.",
+                      en: 'Internal displacement due to a sudden or slow-onset disaster, such as flooding, cyclones, earthquakes or drought. The Hub reports people still displaced at year-end.' } },
             { mot: { fr: 'Mobilité induite', en: 'Induced mobility' },
-              sens: { fr: "Le facteur environnemental est déterminant sans jamais agir seul : il opère à travers des conditions économiques, sociales et politiques qui décident, à exposition égale, de qui part et de qui reste. Un même épisode de sécheresse ne produit donc pas la même mobilité selon le lieu où il survient, ce qui interdit d’en faire une cause au sens strict et justifie le terme d’« induite ».",
-                      en: 'The environmental factor is decisive without ever acting alone: it works through economic, social and political conditions which decide, at equal exposure, who leaves and who stays. The same drought episode therefore does not produce the same mobility depending on where it strikes, which rules out treating it as a cause in the strict sense and warrants the term "induced".' } },
+              sens: { fr: "Mobilité à laquelle contribuent des changements environnementaux, en interaction avec les ressources, les conditions économiques et les institutions. À exposition comparable, les possibilités de partir et de rester diffèrent.",
+                      en: 'Mobility influenced by environmental changes interacting with resources, economic conditions and institutions. At comparable exposure, opportunities to move or stay differ.' } },
             { mot: { fr: 'Populations immobilisées', en: 'Trapped populations' },
               sens: { fr: "Le manque de ressources peut empêcher certaines personnes de quitter des zones à risque. L’absence de déplacement enregistré ne renseigne pas sur la possibilité réelle de partir.",
                       en: 'A lack of resources may prevent some people from leaving at-risk areas. The absence of recorded displacement does not establish whether departure was genuinely possible.' } },
@@ -6397,14 +6372,14 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
               sens: { fr: "Pour l’OIT, la définition varie selon l’instrument : les conventions n° 97 et n° 143 visent notamment les personnes se déplaçant entre pays pour occuper un emploi salarié. La première partie de la n° 143 prévoit aussi des protections en situation irrégulière, tandis que sa deuxième partie traite notamment des travailleurs légalement présents.",
                       en: 'For the ILO, the definition depends on the instrument: Conventions No. 97 and No. 143 concern, in particular, people moving across countries for paid employment other than self-employment. Part I of No. 143 also addresses protections for workers in an irregular situation, while Part II concerns workers lawfully present.' } },
             { mot: { fr: 'Emploi informel', en: 'Informal employment' },
-              sens: { fr: "Un emploi sans contrat écrit, sans couverture sociale, ou dans une unité non enregistrée. L’emploi informel représente une part importante de l’emploi en Afrique et demeure difficile à documenter, notamment pour les travailleurs migrants.",
-                      en: 'Work without a written contract, without social coverage, or in an unregistered unit. Informal work accounts for a large share of employment in Africa and remains difficult to document, particularly among migrant workers.' } },
+              sens: { fr: "Emploi qui n’est pas couvert, en droit ou en pratique, par les dispositifs formels pertinents de protection ou d’enregistrement. La mesure dépend du statut professionnel et des critères statistiques utilisés.",
+                      en: 'Employment not covered in law or practice by relevant formal protection or registration arrangements. Measurement depends on employment status and statistical criteria.' } },
             { mot: { fr: 'Convention ratifiée', en: 'Ratified convention' },
               sens: { fr: "La ratification d’une convention de l’OIT, enregistrée dans NORMLEX, exprime le consentement de l’État à être lié par cet instrument. Les obligations conventionnelles s’appliquent selon ses conditions d’entrée en vigueur. La ratification ne démontre ni l’application effective de ces droits ni leur opposabilité en droit interne ; ce volet mesure l’engagement conventionnel.",
                       en: 'Ratification of an ILO convention, recorded in NORMLEX, expresses a state’s consent to be bound by the instrument. Treaty obligations apply in accordance with its entry-into-force provisions. Ratification proves neither the effective implementation of these rights nor their domestic enforceability; this section measures formal treaty commitments.' } },
             { mot: { fr: 'Gaspillage de compétences', en: 'Brain waste' },
-              sens: { fr: "Un migrant hautement qualifié occupant un emploi sans rapport avec ses diplômes, faute de reconnaissance de ses qualifications. Cette inadéquation peut limiter l’emploi des qualifications dans les pays d’origine et de destination.",
-                      en: 'A highly qualified migrant holding a job unrelated to their credentials, for want of recognition of their qualifications. This mismatch can limit the use of qualifications in origin and destination countries.' } },
+              sens: { fr: "Inadéquation entre les qualifications d’une personne migrante et l’emploi exercé, qui peut notamment tenir à leur reconnaissance ou à des restrictions d’accès au marché du travail.",
+                      en: 'Mismatch between a migrant’s qualifications and occupation, which may reflect credential recognition or restrictions on labour-market access.' } },
           ]}
           pied={{
             fr: "Sources : OIT, conventions n° 97 et n° 143 et base NORMLEX ; Glossaire de la plateforme pour le gaspillage de compétences.",
@@ -6443,11 +6418,11 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             // seule, sans verbe, entre deux phrases construites : deux titres
             // d’instruments jetés là, que le lecteur devait rattacher lui-même
             // au statut décrit avant et à son effet décrit après.
-            sens: { fr: "Aucun État ne le reconnaît comme son ressortissant, au sens de la Convention de 1954 que la Déclaration d’Abidjan (2015) engage l’Afrique de l’Ouest à mettre en œuvre. Sans nationalité, souvent sans papiers, il n’apparaît que là où un État accepte de le recenser.",
-                    en: 'No state recognises them as a national, in the sense of the 1954 Convention which the Abidjan Declaration (2015) commits West Africa to implementing. Without nationality, often without papers, they appear only where a state agrees to count them.' } },
-          { mot: { fr: 'Travailleur migrant', en: 'Migrant worker' },
-            sens: { fr: "Exerce une activité rémunérée dans un État dont il n’a pas la nationalité. Cette catégorie ne précise ni la durée ni le motif du déplacement.",
-                    en: 'Holds paid work in a state of which they are not a national. This category does not specify duration or reason for moving.' } },
+            sens: { fr: "Personne qu’aucun État ne considère comme son ressortissant par application de sa législation (Convention de 1954). La Déclaration d’Abidjan de 2015 inscrit cette question dans le cadre régional ouest-africain.",
+                    en: 'A person whom no state considers its national under the operation of its law (1954 Convention). The 2015 Abidjan Declaration situates the issue in West Africa’s regional framework.' } },
+          { mot: { fr: 'Demandeur d’asile', en: 'Asylum seeker' },
+            sens: { fr: "Personne qui sollicite une protection internationale et dont la demande n’a pas encore fait l’objet d’une décision définitive.",
+                    en: 'A person seeking international protection whose claim has not yet received a final decision.' } },
         ]}
         colonnes={[
           { fr: 'Producteur de données', en: 'Data producer' },
@@ -6459,14 +6434,8 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             mesure: { fr: "Réfugiés, demandeurs d’asile, apatrides recensés, et une part des personnes déplacées internes.", en: 'Refugees, asylum seekers, recorded stateless people, and part of the internally displaced.' },
             angle: { fr: "Personnes non enregistrées par les dispositifs couverts.", en: 'People not recorded by the systems covered.' } },
           { source: { fr: 'IDMC', en: 'IDMC' },
-            mesure: { fr: "Déplacés internes chaque année, par conflit et par catastrophe, séparément.", en: 'Internally displaced each year, by conflict and by disaster, separately.' },
+            mesure: { fr: "Personnes encore déplacées en fin d’année, par conflit et par catastrophe, séparément.", en: 'People still internally displaced at year-end, by conflict and disaster, separately.' },
             angle: { fr: "Conditions de réinstallation et accès aux services après le retour.", en: 'Resettlement conditions and access to services following return.' } },
-          { source: { fr: 'OIT', en: 'ILO' },
-            mesure: { fr: "Travailleurs migrants, par branche et par sexe.", en: 'Migrant workers, by sector and by sex.' },
-            angle: { fr: "Le travail informel, où se trouve l’essentiel de l’emploi africain.", en: 'Informal work, where most African employment sits.' } },
-          { source: { fr: 'Banque mondiale', en: 'World Bank' },
-            mesure: { fr: "Transferts de fonds passés par un canal déclaré.", en: 'Remittances sent through a declared channel.' },
-            angle: { fr: "Transferts informels en espèces non couverts par la série.", en: 'Informal cash transfers outside the series’ coverage.' } },
         ]}
         pied={{
           fr: "Une même personne peut changer de statut au cours de son parcours. Additionner les effectifs de plusieurs dates risque de la compter plusieurs fois.",
@@ -6536,18 +6505,9 @@ const TabLabour = ({ text, lang, children }) => {
 
       <BarreSection lang={lang} report={{id:'labour'}} />
       {children}
-      <div className="mobility-remittance-analysis max-w-4xl mx-auto text-sm leading-relaxed">
-        <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
-        <p>{remittanceContext(lang).example}</p>
-        {mobilityAnalysis('remittances',lang).lead.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-        <Sources lang={lang} items={[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}/>
-        <div className="flex flex-wrap justify-center gap-3"><AtlasJump lang={lang} layer="argent"/><AtlasJump lang={lang} layer="argent-usd"/></div>
-      </div>
-
-              <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
+      <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
 
       <LabourTrend lang={lang} exportRows={exportRows} />
-      <Prose lang={lang}>{L('En 2022, les 15–35 ans représentent 6,1 millions de ces actifs. Pour mesurer leur accès à l’emploi, il faudrait distinguer les personnes occupées des personnes au chômage et rapporter chaque effectif à la population pertinente du même âge.','In 2022, 6.1 million of these labour force participants were aged 15–35. Measuring access to employment requires separating employment from unemployment and identifying the relevant population in that age group.')}</Prose>
       <div className="inline-reading-note" id={L('comparabilite-des-editions-statistiques','comparability-across-statistical-editions')}>
         <Prose className="text-start" lang={lang}>{L(
             "La troisième édition estimait à 14,5 millions le nombre de migrants internationaux actifs en 2019. La quatrième révise cette même année à 12,9 millions. Dans cette série révisée, l’effectif atteint 13,1 millions en 2022. Comparer directement 14,5 et 13,1 millions confondrait évolution et révision.",
@@ -6564,19 +6524,7 @@ const TabLabour = ({ text, lang, children }) => {
               ), url: "https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
           ]}/>
       </div>
-      <EditorialDepth title={L('Tableau comparatif et chiffres complémentaires','Comparative table and further figures')}>      <Reveal>
-        <BandeChiffres lang={lang} className="stagger" chiffres={[
-          { valeur: '64', unite: { fr: '%', en: '%' },
-            quoi: { fr: 'des migrants en âge de travailler sont dans la population active', en: 'of working-age migrants are in the labour force' },
-            source: { fr: 'sur 20,4 millions de migrants en âge de travailler', en: 'of 20.4 million working-age migrants' } },
-          { valeur: `${ilo.complet.length}/${ilo.total}`,
-            quoi: { fr: 'États ont ratifié les onze instruments fondamentaux de l’OIT', en: 'states have ratified all eleven fundamental ILO instruments' },
-            source: { fr: 'OIT, base NORMLEX', en: 'ILO, NORMLEX database' } },
-          { valeur: formatNumber(19.1,lang), unite: { fr: '%', en: '%' },
-            quoi: { fr: 'de la population totale d’Afrique couverte par au moins une prestation monétaire de protection sociale', en: 'of Africa’s total population covered by at least one cash social protection benefit' },
-            source: { fr: 'données 2023 · 52,4 % mondial — OIT', en: '2023 data · 52.4% worldwide — ILO' } },
-        ]} />
-      </Reveal>
+      <EditorialDepth title={L('Comparaison des deux éditions statistiques du JLMP','Comparison of the two JLMP statistical editions')}>
       {/* Migration de travail : exploitation directe des deux dernieres editions. */}
 <Reveal delay={25}>
         <div className="labour-supplement">
@@ -6620,56 +6568,54 @@ const TabLabour = ({ text, lang, children }) => {
             </table>
           </div>
 
+        </div>
+      </Reveal>
+      </EditorialDepth>
+      <div className="mobility-remittance-analysis max-w-4xl mx-auto text-sm leading-relaxed">
+        <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
+        <p>{remittanceContext(lang).example}</p>
+        {mobilityAnalysis('remittances',lang).lead.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+        <Sources lang={lang} items={[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}/>
+        <AtlasJump lang={lang} layer="argent-usd" label={L("Atlas · Transferts : montants et part du PIB","Atlas · Remittances: amounts and GDP share")}/>
+      </div>
+      <section className="labour-policy-reading">
+        <h2>{L("Intégration régionale et droits sociaux","Regional integration and social rights")}</h2>
           <div>
             <p className="surtitre">
-              {L("Couverture de l’enquête", "Survey coverage")}
+              {L("Libre circulation et ZLECAf", "Free movement and the AfCFTA")}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
-          "Le résultat porte sur les dix pays observés. La couverture ne permet pas d’en déduire une proportion pour les 54 pays.",
-          "The result covers the ten countries observed. Coverage does not support an estimate for all 54 countries."
-              )}</Prose>
-          </div>
-
-          <div>
-            <p className="surtitre">
-              {L("Le lien avec la libre circulation et la ZLECAf", "The link with free movement and the AfCFTA")}
-            </p>
-            <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
-                "La 4e édition établit elle-même le lien. L’augmentation du nombre de travailleurs migrants « pourrait être liée à l’assouplissement des restrictions migratoires et à la mise en œuvre des dispositions de libre circulation entre pays africains ».\n\nElle en donne un cas mesuré — au sein de la Communauté d’Afrique de l’Est, les travailleurs migrants passent de 1,14 million en 2008 à 2,69 millions en 2019. Et elle constate que l’Ouest, l’Est et le Sud, où les protocoles CEDEAO, CAE et SADC fonctionnent, concentrent 77,3 % des migrants internationaux du continent.",
-                "The 4th edition draws the link itself: the rise in migrant worker numbers \"might be linked to relaxed migration restrictions and to the implementation of free movement provisions between African countries\".\n\nIt gives one measured case — within the East African Community, migrant workers rise from 1.14 million in 2008 to 2.69 million in 2019. And it notes that West, East and Southern Africa, where the ECOWAS, EAC and SADC protocols operate, concentrate 77.3% of the continent’s international migrants."
+                "La quatrième édition du rapport JLMP avance l’hypothèse que la facilitation des mobilités contribue à la progression de la population active migrante. Au sein de la Communauté d’Afrique de l’Est, les effectifs cités passent de 1,14 million en 2008 à 2,69 millions en 2019. Les régions Ouest, Est et Sud concentrent 77,3 % des migrants internationaux du continent. Ces observations ne suffisent pas à isoler l’effet des protocoles régionaux.",
+                "The fourth JLMP edition suggests facilitated mobility may contribute to growth in the migrant labour force. In the East African Community, the cited figures rise from 1.14 million in 2008 to 2.69 million in 2019. West, East and Southern Africa account for 77.3% of the continent’s international migrants. These observations do not isolate the effect of regional protocols."
               )}</Prose>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start mt-3" lang={lang}>{L(
                 "Sur le périmètre des 54 pays documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent également des cadres régionaux et nationaux.",
                 "Within the Hub’s 54-country scope, the official lists record 48 deposits for the AfCFTA agreement (22 May 2026), compared with four for the Protocol on Free Movement of Persons (8 August 2023). Across the African Union’s institutional membership, the AfCFTA has 49 deposits out of 55. The contrast reflects a gap in formal treaty commitments. Migrant workers’ rights and mobility practices also depend on regional and national frameworks."
               )}</Prose>
             <Sources lang={lang} items={[
+              {label:'UA · JLMP · 4th edition',url:'https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf'},
               {label:L('UA · ZLECAf · liste du 22 mai 2026','AU · AfCFTA · list dated 22 May 2026'),url:'https://au.int/sites/default/files/treaties/36437-sl-AGREEMENT_ESTABLISHING_THE_AFRICAN_CONTINENTAL_FREE_TRADE_AREA_1.pdf'},
               {label:L('UA · Libre circulation · liste du 8 août 2023','AU · Free movement · list dated 8 August 2023'),url:'https://au.int/sites/default/files/treaties/36403-sl-PROTOCOL_TO_THE_TREATY_ESTABLISHING_THE_AFRICAN_ECONOMIC_COMMUNITY_RELATING_TO_FREE_MOVEMENT_OF_PERSONS-1.pdf'}
             ]}/>
           </div>
 
-          <div className="p-5" style={{ backgroundColor: 'var(--warn-soft)', border: '1px solid #E4CFA4' }}>
-            <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
+          <div className="policy-reading-part">
+            <p className="surtitre">
               {L("Couverture et portabilité de la protection sociale", "Social protection coverage and portability")}
             </p>
-            <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--warn-ink)' }} lang={lang}>{L(
+            <Prose lang={lang}>{L(
                 "Selon le Rapport mondial sur la protection sociale 2024–2026 de l’OIT, en 2023, 19,1 % de la population totale d’Afrique bénéficie d’au moins une prestation monétaire de protection sociale (ODD 1.3.1), contre 52,4 % dans le monde. Ce taux concerne la population générale, pas les seuls travailleurs migrants. La portabilité des droits des migrants doit être examinée séparément, par exemple à travers le traitement d’une demande de pension, depuis la preuve des cotisations dans le pays d’emploi jusqu’au paiement dans le pays de retour.",
                 "According to the ILO World Social Protection Report 2024–2026, in 2023, 19.1% of Africa’s total population was covered by at least one cash social protection benefit (SDG 1.3.1), against 52.4% worldwide. This rate concerns the general population, not migrant workers alone. Portability of migrant entitlements requires separate evidence, for example tracking a pension claim from proof of contributions in the country of employment to payment in the country of return."
               )}</Prose>
             <Sources lang={lang} items={[{label:"ILO · World Social Protection Report 2024–26 · Fig. 2.3a",url:"https://www.ilo.org/media/593496/download#page=71"}]}/>
           </div>
-        </div>
-      </Reveal>
-</EditorialDepth>
+      </section>
 
       {/* Les conventions de l’OIT : le meme motif que l’ancrage continental */}
       <Reveal delay={35}>
         <Chapitre lang={lang}>
           <section className="bg-white" style={{ borderStyle: 'solid', borderColor: 'var(--rule)', borderWidth: 1, borderTopWidth: 2, borderTopColor: 'var(--warn-ink)' }}>
             <div className="px-6 md:px-8 pt-6 pb-5 border-b border-slate-200">
-              <span className="surtitre surtitre--reserve">
-                {L('Calculé depuis la base de la plateforme', 'Computed from the platform database')}
-              </span>
               <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
                 {L("Ratification des instruments de l’OIT par pays",
                    'Ratification of ILO instruments by country')}
@@ -6684,7 +6630,7 @@ const TabLabour = ({ text, lang, children }) => {
   
               <div>
                 <p className="surtitre">
-                  {L('Combien des 11 instruments fondamentaux, et combien de pays', 'How many of the 11 fundamental instruments, and how many countries')}
+                  {L('Nombre d’instruments fondamentaux ratifiés', 'Number of fundamental instruments ratified')}
                 </p>
           <CompareBars lang={lang} format={fmt} unit={L('pays','countries')}
             rows={ilo.buckets.map(b=>({name:b.k+'/11',value:b.v,
@@ -6692,14 +6638,14 @@ const TabLabour = ({ text, lang, children }) => {
 
 
                 <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }}>
-                  <span className="surtitre">{L('Socle complet :', 'Full floor:')}</span>{' '}
+                  <span className="surtitre">{L(`${ilo.complet.length}/${ilo.total} pays avec 11 instruments :`,`${ilo.complet.length}/${ilo.total} countries with all 11 instruments:`)}</span>{' '}
                   {ilo.complet.map(r => r.n).join(', ')}.
                 </p>
               </div>
   
               <div className="aparte aparte--reserve">
                 <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
-                  {L('Le volume ne dit pas la protection', 'Volume does not equal protection')}
+                  {L('Portée des ratifications', 'Scope of ratifications')}
                 </p>
                 <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
           "Le total des ratifications varie aussi selon l’ancienneté de l’adhésion à l’OIT et les conventions considérées. Pour étudier les droits des travailleurs migrants, vérifiez les instruments pertinents et les observations des organes de contrôle.",
@@ -6831,7 +6777,6 @@ const TabClimat = ({ text, lang, children }) => {
         icon={Leaf}
       />
       {children}
-      <AtlasJump lang={lang} layer="climat"/>
       <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:filtre}}>
         <CsvButton onClick={exporter} label={L('Pays du filtre · fin 2025 (CSV)', 'Filtered countries · end 2025 (CSV)')} />
       </BarreSection>
@@ -6866,6 +6811,7 @@ const TabClimat = ({ text, lang, children }) => {
 
         )}</Prose>
 
+        <AtlasJump lang={lang} layer="climat"/>
         <nav className="flex flex-wrap gap-2 mb-5" aria-label={L('Filtrer le classement', 'Filter the ranking')}>
           {filtres.map(f => (
             <button key={f.cle} type="button" onClick={() => setFiltre(f.cle)}
@@ -7011,14 +6957,14 @@ const TabCorridors = ({ text, lang, children }) => {
           trier, et l'ordre place l'Europe devant l'Afrique. */}
       <EditorialDepth continuous title={L('Les mobilités africaines dans le contexte mondial','African mobility in the global context')}>
 <BandeChiffres lang={lang} chiffres={[
-        { valeur: '≈ 25', unite: { fr: 'millions', en: 'million' },
+        { valeur: formatNumber(Math.round(INTRA_AFRICAIN_UA.dansUnAutreEtatUA/1e5)/10,lang), unite: { fr: 'millions', en: 'million' },
           quoi: { fr: 'de migrants originaires des 54 pays résident dans un autre pays du périmètre', en: 'migrants originating from the 54 countries live in another country within that scope' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
-        { valeur: '+ 17', unite: { fr: '%', en: '%' },
+        { valeur: '+'+formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang), unite: { fr: '%', en: '%' },
           quoi: { fr: 'de plus qu’en 2020. La part intra-africaine est passée de 51,9 % en 2015 à 53,0 % en 2020 et 54,4 % en 2024',
                   en: 'more than in 2020 — and the intra-African share is rising: 51.9% in 2015, 53.0% in 2020, 54.4% in 2024' },
           source: { fr: 'Calcul sur la matrice bilatérale d’UN DESA, 2024', en: 'Computed from UN DESA’s bilateral matrix, 2024' } },
-        { valeur: '45,7', unite: { fr: 'millions', en: 'million' },
+        { valeur: formatNumber(Math.round(INTRA_AFRICAIN_UA.partants/1e5)/10,lang), unite: { fr: 'millions', en: 'million' },
           quoi: { fr: 'de migrants internationaux originaires des 54 pays étudiés, toutes destinations confondues', en: 'international migrants originating from the 54 countries studied, all destinations' },
           source: { fr: 'UN DESA, mi-2024', en: 'UN DESA, mid-2024' } },
       ]} />
@@ -8687,6 +8633,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
               "Seven countries are absent from the 2010 series — " + censusNoRound2010En.join(", ") + ". This says nothing about the availability of surveys or registers."
             )}</Prose>
         </div>
+        <AtlasJump lang={lang} layer="compte"/>
       </Reveal>
 
 <EditorialDepth title={L("Calendrier des recensements et opérations tardives","Census timing and late operations")}>
@@ -8700,12 +8647,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       </Reveal>
 
 </EditorialDepth>
-      {/* La meme information en geographie. Un statut n’est pas une grandeur :
-          la carte est donc categorielle, pas en degrade. */}
-      <Reveal delay={19}>
-<AtlasJump lang={lang} layer="compte"/>
 
-      </Reveal>
 
       {/* L'Afrique comparee. Le recit d'une Afrique « sans donnees » ne se
           refute pas par une affirmation contraire : il se verifie sur la seule

@@ -33,3 +33,17 @@ for(const view of ['corridors','travail','contraintes','climat']){
  assert.ok(story.includes(`lead:mobilityAnalysis('${view}',lang).lead`));
 }
 console.log('Analyses bilingues : comparaisons absolues/relatives, références en bibliothèque et synthèses PDF vérifiées.');
+
+// The narrative follows the evidence: labour series, remittances, policy and
+// country ratifications. No detached caveat or duplicate map button.
+const app=readFileSync('src/App.jsx','utf8');
+const labour=app.slice(app.indexOf('const TabLabour ='),app.indexOf('const TabClimat ='));
+assert.ok(labour.indexOf('<LabourTrend')<labour.indexOf('mobility-remittance-analysis'));
+assert.ok(labour.indexOf('mobility-remittance-analysis')<labour.indexOf('labour-policy-reading'));
+assert.equal((labour.match(/<AtlasJump/g)||[]).length,1);
+assert.ok(labour.includes('layer="argent-usd"')&&!labour.includes('Le résultat porte sur les dix pays observés'));
+const forced=app.slice(app.indexOf('const TabForced ='),app.indexOf('const VOLETS_MOBILITES'));
+assert.ok(forced.includes("series==='conflict'?'deplace'")&&forced.includes('editorial-columns--four'));
+assert.ok(!forced.includes('Une décennie de bascule'));
+assert.ok(!libraryData.flatMap(g=>g.items).some(i=>i.desc?.fr?.includes('le déficit ne se situe pas dans la collecte')));
+console.log('Ordre de lecture, sources, liens contextuels et suppression des doublons vérifiés.');

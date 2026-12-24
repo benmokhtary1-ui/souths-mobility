@@ -286,3 +286,36 @@
 @media screen and (prefers-reduced-motion:reduce) {
   html body main#contenu[data-section] :is(.institution-session,.editorial-column,.library-result,.term-card) {transition:none}
 }
+
+/* Context and interpretation follow their evidence. Four-value ledgers use
+   the same rules as three-value ledgers, not an additional card design. */
+@media screen {
+  #contenu .editorial-columns--four {grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body main#contenu[data-section] :is(.labour-policy-reading,.mobility-remittance-analysis) {
+    width:100%;max-width:min(100%,84ch)!important;min-width:0;
+    margin-inline:auto!important;padding-block:.65rem;border-block-start:1px solid var(--rule);
+  }
+  html body main#contenu[data-section] .labour-policy-reading>div+div {
+    border-block-start:1px solid var(--rule);padding-block-start:var(--amh-item-gap);margin-block-start:var(--amh-item-gap);
+  }
+  html body main#contenu[data-section] .labour-policy-reading p:not(.surtitre,.note-source) {
+    max-width:84ch!important;margin:.35rem auto!important;font-size:var(--body-size)!important;line-height:var(--amh-prose-line)!important;
+  }
+  html body main#contenu[data-section] .labour-policy-reading>div>.surtitre {max-width:84ch;margin-inline:auto!important;color:var(--accent-deep)!important}
+  html body main#contenu[data-section] .labour-policy-reading .provenance {max-width:84ch!important;margin-inline:auto!important}
+  html body main#contenu[data-section] .comparison-register>p {margin-block:.25rem!important}
+}
+@media screen and (max-width:900px) {
+  #contenu .editorial-columns--four {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body main#contenu[data-section] .editorial-columns--four .editorial-column:nth-child(3) {border-inline-start:0!important}
+  html body main#contenu[data-section] .editorial-columns--four .editorial-column:nth-child(n+3) {border-block-start:1px solid var(--rule)!important}
+}
+@media screen and (min-width:421px) and (max-width:640px) {
+  html body main#contenu[data-section] .editorial-columns--four .editorial-column:nth-child(2) {
+    border-block-start:0!important;border-inline-start:1px solid var(--rule)!important;
+  }
+  html body main#contenu[data-section] .editorial-columns--four .editorial-column:nth-child(4) {border-inline-start:1px solid var(--rule)!important}
+}
+@media screen and (max-width:420px) {
+  #contenu .editorial-columns--four {grid-template-columns:minmax(0,1fr)}
+}

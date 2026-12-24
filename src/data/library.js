@@ -27,8 +27,8 @@ export const libraryData = [
         essential: true,
         type: { fr: "Base de données", en: "Database" },
         desc: {
-          fr: "La date de chaque recensement national, cycle par cycle, tenue par la Division de statistique des Nations unies. C’est la source de tout ce que la section Données établit sur la production statistique africaine : les 47 opérations conduites sur le cycle 2010, l’intervalle médian entre deux recensements, et le constat que le déficit ne se situe pas dans la collecte.",
-          en: "The date of every national census, round by round, maintained by the UN Statistics Division. It is the source of everything the Data section establishes about African statistical production: the 47 operations run in the 2010 round, the median interval between two censuses, and the finding that the shortfall does not lie in collection.",
+          fr: "Calendrier des opérations nationales tenu par la Division de statistique des Nations unies. Le Hub le rapproche de sa compilation par cycle et des questionnaires pour distinguer calendrier, collecte et publication.",
+          en: "Calendar of national census operations maintained by the UN Statistics Division. The Hub combines it with its round-by-round compilation and questionnaires to distinguish timing, collection and publication.",
         },
         url: "https://unstats.un.org/unsd/demographic-social/census/censusdates/",
       },
@@ -37,8 +37,8 @@ export const libraryData = [
         year: 2024,
         type: { fr: "Base de données", en: "Database" },
         desc: {
-          fr: "Les effectifs d’étudiants inscrits hors de leur pays d’origine, par pays de départ et d’accueil. La plateforme s’y réfère pour la mobilité étudiante africaine, seule forme de mobilité qualifiée que les registres saisissent correctement — parce qu’elle passe par une inscription.",
-          en: "Enrolment counts for students studying outside their country of origin, by origin and host country. The platform draws on it for African student mobility — the one form of skilled mobility that registers capture properly, because it goes through an enrolment.",
+          fr: "Effectifs d’étudiants inscrits hors de leur pays d’origine, par pays d’origine et d’accueil. Ils renseignent une dimension de la mobilité étudiante, selon les définitions et la couverture de l’ISU.",
+          en: "Enrolment counts for students studying outside their country of origin, by origin and host country. They document one dimension of student mobility under UIS definitions and coverage.",
         },
         url: "https://uis.unesco.org/en/uis-student-flow",
       },
