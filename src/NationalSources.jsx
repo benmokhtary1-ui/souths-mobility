@@ -219,7 +219,7 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
  const share='/'+lang+'/'+L('donnees','data')+'?'+new URLSearchParams({nmetric:basis,na:a,nb:b}).toString()+'#national-comparison';
  return <section className="national-compare" id="national-comparison" aria-labelledby="national-compare-title">
   <h2 id="national-compare-title">{L('Comparer les mesures nationales','Compare national measures')}</h2>
-  <p>{L('Choisissez une définition et deux pays. Chaque valeur conserve sa date, son champ et sa source.','Choose a definition and two countries. Each value retains its date, scope and source.')} <a href="#comparateur">{L('Comparer deux indicateurs →','Compare two indicators →')}</a></p>
+  <p>{L('Dates, définitions et sources propres à chaque pays.','Dates, definitions and sources are specific to each country.')} <a href="#comparateur">{L('Comparer deux indicateurs →','Compare two indicators →')}</a></p>
   <>
    <div className="national-compare-controls">
     <MenuSheet lang={lang} kind="browse-national-metric" title={L('Choisir une mesure','Choose a measure')} label={L('Mesure : ','Measure: ')+(options.find(o=>o.key===basis)?.label||basis)} current={basis} items={options} onChoose={setBasis}/>
@@ -233,7 +233,7 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
    </article>)}</div>
    <PermanentLink lang={lang} path={share} label={L('Lien de cette comparaison','Link to this comparison')}/>
    <section className="national-pair-details"><h3>{L('Définitions et périmètres','Definitions and coverage')}</h3>
-     <div className="national-comparison-grid">{values.map(({c,n,detail,name},i)=><article key={c.iso2+i}><h4>{name}</h4>{n?<><p className="note-source">{[nationalMethodLabel(n.source,lang),nationalOriginLabel(n.source,lang)].filter(Boolean).join(' · ')}</p><SourceLink source={detail?{...n.source,...detail}:n.source} lang={lang}/><p>{pick(detail?detail.definition:n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>:<p>{L('Valeur non documentée pour cette définition.','No documented value for this definition.')}</p>}</article>)}</div>
+     <div className="national-comparison-grid">{values.map(({c,n,detail,name},i)=><article key={c.iso2+i}><h4>{name}</h4>{n?<><p className="note-source">{nationalOriginLabel(n.source,lang)}</p><SourceLink source={detail?{...n.source,...detail}:n.source} lang={lang}/><p>{pick(detail?detail.definition:n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>:<p>{L('Valeur non documentée pour cette définition.','No documented value for this definition.')}</p>}</article>)}</div>
    </section>
    {(!metricMode||values.some(v=>v.intl))&&<section className="national-pair-details"><h3>{L('Références complémentaires','Supplementary references')}</h3>
      <div className="national-comparison-grid">{values.map(({c,n,intl,name},i)=><article key={c.iso2+i}><h4>{name}</h4>

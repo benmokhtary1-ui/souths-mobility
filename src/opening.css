@@ -634,3 +634,23 @@
   html body #contenu .framing-copy p{line-height:1.7!important}
   html body #contenu .framing-copy .framing-passage-title{margin-block-start:1.25rem}
 }
+
+/* A reading guide inside the note, not another dashboard or menu. */
+@media screen {
+  #contenu .project-reading-guide {margin-block:1.35rem;scroll-margin-top:9rem}
+  #contenu .project-reading-guide :is(h2,h3) {font-size:1.15rem;line-height:1.35;font-weight:650;color:var(--ink);margin:0 0 .55rem}
+  #contenu .project-reading-guide p+p {margin-top:.65rem!important}
+  #contenu .project-reading-guide a {color:var(--accent-deep);font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+  #contenu .framing-copy .project-reading-guide {margin-block:.2rem 1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+}
+@media screen {
+  #contenu .project-guide-jump {color:var(--accent-deep);font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+}
+@media screen {
+  #contenu .project-intro-text>.project-reading-guide {margin-block-start:0}
+}
+
+@media screen {
+  #contenu .reading-guide-lines {list-style:none;margin:.5rem 0;padding:0;font-size:var(--body-size);line-height:1.48;color:var(--ink-soft)}
+  #contenu .reading-guide-lines li+li {margin-top:.25rem}
+}

@@ -4,7 +4,7 @@ import {scopeCountries,regionSummary,regionLabels,countryMatches} from '../src/d
 import {countryData} from '../src/data/countries.js';
 import {buildReport,reportURL} from '../src/pdf/reports.js';
 import {renderReport} from '../src/pdf/renderReport.js';
-import {openingNote} from '../src/data/openingNote.js';
+import {openingNote,readingGuide} from '../src/data/openingNote.js';
 
 const all=scopeCountries('all');
 assert.equal(all.length,54);
@@ -79,7 +79,12 @@ for(const lang of ACTIVES){
   // The synthesis is intentionally continuous and shares the introduction
   // and original stock evidence with the web essay.
   const prose=doc.blocks.flatMap(b=>b.cards||[]).find(c=>c.paragraphs?.includes(expected.home[0]));
-  assert.ok(prose?.paragraphs.includes(expected.home[2]));
+  // The former audience-and-navigation paragraph is now the audience
+  // sentence followed by the clearer, bilingual five-module reading guide.
+  const guide=readingGuide(lang);
+  assert.ok(prose?.paragraphs.includes(expected.home[2].split('. ')[0]+'.'));
+  for(const paragraph of guide.plainShort) assert.ok(prose.paragraphs.includes(paragraph),'reading guide in synthesis PDF');
+  assert.deepEqual(guide.short.flat().filter(Array.isArray).map(x=>x[0]),['evidence','atlas','corridors','governance','method']);
   assert.ok(prose.paragraphs.includes(expected.chapters[0].paragraphs[0]));
   assert.ok(prose.paragraphs.length>=4);
   assert.equal(doc.blocks.filter(b=>b.rows?.length).length,2);

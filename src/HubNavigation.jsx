@@ -2,8 +2,6 @@ import {lazy,Suspense,useEffect,useState} from 'react';
 import {ChevronDown,Languages} from 'lucide-react';
 import { ACTIVES, LANGUES } from './i18n/langues';
 import { faireL, tr } from './i18n/tr';
-import { JOURNEY_STEPS, journeyStage } from './data/readingJourney.js';
-import {JourneyIdentity} from './ReadingJourney.jsx';
 
 export function LanguagePicker({ lang, setLang }) {
   return (
@@ -23,10 +21,8 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
   const L=faireL(lang);
   return (
     <div className="hub-sections">
-      <div className="hub-tabs" role="group" aria-label={L('Parcours du Hub','Hub journey')}>
-        {items.map(({id, icon: Icon, label}) => {
-          const stage=journeyStage(id);
-          const step=stage>=0?(JOURNEY_STEPS[stage][lang]||JOURNEY_STEPS[stage].fr):null;
+      <div className="hub-tabs" role="group" aria-label={L('Rubriques','Sections')}>
+        {items.filter(({id})=>id!=='home').map(({id,label}) => {
           return <a key={id} href={hrefFor(id)} data-nav-id={id} className="nav-tab"
             aria-current={active === id ? (page===id?'page':'location') : undefined}
             aria-label={tr(label,lang)}
@@ -38,8 +34,7 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
               if(page===id)window.scrollTo(0,0);
               else go(id);
             }}>
-            {step?<JourneyIdentity stage={stage} step={step}/>:<><Icon size={15} aria-hidden="true"/><span>{tr(label,lang)}</span></>}
-            <span className="nav-mobile-label" aria-hidden="true">{id==='data'?L('Preuves & données','Evidence & data'):tr(label,lang)}</span>{id==='governance'&&<span className="nav-mobile-abbrev" aria-hidden="true">{L('Gouv.','Gov.')}</span>}
+            {tr(label,lang)}
           </a>;
         })}
       </div>

@@ -92,7 +92,7 @@ export function LabourTrend({lang,exportRows}){
       <div className="labour-composition-key"><span>{L('En emploi ou au chômage','Employed or unemployed')}</span><span>{L('Hors population active','Outside the labour force')}</span></div>
       <small>{L('Taux d’activité publié : 64 %.','Published labour force participation rate: 64%.')} {link(labourURL+'#page=47',L('UA · JLMP · 4e édition, fig. 3.6–3.7.','AU · JLMP · 4th edition, fig. 3.6–3.7.'))}</small>
     </figure>
-    <p>{L('En 2022, 13,1 des 20,4 millions de migrants internationaux en âge de travailler étaient actifs (64 % selon le JLMP), dont 6,1 millions âgés de 15 à 35 ans. La population active comprend les personnes en emploi et au chômage.','In 2022, 13.1 of 20.4 million working-age international migrants were in the labour force (64% according to JLMP), including 6.1 million aged 15–35. The labour force includes employed and unemployed people.')}</p>
+    <p>{L('Parmi ces actifs, 6,1 millions avaient entre 15 et 35 ans.','Of these economically active migrants, 6.1 million were aged 15–35.')}</p>
     <h3>{L('Évolution de la population active migrante · 2010–2022','Change in migrant labour force · 2010–2022')}</h3>
     <div className="trend-stage">
       <div className="trend-values" aria-live="polite">

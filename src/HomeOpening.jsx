@@ -1,7 +1,7 @@
-import React,{useId} from 'react';
+import React from 'react';
 import {ArrowRight, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
-import {openingNote} from './data/openingNote.js';
+import {openingNote,readingGuide} from './data/openingNote.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
 import {scopeCountries} from './data/atlasScope.js';
 import {voices} from './data/africanEvidence.js';
@@ -20,18 +20,8 @@ const deposits=key=>countryScope.filter(c=>c.au_treaties[key]).length;
 // encoding. The continent remains continuous, without internal borders.
 const africaSilhouette = Object.values(africaCountryPaths).join(' ');
 function AfricaSilhouette() {
-  const uid=useId().replace(/:/g,'');
   return <svg className="opening-silhouette" viewBox={AFRICA_VIEWBOX} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id={uid+'-jade'} x1="0%" y1="8%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#b8edcd"/><stop offset="100%" stopColor="#529e86"/>
-      </linearGradient>
-      <pattern id={uid+'-engraving'} width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-        <path d="M0 0V20" stroke="#073d33" strokeOpacity=".14" strokeWidth="2"/>
-      </pattern>
-    </defs>
-    <path d={africaSilhouette} fill={'url(#'+uid+'-jade)'}/>
-    <path d={africaSilhouette} fill={'url(#'+uid+'-engraving)'}/>
+    <path d={africaSilhouette} fill="#a9dbc1"/>
   </svg>;
 }
 
@@ -89,6 +79,20 @@ function EvidenceFigure({id,lang,sources}) {
   {sources}</figure>;
 }
 
+function ReadingGuide({lang,long=false}){
+  const guide=readingGuide(lang);
+  const Tag=long?'h2':'h3';
+  const inline=parts=>parts.map((part,j)=>Array.isArray(part)?<a key={j} href={guide.paths[part[0]]}>{part[1]}</a>:part);
+  return <section id="reading-guide" className="project-reading-guide" aria-labelledby="reading-guide-title">
+    <Tag id="reading-guide-title">{guide.title}</Tag>
+    {long?guide.long.map((parts,i)=><p key={i}>{inline(parts)}</p>):<>
+      <p>{inline(guide.short[0])}</p>
+      <ul className="reading-guide-lines">{guide.short.slice(1,-1).map((parts,i)=><li key={i}>{inline(parts)}</li>)}</ul>
+      <p>{inline(guide.short.at(-1))}</p>
+    </>}
+  </section>;
+}
+
 // The landing page is deliberately an editorial introduction, not a dashboard.
 // A single continuous project note opens the site. Its full analytical edition
 // has a dedicated reading page rather than four nested controls on the landing.
@@ -96,7 +100,7 @@ export function HomeNote({lang,exportsBar}){
   const L=faireL(lang);
   const note=openingNote(lang);
   const leadEnd=note.home[0].indexOf('. ')+1;
-  const lead=note.home[0].slice(0,leadEnd), remaining=[note.home[0].slice(leadEnd).trim(),...note.home.slice(1)];
+  const lead=note.home[0].slice(0,leadEnd), remaining=[note.home[0].slice(leadEnd).trim(),note.home[1],note.home[2].split('. ')[0]+'.'];
   return <article id="note" className="project-intro" aria-labelledby="opening-title" tabIndex={-1}>
     <header className="project-intro-heading">
       <span className="essay-kicker">{L('Note de projet','Project note')}</span>
@@ -104,9 +108,9 @@ export function HomeNote({lang,exportsBar}){
       <a className="opening-first-proof" href={L('/fr/verification','/en/evidence')}>{L('Commencer par les preuves','Start with the evidence')}<ArrowRight size={16} aria-hidden="true"/></a>
     </header>
     <div className="project-intro-copy">
-      <p className="project-intro-teaser">{lead}</p>
+      <p className="project-intro-teaser">{lead} {L('Il réunit des preuves, un atlas, des données, des dossiers sur les mobilités et la gouvernance, ainsi que des ressources pour les étudier.','It brings together evidence, an atlas, data, reports on mobility and governance, and resources for studying them.')} <a className="project-guide-jump" href="#reading-guide">{L('Comment utiliser le Hub','How to use the Hub')}</a>.</p>
       <div className="home-proof"><OpeningArt lang={lang}/></div>
-      <div className="project-intro-text">{remaining.map((p,i)=><p key={i}>{p}</p>)}
+      <div className="project-intro-text"><ReadingGuide lang={lang}/>{remaining.map((p,i)=><p key={i}>{p}</p>)}
       <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Le projet, son cadre et sa méthode','The project, its framing and method')}<ArrowRight size={17} aria-hidden="true"/></a></div>
     </div>
     {exportsBar}
@@ -128,6 +132,7 @@ export function ProjectAnalysis({lang,exportsBar}){
       <h1 id="full-note-title">{note.title}</h1>
       <p className="project-lead">{note.lead}</p>
       <DossierIndex lang={lang} items={[
+        ['reading-guide','Utiliser le Hub','Using the Hub'],
         ['framing-evidence-title','Repères empiriques','Empirical evidence'],
         ['framing-references-title','Références','References'],
         ['methode','Méthode','Method'],
@@ -135,6 +140,7 @@ export function ProjectAnalysis({lang,exportsBar}){
       ]}/>
     </header>
     <div className="framing-copy">
+      <ReadingGuide lang={lang} long/>
       {note.orientation.map((p,i)=><p key={i}>{p}</p>)}
       {note.chapters.map(({id,title,paragraphs})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
         <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>

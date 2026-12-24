@@ -42,24 +42,39 @@ assert.equal((homeComponent.match(/<OpeningArt /g)||[]).length,1);
 assert.ok(homeComponent.indexOf('project-intro-teaser')<homeComponent.indexOf('<OpeningArt'));
 assert.ok(homeComponent.indexOf('<OpeningArt')<homeComponent.indexOf('project-intro-text'));
 assert.match(homeComponent,/note\.home\[0\]\.slice\(0,leadEnd\)/);
-assert.match(homeComponent,/note\.home\[0\]\.slice\(leadEnd\)\.trim\(\),\.\.\.note\.home\.slice\(1\)/);
+assert.match(homeComponent,/note\.home\[0\]\.slice\(leadEnd\)\.trim\(\),note\.home\[1\],note\.home\[2\]\.split/);
+assert.ok(homeComponent.indexOf('href="#reading-guide"')<homeComponent.indexOf('<OpeningArt'));
+assert.match(homeComponent,/<ReadingGuide lang=\{lang\}\/>/);
+assert.match(home,/<ReadingGuide lang=\{lang\} long\/>/);
 assert.match(homeComponent,/remaining\.map/);
 assert.ok(!app.includes('function AtlasPreview'));
 assert.ok(app.indexOf('<HomeNote lang={lang}')<app.indexOf('<ReadingJourney lang={lang}'));
-assert.ok(journey.includes('export function JourneyIdentity')&&journey.includes('context="home"')&&nav.includes('<JourneyIdentity stage={stage}'));
+assert.ok(journey.includes('step.subject')&&nav.includes("items.filter(({id})=>id!=='home')")&&nav.includes('{tr(label,lang)}'));
+assert.ok(!nav.includes('JourneyIdentity')&&!nav.includes('nav-stage-number')&&!app.includes('<JourneyMarker'));
+const wayfinding=readFileSync('src/wayfinding.css','utf8');
 assert.match(css,/home-proof \.opening-data-focus/);
-assert.match(css,/#parcours ol \{grid-template-columns:minmax\(0,1fr\)\}/);
-const {openingNote}=await import('../src/data/openingNote.js');
+assert.match(wayfinding,/reading-journey ul\{grid-template-columns:minmax\(0,1fr\)\}/);
+const {openingNote,readingGuide}=await import('../src/data/openingNote.js');
 const {JOURNEY_STEPS}=await import('../src/data/readingJourney.js');
 const {moroccoComparison,estimationNote,estimateReferences}=await import('../src/data/estimationNote.js');
 assert.equal(JOURNEY_STEPS.length,4);
 for(const lang of ['fr','en']){
  const note=openingNote(lang);
  assert.ok(note.home[1].includes('?'));
+ assert.equal(note.referenceList.length,22);
+ const guide=readingGuide(lang), keys=rows=>rows.flat().filter(Array.isArray).map(x=>x[0]);
+ assert.equal(guide.short.length,7);assert.equal(guide.long.length,4);
+ const required=['evidence','register','compare','atlas','corridors','labour','forced','climate','governance','method','library','glossary'];
+ assert.ok(home.includes('reading-guide-lines'));
+ assert.deepEqual(keys(guide.short),['evidence','atlas','corridors','governance','method']);
+ for(const k of required){assert.ok(keys(guide.long).includes(k));assert.ok(guide.paths[k].startsWith('/'+lang+'/'));}
+ for(const k of ['matrix','stay'])assert.ok(keys(guide.long).includes(k));
+ assert.match(guide.plainShort.join(' '),lang==='fr'?/54 pays.*zéro/:/54 countries.*zero/);
+
  assert.ok(note.chapters.find(c=>c.id==='knowledge').paragraphs.includes(estimationNote[lang]));
  assert.ok(estimateReferences.slice(1).every(r=>note.referenceList.some(x=>x.url===r.url)));
  assert.ok(JOURNEY_STEPS.every(s=>s[lang].text.endsWith('?')));
 }
 assert.equal(moroccoComparison.nationalityResidents-moroccoComparison.undesaStock,37083);
 assert.equal(moroccoComparison.comparison,'partial');
-console.log('Accueil : récit avant preuve unique, identité 01–04 partagée, estimations et exemple Maroc traçables.');
+console.log('Accueil : récit avant preuve unique, cinq rubriques directes sans doublon numérique, estimations et exemple Maroc traçables.');

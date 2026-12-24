@@ -26,9 +26,9 @@ html body main#contenu[data-section=home] .project-intro-copy{display:grid;grid-
 html body main#contenu[data-section=home] .project-intro-text{column-count:1!important;column-rule:0}
 html body main#contenu[data-section=home] .project-intro-copy p{font-size:var(--body-size)!important;line-height:1.6!important;max-width:75ch!important}
 html body main#contenu[data-section=home] .project-intro-copy p+p{margin-top:.7rem!important}
-html body main#contenu[data-section=home] .home-proof .opening-data{padding:clamp(.8rem,1.8vw,1.3rem)!important;background:radial-gradient(ellipse at 78% 30%,#48856b40,transparent 56%),linear-gradient(130deg,#0b2822,#154536)!important;border:1px solid #57806c!important;border-radius:var(--editorial-radius)!important}
+html body main#contenu[data-section=home] .home-proof .opening-data{padding:clamp(.8rem,1.8vw,1.3rem)!important;background:#153b31!important;border:1px solid #57806c!important;border-radius:var(--editorial-radius)!important}
 html body main#contenu[data-section=home] .home-proof .opening-data-focus{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)!important;gap:.6rem!important;min-height:0}
-#contenu[data-section=home] .home-proof .opening-silhouette{max-height:clamp(8rem,15vw,14rem);width:100%;height:auto;filter:drop-shadow(4px 6px 0 #96784965)}
+#contenu[data-section=home] .home-proof .opening-silhouette{max-height:clamp(8rem,15vw,14rem);width:100%;height:auto;filter:none;transform:none;animation:none;justify-self:center}
 #contenu[data-section=home] .home-proof .opening-data-number>span:first-child{font-size:clamp(3rem,5.1vw,4.5rem);letter-spacing:-.045em}
 #contenu[data-section=home] .home-proof .opening-proportion i:last-child{background:#ba9868}
 #contenu[data-section=home] .home-proof .opening-proportion{height:11px;gap:2px}
@@ -533,5 +533,224 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body footer{
    --mqs-voile:#305349;--mqs-filet:#5f937e;--mqs-bas:#79b69b;
    --mqs-haut:#a6f2cd;--mqs-point:#b7f5d6;--mqs-afr:#fffdf9;
+ }
+}
+
+/* One grid, one reading axis. The earlier 54rem / 64rem / 69rem /
+   76ch wrappers made adjoining sections appear to belong to different sites.
+   The shell governs all page edges; a prose measure governs only the running
+   text inside it. Graphs, comparison grids and tables retain the full shell. */
+@media screen {
+ :root {
+   --amh-shell:80rem;
+   --amh-section-gap:1.35rem;
+   --editorial-radius:.5rem;
+ }
+ html body main#contenu[data-section],
+ html body main#contenu.reader.profile-page{
+   --reading-column:100%;
+   --prose-measure:50rem;
+ }
+ html body main#contenu[data-section=about] .space-y-8:has(>div>.glossary-heading),
+ html body main#contenu[data-section=about] :is(.library-editorial,.framing-essay,.framing-method,.hub-identity-panel){
+   max-width:100%!important;width:100%!important;margin-inline:0!important;
+   gap:var(--amh-section-gap)!important;
+ }
+ html body main#contenu[data-section=about] .space-y-8:has(.project-intro-heading),
+ html body main#contenu[data-section=about] .space-y-8:has(.library-editorial){
+   gap:var(--amh-section-gap)!important;
+ }
+ html body main#contenu[data-section=about] :is(.resource-subnav,.library-heading,.library-search,.library-results,.library-citation,.resource-index,.glossary-collection,.glossaire-sommaire,.framing-copy,.framing-conventions,.framing-references,.framing-evidence-block,.hub-identity-heading),
+ html body main#contenu[data-section=about] :is(.framing-essay,.framing-method)>header,
+ html body main#contenu[data-section=about] .framing-essay .provenance{
+   width:100%!important;max-width:100%!important;margin-inline:0!important;
+   min-width:0;
+ }
+ html body main#contenu[data-section=about] .gloss-toggle{
+   margin-inline:0!important;align-self:flex-start;
+ }
+ html body main#contenu[data-section=about] :is(.framing-copy,.framing-conventions,.library-heading,.glossary-heading) :is(p,dd),
+ html body main#contenu[data-section=about] :is(.framing-essay,.framing-method)>header .project-lead{
+   max-width:var(--prose-measure)!important;
+   margin-inline:0!important;
+   text-align:start!important;
+ }
+ html[data-lecture-mesure=courte] body main#contenu[data-section=about] :is(.framing-copy,.framing-conventions,.library-heading,.glossary-heading) :is(p,dd),
+ html[data-lecture-mesure=courte] body main#contenu[data-section=about] :is(.framing-essay,.framing-method)>header .project-lead{
+   max-width:58ch!important;
+ }
+ html body main#contenu[data-section=about] :is(.framing-essay,.framing-method)>header,
+ html body main#contenu[data-section=about] .library-heading{
+   padding:1rem 0 .8rem!important;
+ }
+ /* The same hierarchy for all informational headings. The opening of the
+    homepage is the lone editorial masthead; country names remain prominent. */
+ html body main#contenu[data-section] header.page-bandeau:not(.hub-front) h1,
+ html body main#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading) h1{
+   font-size:calc(clamp(1.7rem,2.75vw,2.5rem)*var(--corps,1))!important;
+   line-height:1.16!important;letter-spacing:-.025em!important;
+ }
+ html body main#contenu[data-section=about] :is(.framing-method>.project-intro-heading,.hub-identity-heading) h2{
+   font-size:var(--amh-h2)!important;line-height:var(--amh-heading-line)!important;
+ }
+ html body main#contenu[data-section=about] .hub-identity-panel .brand-study h3{
+   font-size:var(--amh-h3)!important;line-height:var(--amh-heading-line)!important;
+ }
+ /* Flat sections separate the subject from its evidence. A single pale
+    evidence surface is retained rather than nesting it in a second card. */
+ html body main#contenu[data-section] .section-story{
+   padding:.8rem 0!important;gap:1rem!important;
+   border:0!important;border-block:1px solid var(--editorial-line)!important;
+   border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section] .section-story .story-copy{
+   padding:0!important;
+ }
+ html body main#contenu[data-section] .section-story .story-evidence{
+   border-radius:.25rem!important;
+ }
+ html body main#contenu[data-section] .chapitre-corps>section.bg-white:has(>div:first-child.border-b>h3){
+   border-inline:0!important;border-block-end:1px solid var(--editorial-line)!important;
+   border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section] .chapitre-corps>section.bg-white:has(>div:first-child.border-b>h3)>div:first-child.border-b,
+ html body main#contenu[data-section] .chapitre-corps>section.bg-white:has(>div:first-child.border-b>h3)>div:first-child.border-b+div{
+   padding-inline:0!important;
+ }
+ /* The glossary already groups each family. Do not draw a second frame
+    around its list of disclosure rows. The accordion controls stay intact. */
+ html body main#contenu[data-section=about] .glossary-collection,
+ html body main#contenu[data-section=about] .hub-identity-panel{
+   padding:1rem 0!important;border:0!important;border-block-start:1px solid var(--editorial-line)!important;
+   border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section=about] .glossary-collection{
+   margin-block:0!important;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .glossary-term-list{
+   gap:0;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .term-card{
+   background:transparent!important;border:0!important;border-block-end:1px solid var(--editorial-line)!important;
+   border-radius:0!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .term-card[open]{
+   background:var(--editorial-plate)!important;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .term-card summary{
+   min-height:44px;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .term-card summary:is(:hover,:focus-visible){
+   background:var(--accent-lavis)!important;
+ }
+ html body main#contenu[data-section=about] :is(.library-search,.glossary-search){
+   border-inline:0!important;border-radius:0!important;background:transparent!important;
+   padding-inline:0!important;
+ }
+}
+@media screen and (max-width:640px){
+ :root{--amh-section-gap:.9rem}
+ html body main#contenu[data-section] header.page-bandeau:not(.hub-front) h1,
+ html body main#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading) h1{
+   font-size:calc(clamp(1.45rem,6.4vw,1.85rem)*var(--corps,1))!important;
+ }
+ html body main#contenu[data-section=about] :is(.framing-essay,.framing-method)>header,
+ html body main#contenu[data-section=about] .library-heading{
+   padding:.8rem 0 .7rem!important;
+ }
+ html body main#contenu[data-section] .section-story{
+   padding:.65rem 0!important;gap:.75rem!important;
+ }
+}
+
+/* A few legacy high-specificity Tailwind panels still carried an extra
+   frame. Remove only structural shells, not graph plates/legends, verdicts,
+   protection warnings, or selectable country rows. */
+@media screen{
+ html body main#contenu[data-section=about] .glossary-collection.bg-white.border{
+   padding:.85rem 0!important;
+   border:0!important;border-block-start:1px solid var(--editorial-line)!important;
+   border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .gloss-category-title{
+   margin-block:0 .45rem!important;padding-block:.35rem .45rem!important;
+ }
+ html body main#contenu[data-section=about] .glossary-collection .gloss-category-title>[data-hors-ancre]{
+   color:var(--ink-mute)!important;background:transparent!important;border:0!important;
+   border-radius:0!important;padding:.1rem .15rem!important;font-weight:500!important;
+ }
+ html body main#contenu[data-section=mobilites] section.evidence-panel:has(>h2){
+   width:100%;padding:.75rem 0!important;
+   border:0!important;border-block:1px solid var(--editorial-line)!important;
+   border-radius:0!important;box-shadow:none!important;background:transparent!important;
+   gap:.8rem!important;
+ }
+ html body main#contenu[data-section=mobilites] section.evidence-panel:has(>h2)>h2{
+   margin-block:0 .35rem!important;
+ }
+ /* All running explanation follows one text measure, even when a chart or
+    a documentary chapter takes the wider page grid. */
+ html body main#contenu[data-section] :is(.section-reading,.reading-conclusion,.editorial-continuous,.mobility-remittance-analysis,.labour-policy-reading) p:not(.surtitre,.note-source,.sr-only){
+   max-width:var(--prose-measure)!important;margin-inline-start:0!important;margin-inline-end:auto!important;
+ }
+ html[data-lecture-mesure=courte] body main#contenu[data-section] :is(.section-reading,.reading-conclusion,.editorial-continuous,.mobility-remittance-analysis,.labour-policy-reading) p:not(.surtitre,.note-source,.sr-only){
+   max-width:58ch!important;
+ }
+ html body main#contenu[data-section] .coverage-disclaimer{
+   border-radius:.2rem!important;
+   border-inline-end:0!important;border-block:0!important;
+ }
+}
+
+/* Extend the existing narrow-screen disclosure grammar to wide reading.
+   A disclosure still has its native summary, chevron, focus and content,
+   but its frame no longer introduces an arbitrary inner reading margin. */
+@media screen{
+ html body main#contenu[data-section] :is(details.editorial-depth,details.hub-guide,details.hub-disclosure):not(.regional-corridor-matrix){
+   border:0!important;border-block-end:1px solid var(--editorial-line)!important;
+   border-radius:0!important;background:transparent!important;box-shadow:none!important;
+   padding:0!important;
+ }
+ html body main#contenu[data-section] :is(details.editorial-depth,details.hub-guide,details.hub-disclosure):not(.regional-corridor-matrix)>summary{
+   min-height:44px;padding:.6rem 0!important;line-height:1.35!important;
+   color:var(--ink)!important;font-weight:650!important;
+ }
+ html body main#contenu[data-section] :is(details.editorial-depth,details.hub-guide,details.hub-disclosure):not(.regional-corridor-matrix)>:is(.depth-content,.guide-body){
+   padding:.45rem 0!important;
+ }
+ html body main#contenu[data-section] :is(details.editorial-depth,details.hub-guide,details.hub-disclosure):not(.regional-corridor-matrix)>summary:is(:hover,:focus-visible){
+   background:var(--accent-lavis)!important;
+ }
+}
+
+/* Final visual polish: no decorative masthead texture, no double card
+   around the labour evidence, and an ordinary reading weight for the guide. */
+@media screen{
+ html body #contenu[data-section=mobilites] #labour-series.evidence-panel{
+   background:transparent!important;border:0!important;
+   border-block:1px solid var(--editorial-line)!important;
+   border-radius:0!important;padding:.75rem 0!important;box-shadow:none!important;
+ }
+ html body #contenu[data-section=mobilites] #labour-series.evidence-panel>h2{
+   margin-block:0 .35rem!important;
+ }
+ html body main#contenu[data-section=home] .project-intro-copy>.project-intro-teaser{
+   font-size:var(--body-size)!important;line-height:1.55!important;font-weight:400!important;
+ }
+ html body main#contenu[data-section=home] .project-intro-copy>.project-intro-teaser .project-guide-jump{
+   font-weight:650!important;text-decoration:underline;text-underline-offset:.16em;
+ }
+ html body main#contenu[data-section=home] header.page-bandeau.hub-front{
+   background:#12352b!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section=home] header.page-bandeau.hub-front::before{
+   display:none!important;background:none!important;
+ }
+}
+/* A guide item is a sentence with an inline destination label, not a
+   stand-alone full-width link followed by an orphaned colon. */
+@media screen{
+ html body #contenu .project-reading-guide .reading-guide-lines li>a[href]{
+   display:inline!important;
  }
 }

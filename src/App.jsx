@@ -9,10 +9,9 @@ import {PLAIN_TERMS} from './data/plainTerms.js';
 import {glossaryMatches} from './data/glossaryMatching.js';
 import {exportSources,nationalProvenance} from './data/exportMetadata.js';
 import {editorialAnchors} from './data/editorialAnchors.js';
-import {JourneyContext,JourneyMarker,ReadingJourney,NextReading} from './ReadingJourney.jsx';
+import {ReadingJourney,NextReading} from './ReadingJourney.jsx';
 import PermanentLink from './PermanentLink.jsx';
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
-import {journeyStage} from './data/readingJourney.js';
 import {corridorCaveat,corridorReferences} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
@@ -25,7 +24,7 @@ import {MobilityStory, GovernanceStory, DataStory} from './SectionStory.jsx';
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
 import {ContributionKit, Coverage, Ghana, SurveyPanel, EvidenceLab, LabourTrend, FieldNotes, opinionLayers} from './EvidencePanels.jsx';
 import {surveyCSV, voicesURL, median as sampleMedian, spearman} from './data/africanEvidence.js';
-import {SectionMark, followLight, resetLight, useMapCamera, DeckControls, CompareBars} from './SceneMotion.jsx';
+import {SectionMark, useMapCamera, DeckControls, CompareBars} from './SceneMotion.jsx';
 import {regionalCommunities,recNames,recFullNames,recMean,countryMean,scoreText} from './data/communities.js';
 import { countryRecAffiliations } from './data/recMembers.js';
 import { stayNotes, makeStayMatrix } from './data/stayNotes.js';
@@ -815,53 +814,6 @@ const CountUp = ({ value, duration = 1100, className = '' }) => {
   }, [value, duration]);
 
   return <span ref={ref} className={className}>{display}</span>;
-};
-
-// Barre de progression de lecture (repère éditorial discret sous la navigation).
-// Le fil de lecture. Quand le navigateur sait lier une animation au defilement,
-// la barre est purement declarative : plus d’ecouteur de scroll, plus de rendu
-// React a chaque image, et le trait suit le doigt sans retard d’une frame.
-// Sinon, on retombe sur la mesure en JavaScript.
-const pilotageParDefilement = () =>
-  typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll()');
-
-const ScrollProgress = () => {
-  const natif = useMemo(pilotageParDefilement, []);
-  const [pct, setPct] = useState(0);
-
-  useEffect(() => {
-    if (natif) return;
-    const onScroll = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [natif]);
-
-  return (
-    <div className="h-0.5 w-full print:hidden relative" style={{ backgroundColor: 'rgba(255,253,249,.10)' }} aria-hidden="true">
-      {natif ? (
-        <>
-          <span className="fil-lecture" />
-          {/* Le point de l’unum voyage en tête du fil. C’est le centre de la
-              marque, celui vers lequel les deux flèches pointent ; il indique ici
-              où l’on en est de la lecture. */}
-          <span className="fil-point" aria-hidden="true" />
-        </>
-      ) : (
-        <div
-          className="h-full transition-[width] duration-150 ease-out"
-          style={{ width: `${pct}%`, background: 'linear-gradient(90deg, var(--accent-deep), var(--accent) 60%, var(--accent-light))' }}
-        />
-      )}
-    </div>
-  );
 };
 
 const flagSizes = {
@@ -2112,7 +2064,6 @@ function SceneHeading({view,lang}) {
 }
 
 const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, front=false, lang = 'fr', icon: Icon = Globe }) => {
-  const journeyTab=React.useContext(JourneyContext);
   const intro = (
     <div className="relative z-10 max-w-4xl">
 
@@ -2124,7 +2075,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, fron
       {/* La marque ouvre la planche a la place du folio, et sur la MEME
           ligne que l’etiquette : le bandeau perd une rangee entiere.
           Elle prend la teinte de la section comme tout le reste. */}
-      {journeyStage(journeyTab)>=0?<JourneyMarker lang={lang}/>:<span className="hub-kicker">{!front && <SectionMark icon={Icon}/>}{badge}</span>}
+      {front&&<span className="hub-kicker">{badge}</span>}
 
       <h1
         className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]"
@@ -2160,15 +2111,7 @@ const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, fron
        bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
        là que la couleur de section doit se voir. */
     className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${front ? " hub-front" : ""}`}
-      onPointerMove={followLight} onPointerLeave={resetLight}>
-    {/* Le trait d’ouverture de la section : il se trace a l’arrivee. */}
-    <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
-      {/* Le dégradé vient de la section, plus d’un indigo écrit en dur ici :
-          c’est ce qui fait que le filet d’ouverture change de teinte d’une
-          section à l’autre au lieu de rester bleu partout. */}
-      <span className="trait-trace trait-trace--ouverture" />
-    </div>
-    {!front && <div className="hub-orbits" aria-hidden="true"/>}
+      >
     {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
         traverser le titre.
 
@@ -4224,13 +4167,13 @@ function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
    const source=example&&nationalIndex[example.iso2]?.[basis]?.source;
    return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
     <h2>{coverage?L('Couverture documentaire','Documentary coverage'):L('Lire une observation','Read an observation')}</h2><p className="atlas-insight-coverage"><b>{n} / {scope.length}</b> {coverage?L('pays avec une observation pertinente','countries with a relevant observation'):L('pays avec un effectif renseigné','countries with a reported count')}</p>
-    {!coverage&&<p>{L('Dates et champs propres à chaque source ; absence de valeur ≠ zéro.','Dates and coverage are source-specific; missing does not mean zero.')}</p>}
+    {!coverage&&<p>{L('Dates et champs propres aux sources ; une valeur manquante ne vaut pas zéro.','Source-specific dates and coverage; missing does not mean zero.')}</p>}
     {source&&<div className="atlas-example">
       <small>{L('Exemple de lecture, sans classement','Illustrative observation, not a ranking')}</small>
       <button type="button" onClick={()=>onChoisir(example.id)}><span>{tr(example.name,lang)}</span> <b>{nationalValue(source,lang)}</b><ArrowRight size={14} aria-hidden="true"/></button>
       <small>{readBi(source.indicator,lang)} · {source.referenceDate} · <a href={source.url}>{source.institution}</a></small>
     </div>}
-    <p>{L('Sélectionnez un pays pour lire ses mesures, leur date et leur source.','Select a country to read its measures, reference dates and sources.')}</p>
+    <p>{L('Sélectionner un pays sur la carte ou dans la recherche.','Select a country on the map or in search.')}</p>
     <a className="atlas-insight-link" href={L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')}>{L('Dossiers complets','Full country dossiers')} <ArrowRight size={14}/></a>
    </aside>
   }
@@ -5156,7 +5099,7 @@ const ClaimHeading = ({fiche,lang,printComplete=false,plate=false}) => {
   const L=faireL(lang);
   return <header className="claim-heading px-6 md:px-8 pt-6 pb-5">
         <div className="claim-metadata">
-          <span className="claim-category"><CatIcon size={15} aria-hidden="true"/>{tr(fiche.category,lang)}</span>
+          <span className="claim-category">{!plate&&<CatIcon size={15} aria-hidden="true"/>}{tr(fiche.category,lang)}</span>
           <span className="claim-verdict" style={{'--verdict-tone':t.color}}>
             <VerdictIcon size={16} aria-hidden="true"/> {tr(fiche.verdict,lang)}
           </span>
@@ -5232,9 +5175,9 @@ function RouteChoice({href,current,onChoose,children,...props}){
 const DataSwitch = ({lang,mode,go}) => (
   <nav className="bascule-groupe section-switch data-switch flex flex-wrap gap-2 print:hidden" aria-label={tr({fr:'Preuves et données',en:'Evidence and data'},lang)}>
     {Object.entries({
-      evidence:{fr:'Vérifier',en:'Check claims'},
+      evidence:{fr:'Vérification',en:'Evidence check'},
       sources:{fr:'Base de données',en:'Database'},
-      data:{fr:'Comparer',en:'Compare'}
+      data:{fr:'Comparateur',en:'Compare'}
     }).map(([k,label])=><RouteChoice key={k} href={viewPath({lang,tab:k})} className="couche-btn" data-actif={mode===k?'true':'false'}
       current={mode===k?'page':undefined} onChoose={()=>go(k)}>{tr(label,lang)}</RouteChoice>)}
   </nav>
@@ -5260,8 +5203,7 @@ function EvidenceCarousel({items,selected,choose,lang}) {
     return <button type="button" className="claim-neighbor" data-side={isNext?'next':'previous'}
       disabled={!fiche} aria-label={label} onClick={()=>move(index+direction)}>
       <span className="claim-neighbor-direction"><Arrow size={21} aria-hidden="true"/><span>{isNext?L('Suivante','Next'):L('Précédente','Previous')}</span></span>
-      {fiche?<><span className="claim-neighbor-category"><b>{String(index+direction+1).padStart(2,'0')}</b> · {tr(fiche.category,lang)}</span>
-        <span className="claim-neighbor-title">{tr(fiche.narrative,lang)}</span></>:<span className="claim-neighbor-category">{(isNext?L('Fin de la sélection','End of selection'):L('Début de la sélection','Start of selection'))}</span>}
+      {fiche&&<span className="claim-neighbor-title">{tr(fiche.narrative,lang)}</span>}
     </button>;
   };
   return <section className="claim-carousel print:hidden" id="evidence-deck" ref={stage} role="region" aria-roledescription={L('carrousel','carousel')}
@@ -5276,7 +5218,6 @@ function EvidenceCarousel({items,selected,choose,lang}) {
       <span role="status" className="claim-position" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
       {items.length>1&&edge(next,1)}
     </div>
-    <div className="claim-carousel-meter" aria-hidden="true"><span style={{width:100*(index+1)/items.length+'%'}}/></div>
     <div className="claim-carousel-track" data-single={items.length===1}>
       <div className="claim-carousel-current" key={selected.id} data-direction={direction.current} data-result={selected.id} role="group" tabIndex={-1}
         aria-roledescription={L('diapositive','slide')} aria-label={L('Affirmation','Claim')+' '+(index+1)+' / '+items.length}
@@ -6741,8 +6682,8 @@ const TabLabour = ({ text, lang, children, context }) => {
               {label:L('Monde','World'),value:52.4,text:L('52,4 %','52.4%')}
             ]} ceiling={100} caption={L('ODD 1.3.1 · population générale · 2023','SDG 1.3.1 · general population · 2023')}/>
             <Prose lang={lang}>{L(
-                "Selon le Rapport mondial sur la protection sociale 2024–2026 de l’OIT, en 2023, 19,1 % de la population totale d’Afrique bénéficie d’au moins une prestation monétaire de protection sociale (ODD 1.3.1), contre 52,4 % dans le monde. Ce taux concerne la population générale, pas les seuls travailleurs migrants. La portabilité des droits des migrants doit être examinée séparément, par exemple à travers le traitement d’une demande de pension, depuis la preuve des cotisations dans le pays d’emploi jusqu’au paiement dans le pays de retour.",
-                "According to the ILO World Social Protection Report 2024–2026, in 2023, 19.1% of Africa’s total population was covered by at least one cash social protection benefit (SDG 1.3.1), against 52.4% worldwide. This rate concerns the general population, not migrant workers alone. Portability of migrant entitlements requires separate evidence, for example tracking a pension claim from proof of contributions in the country of employment to payment in the country of return."
+                "L’indicateur mesure la couverture par au moins une prestation monétaire de protection sociale dans la population générale, pas chez les seuls travailleurs migrants. La portabilité des droits demande une observation distincte : par exemple, suivre une demande de pension, de la preuve des cotisations dans le pays d’emploi au paiement dans le pays de retour.",
+                "The indicator measures coverage by at least one cash social protection benefit in the general population, not migrant workers alone. Portability requires separate evidence: for instance, tracking a pension claim from proof of contributions in the country of employment to payment in the country of return."
               )}</Prose>
             <Sources lang={lang} items={[{label:"ILO · World Social Protection Report 2024–26 · Fig. 2.3a",url:"https://www.ilo.org/media/593496/download#page=71"}]}/>
           </div>
@@ -7025,7 +6966,7 @@ const TabCorridors = ({ text, lang, children, context }) => {
           en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
         }}
       >
-        <Prose className="orientation-lead" lang={lang}>{L('Une personne née au Mali et recensée en Côte d’Ivoire relie les deux pays dans la matrice. Le stock ne dit pas par quelles villes elle est passée ni combien de fois elle a franchi la frontière. Pour comparer des passages observés, il faut aussi connaître les postes de suivi, les périodes et les itinéraires couverts. Les temps d’attente et les coûts éclairent notamment les circulations commerciales.','A person born in Mali and counted in Côte d’Ivoire links the two countries in the matrix. The stock tells us neither which towns they passed through nor how often they crossed the border. Comparing observed crossings also requires knowing the monitored posts, periods and routes covered. Waiting times and costs help explain trade mobility.')}</Prose>
+        <Prose className="orientation-lead" lang={lang}>{L('Pour comparer les passages observés, vérifier les postes de suivi, les périodes et les itinéraires couverts. Les temps d’attente et les coûts éclairent notamment les circulations commerciales.','Comparing observed crossings requires knowing the monitored posts, periods and routes covered. Waiting times and costs help explain trade mobility.')}</Prose>
       <Sources
         lang={lang}
         items={[
@@ -7345,6 +7286,14 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
   const [stayFilter,setStayFilter] = useStaySearch(activeSdgzTab==='matrix');
   const legalMatrixData = makeStayMatrix(countryData,stayFilter);
   const visibleCount = legalMatrixData.reduce((n,g) => n + g.countries.length,0);
+  const [allStayCases,setAllStayCases]=useState(false);
+  const stayShownCount=allStayCases||stayFilter.trim()?visibleCount:Math.min(12,visibleCount);
+  let stayRemaining=stayShownCount;
+  const shownStayData=legalMatrixData.map(group=>{
+    const countries=group.countries.slice(0,stayRemaining);
+    stayRemaining-=countries.length;
+    return {...group,countries};
+  }).filter(group=>group.countries.length);
   const exportRecsCSV = () => {
     const rows = recsClasses.map((r,i) => ({
       rec_id: r.id, name_fr: r.name.fr, name_en: r.name.en,
@@ -7395,12 +7344,12 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         {governanceViews.map(([id,fr,en])=><RouteChoice key={id} href={viewPath({lang,tab:'governance',detail:segmentDuVolet('governance',id,lang)})} className="couche-btn" data-actif={id===activeSdgzTab} current={id===activeSdgzTab?'page':undefined} onChoose={()=>setActiveSdgzTab(id)}>{tr({fr,en},lang)}</RouteChoice>)}
       </nav>
       <QuickContents lang={lang} group="governance" topic={activeSdgzTab}/>
-      {activeSdgzTab==='matrix'&&<p id="national-thematic-evidence" className="note-source" tabIndex={-1}><a href={lang==='fr'?'/fr/donnees/sources':'/en/data/sources'}>{L('Base de données : consulter et télécharger les dossiers par pays','Data register: browse and download country dossiers')} →</a></p>}
+
       {['au','recs','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
       {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
       {activeSdgzTab==='au'&&<div id="au-deposit-matrix" className="dossier-anchor"><AnchoringMatrix lang={lang}/></div>}
 
-        {activeSdgzTab === 'au' && <div id="au-legal-reading" className="dossier-anchor"><Reperes
+        {activeSdgzTab === 'au' && <EditorialDepth anchor="au-legal-reading" title={L('Signature, ratification, dépôt et entrée en vigueur','Signature, ratification, deposit and entry into force')}><Reperes hideTitle
         lang={lang}
         titre={{ fr: "Signature, ratification, dépôt et entrée en vigueur",
                  en: 'Signature, ratification, deposit and entry into force' }}
@@ -7445,7 +7394,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           fr: "Référence juridique · Convention de Vienne sur le droit des traités (1969), articles 11 à 18 et 24. Pour chaque instrument, consulter aussi les clauses finales.",
           en: 'Legal reference · Vienna Convention on the Law of Treaties (1969), Articles 11–18 and 24. See also the final clauses of each instrument.'
         }}
-      /></div>}
+      /></EditorialDepth>}
 
       <section className="gov-content">
 
@@ -8012,22 +7961,20 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             <section id="stay-scope" className="stay-reading dossier-anchor">
               <h2>{L('Durées de séjour autorisées','Permitted duration of stay')}</h2>
               <Prose lang={lang}>{L('La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.','Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.')}</Prose>
-              <div className="stay-caution" id={L('a-propos-de-ces-donnees','about-this-data')}>
-                <AlertCircle size={18} aria-hidden="true"/>
-                <p><strong>{L('Champ des données.','Scope of the data.')}</strong> {L('Chaque pays présente un cas précis, selon la nationalité, le motif ou la démarche. Les durées ne sont pas directement comparables. Les étoiles suivent la classification AVOI 2026. Avant un voyage, vérifier les règles auprès des autorités compétentes.','Each country illustrates a specific nationality, purpose or procedure. Durations cannot be compared directly. Stars follow the 2026 AVOI classification. Check with the relevant authorities before travel.')}</p>
-              </div>
+              <p id={L('a-propos-de-ces-donnees','about-this-data')} className="note-source">{L('Les cas dépendent de la nationalité, du motif ou de la démarche ; leurs durées ne sont pas directement comparables. Étoiles : AVOI 2026. Avant un voyage, consulter les autorités compétentes.','Cases depend on nationality, purpose or procedure; their durations cannot be directly compared. Stars: AVOI 2026. Check with relevant authorities before travel.')}</p>
             </section>
 
+            <p id="national-thematic-evidence" className="note-source" tabIndex={-1}><a href={lang==='fr'?'/fr/donnees/sources':'/en/data/sources'}>{L('Dossiers nationaux et sources à télécharger','National dossiers and downloadable sources')} →</a></p>
             <div id="stay-cases" className="stay-tools dossier-anchor">
               <label className="stay-search">
                 <span>{L('Rechercher un pays, une région ou une démarche','Find a country, region or procedure')}</span>
-                <input type="search" value={stayFilter} onChange={e=>setStayFilter(e.target.value)} />
+                <input type="search" value={stayFilter} onChange={e=>{setStayFilter(e.target.value);setAllStayCases(false)}} />
               </label>
               <div className="stay-toggle" role="group" aria-label={L('Présentation des cas','Case presentation')}>
                 <button type="button" aria-pressed={matrixView==='table'} onClick={()=>setMatrixView('table')}><TableProperties size={16} aria-hidden="true"/>{L('Tableau','Table')}</button>
                 <button type="button" aria-pressed={matrixView==='details'} onClick={()=>setMatrixView('details')}><FileText size={16} aria-hidden="true"/>{L('Fiches détaillées','Detailed entries')}</button>
               </div>
-              <span role="status" className="stay-count">{visibleCount} / 54 · {L('pays affichés et inclus dans le CSV','countries shown and included in the CSV')}</span>
+              <span role="status" className="stay-count">{stayShownCount} / {visibleCount} {L('cas affichés','cases shown')} · {visibleCount} {L('dans le CSV','in the CSV')}</span>
             </div>
 
             {!visibleCount&&<p role="status">{L('Aucun cas correspondant à la recherche.','No case matches the search.')} <button type="button" onClick={()=>setStayFilter('')}>{L('Effacer la recherche','Clear search')}</button></p>}
@@ -8054,7 +8001,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {legalMatrixData.map((regionObj, rIdx) => (
+                      {shownStayData.map((regionObj, rIdx) => (
                         <React.Fragment key={rIdx}>
                           {regionObj.countries.map((country, cIdx) => (
                             <tr key={cIdx} className="hover:bg-slate-50 transition-colors">
@@ -8117,7 +8064,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             {/* VUE : FICHES DÉTAILLÉES */}
             {matrixView === 'details' && (
               <div className="space-y-8 animate-in fade-in">
-                {legalMatrixData.map((regionObj, rIdx) => (
+                {shownStayData.map((regionObj, rIdx) => (
                   <div key={rIdx} className="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                     <h3 className="text-xl font-serif font-bold text-slate-900 mb-2 border-b border-slate-100 pb-3">{tr(regionObj.region, lang)}</h3>
 
@@ -8152,7 +8099,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 ))}
               </div>
             )}
-
+            {visibleCount>12&&!stayFilter.trim()&&<button type="button" className="national-show-all" aria-expanded={allStayCases} onClick={()=>{setAllStayCases(!allStayCases);if(allStayCases)document.getElementById('stay-cases')?.scrollIntoView({block:'start'})}}>{allStayCases?L('Revenir aux 12 premiers cas','Return to the first 12 cases'):L('Afficher les '+visibleCount+' cas','Show all '+visibleCount+' cases')}</button>}
 
           </div>
         )}
@@ -8262,7 +8209,6 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
         <h1>{text.headers.library.title} {text.headers.library.highlight}</h1>
         <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
         <p className="library-access-note">{L(`Sur ${totalDocs} références, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} proposent un lien vers un document, une notice d’éditeur ou un portail. Certains textes nécessitent un abonnement.`,`Of ${totalDocs} references, ${libraryData.flatMap(s=>s.items).filter(i=>i.url).length} link to a document, publisher listing or portal. Access to some texts requires a subscription.`)}</p>
-        <p className="library-access-note library-cite-inline">{L('Pour citer une donnée : producteur, année de référence, tableau ou calcul utilisé.','To cite data: producer, reference year, table or calculation used.')}</p>
       </header>
 
       <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>
@@ -8320,11 +8266,6 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
         </div>
       </section>
 
-      <nav className="resource-index" aria-label={L('Index des familles documentaires','Document collection index')}>
-        <button type="button" aria-pressed={seulementEssentielles} onClick={()=>{clearFilters();setSeulementEssentielles(true);}}><span>{L('Pour commencer','Start here')}</span><b>{nbEssentiels}</b></button>
-        {libraryData.map((section,idx)=><button key={idx} type="button" aria-pressed={!seulementEssentielles&&activeFilter===String(idx)} onClick={()=>{clearFilters();setActiveFilter(String(idx));}}><span>{tr(section.section,lang)}</span><b>{section.items.length}</b></button>)}
-        <button type="button" aria-pressed={!hasFilters} onClick={clearFilters}><span>{L('Toutes les références','All references')}</span><b>{totalDocs}</b></button>
-      </nav>
       <div className="library-results">
         {noResults?(
           <div className="etat-vide">
@@ -8568,10 +8509,10 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
 // lecture a tout le monde. L’intention est l’inverse : celui qui veut lire
 // deroule, celui qui connait passe. Il demarre donc ferme, et son titre dit
 // assez ce qu’il contient pour qu’on decide sans l’ouvrir.
-const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes = [], pied = null, children }) => {
+const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes = [], pied = null, hideTitle=false, children }) => {
   return (
     <section className="reading-orientation" key={tr(titre,lang)} aria-label={tr(titre,lang)}>
-      <h2>{tr(titre,lang)}</h2>
+      {!hideTitle&&<h2>{tr(titre,lang)}</h2>}
       <div className="orientation-body">
 
           <Prose className="orientation-lead" style={{ color: 'var(--ink-soft)' }} lang={lang}>
@@ -8665,7 +8606,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <QuickContents lang={lang} group="comparison"/>
       <NationalComparisonExplorer lang={lang}/>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
-      <div id="comparison-coverage" className="dossier-anchor"><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></div>
+      <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>
       <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
 
@@ -9356,9 +9297,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
       {!methodOpen&&<ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}} sectionId='note-exports'/>}/>}
       <section ref={methodRef} id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
-          <span className="essay-kicker">{L('Méthode et sources','Methods and sources')}</span>
           {methodOpen?<h1>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h1>:<h2>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h2>}
-          <p className="project-lead">{L('Le périmètre, les définitions et les règles de calcul permettent de vérifier les comparaisons et leurs limites.','Coverage, definitions and calculation rules make comparisons and their limits verifiable.')}</p>
         </header>
         {methodOpen&&<DossierIndex lang={lang} items={[
           ['method-conventions','Conventions de lecture','Reading conventions'],
@@ -9692,10 +9631,10 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   if(corridor){q.set('pair',corridor.pair);q.set('year',String(corridor.year));}
   const hash=location.hash;
   const localAnchor=sameTopic&&(['mobilites','governance','data'].includes(tab)&&['#reading-contents','#telechargements'].includes(hash)||tab==='mobilites'&&/^#(?:corridor|labour|forced|climate)-/.test(hash)||tab==='governance'&&(/^#(?:au|rec|stay|sdg|gcm|gcr)-/.test(hash)||hash==='#communaute')||tab==='data'&&hash==='#comparison-coverage');
-  const keepHash=localAnchor||(tab==='home'&&(/^#(?:note|parcours|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
+  const keepHash=localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
     (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
-    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|methode|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|methode|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer||(tab==='evidence'&&!detail&&current.detail===corpusManifest.claimIds[0])?'replaceState':'pushState']({lang,tab,detail,couche,region,...(sameTopic&&topic==='matrix'&&typeof history.state?.staySearch==='string'?{staySearch:history.state.staySearch}:{}),...(sameTopic&&tab==='sources'&&history.state?.nationalRegister?{nationalRegister:history.state.nationalRegister}:{})},'',cible);
@@ -10299,12 +10238,11 @@ export default function App() {
               tr(navigation.find(row=>row.id===activeTab)?.label,lang)}
             lang={lang} />}
         </SectionNav>
-        <ScrollProgress />
       </nav>
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
       <main id={showModal?'atlas-context':'contenu'} hidden={showModal} tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
-        <PageExports lang={lang}><JourneyContext.Provider value={activeTab}><AtlasNavigation.Provider value={allerAtlas}>
+        <PageExports lang={lang}><AtlasNavigation.Provider value={allerAtlas}>
         {activeTab === 'atlas' && (
           <TabAtlas
             lang={lang} text={text} allerVers={allerVers}
@@ -10359,7 +10297,7 @@ export default function App() {
         )}
 
         <NextReading lang={lang} tab={activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');allerVers(id)}}/>
-        </AtlasNavigation.Provider></JourneyContext.Provider></PageExports>
+        </AtlasNavigation.Provider></PageExports>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la
             section en a un : sans cela, un tirage des « Corridors » se citait
             « Mobilités », et l’on ne retrouvait pas ce qu’on avait imprimé. */}
@@ -10461,7 +10399,7 @@ export default function App() {
                   <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Part des femmes dans le stock migratoire',en:'Women as a share of migrant stock'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.female==null?'—':pourCent(display.female,lang)}</dd></div>
                   {display.female_count!=null&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Femmes migrantes internationales',en:'International migrant women'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{formatNumber(display.female_count,lang)}</dd></div>}
                 </dl>
-                {!display.isRegion&&<><p className="fiche-note">{tr({fr:'Chaque mesure conserve sa définition, sa date et son périmètre. Les effectifs ne s’additionnent pas entre définitions différentes.',en:'Each measure retains its definition, date and coverage. Counts with different definitions cannot be added.'},lang)} <a href="#national-profile-sources">{tr({fr:'Consulter les définitions et limites',en:'Read definitions and limits'},lang)} →</a></p>
+                {!display.isRegion&&<><p className="fiche-note">{tr({fr:'Les effectifs issus de définitions, dates ou périmètres différents ne s’additionnent pas.',en:'Counts with different definitions, dates or coverage cannot be added.'},lang)} <a href="#national-profile-sources">{tr({fr:'Définitions et limites',en:'Definitions and limitations'},lang)} →</a></p>
                 <details className="national-inline-detail"><summary>{tr({fr:'Position dans les séries comparables',en:'Position in comparable series'},lang)}</summary><RangContinental valeur={display.evolution} serie={seriesContinentales.part} libelle={tr({fr:'Part des migrants dans la population',en:'Migrants as a share of population'},lang)} lang={lang}/><RangContinental valeur={display.female} serie={seriesContinentales.female} libelle={tr({fr:'Part des femmes dans le stock migratoire',en:'Women in the migrant stock'},lang)} lang={lang}/><Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]}/></details></>}
               </section>}
               {(display.isRegion||mouvementLu==='m1')&&<section id="fiche-m1" data-mvt="m1" className="fiche-mvt">

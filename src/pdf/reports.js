@@ -23,7 +23,7 @@ import { countryRecAffiliations } from '../data/recMembers.js';
 import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
 import { methodConventions, methodNarrative } from '../data/methodConventions.js';
-import {openingNote} from '../data/openingNote.js';
+import {openingNote,readingGuide} from '../data/openingNote.js';
 import {claimPath} from '../data/deepLinks.js';
 import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from '../data/knowledgeLimits.js';
 import {BILATERAL_META} from '../data/bilateralMeta.js';
@@ -108,7 +108,7 @@ export function buildReport(input,language) {
       l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production.'),
       remittanceContext(lang).compact,
       t(estimationCompact),
-      t(coverageCaveat),note.home[2],
+      t(coverageCaveat),note.home[2].split('. ')[0]+'.',...readingGuide(lang).plainShort,
     ];
     cards(l('Le projet et sa démarche','The project and its approach'),[{title:l('Note de cadrage','Framing note'),paragraphs:summary}]);
     // All citations from the essay remain accessible in the synthesis.

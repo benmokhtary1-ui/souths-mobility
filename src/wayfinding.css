@@ -52,3 +52,43 @@
 @media screen {
  html body #contenu :is(#repartition-geographique-des-populations-concernees,#geographical-distribution-of-the-populations-concerned,#deplacements-internes-par-pays,#internal-displacement-by-country,#cibles-de-lagenda-2030-relatives-aux-mobilites,#agenda-2030-targets-related-to-mobility,#objectifs-du-pacte-et-responsabilites-des-pays-daccueil,#compact-objectives-and-responsibilities-of-host-countries){scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + 2rem)!important}
 }
+
+/* One primary label per destination; the brand is the home link. */
+@media screen{
+ html body .nav-chrome .hub-tabs{display:flex!important;justify-content:center;align-items:stretch;gap:.2rem;overflow:visible}
+ html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]){
+   display:flex!important;flex:0 1 auto;min-width:0;max-width:none;justify-content:center;align-items:center;
+   text-align:center;white-space:normal;overflow-wrap:normal;line-height:1.19;min-height:44px;
+   font-size:.86rem!important;font-weight:550;padding:.35rem .65rem!important;border-radius:.28rem!important;
+   box-shadow:none!important;
+ }
+ html body .nav-chrome .hub-tabs .nav-tab[aria-current]{
+   color:#fff!important;background:transparent!important;box-shadow:inset 0 -2px #b1e6cc!important;font-weight:700
+ }
+ html body .nav-chrome .hub-tabs .nav-tab:focus-visible{outline:2px solid #e0b279;outline-offset:-2px}
+ html body #contenu .reading-journey ul{list-style:none!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0!important;margin:0!important;max-width:none!important;gap:0}
+ html body #contenu[data-section] .reading-journey a{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:.25rem .5rem;align-items:start;min-height:54px}
+ html body #contenu .reading-journey .journey-label{grid-column:1;grid-row:1}
+ html body #contenu .reading-journey .journey-question{grid-column:1/-1;grid-row:2;margin:0!important;line-height:1.4}
+ html body #contenu .reading-journey svg{grid-row:1;grid-column:2}
+ html body #contenu .next-reading .journey-next{min-height:44px;gap:.5rem;padding-block:.2rem}
+}
+@media screen and (max-width:850px){
+ html body .nav-chrome .hub-tabs{display:grid!important;grid-template-columns:minmax(0,1.22fr) minmax(0,.67fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr)!important;gap:0}
+ html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]){padding:.1rem .12rem!important;font-size:clamp(.68rem,2.84vw,.81rem)!important}
+ html body #contenu .reading-journey ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media screen and (min-width:1024px){
+ html body nav.nav-chrome{min-height:4rem}
+}
+@media screen and (max-width:640px){
+ :root{--hub-chrome-offset:6.25rem}
+ html body nav.nav-chrome>.border-b>div{height:3.15rem!important}
+ html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]){min-height:44px}
+}
+@media screen and (max-width:360px){
+ html body #contenu .reading-journey ul{grid-template-columns:minmax(0,1fr)}
+ html body #contenu .reading-journey li{border-inline-start:0!important}
+ html body #contenu .reading-journey li+li{border-top:1px solid var(--rule)}
+}
