@@ -24,6 +24,8 @@ export default function ProjectAnalysis({lang,exportsBar}){
       <h1 id="full-note-title" className="amh-title-with-seal"><SectionSeal icon={FileText}/><span>{note.title}</span></h1>
       <p className="project-lead">{note.lead}</p>
       <DossierIndex lang={lang} items={[
+        ['story-title-history','Histoire des mobilités','History of mobility'],
+        ['story-title-context','Enjeux contemporains','Contemporary issues'],
         ['reading-guide','Utiliser le Hub','Using the Hub'],
         ['story-title-geography','Géographie des mobilités','Geography of mobility'],
         ['story-title-rights','Protection et droits','Protection and rights'],
@@ -35,7 +37,16 @@ export default function ProjectAnalysis({lang,exportsBar}){
       ]}/>
     </header>
     <div className="framing-copy">
-      <div className="framing-orientation">{note.orientation.map((p,i)=><p key={i}>{p}{cite(note.orientationParagraphRefs[i])}</p>)}</div>
+      <div className="framing-orientation">
+        <section className="framing-history" aria-labelledby="story-title-history" id="story-history">
+          <h2 id="story-title-history" className="framing-anchor framing-passage-title">{note.historyTitle}</h2>
+          {note.orientation.slice(0,note.historyParagraphCount).map((p,i)=><p key={i}>{p}{cite(note.orientationParagraphRefs[i])}</p>)}
+        </section>
+        <section className="framing-passage framing-context" aria-labelledby="story-title-context" id="story-context">
+          <h2 id="story-title-context" className="framing-anchor framing-passage-title">{note.orientationTitle}</h2>
+          {note.orientation.slice(note.historyParagraphCount).map((p,i)=><p key={i}>{p}{cite(note.orientationParagraphRefs[i+note.historyParagraphCount])}</p>)}
+        </section>
+      </div>
       <ReadingGuide lang={lang} long/>
       {note.chapters.map(({id,title,paragraphs,figureAfter,subheadings})=><section key={id} id={'story-'+id} className="framing-passage" aria-labelledby={'story-title-'+id}>
         <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>

@@ -563,3 +563,36 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
     line-height:1.4!important;letter-spacing:normal!important;word-spacing:normal;
   }
 }
+
+/* The expanded framing essay has ten destinations. Centre its index as a
+   complete grid instead of leaving the last item alone on a third row.
+   Keep the same typographic rhythm between historical and thematic arguments. */
+@media screen {
+  html body main#contenu#contenu[data-section=about] .project-analysis>header .reading-index ul {
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:stretch!important;
+  }
+  html body main#contenu#contenu[data-section=about] .project-analysis>header .reading-index li {
+    display:flex;
+  }
+  html body main#contenu#contenu[data-section=about] .project-analysis>header .reading-index li>a {
+    flex:1 1 auto;min-width:0;min-height:44px;
+  }
+  html body main#contenu#contenu[data-section=about] .project-analysis .framing-history {
+    min-width:0;
+  }
+  html body main#contenu#contenu[data-section=about] .project-analysis .framing-context {
+    margin-block:clamp(1.4rem,3vw,2rem) 0;
+  }
+  html body main#contenu#contenu[data-section=about] .project-analysis :is(#story-title-history,#story-title-context) {
+    scroll-margin-top:var(--amh-scroll-margin,6rem);
+  }
+}
+@media screen and (max-width:760px) {
+  html body main#contenu#contenu[data-section=about] .project-analysis>header .reading-index ul {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body main#contenu#contenu[data-section=about] .project-analysis>header .reading-index a {
+    min-height:44px;
+  }
+}

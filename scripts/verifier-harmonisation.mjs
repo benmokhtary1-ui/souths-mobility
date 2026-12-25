@@ -64,7 +64,12 @@ for(const lang of ['fr','en']){
  const note=openingNote(lang);
  assert.match(note.home[0],lang==='fr'?/projet indépendant.*gouvernance/:/independent research.*governance/);
  assert.match(note.home[1],lang==='fr'?/recensements.*estimations internationales.*normes africaines/:/national censuses.*international estimates.*African norms/);
- assert.equal(note.referenceList.length,45);
+ const historyIds=['humanOrigins','humanDispersals','caravanHistory','landMobility','colonialStatus','pastoralBorders','cairoBorders'];
+ assert.equal(note.referenceList.length,45+historyIds.length);
+ assert.equal(note.historyParagraphCount,4);
+ assert.deepEqual(note.orientationParagraphRefs.slice(0,note.historyParagraphCount).flat(),historyIds);
+ assert.ok(historyIds.every(id=>note.referenceList.some(r=>r.id===id&&r.url.startsWith('https://'))));
+ assert.ok(essay.includes('id="story-title-history"')&&essay.includes('id="story-title-context"'));
  assert.ok(!note.referenceList.some(r=>r.id==='togoObservatory'));
  assert.doesNotMatch([...note.orientation,...note.chapters.flatMap(c=>c.paragraphs),...note.conclusion.paragraphs].join(' '),/atelier au Togo|workshop in Togo|Lomé/i);
  for(const id of ['tanzaniaLabour','ecowas1979','kampalaClimate','statisticsCharter','lesothoWork','ugandaTrade','inclusion565','external645','flahauxDeHaas','teyeOucho','mudungwe','eacjMohochi','achprAngola']){

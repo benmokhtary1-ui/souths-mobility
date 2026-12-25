@@ -117,7 +117,8 @@ export function buildReport(input,language) {
       const citeText=(p,ids=[])=>p+(ids.length?' ['+ids.map(id=>numbers[id]).join(', ')+']':'');
       const guide=readingGuide(lang);
       doc.essay=[
-        {title:l('Le projet et sa démarche','The project and its approach'),paragraphs:note.orientation.map((p,i)=>citeText(p,note.orientationParagraphRefs[i]))},
+        {title:note.historyTitle,paragraphs:note.orientation.slice(0,note.historyParagraphCount).map((p,i)=>citeText(p,note.orientationParagraphRefs[i]))},
+        {title:note.orientationTitle,paragraphs:note.orientation.slice(note.historyParagraphCount).map((p,i)=>citeText(p,note.orientationParagraphRefs[i+note.historyParagraphCount]))},
         {title:guide.title,paragraphs:guide.long.map((parts,i)=>guide.longHeadings[i]+' — '+parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
         ...note.chapters.map(chapter=>({title:chapter.title,paragraphs:chapter.paragraphs.map((p,i)=>citeText(chapter.subheadings?.[i]?chapter.subheadings[i].title+' : '+p:p,note.paragraphRefs[chapter.id][i]))})),
         note.conclusion,

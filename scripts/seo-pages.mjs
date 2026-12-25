@@ -106,7 +106,9 @@ function content(page,lang){
  }
  if(key==='note'){
   const note=noteFor(lang);
-  let out=p(note.lead)+note.orientation.map((s,i)=>'<p>'+esc(s)+citationList(note,note.orientationParagraphRefs[i])+'</p>').join('');
+  const orientationParagraph=(s,i)=>'<p>'+esc(s)+citationList(note,note.orientationParagraphRefs[i])+'</p>';
+  let out=p(note.lead)+'<section id="story-history" aria-labelledby="story-title-history"><h2 id="story-title-history">'+esc(note.historyTitle)+'</h2>'+note.orientation.slice(0,note.historyParagraphCount).map(orientationParagraph).join('')+'</section>';
+  out+='<section id="story-context" aria-labelledby="story-title-context"><h2 id="story-title-context">'+esc(note.orientationTitle)+'</h2>'+note.orientation.slice(note.historyParagraphCount).map((s,i)=>orientationParagraph(s,i+note.historyParagraphCount)).join('')+'</section>';
   for(const c of note.chapters){
    out+='<section id="story-'+esc(c.id)+'">'+h(2,c.title)+c.paragraphs.map((s,i)=>(c.subheadings?.[i]?'<h3 id="'+esc(c.subheadings[i].id)+'">'+esc(c.subheadings[i].title)+'</h3>':'')+'<p>'+esc(s)+citationList(note,note.paragraphRefs[c.id][i])+'</p>').join('')+'</section>';
   }

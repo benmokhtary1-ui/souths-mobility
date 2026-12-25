@@ -13,6 +13,14 @@ import {homeEditorial,homeEvidenceURL} from './homeEditorial.js';
 export {readingGuide} from './projectGuide.js';
 
 const references = {
+  humanOrigins: ['C. B. Stringer & P. Andrews (1988) · Genetic and fossil evidence for the origin of modern humans · Science, 239(4845), 1263–1268','https://doi.org/10.1126/science.3125610'],
+  humanDispersals: [['Smithsonian Institution · Human Origins Program · Homo sapiens et dispersions humaines','Smithsonian Institution · Human Origins Program · Homo sapiens and human dispersals'],'https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens'],
+  caravanHistory: ['G. Lydon (2009) · On Trans-Saharan Trails: Islamic Law, Trade Networks, and Cross-Cultural Exchange in Nineteenth-Century Western Africa · Cambridge University Press, chap. 2, 5–7','https://doi.org/10.1017/CBO9780511575457'],
+  landMobility: ['C. Lentz (2013) · Land, Mobility, and Belonging in West Africa · Indiana University Press','https://iupress.org/9780253009531/land-mobility-and-belonging-in-west-africa/'],
+  colonialStatus: ['M. Mamdani (1996) · Citizen and Subject: Contemporary Africa and the Legacy of Late Colonialism · Princeton University Press','https://press.princeton.edu/books/paperback/9780691180427/citizen-and-subject'],
+  pastoralBorders: [['Union africaine · Cadre pour le pastoralisme en Afrique, 2010 · § 3.1, p. 12','African Union · Policy Framework for Pastoralism in Africa, 2010 · § 3.1, p. 12'],'https://au.int/sites/default/files/documents/30259-doc-pastoral_policy_framework_-_low_res.pdf#page=21'],
+  cairoBorders: [['OUA · Résolution AHG/Res. 16(I) sur les différends frontaliers, Le Caire, 1964','OAU · Resolution AHG/Res. 16(I) on border disputes, Cairo, 1964'],'https://archives.au.int/handle/123456789/1092'],
+
   cashShare:[['Banque mondiale · WDI · Transferts reçus (% PIB), 2024','World Bank · WDI · Remittances received (% GDP), 2024'],remittanceReferences[0].url],
   cashAmount:[['Banque mondiale · WDI · Transferts reçus (USD courants), 2024','World Bank · WDI · Remittances received (current USD), 2024'],remittanceReferences[1].url],
   coverage:[coverageReference.label,coverageReference.url],
@@ -80,6 +88,14 @@ const references = {
   ]
 };
 
+
+// Historical synthesis adapted from Yassine Ben Mokhtar’s thesis, 2026, sections 1.1 and 2.1.1, pp. 30–34 and 114–126.
+const historicalOrientation = {
+  fr:["Les mobilités sont d’abord un fait humain. L’émergence d’Homo sapiens en Afrique, établie par les travaux de paléoanthropologie et de génétique, puis les dispersions successives des populations humaines à partir du continent, rappellent la place de la circulation dans l’histoire de notre espèce. Si ces mouvements anciens relèvent de temporalités et de catégories différentes de celles des migrations internationales contemporaines, ils invitent néanmoins à replacer le fait de se déplacer, de s’installer et de nouer des relations à distance dans une histoire qui précède les frontières des États modernes.", "Cette profondeur historique se lit dans les mondes de circulation sahariens, sahéliens, swahilis, marchands, savants et pastoraux. Bien avant la conquête coloniale, des chefferies, des sultanats, des confréries et des réseaux commerciaux organisaient les conditions du passage, de l’accueil, de l’installation et de l’accès aux ressources. Dans l’ordre caravanier saharien, par exemple, la circulation à longue distance reposait sur des contrats, des lettres, des garanties de crédit et des procédures d’arbitrage, associés à des formes d’autorité religieuses, marchandes et locales. Ces répertoires de régulation endogènes étaient traversés par des rapports de pouvoir et des hiérarchies d’appartenance ; les circulations anciennes comprenaient également des mobilités contraintes, dont les traites esclavagistes.", "La domination coloniale a reconfiguré ces mondes de circulation préexistants. La territorialisation des juridictions, la différenciation des statuts et l’administration du mouvement par les laissez-passer, les permis et les dispositifs d’identification ont introduit de nouvelles conditions de légitimité du déplacement. Les frontières antérieures n’étaient certes pas absentes, mais elles ont été retravaillées par les rationalités impériales. Le Cadre pour le pastoralisme adopté par l’Union africaine en 2010 en donne une illustration : le tracé des frontières nationales a divisé des ensembles pastoraux, sociaux, économiques et écologiques, requalifiant des déplacements anciens en mouvements transfrontaliers.", "Les indépendances ont ouvert une autre séquence. La promesse panafricaine d’unité et de solidarité devait composer avec la construction d’États souverains. En 1964, au Caire, l’Organisation de l’unité africaine a consacré le respect des frontières existant à l’accession à l’indépendance, dans une perspective de stabilité et de règlement pacifique des différends. La tension entre les continuités sociales, les compétences nationales et l’ambition d’intégration régionale demeure ainsi au cœur des mobilités africaines. Il convient toutefois de ne pas postuler une continuité institutionnelle directe entre les ordres anciens et les institutions contemporaines. C’est à partir de cette histoire plurielle, puis de la géographie empirique des mobilités actuelles, que se précise la dimension africaine de cet enjeu humain."],
+  en:["Mobility is first and foremost a human phenomenon. The emergence of Homo sapiens in Africa, established through palaeoanthropological and genetic research, and successive dispersals of human populations from the continent remind us of the place of movement in the history of our species. Although these ancient movements belong to timeframes and categories distinct from contemporary international migration, they invite us to situate movement, settlement and long-distance relations within a history that predates the borders of modern states.", "This historical depth is visible in the Saharan, Sahelian, Swahili, commercial, scholarly and pastoral worlds of circulation. Long before colonial conquest, chieftaincies, sultanates, religious brotherhoods and trading networks regulated passage, hospitality, settlement and access to resources. In Saharan caravan networks, for example, long-distance movement rested on contracts, letters, credit guarantees and arbitration procedures, alongside religious, commercial and local forms of authority. These endogenous regulatory practices were shaped by power relations and hierarchies of belonging; historical mobility also included forced movement, among them slave trades.", "Colonial domination reconfigured these pre-existing worlds of circulation. The territorialisation of jurisdictions, the differentiation of legal statuses and the administration of movement through passes, permits and identification requirements introduced new conditions governing legitimate movement. Earlier boundaries were by no means absent, but imperial systems reshaped them. The African Union’s 2010 Policy Framework for Pastoralism illustrates this process: national borders divided established pastoral, social, economic and ecological spaces, redefining longstanding movements as cross-border movement.", "Independence opened a new chapter. The Pan-African aspiration to unity and solidarity had to contend with the construction of sovereign states. In Cairo in 1964, the Organisation of African Unity affirmed respect for the borders existing at independence, in the interests of stability and the peaceful settlement of disputes. Tensions between social continuities, national powers and ambitions for regional integration therefore remain central to African mobility. This does not imply direct institutional continuity between earlier forms of governance and contemporary institutions. It is through this plural history, followed by the empirical geography of today's mobility, that the African dimension of this human phenomenon comes into focus."]
+};
+const historicalOrientationRefs=[['humanOrigins','humanDispersals'],['caravanHistory','landMobility'],['colonialStatus','pastoralBorders'],['cairoBorders']];
+
 export function openingNote(language='fr') {
   const lang=['fr','en'].includes(language)?language:'fr';
   const index=['fr','en'].indexOf(lang);
@@ -106,7 +122,7 @@ export function openingNote(language='fr') {
     fr:{
       label:'Note de cadrage',
       title:homeEditorial(lang).title,
-      lead:'La manière de nommer, de mesurer et de représenter les mobilités participe déjà à leur gouvernance. Comprendre les relations entre les réalités africaines, les savoirs qui les rendent visibles et les institutions qui y apportent des réponses peut éclairer les choix publics.',
+      lead:'À la fois constitutives de l’histoire humaine et profondément inscrites dans l’histoire africaine, les mobilités éclairent les rapports entre sociétés, territoires et institutions. La manière de les nommer, de les mesurer et de les représenter participe déjà à leur gouvernance. Comprendre les relations entre ces réalités, les savoirs qui les rendent visibles et les réponses qui leur sont apportées peut éclairer les choix publics.',
       home:homeEditorial(lang).home,
       homeProof:homeEditorial(lang).proof,
       orientation:[
@@ -149,7 +165,7 @@ export function openingNote(language='fr') {
     en:{
       label:'Framing note',
       title:homeEditorial(lang).title,
-      lead:'The way mobility is named, measured and represented is already part of its governance. Understanding the relationships between African realities, the knowledge that makes them visible and the institutions that respond to them can inform public decisions.',
+      lead:'Fundamental to human history and deeply embedded in African history, mobility illuminates the relationships between societies, territories and institutions. The way it is named, measured and represented is already part of its governance. Understanding the connections between these realities, the knowledge that makes them visible and the responses they elicit can inform public decisions.',
       home:homeEditorial(lang).home,
       homeProof:homeEditorial(lang).proof,
       orientation:[
@@ -210,6 +226,10 @@ export function openingNote(language='fr') {
   };
   const expansion=framingEnrichment[lang];
   note.orientation.push(expansion.orientation);
+  note.orientation.unshift(...historicalOrientation[lang]);
+  note.historyParagraphCount=historicalOrientation[lang].length;
+  note.historyTitle=lang==='fr'?'Des mobilités humaines à l’histoire africaine':'From human movement to African history';
+  note.orientationTitle=lang==='fr'?'De l’histoire aux enjeux contemporains':'From history to contemporary issues';
   // Preserve the original evidence, references and figure locations when
   // interleaving analytical paragraphs. Each paragraph owns its source IDs.
   // Subsections organise the existing continuous argument around its analytical
@@ -240,7 +260,7 @@ export function openingNote(language='fr') {
   }
   note.conclusion=expansion.conclusion;
   const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
-  const orientationParagraphRefs=[[],[],['nationalRegister','mpfa']];
+  const orientationParagraphRefs=[...historicalOrientationRefs,[],[],['nationalRegister','mpfa']];
   const referenceList=refs(...new Set([...orientationParagraphRefs.flat(),...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));
   const summaryReferenceIds=[...new Set(['stockMethod','nationalRegister','mpfa',...Object.values(sources).flat().map(r=>r.id),'ghana','stockDestination','hcpForeign','stockFacts','hcpLifetime','coverage'])];
   return {...note,orientationRefs:refs('stockMethod','nationalRegister','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]})),orientationParagraphRefs,paragraphRefs,figureRefs,referenceList,summaryReferenceIds};

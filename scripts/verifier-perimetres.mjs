@@ -66,6 +66,11 @@ for(const lang of ACTIVES){
   const ids=expected.referenceList.map(r=>r.id);
   assert.equal(new Set(ids).size,ids.length,'unique reference list');
   const used=new Set();
+  assert.equal(expected.orientationParagraphRefs.length,expected.orientation.length);
+  for(const id of expected.orientationParagraphRefs.flat()){
+    assert.ok(ids.includes(id),'orientation reference '+id+' resolves');
+    used.add(id);
+  }
   for(const chapter of expected.chapters){
     const citations=expected.paragraphRefs[chapter.id];
     assert.equal(citations.length,chapter.paragraphs.length);
