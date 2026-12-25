@@ -1,5 +1,5 @@
 import React from 'react';
-import {ExternalLink} from 'lucide-react';
+import ReferenceText from './ReferenceText.jsx';
 import {faireL,tr} from './i18n/tr';
 
 export default function Sources({items=[],lang='fr',note=null,qualifyUnlinked=false}) {
@@ -27,7 +27,7 @@ export default function Sources({items=[],lang='fr',note=null,qualifyUnlinked=fa
   }
   if(!refs.length && !note) return null;
   const entry=({url,label},i)=><span className="provenance-item" key={i}>
-    {url?<a href={url} target="_blank" rel="noopener noreferrer">{label}<ExternalLink size={13} aria-hidden="true"/></a>:label}
+    {url?<a href={url} target="_blank" rel="noopener noreferrer"><ReferenceText label={label}/></a>:label}
   </span>;
   return <div className="provenance" role="group" aria-label={refs.length===0?L('Note','Note'):refs.length===1?L('Source','Source'):L('Sources','Sources')}>
     <span className="provenance-lbl">{refs.length===0?L('Note','Note'):refs.length===1?L('Source','Source'):L('Sources','Sources')}</span>

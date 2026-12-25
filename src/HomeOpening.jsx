@@ -6,6 +6,7 @@ import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
 import {africaCountryPaths,AFRICA_VIEWBOX} from './africaMapPaths.js';
 import './opening.css';
 import DossierIndex from './DossierIndex.jsx';
+import ReferenceText from './ReferenceText.jsx';
 
 const format=(value,lang,maximumFractionDigits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits}).format(value);
 const percent=(value,lang)=>format(value,lang)+(lang==='fr'?' %':'%');
@@ -126,7 +127,7 @@ export function ProjectAnalysis({lang,exportsBar}){
     </div>
     <section className="framing-references" aria-labelledby="framing-references-title">
       <h2 id="framing-references-title">{L('Références de la note','References for the note')}</h2>
-      <ol>{references.map((r,i)=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><span>{r.label}</span><ExternalLink size={12} aria-hidden="true"/></a></li>)}</ol>
+      <ol>{references.map((r,i)=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><ReferenceText label={r.label} size={12}/></a></li>)}</ol>
     </section>
     {exportsBar}
   </article>;

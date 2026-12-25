@@ -1440,3 +1440,125 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
  html body #contenu .atlas-break>span{display:block;white-space:normal;overflow-wrap:anywhere}
 }
+
+/* Editorial finishing: one reading axis, calm references and a clear
+   transition between observation, interpretation and documentary apparatus. */
+@media screen{
+ html body main#contenu[data-section] .bande-chiffres{
+   width:100%!important;max-width:100%!important;margin-inline:0!important;
+   grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));
+   border-radius:var(--editorial-radius)!important;
+ }
+ html body main#contenu[data-section] .bande-chiffres>div{
+   min-width:0;padding:clamp(.8rem,1.8vw,1.15rem)!important;
+ }
+ /* Long reference labels remain natural inline text. The arrow follows
+    the words it describes rather than becoming a distant third column. */
+ html body :is(main#contenu[data-section]:not([data-section=home]),main#contenu.reader) .provenance{
+   gap:.22rem .65rem!important;align-items:start;
+ }
+ html body :is(main#contenu[data-section]:not([data-section=home]),main#contenu.reader) .provenance .provenance-lbl{
+   font-weight:650!important;line-height:1.4!important;
+ }
+ html body :is(main#contenu[data-section]:not([data-section=home]),main#contenu.reader) .provenance .source-list{
+   align-items:start;column-gap:.8rem;row-gap:.16rem;
+ }
+ html body :is(main#contenu[data-section]:not([data-section=home]),main#contenu.reader) .provenance .source-list .provenance-item{
+   display:block!important;line-height:1.4!important;
+ }
+ html body :is(main#contenu[data-section]:not([data-section=home]),main#contenu.reader) .provenance .provenance-item>a,
+ html body main#contenu[data-section=about] .framing-references li a{
+   display:inline-block!important;max-width:100%;font-weight:550!important;
+   min-height:26px!important;line-height:1.4!important;overflow-wrap:anywhere;
+ }
+ html body #contenu .reference-tail{
+   display:inline-flex!important;align-items:center;gap:.22rem;
+   white-space:nowrap;color:inherit!important;font:inherit!important;
+   text-decoration:inherit;max-width:100%;vertical-align:baseline;
+ }
+ html body #contenu .reference-tail svg{
+   display:inline-block!important;flex:none;vertical-align:baseline;margin:0!important;
+ }
+ html body #contenu .provenance .provenance-item>a>svg,
+ html body #contenu .framing-references li a>svg{
+   display:inline-block!important;vertical-align:baseline;margin-inline-start:.25rem!important
+ }
+ html body main#contenu[data-section=about] .framing-references li{
+   break-inside:avoid;padding:.24rem 0!important;
+ }
+ /* These narrative subchapters use the same essay measure as the note
+    above them; wide tables keep their own scrolling surface. */
+ html body main#contenu[data-section=about] .framing-method :is(#method-conventions,#method-data-sources,#method-contribution){
+   width:100%!important;max-width:var(--amh-essay-axis)!important;margin-inline:auto!important;
+ }
+ html body main#contenu[data-section=about] .framing-method :is(#method-conventions,#method-data-sources)>h3{
+   margin:0 0 .6rem!important;font-size:calc(1.23rem * var(--corps,1))!important;
+ }
+ html body main#contenu[data-section=about] #method-conventions dl>div{
+   padding:.6rem 0!important;
+ }
+ html body main#contenu[data-section=about] #method-conventions dl>div>dt{
+   font-size:var(--compact-size)!important;line-height:1.35!important;
+   margin-bottom:.35rem;padding:.38rem .55rem!important;
+ }
+ html body main#contenu[data-section=about] .framing-method :is(#method-conventions,#method-data-sources) p{
+   max-width:none!important;line-height:1.55!important;
+ }
+ html body main#contenu[data-section=about] #method-data-sources .provenance{
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+ html body main#contenu[data-section=about] #method-data-sources .source-list{
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .85rem;
+ }
+ html[data-lecture-mesure=courte] body main#contenu[data-section=about] .framing-method :is(#method-conventions,#method-data-sources,#method-contribution){
+   max-width:58ch!important;
+ }
+ /* Tinted titles already express hierarchy: no second small accent line
+    inside the colour field. Align the logos with their actual title. */
+ html body main#contenu[data-section=governance] .african-counterpoint:is(#gcm-legal,#gcm-african-position,#gcr-african-context,#sdg-african-context) .counterpoint-heading{
+   padding:.5rem .65rem!important;border-radius:var(--editorial-radius)!important;
+ }
+ html body main#contenu[data-section=governance] .african-counterpoint .counterpoint-heading h2{
+   margin:0!important;padding:0!important;line-height:1.25!important;
+ }
+ html body main#contenu[data-section=governance] .african-counterpoint .counterpoint-heading h2::before{
+   display:none!important
+ }
+ /* The same unobtrusive outer radius and dense link tiles as the rest
+    of the analytical register, including long community membership lists. */
+ html body main#contenu[data-section=governance] .rec-analysis :is(.rec-chart,.rec-profile){
+   gap:.65rem!important;padding:clamp(.85rem,2vw,1.3rem)!important;
+   border-radius:var(--editorial-radius)!important;box-shadow:none!important;
+ }
+ html body main#contenu[data-section=governance] .rec-profile[data-rec]{background:var(--paper-raised)!important}
+ html body main#contenu[data-section=governance] .rec-members{gap:.3rem!important}
+ html body main#contenu[data-section=governance] .rec-members>a{
+   border-radius:var(--amh-control-radius)!important;padding:.35rem .55rem!important;
+ }
+ html body main#contenu[data-section=governance] .rec-profile>h4{margin:0!important}
+ html body main#contenu[data-section=mobilites] .strategic-reading :is(.strategic-paragraph,.strategic-figure,.strategic-references),
+ html body main#contenu[data-section=mobilites] .strategic-reading>h2{
+   width:100%!important;max-width:var(--amh-essay-axis)!important;margin-inline:auto!important;
+ }
+ html[data-lecture-mesure=courte] body main#contenu[data-section=mobilites] .strategic-reading :is(.strategic-paragraph,.strategic-figure,.strategic-references){max-width:58ch!important}
+ html body main#contenu[data-section=mobilites] #climate-context .depth-content{
+   width:100%!important;max-width:var(--amh-essay-axis)!important;margin-inline:auto!important
+ }
+ html body main#contenu[data-section=evidence] .claim-notes .claim-bullets{
+   font-size:var(--compact-size)!important;line-height:1.45!important;margin-block:.3rem 0!important;
+ }
+}
+@media screen and (min-width:850px){
+ html body main#contenu[data-section=evidence] .claim-notes>.depth-content:has(>section+section){
+   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+   align-items:start;gap:.8rem 1.3rem!important;
+ }
+ html body main#contenu[data-section=evidence] .claim-notes>.depth-content:has(>section+section)>section+section{
+   border-inline-start:1px solid var(--rule);padding-inline-start:1.05rem;
+ }
+}
+@media screen and (max-width:640px){
+ html body main#contenu[data-section=about] #method-data-sources .source-list{grid-template-columns:minmax(0,1fr)}
+ html body main#contenu[data-section=governance] .rec-members>a{min-height:44px}
+ html body #contenu .reference-tail{white-space:normal}
+}
