@@ -1562,3 +1562,118 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=governance] .rec-members>a{min-height:44px}
  html body #contenu .reference-tail{white-space:normal}
 }
+
+/* A shared, quiet reading surface for transient tools. The interface uses
+   the same paper/jade/bronze vocabulary as the analytical chapters. */
+@media screen {
+ html:has(dialog.prefs-panneau[open]),html:has(dialog.recherche-panneau[open]){overflow:hidden}
+ html body :is(dialog.mobility-sheet,dialog.observation-citation,.nav-chrome dialog.recherche-panneau,.nav-chrome dialog.prefs-panneau){
+   --overlay-paper:var(--editorial-plate);--overlay-ink:var(--ink);--overlay-line:var(--editorial-line);
+   --overlay-selected:#e4f1e8;--overlay-selected-ink:#0d5944;
+   color:var(--overlay-ink)!important;border:1px solid var(--overlay-line)!important;
+   border-radius:var(--editorial-radius)!important;background:var(--overlay-paper)!important;
+   box-shadow:0 16px 40px #10271f32!important;overscroll-behavior:contain;
+ }
+ html[data-theme=nuit] body :is(dialog.mobility-sheet,dialog.observation-citation,.nav-chrome dialog.recherche-panneau,.nav-chrome dialog.prefs-panneau){
+   --overlay-selected:#254739;--overlay-selected-ink:#b5f0d3;
+ }
+ html body :is(dialog.mobility-sheet,dialog.observation-citation,.nav-chrome dialog.recherche-panneau,.nav-chrome dialog.prefs-panneau)::backdrop{
+   background:#081b1666!important;backdrop-filter:blur(1.5px);
+ }
+ html body dialog.mobility-sheet,html[data-theme=nuit] body dialog.mobility-sheet{
+   --sheet-paper:var(--overlay-paper);--sheet-rule:var(--overlay-line);
+   --sheet-mark:var(--overlay-selected-ink);--sheet-tint:var(--overlay-selected);
+   --sheet-sunk:var(--paper-sunk);
+ }
+ html body :is(.mobility-sheet .sheet-head,dialog.observation-citation header,.nav-chrome .prefs-head){
+   background:var(--editorial-nav)!important;color:#fff!important;
+   padding:.7rem .9rem!important;gap:.7rem;align-items:center;
+   border-block-end:1px solid #45675a;
+ }
+ html body :is(.mobility-sheet .sheet-head h2,#contenu dialog.observation-citation header h2,.nav-chrome .prefs-head h2){
+   font-family:var(--hub-type)!important;font-weight:700!important;
+   font-size:calc(1.18rem * var(--corps,1))!important;line-height:1.25!important;
+   margin:0!important;letter-spacing:-.015em;color:#fff!important;text-align:start;
+ }
+ html body .mobility-sheet .sheet-head span{color:#acdcc6;font-size:.83em;font-weight:550}
+ html body :is(.mobility-sheet .sheet-head button,.observation-citation .citation-close,.nav-chrome .prefs-close){
+   display:grid!important;place-items:center;width:44px;height:44px;flex:0 0 44px;
+   color:white!important;background:#ffffff0d!important;border:1px solid #ffffff55!important;border-radius:var(--amh-control-radius)!important;
+ }
+ html body .mobility-sheet .sheet-options{padding:.35rem .55rem .55rem}
+ html body .mobility-sheet .sheet-options button{
+   min-height:48px;padding:.55rem .65rem;border-radius:var(--amh-control-radius);
+   line-height:1.35;font-size:calc(.95rem * var(--corps,1));gap:.5rem;
+ }
+ html body .mobility-sheet .sheet-group{padding:.65rem .65rem .35rem;font-size:.83em}
+ html body .mobility-sheet .sheet-search{margin:.65rem .7rem .25rem}
+ /* Reading preferences retain every setting and explanatory note, with a
+    visible close control, native focus containment and a scrollable body. */
+ html body .nav-chrome dialog.prefs-panneau{
+   inset:0!important;margin:auto!important;padding:0!important;position:fixed!important;
+   width:min(34rem,calc(100vw - 2rem))!important;max-width:none!important;
+   max-height:calc(100dvh - 2rem)!important;overflow:auto!important;
+ }
+ html body .nav-chrome .prefs-head{
+   display:flex;justify-content:space-between;position:sticky;top:0;z-index:2;
+ }
+ html body .nav-chrome .prefs-body{padding:.75rem .9rem .85rem}
+ html body .nav-chrome .prefs-intro{margin:0 0 .65rem;font-size:calc(.88rem * var(--corps,1));line-height:1.4}
+ html body .nav-chrome .prefs-champ{
+   min-width:0;margin:0;padding:.5rem 0 .55rem;border:0;border-block-start:1px solid var(--overlay-line);
+ }
+ html body .nav-chrome .prefs-titre{
+   font-family:var(--hub-type)!important;font-size:calc(.92rem * var(--corps,1));font-weight:650;
+   float:left;width:100%;padding:0;margin:0 0 .32rem;line-height:1.25
+ }
+ html body .nav-chrome .prefs-choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;clear:both}
+ html body .nav-chrome .prefs-choix button{
+   border-radius:var(--amh-control-radius)!important;min-height:44px;padding:.4rem .5rem;
+   line-height:1.25;overflow-wrap:anywhere;
+ }
+ html body .nav-chrome .prefs-choix button[aria-pressed=true]{
+   color:var(--overlay-selected-ink)!important;background:var(--overlay-selected)!important;
+   border-color:var(--overlay-selected-ink)!important;
+ }
+ html body .nav-chrome .prefs-aide{margin:.3rem 0 0;font-size:calc(.8rem * var(--corps,1));line-height:1.35}
+ html body .nav-chrome .prefs-reset{min-height:44px;border-radius:var(--amh-control-radius)!important;border-style:solid;margin-top:.3rem}
+ /* Search results are a register rather than a stack of unbounded text. */
+ html body .nav-chrome dialog.recherche-panneau .search-bar{
+   position:sticky;top:0;z-index:3;margin:0;padding:.16rem .3rem;
+ }
+ html body .nav-chrome dialog.recherche-panneau .search-bar button{border-radius:var(--amh-control-radius)!important}
+ html body .nav-chrome .recherche-filtres{gap:.32rem;padding:.55rem .5rem;border-bottom:1px solid var(--overlay-line)}
+ html body .nav-chrome .recherche-filtres button{
+   min-height:44px;border-radius:var(--amh-control-radius)!important;padding:.4rem .55rem;line-height:1.2;
+ }
+ html body .nav-chrome .recherche-filtres button[aria-pressed=true]{
+   color:var(--overlay-selected-ink)!important;background:var(--overlay-selected)!important;border-color:var(--overlay-selected-ink)!important;
+ }
+ html body .nav-chrome .recherche-liste>li+li{border-block-start:1px solid var(--overlay-line)}
+ html body .nav-chrome .recherche-liste li>a:not(.recherche-dossier-action){
+   grid-template-columns:minmax(4.15rem,22%) minmax(0,1fr);padding:.55rem .4rem;gap:.12rem .48rem;
+ }
+ html body .nav-chrome .recherche-titre{font-weight:550}
+ /* Citation links are a small list below the exact selectable text. */
+ html body #contenu dialog.observation-citation header{position:sticky;top:0;z-index:2}
+ html body #contenu dialog.observation-citation .citation-body{background:var(--overlay-paper);padding:.85rem .9rem;gap:.45rem}
+ html body #contenu dialog.observation-citation textarea{border-radius:var(--amh-control-radius);padding:.65rem}
+ html body #contenu dialog.observation-citation .citation-actions{gap:0 .85rem}
+ html body #contenu dialog.observation-citation .citation-actions a{min-height:36px;line-height:1.25}
+ html body #contenu dialog.observation-citation .citation-copy{
+   background:var(--editorial-nav)!important;border-radius:var(--amh-control-radius)!important;
+ }
+ html body #contenu dialog.observation-citation .citation-status:empty{display:none}
+}
+@media screen and (min-width:640px){
+ html body .nav-chrome .prefs-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .85rem}
+ html body .nav-chrome .prefs-body>:is(.prefs-intro,.prefs-reset){grid-column:1/-1}
+}
+@media screen and (max-width:640px){
+ html body dialog.mobility-sheet{width:calc(100% - 1rem);margin:auto auto .5rem;border-radius:var(--editorial-radius)!important}
+ html body .nav-chrome dialog.prefs-panneau{width:calc(100% - 1rem)!important;max-height:calc(100dvh - 1rem)!important}
+}
+@media screen and (max-height:500px){
+ html body :is(.mobility-sheet .sheet-head,dialog.observation-citation header,.nav-chrome .prefs-head){padding:.32rem .65rem!important}
+ html body .mobility-sheet .sheet-body{max-height:calc(100dvh - 1rem)}
+}

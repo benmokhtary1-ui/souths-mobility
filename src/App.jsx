@@ -420,6 +420,9 @@ const PrefsLecture = ({ lang }) => {
     } catch { return base; }
   });
   const ref = useRef(null);
+  const dialogRef = useRef(null);
+  const titleId = useId();
+  const dismiss = () => {dialogRef.current?.close();setOuvert(false);};
 
   useEffect(() => {
     LECTURE_REGLAGES.forEach(r => {
@@ -436,20 +439,18 @@ const PrefsLecture = ({ lang }) => {
     try { localStorage.setItem('lecture', JSON.stringify(vals)); } catch { /* mode prive */ }
   }, [vals]);
 
-  useEffect(() => {
-    if (!ouvert) return;
-    const dehors = (e) => { if (!ref.current?.contains(e.target)) setOuvert(false); };
-    const esc = (e) => { if (e.key === 'Escape') setOuvert(false); };
-    document.addEventListener('mousedown', dehors);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', dehors); document.removeEventListener('keydown', esc); };
+  useLayoutEffect(() => {
+    if (!ouvert || !dialogRef.current) return;
+    const d=dialogRef.current;
+    if(!d.open)d.showModal();
+    return ()=>{if(d.open)d.close();};
   }, [ouvert]);
 
   const modifies = LECTURE_REGLAGES.filter(r => vals[r.cle] !== r.defaut).length;
 
   return (
     <div className="prefs" ref={ref}>
-      <button type="button" className="prefs-btn" aria-expanded={ouvert}
+      <button type="button" className="prefs-btn" aria-expanded={ouvert} aria-haspopup="dialog"
               aria-label={L('Préférences de lecture', 'Reading preferences')} title={L('Préférences de lecture','Reading preferences')}
               onClick={() => setOuvert(o => !o)}>
         <Type className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -458,8 +459,13 @@ const PrefsLecture = ({ lang }) => {
       </button>
 
       {ouvert && (
-        <div className="prefs-panneau" role="group"
-             aria-label={L('Préférences de lecture', 'Reading preferences')}>
+        <dialog ref={dialogRef} className="prefs-panneau" aria-labelledby={titleId}
+          onCancel={e=>{e.preventDefault();dismiss()}} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
+          <header className="prefs-head">
+            <h2 id={titleId}>{L('Préférences de lecture','Reading preferences')}</h2>
+            <button type="button" className="prefs-close" aria-label={L('Fermer','Close')} onClick={dismiss}><X size={20} aria-hidden="true"/></button>
+          </header>
+          <div className="prefs-body">
           <Prose className="prefs-intro" lang={lang}>{L("Réglez la page comme vous la lisez le mieux. Le choix est retenu.",
                'Set the page the way you read best. Your choice is remembered.')}</Prose>
           {LECTURE_REGLAGES.map(r => (
@@ -481,7 +487,8 @@ const PrefsLecture = ({ lang }) => {
                   onClick={() => setVals(Object.fromEntries(LECTURE_REGLAGES.map(r => [r.cle, r.defaut])))}>
             {L('Tout remettre par défaut', 'Reset everything')}
           </button>
-        </div>
+          </div>
+        </dialog>
       )}
     </div>
   );
