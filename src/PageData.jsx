@@ -4,6 +4,7 @@ import {censusQuestionDepth,base2010,strict2010} from "./data/measurement.js";
 import {Database,Search,ChevronDown,AlertTriangle,Lightbulb,BarChart3} from "lucide-react";
 import {Coverage,SurveyPanel,EvidenceLab} from "./EvidencePanels.jsx";
 import {DataStory} from "./SectionStory.jsx";
+import {sectionIntro} from "./editorial.js";
 import Sources from "./Sources.jsx";
 import {SOURCE_MONDE,COUVERTURE_STATISTIQUE} from "./data/mondeData";
 import {censusByCountry,censusRoundMeta} from "./censusData";
@@ -410,9 +411,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         badge={text.headers.data.badge}
         plate={"Pl. IV"}
         lang={lang}
-        title={mode==='data'?L('Comparaison des','Comparison of'):L('Base de','Database')}
-        highlight={mode==='data'?L('indicateurs','indicators'):(lang==='fr'?'données':'')}
-        desc={mode==='data'?L('Comparez des mesures par pays ou explorez les relations entre deux indicateurs.','Compare country measures or explore relationships between two indicators.'):text.headers.data.desc}
+        title={sectionIntro(mode==='data'?'data':'sources',lang).title}
+        highlight={sectionIntro(mode==='data'?'data':'sources',lang).highlight}
+        desc={sectionIntro(mode==='data'?'data':'sources',lang).desc}
         icon={mode==='data'?BarChart3:Database}
       />
 
@@ -423,6 +424,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       {mode==='data' ? <>
       <QuickContents lang={lang} group="comparison"/>
       <NationalComparisonExplorer lang={lang} exportRows={exportRows}/>
+      <p className="orientation-lead" data-reading-bridge="comparison">{L("Le rapprochement de deux mesures nationales documente les particularités des sources et de leur périmètre. Une comparaison transversale d’indicateurs permet d’aborder une autre question, celle des relations statistiques observables entre plusieurs pays. Ces associations peuvent nourrir des hypothèses dont la validation nécessite des éléments empiriques supplémentaires.","Comparing two national measures documents the particularities of their sources and scope. Cross-country comparison addresses a different question, namely the statistical relationships observable across several countries. These associations may inform hypotheses whose validation requires additional empirical evidence.")}</p>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>
@@ -668,8 +670,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           <CsvButton atEnd onClick={exportCensusCSV} label={L("Variables migratoires (CSV)", "Migration variables (CSV)")} />
         </div>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
-            "Part des 47 recensements africains rattachés au cycle 2010 comportant chaque variable migratoire. La citoyenneté et le pays de naissance sont fréquemment renseignés ; le motif de la migration et la date d’arrivée le sont beaucoup moins.",
-            "Share of the 47 African censuses assigned to the 2010 round including each migration variable. Citizenship and country of birth are frequently covered; reasons for migration and date of arrival are much less frequently included."
+            "Après avoir situé la couverture des recensements, examinons le contenu des questionnaires. Les fréquences indiquent la part des 47 recensements africains rattachés au cycle 2010 qui comportent chaque variable migratoire. La citoyenneté et le pays de naissance figurent souvent dans ces documents, contrairement au motif de la migration et à la date d’arrivée.",
+            "Having established census coverage, we can examine what the questionnaires contain. The frequencies show the share of the 47 African censuses assigned to the 2010 round that include each migration variable. Citizenship and country of birth often appear in these documents, whereas reasons for migration and date of arrival appear less often."
           )}</Prose>
 
         <div className="mb-8">
@@ -814,6 +816,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         </AfricanCounterpoint>
       </Reveal>
 
+      <p className="orientation-lead" data-chart-reading="census-to-indicators">{L('Les comparaisons précédentes permettent de distinguer la disponibilité d’une source, le contenu d’un questionnaire et l’harmonisation statistique. Le cadre d’indicateurs qui suit précise les concepts à mobiliser pour mesurer et comparer les phénomènes.','The preceding comparisons distinguish source availability, questionnaire content and statistical harmonisation. The indicator framework below clarifies which concepts can be used to measure and compare these phenomena.')}</p>
       <IndicatorsMatrix
         text={text} lang={lang}
         expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}

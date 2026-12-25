@@ -367,7 +367,7 @@ export function renderReport(doc, tightFlow=false) {
         const refsHeight=refs.reduce((h,r)=>h+r.rows.length*13+3,0);
         const f=wrap(card.note,9,1,width-12);
         const h=t.length*titleStep+bodyHeight+refsHeight+f.length*12+(doc.brief?15:doc.compact||tightFlow?22:28);
-        if(fresh || y+h>bottom)heading(block.title,Math.min(h,630));
+        if(fresh || y+h>bottom)heading(block.title,doc.condensedSummary?Math.min(h,t.length*titleStep+Math.min(3,paragraphs[0]?.length||0)*bodyStep+22):Math.min(h,630));
         fresh=false;
         rect(X,y,width,.7,line);y+=doc.brief?5:8;
         const top=y;

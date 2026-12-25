@@ -99,6 +99,7 @@ function citationList(note,ids){
 function content(page,lang){
  const L=(fr,en)=>tr(lang,fr,en);
  const key=page.key;
+ const opening=()=>p((sectionIntro(key,lang).desc||page.descs[lang]).replace('{enonces}',String(evidenceCheckData.length)));
  if(key==='home'){
   const note=homeEditorial(lang);
   return p(sectionIntro('home',lang).desc)+h(2,note.title)+p(note.home[0])+p(note.proof.text)+'<p>'+link(note.proof.label,note.proof.url)+'</p>'+p(note.home[1])+h(2,L('À qui s’adresse le Hub ?','Who is the Hub for?'))+p(note.home[2])+h(2,L('Explorer le Hub','Explore the Hub'))+readingGuide(lang).plainShort.map(p).join('')+subList(['evidence','sources','data','atlas','corridors','forced','labour','climat','au','note','methodology','library','glossary'],lang);
@@ -115,26 +116,26 @@ function content(page,lang){
  if(page.country){
   const country=page.country,row=nationalIndex[country.iso2],observations=[row?.primary,row?.birth,row?.citizenship].filter(Boolean).map(x=>x.source);
   const unique=[...new Map(observations.map(s=>[s.observationId,s])).values()];
-  let out=p(page.descs[lang])+h(2,L('Observations nationales documentées','Documented national observations'));
+  let out=p(page.descs[lang])+p(L('La fiche situe d’abord la population du pays, puis distingue la géographie des mobilités, les réalités économiques et les droits. Pour interpréter les observations, il convient de tenir compte de leurs dates, définitions et sources respectives.','The profile first situates the country’s population, then distinguishes mobility geography, economic realities and rights. Interpreting observations requires accounting for their respective dates, definitions and sources.'))+h(2,L('Observations nationales documentées','Documented national observations'));
   if(unique.length)out+=unique.map(s=>'<section>'+h(3,byLang(lang,s.indicator))+'<p><strong>'+esc(nationalValue(s,lang))+'</strong> · '+esc(s.referenceDate)+' · '+link(s.institution,s.url)+'</p>'+p(byLang(lang,s.territorialScope))+p(byLang(lang,s.limitation))+'</section>').join('');
   else out+=p(L('Le registre rassemble les documents nationaux disponibles. Aucun effectif national de stock directement exploitable n’est indiqué dans cette synthèse.','The register assembles available national documentation. No directly usable national stock figure is shown in this summary.'));
   return out+'<p>'+link(L('Télécharger le registre national (CSV compressé)','Download the national register (compressed CSV)'),'/data/national-sources/'+country.iso2+'.csv.gz')+' · '+link(L('CSV brut','Raw CSV'),'/data/national-sources/'+country.iso2+'.csv')+'</p>'+subList(['atlas','sources','data','methodology'],lang);
  }
  if(page.claim)return claimSummary(page.claim,lang)+subList(['evidence','sources','methodology'],lang);
  if(key==='evidence'){
-  return p(page.descs[lang])+claimSummary(evidenceCheckData[0],lang)+h(2,L('Autres affirmations examinées','Other claims assessed'))+ul(claimDefs.map(d=>link(d.claim.narrative[lang],d.paths[lang])));
+  return opening()+claimSummary(evidenceCheckData[0],lang)+h(2,L('Autres affirmations examinées','Other claims assessed'))+ul(claimDefs.map(d=>link(d.claim.narrative[lang],d.paths[lang])));
  }
- if(key==='atlas'||key==='sources')return p(page.descs[lang])+reading(key,lang)+h(2,L('Les 54 pays','The 54 countries'))+countryList(lang)+subList(['atlas','sources','data','methodology'].filter(k=>k!==key),lang);
+ if(key==='atlas'||key==='sources')return opening()+reading(key,lang)+h(2,L('Les 54 pays','The 54 countries'))+countryList(lang)+subList(['atlas','sources','data','methodology'].filter(k=>k!==key),lang);
  if(key==='au'){
   const docs=[['au-mpfa',MPFA],['au-pafom',PAFOM]].map(([id,item])=>'<section id="'+id+'">'+h(2,item.title[lang])+p(item.desc[lang])+p(item.detail[lang])+'<p>'+link(L('Source officielle de l’Union africaine','Official African Union source'),item.source[lang])+'</p></section>').join('');
-  return p(page.descs[lang])+docs+reading(key,lang)+h(2,L('Libre circulation, protection et coopération','Free movement, protection and cooperation'))+subList(['recs','matrix','sdgs','gcm','gcr','note','library'],lang);
+  return opening()+docs+reading(key,lang)+h(2,L('Libre circulation, protection et coopération','Free movement, protection and cooperation'))+subList(['recs','matrix','sdgs','gcm','gcr','note','library'],lang);
  }
- if(key==='library')return p(page.descs[lang])+libraryData.map(group=>h(2,group.section[lang])+ul(group.items.map(s=>(s.url?link(s.title,s.url):esc(s.title))+' — '+esc(byLang(lang,s.desc))))).join('');
- if(key==='glossary')return p(page.descs[lang])+glossaryData.map(group=>h(2,group.category[lang])+group.terms.map(t=>h(3,lang==='fr'?t.term:t.en_term||t.term)+p(omitMarkup(t[lang]))).join('')).join('');
+ if(key==='library')return opening()+libraryData.map(group=>h(2,group.section[lang])+ul(group.items.map(s=>(s.url?link(s.title,s.url):esc(s.title))+' — '+esc(byLang(lang,s.desc))))).join('');
+ if(key==='glossary')return opening()+glossaryData.map(group=>h(2,group.category[lang])+group.terms.map(t=>h(3,lang==='fr'?t.term:t.en_term||t.term)+p(omitMarkup(t[lang]))).join('')).join('');
  let keys=key==='about'||key==='methodology'?['note','methodology','library','glossary','sources']:['atlas','sources','data','methodology','note'];
  if(['forced','labour','corridors','climat'].includes(key))keys=['forced','labour','corridors','climat',...keys];
  if(['au','recs','matrix','sdgs','gcm','gcr'].includes(key))keys=['au','recs','matrix','sdgs','gcm','gcr',...keys];
- return p(page.descs[lang])+reading(key,lang)+(key==='methodology'?methodConventions.map(c=>h(2,c.label[lang])+p(c.value[lang])+p(c.detail[lang])).join(''):'')+h(2,L('Pour poursuivre la lecture','Continue reading'))+subList(keys.filter(k=>k!==key),lang);
+ return opening()+reading(key,lang)+(key==='methodology'?methodConventions.map(c=>h(2,c.label[lang])+p(c.value[lang])+p(c.detail[lang])).join(''):'')+h(2,L('Pour poursuivre la lecture','Continue reading'))+subList(keys.filter(k=>k!==key),lang);
 }
 export function metadata(page,lang){
  const path=page.paths[lang],title=page.titles[lang]+' | '+SITE,description=page.descs[lang];

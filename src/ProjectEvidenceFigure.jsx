@@ -19,7 +19,7 @@ export default function EvidenceFigure({id,lang,sources}) {
       <small>{million(r.intra,lang)} / {million(r.partants,lang)} {L('de personnes','people')}</small>
     </div>)}</div>
     <div className="proof-key"><span>{L('Dans les 54 pays étudiés','Within the 54-country scope')}</span><span>{L('Hors de ce périmètre','Outside this scope')}</span></div>
-    <p className="proof-limit">{L('Stocks de personnes à trois dates. Les passages répétés et les mobilités de courte durée ne sont pas mesurés.','Stocks of people at three dates. Repeated crossings and short-term mobility are not measured.')}</p>
+    <p className="proof-limit">{L('Chaque barre représente la répartition des migrants originaires des 54 pays entre deux destinations : au sein de ce périmètre ou en dehors. Ces stocks à trois dates ne mesurent ni les passages répétés ni les mobilités de courte durée.','Each bar shows the distribution of migrants originating in the 54 countries between two destinations: within this scope or outside it. These stocks at three dates measure neither repeated crossings nor short-term mobility.')}</p>
   {sources}</figure>;
   if(id==='rights') return <figure className="chapter-figure">
     <figcaption>{L('Conventions africaines de protection','African protection conventions')} <span>1969–2009</span></figcaption>
@@ -34,14 +34,14 @@ export default function EvidenceFigure({id,lang,sources}) {
       <small>Afrobarometer · {Object.keys(voices).length} {L('pays','countries')}</small>
     </div>
     <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts','Free Movement Protocol · deposits')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
-    <p className="proof-limit">{L('Deux questions d’enquête distinctes ; aucune inférence individuelle. Les accords régionaux peuvent déjà conférer des droits.','Two distinct survey questions; no individual-level inference. Regional agreements may already confer rights.')}</p>
+    <p className="proof-limit">{L('Les deux pourcentages proviennent de questions d’enquête distinctes : ils ne permettent pas de déduire une réponse individuelle. Le nombre de dépôts, lui, renseigne sur le seuil d’entrée en vigueur du protocole continental ; des accords régionaux peuvent déjà conférer des droits.','The two percentages come from distinct survey questions and do not establish any individual response. The deposit count relates to the entry-into-force threshold of the continental protocol; regional agreements may already confer rights.')}</p>
   {sources}</figure>;
   const rows=censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key));
   return <figure className="chapter-figure">
     <figcaption>{L('Questions migratoires dans les recensements','Migration questions in census questionnaires')} <span>{base2010} {L('dossiers · cycle 2010','records · 2010 round')}</span></figcaption>
     <div className="proof-rows">{rows.map(r=><div className="proof-row" key={r.key}><div className="proof-row-label"><span>{r.label[lang]||r.label.fr}</span><strong>{r.states}/{base2010}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:r.pctRound+'%'}}/></div></div>)}</div>
     <small>{L('Compilation Y. Ben Mokhtar (2024) d’après l’UNSD · calcul AMH','Y. Ben Mokhtar compilation (2024) from UNSD · AMH calculation')}</small>
-    <p className="proof-limit">{L('Une question présente ne prouve ni l’exhaustivité des réponses ni la qualité du codage.','The presence of a question establishes neither response completeness nor coding quality.')}</p>
+    <p className="proof-limit">{L('Les barres comptent les dossiers contenant chaque question, et non les personnes répondantes. La présence d’une question ne prouve ni l’exhaustivité des réponses ni la qualité du codage.','The bars count records containing each question, not individual respondents. The presence of a question establishes neither response completeness nor coding quality.')}</p>
   {sources}</figure>;
 }
 

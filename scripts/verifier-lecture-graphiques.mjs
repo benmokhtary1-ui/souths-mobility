@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=f=>readFileSync('src/'+f,'utf8');
+const evidence=read('EvidencePanels.jsx'),app=read('App.jsx'),bilateral=read('BilateralExplorer.jsx'),governance=read('PageGovernance.jsx'),mobility=read('PageMobility.jsx'),register=read('NationalSources.jsx'),data=read('PageData.jsx'),project=read('ProjectEvidenceFigure.jsx');
+for(const [file,keys] of [[evidence,['labour-composition','labour-trend','comparison','comparison-correlation']],[app,['atlas','profile-history']],[bilateral,['bilateral-trend']],[governance,['governance']],[register,['register']],[data,['census-to-indicators']]])for(const k of keys)assert.ok(file.includes('data-chart-reading="'+k+'"'),k);
+assert.ok(evidence.indexOf('data-chart-reading="labour-composition"')<evidence.indexOf('className="labour-composition"'));
+assert.ok(evidence.indexOf('data-chart-reading="comparison"')<evidence.indexOf('className="evidence-plot"'));
+assert.ok(evidence.includes('aria-describedby="labour-trend-reading"'));
+assert.ok(governance.indexOf('data-chart-reading="governance"')<governance.indexOf('className="gov-plot"'));
+assert.ok(app.indexOf('data-chart-reading="atlas"')<app.indexOf('data-quantitative={!categoriel}'));
+const claim=app.slice(app.indexOf('const ClaimResult ='),app.indexOf('// Reuse document URLs'));
+assert.ok(claim.indexOf('tr(fiche.reality,lang)')<claim.indexOf('claim-share'));
+assert.ok(mobility.includes('série sélectionnée à sa propre échelle'));
+assert.ok(mobility.includes('ne s’ajoute pas à la barre'));
+assert.ok(project.includes('non les personnes répondantes'));
+console.log('Repères de lecture avant les graphiques, axes et échelles, séries distinctes, interprétation avant illustration, consigne accessible du curseur.');

@@ -281,3 +281,6 @@
  }
  html body #contenu #comparateur .lab-stats>div>dd{overflow-wrap:anywhere}
 }
+
+/* Reading guidance belongs to its legend, not a separate card. */
+#contenu .atlas-legend>.atlas-reading-guide{flex:0 0 100%;margin:0!important;font-size:var(--reference-size);line-height:1.4;color:var(--ink-soft);text-align:start}

@@ -13,12 +13,14 @@
 //
 //   node scripts/relever-les-doublons-d-ouverture.mjs
 import { readFileSync } from 'node:fs';
+import { sectionIntro } from '../src/editorial.js';
 
 const src = readFileSync('src/App.jsx', 'utf8').replace(/\r\n/g, '\n');
 
 // Le premier bloc `headers:` est le français, le second l'anglais.
 const debut = src.indexOf('      headers: {');
-const bloc = src.slice(debut, debut + 9000);
+const fin=src.indexOf('      global_stats:',debut);
+const bloc = src.slice(debut,fin);
 
 const chaine = (corps, champ) => {
   const m = corps.match(new RegExp(champ + ':\\s*"((?:[^"\\\\]|\\\\.)*)"'));
@@ -39,7 +41,7 @@ const lignes = [];
 for (const nom of sections) {
   const m = bloc.match(new RegExp('\\n {8}' + nom + ': \\{\\n([\\s\\S]*?)\\n {8}\\},'));
   if (!m) continue;
-  const desc = chaine(m[1], 'desc');
+  const desc = sectionIntro(nom,'fr').desc;
   const plain = chaine(m[1], 'plain');
   if (!desc || !plain) continue;
   const A = motsPleins(desc);

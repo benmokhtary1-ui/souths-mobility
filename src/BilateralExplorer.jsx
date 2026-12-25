@@ -50,7 +50,7 @@ function RegionalMatrix({lang,year}){
   return <details className="editorial-depth regional-corridor-matrix">
     <summary data-chapter>{L('Matrice des stocks entre les cinq régions africaines','Stock matrix across the five African regions')} · {year}</summary>
     <div className="depth-content">
-      <p>{L('Stocks estimés en millions de personnes : lignes = régions d’origine, colonnes = régions de résidence. Chaque cellule additionne uniquement les valeurs disponibles ; aucun mouvement à l’intérieur d’un même pays n’est compté sur la diagonale.','Estimated stocks in millions of people: rows = origin regions, columns = residence regions. Each cell adds available values only; the diagonal excludes movement within a country.')}</p>
+      <p>{L('Pour lire la matrice, choisissez une région d’origine dans les lignes et une région de résidence dans les colonnes. Chaque cellule indique, en millions de personnes, la somme des stocks disponibles. La diagonale mesure les stocks entre pays différents d’une même région ; elle n’inclut pas les migrations internes à un pays.','To read the matrix, choose an origin region from the rows and a residence region from the columns. Estimated stocks are expressed in millions of people. Each cell adds available values only. The diagonal covers stocks between different countries within one region, excluding internal migration within a country.')}</p>
       <DataTableViewport lang={lang} className="regional-corridor-scroll" label={faireL(lang)('Matrice des stocks entre régions','Stock matrix across regions')} sticky>
         <table>
         <caption>{L('Matrice régionale · périmètre continental, indépendamment des filtres pays','Regional matrix · continental scope, independently of country filters')}</caption>
@@ -63,7 +63,7 @@ function RegionalMatrix({lang,year}){
           </td>;
         })}</tr>)}</tbody>
       </table></DataTableViewport>
-      <p className="bilateral-limit">{L('Sous chaque valeur : nombre de couples renseignés / possibles. La couleur représente le total estimé, pas la couverture. Les cases manquantes ne sont pas des zéros.','Below each value: pairs reported / possible. Colour shows the estimated total, not coverage. Missing cells are not zeros.')}</p>
+      <p className="bilateral-limit">{L('Sous chaque valeur figure le nombre de couples renseignés sur le nombre possible. La couleur représente le total estimé, et non la couverture ; une case manquante ne signifie pas zéro.','Below each value is the number of pairs reported out of those possible. Colour shows the estimated total, not coverage; a missing cell does not mean zero.')}</p>
     </div>
   </details>;
 }
@@ -162,7 +162,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
   return <section className={"bilateral-explorer"+(focal?" bilateral-focal":"")} aria-label={L('Explorer les stocks entre pays africains','Explore stocks between African countries')}>
     <header>
       <h2>{focal?L('Deux pays, deux populations de migrants résidents','Two countries, two resident migrant populations'):L('Stocks bilatéraux de migrants intra-africains','Bilateral stocks of intra-African migrants')}</h2>
-      <p>{focal?L('Les deux effectifs indiquent les personnes originaires d’un pays qui résident dans l’autre. Ils ne mesurent ni itinéraires ni passages frontaliers.','The two counts show people originating from either country and living in the other. They measure neither routes nor border crossings.'):L('Sélectionnez une année, un pays ou une région concernée. Les flèches relient le pays d’origine au pays de résidence ; elles ne représentent ni des trajets ni des flux annuels.','Select a year, country or region involved. Arrows connect origin and residence countries; they represent neither journeys nor annual flows.')}</p>
+      <p>{focal?L('Les deux effectifs indiquent les personnes originaires d’un pays qui résident dans l’autre. Ils ne mesurent ni itinéraires ni passages frontaliers.','The two counts show people originating from either country and living in the other. They measure neither routes nor border crossings.'):L('La carte relie les pays d’origine aux pays de résidence à une date donnée, sans représenter des trajets ni des flux annuels. Ouvrez les filtres pour choisir une période ou un pays, puis examinez une liaison et son évolution.','The map connects origin and residence countries at a given date without depicting journeys or annual flows. Open the filters to choose a date or country, then examine a link and how its stock has evolved.')}</p>
     </header>
     <div className="bilateral-grid">
       <figure className="bilateral-map">
@@ -188,7 +188,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
 
           {focal&&<p><a href={source} target="_blank" rel="noreferrer" style={{color:'inherit'}}>UN DESA · IMS 2024 · Table 1</a></p>}
           <div className="bilateral-legend"><span><i className="origin-swatch"/>{L('Origine sélectionnée','Selected origin')}</span><span><i className="residence-swatch"/>{L('Résidence sélectionnée','Selected residence')}</span></div>
-          <p><b>{L('Stocks, non flux','Stocks, not flows')}</b> · {L(fmt(drawn.length)+' liaisons affichées / '+fmt(positive.length)+' stocks positifs. Largeur à échelle racine carrée, relative au stock maximal de la sélection.',fmt(drawn.length)+' links shown / '+fmt(positive.length)+' positive stocks. Square-root width scale, relative to the largest stock in the selection.')}</p>
+          <p><b>{L('Stocks, non flux','Stocks, not flows')}</b> · {L('La carte affiche '+fmt(drawn.length)+' liaisons parmi les '+fmt(positive.length)+' stocks positifs. Une flèche plus large indique un stock plus élevé ; leur largeur suit une échelle en racine carrée relative au maximum sélectionné.','The map shows '+fmt(drawn.length)+' links out of '+fmt(positive.length)+' positive stocks. Wider arrows indicate larger stocks; widths use a square-root scale relative to the largest selected stock.')}</p>
           <p className="bilateral-coverage-caption">{fmt(covered)} / {fmt(candidates.length)} {L('couples renseignés','reported pairs')} · {year}</p>
           <div className="bilateral-coverage-track" aria-hidden="true">{[positive.length,zero,candidates.length-covered].map((v,i)=><i key={i} className={'coverage-segment-'+i} style={{flexGrow:v,flexBasis:0}}/>)}</div>
           <div className="bilateral-coverage" aria-label={L('Couverture des données','Data coverage')}>
@@ -230,6 +230,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
               {time.map((t,i)=>valid(t.v)&&<circle cx={px(i)} cy={py(t.v)} r={t.y===year?5:3} key={t.y} className={t.y===year?'bilateral-point-active':'bilateral-point'}/>)}
               {time.map((t,i)=>(i===0||i===time.length-1||i===Math.floor(time.length/2))&&<text key={t.y} x={px(i)} y="139" textAnchor="middle">{t.y}</text>)}
             </svg>
+            <p className="bilateral-limit" data-chart-reading="bilateral-trend">{L('La courbe suit le nombre estimé de résidents originaires du même pays aux dates disponibles. Une hausse ou une baisse du stock ne mesure pas directement les entrées ou sorties.','The line tracks estimated residents from the same origin country at available dates. An increase or decrease in the stock does not directly measure arrivals or departures.')}</p>
             <small className="bilateral-trend-source"><a href={source} target="_blank" rel="noreferrer">UN DESA · IMS 2024 · Table 1</a> · {L('Lacunes non interpolées','Missing values not interpolated')}</small>
             <details><summary>{L('Valeurs par année','Values by year')}</summary><dl>{time.map(t=><div key={t.y}><dt>{t.y}</dt><dd>{fmt(t.v)}</dd></div>)}</dl></details>
           </figure>:<p className="bilateral-limit">{L('Aucun millésime renseigné pour ce couple.','No reference year is reported for this pair.')}</p>}

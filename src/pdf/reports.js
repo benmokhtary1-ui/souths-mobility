@@ -332,7 +332,7 @@ export function buildReport(input,language) {
         t(f.verdict)+'   /   '+t(f.reality),
         l('Limites méthodologiques : ','Methodological limits: ')+t(f.limits),
         l('Indicateurs croisés : ','Crossed indicators: ')+(t(f.indicators)||[]).join(' · '),
-        ...(t(f.why_persists)?.length?[l('Pistes d’interprétation : ','Possible explanations: ')+t(f.why_persists).join(' · ')]:[])
+        ...(t(f.why_persists)?.length?[l('Pistes d’interprétation (hypothèses) : ','Possible explanations (hypotheses): ')+t(f.why_persists).join(' ')]:[])
       ],note:[...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),
       refs:[...(f.source_links||[]),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
       })));

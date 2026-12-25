@@ -1,4 +1,5 @@
 import {MPFA,PAFOM} from './data/governanceTopics.js';
+import {sectionIntro} from './editorial.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect,useCallback} from "react";
@@ -178,7 +179,7 @@ const GovernanceCross = ({ lang }) => {
                 <span className="inline-flex items-center gap-1.5"><span className="dot" style={{ backgroundColor: 'var(--bad)' }} />&lt; 4/6</span>
               </span>
             </div>
-            <p className="gov-plot-note"><i aria-hidden="true"/>{L("Pointillés : médianes des États comparés. Les rangs sont ordinaux ; l’AVOI est un score sur 100.","Dashed lines: medians of compared states. Ranks are ordinal; AVOI is a score out of 100.")}</p><figure className="gov-plot">
+            <p className="gov-plot-note" data-chart-reading="governance"><i aria-hidden="true"/>{L("Plus un point est à droite, plus le rang IIAG est proche de 1. Plus il est haut, plus le score AVOI est élevé. La couleur indique le nombre de dépôts enregistrés, tandis que les pointillés indiquent les médianes des pays comparés. Un rang reste ordinal, et non un score.","The further right a dot lies, the closer its IIAG rank is to 1. The higher it lies, the higher its AVOI score. Colour shows recorded deposits, while dashed lines mark the medians of the countries compared. A rank is ordinal, not a score.")}</p><figure className="gov-plot">
               <figcaption>{L('AVOI 2026 · score sur 100','AVOI 2026 · score out of 100')}</figcaption>
               <div className="gov-scatter" aria-hidden="true" onClick={chooseOnPlot}>
                 {[0,25,50,75,100].map(v=><span className="gov-y-tick" key={v} style={{bottom:v+'%'}}>{v}</span>)}
@@ -426,7 +427,7 @@ const AnchoringMatrix = ({ lang }) => {
   
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
-            <p className="note-source matrix-scroll-hint">{L('Vert : dépôt enregistré ; gris : pas de dépôt enregistré. Trier par colonne.','Green: recorded deposit; grey: no recorded deposit. Sort by column.')}</p>
+            <p className="note-source matrix-scroll-hint">{L('Le vert indique un dépôt enregistré, tandis que le gris signale son absence dans la liste consultée. Vous pouvez trier les pays par colonne.','Green indicates a recorded deposit, while grey indicates its absence from the list consulted. You can sort countries by column.')}</p>
             <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')}>
         <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
@@ -775,9 +776,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         badge={text.headers.governance.badge}
         plate={"Pl. VIII"}
         lang={lang}
-        title={L(({au:'Union africaine',recs:'Communautés économiques',matrix:'Régimes d’entrée',sdgs:'Objectifs de',gcm:'Pacte mondial',gcr:'Pacte mondial'})[activeSdgzTab]||'Gouvernance',({au:'African Union',recs:'Regional economic',matrix:'Entry and',sdgs:'Sustainable development',gcm:'Global Compact',gcr:'Global Compact'})[activeSdgzTab]||'Governance')}
-        highlight={L(({au:'et gouvernance migratoire',recs:'régionales',matrix:'et de séjour',sdgs:'développement durable',gcm:'pour les migrations',gcr:'sur les réfugiés'})[activeSdgzTab]||'des mobilités',({au:'and migration governance',recs:'communities',matrix:'stay regulations',sdgs:'goals',gcm:'for Migration',gcr:'on Refugees'})[activeSdgzTab]||'of mobility')}
-        desc={L(({au:'Instruments continentaux, dépôts et institutions de mise en œuvre.',recs:'Comparaison des huit communautés économiques régionales reconnues par l’Union africaine.',matrix:'Formalités d’entrée, durées de séjour et conditions nationales documentées.',sdgs:'Cibles relatives aux mobilités dans l’Agenda 2030 et leurs correspondances africaines.',gcm:'Objectifs du Pacte, Position africaine commune et mécanismes de suivi.',gcr:'Objectifs du Pacte, cadres africains de protection et partage des responsabilités.'})[activeSdgzTab]||text.headers.governance.desc,({au:'Continental instruments, deposits and implementation institutions.',recs:'Comparison of the eight regional economic communities recognised by the African Union.',matrix:'Entry requirements, duration of stay and documented national conditions.',sdgs:'Mobility-related targets in the 2030 Agenda and corresponding African frameworks.',gcm:'Compact objectives, the Common African Position and follow-up mechanisms.',gcr:'Compact objectives, African protection frameworks and responsibility sharing.'})[activeSdgzTab]||text.headers.governance.desc)}
+        title={sectionIntro(activeSdgzTab,lang).title || text.headers.governance.title}
+        highlight={sectionIntro(activeSdgzTab,lang).highlight || text.headers.governance.highlight}
+        desc={sectionIntro(activeSdgzTab,lang).desc || text.headers.governance.desc}
         icon={({au:Landmark,recs:Network,matrix:Scale,sdgs:Leaf,gcm:Handshake,gcr:ShieldCheck})[activeSdgzTab]||Landmark}
       />
 
@@ -1419,7 +1420,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             <section id="stay-scope" className="stay-reading dossier-anchor">
               <h2>{L('Durées de séjour autorisées','Permitted duration of stay')}</h2>
               <Prose lang={lang}>{L('La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.','Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.')}</Prose>
-              <p id={L('a-propos-de-ces-donnees','about-this-data')} className="note-source">{L('Les cas dépendent de la nationalité, du motif ou de la démarche ; leurs durées ne sont pas directement comparables. Étoiles : AVOI 2026. Avant un voyage, consulter les autorités compétentes.','Cases depend on nationality, purpose or procedure; their durations cannot be directly compared. Stars: AVOI 2026. Check with relevant authorities before travel.')}</p>
+              <p id={L('a-propos-de-ces-donnees','about-this-data')} className="note-source">{L('Les cas dépendent de la nationalité, du motif ou de la démarche ; leurs durées ne sont pas directement comparables. Les étoiles représentent le score AVOI 2026. Avant un voyage, consultez les autorités compétentes.','Cases depend on nationality, purpose or procedure; their durations cannot be directly compared. The stars represent the 2026 AVOI score. Check with relevant authorities before travel.')}</p>
             </section>
 
 
@@ -1561,7 +1562,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             {!!sharedStayGroups.length&&<div className="stay-shared-notes">
               {sharedStayGroups.map(group=><section id={group.id} className="stay-common dossier-anchor" key={group.id} tabIndex={-1}>
                 <h3>{tr(group.reference.instrument,lang)}</h3>
-                <p className="note-source">{L('Cas affichés concernés :','Displayed cases covered:')} {group.countries.map(c=>tr(c.name,lang)).join(' · ')}</p>
+                <p className="note-source">{L('Cet instrument concerne les cas affichés pour les pays suivants :','This instrument applies to the displayed cases for the following countries:')} {group.countries.map(c=>tr(c.name,lang)).join(' · ')}</p>
                 <p>{tr(group.reference.tableNotes,lang)}</p>
                 <Sources lang={lang} items={[{label:tr(group.reference.instrument,lang),url:group.reference.url}]}/>
               </section>)}

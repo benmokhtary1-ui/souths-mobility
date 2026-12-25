@@ -86,6 +86,7 @@ export function LabourTrend({lang,exportRows}){
   const fmt=n=>n.toLocaleString(lang,{minimumFractionDigits:1});
   return <section id="labour-series" tabIndex={-1} className="evidence-panel">
     <h2>{L('Population active migrante en Afrique','Migrant labour force in Africa')}</h2>
+    <p data-chart-reading="labour-composition">{L('La première figure situe la population active au sein des migrants en âge de travailler : elle inclut les personnes en emploi comme celles au chômage. La série chronologique permet ensuite de suivre l’évolution de ces effectifs, selon le sexe.','The first figure places the labour force within the working-age migrant population: it includes people in employment and those unemployed. The time series then shows how these counts have evolved, by sex.')}</p>
     <figure className="labour-composition">
       <figcaption>{L('Migrants internationaux en âge de travailler · 2022','Working-age international migrants · 2022')}</figcaption>
       <div className="labour-composition-value"><bdi>{L('13,1','13.1')} M</bdi><span>{L('actifs sur 20,4 M','in the labour force out of 20.4 M')}</span></div>
@@ -95,6 +96,7 @@ export function LabourTrend({lang,exportRows}){
     </figure>
     <p>{L('Parmi ces actifs, 6,1 millions avaient entre 15 et 35 ans.','Of these economically active migrants, 6.1 million were aged 15–35.')}</p>
     <h3>{L('Évolution de la population active migrante · 2010–2022','Change in migrant labour force · 2010–2022')}</h3>
+    <p id="labour-trend-reading" className="note-source" data-chart-reading="labour-trend">{L('Déplacez le curseur jusqu’à une année pour lire les trois effectifs correspondants. Les courbes représentent des personnes, et non des taux d’activité.','Move the slider to a year to read the three corresponding counts. The lines represent people, not labour force participation rates.')}</p>
     <div className="trend-stage">
       <div className="trend-values" aria-live="polite">
         <strong>{year}</strong>
@@ -117,7 +119,7 @@ export function LabourTrend({lang,exportRows}){
       </div>
       <div className="trend-dates" dir="ltr">{[2010,2013,2016,2019,2022].map(t=><span key={t}>{t}</span>)}</div>
       <input type="range" dir="ltr" min="2010" max="2022" value={year} onChange={e=>setYear(+e.target.value)}
-        aria-label={L('Année observée','Observation year')}/>
+        aria-label={L('Année observée','Observation year')} aria-describedby="labour-trend-reading"/>
     </div>
     <small>{L('Série révisée de la quatrième édition, en millions. Les arrondis expliquent certains écarts de somme.','Revised fourth-edition series, in millions. Rounding can affect sums.')}</small>
     <Sources lang={lang} items={[{url:labourURL+'#page=47',label:'UA · JLMP · 2022 · fig. 3.6–3.7'}]}/>
@@ -167,7 +169,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     {regionControl}
     {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.')}</p>}
     {hit && <>
-      <p>{L('Un point par pays renseigné dans les deux séries. Sélectionnez-le sur le graphique ou dans la liste.','One dot per country reported in both series. Select it on the chart or in the list.')}</p>
+      <p data-chart-reading="comparison">{L('Chaque point représente un pays disposant des deux valeurs : sa position horizontale correspond au premier indicateur, et sa hauteur au second. Sélectionnez un point ou un pays dans la liste pour consulter ses résultats.','Each dot represents a country with both values: its horizontal position corresponds to the first indicator, and its height to the second. Select a dot or a country in the list to read its results.')}</p>
       <div className="lab-scene">
       <figure className="pair-chart" aria-label={label(x)+' × '+label(y)}>
       <figcaption>{label(y)} ↑</figcaption>
@@ -199,15 +201,19 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
       <p>{L(fr,en)} {interpretation}</p>
     </>}
 
+    <p className="note-source" data-chart-reading="comparison-correlation">{L('Le nombre de pays indique la couverture commune. La corrélation de rang mesure si les pays tendent à occuper des rangs similaires ou opposés dans les deux séries ; elle ne démontre pas une relation de cause à effet. La plage obtenue en retirant un pays à la fois indique la sensibilité du résultat.','The country count shows shared coverage. Rank correlation measures whether countries tend to occupy similar or opposite ranks in the two series; it does not establish a causal relationship. The range obtained by omitting one country at a time shows the sensitivity of the result.')}</p>
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values')}</dt><dd>{valid.length} / {rows.length}</dd></div>
       <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd>{Number.isFinite(rho)&&<div className="rho-scale" aria-hidden="true"><div><i style={{left:((rho+1)/2*100)+'%'}}/></div><span>−1</span><span>0</span><span>+1</span></div>}</div>
       <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time')}</dt><dd dir="ltr">{range?range.map(coeff).join(' … '):'—'}</dd></div>
     </dl>
-    <div className="comparison-method" id={L('methode-et-valeurs-par-pays','method-and-country-values')}>
+    <details id={L('methode-et-valeurs-par-pays','method-and-country-values')} className="comparison-method-disclosure" open={typeof window!=='undefined'&&window.location.hash.slice(1)===L('methode-et-valeurs-par-pays','method-and-country-values')}>
+      <summary>{L('Comment la corrélation est calculée','How the correlation is calculated')}</summary>
+      <div className="comparison-method">
       <p>{L('Spearman compare les rangs sur les mêmes pays : +1 indique des rangs identiques, −1 des rangs inversés. Chaque pays pèse autant ; les ex æquo reçoivent le rang moyen. Le coefficient exige au moins huit observations appariées et deux séries non constantes.','Spearman compares ranks across the same countries: +1 indicates identical ranks and −1 reversed ranks. Each country has equal weight; ties receive the mean rank. The coefficient requires at least eight paired observations and two non-constant series.')}</p>
       <p>{L('À partir de neuf pays, la plage indique le minimum et le maximum du coefficient après retrait de chaque pays à tour de rôle. Elle ne constitue pas un intervalle de confiance. Une corrélation, même forte, n’établit pas de causalité ; une relation non monotone peut donner un coefficient proche de zéro.','From nine countries, the range shows the minimum and maximum coefficient after omitting each country in turn. It is not a confidence interval. Even a strong correlation does not establish causality; a non-monotonic relationship may yield a near-zero coefficient.')}</p>
-    </div>
+      </div>
+    </details>
     <details><summary data-chapter="">{L('Valeurs par pays','Country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.')}</p>
       <DataTableViewport lang={lang} label={L('Valeurs des indicateurs par pays','Indicator values by country')} sticky long><table className="compare-values"><thead><tr><th scope="col">{L('Pays · ISO','Country · ISO')}</th><th scope="col">{label(x)}</th><th scope="col">{label(y)}</th></tr></thead>

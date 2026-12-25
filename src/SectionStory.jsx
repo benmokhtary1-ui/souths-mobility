@@ -36,6 +36,11 @@ function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
   const attached=proofs.map(p=>p.ref).filter(Boolean);
   return <section className={'section-story'+(Array.isArray(lead)?' section-story--analysis':'')} aria-labelledby={id}>
     <h2 id={id} className="story-heading">{title}</h2>
+    <div className="story-copy">
+      {(Array.isArray(lead)?lead:[lead]).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+      {jump && <button onClick={()=>jumpTo(jump.id)} type="button" className="story-jump print:hidden">{jump.label}<ArrowDown size={16} aria-hidden="true"/></button>}
+      {next && <a href={next.href} className="story-jump print:hidden">{next.label}<ArrowRight size={16} aria-hidden="true"/></a>}
+    </div>
     <div className="story-evidence">
       <div className={'story-proofs'+(proofs.length>1?' story-proofs--pair':'')}>
         {proofs.map(({value,label,detail,share,steps,ref})=><div className="story-proof" key={label}>
@@ -44,11 +49,6 @@ function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
       </div>
       <p className="story-limit"><strong>{faireL(lang)('Limite :','Limit:')}</strong> {limit}</p>
       <Sources lang={lang} items={refs.filter(r=>!attached.some(a=>a.url===r.url&&a.label===r.label))}/>
-    </div>
-    <div className="story-copy">
-      {(Array.isArray(lead)?lead:[lead]).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-      {jump && <button onClick={()=>jumpTo(jump.id)} type="button" className="story-jump print:hidden">{jump.label}<ArrowDown size={16} aria-hidden="true"/></button>}
-      {next && <a href={next.href} className="story-jump print:hidden">{next.label}<ArrowRight size={16} aria-hidden="true"/></a>}
     </div>
   </section>;
 }
@@ -96,7 +96,7 @@ export function MobilityStory({lang,view,compact=false,heading=true}){
   if(compact)return <section className="mobility-reading" aria-label={item.title}>
     {heading&&<h2>{item.title}</h2>}
     {item.lead.map((p,i)=><p key={i}>{view==='corridors'?p.replace('la matrice ci-dessous','la matrice présentée ici').replace('the matrix below','the matrix shown here'):p}</p>)}
-    {view==='climat'&&<p><strong>{item.proofs[0].value}</strong> · {item.proofs[0].label}. {item.proofs[0].detail}.</p>}
+    {view==='climat'&&<p>{L("En fin d’année 2025,","At end-2025,")} <strong>{item.proofs[0].value}</strong> {L("pays présentent un effectif positif pour chacune des deux catégories. Cette coexistence à l’échelle nationale ne prouve pas que les mêmes personnes soient concernées.","countries reported positive counts in both categories. That coexistence at country level does not establish that the same people are affected.")}</p>}
     <p className="note-source">{item.limit}</p>
     <Sources lang={lang} items={item.refs}/>
     {item.jump&&<a className="story-jump" href={'#'+item.jump.id}>{item.jump.label} <ArrowDown size={15} aria-hidden="true"/></a>}
@@ -111,7 +111,7 @@ export function GovernanceStory({lang,view='au'}){
   if(view==='matrix')return <Story lang={lang} kicker={kicker}
     headingId={L('visas-en-afrique-edition-2026','visa-openness-in-africa-2026')}
     title={L('Visas en Afrique · édition 2026','Visa openness in Africa · 2026')}
-    lead={L('L’exemption de visa facilite l’entrée, mais ne confère pas automatiquement un droit de résidence ou de travail. En 2026, le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités africaines selon l’indice. Consultez ensuite les règles nationales de séjour.','Visa exemptions facilitate entry but do not automatically confer residence or employment rights. In 2026, Benin, The Gambia, Rwanda and Togo grant this exemption to all 53 other African nationalities according to the index. Next, consult national stay rules.')}
+    lead={L('L’exemption de visa facilite l’entrée, mais ne confère pas automatiquement un droit de résidence ou de travail. En 2026, le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités africaines selon l’indice. L’examen des règles nationales de séjour complète ainsi la lecture de l’indice, en précisant les conditions juridiques auxquelles demeure soumise la présence dans le pays de destination.','Visa exemptions facilitate entry but do not automatically confer residence or employment rights. In 2026, Benin, The Gambia, Rwanda and Togo grant this exemption to all 53 other African nationalities according to the index. Examining national stay regulations therefore complements the index by clarifying the legal conditions governing presence in the destination country.')}
     proofs={[{value:percent(100*visaFree/pairs,lang),share:100*visaFree/pairs,label:L('Combinaisons nationalité–destination sans visa en 2026','Visa-free nationality–destination pairs in 2026'),detail:fmt(pairs,lang,0)+' '+L('combinaisons · 28,2 % en 2025','pairs · 28.2% in 2025'),ref:source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)}]}
     limit={L('Chaque combinaison compte une fois, indépendamment du nombre de voyageurs ; une formalité d’entrée peut subsister. Cette mesure ne compte pas les passages.','Each pair counts once, regardless of traveller numbers; other entry formalities may still apply. This measure does not count crossings.')}
     refs={[source('AfDB–AUC · Africa Visa Openness Report 2026',visaSource)]}/>;
@@ -143,7 +143,7 @@ export function DataStory({lang,mode}){
     },
     data:{
       kicker:L('COMPARAISONS','COMPARISONS'),title:L('Ce que deux indicateurs permettent de comparer','What two indicators allow us to compare'),
-      lead:L('Une politique de mobilité peut mobiliser à la fois les réponses des habitants, les effectifs de résidents et les règles nationales. Les populations observées diffèrent. Seuls les pays disposant des deux mesures entrent dans la comparaison, qui permet de formuler des hypothèses à vérifier.','Mobility policy may draw on residents’ responses, population stocks and national entry rules. The populations observed differ. Only countries with both measures enter the comparison, which helps formulate hypotheses for testing.'),
+      lead:L('L’analyse des politiques de mobilité peut s’appuyer sur des sources qui documentent les opinions, les populations résidentes ou encore les dispositions nationales. Ces observations ne portent pas nécessairement sur les mêmes populations. En limitant la comparaison aux pays pour lesquels les deux indicateurs sont disponibles, il devient possible d’examiner des associations statistiques susceptibles de nourrir des hypothèses de recherche.','The analysis of mobility policies may draw on evidence documenting opinions, resident populations or national regulations. Such observations do not necessarily concern the same populations. Restricting the comparison to countries for which both indicators are available makes it possible to examine statistical associations that may inform research hypotheses.'),
       proofs:[{value:L('1 pays = 1 point','1 country = 1 dot'),label:L('Corrélation de Spearman : comparaison des rangs','Spearman correlation: comparing ranks'),detail:L('Les pays ne sont pas pondérés par leur population.','Countries are not population-weighted.')}],
       limit:L('Une association entre deux mesures n’établit pas de causalité. Les années de référence, les unités et les pays exclus de la comparaison importent pour interpréter le résultat.','An association between two measures does not establish causation. Reference years, units and the countries left out of a comparison matter when interpreting results.'),
       refs:[{label:L('Méthode AMH · voir sous le graphique','AMH method · see below the chart')}],

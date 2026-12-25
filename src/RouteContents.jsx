@@ -1,10 +1,10 @@
 import React from 'react';
 import DossierIndex from './DossierIndex.jsx';
 const MOBILITY_INDEX={
- corridors:[['corridor-maps','Carte et comparaison','Map and comparison'],['corridor-global-context','Contexte mondial','Global context'],['corridor-cases','Études de cas','Case studies']],
+ corridors:[['corridor-global-context','Contexte mondial','Global context'],['corridor-maps','Carte et comparaison','Map and comparison'],['corridor-cases','Études de cas','Case studies']],
  travail:[['labour-series','Population active','Labour force'],['labour-remittances','Transferts','Remittances'],['labour-rights','Droits sociaux','Social rights']],
  contraintes:[['forced-stock','Effectifs','Counts'],['forced-country-ranking','Comparer les pays','Compare countries'],['forced-rights','Protection et droits','Protection and rights']],
- climat:[['climate-stock','Effectifs','Counts'],['climate-country-ranking','Classement par pays','Country ranking'],['climate-context','Définitions et analyse','Definitions and analysis']]
+ climat:[['climate-context','Définitions et analyse','Definitions and analysis'],['climate-stock','Effectifs','Counts'],['climate-country-ranking','Classement par pays','Country ranking']]
 };
 const GOVERNANCE_INDEX={
  au:[['au-legal-reading','Portée juridique','Legal scope'],['au-instruments','Textes et dispositions','Instruments and provisions'],['au-deposit-matrix','Dépôts et comparaisons','Deposits and comparisons'],['au-institutions','Mise en œuvre','Implementation']],

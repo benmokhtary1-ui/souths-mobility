@@ -816,13 +816,13 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 }
 
 /* A Story has a title, documented observation and interpretation. Their DOM,
-   visual and keyboard sequence is identical: title, proof/source, reading.
-   Side-by-side desktop columns run evidence first; on mobile that same
-   composition naturally becomes a vertical reading sequence. */
+   visual and keyboard sequence is identical: title, interpretation, proof/source.
+   The general explanation leads into the documentary evidence on both
+   desktop and mobile. */
 @media screen{
  html body main#contenu[data-section] .section-story:has(>.story-heading){
-   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
-   grid-template-areas:"title title" "proof copy";
+   grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;
+   grid-template-areas:"title title" "copy proof";
    align-items:start!important;gap:.65rem 1rem!important;
  }
  html body main#contenu[data-section] .section-story>.story-heading{
@@ -839,7 +839,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen and (max-width:900px){
  html body main#contenu[data-section] .section-story:has(>.story-heading){
    grid-template-columns:minmax(0,1fr)!important;
-   grid-template-areas:"title" "proof" "copy";
+   grid-template-areas:"title" "copy" "proof";
    gap:.65rem!important;
  }
 }

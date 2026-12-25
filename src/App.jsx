@@ -1887,87 +1887,39 @@ const t = {
       // restent ici, traduits, tant qu’on n’a pas décidé de les supprimer.
       headers: {
         climat: {
-          badge: "Mobilité climatique",
-          title: "Déplacements liés aux catastrophes",
-          highlight: "et aux conflits",
-          desc: "Comparer les effectifs encore déplacés par les catastrophes, y compris les séismes, et par les conflits. Les mesures ne permettent pas d’attribuer chaque déplacement au changement climatique.",
           plain: "Une catastrophe, ici, c’est une inondation, une sécheresse, un cyclone ou un séisme. On compte les gens qu’elle chasse de chez eux sans qu’ils quittent leur pays."
         },
         corridors: {
-          badge: "Corridors intra-africains",
-          title: "Corridors migratoires",
-          highlight: "et circulations transfrontalières",
-          desc: "Les stocks de migrants résidents éclairent la géographie des mobilités entre pays. Les passages et circulations de courte durée demandent d’autres observations.",
           plain: "Un corridor est un espace de circulation entre territoires. Les lieux de résidence et les trajets mesurent des réalités différentes."
         },
         evidence: {
-          badge: "Vérification des affirmations",
-          title: "{enonces} affirmations",
-          highlight: "examinées",
-          desc: "{enonces} affirmations formulées pour l’analyse et examinées à partir des sources disponibles. Le verdict porte sur le rapport entre l’affirmation et les données étudiées.",
           plain: "Chaque dossier confronte un énoncé aux données, sans mesurer la fréquence de celui-ci."
         },
         data: {
-          badge: "Production statistique africaine",
-          title: "La production statistique africaine",
-          highlight: "et sa couverture",
-          desc: "Le registre documente les recensements, enquêtes et registres disponibles. La couverture varie selon les mesures, les périodes et les étapes de la production statistique.",
           plain: "Les mesures et documents disponibles sont recensés par pays, avec leurs limites."
         },
         home: {
-          badge: "Plateforme de Savoirs & de Données",
-          title: "Comprendre les mobilités africaines,",
-          highlight: "éclairer la décision publique.",
-          desc: "Un accès libre aux données, aux cadres juridiques et aux analyses des mobilités, à partir des réalités et des savoirs produits en Afrique.",
           plain: "Cette plateforme rassemble et vérifie les chiffres sur les migrations africaines, puis les met en accès libre. Vous pouvez explorer un pays, examiner une affirmation entendue quelque part, ou télécharger les données."
         },
         governance: {
-          badge: "Gouvernance & Cadres Stratégiques",
-          title: "Les instruments africains",
-          highlight: "et leur mise en œuvre nationale.",
-          desc: "Six instruments continentaux et {etats} pays. La matrice compare les dépôts enregistrés par l’Union africaine.",
           plain: "Les règles de l’Union africaine, des communautés régionales et des États sont documentées. Leur application effective demande des observations distinctes."
         },
         library: {
-          badge: "Centre Documentaire",
-          title: "Bibliothèque",
-          highlight: "et lexique",
-          desc: "{references} références pour retrouver les données, consulter les textes juridiques et approfondir les recherches sur les mobilités africaines.",
           plain: "Recherchez un rapport, une base de données ou un ouvrage. Le lexique précise les définitions utilisées sur la plateforme."
         },
         labour: {
-          badge: "Travail & compétences",
-          title: "Migration",
-          highlight: "de travail.",
-          desc: "La rubrique présente les statistiques de migration de travail en Afrique et les ratifications des instruments de l’OIT par pays.",
           plain: "Les mobilités de travail participent aux économies africaines. Cette section présente la population active migrante et les engagements en matière de droits du travail."
         },
         forced: {
-          badge: "Déplacement forcé & protection",
-          title: "Déplacements internes",
-          highlight: "et protection internationale.",
-          desc: "Déplacements internes, refuge et apatridie relèvent de définitions et de mesures distinctes. Les cadres africains de protection s’articulent aux instruments internationaux et aux pratiques nationales.",
           plain: "Les déplacements peuvent se produire à l’intérieur d’un pays ou au-delà d’une frontière. Les premiers échappent aux stocks de migration internationale, mais sont documentés notamment par IDMC et le HCR selon leurs périmètres."
         },
         glossary: {
-          badge: "Lexique & Définitions",
-          title: "Glossaire des",
-          highlight: "mobilités",
-          desc: "Les définitions juridiques, statistiques et théoriques conservent leur source et leur champ d’application. Les instruments africains, notamment les conventions de 1969 et de Kampala (2009), occupent une place centrale dans la lecture juridique.",
           plain: "La portée d’une définition dépend de son contexte juridique, statistique ou théorique."
         },
         about: {
-          badge: "À propos de la plateforme",
-          title: "Une initiative citoyenne",
-          highlight: "adossée à une recherche doctorale.",
-          desc: "L’origine, le périmètre et les limites assumées de African Mobility Hub : qui la produit, à partir de quelles données, et ce que la plateforme ne prétend pas être.",
           plain: "Qui produit cette plateforme, pourquoi, et avec quels moyens. Elle est adossée à une thèse de doctorat et reste indépendante de toute institution."
         },
         methodology: {
-          badge: "Rigueur & Transparence",
-          title: "Méthode",
-          highlight: "et conventions statistiques.",
-          desc: "Sources, méthodes de comparaison et propositions d’indicateurs issus de la recherche doctorale.",
           plain: "D’où viennent les chiffres, comment ils ont été vérifiés, et ce que la plateforme ne peut pas dire. Chaque donnée est traçable jusqu’à sa source."
         }
       },
@@ -2179,87 +2131,39 @@ const t = {
       // restent ici, traduits, tant qu’on n’a pas décidé de les supprimer.
       headers: {
         climat: {
-          badge: "Climate mobility",
-          title: "Displacement linked to disasters",
-          highlight: "and conflict",
-          desc: "Compare the populations still displaced by disasters, including earthquakes, and by conflict. These measures cannot attribute each displacement to climate change.",
           plain: "A disaster here means a flood, a drought, a cyclone or an earthquake. The count is of people it drives from home without their leaving the country."
         },
         corridors: {
-          badge: "Intra-African corridors",
-          title: "Migration corridors",
-          highlight: "and cross-border movement",
-          desc: "Stocks of resident migrants illuminate the geography of movement between countries. Crossings and short-term circulation require other observations.",
           plain: "A corridor is an area of movement between territories. Places of residence and journeys measure different realities."
         },
         evidence: {
-          badge: "Assessment of claims",
-          title: "{enonces} claims",
-          highlight: "examined",
-          desc: "{enonces} claims formulated for analysis and examined against available sources. The verdict describes how the claim relates to the evidence examined.",
           plain: "Each dossier assesses a claim against the evidence without measuring how common that claim is."
         },
         data: {
-          badge: "African statistical production",
-          title: "African statistical production",
-          highlight: "and its coverage",
-          desc: "The register documents available censuses, surveys and administrative records. Coverage varies by measure, period and stage of statistical production.",
           plain: "Available measures and documents are recorded by country, with their limitations."
         },
         home: {
-          badge: "Knowledge & Data Platform",
-          title: "Understanding African mobility,",
-          highlight: "informing public decisions.",
-          desc: "Open access to mobility data, legal frameworks and analysis, grounded in African realities and knowledge production.",
           plain: "This platform gathers and checks the figures on African migration, then opens them to everyone. You can explore a country, examine a claim you heard somewhere, or download the data."
         },
         governance: {
-          badge: "Governance & Strategic Frameworks",
-          title: "African instruments",
-          highlight: "and national implementation.",
-          desc: "Six continental instruments and {etats} countries. The matrix compares deposits recorded by the African Union.",
           plain: "The rules adopted by the African Union, regional communities and states are documented. Their effective implementation requires separate evidence."
         },
         library: {
-          badge: "Documentary Center",
-          title: "Library",
-          highlight: "and glossary",
-          desc: "{references} references covering datasets, legal instruments and research on African mobility.",
           plain: "Find reports, datasets and books. The glossary explains how the platform defines key terms."
         },
         labour: {
-          badge: "Labour & skills",
-          title: "Labour",
-          highlight: "migration.",
-          desc: "Explore labour migration statistics in Africa and ratifications of ILO instruments by country.",
           plain: "Labour mobility contributes to African economies. This section presents migrant labour-force data and commitments on labour rights."
         },
         forced: {
-          badge: "Forced displacement & protection",
-          title: "Internal displacement",
-          highlight: "and international protection.",
-          desc: "Internal displacement, refuge and statelessness involve distinct definitions and measurements. African protection frameworks interact with international instruments and national practice.",
           plain: "Displacement can take place within a country or across a border. The former is excluded from international migrant stocks but is documented by IDMC and UNHCR within their respective scopes."
         },
         glossary: {
-          badge: "Lexicon & Definitions",
-          title: "Mobility",
-          highlight: "glossary",
-          desc: "Legal, statistical and theoretical definitions retain their sources and scopes. African instruments, notably the 1969 OAU Refugee Convention and the 2009 Kampala Convention, are central to the legal reading.",
           plain: "The scope of a definition depends on its legal, statistical or theoretical context."
         },
         about: {
-          badge: "About the platform",
-          title: "A civic initiative",
-          highlight: "grounded in doctoral research.",
-          desc: "The origin, scope and stated limits of African Mobility Hub: who produces it, from which data, and what the platform does not claim to be.",
           plain: "Who produces this platform, why, and with what resources. It is grounded in doctoral research and remains independent of any institution."
         },
         methodology: {
-          badge: "Rigor & Transparency",
-          title: "Methods",
-          highlight: "and statistical conventions.",
-          desc: "Sources, methods of comparison and proposed indicators from doctoral research.",
           plain: "Where the figures come from, how they were checked, and what the platform cannot tell you. Every data point is traceable back to its source."
         }
       },
@@ -2867,6 +2771,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
           <span className="text-[11px]" style={{ color: 'var(--label)' }}>{indicator.key?.startsWith('national-')?L('effectif non localisé','count not located'):L('sans donnée','no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
         </span>}
+        {!compact&&<p className="atlas-reading-guide" data-chart-reading="atlas">{categoriel?L('Les couleurs distinguent des catégories, sans les classer. Sélectionnez une catégorie pour repérer les pays concernés.','Colours distinguish categories without ranking them. Select a category to identify its countries.'):L('Chaque teinte correspond à un intervalle. Sélectionnez une classe pour repérer les pays concernés.','Each colour corresponds to a range. Select a class to identify its countries.')}</p>}
       </div>
       <svg {...camera} preserveAspectRatio="xMidYMid meet" data-quantitative={!categoriel}
            className="w-full h-auto block"
@@ -3951,10 +3856,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}
-        title={L('Atlas des mobilités','Atlas of African')}
-        highlight={L('africaines','mobility')}
-        desc={L('Choisissez une vue et sélectionnez un pays pour consulter sa fiche.','Choose a view and select a country to open its profile.')}/>
+      <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
       <div className="atlas-tools">
         <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
         {!routes && <>
@@ -4008,7 +3910,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         </div>
         </>}
       </div>
-      {['national-birth','national-citizenship'].includes(couche.cle)&&<p className="atlas-coverage-note note-source">{scope.filter(c=>Number.isFinite(indicateur.get(c))).length}/{scope.length} {L('pays renseignés · dates variables · gris : non localisé, pas zéro.','countries reported · dates vary · grey: not located, not zero.')}</p>}
+      {['national-birth','national-citizenship'].includes(couche.cle)&&<p className="atlas-coverage-note note-source">{scope.filter(c=>Number.isFinite(indicateur.get(c))).length}/{scope.length} {L('pays renseignés. Les dates varient selon les recensements ; le gris indique un effectif non localisé, et non zéro.','countries reported. Dates vary by census; grey indicates an unlocated count, not zero.')}</p>}
       {routes ? <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
 
       {/* La carte et sa lecture. Choisir un pays ouvre le panneau a cote au
@@ -4410,9 +4312,10 @@ const ClaimResult = ({fiche,lang,plate=false}) => {
   const L=faireL(lang);
   return <section className={'claim-result'+(plate?' claim-result--plate':' px-6 md:px-8 py-5')} aria-label={L('Ce que montrent les données','What the data show')}>
     <p className="surtitre">{L('Ce que montrent les données','What the data show')}</p>
+    <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
     {String(fiche.id)==='001'&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays · 2024','Destinations of migrants from the 54 countries · 2024')}</span></figcaption><div className="claim-share-labels"><div><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{L('Dans un autre des 54 pays','In another of the 54 countries')}</span></div><div><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{L('Hors des 54 pays','Outside the 54 countries')}</span></div></div><div aria-hidden="true" className="analytic-share" style={{'--share':INTRA_AFRICAIN_UA.part+'%'}}/></figure>}
     {String(fiche.id)==='002'&&<figure className="claim-populations"><figcaption>{L('Deux populations qui se recoupent · 2024','Two overlapping populations · 2024')}</figcaption><div><strong>{formatNumber((INTRA_AFRICAIN_UA.residentsPerimetreBilateral/1e6).toFixed(1),lang)} M</strong><span>{L('Résidents dans les 54 pays','Residents in the 54 countries')}</span></div><div><strong>{formatNumber((INTRA_AFRICAIN_UA.partants/1e6).toFixed(1),lang)} M</strong><span>{L('Originaires des 54 pays','Originating from the 54 countries')}</span></div><small>{L('Stocks de migrants internationaux · ne pas additionner','International migrant stocks · do not add')}</small></figure>}
-    <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
+    
   </section>;
 };
 // Reuse document URLs already cited elsewhere in the Hub, but only when
@@ -4450,7 +4353,8 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, w
               <ul className="claim-bullets">{tr(fiche.indicators,lang).map((ind,i)=><li key={i}>{ind}</li>)}</ul>
             </section>
             {!!tr(fiche.why_persists,lang)?.length&&<section><p className="surtitre">{L('Pistes d’interprétation du Hub','The Hub’s possible explanations')}</p>
-              <ul className="claim-bullets">{tr(fiche.why_persists,lang).map((reason,i)=><li key={i}>{reason}</li>)}</ul>
+              <p className="claim-interpretation" data-editorial-hypothesis>{tr(fiche.why_persists,lang).join(' ')}</p>
+              <p className="note-source">{L('Ces pistes constituent des hypothèses de lecture. Elles ne mesurent ni la fréquence des affirmations dans le débat public ni les mécanismes de leur diffusion.','These are interpretative hypotheses. They measure neither the frequency of claims in public debate nor the mechanisms through which they circulate.')}</p>
             </section>}
           </div>
         </section>
@@ -5359,7 +5263,7 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
       <header className="library-heading project-intro-heading glossary-heading">
         <h1 className="amh-title-with-seal"><SectionSeal icon={Quote}/><span>{text.headers.glossary.title} {text.headers.glossary.highlight}</span></h1>
         <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
-        <p className="glossary-intro">{L('Une même personne peut relever de plusieurs catégories. Vérifier leur périmètre avant d’additionner des effectifs.','One person may fall into several categories. Check their scope before adding counts.')}</p>
+        <p className="glossary-intro">{L('Une même personne peut relever de plusieurs catégories. Il faut donc vérifier leur périmètre avant d’additionner des effectifs.','One person may fall into several categories. Their scope must therefore be checked before adding counts.')}</p>
       </header>
 
       <section className="library-search glossary-search" aria-label={L('Rechercher dans le glossaire','Search the glossary')}>
@@ -5593,7 +5497,7 @@ function MarqueExpliquee({lang = 'fr'}) {
 }
 
 
-const TabAbout = ({ text, lang, children, methodOpen=false }) => {
+const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) => {
   const L=faireL(lang);
   const denominatorNote=readingFor('methodology',lang);
   const [isCopied, setIsCopied] = useState(false);
@@ -5617,10 +5521,21 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
   return (
     <section className="space-y-8 animate-in fade-in duration-500">
       {children}
-      {!methodOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
+      {!methodOpen&&!noteOpen&&<section className="framing-essay about-project-overview" aria-labelledby="about-project-title">
+        <header className="project-intro-heading">
+          <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet African Mobility Hub','The African Mobility Hub project')}</span></h1>
+          <p className="project-lead">{sectionIntro('about',lang).desc}</p>
+        </header>
+        <div className="framing-copy">
+          <p>{L('Le projet part des réalités des mobilités sur le continent, des données produites par les institutions africaines et des engagements formulés par leurs États et communautés régionales. Il propose ainsi un espace de recherche et de consultation ouvert, où les données, les textes et leurs interprétations peuvent être examinés ensemble.','The project begins with the realities of mobility across the continent, the evidence produced by African institutions and the commitments formulated by their states and regional communities. It thus offers an open space for research and consultation, where data, legal texts and their interpretations can be examined together.')}</p>
+          <p>{L('Pour comprendre le raisonnement qui fonde le Hub,','To understand the argument underpinning the Hub,')} <a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('lisez la note de cadrage','read the framing essay')}</a>. {L('Vous pouvez ensuite consulter','You can then consult')} <a href={L('/fr/a-propos/methode','/en/about/method')}>{L('la méthode de collecte et d’analyse','the data collection and analysis methods')}</a> {L('pour connaître les sources, les définitions et les limites de chaque mesure. La bibliothèque et le glossaire complètent cette démarche.','to understand the sources, definitions and limitations of each measure. The library and glossary support that inquiry.')}</p>
+        </div>
+      </section>}
+      {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
       {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
           <h1 className="amh-title-with-seal"><SectionSeal icon={Database}/><span>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</span></h1>
+          <p className="project-lead">{sectionIntro('methodology',lang).desc}</p>
         </header>
         <DossierIndex lang={lang} items={[
           ['method-conventions','Conventions de lecture','Reading conventions'],
@@ -5641,8 +5556,8 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
       </section>}
 
 
-      {!methodOpen&&<p className="project-method-return"><a href={L('/fr/a-propos/methode','/en/about/method')}>{L('Consulter la méthode détaillée et les sources des données','Read the detailed methods and data sources')}</a>.</p>}
-      {methodOpen?<p className="project-method-return"><a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de projet','Read the project note')}</a> · <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('Le Hub et son auteur','The Hub and its author')}</a></p>:<section className="hub-identity-panel" aria-labelledby="identity-panel-title">
+      {noteOpen&&<p className="project-method-return">{L('Pour prolonger cette lecture, consultez','To continue exploring the argument, consult')} <a href={L('/fr/a-propos/methode','/en/about/method')}>{L('la méthode détaillée et les sources des données','the detailed methods and data sources')}</a> {L('ou retrouvez','or learn more about')} <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('le Hub et son auteur','the Hub and its author')}</a>.</p>}
+      {methodOpen?<p className="project-method-return">{L('Pour replacer ces choix dans la démarche du Hub, vous pouvez lire','To situate these choices within the Hub’s approach, read')} <a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('la note de projet','the project note')}</a> {L('ou retrouver','or learn more about')} <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('le Hub et son auteur','the Hub and its author')}</a>.</p>:!noteOpen&&<section className="hub-identity-panel" aria-labelledby="identity-panel-title">
         <header className="hub-identity-heading">
           <span className="essay-kicker">{L('African Mobility Hub','African Mobility Hub')}</span>
           <h2 id="identity-panel-title">{L('Le Hub et son auteur','The Hub and its author')}</h2>
@@ -5915,10 +5830,11 @@ const lireURL = () => {
   // reste exactement celle d avant, et un lien deja partage continue de
   // fonctionner.
   const q = new URLSearchParams(window.location.search);
-  const legacyProject=tab==='home'&&/^#story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)$/.test(location.hash);
+  const noteAnchor=/^#(?:full-note-title|note|note-exports|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(location.hash);
+  const legacyProject=(tab==='home'&&/^#story-/.test(location.hash)&&noteAnchor)||(tab==='about'&&(!bouts[2]||['presentation','overview'].includes(bouts[2]))&&noteAnchor);
   if(legacyProject)return {lang,tab:'about',detail:lang==='en'?'project-note':'note-de-projet',rec:null,couche:null,region:null};
   const identityHash=/^#(?:identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project)$/.test(location.hash);
-  if(tab==='about'&&identityHash&&(['methode','method'].includes(bouts[2])||['methodologie','methodology'].includes(seg)))return {lang,tab:'about',detail:null,rec:null,couche:null,region:null};
+  if(tab==='about'&&identityHash&&(['methode','method','note-de-projet','project-note'].includes(bouts[2])||['methodologie','methodology'].includes(seg)))return {lang,tab:'about',detail:null,rec:null,couche:null,region:null};
   const methodHash=/^#(?:methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions)$/.test(location.hash);
   if(tab==='about'&&methodHash&&!['bibliotheque','library','glossaire','glossary'].includes(bouts[2]))return {lang,tab:'about',detail:lang==='en'?'method':'methode',rec:null,couche:null,region:null};
   return {
@@ -5994,7 +5910,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
     (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
-    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|full-note-title|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer||(tab==='evidence'&&!detail&&current.detail===corpusManifest.claimIds[0])?'replaceState':'pushState']({lang,tab,detail,couche,region,...(sameTopic&&topic==='matrix'&&typeof history.state?.staySearch==='string'?{staySearch:history.state.staySearch}:{}),...(sameTopic&&tab==='sources'&&history.state?.nationalRegister?{nationalRegister:history.state.nationalRegister}:{})},'',cible);
@@ -6706,7 +6622,7 @@ export default function App() {
 
               );
               if (['about','methodology','projectNote'].includes(activeResourceTab))
-                return <TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'}>{resourceSwitch}</TabAbout>;
+                return <TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'} noteOpen={activeResourceTab==='projectNote'}>{resourceSwitch}</TabAbout>;
               return activeResourceTab === 'library'
                 ? <CorpusView kind="library" Component={TabLibrary} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</CorpusView>
                 : <CorpusView kind="glossary" Component={TabGlossary} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</CorpusView>;
@@ -6818,7 +6734,7 @@ export default function App() {
               {display.isRegion&&<p className="note-source px-4"><a href="#fiche-m5">{tr({fr:'Sources et limites',en:'Sources and limitations'},lang)} ↓</a> · <a href="#profile-downloads">{tr({fr:'Téléchargements',en:'Downloads'},lang)} ↓</a></p>}
               {(display.isRegion||mouvementLu==='m2')&&<section id="fiche-m2" data-mvt="m2" className="fiche-mvt">
                 <ProfileHeading index={1} lang={lang}/>
-                {!display.isRegion&&<p className="fiche-note profile-reading-note">{tr({fr:'Les effectifs issus de définitions, dates ou périmètres différents ne s’additionnent pas.',en:'Counts with different definitions, dates or coverage cannot be added.'},lang)} <a href="#national-profile-sources">{tr({fr:'Définitions et limites',en:'Definitions and limitations'},lang)} →</a></p>}
+                {!display.isRegion&&<p className="fiche-note profile-reading-note">{tr({fr:'L’examen de la situation démographique constitue un préalable à l’étude de la mobilité. Les recensements et les estimations documentent les populations résidentes selon des catégories qui peuvent différer, notamment la nationalité ou le lieu de naissance. Il convient donc de rapprocher ces observations sans additionner des effectifs établis selon des définitions, des dates ou des périmètres distincts.',en:'Understanding the demographic context is a prerequisite for studying mobility. Censuses and estimates document resident populations using categories that may differ, notably citizenship and birthplace. These observations should therefore be compared without adding counts established under different definitions, dates or scopes.'},lang)} <a href="#national-profile-sources">{tr({fr:'Définitions et limites',en:'Definitions and limitations'},lang)} →</a></p>}
                 <dl className="fiche-releve profile-measures">
                   {!display.isRegion&&<><NationalProfileSummary record={nationalRecord} iso2={display.iso2} error={nationalRecordError} lang={lang} populationFallback={display.population_2025==null?null:{indicator:{fr:"Population à mi-année",en:"Mid-year population"},value:display.population_2025,unit:{fr:"personnes",en:"people"},referenceDate:"2025",institution:"Banque mondiale / World Bank · SP.POP.TOTL",url:POP_SOURCE.url}}><NationalThemeEvidence record={nationalRecord} lang={lang} theme="demography" rest/></NationalProfileSummary></>}
                   {!display.isRegion&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Migrants internationaux dans la population',en:'International migrants in the population'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.evolution==null?'—':pourCent(display.evolution,lang)}</dd></div>}
@@ -6829,12 +6745,14 @@ export default function App() {
               </section>}
               {(display.isRegion||mouvementLu==='m1')&&<section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
                 <ProfileHeading index={0} lang={lang} />
+                <p className="fiche-note profile-reading-note" data-profile-intro="0">{tr({"fr": "L’étude des mobilités à l’échelle du territoire implique de distinguer plusieurs temporalités et formes de déplacement. Les séries de résidence retracent des populations à une date donnée, tandis que les opérations de suivi aux frontières renseignent sur des passages et que les sources relatives au déplacement forcé éclairent d’autres situations. Leur rapprochement doit respecter les périmètres propres à chaque mesure.", "en": "The study of mobility at the territorial level involves distinct time frames and forms of movement. Residence series describe populations at a given date, border monitoring documents crossings, and forced-displacement sources illuminate other situations. Comparing them requires attention to the scope of each measure."},lang)}</p>
                 {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="mobility" standalone/>}
                 <div className="fiche-paire">
                   <div className="fiche-bloc">
                     <span className="surtitre">
                     {tr({fr:'Série historique estimée · UN DESA',en:'Estimated historical series · UN DESA'},lang)}
                     </span>
+                  <p className="fiche-note" data-chart-reading="profile-history">{tr({fr:'La série retrace les effectifs de migrants internationaux résidant dans ce territoire aux dates indiquées. Une variation de stock ne correspond pas directement au nombre d’entrées ou de sorties.',en:'The series tracks counts of international migrants residing in this territory at the stated dates. A change in stock does not directly equal the number of arrivals or departures.'},lang)}</p>
                   <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
                     <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
                   </div>
@@ -6871,6 +6789,7 @@ export default function App() {
               {/* 03 — CE QUE ÇA PÈSE --------------------------------------- */}
               {(display.isRegion||['m3','m4'].includes(mouvementLu))&&<section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
                 <ProfileHeading index={2} lang={lang} />
+                <p className="fiche-note profile-reading-note" data-profile-intro="2">{tr({"fr": "Les mobilités entretiennent des relations étroites avec les marchés du travail et les économies des territoires. Les données relatives à l’emploi, à la participation économique et aux transferts financiers éclairent différentes dimensions de ces relations, sous réserve de distinguer les effectifs, les montants monétaires et leurs poids relatifs dans la population ou dans le produit intérieur brut.", "en": "Mobility is closely connected to labour markets and territorial economies. Evidence on employment, economic participation and financial transfers illuminates different aspects of those relationships, provided that counts, monetary amounts and their relative weights within the population or gross domestic product are distinguished."},lang)}</p>
                 <dl className="fiche-releve profile-measures">
                   {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="economy"/>}
                   <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Transferts reçus, part du PIB',en:'Remittances received, share of GDP'},lang)}<small><a href={REMITTANCE_SOURCE.url}>{tr({fr:'Banque mondiale',en:'World Bank'},lang)}</a> · {display.remittances_year||(display.isRegion?2024:'—')}</small></dt><dd>{display.remittances==null?'—':pourCent(display.remittances,lang)}</dd></div>
@@ -6896,6 +6815,7 @@ export default function App() {
               {/* 04 — CE QUE L’ÉTAT A SIGNÉ -------------------------------- */}
               {(display.isRegion||['m3','m4'].includes(mouvementLu))&&<section id="fiche-m4" data-mvt="m4" className="fiche-mvt">
                 <ProfileHeading index={3} lang={lang} />
+                <p className="fiche-note profile-reading-note" data-profile-intro="3">{tr({"fr": "Les conditions dans lesquelles les mobilités se déploient dépendent également des dispositions juridiques et administratives. Les engagements internationaux, régionaux et nationaux contribuent à définir les droits et les procédures applicables ; leur existence ne suffit toutefois pas à établir les conditions de leur exercice effectif.", "en": "The conditions in which mobility takes place also depend on legal and administrative provisions. International, regional and national commitments help define applicable rights and procedures; their existence alone does not establish the conditions in which those rights are exercised in practice."},lang)}</p>
                 {!display.isRegion&&<dl className="fiche-releve profile-measures"><NationalThemeEvidence record={nationalRecord} lang={lang} theme="administration"/></dl>}
 
                 {display.au_treaties && (() => {
@@ -7041,6 +6961,7 @@ export default function App() {
               {/* 05 — CE QU’ON SAIT EN SAVOIR ------------------------------ */}
               {(display.isRegion||mouvementLu==='m5')&&<section id="fiche-m5" data-mvt="m5" className="fiche-mvt">
                 <ProfileHeading index={4} lang={lang} />
+                <p className="fiche-note profile-reading-note" data-profile-intro="4">{tr({"fr": "Les sources réunies dans ce dossier renseignent sur les conditions de production des données auxquelles les analyses font référence. Le registre permet de retrouver les observations originales et de préciser leur définition, leur période et leur champ. Les mesures non localisées sont signalées afin de préserver la distinction entre une donnée manquante et un effectif nul.", "en": "The sources assembled in this file document the conditions under which the evidence used in the analyses was produced. The register provides access to original observations and clarifies their definitions, periods and scope. Measures that have not been located are identified to preserve the distinction between missing data and zero."},lang)}</p>
 
                 {display.iso2 && censusByCountry[display.iso2] ? (
                   <details className="national-inline-detail"><summary>{tr({fr:"Chronologie des recensements",en:"Census chronology"},lang)}</summary><CensusTimeline iso2={display.iso2} lang={lang} compact/></details>
