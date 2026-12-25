@@ -1,3 +1,4 @@
+import {documentMatches} from './documentSearch.js';
 // Search intents are navigation only. Never infer that a census table exists.
 export {SEARCH_PAGES} from './searchPages.js';
 const STOP=new Set('de du des la le les un une et en au aux dans pour sur the of a an and in for to by combien quel quels quelle quelles est ce que qui quoi comment ou y il sont ont how many much what which where do does is are was were'.split(' '));
@@ -31,8 +32,14 @@ export function rankSearchItems(index,query,normalize){
   const contains=(text,terms,t)=>t.length<=2?terms.includes(t):text.includes(t)||terms.includes(t);
   const direct=tokens.every(t=>contains(f.cle,indexedWords,t));
   const fallback=nameMatch&&(doc||demographic||economy||mobility||rights);
-  if(!direct&&!fallback)return [];
+  const metadataMatch=['source','terme'].includes(f.type)&&documentMatches(text,f.cle);
+  if(!direct&&!fallback&&!metadataMatch)return [];
   const profileAnchor=!nameMatch?'':doc?'#national-profile-sources':rights?'#fiche-m4':mobility?'#fiche-m1':economy?'#fiche-m3':demographic&&(!direct||/\b(?:foreign|born|etranger|etrangers|nes|nationalite|birthplace|citizenship)\b/.test(text))?'#fiche-m2':'';
-  return [{...f,rang:title===text||nameMatch?0:title.startsWith(text)?1:tokens.every(t=>contains(title,titleWords,t))?2:3,documentIntent:!!(nameMatch&&doc),profileAnchor}];
+  // A second destination is an actual documentary search, not a claim that
+  // the requested statistic has already been located.
+  const names=nameMatch?new Set(f.aliases.flatMap(n=>words(normalize(n)))):null;
+  const generic=new Set(['rgph','recensement','recensements','census','registre','register','source','sources','rapport','rapports','report','reports','donnees','data','fiche','profile','pays','country','statistiques','statistics']);
+  const documentQuery=names&&(doc||demographic||economy||mobility||rights)?(String(query).match(/[\p{L}\p{N}]+/gu)||[]).filter(original=>{const t=normalize(original);return t.length>1&&!STOP.has(t)&&!generic.has(t)&&!names.has(t)&&t!==f.iso2;}).join(' ').slice(0,160):'';
+  return [{...f,rang:title===text||nameMatch?0:title.startsWith(text)?1:tokens.every(t=>contains(title,titleWords,t))?2:3,documentIntent:!!(nameMatch&&doc),profileAnchor,documentQuery}];
  }).sort((a,b)=>a.rang-b.rang||a.titre.length-b.titre.length);
 }

@@ -201,3 +201,7 @@
 #contenu .national-results-line p{margin:0;scroll-margin-top:10rem}
 #contenu .national-results-line .national-show-all{margin:0;min-height:2rem}
 #contenu #national-search-hint{margin:0;flex:1 1 100%}
+@media screen {
+ #contenu .national-filter-export{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin:.25rem 0 .5rem}
+ #contenu .national-filter-export button{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;font-size:var(--reference-size);white-space:normal;text-align:start;padding:.35rem .6rem}
+}

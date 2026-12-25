@@ -1,3 +1,5 @@
+import {LIBRARY_TYPE_GROUPS,libraryMatches,glossaryDocumentMatches} from './data/documentSearch.js';
+import useDocumentView from './useDocumentView.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from './navigationHistory.js';
 import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
@@ -3019,7 +3021,7 @@ const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData
     titre: tr({ fr: t.term, en: (t.en_term || t.term) }, lang),
     contexte: L(g.category),
     aller: { tab: 'about', view:'glossary', id:t.term },
-    mots: `${t.term} ${t.en_term || ''} ${t.fr || ''} ${t.en || ''} ${D(g.category)}`,
+    mots: `${t.term} ${t.en_term || ''} ${t.fr || ''} ${t.en || ''} ${D(g.category)} ${D(t.source)} ${t.source?.url||''}`,
   })));
 
   (libraryData || []).forEach(s => (s.items || []).forEach(it => fiches.push({
@@ -3028,7 +3030,7 @@ const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData
     contexte: `${L(s.section)}${it.year ? ` · ${it.year}` : ''}`,
     aller: { tab: 'about', view:'library', id:it.title },
     lien: it.url,
-    mots: `${it.title} ${D(it.desc)} ${D(s.section)}`,
+    mots: `${it.title} ${D(it.desc)} ${D(s.section)} ${it.year||''} ${D(it.type)} ${it.url||''}`,
   })));
 
   return fiches.map(f => ({ ...f, cle: sansAccents(f.mots) }));
@@ -3058,6 +3060,22 @@ const RechercheGlobale = ({ lang }) => {
   const [limit, setLimit] = useState(20);
   const ref = useRef(null);
   const champRef = useRef(null);
+  const dialogRef=useRef(null);
+  const [searchTop,setSearchTop]=useState(null);
+  const dismiss=()=>{
+    dialogRef.current?.close();setOuvert(false);
+    requestAnimationFrame(()=>ref.current?.querySelector('.recherche-btn')?.focus({preventScroll:true}));
+  };
+  useLayoutEffect(()=>{
+    if(!ouvert||!dialogRef.current)return;
+    const dialog=dialogRef.current,header=ref.current?.closest('.nav-chrome');
+    const measure=()=>setSearchTop(Math.ceil(header?.getBoundingClientRect().bottom||0));
+    measure();
+    const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
+    if(header)observer?.observe(header);window.addEventListener('resize',measure);
+    if(!dialog.open)dialog.showModal();champRef.current?.focus({preventScroll:true});
+    return()=>{observer?.disconnect();window.removeEventListener('resize',measure);if(dialog.open)dialog.close();};
+  },[ouvert]);
 
   const [searchCorpus,setSearchCorpus]=useState(cachedSearchCorpus);
   const [searchMeta,setSearchMeta]=useState(null);
@@ -3088,7 +3106,8 @@ const RechercheGlobale = ({ lang }) => {
 
   const vus = filtre ? resultats.filter(r => r.type === filtre) : resultats;
 
-  const chooseResult=r=>{setOuvert(false);setQ('');setFiltre(null);setLimit(20);followSearchResult(searchResultPath(r,lang));};
+  const openResult=href=>{dialogRef.current?.close();setOuvert(false);setQ('');setFiltre(null);setLimit(20);followSearchResult(href);};
+  const chooseResult=r=>openResult(searchResultPath(r,lang));
   const focusResult=(index)=>{
     const buttons=[...(ref.current?.querySelectorAll('.recherche-liste li>a,.recherche-liste li>button')||[])];
     buttons[Math.max(0,Math.min(buttons.length-1,index))]?.focus({preventScroll:false});
@@ -3097,7 +3116,7 @@ const RechercheGlobale = ({ lang }) => {
   useEffect(() => {
     const dehors = (e) => { if (!ref.current?.contains(e.target)) setOuvert(false); };
     const clavier = (e) => {
-      if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) { setOuvert(false);ref.current.querySelector('.recherche-btn')?.focus(); }
+      if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) { e.preventDefault();dialogRef.current?.close();setOuvert(false);requestAnimationFrame(()=>ref.current?.querySelector('.recherche-btn')?.focus({preventScroll:true})); }
       // Barre oblique : le raccourci de recherche le plus repandu.
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.activeElement?.isContentEditable && !document.querySelector('dialog[open],.reader[aria-modal=true]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
         e.preventDefault(); setOuvert(true); setTimeout(() => champRef.current?.focus(), 20);
@@ -3119,7 +3138,9 @@ const RechercheGlobale = ({ lang }) => {
       </button>
 
       {ouvert && (
-        <div className="recherche-panneau">
+        <dialog ref={dialogRef} className="recherche-panneau" aria-label={L('Recherche sur la plateforme','Search the platform')}
+          style={searchTop?{'--search-panel-top':searchTop+'px'}:undefined}
+          onCancel={e=>{e.preventDefault();dismiss()}} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
           <div className="search-bar">
           <input
             ref={champRef}
@@ -3132,7 +3153,7 @@ const RechercheGlobale = ({ lang }) => {
             className="recherche-champ"
           />
           <button type="button" aria-label={L('Fermer la recherche','Close search')}
-            onClick={()=>{setOuvert(false);ref.current.querySelector('.recherche-btn')?.focus()}}><X size={18}/></button>
+            onClick={dismiss}><X size={18}/></button>
           </div>
 
           {(!searchCorpus||!searchMeta) && <div className="corpus-search-status">
@@ -3169,6 +3190,12 @@ const RechercheGlobale = ({ lang }) => {
                         <span className="recherche-titre">{r.titre}</span>
                         <span className="recherche-ctx">{r.documentIntent?L("Registre du pays","Country register"):r.profileAnchor==='#fiche-m4'?L("Fiche pays · entrée et séjour","Country profile · entry and stay"):r.profileAnchor==='#fiche-m1'?L("Fiche pays · géographie et flux","Country profile · geography and flows"):r.profileAnchor==='#fiche-m3'?L("Fiche pays · économie et droits","Country profile · economy and rights"):r.profileAnchor==='#fiche-m2'?L("Fiche pays · population","Country profile · population"):r.contexte}</span>
                       </a>
+                      {r.type==='pays'&&r.documentQuery&&(()=>{
+                        const href=searchResultPath({...r,profileAnchor:''},lang)+'?'+new URLSearchParams({nq:r.documentQuery})+'#national-profile-sources';
+                        return <a className="recherche-dossier-action" href={href} onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openResult(href)}}}>
+                          {L('Chercher dans les observations','Search country observations')} · {r.documentQuery} →
+                        </a>;
+                      })()}
                     </li>
                   ))}
                   {vus.length>limit && <li><button type="button" onClick={()=>setLimit(n=>n+20)}>
@@ -3178,7 +3205,7 @@ const RechercheGlobale = ({ lang }) => {
               )}
             </>
           )}
-        </div>
+        </dialog>
       )}
     </div>
   );
@@ -4927,21 +4954,10 @@ const LibraryCard = ({ item, lang, essential = false }) => {
 };
 
 const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children, entry=null }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeFilter, setActiveFilter] = useState('all');
-  // Les trois axes sont ouverts à la recherche dans une seule ligne de filtres.
-  const [filtreType, setFiltreType] = useState('tous');
-  const [filtrePeriode, setFiltrePeriode] = useState('toutes');
-  const [seulementEssentielles, setSeulementEssentielles] = useState(()=>!entry&&(!location.hash||location.hash==='#telechargements'));
-  useEffect(()=>{const reveal=()=>{if(location.hash&&location.hash!=='#telechargements'){setSeulementEssentielles(false);setActiveFilter('all');setSearchTerm('');setFiltreType('tous');setFiltrePeriode('toutes');}};window.addEventListener('hashchange',reveal);return ()=>window.removeEventListener('hashchange',reveal);},[]);
-
-  const FAMILLES_TYPE = {
-    donnees:   { fr: 'Données', en: 'Data',        types: ['Base de données', 'Norme statistique', 'Enquête'] },
-    rapports:  { fr: 'Rapports', en: 'Reports',      types: ['Rapport', 'Document de travail', 'Cadre politique'] },
-    institut:  { fr: 'Institutions', en: 'Institutions', types: ['CER', "Agence de l’UA"] },
-    droit:     { fr: 'Droit', en: 'Law',             types: ['Instrument juridique', 'Pacte mondial'] },
-    recherche: { fr: 'Recherche', en: 'Research',    types: ['Article académique', 'Ouvrage', 'Thèse', 'Ouvrage collectif', "Chapitre d’ouvrage"] },
-  };
+  const [view,updateView]=useDocumentView('library',libraryData.length,Boolean(entry));
+  const {query:searchTerm,collection:activeFilter,type:filtreType,period:filtrePeriode,scope:activeScope}=view;
+  const seulementEssentielles=activeScope==='essential';
+  const FAMILLES_TYPE=LIBRARY_TYPE_GROUPS;
   const PERIODES = {
     recent: { fr: 'Depuis 2020', en: 'Since 2020', test: (a) => a >= 2020 },
     dix:    { fr: '2010–2019', en: '2010–2019', test: (a) => a >= 2010 && a < 2020 },
@@ -4955,10 +4971,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
   const nbEssentiels = essentials.length;
 
   const query = searchTerm.trim().toLowerCase();
-  const matchesSearch = (item) => {
-    if (!query) return true;
-    return sansAccents(item.title).includes(sansAccents(query)) || sansAccents(item.desc.fr).includes(sansAccents(query)) || sansAccents(item.desc.en).includes(sansAccents(query));
-  };
+  const matchesSearch=(item,section)=>!query||libraryMatches(item,section,query);
 
   const passeType = (it) => {
     if (filtreType === 'tous') return true;
@@ -4969,11 +4982,11 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
     const a = Number(it.year);
     return !Number.isNaN(a) && PERIODES[filtrePeriode].test(a);
   };
-  const retenu = (it) => matchesSearch(it) && passeType(it) && passePeriode(it)
+  const retenu = (it,section) => matchesSearch(it,section) && passeType(it) && passePeriode(it)
     && (!seulementEssentielles || it.essential);
 
   const filteredSections = libraryData
-    .map((section, idx) => ({ ...section, idx, items: section.items.filter(retenu) }))
+    .map((section, idx) => ({ ...section, idx, items: section.items.filter(it=>retenu(it,section.section)) }))
     .filter(section => (activeFilter === 'all' || activeFilter === String(section.idx)) && section.items.length > 0);
   const nbResultats = filteredSections.reduce((n, s) => n + s.items.length, 0);
 
@@ -4981,11 +4994,8 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
 
   const L = faireL(lang);
   const hasFilters = !!query || activeFilter!=='all' || filtreType!=='tous' || filtrePeriode!=='toutes';
-  const clearFilters = () => {
-    setSearchTerm(''); setActiveFilter('all'); setFiltreType('tous'); setFiltrePeriode('toutes'); setSeulementEssentielles(false);
-  };
-
-  const scope=essential=>{clearFilters();setSeulementEssentielles(essential);};
+  const clearFilters=()=>updateView({query:'',collection:'all',type:'tous',period:'toutes',scope:'all'});
+  const scope=essential=>updateView({query:'',collection:'all',type:'tous',period:'toutes',scope:essential?'essential':'all'});
   return (
     <section className="library-editorial animate-in fade-in duration-500">
       {children}
@@ -5004,7 +5014,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
             type="search"
             placeholder={L("Une source, un auteur, un mot-clé…","A source, author, keyword…")}
             value={searchTerm}
-            onChange={e=>{setSearchTerm(e.target.value);if(e.target.value.trim())setSeulementEssentielles(false);}}
+            onChange={e=>updateView({query:e.target.value,...(e.target.value.trim()?{scope:'all'}:{})})}
           />
         </div>
         <div className="resource-index library-scope" role="group" aria-label={L('Étendue de la bibliothèque','Library scope')}>
@@ -5015,6 +5025,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
           <div className="library-result-count">
             <span aria-live="polite">{nbResultats===totalDocs?L(`${totalDocs} références`,`${totalDocs} references`):L(`${nbResultats} sur ${totalDocs} références`,`${nbResultats} of ${totalDocs} references`)}</span>
             {hasFilters&&<button type="button" className="library-clear print:hidden" onClick={clearFilters}><X size={15} aria-hidden="true"/>{L('Effacer les filtres','Clear filters')}</button>}
+            {(hasFilters||!seulementEssentielles)&&<PermanentLink lang={lang} path={location.pathname+location.search} label={L('Lien de la sélection','Link to this selection')}/>}
           </div>
         </div>
         <details className="library-filters-disclosure">
@@ -5022,21 +5033,21 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
         <div className="library-filter-fields">
           <label>
             <span>{L('Famille','Collection')}</span>
-            <select value={activeFilter} onChange={e=>{setActiveFilter(e.target.value);setSeulementEssentielles(false);}}>
+            <select value={activeFilter} onChange={e=>updateView({collection:e.target.value,scope:'all'})}>
               <option value="all">{L('Toutes les familles','All collections')} ({totalDocs})</option>
               {libraryData.map((section,idx)=><option key={idx} value={String(idx)}>{tr(section.section,lang)} ({section.items.length})</option>)}
             </select>
           </label>
           <label>
             <span>{L('Type','Type')}</span>
-            <select value={filtreType} onChange={e=>{setFiltreType(e.target.value);setSeulementEssentielles(false);}}>
+            <select value={filtreType} onChange={e=>updateView({type:e.target.value,scope:'all'})}>
               <option value="tous">{L('Tous les types','All types')}</option>
               {Object.entries(FAMILLES_TYPE).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
             </select>
           </label>
           <label>
             <span>{L('Période','Period')}</span>
-            <select value={filtrePeriode} onChange={e=>{setFiltrePeriode(e.target.value);setSeulementEssentielles(false);}}>
+            <select value={filtrePeriode} onChange={e=>updateView({period:e.target.value,scope:'all'})}>
               <option value="toutes">{L('Toutes les périodes','All periods')}</option>
               {Object.entries(PERIODES).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
             </select>
@@ -5262,9 +5273,8 @@ const TabDataStats=React.lazy(loadDataPage);
 
 const GLOSSARY_START=new Set(['Migration','Migration internationale','Migration interne','Migration de travail','Migrant international','Réfugié','Demandeur d’asile','Personne déplacée interne (PDI)','Apatride','Corridor migratoire','Gouvernance des migrations','Transferts de fonds (Remittances)']);
 const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, children,entry=null }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [glossaryScope,setGlossaryScope]=useState(()=>entry||(location.hash&&location.hash!=='#telechargements')?'all':'essential');
-  useEffect(()=>{const reveal=()=>{if(location.hash&&location.hash!=='#telechargements'){setGlossaryScope('all');setSearchTerm('');}};window.addEventListener('hashchange',reveal);return ()=>window.removeEventListener('hashchange',reveal);},[]);
+  const [view,updateView]=useDocumentView('glossary',0,Boolean(entry));
+  const {query:searchTerm,scope:glossaryScope}=view;
   const query = searchTerm.trim().toLowerCase();
   const [expanded,setExpanded] = useState(false);
   const L = faireL(lang);
@@ -5272,7 +5282,7 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
     .map(cat => ({
       ...cat,
       terms: cat.terms
-        .filter(t => query?(sansAccents(t.term).includes(sansAccents(query)) || sansAccents(t.en_term).includes(sansAccents(query)) || sansAccents(t.fr).includes(sansAccents(query)) || sansAccents(t.en).includes(sansAccents(query))):(glossaryScope==='all'||GLOSSARY_START.has(t.term)))
+        .filter(t => query?glossaryDocumentMatches(t,cat.category,query):(glossaryScope==='all'||GLOSSARY_START.has(t.term)))
         .sort((a, b) => (tr({ fr: a.term, en: a.en_term }, lang)).localeCompare(tr({ fr: b.term, en: b.en_term }, lang)))
     }))
     .filter(cat => cat.terms.length > 0);
@@ -5296,14 +5306,16 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
           <Search size={20} aria-hidden="true"/>
           <input id="glossary-search-input" type="search"
             placeholder={L('Un terme, une définition, un mot-clé…','A term, definition or keyword…')}
-            value={searchTerm} onChange={e=>{setSearchTerm(e.target.value);if(e.target.value.trim())setGlossaryScope('all');}}/>
+            value={searchTerm} onChange={e=>updateView({query:e.target.value,...(e.target.value.trim()?{scope:'all'}:{})})}/>
         </div>
         <div className="resource-index glossary-scope" role="group" aria-label={L('Étendue du glossaire','Glossary scope')}>
-          <button type="button" aria-pressed={!query&&glossaryScope==='essential'} onClick={()=>{setSearchTerm('');setGlossaryScope('essential');setExpanded(false);}}><span>{L('Pour commencer','Start here')}</span><b>{GLOSSARY_START.size}</b></button>
-          <button type="button" aria-pressed={!query&&glossaryScope==='all'} onClick={()=>{setSearchTerm('');setGlossaryScope('all');setExpanded(false);}}><span>{L('Toutes les notions','All terms')}</span><b>{totalTerms}</b></button>
+          <button type="button" aria-pressed={!query&&glossaryScope==='essential'} onClick={()=>{updateView({query:'',scope:'essential'});setExpanded(false);}}><span>{L('Pour commencer','Start here')}</span><b>{GLOSSARY_START.size}</b></button>
+          <button type="button" aria-pressed={!query&&glossaryScope==='all'} onClick={()=>{updateView({query:'',scope:'all'});setExpanded(false);}}><span>{L('Toutes les notions','All terms')}</span><b>{totalTerms}</b></button>
         </div>
         <div className="glossary-search-foot">
           <div className="library-result-count glossary-result-count" role="status">{L(`${shownTerms} sur ${totalTerms} termes`,`${shownTerms} of ${totalTerms} terms`)}</div>
+          {query&&<button type="button" className="library-clear print:hidden" onClick={()=>updateView({query:'',scope:'all'})}>{L('Effacer','Clear')}</button>}
+          {(query||glossaryScope==='all')&&<PermanentLink lang={lang} path={location.pathname+location.search} label={L('Lien de la sélection','Link to this selection')}/>}
           {!query&&<button type="button" className="gloss-toggle print:hidden" aria-pressed={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?L('Replier les définitions','Collapse definitions'):L('Afficher les définitions','Show definitions')}</button>}
         </div>
       </section>
@@ -5902,6 +5914,14 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
     for(const key of ['comparaison','zone','pays','nmetric','na','nb']) if(incoming.has(key))q.set(key,incoming.get(key));
   }
   if(tab==='sources'&&sameTopic&&new URLSearchParams(location.search).get('sourceview')==='methods')q.set('sourceview','methods');
+  if(tab==='about'&&sameTopic&&['library','glossary'].includes(topic)){
+    const incoming=new URLSearchParams(location.search);
+    for(const key of topic==='library'?['q','scope','collection','type','period']:['q','scope'])if(incoming.has(key))q.set(key,incoming.get(key));
+  }
+  if(tab==='atlas'&&detail&&sameTopic){
+    const nq=new URLSearchParams(location.search).get('nq');if(nq?.trim())q.set('nq',nq.slice(0,160));
+  }
+
   const choice=tab==='mobilites'?(topic==='contraintes'?'population':topic==='climat'?'displacement':null):tab==='governance'&&topic==='matrix'?'stayview':null;
   if(choice&&sameTopic){const v=readChoice(choice,location.search);if(v!==readChoice(choice,''))q.set(choice,v);}
   const corridorView=(tab==='mobilites'&&detail==='corridors')||(tab==='atlas'&&couche==='corridors');

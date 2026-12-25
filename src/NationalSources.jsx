@@ -1,3 +1,4 @@
+import {nationalSearchQuery} from './data/documentSearch.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import React,{useEffect,useMemo,useState,useRef} from 'react';
 import MenuSheet from './MenuSheet.jsx';
@@ -100,10 +101,29 @@ function NationalPagination({page,setPage,total,lang}){
 }
 export function NationalProfileSources({iso2,lang='fr',initialData}){
  const L=faireL(lang), {data,error}=useRecord(iso2+'.json',initialData);
- const [query,setQuery]=useState(''),[theme,setTheme]=useState('all'),[category,setCategory]=useState('all'),[report,setReport]=useState('all'),[referenceOnly,setReferenceOnly]=useState(false),[page,setPage]=useState(0);
+ const [query,setQuery]=useState(()=>nationalSearchQuery(location.search)),[theme,setTheme]=useState('all'),[category,setCategory]=useState('all'),[report,setReport]=useState('all'),[referenceOnly,setReferenceOnly]=useState(false),[page,setPage]=useState(0);
  const [filtersOpen,setFiltersOpen]=useState(false);
+ const [exportState,setExportState]=useState('ready');
  const anchor=useRef(null), resultsStart=useRef(null), pageJump=useRef(false);
- useEffect(()=>{setQuery('');setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);},[iso2]);
+ useEffect(()=>{
+  setExportState('ready');setQuery(nationalSearchQuery(location.search));setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);
+ },[iso2]);
+ function updateQuery(next){
+  setQuery(next);setPage(0);
+  const url=new URL(location.href);
+  const q=next.trim().slice(0,160);
+  if(q)url.searchParams.set('nq',q);else url.searchParams.delete('nq');
+  if(/^#national-(?:observation-|profile-sources--)/.test(url.hash))url.hash='national-profile-sources';
+  if(url.href!==location.href)history.replaceState(history.state,'',url);
+ }
+ useEffect(()=>{
+  const restore=()=>{
+   const c=nationalIndex[iso2];
+   if(!c||![countrySlug(c.countryFr),countrySlug(c.countryEn)].includes(location.pathname.split('/').at(-1)))return;
+   if(location.hash==='#national-profile-sources'||!location.hash){setQuery(nationalSearchQuery(location.search));setPage(0);}
+  };
+  window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore);
+ },[iso2]);
  const all=useMemo(()=>nationalObservations(data,{numericOnly:false}),[data]);
  const groups=useMemo(()=>groupNationalRows(all,lang),[all,lang]);
  const ordered=useMemo(()=>flattenNationalGroups(groups),[groups]);
@@ -124,8 +144,20 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
  function changePage(next){pageJump.current=true;setPage(next);}
  useEffect(()=>{if(pageJump.current){pageJump.current=false;resultsStart.current?.focus({preventScroll:true});resultsStart.current?.scrollIntoView({block:'start'});}},[visible.current]);
  const activeFilters=Boolean(query.trim()||theme!=='all'||category!=='all'||report!=='all'||referenceOnly);
- function resetSearch(){resultsStart.current?.focus({preventScroll:true});setQuery('');setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);}
+ function resetSearch(){resultsStart.current?.focus({preventScroll:true});updateQuery('');setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);}
  const reports=useMemo(()=>groupNationalRows(visible.rows,lang,false),[visible.rows,lang]);
+ async function exportFiltered(){
+  if(exportState==='busy'||!rows.length)return;
+  setExportState('busy');
+  try{
+   const ids=rows.map(r=>r.source.observationId),{selectNationalCSV}=await import('./data/filteredNationalCSV.js');
+   const response=await fetch(root+iso2+'.csv');if(!response.ok)throw Error('Country CSV unavailable');
+   const exact=selectNationalCSV(await response.text(),ids);
+   const url=URL.createObjectURL(new Blob([exact],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
+   a.href=url;a.download='AMH-'+iso2+'-selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);setExportState('ready');
+  }catch(err){console.error('Filtered CSV unavailable',err);setExportState('error');}
+ }
+
  const filteredDocuments=useMemo(()=>new Set(rows.map(r=>nationalReportKey(r.source))).size,[rows]);
  useEffect(()=>{
   const handle=()=>{
@@ -152,7 +184,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
    {!data?<ErrorOrLoading error={error} lang={lang}/>:<>
      <p>{L('Les valeurs sont regroupées par rapport et tableau. Chaque ligne indique sa source, sa définition et son périmètre. Le producteur d’origine est distingué d’une coproduction ou d’une republication ; si l’origine n’a pas été établie, elle reste non qualifiée.','Values are grouped by report and table. Each row gives its source, definition and coverage. Original production is distinguished from joint production or republication; where origin could not be established, it is left unqualified.')}</p>
      <div className="national-register-controls national-profile-filter">
-       <label><span>{L('Rechercher dans ce dossier','Search this dossier')}</span><div className="national-search"><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}} placeholder={L('Indicateur, année, rapport, tableau…','Indicator, year, report, table…')} aria-describedby="national-search-hint"/></div></label>
+       <label><span>{L('Rechercher dans ce dossier','Search this dossier')}</span><div className="national-search"><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder={L('Indicateur, année, rapport, tableau…','Indicator, year, report, table…')} aria-describedby="national-search-hint"/></div></label>
        <small id="national-search-hint" className="note-source">{L('Recherche en français et en anglais, y compris les références de tableaux.','Search in French and English, including table references.')}</small>
      </div>
      <div className="national-observation-mode" role="group" aria-label={L('Observations à afficher','Observations to display')}>
@@ -170,6 +202,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
        </div>
      </details>
      <div className="national-results-line"><p ref={resultsStart} role="status" tabIndex={-1} className="note-source">{fmt(rows.length,lang)} / {fmt(all.length,lang)} {L('observations','observations')} · {fmt(filteredDocuments,lang)} {L('documents','documents')} · {fmt(rows.filter(r=>Number.isFinite(r.source.value)).length,lang)} {L('valeurs chiffrées','numerical values')}</p>{activeFilters&&<button className="national-show-all" type="button" onClick={resetSearch}>{L('Tout effacer','Clear all')}</button>}</div>
+     {activeFilters&&rows.length>0&&<div className="national-filter-export print:hidden"><button type="button" className="barre-section-csv" onClick={exportFiltered} disabled={exportState==='busy'} aria-busy={exportState==='busy'}><Download size={14} aria-hidden="true"/>{exportState==='busy'?L('Préparation du CSV…','Preparing CSV…'):L('Observations filtrées (CSV)','Filtered observations (CSV)')} · {fmt(rows.length,lang)}</button>{exportState==='error'&&<small role="alert">{L('Le CSV n’a pas pu être extrait. Les données originales restent disponibles.','The CSV could not be extracted. The original data remain available.')}</small>}</div>}
      <NationalPagination page={visible} setPage={changePage} total={rows.length} lang={lang}/>
      {!rows.length&&<p>{L('Aucune observation ne correspond aux filtres.','No observation matches these filters.')}</p>}
      {reports.map(({source,rows:reportRows,tables})=><section className="national-document" key={source.reportKey||source.url}>
