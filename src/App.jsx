@@ -1,3 +1,4 @@
+import DataTableViewport from './DataTableViewport.jsx';
 import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from './navigationHistory.js';
 import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
 import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
@@ -5214,8 +5215,8 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
           {lignes.length > 0 && (
             /* La table dit deux choses de chaque source, et la seconde compte
                autant que la premiere : ce qu’elle ne voit pas. */
-            <div className="orientation-table overflow-x-auto" tabIndex={0} role="region" aria-label={faireL(lang)("Tableau de données, défilement horizontal possible","Data table, horizontal scrolling available")}>
-              <table className="w-full text-[13px] border-collapse">
+            <DataTableViewport lang={lang} className="orientation-table overflow-x-auto" label={faireL(lang)('Tableau des définitions et des sources','Definitions and sources table')}>
+        <table className="w-full text-[13px] border-collapse">
                 <caption className="sr-only">{tr(titre,lang)}</caption>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -5240,7 +5241,7 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
                   ))}
                 </tbody>
               </table>
-            </div>
+            </DataTableViewport>
           )}
 
           {pied && (

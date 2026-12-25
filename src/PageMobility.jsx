@@ -1,3 +1,4 @@
+import DataTableViewport from './DataTableViewport.jsx';
 import {tr,faireL} from "./i18n/tr";
 import {MobilityStory} from "./SectionStory.jsx";
 import React,{useMemo} from "react";
@@ -542,8 +543,8 @@ const TabLabour = ({ text, lang, children, context }) => {
 <Reveal delay={25}>
         <div className="labour-supplement">
           {/* Releve comparatif : uniquement les points effectivement publies. */}
-          <div className="bg-white border border-slate-200 overflow-x-auto" tabIndex={0} role="region" aria-label={L("Tableau de données, défilement horizontal possible","Data table, horizontal scrolling available")}>
-            <table className="w-full text-[13px]">
+          <DataTableViewport lang={lang} className="bg-white border border-slate-200 overflow-x-auto labour-edition-viewport" label={faireL(lang)('Comparaison des éditions JLMP','Comparison of JLMP editions')}>
+        <table className="w-full text-[13px]">
               <caption className="table-titre">
                 {L("Rapport continental sur les statistiques de migration de travail : 3e édition (données 2019) et 4e édition (données 2022).",
                    "Continental report on labour migration statistics: 3rd edition (2019 data) and 4th edition (2022 data).")}
@@ -579,7 +580,7 @@ const TabLabour = ({ text, lang, children, context }) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </DataTableViewport>
 
         </div>
       </Reveal>
@@ -679,8 +680,8 @@ const TabLabour = ({ text, lang, children, context }) => {
               </div>
   
               <EditorialDepth title={L('Tableau complet · 54 pays','Full table · 54 countries')}>
-              <div className="overflow-x-auto border border-slate-200" tabIndex={0} role="region" aria-label={faireL(lang)("Tableau de données, défilement horizontal possible","Data table, horizontal scrolling available")}>
-                <table className="w-full text-[12px]">
+              <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200" label={faireL(lang)('Ratifications OIT par pays','ILO ratifications by country')} sticky long>
+        <table className="w-full text-[12px]">
                   <caption className="table-titre">
                     {L("Ratifications des instruments de l’OIT par pays et par catégorie.",
                        "Ratifications of ILO instruments by country and category.")}
@@ -709,7 +710,7 @@ const TabLabour = ({ text, lang, children, context }) => {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </DataTableViewport>
               </EditorialDepth>
             </div>
   

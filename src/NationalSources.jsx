@@ -1,3 +1,4 @@
+import DataTableViewport from './DataTableViewport.jsx';
 import React,{useEffect,useMemo,useState,useRef} from 'react';
 import MenuSheet from './MenuSheet.jsx';
 import PermanentLink from './PermanentLink.jsx';
@@ -175,15 +176,15 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
        <header><h4><SourceLink source={source} lang={lang}/></h4><small>{L('Publication','Published')}: {source.publicationDate||missing(lang)} · {fmt(reportRows.length,lang)} {reportRows.length===1?L('observation','observation'):L('observations','observations')}</small></header>
        {[...tables.entries()].map(([table,tableRows])=><div className="national-document-table" key={table}>
         <h5>{table}</h5>
-        <div className="national-table-scroll" role="region" tabIndex={0} aria-label={table}>
-        <table className="national-source-table national-observation-table">
-         <thead><tr><th scope="col">{L('Indicateur / période','Indicator / period')}</th><th scope="col">{L('Valeur','Value')}</th><th scope="col">{L('Définition, périmètre et limites','Definition, coverage and limitations')}</th></tr></thead>
-         <tbody>{tableRows.map(({source:s,category:k,index})=><tr key={s.observationId||k+index} id={'national-observation-'+s.observationId}>
-           <th scope="row">{pick(s.indicator,lang)}<small>{s.referenceDate||missing(lang)} · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/></th>
-           <td><strong>{formatValue(s,lang)}</strong></td>
-           <td>{pick(s.definition,lang)} {pick(s.method,lang)} {pick(s.territorialScope,lang)}<small>{nationalOriginLabel(s,lang)} · {comparisonName(s.comparability,lang)}. {pick(s.limitation,lang)} · {referenceStatus(s.sourceStatus,lang)}</small></td>
+        <DataTableViewport lang={lang} className="national-table-scroll" label={table}>
+        <table className="national-source-table national-observation-table" role="table" aria-label={table}>
+         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{L('Indicateur / période','Indicator / period')}</th><th role="columnheader" scope="col">{L('Valeur','Value')}</th><th role="columnheader" scope="col">{L('Définition, périmètre et limites','Definition, coverage and limitations')}</th></tr></thead>
+         <tbody role="rowgroup">{tableRows.map(({source:s,category:k,index})=><tr role="row" key={s.observationId||k+index} id={'national-observation-'+s.observationId}>
+           <th role="rowheader" scope="row">{pick(s.indicator,lang)}<small>{s.referenceDate||missing(lang)} · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/></th>
+           <td role="cell"><strong>{formatValue(s,lang)}</strong></td>
+           <td role="cell">{pick(s.definition,lang)} {pick(s.method,lang)} {pick(s.territorialScope,lang)}<small>{nationalOriginLabel(s,lang)} · {comparisonName(s.comparability,lang)}. {pick(s.limitation,lang)} · {referenceStatus(s.sourceStatus,lang)}</small></td>
          </tr>)}</tbody>
-        </table></div>
+        </table></DataTableViewport>
        </div>)}
      </section>)}
      <NationalPagination page={visible} setPage={changePage} total={rows.length} lang={lang}/>

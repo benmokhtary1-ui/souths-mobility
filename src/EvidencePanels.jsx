@@ -1,3 +1,4 @@
+import DataTableViewport from './DataTableViewport.jsx';
 import {PageExport} from './PageExports.jsx';
 import {ghanaSeries,ghanaURL} from "./data/measurement.js";
 import {ArrowUpRight} from 'lucide-react';
@@ -209,9 +210,9 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     </div>
     <details><summary data-chapter="">{L('Valeurs par pays','Country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.')}</p>
-      <table className="compare-values"><thead><tr><th scope="col">{L('Pays · ISO','Country · ISO')}</th><th scope="col">{label(x)}</th><th scope="col">{label(y)}</th></tr></thead>
+      <DataTableViewport lang={lang} label={L('Valeurs des indicateurs par pays','Indicator values by country')} sticky long><table className="compare-values"><thead><tr><th scope="col">{L('Pays · ISO','Country · ISO')}</th><th scope="col">{label(x)}</th><th scope="col">{label(y)}</th></tr></thead>
         <tbody>{[...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=><tr key={r.iso}><th scope="row">{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}{matched&&ranks[r.iso]&&<small>{rankLabel(ranks[r.iso].x)}</small>}</td><td>{f(r.y)}{matched&&ranks[r.iso]&&<small>{rankLabel(ranks[r.iso].y)}</small>}</td></tr>)}</tbody>
-      </table>
+      </table></DataTableViewport>
     </details>
     <Sources lang={lang} items={[...new Map([x,y].flatMap(k=>comparisonSources[k]||[{label:producers[k]+' · '+label(k),url:measures[k][3]}]).map(m=>[m.url,m])).values()]}/>
     <div className="evidence-links">
@@ -319,8 +320,8 @@ export function Coverage({lang,exportRows}){
     <p>{L('Selon l’indicateur, le nombre de pays documentés varie de '+min+' à '+max+'. Pour comparer deux séries, on ne retient que les pays présents dans les deux. Changer d’indicateur peut donc changer le groupe étudié.','Depending on the indicator, coverage varies from '+min+' to '+max+' countries. Only countries present in both series enter a comparison. Choosing another indicator can therefore change the group being studied.')}</p>
     <details><summary>{L('Couverture par indicateur','Coverage by indicator')} · {series.length}</summary>
     <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.')}</p>
-    <table className="coverage-table"><thead><tr><th scope="col">{L('Indicateur · année','Indicator · year')}</th><th scope="col">{L('Pays renseignés','Reporting countries')}</th></tr></thead>
-      <tbody>{series.map(s=><tr key={s.key}><th scope="row">{s.label} · {s.period}<small className="coverage-source">{s.sources.map(m=><React.Fragment key={m.url}>{link(m.url,m.label||producers[s.key])}{' '}</React.Fragment>)}</small></th><td>{s.values.length-s.missing.length} / {s.values.length}</td></tr>)}</tbody></table>
+    <DataTableViewport lang={lang} label={L('Couverture par indicateur','Coverage by indicator')}><table className="coverage-table"><thead><tr><th scope="col">{L('Indicateur · année','Indicator · year')}</th><th scope="col">{L('Pays renseignés','Reporting countries')}</th></tr></thead>
+      <tbody>{series.map(s=><tr key={s.key}><th scope="row">{s.label} · {s.period}<small className="coverage-source">{s.sources.map(m=><React.Fragment key={m.url}>{link(m.url,m.label||producers[s.key])}{' '}</React.Fragment>)}</small></th><td>{s.values.length-s.missing.length} / {s.values.length}</td></tr>)}</tbody></table></DataTableViewport>
     <h3 className="coverage-subtitle">{L('Périmètres non renseignés','Unreported coverage')}</h3>
     <dl className="coverage-gaps">{[...gaps.values()].map(g=><div key={g.labels.join('|')}><dt>{g.labels.join(' ; ')}</dt><dd><small>{g.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small></dd></div>)}</dl>
     </details>

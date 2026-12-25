@@ -1,0 +1,83 @@
+/* A calm, common reading frame for real data tables, not additional cards. */
+@media screen {
+  html body #contenu .data-table-shell{min-width:0;max-width:100%;width:100%}
+  html body #contenu .data-table-viewport{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent;overscroll-behavior-inline:contain;position:relative}
+  html body #contenu .data-table-viewport:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+  html body #contenu .data-table-hint{display:flex;justify-content:flex-end;align-items:center;gap:.38rem;font-size:var(--reference-size);color:var(--ink-soft);line-height:1.25;margin:0 0 .35rem!important}
+  html body #contenu .data-table-hint span{font-weight:750;color:var(--accent-deep);font-size:1rem}
+  html body #contenu .data-table-viewport[data-long-table=true]{max-block-size:min(29rem,64vh);overflow-y:auto}
+  html body #contenu .data-table-viewport[data-long-table=true] thead th{position:sticky;top:0;z-index:2;background:var(--paper-sunk)!important}
+  html body #contenu .data-table-viewport[data-sticky-label=true][data-overflow-x=true] :is(thead,tbody) tr> :first-child{
+    position:sticky;inset-inline-start:0;z-index:1;background:var(--paper-raised)!important;border-inline-end:1px solid var(--rule-strong)!important;
+  }
+  html body #contenu .data-table-viewport[data-sticky-label=true][data-overflow-x=true] thead tr> :first-child{z-index:3;background:var(--paper-sunk)!important}
+  html body #contenu .data-table-viewport[data-overflow-x=true] caption{position:sticky;inset-inline-start:0;max-inline-size:min(100%,calc(100vw - var(--amh-gutter) - var(--amh-gutter)));white-space:normal!important}
+}
+@media screen and (max-width:600px){
+  /* Wide matrices and prose-heavy evidence retain usable column widths. */
+  html body #contenu .regional-corridor-scroll table{min-width:30rem!important}
+  html body #contenu .stay-table-viewport table{min-width:38rem!important}
+  html body #contenu .labour-edition-viewport table{min-width:29rem!important}
+  html body #contenu .orientation-table.data-table-viewport table{min-width:27rem!important}
+}
+@media print {
+  #contenu .data-table-viewport{max-block-size:none!important;overflow:visible!important}
+  #contenu .data-table-viewport :is(th,td,caption){position:static!important}
+  #contenu .data-table-hint{display:none!important}
+}
+@media screen {
+  /* Counts and coverage fractions are indivisible, including at 320 px. */
+  html body #contenu .regional-corridor-matrix table td :is(b,small){
+    white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-variant-numeric:tabular-nums;
+  }
+  html body #contenu .stay-table-viewport table :is(th,td){vertical-align:top!important}
+}
+@media screen and (max-width:600px){
+  html body #contenu .stay-table-viewport table{min-width:40rem!important;table-layout:fixed!important}
+  html body #contenu .stay-table-viewport thead th:nth-child(1){width:15%}
+  html body #contenu .stay-table-viewport thead th:nth-child(2){width:20%}
+  html body #contenu .stay-table-viewport thead th:nth-child(3){width:18%}
+  html body #contenu .stay-table-viewport thead th:nth-child(4){width:47%}
+}
+@media screen and (max-width:640px){
+  /* The compact matrix keeps all six instrument headings readable rather
+     than squeezing or clipping their abbreviations. */
+  html body main#contenu[data-section=governance] .deposit-scroll table.deposit-matrix{min-width:24rem!important}
+  html body #contenu .stay-table-viewport tbody td .whitespace-nowrap{white-space:normal!important;overflow-wrap:normal!important;max-width:100%}
+  /* National observations carry long source definitions: on a phone preserve
+     every cell in a continuous reading row rather than requiring side swipes.
+     Explicit native table roles and column headings remain for assistive tech. */
+  html body #contenu .national-table-scroll .national-observation-table{display:block!important;width:100%!important;min-width:0!important;table-layout:auto!important}
+  html body #contenu .national-observation-table thead{
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important
+  }
+  html body #contenu .national-observation-table tbody{display:block!important;width:100%}
+  html body #contenu .national-observation-table tbody tr{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.58fr);gap:.15rem .55rem;
+    padding:.45rem 0;border-block-start:1px solid var(--rule);width:100%;
+  }
+  html body #contenu .national-observation-table tbody tr>:is(th,td){
+    display:block!important;position:static!important;width:auto!important;min-width:0!important;
+    border:0!important;padding:.15rem .15rem!important;background:transparent!important;box-shadow:none!important;overflow-wrap:anywhere;
+  }
+  html body #contenu .national-observation-table tbody tr>th{grid-column:1;align-self:start;text-align:start!important}
+  html body #contenu .national-observation-table tbody tr>td:nth-child(2){grid-column:2;align-self:start;text-align:end!important}
+  html body #contenu .national-observation-table tbody tr>td:last-child{grid-column:1/-1;border-block-start:1px solid var(--rule)!important;padding-block-start:.35rem!important;text-align:start!important;line-height:1.42}
+  html body #contenu .national-observation-table tbody tr>td:nth-child(2) strong{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.25}
+}
+@media screen and (max-width:900px){
+  html body main#contenu.profile-page .fiche-pied{flex-wrap:wrap!important;justify-content:center!important}
+  html body main#contenu.profile-page .fiche-pied>div{min-width:0!important;max-width:100%!important;flex:1 1 100%!important;justify-content:center!important}
+  html body main#contenu.profile-page .fiche-pied button{max-width:100%;white-space:normal!important}
+}
+@media screen {
+  html body #contenu .data-table-viewport[data-overflow-x=true] caption{
+    max-inline-size:var(--data-table-view-width,100%)!important;
+    overflow-wrap:normal!important;
+  }
+  /* The precise observation link focuses its real row, never a rounded
+     button-like halo around a whole definition. */
+  html body main#contenu.reader.profile-page .national-observation-table tr[id]:is(:focus,:focus-visible){
+    outline:2px solid var(--accent-deep)!important;outline-offset:2px!important;border-radius:.2rem!important;
+  }
+}

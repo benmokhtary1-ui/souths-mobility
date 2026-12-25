@@ -193,3 +193,36 @@
  html body #contenu #au-cross-comparison .gov-chart-reading>button{display:block;min-height:44px;margin-inline:auto!important}
  html body #contenu#contenu #au-cross-comparison .gov-plot p.gov-x-label{text-align:center!important}
 }
+
+/* The legal/governance plot has the same selectable-country reading as the
+   indicator comparator. The dot's position and the existing legend are unchanged. */
+@media screen {
+  #contenu #au-cross-comparison .gov-scatter{cursor:crosshair}
+  #contenu #au-cross-comparison .gov-point[data-active=true]{
+    opacity:1;z-index:3;outline:2px solid var(--ink);outline-offset:2px;
+    box-shadow:0 0 0 4px var(--paper-raised);
+  }
+  #contenu #au-cross-comparison .gov-country-reader{max-width:50rem;margin:.6rem auto 0;min-width:0}
+  #contenu #au-cross-comparison .gov-country-controls{display:flex;gap:.45rem;align-items:center;min-width:0}
+  #contenu #au-cross-comparison .gov-country-controls .sheet-launch{flex:1;min-width:0;justify-content:space-between}
+  #contenu #au-cross-comparison .gov-clear{min-height:44px;color:var(--ink-soft);text-decoration:underline;font-size:var(--reference-size);padding-inline:.5rem}
+  #contenu #au-cross-comparison .gov-selected{border-block-start:1px solid var(--rule);padding:.5rem 0;margin-top:.55rem}
+  #contenu #au-cross-comparison .gov-selected dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.4rem 0}
+  #contenu #au-cross-comparison .gov-selected dl>div{min-width:0;padding-inline-start:.4rem;border-inline-start:2px solid var(--rule-strong)}
+  #contenu #au-cross-comparison .gov-selected dt{font-size:var(--reference-size);line-height:1.25;color:var(--ink-soft);overflow-wrap:anywhere}
+  #contenu #au-cross-comparison .gov-selected dd{font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.2;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #contenu #au-cross-comparison .gov-selected dd small{font-size:var(--reference-size);color:var(--ink-soft);font-weight:500}
+  #contenu #au-cross-comparison .gov-country-link{font-weight:650;color:var(--accent-deep);font-size:var(--reference-size);text-decoration:underline}
+}
+@media screen and (max-width:360px){
+  #contenu #au-cross-comparison .gov-selected dl>div{padding-inline-start:.25rem}
+  #contenu #au-cross-comparison .gov-selected dd small{display:block}
+}
+@media screen{
+  html body #contenu #au-cross-comparison .gov-country-controls .browse-governance-country{
+    display:flex!important;align-items:center;gap:.5rem;min-height:44px;
+    padding:.55rem .65rem;border:1px solid var(--rule-strong);
+    border-radius:.4rem;background:var(--accent-lavis);color:var(--accent-deep);font-weight:650;text-align:start
+  }
+  html body #contenu #au-cross-comparison .gov-country-controls .browse-governance-country span{min-width:0;overflow-wrap:anywhere}
+}

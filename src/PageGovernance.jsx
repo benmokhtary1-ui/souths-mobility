@@ -1,3 +1,4 @@
+import DataTableViewport from './DataTableViewport.jsx';
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect,useCallback} from "react";
 import {regionalCommunities,recNames,recFullNames,recMean,countryMean,scoreText} from "./data/communities.js";
@@ -76,6 +77,7 @@ const GovernanceCross = ({ lang }) => {
   const L = faireL(lang);
   const nm = (c) => (typeof c.name === 'string' ? c.name : (tr(c.name, lang) || c.name?.fr || ''));
   const [showTable, setShowTable] = useState(false);
+  const [selectedIso,setSelectedIso]=useState(null);
 
   const d = useMemo(() => {
     const pts = Object.values(countryData).flat().map(c => {
@@ -106,6 +108,20 @@ const GovernanceCross = ({ lang }) => {
   };
   const rankPosition=g=>(g-1)/53*100+'%';
   const tone = (a) => (a >= 6 ? 'var(--ok)' : a >= 5 ? 'var(--warn-ink)' : a >= 4 ? 'var(--accent)' : 'var(--bad)');
+  const selected=d.pts.find(p=>p.iso2===selectedIso);
+  const chooseOnPlot=e=>{
+    const iso=e.target.dataset?.iso;
+    if(iso&&d.pts.some(p=>p.iso2===iso)){setSelectedIso(iso);return;}
+    const box=e.currentTarget.getBoundingClientRect();
+    let nearest=null,distance=24;
+    for(const p of d.pts){
+      const x=box.left+(p.gov-1)/53*box.width,y=box.bottom-p.avoi/100*box.height;
+      const gap=Math.hypot(e.clientX-x,e.clientY-y);
+      if(gap<distance){nearest=p;distance=gap;}
+    }
+    if(nearest)setSelectedIso(nearest.iso2);
+  };
+
 
   return (
     <Chapitre lang={lang}>
@@ -163,22 +179,41 @@ const GovernanceCross = ({ lang }) => {
             </div>
             <p className="gov-plot-note"><i aria-hidden="true"/>{L("Pointillés : médianes des États comparés. Les rangs sont ordinaux ; l’AVOI est un score sur 100.","Dashed lines: medians of compared states. Ranks are ordinal; AVOI is a score out of 100.")}</p><figure className="gov-plot">
               <figcaption>{L('AVOI 2026 · score sur 100','AVOI 2026 · score out of 100')}</figcaption>
-              <div className="gov-scatter" aria-hidden="true">
+              <div className="gov-scatter" aria-hidden="true" onClick={chooseOnPlot}>
                 {[0,25,50,75,100].map(v=><span className="gov-y-tick" key={v} style={{bottom:v+'%'}}>{v}</span>)}
                 {[54,40,27,14,1].map(rank=><span className="gov-x-tick" key={rank} style={{left:rankPosition(55-rank)}}>{rank}</span>)}
                 <i className="gov-median-x" style={{left:rankPosition(d.medGov)}}/><i className="gov-median-y" style={{bottom:d.medAvoi+'%'}}/>
-                {d.pts.map(p=><i className="gov-point" key={p.iso2||p.n} style={{left:rankPosition(p.gov),bottom:p.avoi+'%',backgroundColor:tone(p.anchor)}} title={`${p.n} · IIAG ${p.rank}/54 · AVOI ${p.avoi} · ${L('Dépôts','Deposits')} ${p.anchor}/6`}/>)}
+                {d.pts.map(p=><i className="gov-point" data-active={p.iso2===selectedIso} data-iso={p.iso2} key={p.iso2||p.n} style={{left:rankPosition(p.gov),bottom:p.avoi+'%',backgroundColor:tone(p.anchor)}} title={`${p.n} · IIAG ${p.rank}/54 · AVOI ${p.avoi} · ${L('Dépôts','Deposits')} ${p.anchor}/6`}/>)}
               </div>
               <p className="gov-x-label">{L('Rang IIAG 2025 (éd. 2026) · 54 → 1','IIAG rank 2025 (2026 ed.) · 54 → 1')}</p>
             </figure>
-            <button onClick={() => setShowTable(v => !v)}
+            <div className="gov-country-reader print:hidden">
+              <div className="gov-country-controls">
+                <MenuSheet lang={lang} kind="browse-governance-country" current={selectedIso}
+                  title={L('Choisir un pays','Choose a country')}
+                  label={selected?L('Pays : ','Country: ')+selected.n:L('Choisir un pays','Choose a country')}
+                  items={d.pts.map(p=>({key:p.iso2,label:p.n,hint:p.iso2})).sort((a,b)=>a.label.localeCompare(b.label,lang))}
+                  onChoose={setSelectedIso}/>
+                {selected&&<button type="button" className="gov-clear" onClick={()=>setSelectedIso(null)}>{L('Effacer','Clear')}</button>}
+              </div>
+              {!selected?<p className="note-source">{L('Sélectionnez un point ou un pays dans la liste pour lire les trois mesures.','Select a dot or a country from the list to read the three measures.')}</p>:
+                <div className="gov-selected" aria-live="polite">
+                  <a className="gov-country-link" href={viewPath({lang,tab:'atlas',detail:slugPays(selected.n)})}>{selected.n} · {L('Fiche pays','Country profile')} →</a>
+                  <dl>
+                    <div><dt>{L('Rang IIAG 2025','IIAG rank 2025')}</dt><dd>{selected.rank}<small> / 54</small></dd></div>
+                    <div><dt>AVOI 2026</dt><dd>{new Intl.NumberFormat(lang,{maximumFractionDigits:4}).format(selected.avoi)}<small> / 100</small></dd></div>
+                    <div><dt>{L('Dépôts enregistrés','Recorded deposits')}</dt><dd>{selected.anchor}<small> / 6</small></dd></div>
+                  </dl>
+                </div>}
+            </div>
+            <button aria-expanded={showTable} onClick={() => setShowTable(v => !v)}
                     className="mt-2 text-[11px] font-bold uppercase tracking-widest px-2.5 py-1.5 border"
                     style={{ color: 'var(--ink-soft)', borderColor: 'var(--rule)' }}>
               {showTable ? L('Masquer le tableau', 'Hide the table') : L('Voir les données en tableau', 'View the data as a table')}
             </button>
             {showTable && (
-              <div className="overflow-x-auto border border-slate-200 mt-2" tabIndex={0} role="region" aria-label={faireL(lang)("Tableau de données, défilement horizontal possible","Data table, horizontal scrolling available")}>
-                <table className="w-full text-[12px]">
+              <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 mt-2" label={faireL(lang)('Gouvernance, visas et dépôts par pays','Governance, visas and deposits by country')} sticky long>
+        <table className="w-full text-[12px]">
                   <caption className="table-titre">
                     {L("Les 54 pays selon le rang IIAG 2025 (édition 2026), l’AVOI 2026 et le nombre de dépôts enregistrés.",
                        "The 54 countries by 2025 IIAG rank (2026 edition), 2026 AVOI and recorded treaty deposits.")}
@@ -202,7 +237,7 @@ const GovernanceCross = ({ lang }) => {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </DataTableViewport>
             )}
           </div>
   
@@ -391,8 +426,8 @@ const AnchoringMatrix = ({ lang }) => {
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
             <p className="note-source matrix-scroll-hint">{L('Vert : dépôt enregistré ; gris : pas de dépôt enregistré. Trier par colonne.','Green: recorded deposit; grey: no recorded deposit. Sort by column.')}</p>
-            <div className="overflow-x-auto border border-slate-200 deposit-scroll" tabIndex={0} role="region" aria-label={L("Matrice des dépôts, défilement vertical et horizontal","Deposit matrix, vertical and horizontal scrolling")}>
-              <table className="w-full text-[12px] deposit-matrix">
+            <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')}>
+        <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
                   {L('Dépôts pour les six instruments continentaux, pays par pays. Sélectionnez un en-tête pour trier.',
                      'Deposits for the six continental instruments, country by country. Click a header to sort.')}
@@ -440,7 +475,7 @@ const AnchoringMatrix = ({ lang }) => {
                 </tbody>
               </table>
 
-            </div>
+            </DataTableViewport>
           </div>
         </div>
   
@@ -1389,8 +1424,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             {/* VUE : TABLEAU */}
             {matrixView === 'table' && (
               <div className="min-w-0 animate-in fade-in">
-                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={faireL(lang)("Tableau de données, défilement horizontal possible","Data table, horizontal scrolling available")}>
-                  <table className="w-full text-start">
+                <DataTableViewport lang={lang} className="overflow-x-auto stay-table-viewport" label={faireL(lang)('Entrée et séjour par pays','Entry and stay by country')}>
+        <table className="w-full text-start">
                     {/* La légende nomme ce que le tableau montre. Elle est aussi son
                         nom accessible : sans elle, un lecteur d’écran annonce « tableau,
                         cinq colonnes » et rien d’autre. */}
@@ -1442,7 +1477,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </DataTableViewport>
 
                 {/* Légende des étoiles : indispensable, la même symbolique est utilisée dans l’Explorateur */}
                 <div className="px-5 py-4 border-t border-slate-200 bg-slate-50">

@@ -1,3 +1,4 @@
+import DataTableViewport from './DataTableViewport.jsx';
 import PermanentLink from './PermanentLink.jsx';
 import {readCorridor,corridorPath} from './data/deepLinks.js';
 import { useMemo, useState, useId, useEffect, useRef } from 'react';
@@ -50,7 +51,8 @@ function RegionalMatrix({lang,year}){
     <summary data-chapter>{L('Matrice des stocks entre les cinq régions africaines','Stock matrix across the five African regions')} · {year}</summary>
     <div className="depth-content">
       <p>{L('Stocks estimés en millions de personnes : lignes = régions d’origine, colonnes = régions de résidence. Chaque cellule additionne uniquement les valeurs disponibles ; aucun mouvement à l’intérieur d’un même pays n’est compté sur la diagonale.','Estimated stocks in millions of people: rows = origin regions, columns = residence regions. Each cell adds available values only; the diagonal excludes movement within a country.')}</p>
-      <div className="regional-corridor-scroll"><table>
+      <DataTableViewport lang={lang} className="regional-corridor-scroll" label={faireL(lang)('Matrice des stocks entre régions','Stock matrix across regions')} sticky>
+        <table>
         <caption>{L('Matrice régionale · périmètre continental, indépendamment des filtres pays','Regional matrix · continental scope, independently of country filters')}</caption>
         <thead><tr><th scope="col">{L('Origine ↓ / Résidence →','Origin ↓ / Residence →')}</th>{REGIONS.map(r=><th scope="col" key={r}>{tr(regionShort[r],lang)}</th>)}</tr></thead>
         <tbody>{REGIONS.map(o=><tr key={o}><th scope="row">{tr(regionShort[o],lang)}</th>{REGIONS.map(d=>{
@@ -60,7 +62,7 @@ function RegionalMatrix({lang,year}){
             <b>{fmt(c.total)}</b><small>{c.reported}/{c.pairs}</small>
           </td>;
         })}</tr>)}</tbody>
-      </table></div>
+      </table></DataTableViewport>
       <p className="bilateral-limit">{L('Sous chaque valeur : nombre de couples renseignés / possibles. La couleur représente le total estimé, pas la couverture. Les cases manquantes ne sont pas des zéros.','Below each value: pairs reported / possible. Colour shows the estimated total, not coverage. Missing cells are not zeros.')}</p>
     </div>
   </details>;
