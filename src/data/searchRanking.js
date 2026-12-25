@@ -1,6 +1,6 @@
 import {documentMatches} from './documentSearch.js';
 // Search intents are navigation only. Never infer that a census table exists.
-export {SEARCH_PAGES} from './searchPages.js';
+export {SEARCH_PAGES,SEARCH_ANCHORS} from './searchPages.js';
 const STOP=new Set('de du des la le les un une et en au aux dans pour sur the of a an and in for to by combien quel quels quelle quelles est ce que qui quoi comment ou y il sont ont how many much what which where do does is are was were'.split(' '));
 const words=t=>t.split(/[^a-z0-9]+/).filter(Boolean);
 const equivalents=[
@@ -26,7 +26,7 @@ export function rankSearchItems(index,query,normalize){
  const tokens=termList(text);if(!tokens.length)return [];
  const doc=documentIntent.test(text),demographic=demographicIntent.test(text),economy=economyIntent.test(text),mobility=mobilityIntent.test(text),rights=rightsIntent.test(text);
  return index.flatMap(f=>{
-  const title=normalize(f.titre),nameMatch=f.type==='pays'&&f.aliases?.some(n=>{const ns=termList(normalize(n));return ns.length&&ns.every(t=>tokens.includes(t));});
+  const title=normalize(f.titre),anchorExact=f.type==='page'&&f.aller?.anchor&&f.aliases?.some(a=>normalize(a)===text),nameMatch=f.type==='pays'&&f.aliases?.some(n=>{const ns=termList(normalize(n));return ns.length&&ns.every(t=>tokens.includes(t));});
   if(f.type==='pays'&&!nameMatch&&tokens.every(t=>genericCountryTerms.has(t)))return [];
   const indexedWords=words(f.cle).map(canonical),titleWords=words(title).map(canonical);
   const contains=(text,terms,t)=>t.length<=2?terms.includes(t):text.includes(t)||terms.includes(t);
@@ -40,6 +40,6 @@ export function rankSearchItems(index,query,normalize){
   const names=nameMatch?new Set(f.aliases.flatMap(n=>words(normalize(n)))):null;
   const generic=new Set(['rgph','recensement','recensements','census','registre','register','source','sources','rapport','rapports','report','reports','donnees','data','fiche','profile','pays','country','statistiques','statistics']);
   const documentQuery=names&&(doc||demographic||economy||mobility||rights)?(String(query).match(/[\p{L}\p{N}]+/gu)||[]).filter(original=>{const t=normalize(original);return t.length>1&&!STOP.has(t)&&!generic.has(t)&&!names.has(t)&&t!==f.iso2;}).join(' ').slice(0,160):'';
-  return [{...f,rang:title===text||nameMatch?0:title.startsWith(text)?1:tokens.every(t=>contains(title,titleWords,t))?2:3,documentIntent:!!(nameMatch&&doc),profileAnchor,documentQuery}];
- }).sort((a,b)=>a.rang-b.rang||a.titre.length-b.titre.length);
+  return [{...f,rang:title===text||nameMatch||anchorExact?0:title.startsWith(text)?1:tokens.every(t=>contains(title,titleWords,t))?2:3,documentIntent:!!(nameMatch&&doc),profileAnchor,documentQuery,anchorExact:!!anchorExact}];
+ }).sort((a,b)=>a.rang-b.rang||Number(b.anchorExact)-Number(a.anchorExact)||a.titre.length-b.titre.length);
 }

@@ -15,6 +15,12 @@ const known=new Set(pages.flatMap(p=>langs.map(l=>p.paths[l])));
 assert.equal(known.size,pages.length*2);
 assert.equal([...sitemap.matchAll(/<loc>/g)].length,known.size);
 const doBuild=process.argv.includes('--dist');
+for(const file of ['apercu-partage.png','apercu-partage-en.png']){
+ const png=readFileSync('public/'+file);
+ assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+ assert.ok(png.length<1024*1024,'share preview exceeds one MiB');
+ if(doBuild)assert.deepEqual(readFileSync('dist/'+file),png);
+}
 if(doBuild)assert.equal(readFileSync('dist/sitemap.xml','utf8'),sitemap);
 let bytes=0,scripts,css;
 const titles=new Set();
@@ -37,6 +43,8 @@ for(const page of pages)for(const lang of langs){
  assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
  assert.ok(html.includes('og:image:width" content="1200"'));
+ const share=ORIGIN+(lang==='en'?'/apercu-partage-en.png':'/apercu-partage.png');
+ assert.ok(html.includes('property="og:image" content="'+share+'"')&&html.includes('name="twitter:image" content="'+share+'"'));
  for(const l of langs)assert.ok(html.includes('hreflang="'+l+'" href="'+ORIGIN+page.paths[l]+'"'));
  const data=JSON.parse(html.match(/id="amh-structured-data"[^>]*>([^<]*)<\/script>/)[1]);
  assert.ok(data['@graph'].some(n=>n.url===m.url&&n.inLanguage===lang&&n['@type']===page.type));

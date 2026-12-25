@@ -83,6 +83,10 @@ import './carousel-deck.css';
 import './wayfinding.css';
 import './data-discovery.css';
 import './mobility-structure.css';
+import './identity.css';
+import SectionSeal from './SectionSeal.jsx';
+import SharePage from './SharePage.jsx';
+import {PROJECT_CONTACT_EMAIL} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
 import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
@@ -723,9 +727,9 @@ const useAncresDeCitation = (lang, tab) => {
       if(cible?.matches('#note-exports,#method-exports,#section-exports')&&!cible.getClientRects().length)cible=cible.closest('.page-downloads')||cible;
       if (!cible) return false;
       for(let node=cible;node;node=node.parentElement) if(node.tagName==='DETAILS')node.open=true;
-      if(cible.matches('[id^="term-"],[id^="source-"],#national-sources,#national-profile-sources,#comparateur,#national-comparison,#national-divergences,[id^="national-observation-"]')){
-        const focusHeading=cible.matches('#national-comparison,#comparateur')||(cible.matches('#national-sources,#national-profile-sources')&&cible.getBoundingClientRect().height>window.innerHeight);
-        const focus=focusHeading?(cible.querySelector('h2,h3')||cible):cible.tagName==='DETAILS'?(cible.querySelector('summary')||cible):cible;
+      if(cible.matches('[id^="term-"],[id^="source-"],#national-sources,#national-profile-sources,#comparateur,#national-comparison,#national-divergences,[id^="national-observation-"],#au-pafom,#au-mpfa')){
+        const focusHeading=cible.matches('#national-comparison,#comparateur,#au-pafom,#au-mpfa')||(cible.matches('#national-sources,#national-profile-sources')&&cible.getBoundingClientRect().height>window.innerHeight);
+        const focus=focusHeading?(cible.querySelector('h2,h3,h4')||cible):cible.tagName==='DETAILS'?(cible.querySelector('summary')||cible):cible;
         if(!focus.hasAttribute('tabindex')&&focus.tagName!=='A')focus.tabIndex=-1;
         focus.focus({preventScroll:true});
       }
@@ -1361,17 +1365,12 @@ const PROFILE_VIEWS=[
  {key:'economy',anchor:'m3',sections:['m3','m4'],label:{fr:'Économie & droits',en:'Economy & rights'}},
 ];
 function ProfileHeading({index,lang}) {
-  return <h2 className="profile-title" tabIndex={-1}>{tr(MOUVEMENTS_FICHE[index].title,lang)}</h2>;
+  return <h2 className="profile-title amh-profile-heading" tabIndex={-1}><SectionSeal className="amh-section-seal--profile" icon={[Globe,Users,Briefcase,Landmark,Database][index]}/><span>{tr(MOUVEMENTS_FICHE[index].title,lang)}</span></h2>;
 }
 
-// Use the contact already provided by the site's Dataset metadata.
+// Keep the already public contact independent of Search Console/JSON-LD metadata.
 function ProjectContact({className,style,compact=false}){
-  let address;
-  try {
-    const node=document.querySelector('script[type="application/ld+json"]');
-    address=JSON.parse(node?.textContent||'{}').creator?.email;
-  } catch { return null; }
-  if(typeof address!=='string' || !/^[^@\s]+@[^@\s]+$/.test(address))return null;
+  const address=PROJECT_CONTACT_EMAIL;
   return <a href={'mailto:'+address+'?subject=African%20Mobility%20Hub%20-%20Contact'} className={className} style={style}>
     <Mail className={compact?'w-3.5 h-3.5':'w-4 h-4'} aria-hidden="true"/>
     <span className={compact?'':'text-sm font-bold'}>{address}</span>
@@ -1394,7 +1393,8 @@ const poserLesChiffres = (t) => (typeof t === "string"
 
 const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, front=false, lang = 'fr', icon: Icon = Globe }) => {
   const intro = (
-    <div className="relative z-10 max-w-4xl">
+    <div className={"relative z-10 max-w-4xl"+(!front?" amh-section-heading":"")}>
+      {!front&&<SectionSeal icon={Icon}/>}
 
       {/* Le numero de planche, l’etiquette et le mot en italique du titre
           prenaient le meme indigo dans les neuf sections : la couleur de
@@ -3042,19 +3042,20 @@ const sansAccents = (s) => String(s || '').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
   .replace(/[’‘ʼ]/g, "'").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[‐‑–—]/g,"-");
 
-const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData=[]}={}, {SEARCH_PAGES,COUNTRY_SEARCH_CONTEXT}) => {
+const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData=[]}={}, {SEARCH_PAGES,SEARCH_ANCHORS=[],COUNTRY_SEARCH_CONTEXT}) => {
   const fiches = [];
   const L = (o) => (typeof o === 'string' ? o : (tr(o, lang) || o?.fr || ''));
   // Les mots-cles sont TOUJOURS bilingues, quelle que soit la langue affichee :
   // on tape volontiers « Tchad » en lisant l’anglais, ou l’inverse.
   const D = (o) => (typeof o === 'string' ? o : `${o?.fr || ''} ${o?.en || ''}`);
 
-  SEARCH_PAGES.forEach(page=>fiches.push({
+  const addPage=page=>fiches.push({
     type:'page', titre:L(page.title),
     contexte:tr(({evidence:{fr:'Preuves et données',en:'Evidence and data'},sources:{fr:'Preuves et données',en:'Evidence and data'},data:{fr:'Preuves et données',en:'Evidence and data'},mobilites:{fr:'Mobilités',en:'Mobilities'},governance:{fr:'Gouvernance',en:'Governance'},about:{fr:'À propos',en:'About'}})[page.tab],lang)||'',
-    aller:{tab:page.tab,view:page.view,page:true},
-    mots:D(page.title)+' '+page.keywords,
-  }));
+    aller:{tab:page.tab,view:page.view,page:true,anchor:page.anchor},
+    aliases:page.aliases,mots:D(page.title)+' '+page.keywords,
+  });
+  SEARCH_PAGES.forEach(addPage);SEARCH_ANCHORS.forEach(addPage);
 
   const REGIONS=regionLabels;
   Object.entries(countryData).forEach(([region, pays]) => pays.forEach(c => fiches.push({
@@ -3103,8 +3104,8 @@ const TYPES = {
 };
 
 function searchResultPath(result,lang){
- const {tab,view,id,page}=result.aller;
- if(page)return viewPath({lang,tab,detail:segmentDuVolet(tab,view,lang)});
+ const {tab,view,id,page,anchor}=result.aller;
+ if(page)return viewPath({lang,tab,detail:segmentDuVolet(tab,view,lang)})+(anchor?'#'+anchor:'');
  if(tab==='atlas'){const c=countryById[id];return viewPath({lang,tab,detail:slugPays(c.name[lang]||c.name.fr)})+(result.profileAnchor||'');}
  if(tab==='evidence')return claimPath(lang,id);
  return viewPath({lang,tab,detail:segmentDuVolet(tab,view,lang)})+'#'+resourceAnchor(view,id);
@@ -5059,7 +5060,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
     <section className="library-editorial animate-in fade-in duration-500">
       {children}
       <header className="library-heading project-intro-heading">
-        <h1>{text.headers.library.title} {text.headers.library.highlight}</h1>
+        <h1 className="amh-title-with-seal"><SectionSeal icon={BookOpen}/><span>{text.headers.library.title} {text.headers.library.highlight}</span></h1>
         <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
         <p className="library-access-note">{L(`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} références avec lien ; certains textes nécessitent un abonnement.`,`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} references have a link; some texts require a subscription.`)} <a href={L('/fr/donnees/sources','/en/data/sources')}>{L('Données et sources par pays','Country data and sources')} →</a></p>
       </header>
@@ -5354,7 +5355,7 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
     <div className="space-y-8 animate-in fade-in duration-500">
       {children}
       <header className="library-heading project-intro-heading glossary-heading">
-        <h1>{text.headers.glossary.title} {text.headers.glossary.highlight}</h1>
+        <h1 className="amh-title-with-seal"><SectionSeal icon={Quote}/><span>{text.headers.glossary.title} {text.headers.glossary.highlight}</span></h1>
         <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
         <p className="glossary-intro">{L('Une même personne peut relever de plusieurs catégories. Vérifier leur périmètre avant d’additionner des effectifs.','One person may fall into several categories. Check their scope before adding counts.')}</p>
       </header>
@@ -5617,7 +5618,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
       {!methodOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
       {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
-          <h1>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h1>
+          <h1 className="amh-title-with-seal"><SectionSeal icon={Database}/><span>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</span></h1>
         </header>
         <DossierIndex lang={lang} items={[
           ['method-conventions','Conventions de lecture','Reading conventions'],
@@ -6658,7 +6659,7 @@ export default function App() {
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
       <main id={showModal?'atlas-context':'contenu'} hidden={showModal} tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
-        <PageExports lang={lang} afterDownloads={<NextReading lang={lang} tab={activeTab} continuation={nextSubsection(lang,activeTab,activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:activeResourceTab)} go={(tab,topic)=>{
+        <PageExports lang={lang} sharePath={viewPath({lang,tab:activeTab,detail:segmentDetail})} afterDownloads={<NextReading lang={lang} tab={activeTab} continuation={nextSubsection(lang,activeTab,activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:activeResourceTab)} go={(tab,topic)=>{
           if(tab==='mobilites')setVoletMobilites(topic||'corridors');
           if(tab==='governance')setActiveSdgzTab(topic||'au');
           if(tab==='about')setActiveResourceTab(topic||'about');
@@ -7073,6 +7074,7 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
                 <CsvButton onClick={exportCountryProfileCSV} label={tr({fr:"Profil complet (CSV)",en:"Full profile (CSV)"},lang)} className="flex-1 sm:flex-none justify-center" />{display.iso2&&profileExportError===display.iso2&&<p className="note-source w-full" role="alert">{tr({fr:'Dossier national indisponible.',en:'National dossier unavailable.'},lang)} <a href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a>.</p>}
                 {display.iso2 && <><CountryCSVLink className="barre-section-csv" iso={display.iso2} lang={lang}>{tr({fr:'CSV national',en:'National CSV'},lang)}</CountryCSVLink><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
+                <SharePage path={viewPath({lang,tab:'atlas',detail:display.iso2?paysSlug:null})} lang={lang} profile/>
                 {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>
             </div>

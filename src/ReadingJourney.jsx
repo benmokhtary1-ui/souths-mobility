@@ -34,6 +34,6 @@ export function NextReading({lang,tab,continuation,go}){
    if(!go||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();go(next.tab,next.topic);
  }}>
-  <strong>{next.action}</strong><ArrowRight size={18} aria-hidden="true"/>
+  <span><small>{L('Poursuivre la lecture','Continue reading')}</small><strong>{next.action}</strong></span><ArrowRight size={18} aria-hidden="true"/>
  </a></nav>;
 }

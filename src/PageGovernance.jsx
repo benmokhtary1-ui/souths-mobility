@@ -8,7 +8,7 @@ import {countryData} from "./data/countries";
 import {makeStayMatrix} from "./data/stayNotes.js";
 import {countryRecAffiliations} from "./data/recMembers.js";
 import {visa2026,visaSource} from "./data/visa2026.js";
-import {Database,ArrowRight,Activity,TableProperties,Landmark,ExternalLink,FileText,Briefcase,Star} from "lucide-react";
+import {Database,ArrowRight,Activity,TableProperties,Landmark,ExternalLink,FileText,Briefcase,Star,Network,Scale,Leaf,Handshake,ShieldCheck} from "lucide-react";
 import {GovernanceStory} from "./SectionStory.jsx";
 import {readingFor} from "./data/interpretations.js";
 import Sources from "./Sources.jsx";
@@ -778,7 +778,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         title={L(({au:'Union africaine',recs:'Communautés économiques',matrix:'Régimes d’entrée',sdgs:'Objectifs de',gcm:'Pacte mondial',gcr:'Pacte mondial'})[activeSdgzTab]||'Gouvernance',({au:'African Union',recs:'Regional economic',matrix:'Entry and',sdgs:'Sustainable development',gcm:'Global Compact',gcr:'Global Compact'})[activeSdgzTab]||'Governance')}
         highlight={L(({au:'et gouvernance migratoire',recs:'régionales',matrix:'et de séjour',sdgs:'développement durable',gcm:'pour les migrations',gcr:'sur les réfugiés'})[activeSdgzTab]||'des mobilités',({au:'and migration governance',recs:'communities',matrix:'stay regulations',sdgs:'goals',gcm:'for Migration',gcr:'on Refugees'})[activeSdgzTab]||'of mobility')}
         desc={L(({au:'Instruments continentaux, dépôts et institutions de mise en œuvre.',recs:'Comparaison des huit communautés économiques régionales reconnues par l’Union africaine.',matrix:'Formalités d’entrée, durées de séjour et conditions nationales documentées.',sdgs:'Cibles relatives aux mobilités dans l’Agenda 2030 et leurs correspondances africaines.',gcm:'Objectifs du Pacte, Position africaine commune et mécanismes de suivi.',gcr:'Objectifs du Pacte, cadres africains de protection et partage des responsabilités.'})[activeSdgzTab]||text.headers.governance.desc,({au:'Continental instruments, deposits and implementation institutions.',recs:'Comparison of the eight regional economic communities recognised by the African Union.',matrix:'Entry requirements, duration of stay and documented national conditions.',sdgs:'Mobility-related targets in the 2030 Agenda and corresponding African frameworks.',gcm:'Compact objectives, the Common African Position and follow-up mechanisms.',gcr:'Compact objectives, African protection frameworks and responsibility sharing.'})[activeSdgzTab]||text.headers.governance.desc)}
-        icon={Landmark}
+        icon={({au:Landmark,recs:Network,matrix:Scale,sdgs:Leaf,gcm:Handshake,gcr:ShieldCheck})[activeSdgzTab]||Landmark}
       />
 
       <BarreSection lang={lang} report={{id:activeSdgzTab,pacts:t[lang === 'en'?'en':'fr'].sdg_section,items:activeSdgzTab==='matrix'?legalMatrixData:activeSdgzTab==='recs'?recsClasses:auFrameworks}}>

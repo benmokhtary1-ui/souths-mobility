@@ -2,14 +2,14 @@
 
 ## État et décision de publication
 
-Version de travail issue de la production vérifiée `3a5e60f32eac8754cb1fbed8dd3a39305a5de54f`. Les 54 pays et 106 813 observations nationales doivent rester inchangés. Ne pas déployer de previews ou de versions intermédiaires : un seul déploiement après accord explicite de Yassine, puis une vérification publique ciblée. Aucun achat, abonnement, envoi de campagne ou création de compte tiers automatique.
+Version de travail issue de la production vérifiée `0f9e51ea5b26daff75440232fccae58d846b4484` (propriété Google Search Console validée ; 304 pages découvertes le 25 décembre 2026). Les 54 pays et 106 813 observations nationales doivent rester inchangés. Ne pas déployer de previews ou de versions intermédiaires : un seul déploiement après accord explicite de Yassine, puis une vérification publique ciblée. Aucun achat, abonnement, envoi de campagne ou création de compte tiers automatique.
 
 ## Mesure de l'audience et des téléchargements
 
 **Ne pas afficher de faux compteur.** Le tableau de bord privé est préférable au démarrage : pages consultées, visiteurs mesurés, origines des visites, formats et sections des téléchargements. Les statistiques comptent les visites des personnes qui autorisent cette mesure et ne représentent pas tout le trafic.
 
 - [Vercel Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing) : sur Hobby, 50 000 événements de pages par mois et historique d'un mois ; événements personnalisés réservés aux plans compatibles, notamment Pro. Le package existait dans l'ancien projet mais n'était pas initialisé par l'application.
-- [GoatCounter](https://www.goatcounter.com/) : option hébergée gratuite, soutenue par les dons, avec suivi d'événements. Elle nécessite un compte et le code de site choisi par Yassine ; ne rien envoyer avant accord. Un seul fournisseur actif afin d'éviter le double comptage.
+- [GoatCounter](https://www.goatcounter.com/) : option hébergée gratuite, soutenue par les dons, avec suivi d'événements. Compte gratuit créé et validé par Yassine : `africanmobilityhub`, tableau de bord privé. Pas d'enregistrement individuel des pages; localisation par pays uniquement. Le code de site est public, sans clé API et sans abonnement. Un seul fournisseur actif afin d'éviter le double comptage.
 - La mesure est facultative, activée seulement après le choix du lecteur, limitée au domaine de production et respectant les signaux DNT/GPC du navigateur. Aucun identifiant de visiteur, requête de recherche, paramètre d'URL ou fragment n'est transmis par le code AMH. La notice bilingue et le retrait de la préférence sont dans la méthode ; le lien est accessible depuis le pied de page. La politique du fournisseur explique le traitement qu'il réalise de son côté. Vérifier les obligations applicables avant lancement (notamment [CNDP Maroc](https://www.cndp.ma/conformite-des-sites-web/) et, le cas échéant, [CNIL sur la mesure d'audience](https://cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience)). Ne pas présumer d'une exemption du consentement ou d'une conformité juridique complète.
 - Événement `download_initiated` : PDF, CSV, ZIP, JSON ; portée pays/sélection/intégral/section/archive ; rubrique, sous-rubrique et langue. Mesure après préparation du fichier et déclenchement du téléchargement par le navigateur ; pas une garantie que l'enregistrement est terminé. Liens directs et génération locale instrumentés sans double comptage. Les citations vers les sources externes ne sont pas des téléchargements AMH.
 
@@ -17,8 +17,8 @@ Version de travail issue de la production vérifiée `3a5e60f32eac8754cb1fbed8dd
 
 | Paramètre | Valeur par défaut | Rôle |
 | --- | --- | --- |
-| `VITE_AMH_ANALYTICS_PROVIDER` | `vercel` | `vercel`, `goatcounter` ou `none`. |
-| `VITE_AMH_GOATCOUNTER_CODE` | vide | Code public du site GoatCounter après création autorisée; nécessaire pour activer le fournisseur. |
+| `VITE_AMH_ANALYTICS_PROVIDER` | `goatcounter` | `vercel`, `goatcounter` ou `none`. |
+| `VITE_AMH_GOATCOUNTER_CODE` | `africanmobilityhub` | Identifiant public du compte GoatCounter, sans secret. |
 | `VITE_AMH_VERCEL_DOWNLOAD_EVENTS` | désactivé | `1` uniquement si un plan compatible et les coûts ont été approuvés. |
 | `VITE_AMH_ANALYTICS_HOSTS` | `souths-mobility.vercel.app` | Hôtes exacts de production (séparés par virgule). Ajouter un domaine personnalisé contrôlé si désiré. |
 
@@ -73,3 +73,48 @@ Le PAFoM est le sigle attesté par les documents officiels de l'Union africaine;
 Pour Google Search Console, privilégier la propriété de préfixe d'URL correspondant exactement à l'adresse publique actuelle; récupérer le fichier de vérification HTML depuis le compte du propriétaire, l'ajouter lors du déploiement groupé puis vérifier et transmettre le sitemap. Ne pas utiliser de faux jeton, ne pas demander de réindexations répétitives ni modifier le nom de domaine sans décision. Si un domaine définitif est choisi, configurer également sa propriété de domaine et une redirection permanente vers l'origine canonique au moment approprié.
 
 Après vérification : suivre les clics, impressions, position moyenne, pages d'entrée et requêtes FR/EN dans Search Console. Références : [Google Search Essentials](https://developers.google.com/search/docs/essentials), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview), [vérification de propriété](https://support.google.com/webmasters/answer/9008080). Attendre suffisamment de données pour analyser les tendances plutôt que de déployer des changements quotidiens.
+
+
+### Activation du compte GoatCounter
+
+L'intégration personnalisée utilise le [protocole /count documenté](https://www.goatcounter.com/help/pixel) (événements avec `ns=1` comme dans le client officiel). Aucune exécution du script tiers, cookie, authentifiant ou requête libre; uniquement le chemin public, le format et le périmètre des exports, l'origine du referrer et les paramètres de campagne autorisés. Le changement de fournisseur exige un nouveau consentement : un refus antérieur reste respecté, une autorisation Vercel n'est pas automatiquement transférée à GoatCounter. Test local intercepté intégralement pour ne pas polluer le tableau de bord.
+
+### Signature graphique et partage
+
+La marque de navigation et le sceau des sections reprennent le tracé original de l'anneau ouvert, des pointes et du point bronze. Le pictogramme identifie la rubrique sans redoubler son intitulé. Une taille supérieure du logotype dans le bandeau reste compatible avec les petits écrans et les accès clavier. Les aperçus sociaux 1200 × 630 existent en français et en anglais, avec la silhouette pleine de l'Afrique et la palette jade/bronze de l'accueil ; les deux sont générés par `node scripts/composer-l-apercu.mjs`. Chaque page publique offre une action de partage de son URL stable, sans transmettre les filtres ou fragments personnels. Les liens de comparaison et de sélection existants demeurent inchangés quand le lecteur souhaite explicitement les partager. Le contact public historique du projet a été rétabli indépendamment de la structure des métadonnées.
+
+**Pas de déploiement de ce lot avant une instruction explicite de Yassine.** Le compte GoatCounter confirmé, son intégration testée et le justificatif Google sont conservés ensemble avec les évolutions visuelles. Seuls les fichiers source et les aperçus de partage sont modifiés : les corpus et les 106 813 observations ne changent pas.
+
+## Préparation de la diffusion publique (brouillons, non publiés)
+
+La diffusion large peut commencer après validation du prochain lot et, si Yassine choisit un domaine définitif, après son raccordement. Garder les deux versions linguistiques, des liens stables et un aperçu visuel de la même charte ; ne pas modifier les profils publics ni envoyer de communications sans accord.
+
+### Annonce de lancement — français (LinkedIn / réseaux de recherche)
+
+Je lance **African Mobility Hub**, un projet de recherche indépendant consacré aux mobilités africaines et à leur gouvernance.
+
+Il s'inscrit dans la continuité de mes travaux sur les régimes de gouvernance migratoire et part d'une interrogation : à partir de quelles données, de quels savoirs et de quels cadres politiques comprend-on les mobilités en Afrique ?
+
+Le Hub réunit des données et documents issus des 54 pays étudiés, des recensements, des enquêtes et des sources institutionnelles internationales. Il permet d'explorer les cartes et les corridors, de comparer les indicateurs, d'examiner des affirmations à l'épreuve des sources et de replacer les mobilités dans leurs cadres juridiques et politiques africains. Les séries et documents disponibles sont consultables et téléchargeables, avec leurs définitions et leurs limites.
+
+Cette plateforme est en accès libre, en français et en anglais. Elle s'adresse autant aux chercheurs et aux étudiants qu'aux acteurs des politiques publiques et à toute personne curieuse de mieux comprendre les mobilités sur le continent.
+
+**Découvrir le Hub** : [adresse publique définitive à confirmer]
+
+### Launch announcement — English (research networks)
+
+I am launching **African Mobility Hub**, an independent research project dedicated to African mobility and migration governance.
+
+Building on my research into migration governance regimes in Africa, it starts with a question: which data, knowledge and policy frameworks inform our understanding of mobility on the continent?
+
+The Hub brings together data and documents from the 54 countries covered, population censuses, surveys and international institutional sources. It allows readers to explore maps and migration corridors, compare indicators, examine claims against documented evidence, and situate mobility within African legal and policy frameworks. Available datasets and resources can be consulted and downloaded, alongside their definitions and limitations.
+
+The platform is openly accessible in French and English. It is intended for researchers, students, policymakers and anyone interested in understanding African mobility on its own terms.
+
+**Explore the Hub**: [final public address to be confirmed]
+
+Diffusion recommandée : d'abord quelques lecteurs testeurs, puis publication bilingue sur les réseaux académiques, relais ciblés vers les communautés de recherche et d'action publique, enfin ajout du lien sur les profils contrôlés par l'auteur. Pas de campagnes payantes. Le site dispose désormais de deux aperçus sociaux et d'un partage natif en complément des liens de citation. Chaque canal pourra utiliser une attribution `utm_campaign=amh_launch` et l'une des valeurs `utm_source` prévues, sans identifier de lecteur.
+
+### Dernière passe avant publication
+- Partage : le champ de copie de secours peut être fermé par le bouton ou Échap ; le focus revient au contrôle.
+- Confidentialité : préciser que seuls les codes de provenance prédéfinis des liens de lancement peuvent être comptabilisés ; les recherches et filtres restent exclus.

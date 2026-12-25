@@ -38,6 +38,8 @@ export function applyPageMetadata({title,description,lang,path,alternatePath}){
  meta('name','twitter:description',desc);
  meta('property','og:type',canonical.endsWith('/note-de-projet')||canonical.endsWith('/project-note')?'article':'website');
  meta('property','og:image:alt',language==='fr'?'African Mobility Hub — carte du continent africain':'African Mobility Hub — map of the African continent');
+ const shareImage=origin+(language==='en'?'/apercu-partage-en.png':'/apercu-partage.png');
+ meta('property','og:image',shareImage);meta('name','twitter:image',shareImage);
  meta('property','og:title',title);
  meta('property','og:description',desc);
  meta('property','og:url',canonical);

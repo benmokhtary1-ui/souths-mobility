@@ -1,7 +1,7 @@
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect} from "react";
 import {censusQuestionDepth,base2010,strict2010} from "./data/measurement.js";
-import {Database,Search,ChevronDown,AlertTriangle,Lightbulb} from "lucide-react";
+import {Database,Search,ChevronDown,AlertTriangle,Lightbulb,BarChart3} from "lucide-react";
 import {Coverage,SurveyPanel,EvidenceLab} from "./EvidencePanels.jsx";
 import {DataStory} from "./SectionStory.jsx";
 import Sources from "./Sources.jsx";
@@ -413,7 +413,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         title={mode==='data'?L('Comparaison des','Comparison of'):L('Base de','Database')}
         highlight={mode==='data'?L('indicateurs','indicators'):(lang==='fr'?'données':'')}
         desc={mode==='data'?L('Comparez des mesures par pays ou explorez les relations entre deux indicateurs.','Compare country measures or explore relationships between two indicators.'):text.headers.data.desc}
-        icon={Database}
+        icon={mode==='data'?BarChart3:Database}
       />
 
       <DataSwitch mode={mode} lang={lang} go={go}/>

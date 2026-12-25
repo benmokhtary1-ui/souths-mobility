@@ -1,5 +1,6 @@
 import React from 'react';
-import {ArrowRight, ExternalLink} from 'lucide-react';
+import {ArrowRight, ExternalLink, Compass} from 'lucide-react';
+import SectionSeal from './SectionSeal.jsx';
 import {faireL} from './i18n/tr.js';
 import {homeEditorial} from './data/homeEditorial.js';
 import {readingGuide} from './data/projectGuide.js';
@@ -62,7 +63,7 @@ export function HomeNote({lang,intro,exportsBar}){
   return <div className="home-landing">
     <header className="home-hero" aria-labelledby="home-title">
       <div className="home-hero-copy">
-        <p className="home-eyebrow">{L('Recherche indépendante · 54 pays africains','Independent research · 54 African countries')}</p>
+        <p className="home-eyebrow"><SectionSeal icon={Compass} className="amh-section-seal--small"/>{L('Recherche indépendante · 54 pays africains','Independent research · 54 African countries')}</p>
         <h1 id="home-title">{intro.title} <span>{intro.highlight}</span></h1>
         <p className="project-intro-teaser">{intro.desc}</p>
         <div className="home-hero-actions">

@@ -1,86 +1,44 @@
-// L'IMAGE D'APERÇU AU PARTAGE
-// ===========================================================================
-// Un lien collé dans un fil de discussion, un signet, une notice de
-// bibliothèque : tous affichent l'image déclarée en `og:image`. Sans elle, le
-// projet apparaît comme un rectangle gris avec une adresse Vercel.
-//
-// L'image se COMPOSE ici plutôt que de se dessiner à la main, pour deux
-// raisons. Elle doit reprendre exactement la palette et les tracés du site — le
-// graphite étalon, la marque, le continent et ses corridors — et elle doit
-// pouvoir être refaite d'une commande le jour où l'un des trois change. Une
-// capture d'écran se périme en silence ; celle-ci se régénère.
-//
-//   node scripts/composer-l-apercu.mjs
-//
-// Format : 1200 × 630, le rapport attendu par Open Graph. Au-delà de 1 Mo,
-// certains clients renoncent à la charger — on reste très en dessous.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Reproducible bilingual social preview (Open Graph / messaging).
+// The original AMH emblem uses the same outline and optical positioning as
+// BrandMark. The centre is a continuous, flat Africa: no internal borders,
+// no perspective, and no chart-like encoding where there is no statistic.
+// Run: node scripts/composer-l-apercu.mjs
+import {statSync} from 'node:fs';
 import sharp from 'sharp';
-
-const L = 1200, H = 630;
-
-// La palette du site, reprise telle quelle.
-const ENCRE = '#14161C';
-const RESERVE = '#FFFDF9';
-const GRAPHITE = '#3F4654';       // la couleur étalon
-const GRAPHITE_CLAIR = '#929AA9';
-
-// Le continent et les corridors viennent des mêmes tracés que la plateforme :
-// l'aperçu ne peut donc pas dériver du site qu'il annonce.
-const paths = readFileSync('src/africaMapPaths.js', 'utf8');
-const traces = [...paths.matchAll(/"(\d+)":"(M[^"]+)"/g)].map(m => m[2]);
-if (!traces.length) throw new Error('aucun tracé de pays trouvé');
-const vb = (paths.match(/AFRICA_VIEWBOX = "([^"]+)"/) || [])[1];
-if (!vb) throw new Error('cadre du continent introuvable');
-// La planche prend les dimensions de son cadre : les écrire en dur revenait à
-// écraser la carte au premier changement de projection.
-const [, , vbL, vbH] = vb.split(' ').map(Number);
-
-console.log(`${traces.length} pays, cadre ${vb}`);
-
-// Le continent occupe la moitié droite, débordant du cadre par le bas : c'est
-// la composition du bandeau de l'Atlas, en plus serré.
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}" viewBox="0 0 ${L} ${H}">
-  <defs>
-    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${ENCRE}"/>
-      <stop offset="100%" stop-color="#1D2129"/>
-    </linearGradient>
-    <linearGradient id="voile" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${ENCRE}" stop-opacity="1"/>
-      <stop offset="55%" stop-color="${ENCRE}" stop-opacity=".82"/>
-      <stop offset="100%" stop-color="${ENCRE}" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="${L}" height="${H}" fill="url(#fond)"/>
-
-  <g transform="translate(700, -40) scale(0.62)">
-    <svg width="${vbL}" height="${vbH}" viewBox="${vb}">
-      <g fill="${GRAPHITE}" fill-opacity=".55" stroke="${GRAPHITE_CLAIR}" stroke-opacity=".28" stroke-width="1.2">
-        ${traces.map(d => `<path d="${d}"/>`).join('')}
-      </g>
-    </svg>
-  </g>
-
-  <rect width="${L}" height="${H}" fill="url(#voile)"/>
-
-  <!-- Le filet d'accent, comme en tête de chaque section du site -->
-  <rect x="72" y="188" width="88" height="3" fill="${GRAPHITE_CLAIR}"/>
-
-  <text x="72" y="168" font-family="Georgia, serif" font-size="19" letter-spacing="3.4"
-        fill="${GRAPHITE_CLAIR}">PLATEFORME INDÉPENDANTE DE RECHERCHE</text>
-
-  <text x="72" y="268" font-family="Georgia, serif" font-size="74" font-weight="700" fill="${RESERVE}">African Mobility</text>
-  <text x="72" y="352" font-family="Georgia, serif" font-size="74" font-weight="700" fill="${RESERVE}">Hub</text>
-
-  <text x="72" y="428" font-family="Georgia, serif" font-size="30" fill="${GRAPHITE_CLAIR}">Les mobilités africaines,</text>
-  <text x="72" y="470" font-family="Georgia, serif" font-size="30" fill="${GRAPHITE_CLAIR}">par les données africaines.</text>
-
-  <text x="72" y="552" font-family="Helvetica, Arial, sans-serif" font-size="21"
-        fill="${GRAPHITE_CLAIR}" fill-opacity=".82">54 États · sources institutionnelles vérifiées · chaque chiffre daté</text>
-</svg>`;
-
-await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile('public/apercu-partage.png');
-const { size } = await import('node:fs').then(m => m.promises.stat('public/apercu-partage.png'));
-console.log(`public/apercu-partage.png — ${L}×${H}, ${Math.round(size / 1024)} Ko`);
+import {africaCountryPaths} from '../src/africaMapPaths.js';
+const W=1200,H=630;
+const C={forest:'#102a24',deep:'#0c241d',jade:'#173c31',mint:'#b9e4ce',bright:'#fffdf9',gold:'#d6ab76',soft:'#d2dfd7'};
+const union=Object.values(africaCountryPaths).join(' ');
+const text={
+ fr:{file:'public/apercu-partage.png',kicker:'RECHERCHE INDÉPENDANTE · DONNÉES OUVERTES',lines:['Les mobilités africaines','des réalités aux politiques'],footer:'54 pays  ·  Données  ·  Atlas  ·  Gouvernance'},
+ en:{file:'public/apercu-partage-en.png',kicker:'INDEPENDENT RESEARCH · OPEN DATA',lines:['African mobility','from realities to policy'],footer:'54 countries  ·  Data  ·  Atlas  ·  Governance'}
+};
+const render=(lang,d)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${C.deep}"/><stop offset="1" stop-color="${C.jade}"/></linearGradient>
+  <radialGradient id="wash"><stop stop-color="#285744" stop-opacity=".50"/><stop offset="1" stop-color="#285744" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="0"><stop stop-color="#85c6a8"/><stop offset="1" stop-color="#d1efde"/></linearGradient>
+ </defs>
+ <rect width="${W}" height="${H}" fill="url(#bg)"/>
+ <ellipse cx="975" cy="315" rx="286" ry="266" fill="url(#wash)"/>
+ <path d="M72 84 H1128" stroke="#b9e4ce" stroke-opacity=".27" stroke-width="1"/>
+ <path d="M72 84 H180" stroke="${C.gold}" stroke-width="3"/>
+ <text x="72" y="137" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="${C.bright}">African Mobility <tspan fill="${C.mint}">Hub</tspan></text>
+ <text x="72" y="177" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="600" letter-spacing="2" fill="${C.gold}">${d.kicker}</text>
+ <text x="72" y="297" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" letter-spacing="-1.5" fill="${C.bright}">${d.lines[0]}</text>
+ <text x="72" y="362" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="600" letter-spacing="-1.3" fill="${C.mint}">${d.lines[1]}</text>
+ <path d="M72 484 H1128" stroke="#b9e4ce" stroke-opacity=".25" stroke-width="1"/>
+ <text x="72" y="531" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600" fill="${C.soft}">${d.footer}</text>
+ <svg x="790" y="103" width="360" height="360" viewBox="-4 -5 110 110">
+  <path d="M50 50 L83.77 69.5 A39 39 0 1 1 83.77 30.5 Z" fill="#32634e" fill-opacity=".36"/>
+  <path d="M90.13 79.15 A49.6 49.6 0 1 1 90.13 20.85" fill="none" stroke="#b5dec7" stroke-opacity=".45" stroke-width=".9"/>
+  <path d="M89.84 73 A46 46 0 1 1 89.84 27" fill="none" stroke="url(#ring)" stroke-width="3"/>
+  <path d="M95.09 63.91 L94.34 75.6 L90.84 71.27 L85.33 70.4 Z M95.09 36.09 L85.33 29.6 L90.84 28.73 L94.34 24.4 Z" fill="${C.mint}"/>
+  <circle cx="96" cy="50" r="6.3" fill="${C.gold}"/>
+  <g transform="translate(25.87444 21.12067) scale(0.04796)"><path d="${union}" fill="${C.bright}" stroke="${C.bright}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+ </svg>
+ </svg>`;
+for(const [lang,d] of Object.entries(text)){
+ await sharp(Buffer.from(render(lang,d))).png({compressionLevel:9}).toFile(d.file);
+ console.log(d.file,W+'×'+H,Math.round(statSync(d.file).size/1024)+' KiB');
+}

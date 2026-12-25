@@ -1,4 +1,6 @@
 import React from 'react';
+import {FileText} from 'lucide-react';
+import SectionSeal from './SectionSeal.jsx';
 import {faireL} from './i18n/tr.js';
 import {openingNote} from './data/openingNote.js';
 import {ReadingGuide} from './HomeOpening.jsx';
@@ -19,7 +21,7 @@ export default function ProjectAnalysis({lang,exportsBar}){
   return <article id="note" className="project-analysis framing-essay" aria-labelledby="full-note-title">
     <header className="project-intro-heading">
       <div className="framing-meta"><span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span></div>
-      <h1 id="full-note-title">{note.title}</h1>
+      <h1 id="full-note-title" className="amh-title-with-seal"><SectionSeal icon={FileText}/><span>{note.title}</span></h1>
       <p className="project-lead">{note.lead}</p>
       <DossierIndex lang={lang} items={[
         ['reading-guide','Utiliser le Hub','Using the Hub'],

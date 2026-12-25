@@ -24,3 +24,10 @@ export const SEARCH_PAGES = [
 ].map(([tab,view,fr,en,keywordsFr,keywordsEn])=>({
   tab,view,title:{fr,en},keywords:keywordsFr+' '+keywordsEn
 }));
+
+// Exact, already existing documentary passages. Keep the 19 primary views
+// unchanged; these are precise destinations within the continental chapter.
+export const SEARCH_ANCHORS=[
+ {tab:'governance',view:'au',anchor:'au-pafom',title:{fr:'PAFoM · Forum panafricain sur la migration',en:'PAFoM · Pan-African Forum on Migration'},keywords:'pafom pofam forum panafricain migration pan african forum on migration sessions chronologie chronology african union',aliases:['pafom','pofam','forum panafricain sur la migration','pan african forum on migration','pan-african forum on migration']},
+ {tab:'governance',view:'au',anchor:'au-mpfa',title:{fr:'MPFA · Cadre de politique migratoire pour l’Afrique',en:'MPFA · Migration Policy Framework for Africa'},keywords:'mpfa cpma cadre de politique migratoire 2018 2030 migration policy framework for africa plan of action african union',aliases:['mpfa','cpma','cadre de politique migratoire pour l afrique','cadre de politique migratoire pour l’Afrique','migration policy framework for africa']}
+];
