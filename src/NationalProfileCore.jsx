@@ -5,6 +5,8 @@ import {nationalMetricMeasure} from './data/nationalMetrics.js';
 import {nationalMethodLabel,nationalDocumentPortal} from './data/nationalSummary.js';
 import {nationalPrimary,nationalStockMeasure,nationalValue} from './data/nationalIndicators.js';
 import {faireL} from './i18n/tr.js';
+import {loadNationalRecord,loadNationalFile,peekNationalFile} from './data/nationalTransport.js';
+export {loadNationalRecord} from './data/nationalTransport.js';
 const root='/data/national-sources/';
 const categories=[
  ['census','Recensements et données dérivées','Censuses and derived data'],
@@ -22,47 +24,12 @@ const codeLabel=(s,lang)=>String(s||'').split(/\s+/).map(x=>({B:lang==='fr'?'pay
 const referenceStatus=(s,lang)=>({verified:lang==='fr'?'Référence documentée':'Documented reference',partial:lang==='fr'?'Vérification partielle':'Partial verification',notLocated:lang==='fr'?'Non localisée':'Not located',inaccessible:lang==='fr'?'Document inaccessible':'Document inaccessible'}[s]||missing(lang));
 const comparisonName=(s,lang)=>({direct:lang==='fr'?'Comparable à définition et date alignées':'Comparable at aligned definition and date',partial:lang==='fr'?'Rapprochement partiel':'Partial comparison',no:lang==='fr'?'Non comparable au stock UN DESA':'Not comparable with UN DESA stock',uncertain:lang==='fr'?'Comparabilité non établie':'Comparability not established'}[s]||missing(lang));
 const formatValue=nationalValue;
-const sourceStore=new Map(),pendingRecords=new Map();
-// Read an exact gzip copy where available. A proxy may have decoded the
-// response already, so check the gzip signature before decompressing.
-async function fetchNationalFile(file){
- if(import.meta.env.PROD&&/^[a-z]{2}\.json$/.test(file)&&typeof DecompressionStream==='function'){
-  try{
-   const response=await fetch(root+file+'.gz');
-   if(!response.ok)throw Error('compressed dossier unavailable');
-   const bytes=new Uint8Array(await response.arrayBuffer());
-   const blob=new Blob([bytes]);
-   const data=bytes[0]===0x1f&&bytes[1]===0x8b
-    ? await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).json()
-    : JSON.parse(await blob.text());
-   // A misconfigured CDN or non-JSON fallback must not replace a country.
-   if(data.iso2!==file.slice(0,2)||!data.census||!data.migration_survey_report||!data.administrative)throw Error('invalid compressed dossier');
-   return data;
-  }catch{ /* The raw public URL remains a lossless fallback. */ }
- }
- const response=await fetch(root+file);
- if(!response.ok)throw Error('unavailable');
- return response.json();
-}
-function loadNationalFile(file){
- if(sourceStore.has(file)){const d=sourceStore.get(file);sourceStore.delete(file);sourceStore.set(file,d);return Promise.resolve(d);}
- if(!pendingRecords.has(file)){
-  const task=fetchNationalFile(file)
-   .then(d=>{sourceStore.set(file,d);const countries=[...sourceStore.keys()].filter(k=>/^[a-z]{2}\.json$/.test(k));while(countries.length>3)sourceStore.delete(countries.shift());return d}).finally(()=>pendingRecords.delete(file));
-  pendingRecords.set(file,task);
- }
- return pendingRecords.get(file);
-}
-export function loadNationalRecord(iso){
- if(!/^[a-z]{2}$/.test(iso))return Promise.reject(new Error('invalid country'));
- return loadNationalFile(iso+'.json');
-}
 function useRecord(file,initialData){
- const [state,setState]=useState({file,data:sourceStore.get(file)||null,error:false});
+ const [state,setState]=useState({file,data:peekNationalFile(file)||null,error:false});
  useEffect(()=>{
   if(initialData||!file)return;
   let active=true;
-  if(sourceStore.has(file)){setState({file,data:sourceStore.get(file),error:false});return;}
+  if(peekNationalFile(file)!==undefined){setState({file,data:peekNationalFile(file),error:false});return;}
   setState({file,data:null,error:false});
   // Coalesce concurrent reads across the profile, export and thematic view.
   // Do not let a slower response overwrite a newer country selection.
@@ -71,7 +38,7 @@ function useRecord(file,initialData){
   return ()=>{active=false;};
  },[file,initialData]);
  if(initialData)return {file,data:initialData,error:false};
- return state.file===file?state:{file,data:sourceStore.get(file)||null,error:false};
+ return state.file===file?state:{file,data:peekNationalFile(file)||null,error:false};
 }
 function sourceName(s){return [s?.institution,s?.title].filter(Boolean).join(' · ');}
 function PortalLink({source,lang='fr'}){

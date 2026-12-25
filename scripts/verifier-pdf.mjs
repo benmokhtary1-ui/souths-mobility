@@ -24,6 +24,7 @@ for(const lang of ['fr','en']){
  const note=openingNote(lang),full=buildReport({id:'home',fullNote:true},lang);
  assert.ok(full.essay.length>=7&&full.blocks.filter(b=>b.rows?.length).length===4);
  assert.ok(note.chapters.every(c=>full.essay.find(s=>s.title===c.title)?.paragraphs.length===c.paragraphs.length));
+ for(const chapter of note.chapters)for(const [i,h] of Object.entries(chapter.subheadings))assert.ok(full.essay.find(s=>s.title===chapter.title).paragraphs[i].startsWith(h.title));
  assert.deepEqual(full.essay.find(s=>s.title===note.conclusion.title).paragraphs,note.conclusion.paragraphs);
  for(const ref of note.referenceList)assert.ok(full.sources.some(r=>r[1]===ref.url));
  const pdf=await renderReport(full).text();
@@ -99,7 +100,10 @@ for(const lang of ['fr','en']){
     if(input.id==='home') {
       assert.equal(pageCount,2);
       assert.ok(report.url.endsWith(lang==='fr'?'/fr/a-propos/note-de-projet#note':'/en/about/project-note#note'));
-      assert.equal(report.sources.length,openingNote(lang).referenceList.length+1);
+      const note=openingNote(lang);
+      assert.equal(report.sources.length,note.summaryReferenceIds.length+1);
+      for(const ref of note.referenceList.filter(r=>note.summaryReferenceIds.includes(r.id)))assert.ok(report.sources.some(x=>x[0]===ref.label&&x[1]===ref.url));
+      assert.ok(report.sources.some(r=>r[1]===note.homeProof.url));
       assert.ok(report.sources.some(r=>r[1].endsWith('BX.TRF.PWKR.CD.DT')));
       assert.ok(report.sources.some(r=>r[1].endsWith('BX.TRF.PWKR.DT.GD.ZS')));
       assert.ok(report.sources.some(r=>r[1]===report.url));

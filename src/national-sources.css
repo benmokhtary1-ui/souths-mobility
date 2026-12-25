@@ -224,3 +224,26 @@ dialog.observation-citation header{display:flex;align-items:center;justify-conte
 .observation-citation .citation-copy{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;background:var(--hub-stage);border-radius:.5rem;color:#fff;font-weight:650;padding:.5rem 1rem;cursor:pointer}
 .observation-citation .citation-status{min-height:1.3em;color:var(--ink-soft)}
 @media(max-width:640px){#contenu .observation-cite{min-height:28px}.observation-citation .citation-body{padding:.85rem}dialog.observation-citation header{padding:.7rem .85rem}}
+
+/* Search feedback stays attached to the register controls without a new
+   panel. The action remains easy to reach with a keyboard or on mobile. */
+@media screen{
+ #contenu #national-register-hint{margin:.35rem 0 0!important;color:var(--ink-mute)}
+ #contenu .registry-result-line .registry-reset{
+  color:var(--accent-deep);font:inherit;font-weight:650;text-decoration:underline;
+  text-underline-offset:.16em;background:transparent;border:0;min-height:36px;padding:.3rem .2rem;cursor:pointer
+ }
+ #contenu #national-register-results{scroll-margin-top:calc(var(--hub-chrome-offset) + .5rem)}
+ #contenu a[download][aria-busy=true]{cursor:progress;opacity:.76}
+}
+/* Each visible count uses the same right-aligned numeric axis, whatever
+   the producer; the source labels and definitions remain on the left. */
+@media screen{
+ html body #contenu .national-country-card{display:flex;flex-direction:column}
+ html body #contenu .national-country-card .country-register-counts{margin-block-start:auto;padding-block-start:.55rem}
+ html body #contenu .national-country-card .country-register-measures dd,
+ html body #contenu .national-country-card .country-register-measures dd>span,
+ html body #contenu .national-country-card .country-register-measures dd>small{
+  text-align:end!important;justify-self:end;max-width:100%;overflow-wrap:anywhere
+ }
+}

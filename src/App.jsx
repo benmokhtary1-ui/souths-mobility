@@ -20,7 +20,9 @@ import {corridorCaveat,corridorReferences} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
-import {HomeNote,ProjectAnalysis} from './HomeOpening.jsx';
+import {HomeNote} from './HomeOpening.jsx';
+import CountryCSVLink from './CountryCSVLink.jsx';
+import {applyPageMetadata} from './pageMetadata.js';
 import DossierIndex from './DossierIndex.jsx';
 import {readChoice,writeChoice} from './data/readingControls.js';
 import "./CorridorCases.jsx";
@@ -52,7 +54,7 @@ import { flushSync } from 'react-dom';
 import { Globe, ShieldAlert, TrendingUp, Database, ArrowRight, Users, Scale, Leaf, Search, HeartPulse, ChevronRight, ChevronLeft, ChevronDown, X, BarChart3, GitMerge, Download, Printer, Map as MapIcon, Info, BookOpen, CheckCircle2, Landmark, Quote, ExternalLink, FileText, Copy, Check, Mail, XCircle, AlertTriangle, HelpCircle, MinusCircle, Briefcase, Brain, Compass, Star, Calendar, Mic, Type, PlayCircle } from 'lucide-react';
 import CorpusView,{useCorpusRecord,CorridorLoading} from './LazyCorpus.jsx';
 import {corpusManifest} from './data/corpusManifest.js';
-import {cachedSearchCorpus,loadSearchCorpus,loadCorpus} from './data/lazyCorpus.js';
+import {cachedSearchCorpus,loadSearchCorpus} from './data/lazyCorpus.js';
 import { ACTIVES, LANGUE_DEFAUT, tagDe } from './i18n/langues';
 import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
@@ -4904,6 +4906,7 @@ const VOLETS_MOBILITES = {
 };
 
 const MOBILITY_ORDER=['corridors','travail','contraintes','climat'];
+const ProjectAnalysis=React.lazy(()=>import('./ProjectAnalysis.jsx'));
 const loadMobility=()=>import('./PageMobility.jsx');
 const TabMobilites=React.lazy(loadMobility);
 
@@ -5574,7 +5577,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
   return (
     <section className="space-y-8 animate-in fade-in duration-500">
       {children}
-      {!methodOpen&&<ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/>}
+      {!methodOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
       {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
           <h1>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h1>
@@ -5870,7 +5873,7 @@ const lireURL = () => {
   // reste exactement celle d avant, et un lien deja partage continue de
   // fonctionner.
   const q = new URLSearchParams(window.location.search);
-  const legacyProject=tab==='home'&&/^#story-(?:title-)?(?:geography|rights|integration|knowledge)$/.test(location.hash);
+  const legacyProject=tab==='home'&&/^#story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)$/.test(location.hash);
   if(legacyProject)return {lang,tab:'about',detail:lang==='en'?'project-note':'note-de-projet',rec:null,couche:null,region:null};
   const identityHash=/^#(?:identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project)$/.test(location.hash);
   if(tab==='about'&&identityHash&&(['methode','method'].includes(bouts[2])||['methodologie','methodology'].includes(seg)))return {lang,tab:'about',detail:null,rec:null,couche:null,region:null};
@@ -5946,10 +5949,10 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   if(corridor){q.set('pair',corridor.pair);q.set('year',String(corridor.year));}
   const hash=location.hash;
   const localAnchor=sameTopic&&(['mobilites','governance','data'].includes(tab)&&['#reading-contents','#telechargements'].includes(hash)||tab==='mobilites'&&/^#(?:corridor|labour|forced|climate)-/.test(hash)||tab==='governance'&&(/^#(?:au|rec|stay|sdg|gcm|gcr)-/.test(hash)||hash==='#communaute')||tab==='data'&&hash==='#comparison-coverage');
-  const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)))||
+  const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
     (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
-    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge))$/.test(hash)));
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer||(tab==='evidence'&&!detail&&current.detail===corpusManifest.claimIds[0])?'replaceState':'pushState']({lang,tab,detail,couche,region,...(sameTopic&&topic==='matrix'&&typeof history.state?.staySearch==='string'?{staySearch:history.state.staySearch}:{}),...(sameTopic&&tab==='sources'&&history.state?.nationalRegister?{nationalRegister:history.state.nationalRegister}:{})},'',cible);
@@ -6314,17 +6317,29 @@ export default function App() {
       : activeTab==='mobilites' ? tr(VOLETS_MOBILITES[voletMobilites],lang)
       : activeTab==='governance' ? governanceTitle(activeSdgzTab,lang)
       : nomSection;
-    document.title = partie ? `${partie} | African Mobility Hub` : 'African Mobility Hub';
     appliquerLangue(lang);
-
+    const title = partie ? `${partie} | African Mobility Hub` : 'African Mobility Hub';
+    const mobilityKey={contraintes:'forced',travail:'labour',corridors:'corridors',climat:'climat'}[voletMobilites];
+    const subtopic=activeTab==='about'?activeResourceTab:activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:null;
+    const descriptor=activeTab==='about'&&['library','glossary','methodology'].includes(subtopic)
+      ?sectionIntro(subtopic,lang).desc:activeTab==='mobilites'?sectionIntro(mobilityKey,lang).desc:null;
     const desc = activeTab === 'atlas' && showModal && activeSubTab !== 'perspective'
-      ? (tr({ fr: `${display.name} : stocks de migrants résidents et originaires du pays, ouverture des visas et statut des instruments juridiques. Données référencées.`, en: `${display.name}: migrant stocks by residence and origin, visa openness and status of legal instruments. Referenced data.` }, lang))
-      : (text.headers[activeTab]?.desc || text.headers[activeTab]?.plain
-         || (tr({ fr: "Données vérifiées et en accès libre sur les mobilités africaines.", en: 'Verified, openly accessible data on African mobility.' }, lang)));
-    let m = document.querySelector('meta[name="description"]');
-    if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
-    m.content = String(desc).slice(0, 300);
-  }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text]);
+      ? tr({fr:`${display.name} : données nationales sur les mobilités, la démographie, le travail et les droits, avec sources et définitions.`,en:`${display.name}: national data on mobility, demography, labour and rights, with sources and definitions.`},lang)
+      : activeTab==='about'&&activeResourceTab==='projectNote'
+      ? tr({fr:'Compter depuis l’Afrique : essai de cadrage, preuves empiriques et instruments africains pour comprendre les mobilités et leur gouvernance.',en:'Counting from Africa: a framing essay, empirical evidence and African instruments for understanding mobility and its governance.'},lang)
+      : activeTab==='sources'
+      ? tr({fr:'Registre des 54 pays africains : recensements, enquêtes et données administratives, définitions, couverture et téléchargements.',en:'Register of 54 African countries: censuses, surveys and administrative data, definitions, coverage and downloads.'},lang)
+      : activeTab==='data'
+      ? tr({fr:'Comparer les mesures et les définitions des indicateurs de mobilité, par pays et à l’échelle régionale.',en:'Compare mobility indicators, their measures and definitions by country and region.'},lang)
+      : descriptor || text.headers[activeTab]?.desc || text.headers[activeTab]?.plain
+      || tr({fr:'Données documentées et en accès libre sur les mobilités africaines.',en:'Documented, openly accessible data on African mobility.'},lang);
+    const other=lang==='fr'?'en':'fr';
+    const country=activeTab==='atlas'&&paysSlug?countryById[activeSubTab]:null;
+    const translatedDetail=country?slugPays(country.name[other]||country.name.fr):activeTab==='evidence'?segmentDetail:segmentDuVolet(activeTab,subtopic,other);
+    applyPageMetadata({title,description:poserLesChiffres(desc),lang,
+      path:viewPath({lang,tab:activeTab,detail:segmentDetail}),
+      alternatePath:viewPath({lang:other,tab:activeTab,detail:translatedDetail})});
+  }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text, segmentDetail, paysSlug]);
 
   const exportIndicatorsCSV = () => {
     const rows=indicatorThemes.flatMap(theme=>theme.items.map(item=>({
@@ -6604,7 +6619,7 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} prefetch={id=>{if(id==='data')loadCorpus('evidence').catch(()=>{});if(id==='mobilites'){loadMobility().catch(()=>{});loadCorpus('corridors').catch(()=>{});}if(id==='governance')loadGovernance().catch(()=>{});}} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav items={navigation} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Base de données',en:'Database'},lang):
@@ -6641,7 +6656,7 @@ export default function App() {
           />
         )}
         {activeTab === 'home' && (
-          <TabHome text={text} lang={lang} />
+          <DeferredPage lang={lang} id="home"><TabHome text={text} lang={lang} /></DeferredPage>
         )}
         {activeTab === 'evidence' && (
           <CorpusView kind="evidence" Component={TabEvidenceCheck} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
@@ -6658,7 +6673,7 @@ export default function App() {
               const resourceSwitch = (
                 <nav className="bascule-groupe section-switch resource-subnav" aria-label={tr({fr:'À propos',en:'About'},lang)}>
                   {[['about','À propos','About'],['library','Bibliothèque','Library'],['glossary','Glossaire','Glossary']].map(([id,fr,en])=>
-                    <RouteChoice key={id} href={viewPath({lang,tab:'about',detail:segmentDuVolet('about',id,lang)})} className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} current={activeResourceTab===id?'page':id==='about'&&['methodology','projectNote'].includes(activeResourceTab)?'location':undefined} onPointerEnter={e=>{if(e.pointerType==='mouse'&&id!=='about')loadCorpus(id).catch(()=>{});}} onFocus={()=>{if(id!=='about')loadCorpus(id).catch(()=>{});}} onChoose={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</RouteChoice>)}
+                    <RouteChoice key={id} href={viewPath({lang,tab:'about',detail:segmentDuVolet('about',id,lang)})} className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} current={activeResourceTab===id?'page':id==='about'&&['methodology','projectNote'].includes(activeResourceTab)?'location':undefined} onChoose={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</RouteChoice>)}
                 </nav>
 
               );
@@ -7033,7 +7048,7 @@ export default function App() {
               <span className="hidden md:block">{tr({fr:'Télécharger la fiche',en:'Download profile'},lang)}</span>
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
                 <CsvButton onClick={exportCountryProfileCSV} label={tr({fr:"Profil complet (CSV)",en:"Full profile (CSV)"},lang)} className="flex-1 sm:flex-none justify-center" />{display.iso2&&profileExportError===display.iso2&&<p className="note-source w-full" role="alert">{tr({fr:'Dossier national indisponible.',en:'National dossier unavailable.'},lang)} <a href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a>.</p>}
-                {display.iso2 && <><a className="barre-section-csv" href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
+                {display.iso2 && <><CountryCSVLink className="barre-section-csv" iso={display.iso2} lang={lang}>{tr({fr:'CSV national',en:'National CSV'},lang)}</CountryCSVLink><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
                 {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
               </div>
             </div>

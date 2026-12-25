@@ -42,7 +42,7 @@ for(const r of full.records){
   assert.equal(idx[key]?.source.url,x?.source.url);
  }
 }
-const ui=readFileSync('src/NationalSources.jsx','utf8')+'\n'+readFileSync('src/NationalProfileCore.jsx','utf8');
+const ui=readFileSync('src/NationalSources.jsx','utf8')+'\n'+readFileSync('src/NationalProfileCore.jsx','utf8')+'\n'+readFileSync('src/data/nationalTransport.js','utf8');
 assert.match(ui,/useRecord\('summary\.json'/);
 assert.doesNotMatch(ui,/useRecord\('registry\.json'/);
 assert.doesNotMatch(ui,/fetch\([^\n]*registry\.json/);

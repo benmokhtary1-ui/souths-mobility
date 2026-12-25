@@ -1,0 +1,38 @@
+// One source of truth for the document title, descriptions and language
+// alternatives. The user-facing route may retain filters or fragments;
+// the canonical research resource is its stable path.
+const origin='https://souths-mobility.vercel.app';
+export function publicPageURL(path){
+ const url=new URL(path,origin);
+ if(url.origin!==origin)throw Error('Invalid AMH page path');
+ return origin+url.pathname.replace(/\/$/,'');
+}
+export function applyPageMetadata({title,description,lang,path,alternatePath}){
+ const canonical=publicPageURL(path),alternate=publicPageURL(alternatePath);
+ const language=lang==='en'?'en':'fr',other=language==='fr'?'en':'fr';
+ function meta(attr,key,value){
+  let node=document.head.querySelector('meta['+attr+'="'+key+'"]');
+  if(!node){node=document.createElement('meta');node.setAttribute(attr,key);document.head.append(node);}
+  node.setAttribute('content',value);
+ }
+ function link(rel,href,locale){
+  const query='link[rel="'+rel+'"]'+(locale?'[hreflang="'+locale+'"]':'');
+  let node=document.head.querySelector(query);
+  if(!node){node=document.createElement('link');node.rel=rel;if(locale)node.hreflang=locale;document.head.append(node);}
+  node.href=href;
+ }
+ document.title=title;
+ const desc=String(description||'').trim();
+ meta('name','description',desc);
+ meta('name','twitter:title',title);
+ meta('name','twitter:description',desc);
+ meta('property','og:title',title);
+ meta('property','og:description',desc);
+ meta('property','og:url',canonical);
+ meta('property','og:locale',language==='fr'?'fr_FR':'en_GB');
+ meta('property','og:locale:alternate',other==='fr'?'fr_FR':'en_GB');
+ link('canonical',canonical);
+ link('alternate',canonical,language);
+ link('alternate',alternate,other);
+ link('alternate',language==='fr'?canonical:alternate,'x-default');
+}

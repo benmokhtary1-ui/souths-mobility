@@ -1,12 +1,11 @@
 import React from 'react';
 import {ArrowRight, ExternalLink} from 'lucide-react';
 import {faireL} from './i18n/tr.js';
-import {openingNote,readingGuide} from './data/openingNote.js';
+import {homeEditorial} from './data/homeEditorial.js';
+import {readingGuide} from './data/projectGuide.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
 import {africaCountryPaths,AFRICA_VIEWBOX} from './africaMapPaths.js';
 import './opening.css';
-import DossierIndex from './DossierIndex.jsx';
-import ReferenceText from './ReferenceText.jsx';
 
 const format=(value,lang,maximumFractionDigits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits}).format(value);
 const percent=(value,lang)=>format(value,lang)+(lang==='fr'?' %':'%');
@@ -39,16 +38,13 @@ export function OpeningArt({lang='fr'}) {
   </figure>;
 }
 
-// Analytical figures belong to the full note, not the landing payload.
-const EvidenceFigure=React.lazy(()=>import('./ProjectEvidenceFigure.jsx'));
-
-function ReadingGuide({lang,long=false}){
+export function ReadingGuide({lang,long=false}){
   const guide=readingGuide(lang);
   const Tag=long?'h2':'h3';
   const inline=parts=>parts.map((part,j)=>Array.isArray(part)?<a key={j} href={guide.paths[part[0]]}>{part[1]}</a>:part);
   return <section id="reading-guide" className="project-reading-guide" aria-labelledby="reading-guide-title">
     <Tag id="reading-guide-title">{long?guide.title:<span id="parcours">{guide.title}</span>}</Tag>
-    {long?guide.long.map((parts,i)=><p key={i}>{inline(parts)}</p>):<>
+    {long?<div className="guide-long-rows">{guide.long.map((parts,i)=><div className="guide-long-row" key={i}><h3>{guide.longHeadings[i]}</h3><p>{inline(parts)}</p></div>)}</div>:<>
       <p>{inline(guide.short[0])}</p>
       <ul className="reading-guide-lines">{guide.short.slice(1,-1).map(([[key,label],detail])=><li key={key}><a href={guide.paths[key]}><strong>{label}</strong><span>{detail.replace(/^\s*:\s*/,'')}</span><ArrowRight size={16} aria-hidden="true"/></a></li>)}</ul>
       <p>{inline(guide.short.at(-1))}</p>
@@ -62,7 +58,7 @@ const HomeKeyFigures=React.lazy(()=>import('./HomeKeyFigures.jsx'));
 // A single continuous project note opens the site. Its full analytical edition
 // has a dedicated reading page rather than four nested controls on the landing.
 export function HomeNote({lang,intro,exportsBar}){
-  const L=faireL(lang),note=openingNote(lang);
+  const L=faireL(lang),note=homeEditorial(lang);
   return <div className="home-landing">
     <header className="home-hero" aria-labelledby="home-title">
       <div className="home-hero-copy">
@@ -81,6 +77,7 @@ export function HomeNote({lang,intro,exportsBar}){
         <span className="essay-kicker">{L('Note de projet','Project note')}</span>
         <h2 id="opening-title">{note.title}</h2>
         <p>{note.home[0]}</p>
+        <p>{note.proof.text} <a href={note.proof.url} target="_blank" rel="noreferrer" className="home-editorial-cite">{note.proof.label}</a></p>
         <p>{note.home[1]}</p>
       </div>
       <React.Suspense fallback={<p className="home-key-figures note-source" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense>
@@ -95,48 +92,3 @@ export function HomeNote({lang,intro,exportsBar}){
   </div>;
 }
 
-export function ProjectAnalysis({lang,exportsBar}){
-  const L=faireL(lang);
-  const note=openingNote(lang);
-  const references=note.referenceList;
-  const refNumbers=Object.fromEntries(references.map((r,i)=>[r.id,i+1]));
-  const cite=(ids=[],labels=false)=>ids.length>0&&<span className={labels?'framing-figure-sources':'framing-cites'} aria-label={L('Références','References')}>{ids.map(id=>{
-    const ref=references.find(r=>r.id===id);
-    return <a key={id} href={ref.url} target="_blank" rel="noreferrer" title={ref.label} aria-label={L('Référence ','Reference ')+refNumbers[id]+': '+ref.label}>{labels?refNumbers[id]+'. '+ref.label:refNumbers[id]}</a>;
-  })}</span>;
-  return <article id="note" className="project-analysis framing-essay" aria-labelledby="full-note-title">
-    <header className="project-intro-heading">
-      <div className="framing-meta"><span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span></div>
-      <h1 id="full-note-title">{note.title}</h1>
-      <p className="project-lead">{note.lead}</p>
-      <DossierIndex lang={lang} items={[
-        ['reading-guide','Utiliser le Hub','Using the Hub'],
-        ['story-title-geography','Géographie des mobilités','Geography of mobility'],
-        ['story-title-rights','Protection et droits','Protection and rights'],
-        ['story-title-integration','Normes et pratiques','Norms and practice'],
-        ['story-title-knowledge','Production des savoirs','Knowledge production'],
-        ['story-title-conclusion','Perspectives','Perspectives'],
-        ['framing-references-title','Références','References'],
-        ['telechargements','Téléchargements','Downloads']
-      ]}/>
-    </header>
-    <div className="framing-copy">
-      <div className="framing-orientation">{note.orientation.map((p,i)=><p key={i}>{p}</p>)}</div>
-      <ReadingGuide lang={lang} long/>
-      {note.chapters.map(({id,title,paragraphs,figureAfter})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
-        <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>
-        {paragraphs.map((p,i)=><React.Fragment key={i}><p>{p}{cite(note.paragraphRefs[id][i])}</p>{i===figureAfter&&<div id={id==='geography'?'framing-evidence-title':undefined} className="framing-evidence-item" tabIndex={id==='geography'?-1:undefined}><React.Suspense fallback={<p role="status" className="note-source">{L('Chargement du graphique…','Loading chart…')}</p>}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></React.Suspense></div>}</React.Fragment>)}
-      </div>)}
-      <section className="framing-passage framing-conclusion" id="story-conclusion" aria-labelledby="story-title-conclusion">
-        <h2 id="story-title-conclusion" className="framing-anchor framing-passage-title">{note.conclusion.title}</h2>
-        {note.conclusion.paragraphs.map((p,i)=><p key={i}>{p}</p>)}
-      </section>
-      <p className="framing-outlook">{L('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar,','The project builds in part on Yassine Ben Mokhtar’s doctoral research,')} <cite>Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national</cite> {L('(Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','(International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')}</p>
-    </div>
-    <section className="framing-references" aria-labelledby="framing-references-title">
-      <h2 id="framing-references-title">{L('Références de la note','References for the note')}</h2>
-      <ol>{references.map((r,i)=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><ReferenceText label={r.label} size={12}/></a></li>)}</ol>
-    </section>
-    {exportsBar}
-  </article>;
-}

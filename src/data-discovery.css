@@ -25,3 +25,38 @@
  #contenu .national-compare-controls .browse-national-metric{grid-column:1/-1}
  #contenu .national-pair-headlines article{padding:.5rem}
 }
+
+/* Keep equivalent comparator fields on a common baseline. A long country
+   name or source must not move the other country's value independently.
+   The flex layout above remains the fallback for older browsers. */
+@media screen {
+ #contenu .national-pair-headlines .observation-date{
+   font:inherit;font-variant-numeric:tabular-nums;
+ }
+ #contenu .national-pair-headlines .observation-date--iso{
+   display:inline-block;white-space:nowrap;overflow-wrap:normal;
+ }
+ #contenu .national-pair-headlines article>a:last-child{
+   margin-block-start:auto;padding-block:.25rem;line-height:1.35;
+ }
+ @supports (grid-template-rows:subgrid){
+   #contenu .national-pair-headlines{
+     row-gap:.25rem;
+   }
+   #contenu .national-pair-headlines article{
+     display:grid;grid-row:span 7;grid-template-rows:subgrid;
+     align-items:start;
+   }
+   #contenu .national-pair-headlines article>a:last-child{
+     grid-row:7;margin:0;
+   }
+ }
+}
+
+/* The denominator remains as readable as the rank against the jade card
+   in night mode (rather than inheriting low-contrast slate grey). */
+@media screen{
+ html[data-theme=nuit] body main#contenu.reader.profile-page .rang-value>span.text-slate-400{
+   color:var(--ink-soft)!important;
+ }
+}

@@ -8,6 +8,9 @@ import {coverageCaveat,coverageReference} from './knowledgeLimits.js';
 import {remittanceContext,remittanceReferences} from './remittanceContext.js';
 import {estimationNote,estimateReferences} from './estimationNote.js';
 import {framingEnrichment} from './framingEnrichment.js';
+import {refugeeOrigins2025,remittanceODA2023} from './comparativeProofs.js';
+import {homeEditorial,homeEvidenceURL} from './homeEditorial.js';
+export {readingGuide} from './projectGuide.js';
 
 const references = {
   cashShare:[['Banque mondiale · WDI · Transferts reçus (% PIB), 2024','World Bank · WDI · Remittances received (% GDP), 2024'],remittanceReferences[0].url],
@@ -19,9 +22,28 @@ const references = {
   stockFacts:[estimateReferences[3].label,estimateReferences[3].url],
   hcpLifetime:[estimateReferences[4].label,estimateReferences[4].url],
   nationalRegister:[['AMH · Registre des sources nationales','AMH · National sources register'],'https://souths-mobility.vercel.app/en/data/sources#national-sources','https://souths-mobility.vercel.app/fr/donnees/sources#national-sources'],
-  togoObservatory:[['Ministère togolais des Affaires étrangères · Atelier OAM, décembre 2026','Togo Ministry of Foreign Affairs · AMO workshop, December 2026'],'https://diplomatie.gouv.tg/actualites/atelier-national-sur-la-mise-en-place-et-loperationnalisation-de-lobservatoire-national-des-migrations-du-togo'],
+  tanzaniaLabour:[['Tanzanie · NBS/OCGS · RGPH 2022, Migration and Urbanization, tableau 4.1, p. 94','Tanzania · NBS/OCGS · 2022 PHC, Migration and Urbanization, Table 4.1, p. 94'],'https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=122'],
+  ecowas1979:[['CEDEAO · Protocole A/P.1/5/79 sur la libre circulation · art. 2–4','ECOWAS · Protocol A/P.1/5/79 on Free Movement · Arts 2–4'],'https://old.comm.ecowas.int/sec/index.php?id=ap010579&lang=en'],
+  kampalaClimate:[['UA · Convention de Kampala · art. V, § 4 (PDF, p. 13)','AU · Kampala Convention · Art. V(4) (PDF, p. 13)'],'https://au.int/sites/default/files/treaties/36846-treaty-kampala_convention.pdf#page=13'],
+  statisticsCharter:[['UA · Charte africaine de la statistique · 2009 · art. 3, principes 1 et 4','AU · African Charter on Statistics · 2009 · Art. 3, principles 1 and 4'],'https://au.int/sites/default/files/treaties/36412-treaty-african_charter_on_satistics_eng.pdf#page=10','https://au.int/sites/default/files/treaties/36412-treaty-african_charter_on_satistics_fre.pdf#page=10'],
+  lesothoWork:[['Lesotho · Bureau of Statistics · Enquête emploi 2024, figure 12.6, p. 123','Lesotho · Bureau of Statistics · Labour Force Survey 2024, Fig. 12.6, p. 123'],'https://www.finance.gov.ls/PDFDocuments/2024%20LFS%20REPORT%2002_JULY%202025%20608-638874863136847407.pdf#page=146'],
+  ugandaTrade:[['Ouganda · UBOS/Banque d’Ouganda · Commerce transfrontalier informel 2023, tableau 2','Uganda · UBOS/Bank of Uganda · Informal Cross-Border Trade 2023, Table 2'],'https://www.ubos.org/wp-content/uploads/2025/03/ICBT-REPORT-2024-RELEASE.pdf#page=19'],
+  inclusion565:[['CADHP · Résolution 565 (2023) · Inclusion socioéconomique des personnes en situation de protection','ACHPR · Resolution 565 (2023) · Socio-economic inclusion of persons in need of protection'],'https://achpr.au.int/en/adopted-resolutions/565-resolution-inclusion-refugees-asylum-seekers-internally-displaced'],
+  external645:[['CADHP · Résolution 645 (2025) · Externalisation de la gouvernance migratoire','ACHPR · Resolution 645 (2025) · Externalization of migration governance'],'https://achpr.au.int/index.php/en/adopted-resolutions/645-achprres645-lxxxv-2025'],
+  flahauxDeHaas:['M.-L. Flahaux & H. de Haas (2016) · African migration: trends, patterns, drivers · Comparative Migration Studies 4:1','https://doi.org/10.1186/s40878-015-0015-6'],
+  teyeOucho:['J. K. Teye & L. Oucho (2023) · Policies towards Migration in Africa · The Palgrave Handbook of South–South Migration and Inequality, pp. 609–630','https://doi.org/10.1007/978-3-031-39814-8_28'],
+  mudungwe:['P. Mudungwe (2025) · Migration Governance in Africa: Challenges and Opportunities · African Human Mobility Review 11(1)','https://doi.org/10.14426/ahmr.v11i1.2654'],
+  eacjMohochi:[['Cour de justice de la CAE · Affaire Samuel Mukira Mohochi c. procureur général d’Ouganda · référence 5/2011 · arrêt du 17 mai 2013','EACJ · Samuel Mukira Mohochi v Uganda · Reference 5/2011 · judgment, 17 May 2013'],'https://www.eacj.org/?cases=samuel-mukira-mohochi-vs-the-attorney-general-of-the-republic-of-uganda'],
+  achprAngola:[['CADHP · IHRDA c. Angola · communication 292/04 · décision du 22 mai 2008','ACHPR · IHRDA v Angola · Communication 292/04 · decision, 22 May 2008'],'https://achpr.au.int/en/decisions-communications/institute-human-rights-and-development-africa-angola-29204/'],
+  refugeeBilateral2025:[['HCR · Données bilatérales fin 2025 (API, calcul AMH)','UNHCR · End-2025 bilateral data (API, AMH calculation)'],refugeeOrigins2025.source],
+  refugeeDefinition:[['HCR · Catégories de population et méthode de l’API','UNHCR · Population categories and API methodology'],refugeeOrigins2025.definition],
+  refugeeM49:[['UNSD · Classification géographique M49','UNSD · M49 geographical classification'],refugeeOrigins2025.geography],
+  odaWDI2023:[['Banque mondiale · WDI · APD nette reçue, USD courants, 2023 (API)','World Bank · WDI · Net ODA received, current USD, 2023 (API)'],remittanceODA2023.odaSource],
+  remittanceWDI2023:[['Banque mondiale · WDI · Transferts personnels reçus, USD courants, 2023 (API)','World Bank · WDI · Personal remittances received, current USD, 2023 (API)'],remittanceODA2023.remittancesSource],
+  commonPosition2006:[['UA · Conseil exécutif · Décisions EX.CL/Dec.304–305 (IX), Banjul, juin 2006','AU · Executive Council · Decisions EX.CL/Dec.304–305 (IX), Banjul, June 2006'],'https://au.int/sites/default/files/decisions/9638-ex_cl_dec_278_-_314_ix_e.pdf#page=39'],
+  commonPosition2017:[['UA · Projet de Position africaine commune sur le Pacte mondial, octobre 2017','AU · Draft Common African Position on the Global Compact, October 2017'],'https://au.int/sites/default/files/newsevents/workingdocuments/33023-wd-english_common_african_position_on_gcom.pdf#page=1'],
   hcp: [['HCP Maroc · Migration interne · RGPH 2024','Morocco HCP · Internal migration · 2024 census'],'https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html'],
-  ghana: ['Ghana Statistical Service · 2021 PHC · Volume 3 Highlights, p. 36 (PDF)','https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/Volume%203%20Highlights.pdf#page=36'],
+  ghana: ['Ghana Statistical Service · 2021 PHC · Volume 3 Highlights, p. 36 (PDF)',homeEvidenceURL],
   ivoryNationality: ['INS Côte d’Ivoire · RGPH 2021 · Résultats définitifs, p. 43 (PDF)','https://www.ins.ci/RGPH2021/RESULTATS%20DEFINITIFSRP21.pdf#page=43'],
   ivoryBirth: ['ANStat Côte d’Ivoire · RGPH 2021 · Tome 2, Migration, p. 17 (PDF)','https://www.anstat.ci/assets/publications/files/Analyses_Thematiques_Tome2_Migration.pdf#page=17'],
   ugandaProtection: ['UBOS · National Population and Housing Census 2024 · Final Report, p. 130 (PDF)','https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf#page=130'],
@@ -83,16 +105,13 @@ export function openingNote(language='fr') {
   const texts={
     fr:{
       label:'Note de cadrage',
-      title:'Compter depuis l’Afrique',
+      title:homeEditorial(lang).title,
       lead:'La manière de nommer, de mesurer et de représenter les mobilités participe déjà à leur gouvernance. Une meilleure connaissance des réalités africaines, des savoirs qui les décrivent et des institutions qui les gouvernent peut éclairer les choix publics.',
-      home:[
-        'Les débats sur les migrations africaines se concentrent souvent sur les frontières de destination, notamment européennes. Or, circuler entre deux villes, travailler dans un pays voisin, s’installer ailleurs ou demander l’asile recouvrent des expériences et des situations juridiques différentes. Pour agir sur ces réalités, il faut en comprendre les logiques. African Mobility Hub s’inscrit dans cette perspective : issu des recherches doctorales de Yassine Ben Mokhtar, c’est un projet indépendant de recherche et de données ouvertes consacré aux mobilités et à leur gouvernance.',
-        'Les recensements, enquêtes et registres nationaux sont le point de départ. Le Hub les rapproche des estimations internationales et des normes africaines, à l’échelle des pays, des communautés régionales et du continent. Encore faut-il savoir qui a été compté, quand, où et selon quelle définition : un chiffre prend son sens dans son contexte. De la même manière, les engagements juridiques s’apprécient à la lumière des conditions de leur application. Le projet met ainsi en relation des réalités mesurées, des droits et des choix publics.',
-        'Le Hub s’adresse aux décideurs publics, chercheurs, enseignants, étudiants, acteurs économiques et citoyens. Ainsi, une collectivité peut apprécier les besoins en protection ou en services, un décideur examiner les enjeux du travail et du séjour, un chercheur vérifier les chiffres à la source. Quant au lecteur qui découvre le sujet, il peut commencer par une carte, une question du débat public ou une définition. Chacun accède aux mêmes données et aux mêmes références.'
-      ],
+      home:homeEditorial(lang).home,
+      homeProof:homeEditorial(lang).proof,
       orientation:[
-        'Le choix d’un point de départ africain engage le regard porté sur les migrations. Dans une partie des débats médiatiques et diplomatiques, l’attention se concentre sur les événements les plus visibles, les frontières des pays de destination et les rapports entre l’Afrique et l’Europe. Dans ce cadrage, une part considérable des mobilités sur le continent et les réponses élaborées par les institutions africaines trouvent peu de place. Le Hub documente ces réalités, ces catégories et les données qui peuvent éclairer les politiques publiques de mobilité en Afrique.',
-        'Pour comprendre ces réalités, il faut d’abord rappeler que les mobilités participent à la vie sociale. Les migrations en constituent une forme que les États, le droit et la statistique cherchent à qualifier et à mesurer. Circuler, s’installer, être déplacé, demander protection ou rejoindre sa famille recouvrent des pratiques et des situations juridiques différentes. Le projet s’attache à leurs ancrages sociohistoriques, politiques, économiques et environnementaux. Une lecture à l’échelle du continent doit pouvoir restituer ces différences, que la moyenne africaine ne suffit pas à décrire.'
+        'À partir de quelles réalités, de quels savoirs et de quels engagements définit-on les enjeux migratoires africains ? Une partie des débats médiatiques et diplomatiques concentre son attention sur les événements aux frontières des pays de destination et sur les relations entre l’Afrique et l’Europe. Ce point de vue a son objet propre, mais il ne suffit pas à comprendre les mobilités entre pays africains, les déplacements internes, les économies de la circulation ou les réponses élaborées par les institutions du continent. Le projet part de ces autres échelles pour réinscrire l’ensemble des mobilités africaines dans le débat public, y compris celles qui relient l’Afrique au reste du monde.',
+        'Le terme de mobilités renvoie ici à une pluralité de pratiques sociales dont les migrations constituent une forme. Circuler, s’installer, être déplacé, demander protection ou rejoindre sa famille recouvrent des expériences et des situations juridiques différentes ; le droit, la statistique et les institutions les définissent à partir de leurs propres usages. Comparer ces expériences demande donc de tenir ensemble la diversité des contextes sociohistoriques, politiques, économiques et environnementaux et les relations qui les unissent à l’échelle continentale. Une moyenne africaine, si utile soit-elle, ne restitue pas à elle seule cette géographie.'
       ],
       chapters:[
         {
@@ -105,7 +124,7 @@ export function openingNote(language='fr') {
         {
           id:'rights',title:'Des réponses formulées depuis le continent',
           paragraphs:[
-            'À cette diversité des mobilités correspond une histoire institutionnelle propre au continent. Dès 1969, l’Organisation de l’unité africaine a élargi la définition du réfugié, notamment aux personnes contraintes de chercher refuge à l’étranger par des événements troublant gravement l’ordre public. La Convention de Kampala de 2009 organise la protection des personnes déplacées à l’intérieur de leur pays. Le Cadre de politique migratoire pour l’Afrique, révisé pour 2018–2030, inscrit ces questions dans un ensemble plus large qui comprend l’intégration régionale, le travail, les diasporas et les droits.',
+            'À cette diversité des mobilités correspond une histoire institutionnelle propre au continent. Dès 1969, l’Organisation de l’unité africaine a élargi la définition du réfugié, notamment aux personnes contraintes de chercher refuge à l’étranger par des événements troublant gravement l’ordre public. La Convention de Kampala de 2009 organise la protection des personnes déplacées à l’intérieur de leur pays. Le Cadre de politique migratoire pour l’Afrique, révisé pour 2018–2030, inscrit ces questions dans un ensemble plus large de huit piliers, parmi lesquels la migration interne, le travail et l’éducation, l’engagement des diasporas et les liens entre migration et commerce. Cette architecture éclaire la manière dont les institutions africaines ont formulé leurs propres priorités politiques.',
             `Selon la liste du 8 juillet 2024, ${deposits('kampala')} des 54 pays documentés avaient déposé leur instrument de ratification ou d’adhésion à Kampala. La portée concrète d’un tel engagement dépend des ressources, des arbitrages et des démarches administratives qui en permettent l’application. L’existence d’un texte et l’accès effectif à un droit appellent chacun leur propre documentation.`
           ]
         },
@@ -120,7 +139,7 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'La production des savoirs',
           paragraphs:[
-            'L’analyse de ces pratiques suppose à son tour de disposer de données. Les instituts africains de statistique produisent des recensements, des enquêtes et des analyses. Le registre du Hub documente ces travaux pour les 54 pays étudiés, en précisant leurs dates, leur couverture et leurs limites. La construction d’outils nationaux se poursuit : les 7 et 8 décembre 2026, un atelier au Togo avec l’Observatoire africain des migrations a porté sur la mise en place d’un observatoire national, alors en préparation.',
+            'L’analyse de ces pratiques suppose à son tour de disposer de données. Les instituts africains de statistique produisent des recensements, des enquêtes et des analyses. Le registre du Hub documente ces travaux pour les 54 pays étudiés, en précisant leurs dates, leur couverture et leurs limites. Ces publications constituent un patrimoine de connaissances à rendre accessible, à mettre en relation et à examiner au regard des méthodes propres à chaque mesure.',
             `L’Observatoire africain des migrations, les instituts nationaux et les communautés régionales contribuent à mettre en commun ces connaissances. Le programme conjoint sur la migration de travail estime que la population active migrante en Afrique est passée de ${labour(2010)} millions en 2010 à ${labour(2022)} millions en 2022. Cette mesure réunit les personnes en emploi et au chômage ; elle ne renseigne ni les conditions de travail ni la continuité des droits sociaux d’un pays à l’autre. Ces questions encore ouvertes doivent orienter les prochaines collectes.`,
             'C’est à l’échelle de l’action publique que ce travail prend tout son intérêt. Pour un ministère du travail, les effectifs de travailleurs migrants prennent leur sens au regard des conditions de séjour et des droits sociaux. Pour une collectivité, ceux des personnes déplacées contribuent à éclairer les besoins en services et en protection. Face aux changements environnementaux, les départs contraints, les circulations d’adaptation et les situations d’immobilité demandent également des lectures distinctes. Le Hub veut rendre ces connaissances accessibles à la décision et au débat public. Il prend au sérieux la capacité d’action africaine, sans ignorer les asymétries internationales, les fragilités administratives ni les atteintes aux droits.'
           ]
@@ -129,16 +148,13 @@ export function openingNote(language='fr') {
     },
     en:{
       label:'Framing note',
-      title:'Counting from Africa',
+      title:homeEditorial(lang).title,
       lead:'The way mobility is named, measured and represented is already part of its governance. A better understanding of African realities, the knowledge that describes them and the institutions that govern them can inform public decisions.',
-      home:[
-        'Debates on African migration often focus on destination borders, particularly in Europe. Yet moving between cities, working in a neighbouring country, settling abroad or seeking asylum are distinct social and legal experiences. Understanding their dynamics is essential to public action. In this spirit, African Mobility Hub is an independent research and open-data project building on Yassine Ben Mokhtar’s doctoral research, devoted to mobility and its governance.',
-        'The Hub starts with national censuses, surveys and registers and places them alongside international estimates and African norms at country, regional and continental levels. To understand a figure, we need to know who was counted, when, where and according to which definition. Similarly, legal commitments must be read in light of the conditions under which they are implemented. The project thus connects measured realities, rights and public choices.',
-        'The Hub serves public decision-makers, researchers, teachers, students, economic actors and citizens. Local authorities, for instance, can assess protection or service needs; a policymaker can examine labour and residence conditions; a researcher can check figures at source. For someone new to the subject, a useful starting point might be a map, a question from public debate or a definition. Everyone has access to the same data and references.'
-      ],
+      home:homeEditorial(lang).home,
+      homeProof:homeEditorial(lang).proof,
       orientation:[
-        'Taking Africa as a starting point shapes how migration is understood. In parts of the media and diplomatic debate, attention centres on the most visible events, destination-country borders and relations between Africa and Europe. Within this framing, much of the continent’s mobility and the responses developed by African institutions receive less attention. The Hub documents these realities, the categories used to describe them and the evidence that can inform public mobility policies in Africa.',
-        'Understanding these realities begins with recognising that mobility is part of social life. Migration is one of its forms, which states, law and statistics seek to define and measure. Moving, settling, being displaced, seeking protection and joining family describe distinct practices and legal situations. The project considers their historical, social, political, economic and environmental foundations. A continent-wide perspective needs to account for differences that an African average alone cannot describe.'
+        'Which realities, knowledge and commitments shape the definition of African migration issues? Parts of the media and diplomatic debate focus on events at destination-country borders and relations between Africa and Europe. That perspective has its own object of inquiry but cannot fully explain movement between African countries, internal mobility, the economies of circulation or responses developed by the continent’s institutions. The project starts from these other scales to bring African mobility as a whole into public discussion, including the connections that link Africa with the wider world.',
+        'Mobility here encompasses a plurality of social practices, including migration. Moving, settling, being displaced, seeking protection and joining family are distinct experiences and legal situations; law, statistics and institutions define them according to their own purposes. Comparison therefore requires attention both to the diversity of historical, social, political, economic and environmental contexts and to the relationships that connect them across the continent. An African average, however useful, cannot recover that geography on its own.'
       ],
       chapters:[
         {
@@ -151,7 +167,7 @@ export function openingNote(language='fr') {
         {
           id:'rights',title:'Responses developed within Africa',
           paragraphs:[
-            'This diversity of mobility has a corresponding institutional history within Africa. In 1969, the Organisation of African Unity broadened the refugee definition to cover, among others, persons compelled to seek refuge abroad by events seriously disturbing public order. The 2009 Kampala Convention addresses protection for people displaced within their own country. The Migration Policy Framework for Africa, revised for 2018–2030, places such questions within a wider agenda of regional integration, labour, diasporas and rights.',
+            'This diversity of mobility has a corresponding institutional history within Africa. In 1969, the Organisation of African Unity broadened the refugee definition to cover, among others, persons compelled to seek refuge abroad by events seriously disturbing public order. The 2009 Kampala Convention addresses protection for people displaced within their own country. The Migration Policy Framework for Africa, revised for 2018–2030, places such questions within a broader architecture of eight pillars, including internal migration, labour and education, diaspora engagement and migration and trade. Its structure sheds light on the priorities articulated by African institutions.',
             `According to the list dated 8 July 2024, ${deposits('kampala')} of the 54 countries covered had deposited an instrument of ratification or accession to Kampala. The practical reach of such commitments depends on the resources, decisions and administrative procedures that enable implementation. The existence of a legal instrument and effective access to a right each require their own evidence.`
           ]
         },
@@ -166,7 +182,7 @@ export function openingNote(language='fr') {
         {
           id:'knowledge',title:'The production of knowledge',
           paragraphs:[
-            'Analysing these practices in turn requires evidence. African statistical offices produce censuses, surveys and analyses. The Hub’s register documents these publications for the 54 countries studied, recording their dates, coverage and limitations. National statistical infrastructure continues to develop: on 7 and 8 December 2026, a workshop in Togo with the African Migration Observatory addressed the establishment of a national observatory, then still in preparation.',
+            'Analysing these practices in turn requires evidence. African statistical offices produce censuses, surveys and analyses. The Hub’s register documents these publications for the 54 countries studied, recording their dates, coverage and limitations. These publications form a body of knowledge to be made accessible, connected and examined in light of the methods behind each measure.',
             `The African Migration Observatory, national statistical offices and regional communities contribute to sharing this knowledge. The Joint Labour Migration Programme estimates that Africa’s international migrant labour force grew from ${labour(2010)} million in 2010 to ${labour(2022)} million in 2022. This measure includes employed and unemployed people; it establishes neither working conditions nor continuity of social rights across countries. These open questions should guide future data collection.`,
             'The value of this work becomes particularly clear in public action. For a labour ministry, migrant worker counts take on meaning in relation to residence conditions and social rights. For a local authority, figures on displaced people can inform service and protection needs. In the context of environmental change, forced departures, mobility as adaptation and situations of immobility also require distinct readings. The Hub seeks to make this knowledge available for decisions and public scrutiny. It takes African agency seriously while recognising international asymmetries, administrative fragilities and rights violations.'
           ]
@@ -176,7 +192,7 @@ export function openingNote(language='fr') {
   };
   const sources={
     geography:refs('stock','cashShare','cashAmount'),rights:refs('refugees','kampala','status'),
-    integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census','nationalRegister','togoObservatory')
+    integration:refs('survey','protocol','movement','agenda'),knowledge:refs('jlmp','observatory','census','nationalRegister','statisticsCharter')
   };
   const note=texts[lang];
   const economy=remittanceContext(lang);
@@ -190,12 +206,21 @@ export function openingNote(language='fr') {
     geography:[['stock'],[],['cashShare','cashAmount']],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
-    knowledge:[['nationalRegister','togoObservatory'],['stockMethod','stockDestination','hcpForeign','stockFacts','hcpLifetime'],['observatory','jlmp'],['coverage'],[]]
+    knowledge:[['nationalRegister'],['stockMethod','stockDestination','hcpForeign','stockFacts','hcpLifetime'],['observatory','jlmp'],['coverage'],[]]
   };
   const expansion=framingEnrichment[lang];
   note.orientation.push(expansion.orientation);
   // Preserve the original evidence, references and figure locations when
   // interleaving analytical paragraphs. Each paragraph owns its source IDs.
+  // Subsections organise the existing continuous argument around its analytical
+  // turns, not new cards or controls. Anchors follow the evidence even when the
+  // paragraph sequence is enriched and are identical in French and English.
+  const subheadingAnchors={
+    geography:{tanzaniaLabour:{fr:'Les circulations à l’épreuve des données nationales',en:'Reading circulation through national evidence'},cashShare:{fr:'Les économies de la mobilité',en:'The economies of mobility'}},
+    rights:{refugeeBilateral2025:{fr:'De la protection à l’inclusion',en:'From protection to inclusion'}},
+    integration:{ecowas1979:{fr:'La liberté de circuler, une construction régionale',en:'Free movement as a regional construction'},survey:{fr:'Les engagements à l’épreuve des pratiques',en:'Commitments in practice'},external645:{fr:'La coopération extérieure et ses garanties',en:'External cooperation and its safeguards'}},
+    knowledge:{stockMethod:{fr:'Comparer les observations et les estimations',en:'Comparing observations and estimates'},coverage:{fr:'Produire et partager une connaissance utile',en:'Producing and sharing useful knowledge'}}
+  };
   const figureAfter={geography:0,rights:0,integration:1,knowledge:3};
   for(const chapter of note.chapters){
     const original=chapter.paragraphs, mapped=paragraphRefs[chapter.id], additions=expansion.chapters[chapter.id];
@@ -207,72 +232,17 @@ export function openingNote(language='fr') {
       for(const add of additions.filter(a=>a.after===i)){paragraphs.push(add.text);citations.push(add.refs);}
     }
     chapter.paragraphs=paragraphs;chapter.figureAfter=figureIndex;paragraphRefs[chapter.id]=citations;
+    chapter.subheadings=Object.fromEntries(Object.entries(subheadingAnchors[chapter.id]||{}).map(([ref,title])=>{
+      const paragraphIndex=citations.findIndex(ids=>ids.includes(ref));
+      if(paragraphIndex<0)throw new Error('Framing subsection has no evidence anchor: '+ref);
+      return [paragraphIndex,{id:'story-'+chapter.id+'-'+ref,title:title[lang]}];
+    }));
   }
   note.conclusion=expansion.conclusion;
   const figureRefs={geography:['stock'],rights:['refugees','kampala','status'],integration:['survey','movement'],knowledge:['census']};
-  const referenceList=refs(...new Set([...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));
-  return {...note,orientationRefs:refs('stockMethod','nationalRegister','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]})),paragraphRefs,figureRefs,referenceList};
+  const orientationParagraphRefs=[[],[],['nationalRegister','mpfa']];
+  const referenceList=refs(...new Set([...orientationParagraphRefs.flat(),...Object.values(paragraphRefs).flat(2),...Object.values(figureRefs).flat()]));
+  const summaryReferenceIds=[...new Set(['stockMethod','nationalRegister','mpfa',...Object.values(sources).flat().map(r=>r.id),'ghana','stockDestination','hcpForeign','stockFacts','hcpLifetime','coverage'])];
+  return {...note,orientationRefs:refs('stockMethod','nationalRegister','mpfa'),chapters:note.chapters.map(c=>({...c,refs:sources[c.id]})),orientationParagraphRefs,paragraphRefs,figureRefs,referenceList,summaryReferenceIds};
 }
 
-// A single bilingual reading guide, shared by the landing page, long note
-// and printable synthesis. Internal links point to the actual live sections.
-const guidePaths={
-  evidence:['/fr/verification','/en/evidence'],
-  register:['/fr/donnees/sources#national-sources','/en/data/sources#national-sources'],
-  compare:['/fr/donnees#comparateur','/en/data#comparateur'],
-  atlas:['/fr/atlas','/en/atlas'],
-  corridors:['/fr/mobilites/corridors','/en/mobilities/corridors'],
-  labour:['/fr/mobilites/travail','/en/mobilities/labour'],
-  forced:['/fr/mobilites','/en/mobilities'],
-  climate:['/fr/mobilites/climat','/en/mobilities/climate'],
-  governance:['/fr/gouvernance','/en/governance'],
-  matrix:['/fr/gouvernance#au-deposit-matrix','/en/governance#au-deposit-matrix'],
-  stay:['/fr/gouvernance/matrice','/en/governance/matrix'],
-  method:['/fr/a-propos/methode','/en/about/method'],
-  library:['/fr/a-propos/bibliotheque','/en/about/library'],
-  glossary:['/fr/a-propos/glossaire','/en/about/glossary']
-};
-const guideText={
-  fr:{
-    title:'Comment utiliser le Hub',
-    short:[
-      ['Les cinq rubriques permettent d’explorer les données des 54 pays, de comprendre leurs réalités et d’examiner leurs politiques.'],
-      [['evidence','Preuves et données'],' : vérifier une affirmation du débat public, retrouver les publications, comparer et télécharger les données.'],
-      [['atlas','Atlas'],' : situer un indicateur sur la carte et découvrir chaque pays : démographie, géographie et flux, économie et droits.'],
-      [['corridors','Mobilités'],' : comprendre les corridors, le travail et les transferts de fonds, les déplacements contraints et les catastrophes.'],
-      [['governance','Gouvernance'],' : examiner les institutions, les droits, la libre circulation, les règles de séjour et les engagements africains et internationaux.'],
-      [['method','À propos'],' : comprendre la démarche, retrouver une publication dans la bibliothèque ou un terme dans le glossaire.'],
-      ['Pour citer ou télécharger un chiffre, vérifier sa source, sa date, son unité et son champ ; une donnée absente ne vaut pas zéro.']
-    ],
-    long:[
-      ['Le Hub rassemble les recensements, enquêtes, rapports et données administratives des 54 pays étudiés. Pour une mesure nationale, il privilégie le producteur du pays ; les séries africaines et internationales éclairent les comparaisons et les phénomènes que les sources nationales ne couvrent pas. Les valeurs sont conservées avec leur définition, leur année, leur unité et leur population de référence. Un effectif par nationalité ne se confond pas avec un effectif par lieu de naissance ; une estimation harmonisée peut différer du recensement. Une donnée non disponible ne signifie pas zéro.'],
-      ['Dans ',['evidence','Preuves et données'],', partir d’une affirmation et consulter son verdict, les chiffres, les sources et les limites. Le ',['register','registre des sources'],' permet de revenir aux documents par pays ; le ',['compare','comparateur'],' rapproche les valeurs et leurs définitions. L’', ['atlas','Atlas'],' situe un indicateur sur la carte et ouvre les fiches pays en trois vues : démographie, géographie et flux, économie et droits.'],
-      ['Les dossiers de ',['corridors','corridors'],' distinguent les liens entre pays des passages observés ; ceux du ',['labour','travail'],' traitent des populations actives, des économies et des droits. Les dossiers de ',['forced','déplacements contraints'],' et de ',['climate','climat'],' distinguent les personnes déplacées, les mouvements et les effets des catastrophes. La ',['governance','gouvernance'],' présente les institutions africaines, les communautés régionales, les ODD et les pactes mondiaux. La ',['matrix','matrice des dépôts'],' compare les engagements sans les assimiler à leur mise en œuvre ; les ',['stay','régimes d’entrée et de séjour'],' précisent les conditions juridiques par pays.'],
-      ['Dans À propos, la ',['method','méthode'],' explicite le périmètre et les calculs, la ',['library','bibliothèque'],' donne accès aux publications et le ',['glossary','glossaire'],' précise les termes. Pour réutiliser une observation, consulter sa référence originale et, lorsqu’elle est renseignée, la page ou le tableau. Les fiches et rubriques proposent des PDF de synthèse et, selon le contenu, des tableaux ou jeux de données complets à télécharger ; distinguer une sélection du corpus intégral. Citer le producteur et la publication d’origine, et le Hub pour la compilation ou le calcul lorsqu’il y a lieu.']
-    ]
-  },
-  en:{
-    title:'How to use the Hub',
-    short:[
-      ['Five sections let readers explore data from the 54 countries, understand their realities and examine their policies.'],
-      [['evidence','Evidence and data'],': check a public claim, trace publications, compare and download data.'],
-      [['atlas','Atlas'],': map an indicator and explore each country profile: demography, geography and flows, economy and rights.'],
-      [['corridors','Mobility'],': understand corridors, labour and remittances, forced displacement and disasters.'],
-      [['governance','Governance'],': examine institutions, rights, free movement, residence rules and African and international commitments.'],
-      [['method','About'],': understand the approach, find a publication in the library or a term in the glossary.'],
-      ['To cite or download a figure, check its source, date, unit and scope; missing data do not mean zero.']
-    ],
-    long:[
-      ['The Hub brings together censuses, surveys, reports and administrative data from the 54 countries studied. For a national measure, it prioritises the country’s own producer; African and international series inform comparisons and phenomena not covered by national sources. Values retain their definition, year, unit and reference population. A citizenship count differs from a birthplace count; a harmonised estimate can differ from the census. Missing data do not mean zero.'],
-      ['In ',['evidence','Evidence and data'],', start with a claim and consult its verdict, figures, sources and limitations. The ',['register','source register'],' leads back to documents by country; the ',['compare','comparison tool'],' places values and their definitions side by side. The ',['atlas','Atlas'],' maps an indicator and opens three country-profile views: demography, geography and flows, economy and rights.'],
-      ['The ',['corridors','corridor'],' reports distinguish links between countries from observed crossings; the ',['labour','labour'],' reports address labour forces, economies and rights. The ',['forced','forced displacement'],' and ',['climate','climate'],' reports distinguish displaced people, movements and disaster impacts. ',['governance','Governance'],' covers African institutions, regional communities, the SDGs and global compacts. The ',['matrix','deposit matrix'],' compares commitments without equating them with implementation; the ',['stay','entry and residence rules'],' document legal conditions by country.'],
-      ['Under About, the ',['method','methods'],' explain scope and calculations, the ',['library','library'],' provides access to publications and the ',['glossary','glossary'],' defines terms. To reuse an observation, consult its original reference and, where recorded, its page or table. Profiles and sections offer summary PDFs and, depending on the content, full tables or datasets; distinguish a selection from the complete corpus. Cite the producer and original publication, and the Hub for its compilation or calculation where appropriate.']
-    ]
-  }
-};
-export function readingGuide(lang='fr'){
-  const note=guideText[lang]||guideText.fr;
-  const index=lang==='en'?1:0;
-  const plain=parts=>parts.map(p=>Array.isArray(p)?p[1]:p).join('');
-  return {...note,paths:Object.fromEntries(Object.entries(guidePaths).map(([k,v])=>[k,v[index]])),plainShort:[note.short.slice(0,3).map(plain).join(' '),note.short.slice(3).map(plain).join(' ')]};
-}

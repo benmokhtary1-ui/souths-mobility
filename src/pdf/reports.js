@@ -1,3 +1,4 @@
+import {loadNationalRecord} from '../data/nationalTransport.js';
 import {observationURL} from '../data/observationCitation.js';
 import {nationalReportKey} from '../data/nationalPagination.js';
 import {documentViewURL,readDocumentView,isDocumentPath} from '../data/documentSearch.js';
@@ -114,9 +115,9 @@ export function buildReport(input,language) {
       const citeText=(p,ids=[])=>p+(ids.length?' ['+ids.map(id=>numbers[id]).join(', ')+']':'');
       const guide=readingGuide(lang);
       doc.essay=[
-        {title:l('Le projet et sa démarche','The project and its approach'),paragraphs:note.orientation},
-        {title:guide.title,paragraphs:guide.long.map(parts=>parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
-        ...note.chapters.map(chapter=>({title:chapter.title,paragraphs:chapter.paragraphs.map((p,i)=>citeText(p,note.paragraphRefs[chapter.id][i]))})),
+        {title:l('Le projet et sa démarche','The project and its approach'),paragraphs:note.orientation.map((p,i)=>citeText(p,note.orientationParagraphRefs[i]))},
+        {title:guide.title,paragraphs:guide.long.map((parts,i)=>guide.longHeadings[i]+' — '+parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
+        ...note.chapters.map(chapter=>({title:chapter.title,paragraphs:chapter.paragraphs.map((p,i)=>citeText(chapter.subheadings?.[i]?chapter.subheadings[i].title+' : '+p:p,note.paragraphRefs[chapter.id][i]))})),
         note.conclusion,
         {title:l('Ancrage du projet','Research background'),paragraphs:[l('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar, Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','The project builds in part on Yassine Ben Mokhtar’s doctoral research, Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')]},
       ];
@@ -140,15 +141,15 @@ export function buildReport(input,language) {
     // One continuous synthesis, with the empirical tables underneath.
     doc.condensedSummary=true;
     const summary=[
-      note.home[0],note.chapters[0].paragraphs[0],
+      note.home[0],note.homeProof.text+' ('+note.homeProof.label+').',note.chapters[0].paragraphs[0],
       l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production.'),
       remittanceContext(lang).compact,
       t(estimationCompact),
       t(coverageCaveat),note.home[2].split('. ')[0]+'.',...readingGuide(lang).plainShort,
     ];
     cards(l('Le projet et sa démarche','The project and its approach'),[{title:l('Note de cadrage','Framing note'),paragraphs:summary}]);
-    // All citations from the essay remain accessible in the synthesis.
-    for(const ref of note.referenceList){
+    // A summary cites its own evidence; the full bibliography remains in the integral note.
+    for(const ref of note.referenceList.filter(ref=>note.summaryReferenceIds.includes(ref.id))){
       if(!doc.sources.some(r=>r[0]===ref.label && r[1]===ref.url))doc.sources.push([ref.label,ref.url]);
     }
     doc.sources.push([l('Lire la note intégrale sur le Hub','Read the full note on the Hub'),doc.url]);
@@ -573,7 +574,7 @@ export function reportURL(page,input){
 }
 
 export async function downloadReport(input,language,page=new URL(window.location.href)){
-  if(input.id==='country'&&input.iso&&!input.nationalData){const url='/data/national-sources/'+input.iso+'.json';const r=await fetch(url);if(!r.ok)throw Error('National source dossier unavailable');input={...input,nationalData:await r.json()};}
+  if(input.id==='country'&&input.iso&&!input.nationalData){input={...input,nationalData:await loadNationalRecord(input.iso)};}
   const doc=buildReport(input,language);
   doc.url=doc.url||reportURL(page,input);
   const url=URL.createObjectURL(renderReport(doc));

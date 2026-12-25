@@ -1724,3 +1724,50 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
  html body main#contenu[data-section=about] .framing-essay>header .reading-index ul a{min-height:44px}
 }
+
+/* Keep the practical reading guide a single calm surface. The four
+   subheadings let a first-time reader identify a task without another menu. */
+@media screen{
+ html body main#contenu[data-section=about] .framing-essay .guide-long-rows{
+   display:grid;gap:.64rem
+ }
+ html body main#contenu[data-section=about] .framing-essay .guide-long-row+.guide-long-row{
+   padding-block-start:.64rem;border-block-start:1px solid var(--rule)
+ }
+ html body main#contenu[data-section=about] .framing-essay .guide-long-row>h3{
+   font-size:calc(.98rem * var(--corps,1))!important;line-height:1.24!important;
+   color:var(--accent-deep)!important;margin:0 0 .23rem!important;
+   font-weight:670;text-align:start!important;letter-spacing:0
+ }
+ html body main#contenu[data-section=about] .framing-essay .guide-long-row>p{
+   margin:0!important;line-height:1.57!important
+ }
+ html body main#contenu[data-section=about] .framing-essay .guide-long-row a{
+   text-decoration-thickness:1px;text-underline-offset:.18em
+ }
+}
+@media print{
+ #contenu .guide-long-row>h3{break-after:avoid;margin:.45rem 0 .16rem}
+}
+
+@media screen{
+ html body main#contenu[data-section=home] .home-editorial-cite{
+   color:var(--accent-deep);font-weight:640;font-size:var(--reference-size);
+   text-decoration:underline;text-underline-offset:.16em;white-space:normal
+ }
+}
+
+/* Long-form essay subheadings are a reading aid, not a second menu:
+   a quiet typographic step between chapter titles and continuous prose. */
+@media screen{
+ html body main#contenu[data-section=about] .framing-essay .framing-passage>h3.framing-anchor{
+   font-size:calc(1.055rem * var(--corps,1))!important;line-height:1.35!important;
+   margin:1.2rem 0 .36rem!important;color:var(--accent-deep)!important;
+   letter-spacing:0;font-weight:670;text-align:start!important;
+   scroll-margin-top:calc(var(--hub-chrome-offset) + .75rem);
+   break-after:avoid
+ }
+}
+@media print{
+ #contenu .framing-essay .framing-passage>h3.framing-anchor{break-after:avoid}
+}

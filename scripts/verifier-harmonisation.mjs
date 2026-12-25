@@ -36,21 +36,21 @@ assert.match(css,/nav-chrome \.marque-accueil \{transform:scale\(\.83\)\}/);
 console.log('Mesure commune, bandeaux courts, pied compact et logo agrandi avec seuil mobile.');
 
 // Opening order and navigation identity are shared, without an extra step.
-const home=readFileSync('src/HomeOpening.jsx','utf8'),journey=readFileSync('src/ReadingJourney.jsx','utf8'),nav=readFileSync('src/HubNavigation.jsx','utf8');
-const homeComponent=home.slice(home.indexOf('export function HomeNote'),home.indexOf('export function ProjectAnalysis'));
+const home=readFileSync('src/HomeOpening.jsx','utf8'),essay=readFileSync('src/ProjectAnalysis.jsx','utf8'),journey=readFileSync('src/ReadingJourney.jsx','utf8'),nav=readFileSync('src/HubNavigation.jsx','utf8');
+const homeComponent=home.slice(home.indexOf('export function HomeNote'));
 assert.equal((homeComponent.match(/<OpeningArt /g)||[]).length,1);
 assert.ok(homeComponent.indexOf('project-intro-teaser')<homeComponent.indexOf('<OpeningArt'));
 assert.ok(homeComponent.indexOf('<OpeningArt')<homeComponent.indexOf('project-intro-text'));
-assert.ok(homeComponent.includes('intro.desc')&&homeComponent.includes('note.home[0]')&&homeComponent.includes('note.home[1]')&&home.includes('note.lead'));
+assert.ok(homeComponent.includes('intro.desc')&&homeComponent.includes('note.home[0]')&&homeComponent.includes('note.home[1]')&&essay.includes('note.lead'));
 assert.ok(homeComponent.includes('id="home-title"')&&homeComponent.includes('id="note"'));
 assert.ok(homeComponent.indexOf('href="#reading-guide"')<homeComponent.indexOf('<OpeningArt'));
 assert.match(homeComponent,/<ReadingGuide lang=\{lang\}\/>/);
-assert.match(home,/<ReadingGuide lang=\{lang\} long\/>/);
+assert.match(essay,/<ReadingGuide lang=\{lang\} long\/>/);
 assert.ok(homeComponent.includes('className="home-primary"')&&home.includes('opening-proof-link'));
 assert.ok(!app.includes('function AtlasPreview'));
 assert.ok(app.includes('<HomeNote lang={lang}')&&!app.includes('<ReadingJourney lang={lang}'));
 assert.ok(home.includes('id="parcours"')&&home.includes('id="reading-guide"'));
-assert.ok(home.includes("<div id={id==='geography'?'framing-evidence-title':undefined}")&&!home.includes('className="framing-evidence-block"'));
+assert.ok(essay.includes("<div id={id==='geography'?'framing-evidence-title':undefined}")&&!essay.includes('className="framing-evidence-block"'));
 assert.ok(journey.includes('step.subject')&&nav.includes("items.filter(({id})=>id!=='home')")&&nav.includes('{tr(label,lang)}'));
 assert.ok(!nav.includes('JourneyIdentity')&&!nav.includes('nav-stage-number')&&!app.includes('<JourneyMarker'));
 const wayfinding=readFileSync('src/wayfinding.css','utf8');
@@ -64,8 +64,26 @@ for(const lang of ['fr','en']){
  const note=openingNote(lang);
  assert.match(note.home[0],lang==='fr'?/projet indépendant.*gouvernance/:/independent research.*governance/);
  assert.match(note.home[1],lang==='fr'?/recensements.*estimations internationales.*normes africaines/:/national censuses.*international estimates.*African norms/);
- assert.equal(note.referenceList.length,26);
+ assert.equal(note.referenceList.length,45);
+ assert.ok(!note.referenceList.some(r=>r.id==='togoObservatory'));
+ assert.doesNotMatch([...note.orientation,...note.chapters.flatMap(c=>c.paragraphs),...note.conclusion.paragraphs].join(' '),/atelier au Togo|workshop in Togo|Lomé/i);
+ for(const id of ['tanzaniaLabour','ecowas1979','kampalaClimate','statisticsCharter','lesothoWork','ugandaTrade','inclusion565','external645','flahauxDeHaas','teyeOucho','mudungwe','eacjMohochi','achprAngola']){
+  assert.ok(note.referenceList.some(r=>r.id===id));
+  assert.ok(Object.values(note.paragraphRefs).flat(2).includes(id));
+ }
+ assert.equal(note.homeProof.url,note.referenceList.find(r=>r.id==='ghana').url);
+ assert.match(note.homeProof.text,/92 ?%/);
+ assert.ok(['refugeeBilateral2025','refugeeDefinition','refugeeM49','remittanceWDI2023','odaWDI2023'].every(id=>note.referenceList.some(r=>r.id===id)));
+ assert.ok(note.orientationParagraphRefs.flat().every(id=>note.referenceList.some(r=>r.id===id)));
+ const tz=JSON.parse(readFileSync('public/data/national-sources/tz.json','utf8')).census.sources.find(s=>s.observationId==='tz-census-1');
+ assert.equal(tz.value,3280551);
+ assert.equal(new URL(tz.url).pathname,new URL(note.referenceList.find(r=>r.id==='tanzaniaLabour').url).pathname);
  assert.equal(note.conclusion.paragraphs.length,3);
+ const subsections=note.chapters.flatMap(c=>Object.entries(c.subheadings).map(([i,h])=>({i:+i,id:h.id,title:h.title,chapter:c})));
+ assert.equal(subsections.length,8);
+ assert.equal(new Set(subsections.map(h=>h.id)).size,8);
+ for(const h of subsections)assert.ok(h.i>=0&&h.i<h.chapter.paragraphs.length&&h.title.length>5);
+ assert.deepEqual(note.chapters.map(c=>Object.values(c.subheadings).map(h=>h.id)),openingNote('fr').chapters.map(c=>Object.values(c.subheadings).map(h=>h.id)));
  assert.ok(note.chapters.every(c=>c.paragraphs.length>=5&&c.figureAfter>=0&&c.figureAfter<c.paragraphs.length));
  assert.ok(['ghana','ivoryNationality','ivoryBirth','ugandaProtection'].every(id=>note.referenceList.some(r=>r.id===id)));
  // Every new example is tied to its original official national observation.
@@ -79,7 +97,8 @@ for(const lang of ['fr','en']){
  }
 
  const guide=readingGuide(lang), keys=rows=>rows.flat().filter(Array.isArray).map(x=>x[0]);
- assert.equal(guide.short.length,7);assert.equal(guide.long.length,4);
+ assert.equal(guide.short.length,7);assert.equal(guide.long.length,4);assert.equal(guide.longHeadings.length,4);
+ assert.match(home,/homeEditorial\(lang\)/);assert.doesNotMatch(home,/openingNote\.js/);assert.match(app,/React\.lazy\(\(\)=>import\('.\/ProjectAnalysis\.jsx'\)\)/);
  const required=['evidence','register','compare','atlas','corridors','labour','forced','climate','governance','method','library','glossary'];
  assert.ok(home.includes('reading-guide-lines'));
  assert.deepEqual(keys(guide.short),['evidence','atlas','corridors','governance','method']);

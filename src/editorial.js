@@ -2,8 +2,8 @@
 // Longer interpretations stay with their evidence in the sections below.
 const intros = {
   home: [
-    ['African Mobility Hub','Les mobilités africaines','des réalités aux politiques','Travailler, étudier, commercer, rejoindre sa famille ou chercher une protection : les mobilités s’inscrivent dans l’histoire et la vie des sociétés africaines. Pour éclairer ces réalités, le Hub réunit les données produites en Afrique et les rapproche des cadres juridiques et des politiques publiques. Il situe ainsi les droits en jeu et les choix collectifs dans leur contexte.'],
-    ['African Mobility Hub','African mobility','from realities to policy','Working, studying, trading, joining family or seeking protection: mobility is woven into the histories and lives of African societies. To illuminate these realities, the Hub brings together data produced in Africa and reads them alongside legal frameworks and public policies. It thus situates the rights at stake and collective choices in their context.'],
+    ['African Mobility Hub','Les mobilités africaines','des réalités aux politiques','Les mobilités sont constitutives des sociétés africaines, de leurs économies et de leurs territoires. Qu’il s’agisse de travailler, d’étudier, de commercer, de rejoindre sa famille ou de trouver protection, ces expériences soulèvent des questions de droits, de développement et de coopération. African Mobility Hub propose de les comprendre à partir des données et des réponses élaborées sur le continent.'],
+    ['African Mobility Hub','African mobility','from realities to policy','Mobility is integral to African societies, economies and territories. Working, studying, trading, joining family or seeking protection raises questions about rights, development and cooperation. African Mobility Hub explores those questions through evidence and public responses developed across the continent.'],
     ['African Mobility Hub']],
   atlas: [
     ['Atlas','Mobilités et','comparaisons nationales','Cartes des mobilités, comparaisons et fiches de données pour les 54 pays.'],

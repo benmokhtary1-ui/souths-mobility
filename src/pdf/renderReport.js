@@ -399,7 +399,7 @@ export function renderReport(doc, tightFlow=false) {
       const rows=doc.sources.map(([label,url])=>({url,lines:wrap(label,sz,1,col-13)}));
       for(let i=0;i<rows.length;i+=2){
         const pair=rows.slice(i,i+2);
-        const h=Math.max(...pair.map(r=>r.lines.length))*step+(doc.condensedSummary?2.5:4);
+        const h=Math.max(...pair.map(r=>r.lines.length))*step+(doc.condensedSummary?1:4);
         if(i===0 || y+h>bottom)heading(label,h);
         const top=y;
         pair.forEach((r,j)=>{

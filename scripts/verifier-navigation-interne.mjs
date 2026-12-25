@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readerNavigationTarget,rememberReadingPosition,followReadingLink} from '../src/navigationHistory.js';
+import {publicPageURL,applyPageMetadata} from '../src/pageMetadata.js';
 
 const origin='https://souths-mobility.vercel.app';
 globalThis.location=new URL(origin+'/fr/accueil');
@@ -25,3 +26,25 @@ assert.equal(push.length,1);assert.deepEqual(events,['popstate','hashchange']);a
 followReadingLink('/fr/accueil');assert.equal(scroll.at(-1).top,0);
 assert.equal(history.state.amhScroll,0);
 console.log(sitemap.length+' routes, liens externes et fichiers, clics modifiés, état de lecture et retour aux ancres contrôlés.');
+
+assert.equal(publicPageURL('/fr/atlas/maroc?couche=ouvre#fiche-m1'),origin+'/fr/atlas/maroc');
+assert.equal(publicPageURL('/en/about/project-note/'),origin+'/en/about/project-note');
+assert.throws(()=>publicPageURL('https://example.com/'),/Invalid AMH/);
+const nodes=new Map();
+globalThis.document={title:null,createElement(tag){return {tag,attrs:{},setAttribute(k,v){this.attrs[k]=v}};},head:{
+ querySelector(q){return nodes.get(q)||null;},
+ append(node){
+  const query=node.tag==='meta'?'meta['+(node.attrs.name?'name':'property')+'="'+(node.attrs.name||node.attrs.property)+'"]':'link[rel="'+node.rel+'"]'+(node.hreflang?'[hreflang="'+node.hreflang+'"]':'');
+  nodes.set(query,node);
+ }
+}};
+applyPageMetadata({title:'Maroc | African Mobility Hub',description:'Données nationales',lang:'fr',path:'/fr/atlas/maroc',alternatePath:'/en/atlas/morocco'});
+assert.equal(document.title,'Maroc | African Mobility Hub');
+assert.equal(nodes.get('link[rel="canonical"]').href,origin+'/fr/atlas/maroc');
+assert.equal(nodes.get('link[rel="alternate"][hreflang="en"]').href,origin+'/en/atlas/morocco');
+applyPageMetadata({title:'Project note | African Mobility Hub',description:'Framing note',lang:'en',path:'/en/about/project-note',alternatePath:'/fr/a-propos/note-de-projet'});
+assert.equal(nodes.get('link[rel="canonical"]').href,origin+'/en/about/project-note');
+assert.equal(nodes.get('link[rel="alternate"][hreflang="fr"]').href,origin+'/fr/a-propos/note-de-projet');
+assert.equal(nodes.get('meta[property="og:title"]').attrs.content,'Project note | African Mobility Hub');
+assert.equal(nodes.get('meta[name="description"]').attrs.content,'Framing note');
+console.log('Métadonnées par route : URL canonique, équivalent bilingue, titre et description cohérents.');
