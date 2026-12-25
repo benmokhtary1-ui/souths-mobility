@@ -1421,3 +1421,22 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    font-size:calc(1.05rem * var(--corps,1))!important;line-height:1.5!important
  }
 }
+
+/* Map legend: show the lower and upper boundary of each disjoint class
+   and a shared unit. The precise thresholds remain on the accessible labels.
+   Keep the five colour swatches and count of included countries unchanged. */
+@media screen{
+ html body #contenu .atlas-legend>.surtitre{
+   display:flex!important;align-items:baseline;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap
+ }
+ html body #contenu .atlas-legend-count-hint{
+   font-size:var(--reference-size);font-weight:500;color:var(--ink-mute)
+ }
+ html body #contenu .atlas-bins:not(.atlas-bins--categorical) .choro-cran{
+   gap:.14rem!important;min-height:64px;justify-content:start!important;
+ }
+ html body #contenu .atlas-bins:not(.atlas-bins--categorical) .atlas-break{
+   display:grid!important;gap:.05rem;text-align:center;min-width:0;line-height:1.18;
+ }
+ html body #contenu .atlas-break>span{display:block;white-space:normal;overflow-wrap:anywhere}
+}

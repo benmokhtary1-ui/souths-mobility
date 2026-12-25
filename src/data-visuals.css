@@ -226,3 +226,58 @@
   }
   html body #contenu #au-cross-comparison .gov-country-controls .browse-governance-country span{min-width:0;overflow-wrap:anywhere}
 }
+
+/* Consistent visual reading axes and compact quantitative rows.
+   This affects layout only: all coordinates, denominators and values are
+   still supplied by the original series. */
+@media screen{
+ html body #contenu .strategic-axis>div{
+   position:relative;display:block!important;width:100%;height:1.35rem;min-width:0;
+   font-variant-numeric:tabular-nums;
+ }
+ #contenu .strategic-axis>div>span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}
+ #contenu .strategic-axis>div>span:nth-child(1){left:0;transform:none}
+ #contenu .strategic-axis>div>span:nth-child(2){left:33.333333%}
+ #contenu .strategic-axis>div>span:nth-child(3){left:66.666667%}
+ #contenu .strategic-axis>div>span:nth-child(4){left:100%;transform:translateX(-100%)}
+ html body #contenu .compare-bars .compare-line{
+   min-height:44px;grid-template-rows:auto .58rem;gap:.22rem .65rem;
+   padding:.38rem .55rem!important;border-radius:.22rem;border-block-end:1px solid var(--rule);
+ }
+ html body #contenu .compare-bars[data-reference=true] .compare-line{
+   grid-template-rows:auto .58rem auto;row-gap:.22rem;
+ }
+ html body #contenu .compare-bars .compare-track,
+ html body #contenu .compare-bars .compare-track>span{
+   height:.58rem;border-radius:2px
+ }
+ html body #contenu .compare-bars .compare-axis,
+ html body #contenu .compare-bars .compare-denominator{margin-inline:.55rem!important}
+ html body #contenu .compare-bars .compare-header{
+   border-radius:.35rem;margin-bottom:.35rem;padding:.4rem .55rem;min-height:42px
+ }
+ html body #contenu .compare-bars .compare-track i{outline:none;height:calc(100% + .25rem);top:-.125rem}
+ html body #contenu #comparateur .lab-stats{align-items:stretch!important;gap:.65rem}
+ html body #contenu #comparateur .lab-stats>div{min-width:0;justify-items:stretch!important;justify-content:stretch!important}
+ html body #contenu #comparateur .lab-stats .rho-scale{width:100%;justify-self:stretch!important}
+ html body #contenu #comparateur .lab-readout>span b{font-weight:650;letter-spacing:-.02em}
+ html body main#contenu#contenu[data-section] a.atlas-jump{
+   display:inline-grid!important;grid-template-columns:14px minmax(0,1fr) 14px;
+   align-items:start!important;gap:.35rem .5rem!important;max-width:100%;
+ }
+ html body main#contenu#contenu[data-section] a.atlas-jump>span{
+   min-width:0;line-height:1.4;overflow-wrap:anywhere;text-align:start;
+ }
+ html body main#contenu#contenu[data-section] a.atlas-jump>svg{margin:.15rem 0 0!important}
+}
+@media screen and (max-width:640px){
+ html body #contenu .strategic-axis>div{grid-column:1/-1}
+ html body #contenu#contenu #comparateur dl.lab-stats{display:grid!important;grid-template-columns:minmax(0,1fr);gap:.3rem!important}
+ html body main#contenu#contenu[data-section] a.atlas-jump{width:fit-content!important}
+}
+@media screen and (min-width:641px) and (max-width:850px){
+ html body #contenu#contenu #comparateur dl.lab-stats{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:.45rem!important
+ }
+ html body #contenu #comparateur .lab-stats>div>dd{overflow-wrap:anywhere}
+}

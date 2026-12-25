@@ -2679,6 +2679,17 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   // c’est beaucoup. Le rang le dit d’un coup, et il change avec la couche —
   // c’est l’interaction qui produit l’information, pas un ornement pose dessus.
   const scope=region?countryData[region]||[]:Object.values(countryData).flat();
+  // Label the actual disjoint intervals, not cumulative upper bounds.
+  // The map's classification still uses the original unrounded thresholds.
+  const legendUnit=indicator.unit==='/100'?L('score sur 100','score out of 100'):
+    indicator.unit==='/6'?L('sur 6','out of 6'):
+    indicator.unit==='/100 000'?L('pour 100 000 hab.','per 100,000 residents'):
+    indicator.unit==='M USD'?L('millions USD','million USD'):
+    indicator.unit||L('personnes','people');
+  const preciseBound=v=>new Intl.NumberFormat(localeOf(lang),{maximumFractionDigits:20}).format(v);
+  const displayedBound=v=>formatNumber(v,lang);
+  const approximateBounds=buckets.some(v=>Math.round(v*1000)/1000!==v);
+  const intervalLabel=(index,precise=false)=>scaleLabel(buckets,index,precise?preciseBound:displayedBound);
   // LA COMPARAISON À DEUX.
   //
   // Un atlas de cinquante-quatre États n'ouvre qu'une fiche à la fois, et le geste
@@ -2761,14 +2772,15 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
           une grandeur. */}
       <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label={tr(indicator.label,lang)}>
         <span className="surtitre" style={{ color: 'var(--label)' }}>
-          {categoriel?L("Catégories de la carte","Map categories"):(indicator.key?.startsWith("national-")?L("Classes de la carte · personnes","Map classes · people"):L("Classes de la carte","Map classes"))}
+          {categoriel?L("Catégories · pays","Categories · countries"):L("Classes · ","Classes · ")+legendUnit+(approximateBounds?L(" · seuils arrondis"," · rounded cutoffs"):'')}
+          {!categoriel&&<span className="atlas-legend-count-hint">{L('Pays par intervalle','Countries per interval')}</span>}
         </span>
         {categoriel ? (
           <span className="atlas-bins atlas-bins--categorical">{indicator.categories.map(c => (
             <button key={c.key} {...brosser(String(c.key))}>
               <span className="w-3.5 h-2.5 rounded-[1px] shrink-0" style={{ background: c.color }} />
               <span className="text-[11px]" style={{ color: 'var(--ink-soft)' }}>{tr(c.label, lang)}</span>
-              {comptes[String(c.key)] > 0 && <em className="choro-compte">{comptes[String(c.key)]}</em>}
+              <em className="choro-compte">{comptes[String(c.key)]||0}</em>
             </button>
           ))}</span>
         ) : (
@@ -2776,11 +2788,11 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
             <span className="atlas-bins">
               {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
                 <button key={i} {...brosser(String(i))}
-                      title={scaleLabel(buckets,i,fmt)}
-                      aria-label={scaleLabel(buckets,i,fmt) + ' · ' + L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
+                      title={intervalLabel(i,true)+' · '+legendUnit}
+                      aria-label={intervalLabel(i,true)+' · '+legendUnit+' · '+L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
                   <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
                     <em className="choro-compte">{comptes[String(i)] || 0}</em>
-                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{i < 4 ? '≤ ' : '> '}{formatNumber(buckets[Math.min(buckets.length-1,i)],lang)}</bdi>}
+                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{intervalLabel(i).split(' – ').map(bound=><span key={bound}>{bound}</span>)}</bdi>}
                 </button>
               ))}
             </span>
