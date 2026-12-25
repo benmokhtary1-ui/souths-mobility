@@ -1301,3 +1301,123 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
     color:#102e27!important;
   }
 }
+
+/* Shared editorial composition. The approved landing defines the reading
+   axis; analytic pages keep their native full-width figures within that same
+   axis. Navigation retains its wider utility grid. */
+@media screen {
+ :root{--amh-content-axis:64rem;--amh-essay-axis:48rem;--amh-control-radius:.4rem}
+ html body main#contenu[data-section],html body main#contenu.reader.profile-page,
+ html body footer>.max-w-7xl{
+   max-width:calc(var(--amh-content-axis) + 2 * var(--amh-gutter))!important;
+ }
+ /* Main title, then explanatory line, across the same document edge. */
+ html body main#contenu[data-section=atlas] header.page-bandeau:not(.hub-front) .relative{
+   display:block!important;max-width:100%!important;
+ }
+ html body main#contenu[data-section=atlas] header.page-bandeau:not(.hub-front) .relative>p{margin:.2rem 0 0!important}
+ /* Related pages use one understated button family, with the existing
+    analytic pastel tints and dark jade active state. */
+ html body #contenu[data-section] nav.section-switch>.couche-btn,
+ html body #contenu .source-reading-views>a,
+ html body #contenu.reader.profile-page .profile-tabs>button{
+   border-radius:var(--amh-control-radius)!important;box-shadow:none!important;
+ }
+ html body #contenu[data-section] nav.section-switch>.couche-btn,
+ html body #contenu .source-reading-views>a{padding-block:.45rem!important}
+ html body #contenu.reader.profile-page .profile-tabs{
+   box-shadow:none!important;border-block-end:1px solid var(--rule)!important
+ }
+ /* Jump links are textual wayfinding rather than a second bank of buttons. */
+ html body #contenu:not([data-section=home]) .reading-index{
+   border:0;gap:.15rem .75rem;padding:.3rem 0 .4rem!important;
+ }
+ html body #contenu:not([data-section=home]) .reading-index ul{gap:.04rem .65rem!important}
+ html body #contenu:not([data-section=home]) .reading-index a{
+   border:0!important;background:transparent!important;border-radius:.16rem;
+   min-height:30px;padding:.2rem .08rem!important;text-decoration:underline!important;
+   text-decoration-thickness:1px!important;text-underline-offset:.22em;line-height:1.28;
+ }
+ html body #contenu:not([data-section=home]) .reading-index a:is(:hover,:focus-visible){
+   background:var(--pastel-jade)!important;color:var(--accent-deep)!important;
+ }
+ /* The map and its observation pane read as a single surface rather than
+    a mint card floating above a large white gap. */
+ html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel{
+   background:var(--pastel-jade)!important;
+ }
+ html body main#contenu#contenu[data-section=atlas] .atlas-reading-panel>.atlas-insight{
+   background:transparent!important;box-shadow:none!important;
+ }
+ /* Common note and method reading length, centered as a column while
+    paragraphs remain left-aligned. Preserve the short-reading preference. */
+ html body main#contenu[data-section=about] .framing-essay>header,
+ html body main#contenu[data-section=about] .framing-essay :is(.framing-copy,.framing-references),
+ html body main#contenu[data-section=about] .framing-method .method-narrative{
+   width:100%!important;max-width:var(--amh-essay-axis)!important;margin-inline:auto!important;
+ }
+ html body main#contenu[data-section=about] .framing-method .method-narrative>p{
+   max-width:none!important;margin-inline:0!important;line-height:1.6!important;
+ }
+ html body main#contenu[data-section=about] .framing-essay>header .project-lead{
+   max-width:var(--amh-essay-axis)!important;margin-inline:auto!important;
+ }
+ html[data-lecture-mesure=courte] body main#contenu[data-section=about] .framing-essay>header,
+ html[data-lecture-mesure=courte] body main#contenu[data-section=about] .framing-essay :is(.framing-copy,.framing-references),
+ html[data-lecture-mesure=courte] body main#contenu[data-section=about] .framing-method .method-narrative{
+   max-width:58ch!important;
+ }
+ /* Lists and definition registers use the same modest rule and heading band
+    (no extra decorative mini-rule over a tinted heading). */
+ html body #contenu :is(.library-collection-heading,.gloss-category-title){
+   border-radius:var(--amh-control-radius)!important;padding:.45rem .65rem!important;
+ }
+ html body #contenu :is(.library-collection-heading,.gloss-category-title) h2::before,
+ html body #contenu :is(.library-collection-heading,.gloss-category-title)::before,
+ html body #contenu .gloss-category-title::after{display:none!important}
+ html body #contenu .library-collection-heading h2{
+   padding-top:0!important;margin:0!important
+ }
+ /* Large graphic surfaces have the same corner treatment as the landing
+    proof and data tiles. Do not recolour legend/status or category values. */
+ html body #contenu :is(.bilateral-focal,.labour-composition,.lab-scene,#forced-stock,#climate-stock,#rec-comparison){
+   border-radius:var(--editorial-radius)!important;
+ }
+}
+@media screen and (max-width:640px){
+ html body #contenu:not([data-section=home]) .reading-index{gap:.15rem .35rem}
+ html body #contenu:not([data-section=home]) .reading-index ul{gap:0 .55rem!important}
+ html body #contenu:not([data-section=home]) .reading-index a{min-height:28px}
+ html body #contenu[data-section] nav.section-switch>.couche-btn{padding:.35rem .25rem!important;min-height:44px}
+}
+@media screen and (min-width:700px){
+ /* Wider cards let the indicator and its source breathe in the shared shell.
+    Two reading columns are enough; a third formerly squeezed citations. */
+ html body #contenu .national-country-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+ html body #contenu .country-register-measures>div{grid-template-columns:minmax(0,1fr) minmax(0,35%);gap:.6rem}
+ html body #contenu .country-register-counts{gap:.15rem .65rem}
+}
+@media screen{
+ html body #contenu .country-register-measures dd>small{font-weight:500!important;color:var(--ink-soft)!important;margin-top:.1rem}
+ html body #contenu .country-register-measures dd>span{display:block}
+ /* Reuse the landing's jade visual proof surface for interactive plots.
+    Keep series colours, axes and graph coordinates exactly as published. */
+ html body #contenu :is(.trend-stage,.lab-scene){
+   background:#153b31!important;border:1px solid #57806c!important;
+   border-radius:var(--editorial-radius)!important;box-shadow:none!important;
+ }
+ html body #contenu #labour-series> :is(p,h3,small,.provenance){
+   display:block;width:100%;max-width:50rem!important;margin-inline:auto!important
+ }
+ html body #contenu[data-section=about] .glossary-collection .gloss-category-title{
+   padding:.45rem .65rem!important;border-radius:var(--amh-control-radius)!important;
+ }
+}
+@media screen and (min-width:1050px){
+ html body main#contenu[data-section=evidence] .claim-carousel-current .citation-examinee{
+   font-size:calc(1.64rem * var(--corps,1))!important;line-height:1.22!important
+ }
+ html body main#contenu[data-section=evidence] .claim-result--plate .text-slate-800{
+   font-size:calc(1.05rem * var(--corps,1))!important;line-height:1.5!important
+ }
+}

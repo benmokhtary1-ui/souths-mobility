@@ -5533,9 +5533,7 @@ function MarqueExpliquee({lang = 'fr'}) {
 
 const TabAbout = ({ text, lang, children, methodOpen=false }) => {
   const L=faireL(lang);
-  const methodRef=useRef(null);
   const denominatorNote=readingFor('methodology',lang);
-  useEffect(()=>{if(methodOpen){const id=requestAnimationFrame(()=>{methodRef.current?.scrollIntoView({block:'start'});});return()=>cancelAnimationFrame(id);}},[methodOpen,lang]);
   const [isCopied, setIsCopied] = useState(false);
   // Rien d’ouvert au depart : les travaux de l’auteur se consultent, ils ne
   // s’exposent pas.
@@ -5558,7 +5556,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
     <section className="space-y-8 animate-in fade-in duration-500">
       {children}
       {!methodOpen&&<ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}} sectionId='note-exports'/>}/>}
-      {methodOpen&&<section ref={methodRef} id="methode" className="framing-method method-section">
+      {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
           <h1>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h1>
         </header>
