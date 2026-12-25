@@ -738,17 +738,8 @@ table td, table th, .tabular-nums, .font-mono { font-variant-numeric: tabular-nu
 /* La couleur sert a lire vite : une famille, un statut, un niveau. Le
    mouvement sert a comprendre l'ordre d'apparition et l'echelle des grandeurs. */
 
-/* --- Barres : elles poussent depuis zero au lieu d'apparaitre pleines --- */
-@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.bar-fill {
-  transform-origin: left center;
-  animation: barGrow var(--dur-story) var(--ease) both;
-}
-.bar-fill--d1 { animation-delay: .05s; }
-.bar-fill--d2 { animation-delay: .10s; }
-.bar-fill--d3 { animation-delay: .15s; }
-.bar-fill--d4 { animation-delay: .20s; }
-.bar-fill--d5 { animation-delay: .25s; }
+/* Quantitative lengths are correct from first paint, not grown from zero. */
+.bar-fill { transform-origin:left center; }
 
 /* --- La frise des ratifications -----------------------------------------
    La SEULE infographie verticale du site, contre quatre-vingt-dix-sept barres
@@ -769,9 +760,7 @@ table td, table th, .tabular-nums, .font-mono { font-variant-numeric: tabular-nu
   display: flex; align-items: flex-end;
   background-color: var(--paper-sunk);
 }
-.frise-part { width: 100%; transform-origin: bottom center;
-              animation: colonneGrow var(--dur-story) var(--ease) both; }
-@keyframes colonneGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.frise-part { width:100%; transform-origin:bottom center; }
 /* Le nombre suit le sommet de sa colonne : pose en haut du cadre, il flotterait
    loin d'une colonne courte et cesserait de la designer. */
 .frise-n {
@@ -781,19 +770,9 @@ table td, table th, .tabular-nums, .font-mono { font-variant-numeric: tabular-nu
 }
 .frise-nom { font-size: 13px; line-height: 1.3; text-align: center; color: var(--ink-soft); }
 
-/* --- Entrees decalees : les elements d'une grille arrivent l'un apres l'autre --- */
-@keyframes riseIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-.stagger > * { animation: riseIn var(--dur-slow) var(--ease-entry) both; }
-.stagger > *:nth-child(1) { animation-delay: .02s; }
-.stagger > *:nth-child(2) { animation-delay: .07s; }
-.stagger > *:nth-child(3) { animation-delay: .12s; }
-.stagger > *:nth-child(4) { animation-delay: .17s; }
-.stagger > *:nth-child(5) { animation-delay: .22s; }
-.stagger > *:nth-child(6) { animation-delay: .27s; }
-.stagger > *:nth-child(n+7) { animation-delay: .32s; }
+/* Data and editorial cards are readable at their final position on arrival.
+   Do not delay rows, hide them or shift them as the reader scrolls. */
+.stagger > * { opacity: 1; transform: none; }
 
 /* --- Survol : la feuille repond, sans retomber dans l'ombre portee ---
    :focus-visible est joint a :hover partout ou une affordance existe. Sans
@@ -824,7 +803,7 @@ table td, table th, .tabular-nums, .font-mono { font-variant-numeric: tabular-nu
 
 /* ---------- Mouvement : sobre, et desactivable -------------------------- */
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 button, a { transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
 
 /* Les utilitaires Tailwind sont recales sur le meme vocabulaire. Retoucher
@@ -969,51 +948,9 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
     animation-range: entry 15% cover 24%;
   }
 
-  /* Les grilles s'animaient au chargement, y compris trente ecrans plus bas :
-     le lecteur arrivait toujours apres la fete. Rattachees au defilement,
-     elles se levent au moment ou on les atteint. Le decalage vient alors de
-     la position reelle de chaque carte, pas d'un delai arbitraire.          */
-  .stagger > * {
-    animation: riseIn linear both;
-    animation-timeline: view(block);
-    animation-range: entry 5% cover 18%;
-    animation-delay: 0s;
-  }
-
-  /* Chaque feuille se leve en entrant dans le champ. La regle ne vise que les
-     cartes de premier rang — `:not(main .bg-white *)` ecarte celles imbriquees
-     dans une autre, qui sinon bougeraient deux fois, l'une portant l'autre.
-     L'opacite ne part pas de zero : meme si l'animation ne se declenchait
-     jamais, le contenu resterait lisible.                                   */
-  /* Le carrousel est ecarte : ses feuillets ont leur propre mise en avant,
-     horizontale, et une levee verticale par-dessus la brouillerait. */
-  :is(main, .reader) .bg-white:not(:is(main, .reader) .bg-white *):not(.carrousel *) {
-    animation: leveeFeuille linear both;
-    animation-timeline: view(block);
-    animation-range: entry 2% cover 16%;
-  }
-  @media print {
-    :is(main, .reader) .bg-white { animation: none !important; opacity: 1 !important; transform: none !important; }
-  }
+  /* Heading rules remain as subtle visual landmarks. Cards themselves
+     never animate into the viewport, including during rapid scrolling. */
 }
-@keyframes leveeFeuille {
-  from { opacity: .35; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* ---------- Changement de page -----------------------------------------
-   La navigation remplace le contenu d'un coup. Un fondu court donne l'idee
-   que l'on se deplace dans un meme document, au lieu de sauter d'un ecran a
-   l'autre. La barre de navigation, elle, ne bouge pas : elle est le repere.  */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(page) { animation: pageSortie 130ms var(--ease) both; }
-  ::view-transition-new(page) { animation: pageEntree var(--dur-slow) var(--ease-entry) both; }
-  ::view-transition-old(chrome), ::view-transition-new(chrome) { animation: none; }
-}
-@keyframes pageSortie { to { opacity: 0; } }
-@keyframes pageEntree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-main { view-transition-name: page; }
-.nav-chrome { view-transition-name: chrome; }
 
 /* ---------- Segments : un bouton actif a l'encre, pas une pastille ------- */
 /* Le motif « pilule blanche ombree sur gris » est la signature du diaporama :
@@ -3403,21 +3340,7 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
   :is(main, .reader) .bg-white:is(:hover, :focus-within) { transform: none; }
 }
 
-/* ---------- Passer d'une section a l'autre -------------------------------
-   Le fondu simple disait « la page a change » ; il ne disait pas qu'on se
-   deplace. La sortie recule d'un cran, l'entree monte et s'ouvre depuis le
-   haut. La barre de navigation, elle, ne bouge pas : c'est le repere.      */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(page) { animation: pageSortie 180ms var(--ease) both; }
-  ::view-transition-new(page) { animation: pageEntree 460ms var(--ease-entry) both; }
-}
-@keyframes pageSortie {
-  to { opacity: 0; transform: translateY(-10px) scale(.985); filter: blur(2px); }
-}
-@keyframes pageEntree {
-  from { opacity: 0; transform: translateY(18px) scale(.995); clip-path: inset(0 0 12% 0 round 12px); }
-  to   { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 12px); }
-}
+/* Navigation is immediate: no full-document snapshots or moving screen. */
 
 /* ---------- Le panneau de lecture ----------------------------------------
    La carte se resserre, le panneau prend la place liberee. Les deux colonnes
@@ -5636,41 +5559,10 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    — centré, à droite — ne sont pas touchés. */
 :is(main, .reader) :is(h1, h2, h3, h4, h5, h6, .surtitre, dt, caption, figcaption):not(.text-center):not(.text-end):not(.text-right) { text-align: start; }
 
-/* Le feuilletage
-   -------------------------------------------------------------------------
-   « Un effet dynamique plus stylé, beaucoup plus moderne pour le feuilletage. »
-
-   Passer d'une fiche à l'autre changeait le contenu sans que rien ne bouge :
-   on ne savait pas si le clic avait pris. La fiche entre maintenant comme une
-   page qu'on tourne — elle vient du bord, se redresse et se pose. Le pivot est
-   posé au bord de départ, pas au centre, et la perspective reste courte : le
-   geste se lit comme un feuillet, pas comme un carrousel.
-
-   La règle est indexée sur la fiche affichée (`key`), si bien que l'animation
-   se rejoue à chaque changement — y compris quand on revient en arrière. */
-.fiche-entree {
-  animation: fiche-entree .44s cubic-bezier(.22, .68, .18, 1) both;
-  transform-origin: left center;
-  perspective: 1400px;
-  will-change: transform, opacity;
-}
-
-@keyframes fiche-entree {
-  from {
-    opacity: 0;
-    transform: translate3d(-14px, 0, 0) rotateY(-3.5deg) scale(.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .fiche-entree { animation: fiche-fondu .2s linear both; }
-  @keyframes fiche-fondu { from { opacity: .4; } to { opacity: 1; } }
-}
+/* Selecting a different claim changes its text immediately. The selected
+   card's contrast, position and visible controls carry the state; no 3D
+   page turn or persistent will-change layer is necessary. */
+.fiche-entree { opacity:1; transform:none; }
 
 /* ============================================================================
    LE FEUILLETAGE — carrousel à la main

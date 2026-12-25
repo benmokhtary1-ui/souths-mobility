@@ -1,0 +1,31 @@
+/* Single small, non-modal choice; no overlay or tracking before the choice,
+   or obstacle to the research content. */
+@media screen{
+ .audience-choice{
+  position:fixed;z-index:70;inset-inline:auto max(1rem,env(safe-area-inset-right));
+  bottom:max(.9rem,env(safe-area-inset-bottom));max-width:min(31rem,calc(100% - 2rem));
+  background:var(--paper-raised,#fff);color:var(--ink,#173729);
+  border:1px solid var(--rule,#c7d2ca);border-radius:.5rem;padding:.8rem .9rem;
+  box-shadow:0 .35rem 1.5rem #10271f26;font-size:.9rem;line-height:1.45
+ }
+ .audience-choice h2{font-size:1.02rem;color:var(--accent-deep,#1e7356);margin:0 0 .25rem;font-weight:700}
+ .audience-choice p{margin:0 0 .65rem}
+ .audience-choice a,.audience-privacy a{color:var(--accent-deep,#1e7356);text-decoration:underline;text-underline-offset:.15em}
+ .audience-choice-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+ .audience-choice-actions button{
+  flex:1 0 9rem;min-height:44px;padding:.45rem .65rem;border:1px solid var(--rule-strong,#8ca99a);
+  border-radius:.35rem;font-size:.86rem;font-weight:650;color:var(--ink,#173729);background:var(--paper-raised,#fff)
+ }
+ .audience-choice-actions .audience-accept,.audience-choice-actions button[aria-pressed=true]{
+  background:var(--accent-lavis,#dceee6);color:var(--accent-deep,#1e7356);border-color:var(--accent-deep,#1e7356)
+ }
+ .audience-choice-actions button:focus-visible{outline:2px solid var(--accent-deep,#1e7356);outline-offset:2px}
+ #contenu .audience-privacy{margin-block:1.4rem}
+ #contenu .audience-privacy-preferences{padding:.5rem .65rem;border:1px solid var(--rule);border-radius:.35rem;margin:.6rem 0}
+ #contenu .audience-privacy-preferences p{margin:0 0 .4rem!important}
+}
+@media(max-width:480px){
+ .audience-choice{inset-inline:.5rem;bottom:max(.5rem,env(safe-area-inset-bottom));max-width:none;padding:.7rem}
+ .audience-choice-actions button{flex-basis:100%}
+}
+@media print{.audience-choice,.audience-privacy-preferences{display:none!important}}

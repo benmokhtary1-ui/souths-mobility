@@ -22,7 +22,10 @@ import {readingFor,countryReading} from './data/interpretations.js';
 import MenuSheet from './MenuSheet.jsx';
 import {HomeNote} from './HomeOpening.jsx';
 import CountryCSVLink from './CountryCSVLink.jsx';
+import AudienceAnalytics,{AudiencePrivacy} from './AudienceAnalytics.jsx';
+import {recordDownload,markGeneratedDownload,csvScope} from './analyticsEvents.js';
 import {applyPageMetadata} from './pageMetadata.js';
+import {searchMetadata} from './data/searchTopics.js';
 import DossierIndex from './DossierIndex.jsx';
 import {readChoice,writeChoice} from './data/readingControls.js';
 import "./CorridorCases.jsx";
@@ -131,8 +134,9 @@ const downloadCSV = (filename, csvBody) => {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
+  markGeneratedDownload(link);
+  document.body.appendChild(link);
+  try{link.click();recordDownload({format:"csv",scope:csvScope(filename)});}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 };
 const exportRows=(name,rows)=>downloadCSV(name,toCSV(rows));
 
@@ -679,7 +683,24 @@ const useAncresDeCitation = (lang, tab) => {
       const hash=location.hash;
       const place=()=>{
         alignFrame=0;
-        if(target.isConnected&&location.hash===hash)target.scrollIntoView({block:'start',behavior:'instant'});
+        if(!target.isConnected||location.hash!==hash)return;
+        target.scrollIntoView({block:'start',behavior:'instant'});
+        // A table row has an inner scrolling ancestor. Some browser layout
+        // combinations apply its scroll margin there, leaving the row under
+        // the global sticky bar. Correct only that hidden viewport position.
+        const chrome=document.querySelector('.nav-chrome');
+        const sticky=chrome&&['sticky','fixed'].includes(getComputedStyle(chrome).position);
+        if(sticky){
+          let bottom=chrome.getBoundingClientRect().bottom;
+          // Desktop country dossiers have a second sticky chapter rail.
+          const rail=target.closest('.profile-page')?.querySelector('.profile-tabs');
+          if(rail&&rail.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING){
+            const style=getComputedStyle(rail),rect=rail.getBoundingClientRect();
+            if(style.position==='sticky'&&rect.top<=parseFloat(style.top)+1)bottom=Math.max(bottom,rect.bottom);
+          }
+          const top=target.getBoundingClientRect().top;
+          if(bottom>0&&top<bottom+8)window.scrollBy({top:top-bottom-12,behavior:'instant'});
+        }
       };
       const schedule=()=>{if(!alignFrame)alignFrame=requestAnimationFrame(place);};
       schedule();
@@ -713,19 +734,35 @@ const useAncresDeCitation = (lang, tab) => {
       alignTarget(cible);
       return true;
     };
-    let observer=null,expiry=0;
+    let observer=null,expiry=0,initialFrame=0;
+    const interactionEvents=['wheel','touchstart','pointerdown','keydown'];
+    const stopWaiting=()=>{
+      cancelAnimationFrame(initialFrame);initialFrame=0;
+      observer?.disconnect();observer=null;clearTimeout(expiry);
+      for(const name of interactionEvents)window.removeEventListener(name,stopWaiting);
+    };
     const attendre=()=>{
-      observer?.disconnect();clearTimeout(expiry);stopAlignment();
+      stopWaiting();stopAlignment();
       if(aller())return;
       const main=document.getElementById('contenu');
       if(!main)return;
-      observer=new MutationObserver(()=>{if(aller())observer?.disconnect();});
+      observer=new MutationObserver(()=>{if(aller())stopWaiting();});
       observer.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['id']});
-      expiry=setTimeout(()=>observer?.disconnect(),30000);
+      // If loading takes time, a reader who starts interacting with the page
+      // owns the viewport. A late result must never pull them away.
+      for(const name of interactionEvents)window.addEventListener(name,stopWaiting,{passive:true,once:true});
+      expiry=setTimeout(stopWaiting,30000);
     };
-    const t = setTimeout(attendre, 420);
-    window.addEventListener('hashchange', attendre);
-    return () => { clearTimeout(t);clearTimeout(expiry);observer?.disconnect();stopAlignment();window.removeEventListener('hashchange', attendre); };
+    const scheduleTarget=()=>{
+      stopWaiting();stopAlignment();
+      // Read the committed DOM on the next frame instead of imposing an
+      // arbitrary 420 ms delay on every citation and deep link.
+      initialFrame=requestAnimationFrame(attendre);
+      for(const name of interactionEvents)window.addEventListener(name,stopWaiting,{passive:true,once:true});
+    };
+    scheduleTarget();
+    window.addEventListener('hashchange',scheduleTarget);
+    return () => {stopWaiting();stopAlignment();window.removeEventListener('hashchange',scheduleTarget);};
   }, [lang, tab]);
 };
 
@@ -5586,6 +5623,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           ['method-conventions','Conventions de lecture','Reading conventions'],
           ['method-data-sources','Sources des données','Data sources'],
           ['method-contribution','Collecte locale','Local data collection'],
+          ['method-privacy','Confidentialité','Privacy'],
           ['telechargements','Téléchargements','Downloads']
         ]}/>
         <TabMethodology text={text} lang={lang} embedded/>
@@ -5596,6 +5634,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
           <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>
         </section>
         <div id="method-contribution" className="dossier-anchor"><ContributionKit lang={lang} exportRows={exportRows}/></div>
+        <AudiencePrivacy lang={lang}/>
       </section>}
 
 
@@ -5877,7 +5916,7 @@ const lireURL = () => {
   if(legacyProject)return {lang,tab:'about',detail:lang==='en'?'project-note':'note-de-projet',rec:null,couche:null,region:null};
   const identityHash=/^#(?:identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project)$/.test(location.hash);
   if(tab==='about'&&identityHash&&(['methode','method'].includes(bouts[2])||['methodologie','methodology'].includes(seg)))return {lang,tab:'about',detail:null,rec:null,couche:null,region:null};
-  const methodHash=/^#(?:methode|method-(?:conventions|data-sources|contribution|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions)$/.test(location.hash);
+  const methodHash=/^#(?:methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions)$/.test(location.hash);
   if(tab==='about'&&methodHash&&!['bibliotheque','library','glossaire','glossary'].includes(bouts[2]))return {lang,tab:'about',detail:lang==='en'?'method':'methode',rec:null,couche:null,region:null};
   return {
     lang, tab:tab==='data' && ((bouts[2]==='sources'&&!['#national-comparison','#national-divergences'].includes(location.hash))||(!bouts[2] && location.hash==='#data'))?'sources':tab,
@@ -5952,7 +5991,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
     (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
-    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer||(tab==='evidence'&&!detail&&current.detail===corpusManifest.claimIds[0])?'replaceState':'pushState']({lang,tab,detail,couche,region,...(sameTopic&&topic==='matrix'&&typeof history.state?.staySearch==='string'?{staySearch:history.state.staySearch}:{}),...(sameTopic&&tab==='sources'&&history.state?.nationalRegister?{nationalRegister:history.state.nationalRegister}:{})},'',cible);
@@ -5987,6 +6026,7 @@ export default function App() {
   const [lang, setLang] = useState(depart.lang);
   const [activeTab, setActiveTab] = useState(depart.tab);
   const [claimId,setClaimId]=useState(()=>corpusManifest.claimIds.includes(depart.detail)&&depart.tab==='evidence'?depart.detail:corpusManifest.claimIds[0]);
+  const {data:seoClaims}=useCorpusRecord('evidence',activeTab==='evidence');
 
   // Chaque analyse devient citable : un identifiant tiré de son titre, et un
   // pied-de-mouche qui copie le lien. Voir useAncresDeCitation.
@@ -6073,33 +6113,16 @@ export default function App() {
     }
   },[showModal,activeSubTab,activeTab]);
 
-  // Changer de section remplace tout le contenu d’un coup : le lecteur perd le
-  // fil de ce qui vient d’arriver. L’API de transition de vue enchaine les deux
-  // etats en un fondu court — le navigateur s’en charge, sans bibliotheque et
-  // sans rendu supplementaire. La ou elle manque, la bascule reste immediate.
+  // A new section is an immediate reading destination. Keep the navigation
+  // mounted without capturing the outgoing and incoming documents as images.
   // La couche affichée par l'Atlas. Elle vit ici, et non dans l'Atlas, pour
   // qu'une question posée sur l'accueil puisse l'avoir déjà réglée.
   const [coucheAtlas, setCoucheAtlas] = useState(depart.tab==='atlas' && depart.couche || 'national-citizenship');
 
   const allerVers = useCallback((tab) => {
     rememberReadingPosition();
-    const appliquer = () => { setShowModal(false); setActiveTab(tab); };
-    if (typeof document === 'undefined' || !document.startViewTransition || prefersReducedMotion() || ['mobilites','governance','data','sources'].includes(tab)) {
-      appliquer();
-      return;
-    }
-    // flushSync est indispensable : sans lui React repousse le rendu apres la
-    // capture d’ecran de depart, et la transition compare l’ancien etat a
-    // lui-meme — rien ne bouge.
-    const vt = document.startViewTransition(() => flushSync(appliquer));
-    // Un clic qui en interrompt un autre annule la transition en cours, et
-    // celle-ci rejette ses promesses. Sans ce filet, chaque navigation rapide
-    // laisse une erreur non interceptee dans la console : la bascule a bien
-    // lieu, mais le journal se remplit de « Transition was aborted ».
-    const tairel = () => {};
-    vt.ready?.catch(tairel);
-    vt.finished?.catch(tairel);
-    vt.updateCallbackDone?.catch(tairel);
+    setShowModal(false);
+    setActiveTab(tab);
   }, [setShowModal]);
 
   // Ouvrir l’Atlas SUR une question, pas devant un choix. C’est ce que
@@ -6336,10 +6359,11 @@ export default function App() {
     const other=lang==='fr'?'en':'fr';
     const country=activeTab==='atlas'&&paysSlug?countryById[activeSubTab]:null;
     const translatedDetail=country?slugPays(country.name[other]||country.name.fr):activeTab==='evidence'?segmentDetail:segmentDuVolet(activeTab,subtopic,other);
-    applyPageMetadata({title,description:poserLesChiffres(desc),lang,
-      path:viewPath({lang,tab:activeTab,detail:segmentDetail}),
+    const seoPath=viewPath({lang,tab:activeTab,detail:segmentDetail});
+    const search=searchMetadata({path:seoPath,lang,title,description:poserLesChiffres(desc),country:country?display.name:null,claim:activeTab==='evidence'&&segmentDetail?seoClaims?.find(c=>c.id===segmentDetail):null});
+    applyPageMetadata({...search,lang,path:seoPath,
       alternatePath:viewPath({lang:other,tab:activeTab,detail:translatedDetail})});
-  }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text, segmentDetail, paysSlug]);
+  }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text, segmentDetail, paysSlug, seoClaims]);
 
   const exportIndicatorsCSV = () => {
     const rows=indicatorThemes.flatMap(theme=>theme.items.map(item=>({
@@ -7059,6 +7083,7 @@ export default function App() {
       {/* Le vide avant le pied faisait deux cents pixels — quatre-vingts de
           marge plus les marges du dernier bloc. Il prend le pas d'écart entre
           cartes, qui est celui de tout le reste de la page. */}
+      <AudienceAnalytics lang={lang}/>
       <footer className="print:hidden" style={{ backgroundColor: 'var(--plan-encre)', marginTop: 'var(--pas-3)' }}>
         {/* Le filet de signature portait un indigo écrit en dur : le même dans
             les neuf sections, quelle que soit leur teinte. Il prend l'accent. */}
@@ -7103,6 +7128,7 @@ export default function App() {
                     {tr({fr,en},lang)}
                   </a>)}
               </div>
+              <a className="underline underline-offset-4 block mb-2 text-sm" href={lang==='fr'?'/fr/a-propos/methode#method-privacy':'/en/about/method#method-privacy'} style={{color:'var(--reserve-douce)'}}>{lang==='fr'?'Confidentialité':'Privacy'}</a>
               <ProjectContact compact className="inline-flex items-center gap-2 text-sm transition-colors hover:text-[var(--accent-light)]"
                 style={{ color: 'var(--reserve-tenue)' }} />
             </div>

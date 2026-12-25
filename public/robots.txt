@@ -1,5 +1,6 @@
-# African Mobility Hub — projet de recherche public, indexation souhaitee.
+# African Mobility Hub: public research pages are indexable.
 User-agent: *
 Allow: /
-
+# Large downloadable national registers remain public; do not crawl raw files.
+Disallow: /data/national-sources/
 Sitemap: https://souths-mobility.vercel.app/sitemap.xml

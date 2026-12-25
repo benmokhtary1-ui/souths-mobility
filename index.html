@@ -15,100 +15,47 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
 
-    <!-- =====================================================================
-         CE QUE LES MACHINES LISENT AVANT QUE JAVASCRIPT NE TOURNE
-         =====================================================================
-         Le titre statique valait « datahub » — le gabarit de Vite, jamais
-         repris. Un audit externe l'a relevé sous ce nom, et c'est ce nom qui
-         partait dans un partage LinkedIn, dans un signet, dans une notice de
-         bibliothèque. L'application pose bien `document.title` au rendu, mais
-         un robot qui n'exécute pas JavaScript ne voit que ce qui suit.
-
-         Le `lang` disait `en` alors que la plateforme ouvre en français : la
-         coupure automatique des mots, les lecteurs d'écran et les moteurs s'y
-         fiaient. L'application recale l'attribut quand on change de langue.
-    -->
-    <title>African Mobility Hub — les mobilités africaines par les données africaines</title>
-    <meta name="description" content="Plateforme indépendante de recherche sur les mobilités africaines : données, instruments juridiques et analyses relatifs à 54 pays africains, avec leurs sources, dates et limites." />
+    <style>
+      /* Visible only until the interactive app renders; also for non-JS readers. */
+      #secours { box-sizing:border-box; max-width:52rem; margin:2rem auto; padding:0 1.5rem 2rem; font:16px/1.6 system-ui,sans-serif; overflow-wrap:anywhere; }
+      #secours h1 {font-size:2rem;line-height:1.15;margin:1.5rem 0}
+      #secours h2 {font-size:1.35rem;margin:1.7rem 0 .5rem}
+      #secours h3 {font-size:1.05rem;margin:1.1rem 0 .4rem}
+      #secours p {margin:.7rem 0} #secours ul,#secours ol {padding-left:1.5rem;list-style:revert}
+      #secours a {color:inherit;text-decoration:underline;text-underline-offset:2px}
+      #secours nav {font-size:.9rem}
+    </style>
+    <!-- SEO_HEAD_START -->
+<title>Mobilités africaines : données et gouvernance migratoire | African Mobility Hub</title>
+    <meta name="description" content="African Mobility Hub : explorer les migrations africaines à partir des recensements, des statistiques, des cartes et des politiques migratoires." />
     <meta name="author" content="Yassine Ben Mokhtar" />
-    <link rel="canonical" href="https://souths-mobility.vercel.app/" />
-
-    <!-- L'aperçu au partage : sans lui, un lien collé dans un fil de
-         discussion n'affiche ni nom, ni sujet, ni image. -->
+    <link rel="canonical" href="https://souths-mobility.vercel.app/fr/accueil" />
+    <link rel="alternate" hreflang="fr" href="https://souths-mobility.vercel.app/fr/accueil" />
+    <link rel="alternate" hreflang="en" href="https://souths-mobility.vercel.app/en/home" />
+    <link rel="alternate" hreflang="x-default" href="https://souths-mobility.vercel.app/fr/accueil" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="African Mobility Hub" />
-    <meta property="og:title" content="African Mobility Hub" />
-    <meta property="og:description" content="Plateforme indépendante de recherche sur les mobilités en Afrique : statistiques, textes et analyses documentés pour 54 pays." />
-    <meta property="og:url" content="https://souths-mobility.vercel.app/" />
+    <meta property="og:title" content="Mobilités africaines : données et gouvernance migratoire | African Mobility Hub" />
+    <meta property="og:description" content="African Mobility Hub : explorer les migrations africaines à partir des recensements, des statistiques, des cartes et des politiques migratoires." />
+    <meta property="og:url" content="https://souths-mobility.vercel.app/fr/accueil" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:image" content="https://souths-mobility.vercel.app/apercu-partage.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="African Mobility Hub — carte du continent africain" />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Les deux langues servies à la même adresse : on le déclare plutôt que
-         de laisser un moteur deviner. -->
-    <link rel="alternate" hreflang="fr" href="https://souths-mobility.vercel.app/fr/" />
-    <link rel="alternate" hreflang="en" href="https://souths-mobility.vercel.app/en/" />
-    <link rel="alternate" hreflang="x-default" href="https://souths-mobility.vercel.app/" />
-
-    <!-- Ce que le projet EST, dans un vocabulaire que les moteurs comprennent.
-         Pour un travail de recherche, `Dataset` et `ScholarlyArticle` sont plus
-         justes que `WebSite` : ils portent l'auteur, la licence et le sujet. -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Dataset",
-      "name": "African Mobility Hub",
-      "alternateName": "African Mobility",
-      "description": "Données consolidées sur les mobilités humaines africaines, avec une focalisation sur les 54 pays documentés par la plateforme : stocks de migrants, déplacements internes, transferts de fonds, ouverture des visas, statut et dépôts des instruments continentaux.",
-      "url": "https://souths-mobility.vercel.app/",
-      "inLanguage": ["fr", "en"],
-      "spatialCoverage": "Afrique",
-      "creator": {
-        "@type": "Person",
-        "name": "Yassine Ben Mokhtar",
-        "email": "benmokhtary1@gmail.com"
-      },
-      "isAccessibleForFree": true,
-      "keywords": "mobilités africaines, migration, Union africaine, données ouvertes, Afrique, gouvernance migratoire, libre circulation"
-    }
-    </script>
+    <meta name="twitter:title" content="Mobilités africaines : données et gouvernance migratoire | African Mobility Hub" />
+    <meta name="twitter:description" content="African Mobility Hub : explorer les migrations africaines à partir des recensements, des statistiques, des cartes et des politiques migratoires." />
+    <meta name="twitter:image" content="https://souths-mobility.vercel.app/apercu-partage.png" />
+    <script type="application/ld+json" id="amh-structured-data" data-canonical="https://souths-mobility.vercel.app/fr/accueil">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://souths-mobility.vercel.app/#website","name":"African Mobility Hub","url":"https://souths-mobility.vercel.app/","inLanguage":["fr","en"],"creator":{"@type":"Person","name":"Yassine Ben Mokhtar"}},{"@type":"WebPage","@id":"https://souths-mobility.vercel.app/fr/accueil#resource","url":"https://souths-mobility.vercel.app/fr/accueil","name":"Mobilités africaines : données et gouvernance migratoire","description":"African Mobility Hub : explorer les migrations africaines à partir des recensements, des statistiques, des cartes et des politiques migratoires.","inLanguage":"fr","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Yassine Ben Mokhtar"},"isPartOf":{"@id":"https://souths-mobility.vercel.app/#website"}}]}</script>
+<!-- SEO_HEAD_END -->
   </head>
   <body>
     <div id="root">
-      <!-- LE CONTENU DE SECOURS. Il n'est visible que le temps du premier
-           rendu, et par tout ce qui n'exécute pas JavaScript : robots
-           d'indexation, aperçus de partage, archiveurs, certains lecteurs
-           d'écran en cas d'échec du script. L'application le remplace.
-           Il porte le strict nécessaire — ce qu'est le projet, ce qu'on y
-           trouve, qui le fait — et rien de plus : ce n'est pas une page
-           parallèle à tenir à jour. -->
-      <main id="secours">
-        <h1>African Mobility Hub</h1>
-        <p>
-          African Mobility Hub réunit des données, des textes juridiques et des
-          analyses sur les mobilités en Afrique. Le projet tient compte des
-          définitions, des périmètres et des réalités institutionnelles du
-          continent, ainsi que des limites des sources disponibles.
-        </p>
-        <h2>Rubriques</h2>
-        <ul>
-          <li><strong>Atlas</strong> — cartographie des indicateurs et fiches détaillées pour les 54 pays documentés.</li>
-          <li><strong>Vérification</strong> — affirmations examinées à partir des données disponibles, avec références et limites.</li>
-          <li><strong>Données &amp; statistiques</strong> — sources statistiques, couverture des séries et comparaison des indicateurs.</li>
-          <li><strong>Mobilités</strong> — déplacement contraint, migration de travail, corridors intra-africains, mobilité climatique.</li>
-          <li><strong>Gouvernance</strong> — instruments continentaux et régionaux, statut des engagements et régimes d’entrée et de séjour.</li>
-          <li><strong>À propos &amp; méthode</strong> — la bibliographie, le glossaire, la chaîne de traitement, les conventions et les limites.</li>
-        </ul>
-        <p>
-          Projet de recherche indépendant mené par Yassine Ben Mokhtar, adossé à
-          une thèse de doctorat en science politique sur la gouvernance
-          des mobilités africaines. Les séries conservent leurs sources et années
-          de référence ; des exports CSV accompagnent les tableaux documentés.
-        </p>
-        <p><noscript>Cette plateforme a besoin de JavaScript pour ses cartes et ses tableaux interactifs. Les données restent téléchargeables au format CSV.</noscript></p>
-      </main>
+      <!-- SEO_BODY_START -->
+<main id="secours"><nav aria-label="Navigation principale"><a href="/fr/accueil">Mobilités africaines : données et gouvernance migratoire</a> · <a href="/fr/atlas">Atlas des migrations en Afrique : cartes des 54 pays</a> · <a href="/fr/verification">Migrations africaines : vérifier les idées reçues</a> · <a href="/fr/donnees/sources">Base de données migratoires en Afrique : recensements et statistiques</a> · <a href="/fr/a-propos/note-de-projet">Compter depuis l’Afrique : migrations, données et gouvernance</a> · <a href="/en/home">English</a></nav><h1>Mobilités africaines : données et gouvernance migratoire</h1><p>Les mobilités sont constitutives des sociétés africaines, de leurs économies et de leurs territoires. Qu’il s’agisse de travailler, d’étudier, de commercer, de rejoindre sa famille ou de trouver protection, ces expériences soulèvent des questions de droits, de développement et de coopération. African Mobility Hub propose de les comprendre à partir des données et des réponses élaborées sur le continent.</p><h2>Compter depuis l’Afrique</h2><p>Une lecture des migrations africaines à partir des frontières européennes ne rend compte que d’une partie de ces réalités. Le premier repère présenté ici situe la majorité des migrants internationaux originaires des 54 pays étudiés dans un autre de ces pays. Il invite à restituer la géographie des mobilités dans son ensemble, depuis les déplacements au sein des États et les circulations de proximité jusqu’aux relations avec les autres régions du monde. Ces parcours s’inscrivent dans des histoires, des économies et des systèmes de droits propres à chaque territoire. Issu des recherches doctorales de Yassine Ben Mokhtar, African Mobility Hub est un projet indépendant de recherche et de données ouvertes consacré aux mobilités et à leur gouvernance.</p><p>Au Ghana, le recensement de 2021 dénombre 294 341 personnes de nationalité étrangère, dont 270 838 ressortissants de pays de la CEDEAO, soit environ 92 %. La composition de cette population fait apparaître la place du voisinage régional dans les mobilités ghanéennes.</p><p><a href="https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/Volume%203%20Highlights.pdf#page=36">GSS, RGPH 2021, p. 36</a></p><p>Les recensements, enquêtes et registres nationaux sont le point de départ de l’enquête. Le Hub les rapproche des estimations internationales et des normes africaines, à l’échelle des pays, des communautés régionales et du continent. Une population née à l’étranger, un passage enregistré à une frontière et un déplacement contraint correspondent à des observations différentes. De la même façon, ratifier un instrument de libre circulation et réunir les conditions de son application relèvent de deux registres d’analyse. En faisant dialoguer ces matériaux, le projet veut éclairer les choix publics à partir des réalités des personnes, des ressources des territoires et des engagements des institutions.</p><h2>À qui s’adresse le Hub ?</h2><p>Le Hub s’adresse aux décideurs publics, chercheurs, enseignants, étudiants, acteurs économiques et citoyens. Une collectivité peut y situer des besoins en protection ou en services, un décideur examiner les enjeux du travail et du séjour, un chercheur retrouver les chiffres et les définitions d’origine. Le lecteur qui découvre le sujet peut partir d’une carte, d’une affirmation du débat public ou d’un terme. Toutes ces démarches conduisent aux mêmes données et références, consultables, comparables et téléchargeables.</p><h2>Explorer le Hub</h2><p>Les cinq rubriques permettent d’explorer les données des 54 pays, de comprendre leurs réalités et d’examiner leurs politiques. Preuves et données : vérifier une affirmation du débat public, retrouver les publications, comparer et télécharger les données. Atlas : situer un indicateur sur la carte et découvrir chaque pays : démographie, géographie et flux, économie et droits.</p><p>Mobilités : comprendre les corridors, le travail et les transferts de fonds, les déplacements contraints et les catastrophes. Gouvernance : examiner les institutions, les droits, la libre circulation, les règles de séjour et les engagements africains et internationaux. À propos : comprendre la démarche, retrouver une publication dans la bibliothèque ou un terme dans le glossaire. Pour citer ou télécharger un chiffre, vérifier sa source, sa date, son unité et son champ ; une donnée absente ne vaut pas zéro.</p><ul><li><a href="/fr/verification">Migrations africaines : vérifier les idées reçues</a></li><li><a href="/fr/donnees/sources">Base de données migratoires en Afrique : recensements et statistiques</a></li><li><a href="/fr/donnees">Statistiques migratoires africaines : comparer les pays</a></li><li><a href="/fr/atlas">Atlas des migrations en Afrique : cartes des 54 pays</a></li><li><a href="/fr/mobilites/corridors">Migration intra-africaine : corridors et routes migratoires</a></li><li><a href="/fr/mobilites">Réfugiés, asile et déplacements forcés en Afrique</a></li><li><a href="/fr/mobilites/travail">Migration de travail en Afrique : travailleurs migrants et transferts</a></li><li><a href="/fr/mobilites/climat">Migration climatique en Afrique : environnement et déplacements</a></li><li><a href="/fr/gouvernance">Gouvernance migratoire en Afrique : UA, MPFA et PAFoM</a></li><li><a href="/fr/a-propos/note-de-projet">Compter depuis l’Afrique : migrations, données et gouvernance</a></li><li><a href="/fr/a-propos/methode">Méthode et sources des statistiques migratoires africaines</a></li><li><a href="/fr/a-propos/bibliotheque">Bibliographie sur les migrations et la gouvernance en Afrique</a></li><li><a href="/fr/a-propos/glossaire">Glossaire des migrations : définitions et concepts africains</a></li></ul><footer><p>Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.</p></footer></main>
+<!-- SEO_BODY_END -->
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,3 +1,4 @@
+import {MPFA,PAFOM} from './data/governanceTopics.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect,useCallback} from "react";
@@ -1121,6 +1122,17 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
               <Prose lang={lang} className="text-sm">{tr({"fr": "L’Union africaine a succédé à l’Organisation de l’unité africaine en 2002. Les textes juridiques et les programmes de coopération sont présentés selon leur portée.", "en": "The African Union succeeded the Organization of African Unity in 2002. Legal instruments and cooperation programmes are presented according to their scope."},lang)}</Prose>
 
                 <div className="treaty-register-list">
+                  <article id="au-mpfa" className="treaty-row dossier-anchor">
+                    <div className="treaty-overview">
+                      <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">{L('Cadre politique continental','Continental policy framework')}</span>
+                      <h3 className="font-bold text-slate-900 text-lg mb-2 leading-tight">{tr(MPFA.title,lang)}</h3>
+                      <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(MPFA.desc,lang)}</Prose>
+                    </div>
+                    <div className="treaty-art">
+                      <Prose className="text-sm leading-relaxed" lang={lang}>{tr(MPFA.detail,lang)}</Prose>
+                      <Sources lang={lang} items={[{label:L('Cadre officiel et plan d’action','Official framework and action plan'),url:tr(MPFA.source,lang)}]}/>
+                    </div>
+                  </article>
                   {auFrameworks.map((fw, idx) => (
                     <article key={idx} className="treaty-row">
                       <div className="treaty-overview">
@@ -1213,11 +1225,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                       </EditorialDepth>
 
                   </div>
-                  <div className="institution-group">
+                  <div id="au-pafom" className="institution-group dossier-anchor">
                     <div className="institution-group-heading">
                       <div className="flex items-start justify-between gap-4 flex-wrap">
                         <h4 className="font-bold text-amber-900">
-                          {tr({ fr: "Forum panafricain sur la migration (PAFoM)", en: "Pan-African Forum on Migration (PAFoM)" }, lang)}
+                          {tr(PAFOM.title,lang)}
                         </h4>
                         <span className="flex items-center gap-2 shrink-0">
                           <span className="institution-count">
@@ -1228,7 +1240,10 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     </div>
                     {/* Le paragraphe reste hors du bouton : ses termes de glossaire
                         sont eux-memes cliquables. */}
-                    <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Créé en 2006 par la décision EX.CL/276(IX) du Conseil exécutif, le PAFoM est le processus consultatif continental de référence. Il s’est réuni pour la première fois à Accra en 2015. Il rassemble les États membres de l’UA, les CER, les processus régionaux de Rabat et de Khartoum et les agences onusiennes, pour façonner les politiques migratoires africaines.", en: "Created by Executive Council Decision EX.CL/276(IX) in 2006, PAFoM is the continent’s flagship consultative process; it first convened in Accra in 2015. It brings together AU member states, RECs, regional processes such as Rabat and Khartoum, and UN agencies to shape African migration policy." }, lang)}</Prose>
+                    <div className="institution-group-intro">
+                      <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(PAFOM.desc,lang)}</Prose>
+                      <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(PAFOM.detail,lang)}</Prose>
+                      <Sources lang={lang} items={[{label:L('Union africaine · PAFoM','African Union · PAFoM'),url:tr(PAFOM.source,lang)}]}/>
                     </div>
 
                       <EditorialDepth title={L("Chronologie des sessions","Session chronology")}>

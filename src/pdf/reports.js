@@ -1,3 +1,4 @@
+import {recordDownload,markGeneratedDownload} from '../analyticsEvents.js';
 import {loadNationalRecord} from '../data/nationalTransport.js';
 import {observationURL} from '../data/observationCitation.js';
 import {nationalReportKey} from '../data/nationalPagination.js';
@@ -581,6 +582,7 @@ export async function downloadReport(input,language,page=new URL(window.location
   const a=document.createElement('a');
   a.href=url;
   a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='home'&&input.fullNote?(doc.en?'full-note':'note-integrale'):null,input.id==='country'?(input.fullNational?(doc.en?'full-data':'donnees-integrales'):(doc.en?'summary':'synthese')):null,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,input.selection?'selection':null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
+  markGeneratedDownload(a);
   document.body.appendChild(a);
-  try { a.click(); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
+  try { a.click();recordDownload({format:"pdf",scope:input.fullNote||input.fullNational?"full":input.selection?"selection":input.id==="country"?"country":"section",path:page.pathname}); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
 }

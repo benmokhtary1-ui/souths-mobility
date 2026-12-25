@@ -1,0 +1,74 @@
+import {useEffect,useState} from 'react';
+import {Analytics,track} from '@vercel/analytics/react';
+import {observeNativeDownloads} from './analyticsEvents.js';
+import {
+ analyticsAvailable,analyticsConfig,beforeVercelSend,browserDeclinesAnalytics,
+ clearGoatQueue,downloadsEnabled,getAnalyticsConsent,goatPageView,sendGoatCounter,setAnalyticsConsent
+} from './analyticsRuntime.js';
+import {faireL} from './i18n/tr.js';
+import './audience.css';
+
+function useConsent(){
+ const [choice,setChoice]=useState(getAnalyticsConsent);
+ useEffect(()=>{
+  const update=()=>setChoice(getAnalyticsConsent());
+  window.addEventListener('amh:analytics-preference',update);
+  window.addEventListener('storage',update);
+  return ()=>{window.removeEventListener('amh:analytics-preference',update);window.removeEventListener('storage',update)};
+ },[]);
+ return choice;
+}
+
+export default function AudienceAnalytics({lang='fr'}){
+ const L=faireL(lang),choice=useConsent(),available=analyticsAvailable();
+ const allowed=available&&choice==='accepted';
+ useEffect(()=>observeNativeDownloads(),[]);
+ useEffect(()=>{
+  if(!allowed){clearGoatQueue();return}
+  const download=e=>{
+   if(!downloadsEnabled())return;
+   const d=e.detail;
+   if(!d||getAnalyticsConsent()!=='accepted')return;
+   if(analyticsConfig.provider==='vercel'){
+    track('download_initiated',{format:d.format,scope:d.scope,section:d.section,topic:d.topic,language:d.lang});
+   }else{
+    sendGoatCounter({path:['download',d.format,d.scope,d.section,d.topic,d.lang].join('-'),title:'Download '+d.format.toUpperCase()+' · '+d.section,referrer:'',event:true,no_session:true});
+   }
+  };
+  const page=e=>{if(analyticsConfig.provider==='goatcounter')goatPageView(e.detail?.path||location.pathname);};
+  window.addEventListener('amh:download-initiated',download);
+  window.addEventListener('amh:route-view',page);
+  if(analyticsConfig.provider==='goatcounter')goatPageView(location.pathname);
+  return ()=>{window.removeEventListener('amh:download-initiated',download);window.removeEventListener('amh:route-view',page)};
+ },[allowed]);
+ if(!available)return null;
+ return <>
+  {allowed&&analyticsConfig.provider==='vercel'&&<Analytics mode="production" beforeSend={beforeVercelSend}/>}
+  {choice===null&&<aside className="audience-choice print:hidden" aria-labelledby="audience-choice-title">
+    <h2 id="audience-choice-title">{L('Aider à améliorer le Hub','Help improve the Hub')}</h2>
+    <p>{L('Autoriser des statistiques d’audience agrégées, facultatives et sans cookies publicitaires. Les données du Hub restent librement accessibles quel que soit votre choix.','Allow optional aggregated audience statistics without advertising cookies. The Hub’s data remain freely accessible whatever you choose.')} <a href={L('/fr/a-propos/methode#method-privacy','/en/about/method#method-privacy')}>{L('Confidentialité','Privacy')}</a></p>
+    <div className="audience-choice-actions">
+     <button type="button" onClick={()=>setAnalyticsConsent('declined')}>{L('Continuer sans mesure','Continue without analytics')}</button>
+     <button className="audience-accept" type="button" onClick={()=>setAnalyticsConsent('accepted')}>{L('Autoriser les statistiques','Allow analytics')}</button>
+    </div>
+  </aside>}
+ </>;
+}
+export function AudiencePrivacy({lang='fr'}){
+ const L=faireL(lang),choice=useConsent(),available=analyticsAvailable(),blocked=browserDeclinesAnalytics();
+ const name=analyticsConfig.provider==='goatcounter'?'GoatCounter':'Vercel Web Analytics';
+ const policy=analyticsConfig.provider==='goatcounter'?'https://www.goatcounter.com/privacy':'https://vercel.com/docs/analytics/privacy-policy';
+ return <section id="method-privacy" className="framing-conventions audience-privacy" aria-labelledby="privacy-title">
+   <h3 id="privacy-title">{L('Confidentialité et statistiques d’audience','Privacy and audience statistics')}</h3>
+   <p>{L('African Mobility Hub est accessible sans compte utilisateur. La mesure d’audience, lorsqu’elle est activée, sert uniquement à comprendre la fréquentation et à améliorer la plateforme. Aucun profil individuel ni publicité personnalisée n’est recherché. Les requêtes de recherche et les paramètres d’adresse ne sont pas transmis aux statistiques.','African Mobility Hub can be consulted without an account. Audience measurement, when enabled, is used solely to understand usage and improve the platform. It is not used to build individual profiles or personalised advertising. Search queries and URL parameters are not sent to analytics.')}</p>
+   {available?<p>{L('La mesure utilise','Measurement uses')} <a href={policy} target="_blank" rel="noreferrer">{name}</a>. {L('Elle est facultative et peut être retirée à tout moment sur cet appareil.','It is optional and may be withdrawn at any time on this device.')} {downloadsEnabled()&&L('Les statistiques des exports portent sur les téléchargements déclenchés, sans confirmer l’enregistrement du fichier.','Export statistics measure initiated downloads, not confirmation that a file was saved.')}</p>:<p>{L('La mesure d’audience n’est pas activée dans cet environnement.','Audience measurement is not enabled in this environment.')}</p>}
+   {available&&<div className="audience-privacy-preferences">
+     <p role="status">{blocked?L('La préférence de confidentialité du navigateur désactive la mesure.','Your browser’s privacy preference disables analytics.'):choice==='accepted'?L('Statistiques autorisées sur cet appareil.','Analytics allowed on this device.'):choice==='declined'?L('Statistiques désactivées sur cet appareil.','Analytics disabled on this device.'):L('Aucune préférence enregistrée.','No preference recorded.')}</p>
+     {!blocked&&<div className="audience-choice-actions">
+       <button type="button" onClick={()=>setAnalyticsConsent('declined')} aria-pressed={choice==='declined'}>{L('Désactiver','Disable')}</button>
+       <button type="button" onClick={()=>setAnalyticsConsent('accepted')} aria-pressed={choice==='accepted'}>{L('Autoriser','Allow')}</button>
+     </div>}
+   </div>}
+   <p>{L('Pour toute question, utiliser les coordonnées du projet dans la rubrique','For questions, use the project contact details under')} <a href={L('/fr/a-propos#collaboration-et-contact','/en/about#collaboration-et-contact')}>{L('À propos','About')}</a>.</p>
+ </section>;
+}

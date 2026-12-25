@@ -1,3 +1,4 @@
+import {recordDownload,markGeneratedDownload} from './analyticsEvents.js';
 import {useRef,useState} from 'react';
 import {compressedAvailable,compressedCountryCSV} from './data/nationalTransport.js';
 import {faireL} from './i18n/tr.js';
@@ -9,7 +10,7 @@ export default function CountryCSVLink({iso,lang='fr',children,...props}){
  const href='/data/national-sources/'+iso+'.csv',name=iso+'.csv';
  const download=(url)=>{
   const link=document.createElement('a');link.href=url;link.download=name;
-  document.body.append(link);link.click();link.remove();
+  markGeneratedDownload(link);document.body.append(link);try{link.click();recordDownload({format:'csv',scope:'country'});}finally{link.remove();}
  };
  async function click(e){
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!compressedAvailable())return;

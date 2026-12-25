@@ -484,26 +484,18 @@
   @keyframes hub-signal { from { transform:scale(.4); opacity:.3 } 65% { transform:scale(1.4) } to { transform:scale(1); opacity:1 } }
   @keyframes hub-orbit { from { opacity:.1; transform:rotate(-110deg) scale(.9) } to { opacity:1; transform:rotate(0) scale(1) } }
   @keyframes hub-focus { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
-  @keyframes hub-grow { from { transform:scaleY(.05) } to { transform:scaleY(1) } }
   .marque-accueil .emblem-ring { stroke-dasharray:100 100; animation:hub-draw .92s cubic-bezier(.22,.7,.28,1) both }
   .marque-accueil .emblem-dot { transform-box:fill-box; transform-origin:center; animation:hub-signal .52s .65s both }
   .marque-accueil [data-emblem],.brand-study [data-emblem] :is(path,circle,g) { transition:fill .35s,stroke .35s,filter .35s,transform .45s }
   .marque-accueil:is(:hover,:focus-visible) [data-emblem] { filter:drop-shadow(0 0 7px #6ffdea77); transform:scale(1.07) }
   .hub-front .orbit-frame { animation:hub-orbit 1.4s cubic-bezier(.2,.7,.2,1) both }
   .hub-front .orbit-stage svg { animation:hub-focus .62s ease-out both }
-  .spectrum-track i { transform-origin:bottom; animation:hub-grow .65s ease-out both; transition:height .45s cubic-bezier(.2,.75,.3,1),background-color .25s }
-  #contenu :is(.hub-kicker,.page-bandeau h1,.scene-flux h1,.hub-front .relative > p) { animation:hub-focus .55s cubic-bezier(.2,.8,.2,1) backwards }
-  #contenu :is(.page-bandeau h1,.scene-flux h1) { animation-delay:.07s }
-  #contenu .hub-front .relative > p { animation-delay:.14s }
+  .spectrum-track i { transform-origin:bottom; transition:background-color .18s }
   #contenu .carte-continent .choro-pays { transition:fill .32s,stroke .14s,filter .16s,opacity .16s }
   #contenu .carte-continent .choro-pays[data-current=true] { filter:drop-shadow(0 1px 2px #0a333880) }
   #contenu :is(.cta,.study-controls button,.atlas-layers button,.hub-guide > button),.reader .profile-summary button::after { transition:background-color .22s,color .22s,transform .22s,border-color .22s,box-shadow .22s }
   #contenu .hub-front .cta:hover { transform:translateY(-2px); box-shadow:0 8px 18px #0003 }
   #contenu .hub-front .cta:active { transform:translateY(1px) }
-  .reader .fiche-boite { animation:hub-focus .35s ease-out }
-  .reader .profile-summary button { animation:hub-focus .35s ease-out backwards }
-  .reader .profile-summary button:nth-child(2) { animation-delay:.065s }
-  .reader .profile-summary button:nth-child(3) { animation-delay:.13s }
   .hub-disclosure[open] > :not(summary) { animation:hub-focus .28s ease-out }
 }
 @media print { .hub-spectrum,.study-controls { display:none } .brand-canvas .study-symbol { width:32mm } }
@@ -679,10 +671,7 @@
 }
 
 @media screen and (prefers-reduced-motion:no-preference) {
-  @keyframes ink-rise {from {opacity:.36; translate:0 16px} to {opacity:1; translate:0 0}}
-  @keyframes ink-fill {from {scale:0 1} to {scale:1 1}}
   @keyframes seal-turn {from {rotate:-155deg} to {rotate:0deg}}
-  @keyframes map-drift {from {translate:0 -4%} to {translate:0 7%}}
   #contenu .chapter-mark::before { animation:seal-turn 1.15s cubic-bezier(.15,.7,.23,1) both }
   #contenu :is(.atlas-plate,.scene-flux-carte) { translate:var(--scene-x,0) var(--scene-y,0); transition:translate .75s ease-out }
   #contenu :is(.page-bandeau:not(.hub-front),.scene-flux)::after {
@@ -693,18 +682,13 @@
     transition:translate .28s, border-color .26s, box-shadow .26s, background-color .25s }
   #contenu a[data-reference]:is(:hover,:focus-visible), #contenu .glossaire-rubrique:hover { translate:0 -4px }
   .hub-index .chapter-next:hover svg { translate:0 3px }
-  #contenu .compare-track > span { transform-origin:left; animation:ink-fill .55s ease-out }
   #contenu .compare-gap,#contenu .term-card[open] > :not(summary),#contenu .panneau-pays { animation:hub-focus .24s ease-out }
   #contenu .atlas-bins button { transition:translate .22s, background .22s }
   #contenu .atlas-bins button:is(:hover,[aria-pressed=true]) { translate:0 -3px }
-  @supports (animation-timeline:view()) {
-    #contenu :is(.bande-chiffres > div,.frise-colonne,[data-reference],.glossaire-rubrique,.compare-line),
-    .reader .fiche-paire > .fiche-bloc {
-      animation:ink-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 72% }
-    #contenu .compare-track > span { animation:ink-fill linear both; animation-timeline:view(); animation-range:entry 0% cover 18% }
-    .reader .fiche-tete::before { pointer-events:none }
-    #contenu .atlas-plate > g:first-child { animation:map-drift linear both; animation-timeline:view() }
-  }
+  /* Reading geometry is stable: data cards, bars and maps do not shift
+     or change apparent magnitude as they enter the viewport. */
+  .reader .fiche-tete::before { pointer-events:none }
+
 }
 @media screen and (prefers-reduced-motion:reduce) {
   #contenu .flux-grains { display:none }

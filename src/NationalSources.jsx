@@ -1,3 +1,4 @@
+import {recordDownload,markGeneratedDownload} from './analyticsEvents.js';
 import {loadNationalCSV} from './data/nationalTransport.js';
 import CountryCSVLink from './CountryCSVLink.jsx';
 import {searchCountryRegister} from './data/registrySearch.js';
@@ -110,7 +111,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [exportState,setExportState]=useState('ready');
  const [citation,setCitation]=useState(null);
- const anchor=useRef(null), resultsStart=useRef(null), pageJump=useRef(false);
+ const resultsStart=useRef(null), pageJump=useRef(false);
  useEffect(()=>{
   setCitation(null);setExportState('ready');setQuery(nationalSearchQuery(location.search));setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);
  },[iso2]);
@@ -159,7 +160,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
    const ids=rows.map(r=>r.source.observationId),{selectNationalCSV}=await import('./data/filteredNationalCSV.js');
    const exact=selectNationalCSV(await loadNationalCSV(iso2),ids);
    const url=URL.createObjectURL(new Blob([exact],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
-   a.href=url;a.download='AMH-'+iso2+'-selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);setExportState('ready');
+   a.href=url;a.download='AMH-'+iso2+'-selection.csv';markGeneratedDownload(a);a.click();recordDownload({format:'csv',scope:'selection'});setTimeout(()=>URL.revokeObjectURL(url),2000);setExportState('ready');
   }catch(err){console.error('Filtered CSV unavailable',err);setExportState('error');}
  }
 
@@ -168,21 +169,18 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
   const handle=()=>{
    const prefix='#national-observation-',hash=window.location.hash;
    const filter=hash.match(/^#national-profile-sources--(category|theme|references)-([a-z_]+)$/);
-   if(filter){setFiltersOpen(true);setReferenceOnly(filter[1]==='references');setQuery('');setReport('all');setPage(0);setTheme(filter[1]==='theme'||filter[1]==='references'?filter[2]:'all');setCategory(filter[1]==='category'?filter[2]:'all');document.getElementById('national-profile-sources')?.scrollIntoView({block:'start'});return;}
+   if(filter){setFiltersOpen(true);setReferenceOnly(filter[1]==='references');setQuery('');setReport('all');setPage(0);setTheme(filter[1]==='theme'||filter[1]==='references'?filter[2]:'all');setCategory(filter[1]==='category'?filter[2]:'all');return;}
    if(!hash.startsWith(prefix))return;
    let id;try{id=decodeURIComponent(hash.slice(prefix.length));}catch{return;}
    const next=nationalAnchorPage(ordered,id);
    if(next===null)return;
-   anchor.current=id;setFiltersOpen(false);setReferenceOnly(false);setQuery('');setTheme('all');setCategory('all');setReport('all');setPage(next);
+   setFiltersOpen(false);setReferenceOnly(false);setQuery('');setTheme('all');setCategory('all');setReport('all');setPage(next);
   };
   handle();window.addEventListener('hashchange',handle);
   return ()=>window.removeEventListener('hashchange',handle);
  },[ordered]);
- useEffect(()=>{
-  if(!anchor.current)return;
-  const el=document.getElementById('national-observation-'+anchor.current);
-  if(el){el.scrollIntoView({block:'start'});anchor.current=null;}
- },[visible.rows]);
+ // The route-level anchor controller aligns the selected row after this
+ // pagination change. Do not scroll a second time when its data arrives.
  const coverage=coverageLines(data?.deepening?.coverage,lang);
  return <section className="national-profile-sources national-documentary-register" id="national-profile-sources" aria-labelledby="national-profile-sources-title">
    <h3 id="national-profile-sources-title">{L('Observations et sources du pays','Country observations and sources')}</h3>
