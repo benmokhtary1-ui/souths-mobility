@@ -1,0 +1,980 @@
+{
+  "consulted": "2026-12-25",
+  "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A10015%3A0%3A%3ANO%3A%3AP10015_DISPLAY_BY%2CP10015_CONVENTION_TYPE_CODE%3A3%2CU",
+  "sourceTitle": "Ratifications of All conventions by region",
+  "provenance": "Official NORMLEX table, country rows indexed in search; crawl reported last week. Direct HTTP returned 403; no claim about exact update timestamp. Official individual ratification pages confirm country identifiers. Cumulative ratified instruments include protocols, and ratification does not imply entry into force.",
+  "countries": {
+    "dz": {
+      "country": "Algeria",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102908",
+      "countryId": "102908",
+      "oldId": "103006",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 48,
+        "total": 60
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 48,
+        "total": 60
+      }
+    },
+    "ao": {
+      "country": "Angola",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102999",
+      "countryId": "102999",
+      "oldId": "102951",
+      "counts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 30,
+        "total": 43
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 30,
+        "total": 43
+      }
+    },
+    "bj": {
+      "country": "Benin",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103028",
+      "countryId": "103028",
+      "oldId": "103009",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 22,
+        "total": 32
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 22,
+        "total": 32
+      }
+    },
+    "bw": {
+      "country": "Botswana",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103303",
+      "countryId": "103303",
+      "oldId": "103184",
+      "counts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 6,
+        "total": 17
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 6,
+        "total": 17
+      }
+    },
+    "bf": {
+      "country": "Burkina Faso",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103033",
+      "countryId": "103033",
+      "oldId": "103058",
+      "counts": {
+        "fundamental": 9,
+        "governance": 4,
+        "technical": 31,
+        "total": 44
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 4,
+        "technical": 31,
+        "total": 44
+      }
+    },
+    "bi": {
+      "country": "Burundi",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103466",
+      "countryId": "103466",
+      "oldId": "102988",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 21,
+        "total": 31
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 21,
+        "total": 31
+      }
+    },
+    "cv": {
+      "country": "Cabo Verde",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103096",
+      "countryId": "103096",
+      "oldId": "102978",
+      "counts": {
+        "fundamental": 9,
+        "governance": 2,
+        "technical": 5,
+        "total": 16
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 2,
+        "technical": 5,
+        "total": 16
+      }
+    },
+    "cm": {
+      "country": "Cameroon",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103038",
+      "countryId": "103038",
+      "oldId": "102973",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 39,
+        "total": 51
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 39,
+        "total": 51
+      }
+    },
+    "cf": {
+      "country": "Central African Republic",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103381",
+      "countryId": "103381",
+      "oldId": "103002",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 35,
+        "total": 47
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 35,
+        "total": 47
+      }
+    },
+    "td": {
+      "country": "Chad",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103386",
+      "countryId": "103386",
+      "oldId": "103022",
+      "counts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 17,
+        "total": 28
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 17,
+        "total": 28
+      }
+    },
+    "km": {
+      "country": "Comoros",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103360",
+      "countryId": "103360",
+      "oldId": "103322",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 26,
+        "total": 38
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 26,
+        "total": 38
+      }
+    },
+    "cg": {
+      "country": "Congo",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103376",
+      "countryId": "103376",
+      "oldId": "103014",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 23,
+        "total": 35
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 23,
+        "total": 35
+      }
+    },
+    "ci": {
+      "country": "Côte d'Ivoire",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103023",
+      "countryId": "103023",
+      "oldId": "103023",
+      "counts": {
+        "fundamental": 11,
+        "governance": 4,
+        "technical": 34,
+        "total": 49
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 4,
+        "technical": 33,
+        "total": 48
+      }
+    },
+    "cd": {
+      "country": "Democratic Republic of the Congo",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102981",
+      "countryId": "102981",
+      "oldId": "102981",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 27,
+        "total": 37
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 27,
+        "total": 37
+      }
+    },
+    "dj": {
+      "country": "Djibouti",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103044",
+      "countryId": "103044",
+      "oldId": "102996",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 58,
+        "total": 70
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 58,
+        "total": 70
+      }
+    },
+    "eg": {
+      "country": "Egypt",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102915",
+      "countryId": "102915",
+      "oldId": "103254",
+      "counts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 54,
+        "total": 65
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 54,
+        "total": 65
+      }
+    },
+    "gq": {
+      "country": "Equatorial Guinea",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000%3A11200%3A0%3A%3ANO%3A11200%3AP11200_COUNTRY_ID%3A103117",
+      "countryId": "103117",
+      "oldId": "103102",
+      "counts": {
+        "fundamental": 8,
+        "governance": 0,
+        "technical": 6,
+        "total": 14
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 0,
+        "technical": 6,
+        "total": 14
+      }
+    },
+    "er": {
+      "country": "Eritrea",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103282",
+      "countryId": "103282",
+      "oldId": "103290",
+      "counts": {
+        "fundamental": 8,
+        "governance": 0,
+        "technical": 0,
+        "total": 8
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 0,
+        "technical": 0,
+        "total": 8
+      }
+    },
+    "sz": {
+      "country": "Eswatini",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103336",
+      "countryId": "103336",
+      "oldId": "103185",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 23,
+        "total": 33
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 23,
+        "total": 33
+      }
+    },
+    "et": {
+      "country": "Ethiopia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102950",
+      "countryId": "102950",
+      "oldId": "102950",
+      "counts": {
+        "fundamental": 9,
+        "governance": 1,
+        "technical": 13,
+        "total": 23
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 1,
+        "technical": 13,
+        "total": 23
+      }
+    },
+    "ga": {
+      "country": "Gabon",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103391",
+      "countryId": "103391",
+      "oldId": "103008",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 30,
+        "total": 42
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 30,
+        "total": 42
+      }
+    },
+    "gm": {
+      "country": "Gambia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103226",
+      "countryId": "103226",
+      "oldId": "103004",
+      "counts": {
+        "fundamental": 8,
+        "governance": 0,
+        "technical": 1,
+        "total": 9
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 0,
+        "technical": 11,
+        "total": 19
+      }
+    },
+    "gh": {
+      "country": "Ghana",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103231",
+      "countryId": "103231",
+      "oldId": "103271",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 42,
+        "total": 52
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 42,
+        "total": 52
+      }
+    },
+    "gn": {
+      "country": "Guinea",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103018",
+      "countryId": "103018",
+      "oldId": "103001",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 50,
+        "total": 62
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 50,
+        "total": 62
+      }
+    },
+    "gw": {
+      "country": "Guinea-Bissau",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103065",
+      "countryId": "103065",
+      "oldId": "103328",
+      "counts": {
+        "fundamental": 8,
+        "governance": 1,
+        "technical": 25,
+        "total": 34
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 1,
+        "technical": 25,
+        "total": 34
+      }
+    },
+    "ke": {
+      "country": "Kenya",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103315",
+      "countryId": "103315",
+      "oldId": "103315",
+      "counts": {
+        "fundamental": 7,
+        "governance": 3,
+        "technical": 42,
+        "total": 52
+      },
+      "previousCounts": {
+        "fundamental": 7,
+        "governance": 3,
+        "technical": 42,
+        "total": 52
+      }
+    },
+    "ls": {
+      "country": "Lesotho",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103188",
+      "countryId": "103188",
+      "oldId": "103186",
+      "counts": {
+        "fundamental": 11,
+        "governance": 2,
+        "technical": 14,
+        "total": 27
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 2,
+        "technical": 14,
+        "total": 27
+      }
+    },
+    "lr": {
+      "country": "Liberia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102742",
+      "countryId": "102742",
+      "oldId": "102941",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 17,
+        "total": 27
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 17,
+        "total": 27
+      }
+    },
+    "ly": {
+      "country": "Libya",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103130",
+      "countryId": "103130",
+      "oldId": "102919",
+      "counts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 19,
+        "total": 29
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 2,
+        "technical": 19,
+        "total": 29
+      }
+    },
+    "mg": {
+      "country": "Madagascar",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102955",
+      "countryId": "102955",
+      "oldId": "102956",
+      "counts": {
+        "fundamental": 11,
+        "governance": 4,
+        "technical": 38,
+        "total": 53
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 4,
+        "technical": 38,
+        "total": 53
+      }
+    },
+    "mw": {
+      "country": "Malawi",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103101",
+      "countryId": "103101",
+      "oldId": "103138",
+      "counts": {
+        "fundamental": 11,
+        "governance": 3,
+        "technical": 19,
+        "total": 33
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 3,
+        "technical": 19,
+        "total": 33
+      }
+    },
+    "ml": {
+      "country": "Mali",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000%3A11200%3A0%3A%3ANO%3A11200%3AP11200_COUNTRY_ID%3A103081",
+      "countryId": "103081",
+      "oldId": "102987",
+      "counts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 23,
+        "total": 36
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 23,
+        "total": 36
+      }
+    },
+    "mr": {
+      "country": "Mauritania",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103075",
+      "countryId": "103075",
+      "oldId": "103031",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 34,
+        "total": 46
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 34,
+        "total": 46
+      }
+    },
+    "mu": {
+      "country": "Mauritius",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103106",
+      "countryId": "103106",
+      "oldId": "103139",
+      "counts": {
+        "fundamental": 10,
+        "governance": 2,
+        "technical": 40,
+        "total": 52
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 2,
+        "technical": 40,
+        "total": 52
+      }
+    },
+    "ma": {
+      "country": "Morocco",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102993",
+      "countryId": "102993",
+      "oldId": "102993",
+      "counts": {
+        "fundamental": 8,
+        "governance": 4,
+        "technical": 53,
+        "total": 65
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 4,
+        "technical": 53,
+        "total": 65
+      }
+    },
+    "mz": {
+      "country": "Mozambique",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102964",
+      "countryId": "102964",
+      "oldId": "103149",
+      "counts": {
+        "fundamental": 11,
+        "governance": 3,
+        "technical": 12,
+        "total": 26
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 3,
+        "technical": 12,
+        "total": 26
+      }
+    },
+    "na": {
+      "country": "Namibia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_INSTRUMENT_SORT%2CP11200_COUNTRY_ID%3A2%2C103008",
+      "countryId": "103008",
+      "oldId": "103187",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 7,
+        "total": 19
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 7,
+        "total": 19
+      }
+    },
+    "ne": {
+      "country": "Niger",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103254",
+      "countryId": "103254",
+      "oldId": "103028",
+      "counts": {
+        "fundamental": 11,
+        "governance": 3,
+        "technical": 29,
+        "total": 43
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 3,
+        "technical": 29,
+        "total": 43
+      }
+    },
+    "ng": {
+      "country": "Nigeria",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103259",
+      "countryId": "103259",
+      "oldId": "103259",
+      "counts": {
+        "fundamental": 10,
+        "governance": 2,
+        "technical": 32,
+        "total": 44
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 2,
+        "technical": 32,
+        "total": 44
+      }
+    },
+    "rw": {
+      "country": "Rwanda",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_INSTRUMENT_SORT%2CP11200_COUNTRY_ID%3A2%2C103460",
+      "countryId": "103460",
+      "oldId": "103153",
+      "counts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 22,
+        "total": 35
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 22,
+        "total": 35
+      }
+    },
+    "st": {
+      "country": "Sao Tome and Principe",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103341",
+      "countryId": "103341",
+      "oldId": "103126",
+      "counts": {
+        "fundamental": 10,
+        "governance": 2,
+        "technical": 13,
+        "total": 25
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 2,
+        "technical": 13,
+        "total": 25
+      }
+    },
+    "sn": {
+      "country": "Senegal",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103013",
+      "countryId": "103013",
+      "oldId": "103046",
+      "counts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 31,
+        "total": 44
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 31,
+        "total": 44
+      }
+    },
+    "sc": {
+      "country": "Seychelles",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103090",
+      "countryId": "103090",
+      "oldId": "103310",
+      "counts": {
+        "fundamental": 9,
+        "governance": 2,
+        "technical": 27,
+        "total": 38
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 2,
+        "technical": 27,
+        "total": 38
+      }
+    },
+    "sl": {
+      "country": "Sierra Leone",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103269",
+      "countryId": "103269",
+      "oldId": "103212",
+      "counts": {
+        "fundamental": 11,
+        "governance": 2,
+        "technical": 33,
+        "total": 46
+      },
+      "previousCounts": {
+        "fundamental": 11,
+        "governance": 2,
+        "technical": 33,
+        "total": 46
+      }
+    },
+    "so": {
+      "country": "Somalia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103244",
+      "countryId": "103244",
+      "oldId": "103112",
+      "counts": {
+        "fundamental": 8,
+        "governance": 1,
+        "technical": 17,
+        "total": 26
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 1,
+        "technical": 17,
+        "total": 26
+      }
+    },
+    "za": {
+      "country": "South Africa",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102888",
+      "countryId": "102888",
+      "oldId": "103188",
+      "counts": {
+        "fundamental": 9,
+        "governance": 2,
+        "technical": 17,
+        "total": 28
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 2,
+        "technical": 17,
+        "total": 28
+      }
+    },
+    "ss": {
+      "country": "South Sudan",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A2697100",
+      "countryId": "2697100",
+      "oldId": "103154",
+      "counts": {
+        "fundamental": 7,
+        "governance": 0,
+        "technical": 0,
+        "total": 7
+      },
+      "previousCounts": {
+        "fundamental": 7,
+        "governance": 0,
+        "technical": 0,
+        "total": 7
+      }
+    },
+    "sd": {
+      "country": "Sudan",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103176",
+      "countryId": "103176",
+      "oldId": "102958",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 7,
+        "total": 19
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 7,
+        "total": 19
+      }
+    },
+    "tz": {
+      "country": "United Republic of Tanzania",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103476",
+      "countryId": "103476",
+      "oldId": "103136",
+      "counts": {
+        "fundamental": 8,
+        "governance": 1,
+        "technical": 28,
+        "total": 37
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 1,
+        "technical": 28,
+        "total": 37
+      }
+    },
+    "tg": {
+      "country": "Togo",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103050",
+      "countryId": "103050",
+      "oldId": "103134",
+      "counts": {
+        "fundamental": 9,
+        "governance": 4,
+        "technical": 15,
+        "total": 28
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 4,
+        "technical": 15,
+        "total": 28
+      }
+    },
+    "tn": {
+      "country": "Tunisia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A102986",
+      "countryId": "102986",
+      "oldId": "102980",
+      "counts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 53,
+        "total": 65
+      },
+      "previousCounts": {
+        "fundamental": 9,
+        "governance": 3,
+        "technical": 53,
+        "total": 65
+      }
+    },
+    "ug": {
+      "country": "Uganda",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103324",
+      "countryId": "103324",
+      "oldId": "103324",
+      "counts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 21,
+        "total": 32
+      },
+      "previousCounts": {
+        "fundamental": 8,
+        "governance": 3,
+        "technical": 21,
+        "total": 32
+      }
+    },
+    "zm": {
+      "country": "Zambia",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103264",
+      "countryId": "103264",
+      "oldId": "103233",
+      "counts": {
+        "fundamental": 10,
+        "governance": 4,
+        "technical": 35,
+        "total": 49
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 4,
+        "technical": 35,
+        "total": 49
+      }
+    },
+    "zw": {
+      "country": "Zimbabwe",
+      "source": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_COUNTRY_ID%3A103183",
+      "countryId": "103183",
+      "oldId": "103183",
+      "counts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 14,
+        "total": 27
+      },
+      "previousCounts": {
+        "fundamental": 10,
+        "governance": 3,
+        "technical": 14,
+        "total": 27
+      }
+    }
+  }
+}

@@ -1243,7 +1243,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <div className="institution-group-intro">
                       <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(PAFOM.desc,lang)}</Prose>
                       <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(PAFOM.detail,lang)}</Prose>
-                      <Sources lang={lang} items={[{label:L('Union africaine · PAFoM','African Union · PAFoM'),url:tr(PAFOM.source,lang)}]}/>
+                      <Sources lang={lang} items={[{label:L('Union africaine · PAFoM','African Union · PAFoM'),url:tr(PAFOM.source,lang)},{label:L('UA · Termes de référence PAFoM V, p. 2','AU · PAFoM V terms of reference, p. 2'),url:'https://au.int/sites/default/files/newsevents/workingdocuments/37266-wd-5th_pafom_-_terms_of_reference-_english.pdf#page=2'},{label:L('OIM · Réunions de 2015–2016, pp. 38–39','IOM · 2015–2016 meetings, pp. 38–39'),url:'https://www.iom.int/sites/default/files/our_work/ICP/RCP/2016/Compendium-of-updates-from-interstate-consultation-mechanisms-for-6th-GRCP-Meeting-Final.pdf#page=38'},{label:L('UA · Communiqué PAFoM IX','AU · PAFoM IX press release'),url:'https://au.int/en/pressreleases/20251216/digital-borders-one-africa-pafom-ix-charts-new-course-seamless-mobility'}]}/>
                     </div>
 
                       <EditorialDepth title={L("Chronologie des sessions","Session chronology")}>

@@ -422,7 +422,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
       {mode==='data' ? <>
       <QuickContents lang={lang} group="comparison"/>
-      <NationalComparisonExplorer lang={lang}/>
+      <NationalComparisonExplorer lang={lang} exportRows={exportRows}/>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>

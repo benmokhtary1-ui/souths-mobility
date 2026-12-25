@@ -33,7 +33,7 @@ le Zimbabwe au Sud.
 | `idp_conflict` | personnes déplacées internes par conflit/violence, stock au 31 décembre 2025 | IDMC, GIDD/GRID 2026, `1_Displacement_data`, colonne D (valeurs arrondies) | couverture : 19/54 ; case vide = null, pas zéro |
 | `idp_disaster` | personnes déplacées internes par catastrophe, stock au 31 décembre 2025 | IDMC, GIDD/GRID 2026, `1_Displacement_data`, colonne J (valeurs arrondies) | couverture : 33/54 ; case vide = null, pas zéro |
 | `refugees_hosted` | réfugiés accueillis | HCR, *Refugee Data Finder* 2024 | |
-| `normlex` | conventions OIT ratifiées, par catégorie | OIT, base NORMLEX | `total` inclut les conventions techniques |
+| `normlex` | instruments OIT ratifiés, par catégorie (protocoles inclus) | OIT, tableau comparatif NORMLEX consulté le 25/12/2026 | Date de mise à jour source non indiquée ; ne pas confondre avec les instruments actuellement en vigueur |
 | `au_treaties` | dépôt enregistré pour chacun des six instruments | `treatyLists.js`, sources et dates propres à chaque liste | base du score d'ancrage |
 | `history` | série `{ year, value }` | UN DESA | effectifs |
 
@@ -77,9 +77,7 @@ définitions retenues, découpages, dates de référence.
 
 ## `genericDesc.js` — descriptifs partagés
 
-Diffusés par `...genericDesc` à la fois dans la base pays et dans les agrégats
-régionaux. Ils vivent donc à part : sans cela, l'un des deux s'en retrouve
-privé — et **le défaut ne se voit qu'à l'exécution, jamais au build**.
+Les champs génériques non mesurés sont laissés vides : aucune causalité ni donnée continentale ne peut être attribuée par défaut à chacun des pays. Les repères propres à un pays portent leurs années, périmètres et références explicites dans `origDestSources` et `impactSources`.
 
 ---
 

@@ -9,6 +9,7 @@ import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,
 import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nationalMetrics.js';
 import {nationalMethodLabel} from '../data/nationalSummary.js';
 import {nationalIndex,nationalTotals} from '../data/nationalIndex.js';
+import {nationalCoverage,nationalCoverageLabels,nationalCoverageMeasures} from '../data/nationalExportFields.js';
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import {strategicMobility} from '../data/strategicMobility.js';
@@ -25,6 +26,7 @@ import {voices, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} fr
 import {atlasMap} from './atlasMap.js';
 import { renderReport } from './renderReport.js';
 import { countryData } from '../data/countries.js';
+import {NORMLEX_SOURCE} from '../data/normlexSource.js';
 import { visa2026, visaSource } from '../data/visa2026.js';
 import { countryRecAffiliations } from '../data/recMembers.js';
 import { treatyLists } from '../data/treatyLists.js';
@@ -55,7 +57,7 @@ const sources={
   visa:['AfDB / AUC · Africa Visa Openness Report 2026 · Annex 2, p. 53',visaSource],
   hcr:['UNHCR · Refugee Data Finder · 2014 / 2024',UNHCR_SOURCE.url],
   idp:['IDMC · Global Report on Internal Displacement 2026','https://www.internal-displacement.org/global-report/'],
-  ilo:['ILO · NORMLEX · 2025','https://normlex.ilo.org/'],
+  ilo:['ILO · NORMLEX · consulted 2026-12-25',NORMLEX_SOURCE.url],
   cash:['World Bank · BX.TRF.PWKR.DT.GD.ZS · '+REMITTANCE_SOURCE.asOf,REMITTANCE_SOURCE.url],
   census:['UNSD · Population and Housing Census Programme','https://unstats.un.org/unsd/demographic-social/census/'],
   au:['African Union · Treaty status lists',registry]
@@ -170,9 +172,20 @@ export function buildReport(input,language) {
   } else if(id==='national-map'){
     const basis=input.layer?.slice(9),title=basis==='birth'?l('Naissance et migration durée de vie','Birthplace and lifetime migration'):basis==='citizenship'?l('Nationalité étrangère','Foreign citizenship'):l('Sources nationales : couverture','National sources: coverage');
     header(title,l('Atlas des données nationales','Atlas of national data'),l('Les observations restent distinctes selon leur définition, leur date et leur champ. Les chiffres internationaux ne remplacent pas une donnée nationale manquante.','Observations remain distinct by definition, date and scope. International estimates do not replace missing national observations.'));
-    const entries=ordered(items).map(c=>{const n=nationalIndex[c.iso2],m=basis==='coverage'?n?.primary:n?.[basis];return {c,n,m};});
-    table(l('Observations par pays','Country observations'),[[country,103],[l('Mesure nationale','National measure'),174],[l('Valeur','Value'),85],[l('Référence','Reference'),78],['UN DESA 2024',77]],entries.map(({c,n,m})=>[name(c),m?readBi(m.source.indicator,lang):missing,m?nationalValue(m.source,lang):missing,m?.source.referenceDate||missing,num(n?.unDesa2024)]));
-    for(const {c,m} of entries)if(m)doc.sources.push([name(c)+' · '+m.source.institution,m.source.url]);
+    const entries=ordered(items).map(c=>{const n=nationalIndex[c.iso2];return {c,n,m:n?.[basis]};});
+    if(basis==='coverage'){
+      // One row per mapped country: explicitly retain the categorical value,
+      // both distinct measures when present, and UN DESA as its own series.
+      const val=m=>m?.source?[nationalValue(m.source,lang,20),m.source.referenceDate||missing].join(' · '):missing;
+      const overview=entries.map(({c,n})=>{const status=nationalCoverage(n);return [name(c),nationalCoverageLabels[status][lang],val(n?.birth),val(n?.citizenship),status==='other'?val(n.primary):missing,num(n?.unDesa2024)];});
+      nationalTable(l('Types de mesures documentés par pays','Documented measurement types by country'),[[country,97],[l('Couverture','Coverage'),97],[l('Naissance','Birthplace'),90],[l('Nationalité','Citizenship'),90],[l('Autre champ','Other scope'),80],['UN DESA 2024',63]],overview,[],[]);
+      const details=entries.flatMap(({c,n})=>nationalCoverageMeasures(n).map(([kind,m])=>({c,kind,source:m.source})));
+      const kindLabel=kind=>kind==='birth'?l('Naissance','Birthplace'):kind==='citizenship'?l('Nationalité','Citizenship'):l('Autre champ','Other scope');
+      nationalTable(l('Mesures exactes, définitions et producteurs','Exact measures, definitions and producers'),[[country,104],[l('Mesure nationale','National measure'),172],[l('Valeur','Value'),79],[l('Date','Date'),66],[l('Source exacte','Exact source'),96]],details.map(({c,kind,source})=>[name(c)+' · '+source.observationId,kindLabel(kind)+' · '+readBi(source.indicator,lang),nationalValue(source,lang,20),source.referenceDate||missing,source.institution]),details.map(r=>r.source.url),details.map(r=>observationURL(r.c,r.source,lang)));
+      doc.lead+=' '+l('Les classes indiquent les définitions localisées, non la qualité des données. Les chiffres de naissance, de nationalité et d’autres champs ne s’additionnent pas. Un tiret indique que la mesure correspondante n’a pas été localisée.','Classes indicate located definitions, not data quality. Birthplace, citizenship and other measures cannot be added. A dash indicates that the corresponding measure was not located.');
+    }else{
+      nationalTable(l('Observations par pays','Country observations'),[[country,108],[l('Mesure nationale','National measure'),139],[l('Valeur','Value'),79],[l('Date','Date'),74],['UN DESA 2024',56],[l('Source','Source'),61]],entries.map(({c,n,m})=>[name(c)+(m?' · '+m.source.observationId:''),m?readBi(m.source.indicator,lang):missing,m?nationalValue(m.source,lang,20):missing,m?.source.referenceDate||missing,num(n?.unDesa2024),m?.source.institution||missing]),entries.map(r=>r.m?.source.url),entries.map(r=>r.m?observationURL(r.c,r.m.source,lang):null));
+    }
     cite('stock');doc.sources.push([l('Registre national complet','Full national register'),site+l('fr/donnees/sources','en/data/sources')+'#national-sources']);
   } else if(id==='atlas' && input.community){
     const r=input.community;
@@ -257,9 +270,13 @@ export function buildReport(input,language) {
     doc.lead+=' '+analysis.brief;
     doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     if(forced){
-      table(l('Protection internationale','International protection'),[[country,126],[l('Réf. 2014','Ref. 2014'),76],[l('Réf. 2024','Ref. 2024'),77],[l('Asile 2024','Asylum 2024'),79],[l('Apatrides 2024','Stateless 2024'),80],[l('PDI HCR 2024','UNHCR IDP 2024'),79]],ordered(all).map(c=>{
-        const r=unhcrByCountry[c.iso2];return [name(c),num(r?.[2014]?.refugees),num(r?.[2024]?.refugees),num(r?.[2024]?.asylum),num(r?.[2024]?.stateless),num(r?.[2024]?.idps)];
-      }));cite('hcr');
+      for(const year of [2024,2014]){
+        table(l('Protection internationale','International protection')+' · '+year,[[country,165],[l('Réfugiés','Refugees'),88],[l('Asile','Asylum'),88],[l('Apatrides','Stateless'),88],[l('PDI HCR','UNHCR IDP'),88]],ordered(all).map(c=>{
+          const r=unhcrByCountry[c.iso2]?.[year];return [name(c),num(r?.refugees),num(r?.asylum),num(r?.stateless),num(r?.idps)];
+        }));
+      }
+      cite('hcr');
+      doc.lead+=' '+l('Les tableaux conservent les 54 pays à chaque date ; la comparaison sur dix ans du Hub se calcule sur les 49 pays renseignés aux deux dates, pour chaque catégorie.','Tables retain all 54 countries at each date; the Hub’s ten-year comparison uses the 49 countries with values at both dates, for each category.');
       table(l('Déplacements internes · fin 2025','Internal displacement · end of 2025'),[[country,237],[l('Conflits','Conflict'),140],[l('Catastrophes','Disasters'),140]],ordered(all).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster)]));cite('idp');
     }else{
       const max=Math.max(0,...rows.filter(c=>valid(c.idp_disaster)).map(c=>Number(c.idp_disaster)));
@@ -267,9 +284,10 @@ export function buildReport(input,language) {
     }
     strategicCard(forced?'contraintes':'climat',forced?l('fr/mobilites','en/mobilities'):l('fr/mobilites/climat','en/mobilities/climate'));
   } else if(id==='labour'){
-    header(l('Travail et migrations','Labour and migration'),count+'   /   NORMLEX 2025',
+    header(l('Travail et migrations','Labour and migration'),count+'   /   NORMLEX · 25/12/2026',
       l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne mesure pas l’accès effectif aux droits. La portabilité d’une pension suppose notamment de documenter les cotisations et leur prise en compte dans le pays de retour.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts do not measure access to rights. Assessing pension portability requires evidence on contributions and their recognition in the country of return.'));
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
+    doc.lead+=' '+NORMLEX_SOURCE.note[lang];
     const labourAnalysis=mobilityAnalysis('travail',lang);
     doc.lead+=' '+labourAnalysis.brief;
     doc.sources.push(...labourAnalysis.refs.map(r=>[r.label,r.url]));
@@ -496,7 +514,7 @@ export function buildReport(input,language) {
       ['protection',sources.idp[1],[l('Déplacement interne · catastrophes','Internal displacement · disasters'),2025,num(c.idp_disaster)+' / '+num(c.idp_disaster_per100k),'IDMC']],
       ['economy',sources.cash[1],[l('Transferts reçus (% du PIB)','Remittances (% GDP)'),c.remittances_year||missing,num(c.remittances),'World Bank']],
       ['economy',USD_SOURCE.url,[l('Transferts reçus (millions USD courants)','Remittances (million current USD)'),c.remittances_usd_year||missing,num(c.remittances_usd==null?null:c.remittances_usd/1e6,3),'World Bank']],
-      ['administration',sources.ilo[1],[l('Instruments fondamentaux ratifiés','Fundamental instruments ratified'),2025,c.normlex.fundamental+' / 11','ILO']]
+      ['administration',sources.ilo[1],[l('Instruments fondamentaux ratifiés','Fundamental instruments ratified'),NORMLEX_SOURCE.year,c.normlex.fundamental+' / 11','ILO · '+NORMLEX_SOURCE.consulted]]
     ];
     if(fullNational){
       table(l('Population et mobilité · références internationales','Population and mobility · international references'),[[l('Indicateur','Indicator'),256],[l('Année','Year'),65],[l('Valeur','Value'),95],['Source',101]],comparable.map(r=>r[2]));

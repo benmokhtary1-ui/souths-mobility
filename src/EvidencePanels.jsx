@@ -325,6 +325,6 @@ export function Coverage({lang,exportRows}){
     <h3 className="coverage-subtitle">{L('Périmètres non renseignés','Unreported coverage')}</h3>
     <dl className="coverage-gaps">{[...gaps.values()].map(g=><div key={g.labels.join('|')}><dt>{g.labels.join(' ; ')}</dt><dd><small>{g.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small></dd></div>)}</dl>
     </details>
-    <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Tous les indicateurs du comparateur · CSV','All comparator indicators · CSV')}</button></PageExport>
+    <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Indicateurs internationaux du comparateur · CSV','International comparator indicators · CSV')}</button></PageExport>
   </section>;
 }

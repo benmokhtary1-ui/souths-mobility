@@ -169,6 +169,6 @@ for(const pair of [['demography','m2'],['geography','m1'],['economy','m3']])asse
 for(const m of ['m1','m2','m3','m4','m5'])assert.ok(app.includes('id="fiche-'+m+'"'));
 assert.ok(app.indexOf('<NationalProfileSummary record={nationalRecord}')>app.indexOf('id="fiche-m2"'));
 assert.ok(!app.includes('<NationalThematicSnapshot'));
-assert.equal((app.match(/<NationalComparisonExplorer lang=\{lang\}\//g)||[]).length,1);
+assert.equal((app.match(/<NationalComparisonExplorer lang=\{lang\} exportRows=\{exportRows\}\//g)||[]).length,1,'one national comparison, with its exact export callback');
 assert.ok(app.includes('id="source-methods"')&&app.includes('id="profile-downloads"'));
 console.log('Three actual country views, unified measures, register and canonical comparison checked.');

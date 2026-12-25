@@ -73,8 +73,10 @@ const deferredNational=(name,rows=false)=>{
 };
 const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),NationalProfileSources=deferredNational('NationalProfileSources'),NationalThemeEvidence=deferredNational('NationalThemeEvidence',true),NationalComparisonExplorer=deferredNational('NationalComparisonExplorer');
 import { nationalIndex, nationalCountryCSVFields } from './data/nationalIndex.js';
-import {requireNationalProfileRecord,nationalProfileExportFields,nationalAtlasCSVRow} from './data/nationalExportFields.js';
+import {requireNationalProfileRecord,nationalProfileExportFields,nationalAtlasCSVRow,nationalCoverage,nationalCoverageLabels} from './data/nationalExportFields.js';
 import {nationalMetricKeyForObservation} from './data/nationalMetrics.js';
+import {profileExtraRecords} from './data/profileExportSeries.js';
+import {NORMLEX_SOURCE} from './data/normlexSource.js';
 import {nationalValue,nationalObservations,readBi} from './data/nationalIndicators.js';
 import './harmony.css'; // shared final visual grammar
 import './editorial-design.css';
@@ -1863,7 +1865,7 @@ const t = {
         evo_title: "Évolution de la population migrante", parity: "Part des femmes parmi les migrants", retention_title: "Maintien en Afrique",
         orig_dest_title: "Origines et destinations", econ_title: "Transferts personnels reçus",
         causal_chain: "Contexte", trigger: "Facteur", response: "Mobilités", impact: "Conséquences",
-        data_source: "UN DESA (2024) · IDMC (2026) · HCR (2024) · BAD et CUA (2026) · OIT, NORMLEX (2025)", export_csv: "Exporter (CSV)", export_pdf: "Rapport (PDF)",
+        data_source: "UN DESA (2024) · IDMC (2026) · HCR (2024) · BAD et CUA (2026) · OIT, NORMLEX (consultation 2026)", export_csv: "Exporter (CSV)", export_pdf: "Rapport (PDF)",
         raw_data_title: "Fiche de données", infographic_title: "Répartition des mobilités",
         idp_title: "Protection et déplacements forcés", idp_desc: "Les personnes déplacées internes restent dans leur pays. Les réfugiés sont comptés dans le pays d’asile.",
         idp_conflict: "Déplacés internes liés aux conflits", idp_disaster: "Déplacés internes liés aux catastrophes",
@@ -2126,7 +2128,7 @@ const t = {
         s3: "UNHCR - Global Trends Report (2025)",
         s4: "IDMC · GRID 2026",
         s5: "OIM - World Migration Report (2024)",
-        s6: "OIT NORMLEX — Normes internationales du travail (2025)",
+        s6: "OIT NORMLEX — Normes internationales du travail (consultation 2026)",
         s7: "Union africaine — Traités, conventions et protocoles (2025)",
         s8: "Banque mondiale — Base de données des transferts de fonds (2024)"
       },
@@ -2155,7 +2157,7 @@ const t = {
         close: "Close", tabs: { demo: "Demography", geo: "Geography & Flows", econ: "Economy", rights: "Rights & commitments" }, 
         south_view:"Regional data", evo_title:"Migrant population over time", parity:"Women among international migrants", retention_title:"Staying in Africa", orig_dest_title:"Origins and destinations", econ_title:"Personal remittances received",
         causal_chain:"Context", trigger:"Driver", response:"Mobility", impact:"Effects",
-        data_source:"UN DESA (2024) · IDMC (2026) · UNHCR (2024) · AfDB and AUC (2026) · ILO, NORMLEX (2025)", export_csv:"Export (CSV)", export_pdf:"Report (PDF)",
+        data_source:"UN DESA (2024) · IDMC (2026) · UNHCR (2024) · AfDB and AUC (2026) · ILO, NORMLEX (consulted 2026)", export_csv:"Export (CSV)", export_pdf:"Report (PDF)",
         raw_data_title:"Data profile", infographic_title:"Mobility patterns",
         idp_title:"Protection and forced displacement", idp_desc:"Internally displaced people remain in their own country. Refugees are counted in their country of asylum.",
         idp_conflict:"People internally displaced by conflict", idp_disaster:"People internally displaced by disasters",
@@ -2418,7 +2420,7 @@ const t = {
         s3: "UNHCR - Global Trends Report (2025)",
         s4: "IDMC · GRID 2026",
         s5: "IOM - World Migration Report (2024)",
-        s6: "ILO NORMLEX - International Labour Standards Database (2025)",
+        s6: "ILO NORMLEX - International Labour Standards Database (consulted 2026)",
         s7: "African Union — Treaties, Conventions, and Protocols (2025)",
         s8: "World Bank — Migration and Remittances Data (2024)"
       },
@@ -3471,7 +3473,7 @@ function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
   const unit=(v,m)=>formatNumber(v,lang)+(m.unit?' '+m.unit:'');
   if(couche.cle.startsWith('national-')){
    const coverage=couche.cle==='national-coverage',basis=couche.cle.slice(9);
-   const n=scope.filter(c=>{const x=nationalIndex[c.iso2];return coverage?x?.primary:x?.[basis]}).length;
+   const n=scope.filter(c=>{const x=nationalIndex[c.iso2];return coverage?nationalCoverage(x)!=='missing':x?.[basis]}).length;
    const example=coverage?null:scope.find(c=>c.iso2==='ma'&&nationalIndex[c.iso2]?.[basis])||scope.find(c=>nationalIndex[c.iso2]?.[basis]);
    const source=example&&nationalIndex[example.iso2]?.[basis]?.source;
    return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
@@ -3796,13 +3798,13 @@ const atlasReference = (key,lang)=>{
 const AtlasNavigation = React.createContext(null);
 const NATIONAL_ATLAS_LAYERS=[
  {cle:'national-coverage',question:{fr:'Couverture et définitions nationales',en:'National coverage and definitions'},ind:()=>({
-  key:'national-coverage',label:{fr:'Observations nationales',en:'National observations'},unit:'',get:c=>{const n=nationalIndex[c.iso2];return n?.birth&&n?.citizenship?'both':n?.birth?'birth':n?.citizenship?'citizenship':n?.primary?'other':'missing';},
+  key:'national-coverage',label:{fr:'Observations nationales',en:'National observations'},unit:'',get:c=>nationalCoverage(nationalIndex[c.iso2]),
   categories:[
-    {key:'both',color:'#147c74',label:{fr:'Naissance et nationalité',en:'Birthplace and citizenship'}},
-    {key:'birth',color:'#68bca8',label:{fr:'Naissance / durée de vie',en:'Birthplace / lifetime'}},
-    {key:'citizenship',color:'#c7a16c',label:{fr:'Nationalité étrangère',en:'Foreign citizenship'}},
-    {key:'other',color:'#9e9c81',label:{fr:'Part ou autre champ national',en:'Share or other national scope'}},
-    {key:'missing',color:'#b2b6b6',label:{fr:'Stock non localisé',en:'Stock not located'}}],
+    {key:'both',color:'#147c74',label:nationalCoverageLabels.both},
+    {key:'birth',color:'#68bca8',label:nationalCoverageLabels.birth},
+    {key:'citizenship',color:'#c7a16c',label:nationalCoverageLabels.citizenship},
+    {key:'other',color:'#9e9c81',label:nationalCoverageLabels.other},
+    {key:'missing',color:'#b2b6b6',label:nationalCoverageLabels.missing}],
   hint:{fr:'Registre national AMH, 54 pays ; dernière source documentée par définition.',en:'AMH national register, 54 countries; latest documented source by definition.'},
   plain:{fr:'Les couleurs indiquent les types de mesure documentés, pas la qualité statistique ni un dénombrement harmonisé. Chaque fiche donne la date et le champ.',en:'Colours indicate documented measurement types, not statistical quality or a harmonised count. Profiles give dates and scope.'}
  })},
@@ -6400,12 +6402,13 @@ export default function App() {
         ...Object.keys(display.au_treaties || {}).map(k => ['Treaty: '+k, treatyStatus(k,display.iso2)+(display.au_treaties[k]?' '+treatyLists[k].records[display.iso2]:''),treatyLists[k].asOf.slice(0,4),'AU · '+treatyLists[k].asOf+' · '+treatyLists[k].url,'recorded status',treatyLists[k].url,treatyLists[k].asOf]),
       ] : []),
     ];
+    records.push(...profileExtraRecords(display,lang));
     setProfileExportError(null);
     let doc;
     try{doc=await requireNationalProfileRecord(display.iso2,nationalRecord,loadNationalRecord);}
     catch{setProfileExportError(display.iso2);return;}
     const nationalRows=nationalObservations(doc,{numericOnly:false}).map(({category,source,theme,themes})=>({Profile:display.name,Metric:readBi(source.indicator,lang),Value:source.value,Year:source.referenceDate,Source:source.institution,ISO2:display.iso2||'',Unit:readBi(source.unit,lang),Source_URL:source.url,Source_as_of:source.publicationDate||'',Series:'national',Category:category,Observation_ID:source.observationId,Report_ID:source.reportKey,Value_relation:source.valueRelation,Definition:readBi(source.definition,lang),Territorial_scope:readBi(source.territorialScope,lang),Limitation:readBi(source.limitation,lang),Source_origin:source.sourceOrigin||'unknown',Theme:theme,Themes:themes.join('|'),Reference_metric:nationalMetricKeyForObservation(doc,source.observationId)||'',Value_domain:source.valueDomain||'nonnegative',Page_table:source.pageTable||'',Method:readBi(source.method,lang),Source_status:source.sourceStatus||'',...nationalProfileExportFields(source)}));
-    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:'eq',Definition:'',Territorial_scope:'',Limitation:'',Source_origin:'international',Theme:'',Themes:'',Reference_metric:'',Value_domain:'',Page_table:'',Method:'',Source_status:'',...nationalProfileExportFields(null)}));
+    const intlRows=records.map(([Metric,Value,Year,Source,Unit,Source_URL,Source_as_of,meta])=>({Profile:display.name,Metric,Value,Year,Source,ISO2:display.iso2||'',Unit,Source_URL,Source_as_of:Source_as_of||'',Series:meta?.series||'international',Category:'',Observation_ID:'',Report_ID:'',Value_relation:meta?.series==='documentary'?'':'eq',Definition:meta?.definition||'',Territorial_scope:meta?.scope||'',Limitation:meta?.limitation||'',Source_origin:meta?.origin||'international',Theme:'',Themes:'',Reference_metric:'',Value_domain:'',Page_table:'',Method:'',Source_status:'',...nationalProfileExportFields(null)}));
     const csvContent = toCSV([...nationalRows,...intlRows]);
     downloadCSV(`Profile_${display.name}.csv`, csvContent);
   };
@@ -7000,7 +7003,7 @@ export default function App() {
 
                 {display.normlex && (
                   <div className="fiche-sous">
-                    <span className="surtitre">{tr({ fr: 'Instruments ratifiés (OIT, NORMLEX, 2025)', en: 'Ratified instruments (ILO NORMLEX, 2025)' }, lang)}</span>
+                    <span className="surtitre">{tr({ fr: 'Instruments ratifiés (OIT, NORMLEX, consulté le 25/12/2026)', en: 'Ratified instruments (ILO NORMLEX, consulted 25 Dec 2026)' }, lang)}</span>
                     {/* Quatre nombres tenaient dans quatre pavés bordés et
                         centrés. Ils prennent le relevé — la forme des déplacés,
                         plus haut — et le total se détache, parce qu’il
@@ -7016,7 +7019,7 @@ export default function App() {
                         <dd>{display.normlex.governance} <span className="fiche-releve-sur">/ 4</span></dd>
                       </div>
                       <div className="fiche-releve-ligne">
-                        <dt>{tr({ fr: 'Conventions techniques', en: 'Technical conventions' }, lang)}</dt>
+                        <dt>{tr({ fr: 'Instruments techniques', en: 'Technical instruments' }, lang)}</dt>
                         <dd>{display.normlex.technical}</dd>
                       </div>
                       <div className="fiche-releve-ligne fiche-releve-ligne--somme">
@@ -7024,6 +7027,7 @@ export default function App() {
                         <dd>{display.normlex.total}</dd>
                       </div>
                     </dl>
+                    <Sources lang={lang} items={[{label:tr({fr:'OIT · Tableau comparatif NORMLEX',en:'ILO · NORMLEX comparative table'},lang),url:NORMLEX_SOURCE.url}]} note={tr(NORMLEX_SOURCE.note,lang)}/>
                     {display.normlex.link && (
                       <a href={display.normlex.link} target="_blank" rel="noopener noreferrer" className="fiche-lien">
                         {tr({ fr: 'Consulter le profil national NORMLEX', en: 'View the NORMLEX national profile' }, lang)}

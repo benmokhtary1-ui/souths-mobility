@@ -5,6 +5,7 @@ import React,{useMemo} from "react";
 import {countryData} from "./data/countries";
 import {unhcrByCountry,UNHCR_SOURCE} from "./unhcrData";
 import {exportSources} from "./data/exportMetadata.js";
+import {NORMLEX_SOURCE} from "./data/normlexSource.js";
 import {treatyLists} from "./data/treatyLists.js";
 import {ShieldAlert,ArrowRight,Leaf,GitMerge,Briefcase} from "lucide-react";
 import Sources from "./Sources.jsx";
@@ -122,6 +123,11 @@ const TabForced = ({ text, lang, children, context }) => {
       hcr_demandeurs_asile_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.asylum ?? '',
       hcr_apatrides_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.stateless ?? '',
       hcr_deplaces_internes_2024: unhcrByCountry[(c.iso2 || '').toLowerCase()]?.['2024']?.idps ?? '',
+      hcr_refugies_2014:unhcrByCountry[c.iso2]?.[2014]?.refugees??'',
+      hcr_demandeurs_asile_2014:unhcrByCountry[c.iso2]?.[2014]?.asylum??'',
+      hcr_apatrides_2014:unhcrByCountry[c.iso2]?.[2014]?.stateless??'',
+      hcr_deplaces_internes_2014:unhcrByCountry[c.iso2]?.[2014]?.idps??'',
+      hcr_comparison_year:2014,
       convention_oua_1969:treatyStatus('refugees_1969',c.iso2), oua_as_of:treatyLists.refugees_1969.asOf,
       convention_kampala_2009:treatyStatus('kampala',c.iso2), kampala_as_of:treatyLists.kampala.asOf,
       oua_source_url:treatyLists.refugees_1969.url,kampala_source_url:treatyLists.kampala.url,
@@ -498,7 +504,7 @@ const TabLabour = ({ text, lang, children, context }) => {
   const exportCSV = () => {
     downloadCSV('african_mobility_conventions_oit.csv', toCSV(ilo.rows.map(r => ({
       pays: r.n, conventions_total: r.total, fondamentales_sur_11: r.fund,
-      gouvernance: r.gov, techniques: r.tech, iso2:r.iso2, reference_year:2025, unit:'number of ratified instruments', source_url:r.link||exportSources.normlex,
+      gouvernance: r.gov, techniques: r.tech, iso2:r.iso2, reference_year:NORMLEX_SOURCE.year, source_consulted:NORMLEX_SOURCE.consulted, date_basis:'consultation date; update date not indicated', unit:'number of ratified instruments', source_url:r.link||exportSources.normlex, comparative_table_url:NORMLEX_SOURCE.url,
     }))));
   };
 
@@ -718,10 +724,9 @@ const TabLabour = ({ text, lang, children, context }) => {
               <Sources lang={lang} items={[{
                 label: L('OIT — base NORMLEX (ratifications par pays)',
                          'ILO — NORMLEX database (ratifications by country)'),
-                url: 'https://normlex.ilo.org/',
+                url: NORMLEX_SOURCE.url,
               }, {label: L('OIT · Guide NORMLEX', 'ILO · NORMLEX user guide'),url:'https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A71%3A0%3A%3ANO%3A%3A%3A'}]}
-                note={L("Le tableau reprend les données de 2025. Les profils nationaux NORMLEX peuvent inclure des ratifications plus récentes.",
-                        'The table uses 2025 data. NORMLEX country profiles may include more recent ratifications.')} />
+                note={tr(NORMLEX_SOURCE.note,lang)} />
             </div>
       </section>
       </section>
@@ -771,7 +776,7 @@ const TabClimat = ({ text, lang, children, context }) => {
       deplaces_catastrophe: c.cata,
       deplaces_conflit: c.conflit,
       catastrophe_devance_conflit:c.domine===null?'':c.domine?'oui':'non',
-      source:'IDMC, GRID 2026', annee_stock:2025,
+      source:'IDMC, GRID 2026', annee_stock:2025, source_url:exportSources.idmc, unit:'persons still displaced at year end',
     }))));
   };
 

@@ -1,0 +1,650 @@
+[
+  {
+    "iso": "dz",
+    "n": "Algeria",
+    "values": [
+      [
+        9,
+        3,
+        48,
+        60
+      ]
+    ]
+  },
+  {
+    "iso": "ao",
+    "n": "Angola",
+    "values": [
+      [
+        10,
+        3,
+        30,
+        43
+      ]
+    ]
+  },
+  {
+    "iso": "bj",
+    "n": "Benin",
+    "values": [
+      [
+        8,
+        2,
+        22,
+        32
+      ]
+    ]
+  },
+  {
+    "iso": "bw",
+    "n": "Botswana",
+    "values": [
+      [
+        8,
+        3,
+        6,
+        17
+      ]
+    ]
+  },
+  {
+    "iso": "bf",
+    "n": "Burkina Faso",
+    "values": [
+      [
+        9,
+        4,
+        31,
+        44
+      ]
+    ]
+  },
+  {
+    "iso": "bi",
+    "n": "Burundi",
+    "values": [
+      [
+        8,
+        2,
+        21,
+        31
+      ]
+    ]
+  },
+  {
+    "iso": "cv",
+    "n": "Cabo Verde",
+    "values": [
+      [
+        9,
+        2,
+        5,
+        16
+      ]
+    ]
+  },
+  {
+    "iso": "cm",
+    "n": "Cameroon",
+    "values": [
+      [
+        9,
+        3,
+        39,
+        51
+      ]
+    ]
+  },
+  {
+    "iso": "cf",
+    "n": "Central African Republic",
+    "values": [
+      [
+        9,
+        3,
+        35,
+        47
+      ]
+    ]
+  },
+  {
+    "iso": "td",
+    "n": "Chad",
+    "values": [
+      [
+        8,
+        3,
+        17,
+        28
+      ]
+    ]
+  },
+  {
+    "iso": "km",
+    "n": "Comoros",
+    "values": [
+      [
+        9,
+        3,
+        26,
+        38
+      ]
+    ]
+  },
+  {
+    "iso": "cg",
+    "n": "Congo",
+    "values": [
+      [
+        9,
+        3,
+        23,
+        35
+      ]
+    ]
+  },
+  {
+    "iso": "ci",
+    "n": "Côte d'Ivoire",
+    "values": [
+      [
+        11,
+        4,
+        34,
+        49
+      ]
+    ]
+  },
+  {
+    "iso": "cd",
+    "n": "Democratic Republic of the Congo",
+    "values": [
+      [
+        8,
+        2,
+        27,
+        37
+      ]
+    ]
+  },
+  {
+    "iso": "dj",
+    "n": "Djibouti",
+    "values": [
+      [
+        9,
+        3,
+        58,
+        70
+      ]
+    ]
+  },
+  {
+    "iso": "eg",
+    "n": "Egypt",
+    "values": [
+      [
+        8,
+        3,
+        54,
+        65
+      ]
+    ]
+  },
+  {
+    "iso": "gq",
+    "n": "Equatorial Guinea",
+    "values": [
+      [
+        8,
+        0,
+        6,
+        14
+      ]
+    ]
+  },
+  {
+    "iso": "er",
+    "n": "Eritrea",
+    "values": [
+      [
+        8,
+        0,
+        0,
+        8
+      ]
+    ]
+  },
+  {
+    "iso": "sz",
+    "n": "Eswatini",
+    "values": [
+      [
+        8,
+        2,
+        23,
+        33
+      ]
+    ]
+  },
+  {
+    "iso": "et",
+    "n": "Ethiopia",
+    "values": [
+      [
+        9,
+        1,
+        13,
+        23
+      ]
+    ]
+  },
+  {
+    "iso": "ga",
+    "n": "Gabon",
+    "values": [
+      [
+        9,
+        3,
+        30,
+        42
+      ]
+    ]
+  },
+  {
+    "iso": "gm",
+    "n": "Gambia",
+    "values": [
+      [
+        8,
+        0,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "iso": "gh",
+    "n": "Ghana",
+    "values": [
+      [
+        8,
+        2,
+        42,
+        52
+      ]
+    ]
+  },
+  {
+    "iso": "gn",
+    "n": "Guinea",
+    "values": [
+      [
+        9,
+        3,
+        50,
+        62
+      ]
+    ]
+  },
+  {
+    "iso": "gw",
+    "n": "Guinea-Bissau",
+    "values": [
+      [
+        8,
+        1,
+        25,
+        34
+      ]
+    ]
+  },
+  {
+    "iso": "ke",
+    "n": "Kenya",
+    "values": [
+      [
+        7,
+        3,
+        42,
+        52
+      ]
+    ]
+  },
+  {
+    "iso": "ls",
+    "n": "Lesotho",
+    "values": [
+      [
+        11,
+        2,
+        14,
+        27
+      ]
+    ]
+  },
+  {
+    "iso": "lr",
+    "n": "Liberia",
+    "values": [
+      [
+        8,
+        2,
+        17,
+        27
+      ]
+    ]
+  },
+  {
+    "iso": "ly",
+    "n": "Libya",
+    "values": [
+      [
+        8,
+        2,
+        19,
+        29
+      ]
+    ]
+  },
+  {
+    "iso": "mg",
+    "n": "Madagascar",
+    "values": [
+      [
+        11,
+        4,
+        38,
+        53
+      ]
+    ]
+  },
+  {
+    "iso": "mw",
+    "n": "Malawi",
+    "values": [
+      [
+        11,
+        3,
+        19,
+        33
+      ]
+    ]
+  },
+  {
+    "iso": "ml",
+    "n": "Mali",
+    "values": [
+      [
+        10,
+        3,
+        23,
+        36
+      ]
+    ]
+  },
+  {
+    "iso": "mr",
+    "n": "Mauritania",
+    "values": [
+      [
+        9,
+        3,
+        34,
+        46
+      ]
+    ]
+  },
+  {
+    "iso": "mu",
+    "n": "Mauritius",
+    "values": [
+      [
+        10,
+        2,
+        40,
+        52
+      ]
+    ]
+  },
+  {
+    "iso": "ma",
+    "n": "Morocco",
+    "values": [
+      [
+        8,
+        4,
+        53,
+        65
+      ]
+    ]
+  },
+  {
+    "iso": "mz",
+    "n": "Mozambique",
+    "values": [
+      [
+        11,
+        3,
+        12,
+        26
+      ]
+    ]
+  },
+  {
+    "iso": "na",
+    "n": "Namibia",
+    "values": [
+      [
+        9,
+        3,
+        7,
+        19
+      ]
+    ]
+  },
+  {
+    "iso": "ne",
+    "n": "Niger",
+    "values": [
+      [
+        11,
+        3,
+        29,
+        43
+      ]
+    ]
+  },
+  {
+    "iso": "ng",
+    "n": "Nigeria",
+    "values": [
+      [
+        10,
+        2,
+        32,
+        44
+      ]
+    ]
+  },
+  {
+    "iso": "rw",
+    "n": "Rwanda",
+    "values": [
+      [
+        10,
+        3,
+        22,
+        35
+      ]
+    ]
+  },
+  {
+    "iso": "st",
+    "n": "Sao Tome and Principe",
+    "values": [
+      [
+        10,
+        2,
+        13,
+        25
+      ]
+    ]
+  },
+  {
+    "iso": "sn",
+    "n": "Senegal",
+    "values": [
+      [
+        10,
+        3,
+        31,
+        44
+      ]
+    ]
+  },
+  {
+    "iso": "sc",
+    "n": "Seychelles",
+    "values": [
+      [
+        9,
+        2,
+        27,
+        38
+      ]
+    ]
+  },
+  {
+    "iso": "sl",
+    "n": "Sierra Leone",
+    "values": [
+      [
+        11,
+        2,
+        33,
+        46
+      ]
+    ]
+  },
+  {
+    "iso": "so",
+    "n": "Somalia",
+    "values": [
+      [
+        8,
+        1,
+        17,
+        26
+      ]
+    ]
+  },
+  {
+    "iso": "za",
+    "n": "South Africa",
+    "values": [
+      [
+        9,
+        2,
+        17,
+        28
+      ]
+    ]
+  },
+  {
+    "iso": "ss",
+    "n": "South Sudan",
+    "values": [
+      [
+        7,
+        0,
+        0,
+        7
+      ]
+    ]
+  },
+  {
+    "iso": "sd",
+    "n": "Sudan",
+    "values": [
+      [
+        9,
+        3,
+        7,
+        19
+      ]
+    ]
+  },
+  {
+    "iso": "tz",
+    "n": "United Republic of Tanzania",
+    "values": [
+      [
+        8,
+        1,
+        28,
+        37
+      ]
+    ]
+  },
+  {
+    "iso": "tg",
+    "n": "Togo",
+    "values": [
+      [
+        9,
+        4,
+        15,
+        28
+      ]
+    ]
+  },
+  {
+    "iso": "tn",
+    "n": "Tunisia",
+    "values": [
+      [
+        9,
+        3,
+        53,
+        65
+      ]
+    ]
+  },
+  {
+    "iso": "ug",
+    "n": "Uganda",
+    "values": [
+      [
+        8,
+        3,
+        21,
+        32
+      ]
+    ]
+  },
+  {
+    "iso": "zm",
+    "n": "Zambia",
+    "values": [
+      [
+        10,
+        4,
+        35,
+        49
+      ]
+    ]
+  },
+  {
+    "iso": "zw",
+    "n": "Zimbabwe",
+    "values": [
+      [
+        10,
+        3,
+        14,
+        27
+      ]
+    ]
+  }
+]

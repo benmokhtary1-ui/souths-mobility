@@ -1,5 +1,6 @@
 import {recordDownload,markGeneratedDownload} from './analyticsEvents.js';
-import {loadNationalCSV} from './data/nationalTransport.js';
+import {loadNationalCSV,loadNationalRecord} from './data/nationalTransport.js';
+import {nationalComparisonRows,nationalComparisonGap} from './data/nationalComparisonExport.js';
 import CountryCSVLink from './CountryCSVLink.jsx';
 import {searchCountryRegister} from './data/registrySearch.js';
 import {nationalSearchQuery} from './data/documentSearch.js';
@@ -249,7 +250,7 @@ function nationalCompareParams(initialBasis){
  const b=Object.hasOwn(nationalIndex,q.get('nb'))?q.get('nb'):a==='rw'?'ma':'rw';
  return {basis,a,b};
 }
-export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='citizenship'}){
+export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='citizenship',exportRows}){
  const L=faireL(lang),[params,setParams]=useState(()=>nationalCompareParams(initialBasis)),{basis,a,b}=params;
  const choose=patch=>{const next={...params,...patch},url=new URL(location.href);url.searchParams.set('nmetric',next.basis);url.searchParams.set('na',next.a);url.searchParams.set('nb',next.b);history.replaceState(history.state,'',url);setParams(next)};
  const setBasis=basis=>choose({basis}),setA=a=>choose({a}),setB=b=>choose({b});
@@ -267,6 +268,22 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
  const options=[{key:'citizenship',label:L('Nationalité étrangère','Foreign citizenship'),group:L('Mobilité','Mobility')},{key:'birth',label:L('Naissance à l’étranger / durée de vie','Foreign-born / lifetime migration'),group:L('Mobilité','Mobility')},...Object.entries(themeNames).flatMap(([theme,names])=>Object.keys(NATIONAL_METRIC_DEFINITIONS).filter(k=>NATIONAL_METRIC_DEFINITIONS[k].themes[0]===theme).sort((x,y)=>metricName(x,lang).localeCompare(metricName(y,lang),lang)).map(k=>({key:k,label:metricName(k,lang),group:names[lang==='fr'?0:1]})))];
  const values=selected.map((c,i)=>{const state=i===0?aData:bData,n=metricMode?nationalMetricMeasure(state.data,basis):c.stockMeasures[basis];const detail=stockSummary?.records?.find(r=>r.iso2===c.iso2)?.stockDetails?.[basis];const intl=metricMode?nationalInternationalReference(c.iso2,basis,c.unDesa2024.sourceType):null;const path='/'+lang+'/atlas/'+countrySlug(lang==='fr'?c.countryFr:c.countryEn);return {c,state,n,detail:detail?.observationId===n?.source.observationId?detail:null,intl,path,name:lang==='fr'?c.countryFr:c.countryEn};});
  const share='/'+lang+'/'+L('donnees','data')+'?'+new URLSearchParams({nmetric:basis,na:a,nb:b}).toString()+'#national-comparison';
+ const [exportStatus,setExportStatus]=useState('ready');
+ const exportPair=async()=>{
+  if(exportStatus==='busy'||!exportRows||values.length!==2)return;
+  setExportStatus('busy');
+  try{
+   // Load exact records only in response to the export request. The compact
+   // display index omits some report metadata; never export it as complete.
+   const records=await Promise.all(values.map(async v=>{
+    const r=v.state.data||await loadNationalRecord(v.c.iso2);
+    if(r?.iso2!==v.c.iso2)throw Error('Comparison country dossier unavailable');
+    return r;
+   }));
+   exportRows('AMH-national-comparison-'+basis+'-'+a+'-'+b+'.csv',nationalComparisonRows(records,basis,lang,new URL(share,location.origin).href));
+   setExportStatus('ready');
+  }catch{setExportStatus('error');}
+ };
  return <section className="national-compare" id="national-comparison" aria-labelledby="national-compare-title">
   <h2 id="national-compare-title">{L('Comparer les mesures nationales','Compare national measures')}</h2>
   <p>{L('Une mesure nationale, deux pays. Les dates, définitions et périmètres peuvent différer.','One national measure, two countries. Dates, definitions and coverage may differ.')} <a href="#comparateur">{L('Comparer deux indicateurs →','Compare two indicators →')}</a></p>
@@ -283,9 +300,11 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
    </article>)}</div>
    <p className="note-source national-pair-caution" role="status">{metricMode&&values.some(v=>v.state.error)?L('Chargement impossible pour une observation.','Unable to load an observation.'):metricMode&&values.some(v=>!v.state.data)?L('Chargement des observations…','Loading observations…'):a===b?L('Sélectionnez deux pays différents pour établir une comparaison.','Select two different countries to compare.'):values.every(v=>v.n)?values[0].n.source.referenceDate!==values[1].n.source.referenceDate?L('Dates différentes : ces valeurs ne sont pas une comparaison à date commune.','Different dates: these values are not a common-date comparison.'):L('Même date déclarée ; vérifier les définitions et les périmètres.','Same reported date; check definitions and coverage.'):L('Valeur non localisée : aucune substitution par zéro.','Count not located: no substitution with zero.')}</p>
    <PermanentLink lang={lang} path={share} label={L('Lien de cette comparaison','Link to this comparison')}/>
+   {exportRows&&<PageExport><button type="button" className="barre-section-csv" aria-busy={exportStatus==='busy'} disabled={exportStatus==='busy'||values.length!==2} onClick={exportPair}><Download size={14} aria-hidden="true"/>{exportStatus==='busy'?L('Préparation du CSV…','Preparing CSV…'):L('Deux pays · mesure nationale choisie (CSV)','Two countries · selected national measure (CSV)')}</button>{exportStatus==='error'&&<span role="alert">{L('Dossiers indisponibles : comparaison non exportée. Réessayez.','Dossiers unavailable: comparison not exported. Try again.')}</span>}</PageExport>}
+
    <section className="national-pair-details"><h3>{L('Définitions, périmètres et références complémentaires','Definitions, coverage and supplementary references')}</h3>
      <div className="national-comparison-grid">{values.map(({c,n,detail,intl,name},i)=><article key={c.iso2+i}><h4>{name}</h4>{n?<><p className="note-source">{nationalOriginLabel(n.source,lang)}</p><SourceLink source={detail?{...n.source,...detail}:n.source} lang={lang}/><p>{pick(detail?detail.definition:n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>:<p>{L('Valeur non documentée pour cette définition.','No documented value for this definition.')}</p>}
-     {(!metricMode||values.some(v=>v.intl))&&<div className="national-pair-reference"><h5>{L('Référence complémentaire','Supplementary reference')}</h5>{metricMode?intl?<div className="national-comparison-figure national-comparison-figure--international"><span>{intl.date}</span><strong>{nationalValue({value:intl.value,unit:intl.unit},lang)}</strong><p>{pick(intl.definition,lang)}</p><a href={intl.source.url}>{intl.source.label}</a>{basis.startsWith('foreign_')&&<p>{L('Source de stock','Stock source')}: {codeLabel(c.unDesa2024.sourceType,lang)}</p>}</div>:<p>{L('Aucune référence complémentaire identifiée.','No supplementary reference identified.')}</p>:<><div className="national-comparison-figure national-comparison-figure--international"><span><a href={IMS_SOURCE.url}>UN DESA</a> · {c.unDesa2024.referenceDate}</span><strong>{fmt(c.unDesa2024.value,lang)} <small>{L('personnes','people')}</small></strong><p>{codeLabel(c.unDesa2024.sourceType,lang)} · {comparisonName(n?.source.comparability||'uncertain',lang)}</p></div>{n&&((basis==='birth'&&/^B(?: R)?$/.test(c.unDesa2024.sourceType))||(basis==='citizenship'&&/^C(?: R)?$/.test(c.unDesa2024.sourceType)))&&n.source.comparability==='partial'&&n.source.valueRelation==='eq'&&/^2024(?:\b|[-–])/.test(n.source.referenceDate||'')&&<p><strong>{L('Écart brut national – ONU','Raw national – UN difference')}: {new Intl.NumberFormat(lang,{signDisplay:'always'}).format(n.source.value-c.unDesa2024.value)} {L('personnes','people')}</strong></p>}</>}
+     {(!metricMode||values.some(v=>v.intl))&&<div className="national-pair-reference"><h5>{L('Référence complémentaire','Supplementary reference')}</h5>{metricMode?intl?<div className="national-comparison-figure national-comparison-figure--international"><span>{intl.date}</span><strong>{nationalValue({value:intl.value,unit:intl.unit},lang)}</strong><p>{pick(intl.definition,lang)}</p><a href={intl.source.url}>{intl.source.label}</a>{basis.startsWith('foreign_')&&<p>{L('Source de stock','Stock source')}: {codeLabel(c.unDesa2024.sourceType,lang)}</p>}</div>:<p>{L('Aucune référence complémentaire identifiée.','No supplementary reference identified.')}</p>:<><div className="national-comparison-figure national-comparison-figure--international"><span><a href={IMS_SOURCE.url}>UN DESA</a> · {c.unDesa2024.referenceDate}</span><strong>{fmt(c.unDesa2024.value,lang)} <small>{L('personnes','people')}</small></strong><p>{codeLabel(c.unDesa2024.sourceType,lang)} · {comparisonName(n?.source.comparability||'uncertain',lang)}</p></div>{nationalComparisonGap(basis,n?.source,c.unDesa2024)!==null&&<p><strong>{L('Écart brut national – ONU','Raw national – UN difference')}: {new Intl.NumberFormat(lang,{signDisplay:'always'}).format(nationalComparisonGap(basis,n?.source,c.unDesa2024))} {L('personnes','people')}</strong></p>}</>}
      </div>}
      </article>)}</div>
      {(!metricMode||values.some(v=>v.intl))&&<p className="note-source">{metricMode?L('Aucun écart ni classement calculé.','No difference or ranking is calculated.'):L('Un écart n’indique pas une erreur de mesure.','A difference does not indicate a measurement error.')}</p>}

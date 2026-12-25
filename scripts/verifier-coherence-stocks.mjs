@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {evidenceCheckData} from '../src/narrativesData.js';
+// Optional source checkout parameter permits testing a patch overlay before merge.
+const {countryData}=await import(pathToFileURL(resolve(process.argv[2]||'.','src/data/countries.js')));
+const all=Object.values(countryData).flat();
+const reported=k=>all.filter(c=>Number.isFinite(c[k]));
+const both=all.filter(c=>Number.isFinite(c.idp_conflict)&&Number.isFinite(c.idp_disaster));
+const higher=both.filter(c=>c.idp_disaster>c.idp_conflict);
+assert.equal(reported('idp_conflict').length,19);
+assert.equal(reported('idp_disaster').length,33);
+assert.equal(reported('idp_conflict').reduce((a,c)=>a+c.idp_conflict,0),28995700);
+assert.equal(reported('idp_disaster').reduce((a,c)=>a+c.idp_disaster,0),2756304);
+assert.equal(both.length,15);assert.deepEqual(higher.map(c=>[c.iso2,c.idp_disaster,c.idp_conflict]).sort(),[['bi',82000,6800],['ug',20000,2000]]);
+assert.equal(all.filter(c=>c.idp_disaster>0&&c.idp_conflict===null).length,18);
+const c=id=>evidenceCheckData.find(c=>c.id===id);
+assert.match(c('073').reality.fr,/33 des 54.*15 pays.*82 000 contre 6 800.*20 000 contre 2 000.*18 autres pays/);
+assert.match(c('073').reality.en,/33 of the 54.*15 countries.*82,000 versus 6,800.*20,000 versus 2,000.*18 other countries/);
+assert.match(c('067').reality.fr,/19 pays renseignés.*28 995 700/);
+assert.match(c('067').reality.en,/19 reported countries.*28,995,700/);
+assert.match(c('031').reality.fr,/2,9 à 3,7 %/);assert.match(c('031').reality.en,/2.9 to 3.7%/);
+assert.doesNotMatch(Object.values(c('031').limits).join(' '),/stabilité|stability/);
+assert.match(c('020').reality.fr,/ni les flux annuels/);assert.match(c('020').reality.en,/nor annual flows/);
+console.log('IDMC couverture et comparaisons, stocks mondiaux DESA, définitions et FR/EN : contrôlés.');

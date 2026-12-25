@@ -5,6 +5,7 @@ import {SOURCE_MONDE} from './mondeData.js';
 import {UNHCR_SOURCE} from '../unhcrData.js';
 import {visaSource} from './visa2026.js';
 import {treatyLists} from './treatyLists.js';
+import {NORMLEX_SOURCE} from './normlexSource.js';
 
 export const exportSources={
   stock:SOURCE_MONDE.url,
@@ -12,7 +13,7 @@ export const exportSources={
   idmc:'https://www.internal-displacement.org/global-report/grid2026/',
   visa:visaSource,
   cash:REMITTANCE_SOURCE.url,
-  normlex:'https://normlex.ilo.org/',
+  normlex:NORMLEX_SOURCE.url,
   census:'https://unstats.un.org/unsd/demographic-social/census/',
   recs:'https://au.int/en/organs/recs',
 };
@@ -45,7 +46,10 @@ export function nationalProvenance(country){
     avoi_source_url:exportSources.visa,
     avoi_basis:'entry requirements for 53 other African nationalities, score scaled to 100',
     rec_membership_source_url:exportSources.recs,
-    ilo_reference_year:2025,
+    ilo_reference_year:NORMLEX_SOURCE.year,
+    ilo_source_as_of:NORMLEX_SOURCE.consulted,
+    ilo_reference_basis:'consultation date; source update date not indicated',
+    ilo_comparative_table_url:NORMLEX_SOURCE.url,
     ilo_unit:'number of ratified instruments',
     ilo_source_url:country.normlex?.link||exportSources.normlex,
     ...treatyProvenance(country.iso2),
