@@ -1,3 +1,7 @@
+import {observationURL} from '../data/observationCitation.js';
+import {nationalReportKey} from '../data/nationalPagination.js';
+import {documentViewURL,readDocumentView,isDocumentPath} from '../data/documentSearch.js';
+import {libraryData} from '../data/library.js';
 import {treatyTextReferences,treatyDateNote} from '../data/treatyTextSources.js';
 import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalSummaryMeasures,nationalOriginLabel,nationalOriginPriority,readBi} from '../data/nationalIndicators.js';
 import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nationalMetrics.js';
@@ -67,7 +71,7 @@ export function buildReport(input,language) {
   const header=(title,subtitle,lead='')=>Object.assign(doc,{title,subtitle,lead});
   const table=(title,cols,rows)=>doc.blocks.push({title,cols,rows});
   const cards=(title,cards)=>doc.blocks.push({title,cards});
-  const nationalTable=(title,cols,rows,rowLinks)=>doc.blocks.push({title,cols,rows,rowLinks,wrapRows:true});
+  const nationalTable=(title,cols,rows,rowLinks,observationLinks)=>doc.blocks.push({title,cols,rows,rowLinks,observationLinks,wrapRows:true});
   const strategicCard=(view,path)=>{
     const analysis=strategicMobility(view,lang);
     cards(analysis.title,[{title:l('Synthèse et portée','Findings and scope'),body:analysis.brief,refs:analysis.refs}]);
@@ -406,13 +410,14 @@ export function buildReport(input,language) {
     header(name(c),l('Fiche pays','Country profile')+'   /   '+c.iso2.toUpperCase()+'   /   '+countryRecAffiliations[c.iso2].map(id=>en?({cae:"EAC",ceeac:"ECCAS",cedeao:"ECOWAS",uma:"AMU"})[id]||id:id).join(' · ').toUpperCase());
     const national=input.nationalData, primary=nationalPrimary(national), compactPrimary=nationalIndex[c.iso2]?.primary;
     const p=primary||compactPrimary,fullNational=input.fullNational===true;
+    const linkObservation=source=>observationURL(c,source,lang);
     if(fullNational&&!national)throw new Error('Full national dossier requires the country record');
     doc.fullCountry=fullNational;
     doc.title=name(c)+' · '+(fullNational?l('Données intégrales','Full data'):l('Synthèse','Summary'));
     const observations=national?nationalObservations(national,{numericOnly:false}):[];
     doc.lead=fullNational
-      ?l('Registre intégral des observations et références nationales, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité et chaque ligne renvoie à sa page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of national observations and references, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report; each row links to its exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
-      :l('Synthèse non exhaustive : mesures nationales de référence sélectionnées, sans harmonisation. Le dossier intégral contient '+observations.length+' observations et références. Chaque mesure conserve son concept, son unité, sa date et son producteur.','Non-exhaustive summary of selected national reference measures, without harmonisation. The full dossier contains '+observations.length+' observations and references. Each measure retains its concept, unit, date and producer.');
+      ?l('Registre intégral des observations et références nationales, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité. L’identifiant ouvre l’observation dans le Hub ; la dernière colonne ouvre la page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of national observations and references, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report. The identifier opens the Hub observation; the last column opens the exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
+      :l('Synthèse non exhaustive : mesures nationales de référence sélectionnées, sans harmonisation. Le dossier intégral contient '+observations.length+' observations et références. Chaque mesure conserve son concept, son unité, sa date et son producteur. L’identifiant ouvre la définition complète ; la dernière colonne ouvre la source.','Non-exhaustive summary of selected national reference measures, without harmonisation. The full dossier contains '+observations.length+' observations and references. Each measure retains its concept, unit, date and producer. The identifier opens the full definition; the final column opens the source.');
     if(!national&&!fullNational)doc.lead=l('Résumé des références repérées. Les observations nationales complètes figurent dans le dossier pays ; les estimations internationales restent distinctes.','Summary of located reference measures. Complete national observations are in the country dossier; international estimates remain separate.');
     doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock 2024','UN DESA · 2024 stock')],[num(c.evolution)+' %',l('Part estimée UN DESA','UN DESA estimated share')]];
     if(p)cards(l('Mesure de référence du pays','Country reference measure'),[{title:readBi(p.source.indicator,lang),body:(p.source.referenceDate||missing)+' · '+p.source.institution+' · '+nationalValue(p.source,lang),note:nationalOriginLabel(p.source,lang)+' · '+readBi(p.source.limitation,lang),url:p.source.url}]);
@@ -426,11 +431,11 @@ export function buildReport(input,language) {
     if(fullNational){
       doc.nationalObservationIds=observations.map(r=>r.source.observationId);
       const reportRefs=new Map(),originCode={national:'N',joint:'J',national_republication:'R',international:'I',research:'S',unknown:'?'};
-      for(const {source} of observations){const url=source.url.split('#')[0];if(!reportRefs.has(url)){const label='R'+(reportRefs.size+1);reportRefs.set(url,label);doc.sources.push([label+' · '+source.institution+' · '+source.title,url]);}}
+      for(const {source} of observations){const url=source.url.split('#')[0],key=nationalReportKey(source);if(!reportRefs.has(key)){const label='R'+(reportRefs.size+1);reportRefs.set(key,label);doc.sources.push([[label,source.institution,source.title,source.publicationDate].filter(Boolean).join(' · '),url]);}}
       doc.lead+=' '+l('Origine des données : N nationale, J conjointe, R republiée, I internationale, S recherche, ? non qualifiée.','Data origin: N national, J joint, R republished, I international, S research, ? unqualified.');
       for(const [category,title] of categories){
         const rows=observations.filter(r=>r.category===category).sort((a,b)=>nationalOriginPriority(a.source)-nationalOriginPriority(b.source));
-        if(rows.length)nationalTable(title,[[l('Observation / identifiant','Observation / identifier'),245],[l('Date','Date'),71],[l('Valeur','Value'),86],[l('Source exacte','Exact source'),115]],rows.map(({source})=>[source.observationId+' · '+readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang),[reportRefs.get(source.url.split('#')[0]),source.pageTable,originCode[source.sourceOrigin]||'?'].filter(Boolean).join(' · ')]),rows.map(r=>r.source.url));
+        if(rows.length)nationalTable(title,[[l('Observation / identifiant','Observation / identifier'),245],[l('Date','Date'),71],[l('Valeur','Value'),86],[l('Source exacte','Exact source'),115]],rows.map(({source})=>[source.observationId+' · '+readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang,20),[reportRefs.get(nationalReportKey(source)),source.pageTable,originCode[source.sourceOrigin]||'?'].filter(Boolean).join(' · ')]),rows.map(r=>r.source.url),rows.map(r=>linkObservation(r.source)));
         // Every row links to the exact source page; report identifiers refer to the bibliography.
       }
       doc.lead+=' '+readBi(national.comparison?.reason,lang);
@@ -446,7 +451,7 @@ export function buildReport(input,language) {
       doc.nationalObservationIds=selected.map(r=>r.source.observationId);
       for(const {source,key,theme} of selected){
         const topic=NATIONAL_METRIC_DEFINITIONS[key]?.themes[0]||theme||'mobility';
-        summaryRows.push({topic,url:source.url,cells:[[thematicLabels[topic]||l('Mobilité','Mobility'),readBi(source.indicator,lang),source.observationId].join(' · '),source.referenceDate||missing,nationalValue(source,lang),[source.institution,nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')]});
+        summaryRows.push({topic,url:source.url,observationURL:linkObservation(source),cells:[[thematicLabels[topic]||l('Mobilité','Mobility'),readBi(source.indicator,lang),source.observationId].join(' · '),source.referenceDate||missing,nationalValue(source,lang,20),[source.institution,source.publicationDate,source.pageTable,nationalMethodLabel(source,lang),nationalOriginLabel(source,lang)].filter(Boolean).join(' · ')]});
       }
       // Links per row carry the page reference; full definitions are at the
       // permanent dossier URL. Avoid republishing a huge bibliography.
@@ -466,7 +471,7 @@ export function buildReport(input,language) {
       for(const [topic,url,cells] of comparable)summaryRows.push({topic,url,cells:[thematicLabels[topic]+' · '+cells[0],...cells.slice(1)]});
       const rank=Object.keys(thematicLabels);
       summaryRows.sort((a,b)=>rank.indexOf(a.topic)-rank.indexOf(b.topic));
-      nationalTable(l('Mesures documentées · par thème','Documented measures · by topic'),[[l('Mesure et identifiant','Measure and identifier'),228],[l('Date','Date'),73],[l('Valeur','Value'),87],[l('Source exacte','Exact source'),129]],summaryRows.map(r=>r.cells),summaryRows.map(r=>r.url));
+      nationalTable(l('Mesures documentées · par thème','Documented measures · by topic'),[[l('Mesure et identifiant','Measure and identifier'),228],[l('Date','Date'),73],[l('Valeur','Value'),87],[l('Source exacte','Exact source'),129]],summaryRows.map(r=>r.cells),summaryRows.map(r=>r.url),summaryRows.map(r=>r.observationURL));
     }
     if(fullNational){
     chart(l('Année','Year'),c.history.map(h=>[String(h.year),h.value]),l('Personnes','People'),l('Migrants internationaux résidents','Resident international migrants'));
@@ -515,7 +520,7 @@ export function buildReport(input,language) {
 
 // The report cites the view at click time. Preserve only Atlas dimensions or a community,
 // never a search string, tracking parameters or an arbitrary external host.
-export function reportURL(page){
+export function reportURL(page,input){
   const target=new URL(site);
   target.pathname=page.pathname.replace(/^\/ar(?=\/|$)/,'/fr');
   if(/^\/(fr|en)\/atlas(?:\/|$)/.test(target.pathname)){
@@ -528,13 +533,18 @@ export function reportURL(page){
     const id=page.searchParams.get('cer');
     if(Object.hasOwn(recNames,id))target.searchParams.set('cer',id);
   }
+  // Filtered documentary PDF exports cite the actual reader selection rather
+  // than the unfiltered landing page. Only recognised public view fields.
+  if(input?.selection&&['library','glossary'].includes(input.id)&&isDocumentPath(input.id,target.pathname)){
+    return documentViewURL(input.id,readDocumentView(input.id,page.search,'',libraryData.length),target).href;
+  }
   return target.href;
 }
 
 export async function downloadReport(input,language,page=new URL(window.location.href)){
   if(input.id==='country'&&input.iso&&!input.nationalData){const url='/data/national-sources/'+input.iso+'.json';const r=await fetch(url);if(!r.ok)throw Error('National source dossier unavailable');input={...input,nationalData:await r.json()};}
   const doc=buildReport(input,language);
-  doc.url=doc.url||reportURL(page);
+  doc.url=doc.url||reportURL(page,input);
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;

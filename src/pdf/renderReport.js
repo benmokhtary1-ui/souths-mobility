@@ -323,8 +323,9 @@ export function renderReport(doc, tightFlow=false) {
         cols.forEach(([,w],j)=>{
           const value=row[j];
           if(wrapped){
-            wrapped[j].forEach((v,k)=>text(v,x+5,y+10+k*10.5,8.7,j===0?2:1,j===0?ink:muted,w-10));
-            if(j===cols.length-1&&block.rowLinks?.[i])link(block.rowLinks[i],x,y,w,actualHeight);
+            const cellURL=j===0?block.observationLinks?.[i]:j===cols.length-1?block.rowLinks?.[i]:null;
+            wrapped[j].forEach((v,k)=>text(v,x+5,y+10+k*10.5,8.7,j===0?2:1,cellURL?teal:j===0?ink:muted,w-10));
+            if(cellURL)link(cellURL,x,y,w,actualHeight);
           }else if(typeof value==='object' && value){
             const bar=Math.max(0,Math.min(1,value.bar));
             rect(x+5,y+(rowHeight-5)/2,w-10,5,line);
@@ -400,8 +401,8 @@ export function renderReport(doc, tightFlow=false) {
       // This allows citations to follow a dense table rather than generating
       // an otherwise empty final page. Repeat the heading if a list must split.
       heading(label,14*wrap(doc.sources[0][0],9.5,1,width-15).length+5);
-      for(const [label,url] of doc.sources){
-        const rows=wrap(label,9.5,1,width-15);
+      for(const [sourceLabel,url] of doc.sources){
+        const rows=wrap(sourceLabel,9.5,1,width-15);
         if(y+14*rows.length+5>bottom)heading(label,14*rows.length+5);
         const top=y;
         text(url?'>':'–',X,y+10,10,2,gold);

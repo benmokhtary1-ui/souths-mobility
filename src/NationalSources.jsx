@@ -1,5 +1,6 @@
 import {nationalSearchQuery} from './data/documentSearch.js';
 import DataTableViewport from './DataTableViewport.jsx';
+import ObservationCitation from './ObservationCitation.jsx';
 import React,{useEffect,useMemo,useState,useRef} from 'react';
 import MenuSheet from './MenuSheet.jsx';
 import PermanentLink from './PermanentLink.jsx';
@@ -104,9 +105,10 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
  const [query,setQuery]=useState(()=>nationalSearchQuery(location.search)),[theme,setTheme]=useState('all'),[category,setCategory]=useState('all'),[report,setReport]=useState('all'),[referenceOnly,setReferenceOnly]=useState(false),[page,setPage]=useState(0);
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [exportState,setExportState]=useState('ready');
+ const [citation,setCitation]=useState(null);
  const anchor=useRef(null), resultsStart=useRef(null), pageJump=useRef(false);
  useEffect(()=>{
-  setExportState('ready');setQuery(nationalSearchQuery(location.search));setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);
+  setCitation(null);setExportState('ready');setQuery(nationalSearchQuery(location.search));setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);
  },[iso2]);
  function updateQuery(next){
   setQuery(next);setPage(0);
@@ -213,7 +215,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
         <table className="national-source-table national-observation-table" role="table" aria-label={table}>
          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{L('Indicateur / période','Indicator / period')}</th><th role="columnheader" scope="col">{L('Valeur','Value')}</th><th role="columnheader" scope="col">{L('Définition, périmètre et limites','Definition, coverage and limitations')}</th></tr></thead>
          <tbody role="rowgroup">{tableRows.map(({source:s,category:k,index})=><tr role="row" key={s.observationId||k+index} id={'national-observation-'+s.observationId}>
-           <th role="rowheader" scope="row">{pick(s.indicator,lang)}<small>{s.referenceDate||missing(lang)} · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/></th>
+           <th role="rowheader" scope="row">{pick(s.indicator,lang)}<small>{s.referenceDate||missing(lang)} · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/> · <button type="button" className="observation-cite print:hidden" aria-label={L("Citer : ","Cite: ")+pick(s.indicator,lang)} onClick={()=>setCitation(s)}>{L("Citer","Cite")}</button></th>
            <td role="cell"><strong>{formatValue(s,lang)}</strong></td>
            <td role="cell">{pick(s.definition,lang)} {pick(s.method,lang)} {pick(s.territorialScope,lang)}<small>{nationalOriginLabel(s,lang)} · {comparisonName(s.comparability,lang)}. {pick(s.limitation,lang)} · {referenceStatus(s.sourceStatus,lang)}</small></td>
          </tr>)}</tbody>
@@ -221,6 +223,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
        </div>)}
      </section>)}
      <NationalPagination page={visible} setPage={changePage} total={rows.length} lang={lang}/>
+     {citation&&<ObservationCitation key={citation.observationId} country={data} source={citation} lang={lang} onClose={()=>setCitation(null)}/>}
      {data.deepening&&<details className="national-coverage-note"><summary>{L('Couverture documentaire et limites','Documentary coverage and limitations')} · {data.deepening.lastCheckedAt}</summary>
        <p>{L('Un lot examiné ne signifie pas que tous les tableaux nationaux ont été publiés ou extraits.','A reviewed batch does not mean every national table has been published or extracted.')}</p>
        {coverage.length>0&&<dl className="national-coverage-lines">{coverage.map((v,i)=><div key={i}><dt>{v.label}</dt><dd><CoverageText text={v.text}/></dd></div>)}</dl>}

@@ -205,3 +205,22 @@
  #contenu .national-filter-export{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin:.25rem 0 .5rem}
  #contenu .national-filter-export button{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;font-size:var(--reference-size);white-space:normal;text-align:start;padding:.35rem .6rem}
 }
+
+/* A quiet citation action alongside the original document link. */
+#contenu .observation-cite{font:inherit;font-size:.78rem;color:var(--accent-deep);text-decoration:underline;text-underline-offset:.18em;background:none;padding:.22rem .15rem;border:0;min-height:24px;cursor:pointer}
+#contenu .observation-cite:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+html:has(dialog.observation-citation[open]){overflow:hidden}
+dialog.observation-citation{position:fixed;inset:0;margin:auto;padding:0;width:min(37rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;border:1px solid var(--rule);border-radius:1rem;background:var(--paper);color:var(--ink);box-shadow:0 22px 64px #10271f44}
+dialog.observation-citation::backdrop{background:#10271f80;backdrop-filter:blur(3px)}
+dialog.observation-citation header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;background:var(--hub-stage);color:white}
+#contenu dialog.observation-citation header h2{font-size:1.28rem!important;line-height:1.3;color:white!important;margin:0!important;text-align:start!important}
+.observation-citation .citation-close{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #ffffff55;border-radius:50%;color:white;background:#ffffff14;cursor:pointer}
+.observation-citation .citation-body{display:grid;gap:.6rem;padding:1rem 1.25rem;background:var(--paper)}
+#contenu .observation-citation .citation-body p{font-size:.9rem;margin:0;text-align:start}
+.observation-citation label{font-size:.85rem;font-weight:650}
+.observation-citation textarea{display:block;width:100%;min-height:10rem;max-height:40dvh;resize:vertical;padding:.85rem;line-height:1.5;font-size:.91rem;border:1px solid var(--rule);border-radius:.5rem;color:var(--ink);background:var(--accent-lavis);overflow-wrap:anywhere}
+.observation-citation .citation-actions{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem}
+.observation-citation .citation-actions a{display:inline-flex;align-items:center;min-height:28px}
+.observation-citation .citation-copy{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;background:var(--hub-stage);border-radius:.5rem;color:#fff;font-weight:650;padding:.5rem 1rem;cursor:pointer}
+.observation-citation .citation-status{min-height:1.3em;color:var(--ink-soft)}
+@media(max-width:640px){#contenu .observation-cite{min-height:28px}.observation-citation .citation-body{padding:.85rem}dialog.observation-citation header{padding:.7rem .85rem}}
