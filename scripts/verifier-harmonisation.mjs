@@ -64,7 +64,20 @@ for(const lang of ['fr','en']){
  const note=openingNote(lang);
  assert.match(note.home[0],lang==='fr'?/projet indépendant.*gouvernance/:/independent research.*governance/);
  assert.match(note.home[1],lang==='fr'?/recensements.*estimations internationales.*normes africaines/:/national censuses.*international estimates.*African norms/);
- assert.equal(note.referenceList.length,22);
+ assert.equal(note.referenceList.length,26);
+ assert.equal(note.conclusion.paragraphs.length,3);
+ assert.ok(note.chapters.every(c=>c.paragraphs.length>=5&&c.figureAfter>=0&&c.figureAfter<c.paragraphs.length));
+ assert.ok(['ghana','ivoryNationality','ivoryBirth','ugandaProtection'].every(id=>note.referenceList.some(r=>r.id===id)));
+ // Every new example is tied to its original official national observation.
+ for(const [iso,id,value] of [['gh','ghana',294341],['ci','ivoryNationality',6460062],['ci','ivoryBirth',2234800],['ug','ugandaProtection',805589]]){
+   const ref=note.referenceList.find(r=>r.id===id);
+   const record=JSON.parse(readFileSync('public/data/national-sources/'+iso+'.json','utf8'));
+   const rows=['census','migration_survey_report','administrative'].flatMap(k=>record[k].sources);
+   assert.ok(rows.some(r=>r.value===value&&r.url===ref.url),id+' : exact national observation');
+   const paragraph=note.chapters.flatMap(c=>c.paragraphs).find(p=>p.replace(/[ ,\u202f\xa0]/g,'').includes(String(value)));
+   assert.ok(paragraph,id+' : figure present');
+ }
+
  const guide=readingGuide(lang), keys=rows=>rows.flat().filter(Array.isArray).map(x=>x[0]);
  assert.equal(guide.short.length,7);assert.equal(guide.long.length,4);
  const required=['evidence','register','compare','atlas','corridors','labour','forced','climate','governance','method','library','glossary'];

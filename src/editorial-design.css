@@ -1677,3 +1677,50 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body :is(.mobility-sheet .sheet-head,dialog.observation-citation header,.nav-chrome .prefs-head){padding:.32rem .65rem!important}
  html body .mobility-sheet .sheet-body{max-height:calc(100dvh - 1rem)}
 }
+
+/* The long note reads as an essay. Each argument has its own quiet opening,
+   with evidence in place and the rest of the reading surface left unframed. */
+@media screen {
+ html body main#contenu[data-section=home] .home-project-note .project-intro-text>p,
+ html body main#contenu[data-section=home] .home-audience>p{line-height:1.64!important;margin-bottom:.72rem!important}
+ html body main#contenu[data-section=about] .framing-essay .framing-orientation{margin-block:0 1.45rem}
+ html body main#contenu[data-section=about] .framing-essay .framing-copy p{
+   line-height:1.68!important;margin-block:0 .86rem!important;color:var(--ink-soft)!important
+ }
+ html body main#contenu[data-section=about] .framing-essay .framing-passage{
+   margin-block:1.6rem 0;padding-block-start:1.1rem;border-block-start:1px solid var(--rule)
+ }
+ html body main#contenu[data-section=about] .framing-essay .framing-passage-title{
+   margin:0 0 .65rem!important;text-wrap:balance;line-height:1.25!important;
+ }
+ html body main#contenu[data-section=about] .framing-essay .framing-passage-title::before{display:none!important}
+ html body main#contenu[data-section=about] .framing-essay .framing-conclusion{
+   border-block-start:2px solid var(--editorial-bronze);padding-block-start:1rem
+ }
+ html body main#contenu[data-section=about] .framing-essay .framing-outlook{margin-block-start:1.15rem!important;font-size:var(--compact-size)!important;font-style:normal;color:var(--ink-mute)!important}
+ html body main#contenu[data-section=about] .framing-essay .framing-outlook cite{font-style:italic}
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index{max-width:100%;margin-inline:auto}
+}
+
+@media screen{
+ html body main#contenu#contenu[data-section=about] .framing-essay>header p.project-lead{
+   text-align:center!important;text-align-last:center!important;text-wrap:balance;max-width:61ch!important;
+ }
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index{
+   width:100%!important;display:grid!important;justify-items:center;gap:.35rem;
+ }
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index ul{
+   display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:.22rem .6rem!important;
+ }
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index ul li{min-width:0}
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index ul a{
+   display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:36px;
+   text-wrap:balance;line-height:1.25!important;padding:.25rem .15rem!important;
+ }
+}
+@media screen and (max-width:640px){
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index ul{
+   grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .5rem!important;
+ }
+ html body main#contenu[data-section=about] .framing-essay>header .reading-index ul a{min-height:44px}
+}

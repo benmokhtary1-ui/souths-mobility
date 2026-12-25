@@ -1436,7 +1436,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
   const empty = report.items?.length === 0;
   const label = report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Comparaison (PDF)',en:'Comparison (PDF)'},lang) :
-    report.id==='home' ? tr({fr:'Note de cadrage (PDF)',en:'Framing note (PDF)'},lang) :
+    report.id==='home' ? tr(report.fullNote?{fr:'Note intégrale (PDF)',en:'Full note (PDF)'}:{fr:'Synthèse de la note (PDF)',en:'Note summary (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
     report.id==='corridors' ? tr({fr:'Corridors · synthèse et données (PDF)',en:'Corridors · summary and data (PDF)'},lang) :
@@ -5574,7 +5574,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false }) => {
   return (
     <section className="space-y-8 animate-in fade-in duration-500">
       {children}
-      {!methodOpen&&<ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home'}} sectionId='note-exports'/>}/>}
+      {!methodOpen&&<ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/>}
       {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
           <h1>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</h1>

@@ -107,7 +107,38 @@ export function buildReport(input,language) {
     doc.url=site+(en?'en/about/project-note':'fr/a-propos/note-de-projet')+'#note';
     doc.compact=true;
     header(note.title,count+'   /   Yassine Ben Mokhtar   /   African Mobility Hub',note.lead);
+    if(input.fullNote){
+      doc.brief=false;doc.compact=false;
+      doc.series=l('Note de cadrage intégrale','Full framing note');
+      const numbers=Object.fromEntries(note.referenceList.map((r,i)=>[r.id,i+1]));
+      const citeText=(p,ids=[])=>p+(ids.length?' ['+ids.map(id=>numbers[id]).join(', ')+']':'');
+      const guide=readingGuide(lang);
+      doc.essay=[
+        {title:l('Le projet et sa démarche','The project and its approach'),paragraphs:note.orientation},
+        {title:guide.title,paragraphs:guide.long.map(parts=>parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
+        ...note.chapters.map(chapter=>({title:chapter.title,paragraphs:chapter.paragraphs.map((p,i)=>citeText(p,note.paragraphRefs[chapter.id][i]))})),
+        note.conclusion,
+        {title:l('Ancrage du projet','Research background'),paragraphs:[l('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar, Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','The project builds in part on Yassine Ben Mokhtar’s doctoral research, Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')]},
+      ];
+      // The four web figures remain available as evidence tables in the PDF.
+      const figureLabel=id=>' ['+note.figureRefs[id].map(ref=>numbers[ref]).join(', ')+']';
+      table(l('Part des migrants originaires des 54 pays résidant dans un autre de ces pays','Share of migrants from the 54 countries living in another of them')+figureLabel('geography'),
+        [[l('Année','Year'),70],[l('À l’étranger','Abroad'),129],[l('Dont dans les 54 pays','Of whom in the 54 countries'),173],[l('Part intra-africaine','Intra-African share'),145]],
+        intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
+      table(l('Engagements juridiques africains','African legal commitments')+figureLabel('rights'),
+        [[l('Instrument','Instrument'),350],[l('Dépôts / 54','Deposits / 54'),167]],
+        [[l('Convention de Kampala · liste du 8 juillet 2024','Kampala Convention · list dated 8 July 2024'),all.filter(c=>c.au_treaties.kampala).length+'/54']]);
+      table(l('Libre circulation : opinions et engagements','Free movement: opinions and commitments')+figureLabel('integration'),
+        [[l('Indicateur','Indicator'),350],[l('Valeur','Value'),167]],
+        [[l('Soutiennent la libre circulation régionale (Afrobarometer)','Support regional free movement (Afrobarometer)'),'56 %'],[l('Jugent difficile le passage pour travailler ou commercer','Find crossing for work or trade difficult'),'63 %'],[l('Protocole de 2018 · dépôts / seuil d’entrée en vigueur','2018 protocol · deposits / entry-into-force threshold'),all.filter(c=>c.au_treaties.free_movement).length+'/15']]);
+      table(l('Questions migratoires des recensements · cycle 2010','Migration questions in censuses · 2010 round')+figureLabel('knowledge'),
+        [[l('Question','Question'),350],[l('Dossiers','Records'),167]],censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key)).map(r=>[t(r.label),r.states+'/'+base2010]));
+      doc.sources=note.referenceList.map((r,i)=>['['+(i+1)+'] '+r.label,r.url]);
+      doc.sources.push([l('Note et figures sur le Hub','Note and figures on the Hub'),doc.url]);
+      return doc;
+    }
     // One continuous synthesis, with the empirical tables underneath.
+    doc.condensedSummary=true;
     const summary=[
       note.home[0],note.chapters[0].paragraphs[0],
       l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production.'),
@@ -548,7 +579,7 @@ export async function downloadReport(input,language,page=new URL(window.location
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
-  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='country'?(input.fullNational?(doc.en?'full-data':'donnees-integrales'):(doc.en?'summary':'synthese')):null,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,input.selection?'selection':null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
+  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='home'&&input.fullNote?(doc.en?'full-note':'note-integrale'):null,input.id==='country'?(input.fullNational?(doc.en?'full-data':'donnees-integrales'):(doc.en?'summary':'synthese')):null,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,input.selection?'selection':null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
   document.body.appendChild(a);
   try { a.click(); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
 }

@@ -17,7 +17,19 @@ import { pairs } from '../src/data/comparisons.js';
 const countries=Object.values(countryData).flat();
 const app=['App','PageGovernance','PageMobility','PageData'].map(n=>readFileSync(new URL('../src/'+n+'.jsx',import.meta.url),'utf8')).join('\n');
 assert.equal((app.match(/<BarreSection lang=\{lang\} report=/g)||[]).length,13);
-assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home'\}\}/g)||[]).length,2);
+assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home'\}\}/g)||[]).length,1);
+assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home',fullNote:true\}\}/g)||[]).length,1);
+assert.ok(app.includes("<ReportButton lang={lang} report={{id:'home'}} secondary/>"));
+for(const lang of ['fr','en']){
+ const note=openingNote(lang),full=buildReport({id:'home',fullNote:true},lang);
+ assert.ok(full.essay.length>=7&&full.blocks.filter(b=>b.rows?.length).length===4);
+ assert.ok(note.chapters.every(c=>full.essay.find(s=>s.title===c.title)?.paragraphs.length===c.paragraphs.length));
+ assert.deepEqual(full.essay.find(s=>s.title===note.conclusion.title).paragraphs,note.conclusion.paragraphs);
+ for(const ref of note.referenceList)assert.ok(full.sources.some(r=>r[1]===ref.url));
+ const pdf=await renderReport(full).text();
+ assert.ok(Number(pdf.match(/\/Type \/Pages \/Count (\d+) /)[1])>=4);
+ for(const ref of note.referenceList)assert.ok(pdf.includes(new URL(ref.url).href));
+}
 const samples=[
   ...['home','about','method','labour','forced','climate'].map(id=>({id})),
   ...['accueil','effectif','ouvre','deplace','climat','refugies','argent','femmes','ratifie','compte','opinion','frontieres','aspirations']

@@ -165,6 +165,20 @@ export function renderReport(doc, tightFlow=false) {
     for(const s of rows){room(step);text(s,x,y+sz,sz,font,color,max);y+=step;}
   };
   if(doc.lead){const sz=doc.brief?10.5:11;lines(wrap(doc.lead,sz,1,width),sz,1,ink,doc.brief?13:15);y+=doc.brief?8:13;}
+  if(doc.essay?.length){
+    const size=11,step=tightFlow?14:15.5,gap=tightFlow?6:8;
+    for(const chapter of doc.essay){
+      heading(chapter.title,step*3);
+      for(const paragraph of chapter.paragraphs){
+        // Retain paragraph boundaries, with at least three lines before a
+        // page break when possible; long paragraphs may flow onto the next.
+        const rows=wrap(paragraph,size,1,width);
+        room(Math.min(rows.length,3)*step);
+        lines(rows,size,1,ink,step);y+=gap;
+      }
+      y+=4;
+    }
+  }
   if(doc.metrics?.length){
     const w=width/doc.metrics.length;
     doc.metrics.forEach(([v,k],i)=>{
@@ -345,7 +359,7 @@ export function renderReport(doc, tightFlow=false) {
       let fresh=true;
       for(const card of block.cards){
         const titleSize=doc.brief?11.3:12, titleStep=doc.brief?14:tightFlow?14:15;
-        const bodySize=doc.brief?10:10.5, bodyStep=doc.brief?12.5:tightFlow?13:14, paragraphGap=doc.brief?3:tightFlow?4:6;
+        const bodySize=doc.brief?10:10.5, bodyStep=doc.condensedSummary?12:doc.brief?12.5:tightFlow?13:14, paragraphGap=doc.condensedSummary?2:doc.brief?3:tightFlow?4:6;
         const t=wrap(card.title,titleSize,2,width-12);
         const paragraphs=(card.paragraphs||[card.body]).map(p=>wrap(p,bodySize,1,width-12));
         const bodyHeight=paragraphs.reduce((h,rows)=>h+rows.length*bodyStep+paragraphGap,-paragraphGap);
@@ -381,11 +395,11 @@ export function renderReport(doc, tightFlow=false) {
     if(doc.brief && doc.sources.length>5){
       // Two columns preserve all labels and clickable primary citations rather than
       // spending an entire extra page on a list of links.
-      const gap=15,col=(width-gap)/2,sz=9.3,step=11.5;
+      const gap=15,col=(width-gap)/2,sz=9.3,step=doc.condensedSummary?10.6:11.5;
       const rows=doc.sources.map(([label,url])=>({url,lines:wrap(label,sz,1,col-13)}));
       for(let i=0;i<rows.length;i+=2){
         const pair=rows.slice(i,i+2);
-        const h=Math.max(...pair.map(r=>r.lines.length))*step+4;
+        const h=Math.max(...pair.map(r=>r.lines.length))*step+(doc.condensedSummary?2.5:4);
         if(i===0 || y+h>bottom)heading(label,h);
         const top=y;
         pair.forEach((r,j)=>{

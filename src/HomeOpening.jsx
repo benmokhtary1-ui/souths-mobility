@@ -111,18 +111,26 @@ export function ProjectAnalysis({lang,exportsBar}){
       <p className="project-lead">{note.lead}</p>
       <DossierIndex lang={lang} items={[
         ['reading-guide','Utiliser le Hub','Using the Hub'],
-        ['story-title-geography','Analyse et repères','Analysis and evidence'],
+        ['story-title-geography','Géographie des mobilités','Geography of mobility'],
+        ['story-title-rights','Protection et droits','Protection and rights'],
+        ['story-title-integration','Normes et pratiques','Norms and practice'],
+        ['story-title-knowledge','Production des savoirs','Knowledge production'],
+        ['story-title-conclusion','Perspectives','Perspectives'],
         ['framing-references-title','Références','References'],
         ['telechargements','Téléchargements','Downloads']
       ]}/>
     </header>
     <div className="framing-copy">
+      <div className="framing-orientation">{note.orientation.map((p,i)=><p key={i}>{p}</p>)}</div>
       <ReadingGuide lang={lang} long/>
-      {note.orientation.map((p,i)=><p key={i}>{p}</p>)}
-      {note.chapters.map(({id,title,paragraphs})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
+      {note.chapters.map(({id,title,paragraphs,figureAfter})=><div key={id} id={'story-'+id} className="framing-passage" aria-label={title}>
         <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>
-        {paragraphs.map((p,i)=><React.Fragment key={i}><p>{p}{cite(note.paragraphRefs[id][i])}</p>{i===({geography:0,rights:0,integration:1,knowledge:3}[id])&&<div id={id==='geography'?'framing-evidence-title':undefined} className="framing-evidence-item" tabIndex={id==='geography'?-1:undefined}><React.Suspense fallback={<p role="status" className="note-source">{L('Chargement du graphique…','Loading chart…')}</p>}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></React.Suspense></div>}</React.Fragment>)}
+        {paragraphs.map((p,i)=><React.Fragment key={i}><p>{p}{cite(note.paragraphRefs[id][i])}</p>{i===figureAfter&&<div id={id==='geography'?'framing-evidence-title':undefined} className="framing-evidence-item" tabIndex={id==='geography'?-1:undefined}><React.Suspense fallback={<p role="status" className="note-source">{L('Chargement du graphique…','Loading chart…')}</p>}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></React.Suspense></div>}</React.Fragment>)}
       </div>)}
+      <section className="framing-passage framing-conclusion" id="story-conclusion" aria-labelledby="story-title-conclusion">
+        <h2 id="story-title-conclusion" className="framing-anchor framing-passage-title">{note.conclusion.title}</h2>
+        {note.conclusion.paragraphs.map((p,i)=><p key={i}>{p}</p>)}
+      </section>
       <p className="framing-outlook">{L('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar,','The project builds in part on Yassine Ben Mokhtar’s doctoral research,')} <cite>Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national</cite> {L('(Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','(International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')}</p>
     </div>
     <section className="framing-references" aria-labelledby="framing-references-title">
