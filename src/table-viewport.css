@@ -96,3 +96,33 @@
     outline-offset:-2px;
   }
 }
+
+/* A genuinely scrollable register announces both axes, including the
+   vertical scroll that a touch browser may otherwise show only on contact.
+   Subtle shadows appear only after scrolling past the first row/column. */
+@media screen {
+  html body main#contenu#contenu .data-table-shell>.data-table-hint {
+    display:flex;align-items:center;justify-content:flex-start;
+    gap:.42rem!important;
+    text-align:start!important;text-align-last:auto!important;
+    font-size:var(--reference-size)!important;
+    line-height:1.35!important;margin-block:.2rem .35rem!important;
+    hyphens:manual;
+  }
+  html body main#contenu#contenu .data-table-hint>span {
+    flex:none;white-space:nowrap;
+    font-size:.94rem!important;
+  }
+  html body #contenu .data-table-viewport[data-overflow-y=true] thead th {
+    position:sticky;top:0;z-index:2;background:var(--paper-sunk)!important;
+  }
+  html body #contenu .data-table-viewport[data-overflow-y=true][data-scrolled-block=true] thead th {
+    box-shadow:0 2px 4px color-mix(in srgb,var(--ink) 16%,transparent);
+  }
+  html body #contenu .data-table-viewport[data-sticky-label=true][data-overflow-x=true][data-scrolled-inline=true] :is(thead,tbody) tr>:first-child {
+    box-shadow:2px 0 4px color-mix(in srgb,var(--ink) 16%,transparent);
+  }
+  html body #contenu .data-table-viewport[data-sticky-label=true][data-overflow-x=true][data-overflow-y=true][data-scrolled-inline=true][data-scrolled-block=true] thead tr>:first-child {
+    box-shadow:2px 0 4px color-mix(in srgb,var(--ink) 16%,transparent),0 2px 4px color-mix(in srgb,var(--ink) 16%,transparent);
+  }
+}

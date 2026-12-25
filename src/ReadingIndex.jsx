@@ -14,11 +14,15 @@ export default function ReadingIndex({ lang, section }) {
   useEffect(() => {
     const root = document.getElementById('contenu');
     if (!root) return;
+    const footer = document.querySelector('footer');
     let nodes = [], frame = 0, dirty = true;
     const update = () => {
       frame = 0;
       const beyond = window.scrollY > window.innerHeight * .7;
-      show(beyond);
+      // Keep the floating contents control in the reading area, away from
+      // footer citations, contact details and the last download links.
+      const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
+      show(beyond && footerTop >= window.innerHeight - 8);
 
       if (dirty) {
         dirty = false;

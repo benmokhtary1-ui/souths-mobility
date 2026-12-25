@@ -91,6 +91,7 @@ import './reading-pending.css';
 import './historical-reading.css';
 import './final-harmony-review.css';
 import './home-editorial-spread.css';
+import './reading-grid.css';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 
@@ -393,7 +394,7 @@ const LECTURE_REGLAGES = [
       { val: 'jour', lib: { fr: 'Jour', en: 'Day' } },
       { val: 'nuit', lib: { fr: 'Nuit', en: 'Night' } },
     ] },
-  { cle: 'align', defaut: 'fil',
+  { cle: 'align', defaut: 'justifie',
     titre: { fr: 'Alignement du texte', en: 'Text alignment' },
     aide: { fr: "Le fer à gauche supprime les blancs irréguliers entre les mots.",
             en: 'Ragged-right removes the uneven gaps between words.' },
@@ -432,8 +433,16 @@ const PrefsLecture = ({ lang }) => {
   const [vals, setVals] = useState(() => {
     const base = Object.fromEntries(LECTURE_REGLAGES.map(r => [r.cle, r.defaut]));
     try {
-      const brut = localStorage.getItem('lecture');
-      return brut ? { ...base, ...JSON.parse(brut) } : base;
+      const brut=localStorage.getItem('lecture');
+      if(!brut)return base;
+      const saved=JSON.parse(brut);
+      if(!saved||typeof saved!=='object')return base;
+      const values=Object.fromEntries(LECTURE_REGLAGES.map(r=>[r.cle,r.options.some(o=>o.val===saved[r.cle])?saved[r.cle]:r.defaut]));
+      // The site's former default was ragged right. Adopt the new justified
+      // editorial default once, while retaining every other reading setting.
+      // After this one migration, explicit choices are always respected.
+      if(saved.version!==2&&saved.align==='fil')values.align='justifie';
+      return values;
     } catch { return base; }
   });
   const ref = useRef(null);
@@ -453,7 +462,7 @@ const PrefsLecture = ({ lang }) => {
       }
       document.documentElement.setAttribute(`data-lecture-${r.cle}`, vals[r.cle]);
     });
-    try { localStorage.setItem('lecture', JSON.stringify(vals)); } catch { /* mode prive */ }
+    try { localStorage.setItem('lecture', JSON.stringify({...vals,version:2})); } catch { /* mode prive */ }
   }, [vals]);
 
   useLayoutEffect(() => {
@@ -2532,20 +2541,32 @@ const RechercheGlobale = ({ lang }) => {
   const ref = useRef(null);
   const champRef = useRef(null);
   const dialogRef=useRef(null);
-  const [searchTop,setSearchTop]=useState(null);
+  const searchTitleId=useId();
+  const [searchGeometry,setSearchGeometry]=useState(null);
   const dismiss=()=>{
     dialogRef.current?.close();setOuvert(false);
     requestAnimationFrame(()=>ref.current?.querySelector('.recherche-btn')?.focus({preventScroll:true}));
   };
   useLayoutEffect(()=>{
     if(!ouvert||!dialogRef.current)return;
-    const dialog=dialogRef.current,header=ref.current?.closest('.nav-chrome');
-    const measure=()=>setSearchTop(Math.ceil(header?.getBoundingClientRect().bottom||0));
+    const dialog=dialogRef.current,header=ref.current?.closest('.nav-chrome'),viewport=window.visualViewport;
+    const measure=()=>{
+      // In landscape the navigation is not sticky; after a long scroll its
+      // bottom can be negative. Keep the search inside the visible viewport,
+      // including when a phone's on-screen keyboard changes that viewport.
+      const visibleTop=viewport?.offsetTop||0,height=viewport?.height||window.innerHeight;
+      const bottom=visibleTop+height;
+      const headerBottom=header?.getBoundingClientRect().bottom??visibleTop;
+      const top=Math.ceil(Math.max(visibleTop,Math.min(headerBottom,bottom-Math.min(260,height))));
+      const available=Math.max(0,Math.floor(bottom-top));
+      setSearchGeometry(old=>old?.top===top&&old?.available===available?old:{top,available});
+    };
     measure();
     const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
     if(header)observer?.observe(header);window.addEventListener('resize',measure);
+    viewport?.addEventListener('resize',measure);viewport?.addEventListener('scroll',measure);
     if(!dialog.open)dialog.showModal();champRef.current?.focus({preventScroll:true});
-    return()=>{observer?.disconnect();window.removeEventListener('resize',measure);if(dialog.open)dialog.close();};
+    return()=>{observer?.disconnect();window.removeEventListener('resize',measure);viewport?.removeEventListener('resize',measure);viewport?.removeEventListener('scroll',measure);if(dialog.open)dialog.close();};
   },[ouvert]);
 
   const [searchCorpus,setSearchCorpus]=useState(cachedSearchCorpus);
@@ -2579,6 +2600,18 @@ const RechercheGlobale = ({ lang }) => {
 
   const openResult=href=>{dialogRef.current?.close();setOuvert(false);setQ('');setFiltre(null);setLimit(20);followSearchResult(href);};
   const chooseResult=r=>openResult(searchResultPath(r,lang));
+  const resetSearchScroll=()=>{if(dialogRef.current)dialogRef.current.scrollTop=0;};
+  const changeQuery=value=>{setQ(value);setFiltre(null);setLimit(20);resetSearchScroll();};
+  const clearQuery=()=>{changeQuery('');champRef.current?.focus({preventScroll:true});};
+  const changeFilter=value=>{setFiltre(value);setLimit(20);resetSearchScroll();};
+  const moreResults=()=>{
+    const previousLimit=limit;
+    setLimit(n=>n+20);
+    requestAnimationFrame(()=>{
+      const next=dialogRef.current?.querySelectorAll('.recherche-liste li>a:not(.recherche-dossier-action)')[previousLimit];
+      next?.focus({preventScroll:false});
+    });
+  };
   const focusResult=(index)=>{
     const buttons=[...(ref.current?.querySelectorAll('.recherche-liste li>a,.recherche-liste li>button')||[])];
     buttons[Math.max(0,Math.min(buttons.length-1,index))]?.focus({preventScroll:false});
@@ -2590,7 +2623,7 @@ const RechercheGlobale = ({ lang }) => {
       if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) { e.preventDefault();dialogRef.current?.close();setOuvert(false);requestAnimationFrame(()=>ref.current?.querySelector('.recherche-btn')?.focus({preventScroll:true})); }
       // Barre oblique : le raccourci de recherche le plus repandu.
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.activeElement?.isContentEditable && !document.querySelector('dialog[open],.reader[aria-modal=true]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) {
-        e.preventDefault(); setOuvert(true); setTimeout(() => champRef.current?.focus(), 20);
+        e.preventDefault(); setOuvert(true);
       }
     };
     document.addEventListener('mousedown', dehors);
@@ -2601,31 +2634,38 @@ const RechercheGlobale = ({ lang }) => {
   return (
     <div className="recherche" ref={ref}>
       <button type="button" className="recherche-btn" aria-expanded={ouvert}
+              aria-haspopup="dialog" aria-controls={ouvert?searchTitleId+'-panel':undefined}
               aria-label={L('Rechercher','Search')} title={L('Rechercher','Search')}
-              onClick={() => { setOuvert(o => !o); setTimeout(() => champRef.current?.focus(), 20); }}>
+              onClick={() => setOuvert(o => !o)}>
         <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{L('Rechercher','Search')}</span>
         <kbd className="recherche-kbd" aria-hidden="true">/</kbd>
       </button>
 
       {ouvert && (
-        <dialog ref={dialogRef} className="recherche-panneau" aria-label={L('Recherche sur la plateforme','Search the platform')}
-          style={searchTop?{'--search-panel-top':searchTop+'px'}:undefined}
+        <dialog id={searchTitleId+'-panel'} ref={dialogRef} className="recherche-panneau" aria-labelledby={searchTitleId}
+          style={searchGeometry?{'--search-panel-top':searchGeometry.top+'px','--search-available-height':searchGeometry.available+'px'}:undefined}
           onCancel={e=>{e.preventDefault();dismiss()}} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
+          <div className="search-sticky-head">
+            <header className="amh-search-heading">
+              <h2 id={searchTitleId}>{L('Rechercher dans le Hub','Search the Hub')}</h2>
+              <button type="button" aria-label={L('Fermer la recherche','Close search')} onClick={dismiss}><X size={20} aria-hidden="true"/></button>
+            </header>
           <div className="search-bar">
+          <Search size={18} aria-hidden="true"/>
           <input
             ref={champRef}
             type="search"
             value={q}
-            onChange={(e) => { setQ(e.target.value); setFiltre(null); setLimit(20); }}
+            onChange={e=>changeQuery(e.target.value)}
             onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'&&vus.length){e.preventDefault();focusResult(0);}else if(e.key==='Enter'&&vus.length&&(searchCorpus||searchFailed)){e.preventDefault();if(vus.length===1||vus[0].rang===0)chooseResult(vus[0]);else focusResult(0);}}}
             aria-label={L('Rechercher dans toute la plateforme', 'Search the whole platform')}
             placeholder={L('Pays, thème, affirmation ou source…','Country, topic, claim or source…')}
             className="recherche-champ"
           />
-          <button type="button" aria-label={L('Fermer la recherche','Close search')}
-            onClick={dismiss}><X size={18}/></button>
           </div>
+          </div>
+          {q.trim().length<2&&<p className="search-start-hint">{L('Saisissez au moins deux caractères. Vous pouvez associer un pays et un thème, par exemple Ghana recensement, pour trouver des pages, des sources ou les observations nationales.','Enter at least two characters. Combine a country and a topic, for example Ghana census, to find pages, sources or national observations.')}</p>}
 
           {(!searchCorpus||!searchMeta) && <div className="corpus-search-status">
             {searchFailed?<><p role="status">{searchMeta?L('Recherche limitée aux pays et aux pages : les autres données sont indisponibles.','Search limited to countries and pages: other data unavailable.'):L('Recherche temporairement indisponible.','Search temporarily unavailable.')}</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>{L('Réessayer','Try again')}</button></>:<p role="status">{L('Chargement des dossiers et des références…','Loading claims and references…')}</p>}
@@ -2634,18 +2674,21 @@ const RechercheGlobale = ({ lang }) => {
             <>
               <span className="sr-only" role="status">{L(`${vus.length} résultat${vus.length===1?'':'s'}`,`${vus.length} result${vus.length===1?'':'s'}`)}</span>
               <div className="recherche-filtres">
-                <button type="button" aria-pressed={!filtre} onClick={() => {setFiltre(null);setLimit(20);}}>
+                <button type="button" aria-pressed={!filtre} onClick={()=>changeFilter(null)}>
                   {L('Tout','All')} <span className="num">{resultats.length}</span>
                 </button>
                 {Object.entries(TYPES).filter(([k]) => parType[k]).map(([k, lib]) => (
-                  <button key={k} type="button" aria-pressed={filtre === k} onClick={() => { setFiltre(k); setLimit(20); }}>
+                  <button key={k} type="button" aria-pressed={filtre === k} onClick={()=>changeFilter(k)}>
                     {tr(lib, lang)} <span className="num">{parType[k]}</span>
                   </button>
                 ))}
               </div>
 
               {vus.length === 0 ? (
-                <Prose className="recherche-vide" lang={lang}>{(!searchMeta||!searchCorpus)&&!searchFailed?L('Recherche en cours…','Searching…'):L('Rien ne correspond dans les résultats disponibles.','No matches in the available results.')}</Prose>
+                <div className="search-empty-state">
+                  <Prose className="recherche-vide" lang={lang}>{(!searchMeta||!searchCorpus)&&!searchFailed?L('Recherche en cours…','Searching…'):L('Rien ne correspond dans les résultats disponibles.','No matches in the available results.')}</Prose>
+                  <button type="button" className="search-clear-query" onClick={clearQuery}>{L('Effacer la recherche','Clear search')}</button>
+                </div>
               ) : (
                 <ul className="recherche-liste" onKeyDown={e=>{
                   if(!['ArrowUp','ArrowDown'].includes(e.key))return;
@@ -2669,7 +2712,7 @@ const RechercheGlobale = ({ lang }) => {
                       })()}
                     </li>
                   ))}
-                  {vus.length>limit && <li><button type="button" onClick={()=>setLimit(n=>n+20)}>
+                  {vus.length>limit && <li><button type="button" onClick={moreResults}>
                     {L('Voir plus de résultats','More results')} · {limit} / {vus.length}
                   </button></li>}
                 </ul>

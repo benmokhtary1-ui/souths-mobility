@@ -141,6 +141,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
   const groupedOptions=[...options.filter(o=>matchedMeasurePairs.has(pairs[o.key][0]+'-'+pairs[o.key][1])),...options.filter(o=>!matchedMeasurePairs.has(pairs[o.key][0]+'-'+pairs[o.key][1]))];
   const f=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:3}):'—';
   const readingValue=(k,n)=>f(n)+(measureUnit(k,lang)?' '+measureUnit(k,lang):'');
+  const readoutValue=(k,n)=><b className="lab-value"><bdi>{f(n)}</bdi>{measureUnit(k,lang)&&<> <small className="lab-value-unit">{measureUnit(k,lang)}</small></>}</b>;
   const rankLabel=n=>L('Rang','Rank')+' '+f(n)+' / '+valid.length;
   const excluded=rows.filter(r=>!valid.includes(r));
   const share=new URL(path,window.location.origin);
@@ -190,8 +191,8 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         <MenuSheet lang={lang} kind="browse-point" current={hit.iso} onChoose={setSpot}
           title={L('Choisir un pays','Choose a country')} label={L('Pays : ','Country: ')+hit.name}
           items={valid.map(r=>({key:r.iso,label:r.name,hint:r.iso})).sort((a,b)=>a.label.localeCompare(b.label,lang))}/>
-        <span>{label(x)} <b>{readingValue(x,hit.x)}</b><small className="plot-producer">{producers[x]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
-        <span>{label(y)} <b>{readingValue(y,hit.y)}</b><small className="plot-producer">{producers[y]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
+        <span>{label(x)} {readoutValue(x,hit.x)}<small className="plot-producer">{producers[x]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
+        <span>{label(y)} {readoutValue(y,hit.y)}<small className="plot-producer">{producers[y]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
       </div></div>
       <p className="pair-example" aria-live="polite">{leaders
       ? <>{L('Sur les ','Among the ')}{valid.length}{L(' pays comparables : ',' comparable countries: ')}

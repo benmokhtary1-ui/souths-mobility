@@ -1,0 +1,565 @@
+/* The editorial default is justified prose; the reader may explicitly
+   choose ragged-right without losing the common layout and data alignments. */
+:root{--amh-narrative-align:justify;--amh-narrative-hyphens:auto}
+html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens:manual}
+
+/*
+ * Grille éditoriale du Hub.
+ * Trois mesures seulement : le cadre des données (64rem), la colonne de
+ * rédaction (48rem) et le même retrait à l'intérieur des surfaces encadrées.
+ * Les tableaux, cartes et chiffres conservent leurs échelles et leurs axes.
+ * Le mode Lecture courte reste prioritaire; aucun contenu n'est masqué.
+ */
+@media screen {
+  :root {
+    --amh-composition-prose: 48rem;
+    --amh-composition-inset: clamp(.75rem, 1.5vw, 1.35rem);
+    --amh-composition-gap: clamp(.85rem, 1.5vw, 1.35rem);
+  }
+  html[data-lecture-mesure=courte] {
+    --amh-composition-prose: 58ch;
+  }
+  /* La signature de section est attachée au titre, pas au milieu du
+     paragraphe. Le titre et le signe forment une unité centrée; la notice
+     explicative possède la même colonne que les essais. */
+  html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front) {
+    margin-inline: 0!important;
+    padding-inline: 0!important;
+    padding-block: clamp(.75rem,1vw,.95rem)!important;
+    width: 100%!important;
+    max-width: 100%!important;
+  }
+  html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading {
+    display:flex!important;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:.45rem .8rem!important;
+    width:100%;
+    max-width:100%!important;
+    margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>.amh-section-seal {
+    flex:none;
+    align-self:center;
+    width:3rem;height:3rem;
+  }
+  html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>h1 {
+    flex:0 1 auto;
+    max-width:calc(100% - 3.8rem)!important;
+    margin:0!important;
+    text-align:center!important;
+    text-wrap:balance;
+    min-width:0;
+  }
+  html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>p {
+    flex:1 0 100%;
+    width:100%!important;
+    max-width:min(100%,var(--amh-composition-prose))!important;
+    margin:.25rem auto 0!important;
+    line-height:1.5!important;
+    font-size:var(--body-size)!important;
+  }
+  html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>div:not(.amh-section-seal) {
+    flex-basis:100%;
+    justify-content:center;
+    margin-inline:auto;
+  }
+
+  /* Les quatre ressources publiques partagent le même grand axe de
+     composition que Données et l'Atlas, y compris le filet d'ouverture.
+     La note longue garde ses paragraphes de longueur confortable. */
+  html body main#contenu#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-editorial,.hub-identity-panel) {
+    width:100%!important;max-width:100%!important;margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.framing-essay,.framing-method)>header,
+  html body main#contenu#contenu[data-section=about] :is(.library-heading,.glossary-heading) {
+    width:100%!important;max-width:100%!important;margin-inline:auto!important;
+    padding:var(--amh-composition-gap) 0!important;
+    border-block-start:2px solid var(--editorial-bronze)!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading,.glossary-heading) .amh-title-with-seal {
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    text-align:center!important;
+    gap:.8rem!important;
+    margin-inline:auto!important;
+    max-width:100%!important;
+    text-wrap:balance;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading,.glossary-heading) .amh-title-with-seal>span {
+    text-align:center!important;text-wrap:balance;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading,.glossary-heading) .project-lead {
+    width:100%!important;
+    max-width:min(100%,var(--amh-composition-prose))!important;
+    margin:.65rem auto 0!important;
+    font-size:var(--body-size)!important;
+    line-height:1.55!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.library-access-note,.glossary-intro,.project-method-return) {
+    width:100%!important;max-width:min(100%,var(--amh-composition-prose))!important;
+    margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section=about] .framing-essay>header .reading-index,
+  html body main#contenu#contenu[data-section=about] :is(.framing-copy,.framing-references,.method-narrative) {
+    width:100%!important;max-width:min(100%,var(--amh-composition-prose))!important;
+    margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section=about] .framing-essay>header .essay-kicker {
+    justify-content:center;text-align:center;
+  }
+
+  html body main#contenu#contenu[data-section=about] .framing-essay>header p.project-lead {
+    width:100%!important;
+    max-width:min(100%,var(--amh-composition-prose))!important;
+    text-align:var(--amh-narrative-align,justify)!important;
+    text-align-last:start!important;
+    text-wrap:wrap;
+  }
+  html body main#contenu#contenu[data-section=about] .library-heading+.library-search {
+    border-block-start:0!important;
+    margin-block-start:0!important;
+  }
+  /* L'axe extérieur porte les contrôles et les visualisations; les encadrés
+     portent le même retrait, sans multiplier les marges imbriquées. */
+  html body main#contenu#contenu[data-section] :is(.mobility-proof,.corridor-panorama-figure,.rec-comparison,.evidence-panel:not(#labour-series),.labour-composition) {
+    padding-inline:var(--amh-composition-inset)!important;
+  }
+  html body main#contenu#contenu[data-section] .corridor-panorama>p:not(.corridor-measure-note) {
+    width:100%!important;
+    max-width:min(100%,var(--amh-composition-prose))!important;
+    margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section] .corridor-panorama>h2 {
+    text-align:center!important;text-wrap:balance;
+  }
+  html body main#contenu#contenu[data-section] .corridor-panorama>.corridor-chapter-label {
+    display:block;text-align:center;
+  }
+  html body main#contenu#contenu[data-section] #labour-series>h2 {
+    width:100%;max-width:min(100%,50rem)!important;margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads {
+    width:100%!important;max-width:100%!important;
+    padding-inline:0!important;
+    padding-block:var(--amh-composition-gap)!important;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) .reading-index {
+    justify-content:center!important;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) .reading-index ul {
+    justify-content:center!important;
+  }
+  /* La surface des fiches pays garde sa bordure; son contenu est inscrit dans
+     le même retrait que les autres figures et tableaux. */
+  html body main#contenu#contenu.reader.profile-page .fiche-boite .fiche-corps {
+    padding-inline:var(--amh-composition-inset)!important;
+  }
+  @media (max-width:640px) {
+    html body main#contenu#contenu.reader.profile-page .fiche-corps>.fiche-mvt {
+      padding-inline:0!important;
+    }
+    html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading {
+      gap:.45rem .55rem!important;
+    }
+    html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>.amh-section-seal {
+      width:2.35rem;height:2.35rem;
+    }
+    html body main#contenu#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>h1 {
+      max-width:calc(100% - 2.9rem)!important;
+    }
+    html body main#contenu#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading,.glossary-heading) .amh-title-with-seal {
+      gap:.55rem!important;
+    }
+  }
+}
+/* Justification des textes rédigés, en français et en anglais.
+   Les légendes, sources isolées, catégories, libellés, nombres, boutons et
+   cellules ne sont pas des paragraphes de rédaction : leur alignement
+   sémantique et numérique n'est pas changé. La dernière ligne reste naturelle. */
+@media screen, print {
+  html body main#contenu#contenu p:not(:is(.sr-only,.surtitre,.eyebrow,.home-eyebrow,.essay-kicker,.provenance-label,.home-corpus-meta,.opening-data-label,.home-metric-label,.atlas-question-label,.atlas-reading-question,.claim-verdict,.claim-counter,.metric-label,.note-reference)),
+  html body main#contenu#contenu :is(.framing-copy,.method-narrative,.strategic-paragraph,.story-copy,.home-note-column,.home-audience,.hub-identity-bio,.hub-identity-contact) blockquote,
+  html body main#contenu#contenu .reading-guide-lines .home-guide-description {
+    text-align:var(--amh-narrative-align,justify)!important;
+    text-align-last:start!important;
+    text-justify:inter-word;
+    hyphens:var(--amh-narrative-hyphens,auto);
+    overflow-wrap:break-word;
+  }
+  html body main#contenu#contenu :is(button,.provenance,.source-list,.atlas-key,.atlas-legend,.home-metric-tile,.claim-neighbor,.next-reading,.reading-index,.amh-download-heading,.download-actions,.opening-data-number,.opening-data-caption,.atlas-insight) p {
+    text-align:inherit!important;
+    text-align-last:auto!important;
+    hyphens:manual;
+  }
+}
+
+/* Finitions de la grille : même point de départ pour les valeurs,
+   leurs définitions et leurs références, même rail pour les fichiers,
+   sans boîte supplémentaire ni modification des données. */
+@media screen {
+  html body main#contenu#contenu[data-section] .page-downloads {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start!important;
+    gap:.55rem!important;
+    border:0!important;
+    border-block-start:1px solid var(--rule)!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    padding:var(--amh-composition-gap) 0!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads:has(.download-actions:empty) {
+    display:none!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .amh-download-heading {
+    width:100%;margin:0!important;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:.3rem .65rem;flex-wrap:wrap;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .amh-download-heading h2 {
+    margin:0!important;font-size:calc(1.2rem*var(--corps,1))!important;
+    line-height:1.25!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .amh-share-button {
+    width:auto!important;
+    min-height:44px;
+    padding-inline:.15rem!important;
+    justify-content:flex-start!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .download-actions {
+    width:100%!important;min-width:0;
+    margin:0!important;
+    align-items:stretch!important;
+    gap:.4rem!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .download-actions :is(a[download],button) {
+    min-height:44px;align-self:stretch;
+    border-radius:var(--amh-control-radius)!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .download-actions>.national-download {
+    width:100%;min-width:0;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .download-actions>p {
+    flex-basis:100%;
+    max-width:100%!important;
+    margin-block:.15rem 0!important;
+  }
+  /* Les repères numériques ont des lignes communes, y compris lorsqu'un
+     montant ou un nom de pays occupe deux lignes. La source reste présente. */
+  @supports (grid-template-rows:subgrid) {
+    html body main#contenu#contenu[data-section=home] .home-editorial-spread .home-metric-tile {
+      display:grid!important;
+      grid-row:span 3;
+      grid-template-rows:subgrid;
+      align-items:start;
+      row-gap:.36rem!important;
+    }
+    html body main#contenu#contenu[data-section=home] .home-metric-tile small {
+      margin-top:0!important;
+      align-self:start;
+    }
+    html body main#contenu#contenu[data-section] .national-pair-headlines:has(>article:nth-child(2)):not(:has(>article:not(:has(>span))))>article {
+      display:grid!important;
+      grid-row:span 7;
+      grid-template-rows:subgrid;
+      align-items:start;
+      row-gap:.28rem!important;
+    }
+  }
+  html body main#contenu#contenu[data-section=home] .home-figures-heading p,
+  html body main#contenu#contenu[data-section=evidence] p.claim-strength {
+    text-align:start!important;text-align-last:auto!important;
+    hyphens:manual;
+  }
+  /* Une légende de carte est une séquence ordonnée d'intervalles, pas un
+     tableau. Les classes incomplètes restent centrées, sans changer l'ordre. */
+  html body main#contenu#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .atlas-bins:not(.atlas-bins--categorical) {
+    display:flex!important;flex-wrap:wrap;
+    justify-content:center!important;align-items:stretch;
+    gap:.25rem!important;
+  }
+  html body main#contenu#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .atlas-bins:not(.atlas-bins--categorical)>.choro-cran {
+    flex:0 0 calc((100% - 1rem) / 5);
+    width:auto!important;min-width:0;
+  }
+
+  /* Une grille possède déjà son espacement : pas de deuxième marge
+     cumulée entre le titre et sa première phrase. */
+  html body main#contenu#contenu[data-section] .evidence-panel>:is(h2,h3):has(+p),
+  html body main#contenu#contenu[data-section] .evidence-panel>h2:has(+a.note-source),
+  html body main#contenu#contenu[data-section] .rec-chart>h2:has(+p),
+  html body main#contenu#contenu[data-section] .depth-content>h3:has(+.programme-register) {
+    margin-block-end:0!important;
+  }
+  html body main#contenu#contenu[data-section] .evidence-panel>:is(h2,h3)+p,
+  html body main#contenu#contenu[data-section] .evidence-panel>h2+a.note-source,
+  html body main#contenu#contenu[data-section] .rec-chart>h2+p {
+    margin-block-start:0!important;
+  }
+  /* Texte éditorial du pied de page ; références et coordonnées restent
+     naturellement lisibles dans leur colonne. */
+  html body footer p.max-w-sm {
+    text-align:var(--amh-narrative-align,justify)!important;text-align-last:start!important;hyphens:var(--amh-narrative-hyphens,auto);
+  }
+}
+@media screen and (max-width:640px) {
+  html body main#contenu#contenu[data-section] .page-downloads .download-actions {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  }
+  html body main#contenu#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-legend .atlas-bins:not(.atlas-bins--categorical)>.choro-cran {
+    flex-basis:calc((100% - .5rem) / 3);
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .download-actions :is(a[download],button) {
+    width:100%!important;
+    white-space:normal!important;
+  }
+}
+@media screen and (max-width:360px) {
+  html body main#contenu#contenu[data-section] .page-downloads .amh-download-heading {
+    align-items:start;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads .amh-share {
+    flex-basis:100%;
+  }
+  html body main#contenu#contenu .provenance:has(.source-list>.provenance-item:only-child) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:.15rem!important;
+  }
+  html body main#contenu#contenu .provenance>.source-list {
+    padding-inline-start:0!important;
+    margin-inline:0!important;
+  }
+}
+@media screen and (max-width:480px) {
+  html[data-lecture-corps=grand] body main#contenu#contenu .provenance:has(.source-list>.provenance-item:only-child) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:.15rem!important;
+  }
+}
+
+/* Graphiques : la commande temporelle suit exactement l'axe, les valeurs
+   longues ne compriment jamais leurs définitions et les petites échelles
+   demeurent lisibles. Les coordonnées, unités et séries sont inchangées. */
+@media screen {
+  html body main#contenu#contenu #labour-series .trend-stage {
+    --trend-axis-start:3.1rem;
+    --trend-axis-end:1.4rem;
+    --trend-thumb:18px;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage :is(.trend-canvas,.trend-dates) {
+    margin-inline:var(--trend-axis-start) var(--trend-axis-end)!important;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage input[type=range] {
+    appearance:none;
+    box-sizing:border-box;
+    display:block;
+    border:0!important;padding:0!important;
+    background:transparent!important;border-radius:0!important;
+    width:calc(100% - var(--trend-axis-start) - var(--trend-axis-end) + var(--trend-thumb))!important;
+    margin:.35rem calc(var(--trend-axis-end) - var(--trend-thumb)/2) 0 calc(var(--trend-axis-start) - var(--trend-thumb)/2)!important;
+    height:44px!important;cursor:ew-resize;direction:ltr;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage input[type=range]::-webkit-slider-runnable-track {
+    height:4px;border-radius:2px;background:#87bea2;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage input[type=range]::-webkit-slider-thumb {
+    appearance:none;width:var(--trend-thumb);height:var(--trend-thumb);margin-top:calc((4px - var(--trend-thumb))/2);
+    border:2px solid #153b31;border-radius:50%;background:#a3f8c9;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage input[type=range]::-moz-range-track {
+    height:4px;border-radius:2px;background:#87bea2;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage input[type=range]::-moz-range-thumb {
+    width:var(--trend-thumb);height:var(--trend-thumb);box-sizing:border-box;
+    border:2px solid #153b31;border-radius:50%;background:#a3f8c9;
+  }
+  html body main#contenu#contenu #labour-series .trend-stage input[type=range]:focus-visible {
+    outline:2px solid #a3f8c9!important;outline-offset:2px;
+  }
+  html body main#contenu#contenu #comparateur .lab-readout>span>.lab-value {
+    display:flex!important;flex-wrap:wrap;gap:.12em .32em;align-items:baseline;
+    min-width:0;max-width:100%;white-space:normal!important;
+    font-variant-numeric:tabular-nums;
+  }
+  html body main#contenu#contenu #comparateur .lab-readout .lab-value>bdi {
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  html body main#contenu#contenu #comparateur .lab-readout .lab-value-unit {
+    font-size:var(--reference-size)!important;font-weight:600;
+    color:var(--ink-soft)!important;line-height:1.25;
+    white-space:normal;word-break:normal;overflow-wrap:normal;
+  }
+}
+@media screen and (max-width:480px) {
+  html body main#contenu#contenu #comparateur .lab-scene .lab-readout>span {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    justify-items:start;gap:.3rem!important;
+    overflow-wrap:break-word!important;
+    word-break:normal;
+  }
+  html body main#contenu#contenu #comparateur .lab-readout>span>.lab-value {
+    grid-column:1/-1;text-align:start!important;justify-self:start;
+    margin:0!important;font-size:calc(clamp(1.12rem,4.4vw,1.45rem)*var(--corps,1))!important;
+  }
+  html body main#contenu#contenu #comparateur .lab-readout>span>.lab-value-unit {
+    grid-column:1/-1;
+  }
+  html body main#contenu#contenu .bilateral-trend svg text {
+    font-size:14px!important;
+  }
+  html body main#contenu#contenu #au-cross-comparison .gov-selected dl {
+    align-items:start;
+  }
+  html body main#contenu#contenu #au-cross-comparison .gov-selected dd small {
+    display:block;
+  }
+}
+
+/* Recherche et sélecteurs : une seule surface continue, commandée au
+   clavier comme au toucher. Le titre et le champ restent visibles pendant
+   le défilement des résultats. */
+@media screen {
+  html body .nav-chrome dialog.recherche-panneau {
+    top:calc(var(--search-panel-top,0px) + .35rem)!important;
+    max-height:calc(var(--search-available-height,100dvh) - 1rem)!important;
+    padding:0!important;
+    scroll-padding-block-start:7rem;
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-sticky-head {
+    position:sticky;top:0;z-index:3;
+    background:var(--paper-raised);border-block-end:1px solid var(--overlay-line,var(--rule));
+  }
+  html body .nav-chrome dialog.recherche-panneau .amh-search-heading {
+    display:flex;align-items:center;justify-content:space-between;
+    gap:.65rem;padding:.35rem .75rem;
+    background:var(--editorial-nav);color:#fff;
+  }
+  html body .nav-chrome dialog.recherche-panneau .amh-search-heading h2 {
+    margin:0!important;color:#fff!important;
+    font-size:calc(1.08rem*var(--corps,1))!important;
+    line-height:1.25!important;font-weight:650;
+  }
+  html body .nav-chrome dialog.recherche-panneau .amh-search-heading button {
+    display:grid;place-items:center;flex:0 0 44px;
+    width:44px;height:44px;border:1px solid #ffffff55;
+    color:#fff!important;background:#ffffff0d;border-radius:var(--amh-control-radius);
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-bar {
+    position:static!important;display:flex;align-items:center;gap:.45rem;
+    margin:.45rem .5rem!important;padding:0 .65rem!important;
+    border-radius:var(--amh-control-radius)!important;
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-bar>svg {flex:none;color:var(--amh-search-ink,var(--accent-deep))}
+  html body .nav-chrome dialog.recherche-panneau .search-bar input {
+    min-width:0;padding:.65rem .15rem!important;border:0!important;
+    min-height:44px;background:transparent!important;
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-bar input::placeholder {
+    color:var(--amh-search-ink,var(--ink-soft))!important;opacity:.82;
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-start-hint {
+    padding:.65rem .85rem .9rem;margin:0!important;
+    color:var(--ink-soft)!important;line-height:1.5!important;
+    font-size:var(--compact-size)!important;
+    text-align:var(--amh-narrative-align,justify);hyphens:var(--amh-narrative-hyphens,auto);
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-empty-state {
+    padding:.35rem .8rem .65rem;
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-empty-state .recherche-vide {
+    padding:.35rem 0!important;margin:0!important;
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-clear-query,
+  html body dialog.mobility-sheet .sheet-clear-query {
+    min-height:44px;width:auto;
+    color:var(--accent-deep)!important;
+    text-decoration:underline;text-underline-offset:.18em;
+    font-size:var(--compact-size)!important;
+    font-weight:600!important;padding:.25rem 0!important;
+    background:transparent!important;
+  }
+  html body dialog.mobility-sheet .sheet-result-count {
+    flex:none;margin:.1rem .85rem 0!important;
+    color:var(--ink-soft)!important;font-size:var(--reference-size)!important;
+    text-align:start;line-height:1.35;
+  }
+  html body dialog.mobility-sheet .sheet-empty {padding:.35rem .65rem .55rem}
+  html body dialog.mobility-sheet .sheet-empty p {margin:.25rem 0!important}
+  html body dialog.mobility-sheet .sheet-empty .sheet-clear-query {color:var(--sheet-mark)!important}
+  html body .nav-chrome dialog.recherche-panneau .recherche-liste li>a:not(.recherche-dossier-action) {
+    min-height:48px;
+  }
+}
+@media screen and (min-width:1100px) {
+  html body .nav-chrome dialog.recherche-panneau {
+    inset-inline-end:max(var(--amh-gutter,1rem),calc((100vw - var(--amh-content-axis,64rem))/2))!important;
+  }
+}
+@media screen and (max-width:640px) {
+  html body .nav-chrome dialog.recherche-panneau,
+  html body dialog.mobility-sheet {
+    border-radius:var(--editorial-radius,.5rem)!important;
+  }
+  html body .nav-chrome dialog.recherche-panneau .recherche-liste li>a:not(.recherche-dossier-action) {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:.12rem!important;padding:.6rem .65rem!important;
+  }
+  html body .nav-chrome .recherche-liste .recherche-type {
+    grid-row:auto!important;
+    font-size:var(--reference-size)!important;
+    line-height:1.2!important;
+  }
+  html body .nav-chrome .recherche-liste .recherche-titre {
+    font-size:var(--compact-size)!important;
+    line-height:1.4!important;
+  }
+  html body .nav-chrome .recherche-liste .recherche-ctx {
+    font-size:var(--reference-size)!important;
+  }
+  html body :is(dialog.mobility-sheet,.nav-chrome dialog.recherche-panneau,.nav-chrome dialog.prefs-panneau,dialog.observation-citation)::backdrop {
+    backdrop-filter:none!important;
+  }
+}
+@media screen and (max-height:500px) {
+  html body .nav-chrome dialog.recherche-panneau {scroll-padding-block-start:6rem;}
+  html body .nav-chrome dialog.recherche-panneau .amh-search-heading {padding:.14rem .55rem!important;}
+  html body .nav-chrome dialog.recherche-panneau .search-bar {margin:.25rem .4rem!important}
+}
+
+/* Filtering a long list does not move the search box up and down. Only the
+   results change; the heading, field and actions keep their positions. */
+@media screen {
+  html body dialog.mobility-sheet[data-filterable=true] .sheet-body {
+    block-size:min(82dvh,42rem);
+  }
+  html body dialog.mobility-sheet[data-filterable=true] .sheet-options {
+    flex:1 1 auto;min-height:0;
+  }
+}
+@media screen and (max-height:500px) {
+  html body dialog.mobility-sheet[data-filterable=true] .sheet-body {
+    block-size:calc(100dvh - 1rem);
+  }
+}
+
+/* A reader who chooses the airy setting must actually receive it even in
+   the long project essay. Keep descriptive prose separate from compact
+   numeric tables, controls, citations and chart labels. */
+@media screen {
+  html[data-lecture-air=ample] body main#contenu#contenu p:not(:is(.sr-only,.surtitre,.eyebrow,.home-eyebrow,.essay-kicker,.note-source,.source-note,.provenance-label,.home-corpus-meta,.opening-data-label,.home-metric-label,.atlas-reading-question,.claim-strength,.claim-verdict,.claim-counter,.metric-label,.note-reference,.data-table-hint)),
+  html[data-lecture-air=ample] body main#contenu#contenu[data-section=about] .framing-essay>header p.project-lead,
+  html[data-lecture-air=ample] body main#contenu#contenu[data-section=about] .framing-copy p,
+  html[data-lecture-air=ample] body main#contenu#contenu[data-section=about] .method-narrative p,
+  html[data-lecture-air=ample] body main#contenu#contenu :is(.framing-copy,.method-narrative,.strategic-paragraph,.story-copy,.home-note-column,.home-audience,.hub-identity-bio,.hub-identity-contact) blockquote {
+    line-height:1.9!important;
+    letter-spacing:.012em!important;
+    word-spacing:.04em;
+  }
+  html[data-lecture-air=ample] body main#contenu#contenu :is(table,button,.provenance,.source-list,.atlas-key,.atlas-legend,.home-metric-tile,.claim-neighbor,.next-reading,.reading-index,.amh-download-heading,.download-actions,.opening-data-number,.opening-data-caption,.atlas-insight) p {
+    line-height:1.4!important;letter-spacing:normal!important;word-spacing:normal;
+  }
+}

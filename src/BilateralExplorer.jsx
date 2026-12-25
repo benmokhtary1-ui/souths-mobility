@@ -150,7 +150,10 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
   const reverseTime=focal&&reverse?BILATERAL_YEARS.map((y,i)=>({y,v:reverse[i+2]})):[];
   const dual=reverseTime.length>0;
   const maxTime=Math.max(1,...[...time,...reverseTime].map(t=>valid(t.v)?t.v:0));
-  const px=i=>52+(time[i].y-BILATERAL_YEARS[0])*270/(BILATERAL_YEARS.at(-1)-BILATERAL_YEARS[0]);
+  // Leave a little more room for localized compact tick labels, without
+  // changing either the time domain or the common zero-based stock scale.
+  const plotLeft=62,plotRight=322;
+  const px=i=>plotLeft+(time[i].y-BILATERAL_YEARS[0])*(plotRight-plotLeft)/(BILATERAL_YEARS.at(-1)-BILATERAL_YEARS[0]);
   const py=v=>118-v*90/maxTime;
   const chartSegments=time.map((p,i)=>i>0&&valid(p.v)&&valid(time[i-1].v)?`M${px(i-1)},${py(time[i-1].v)}L${px(i)},${py(p.v)}`:null);
   const reverseSegments=reverseTime.map((p,i)=>i>0&&valid(p.v)&&valid(reverseTime[i-1].v)?`M${px(i-1)},${py(reverseTime[i-1].v)}L${px(i)},${py(p.v)}`:null);
@@ -169,7 +172,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
             {dual&&<div className="bilateral-trend-legend"><span><i className="trend-line-direct" aria-hidden="true"/>{label(selected)}</span><span><i className="trend-line-reverse" aria-hidden="true"/>{label(reverse)}</span></div>}
             <svg viewBox="0 0 350 152" role="img" aria-label={dual?L('Deux séries historiques sur une échelle commune. Les valeurs exactes figurent dans le tableau.','Two historical series on a common scale. Exact values are in the table.'):L('Courbe historique. Les valeurs exactes figurent dans le tableau.','Historical line chart. Exact values are in the table.')}>
               <defs><linearGradient id={uid+'-trend-area'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity=".3"/><stop offset="1" stopColor="var(--accent)" stopOpacity=".025"/></linearGradient></defs>
-              {[0,.5,1].map(f=><g key={f}><line x1="52" x2="322" y1={py(maxTime*f)} y2={py(maxTime*f)} className="bilateral-gridline"/><text x="47" y={py(maxTime*f)+3} textAnchor="end">{new Intl.NumberFormat(lang,{notation:'compact', maximumFractionDigits:1}).format(maxTime*f)}</text></g>)}
+              {[0,.5,1].map(f=><g key={f}><line x1={plotLeft} x2={plotRight} y1={py(maxTime*f)} y2={py(maxTime*f)} className="bilateral-gridline"/><text x={plotLeft-5} y={py(maxTime*f)+3} textAnchor="end">{new Intl.NumberFormat(lang,{notation:'compact', maximumFractionDigits:1}).format(maxTime*f)}</text></g>)}
               {!dual&&chartAreas.map((d,i)=>d&&<path key={i+'-area'} d={d} fill={`url(#${uid}-trend-area)`}/>)}
               {yearIndex>=0&&<line x1={px(yearIndex)} x2={px(yearIndex)} y1="23" y2="118" className="bilateral-year-marker"/>}
               {chartSegments.map((d,i)=>d&&<path key={i} d={d} className="bilateral-sparkline" fill="none"/>)}

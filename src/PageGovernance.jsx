@@ -430,7 +430,7 @@ const AnchoringMatrix = ({ lang }) => {
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
             <p className="note-source matrix-scroll-hint">{L('Le vert indique un dépôt enregistré, tandis que le gris signale son absence dans la liste consultée. Vous pouvez trier les pays par colonne.','Green indicates a recorded deposit, while grey indicates its absence from the list consulted. You can sort countries by column.')}</p>
-            <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')}>
+            <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')} sticky>
         <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
                   {L('Dépôts pour les six instruments continentaux, pays par pays. Sélectionnez un en-tête pour trier.',
