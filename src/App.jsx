@@ -1,42 +1,42 @@
-import {LIBRARY_TYPE_GROUPS,libraryMatches,glossaryDocumentMatches} from './data/documentSearch.js';
-import useDocumentView from './useDocumentView.js';
+
+
 import DataTableViewport from './DataTableViewport.jsx';
 import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from './navigationHistory.js';
-import {atlasComparisonPath,pairedRanksFor} from './data/comparisons.js';
-import {remittanceContext,remittanceReferences} from './data/remittanceContext.js';
 
 
-import {estimationNote,estimateReferences} from './data/estimationNote.js';
-import { PAIRED_LAYERS, pairedValue, pairByKey, pairedLeader, pairedCountryFields, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from './data/pairedIndicators.js';
+
+
+
+import {PAIRED_LAYERS,pairedValue,pairByKey,pairedCountryFields,USD_SOURCE,POP_SOURCE,IMS_SOURCE} from './data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
 import {glossaryMatches} from './data/glossaryMatching.js';
 import {exportSources,nationalProvenance} from './data/exportMetadata.js';
 import {editorialAnchors} from './data/editorialAnchors.js';
 import {NextReading} from './ReadingJourney.jsx';
-import PermanentLink from './PermanentLink.jsx';
+
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
 import {corridorCaveat,corridorReferences} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
-import {readingFor,countryReading} from './data/interpretations.js';
-import MenuSheet from './MenuSheet.jsx';
+
+
 import {HomeNote} from './HomeOpening.jsx';
-import CountryCSVLink from './CountryCSVLink.jsx';
-import AudienceAnalytics,{AudiencePrivacy} from './AudienceAnalytics.jsx';
+
+import AudienceAnalytics from './AudienceAnalytics.jsx';
 import {recordDownload,markGeneratedDownload,csvScope} from './analyticsEvents.js';
 import {applyPageMetadata} from './pageMetadata.js';
 import {searchMetadata} from './data/searchTopics.js';
-import DossierIndex from './DossierIndex.jsx';
+
 import {readChoice,writeChoice} from './data/readingControls.js';
-import "./CorridorCases.jsx";
+import "./corridor-reading.css";
 
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
-import { ContributionKit, SurveyPanel, opinionLayers } from './EvidencePanels.jsx';
-import { surveyCSV, voicesURL, median as sampleMedian } from './data/africanEvidence.js';
-import { useMapCamera } from './SceneMotion.jsx';
-import { regionalCommunities, recNames, recFullNames } from './data/communities.js';
+import {opinionLayers} from './EvidencePanels.jsx';
+import {surveyCSV,voicesURL} from './data/africanEvidence.js';
+
+import {recNames,recFullNames} from './data/communities.js';
 import { countryRecAffiliations } from './data/recMembers.js';
-import { stayNotes } from './data/stayNotes.js';
+
 import { treatyLists } from './data/treatyLists.js';
 
 function treatyStatus(key, iso2) {
@@ -52,9 +52,9 @@ function treatyLabel(key, iso2, lang) {
 }
 
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback, useId } from 'react';
-import { sectionIntro, thresholds, interval, scaleLabel } from './editorial.js';
-import { flushSync } from 'react-dom';
-import { Globe, ShieldAlert, TrendingUp, Database, ArrowRight, Users, Scale, Leaf, Search, HeartPulse, ChevronRight, ChevronLeft, ChevronDown, X, BarChart3, GitMerge, Download, Printer, Map as MapIcon, Info, BookOpen, CheckCircle2, Landmark, Quote, ExternalLink, FileText, Copy, Check, Mail, XCircle, AlertTriangle, HelpCircle, MinusCircle, Briefcase, Brain, Compass, Star, Calendar, Mic, Type, PlayCircle } from 'lucide-react';
+import {sectionIntro} from './editorial.js';
+
+import {Globe,ShieldAlert,TrendingUp,ArrowRight,Scale,Leaf,Search,HeartPulse,X,BarChart3,GitMerge,Download,Map as MapIcon,Info,BookOpen,Landmark,ExternalLink,Check,Mail,Compass,Type} from 'lucide-react';
 import CorpusView,{useCorpusRecord,CorridorLoading} from './LazyCorpus.jsx';
 import {corpusManifest} from './data/corpusManifest.js';
 import {cachedSearchCorpus,loadSearchCorpus} from './data/lazyCorpus.js';
@@ -64,7 +64,7 @@ import './hub.css';
 import './system.css';
 import './flow.css';
 import './national-sources.css';
-import {NationalProfileSummary,useNationalProfile,loadNationalRecord,codeLabel,observationHref} from './NationalProfileCore.jsx';
+import {useNationalProfile,loadNationalRecord} from './useNationalProfile.js';
 // Preserve immediate, citation-backed country headlines. The registry,
 // thematic detail, comparison and long source tables are route-level chunks.
 const deferredNational=(name,rows=false)=>{
@@ -73,11 +73,11 @@ const deferredNational=(name,rows=false)=>{
 };
 const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),NationalProfileSources=deferredNational('NationalProfileSources'),NationalThemeEvidence=deferredNational('NationalThemeEvidence',true),NationalComparisonExplorer=deferredNational('NationalComparisonExplorer');
 import { nationalIndex, nationalCountryCSVFields } from './data/nationalIndex.js';
-import {requireNationalProfileRecord,nationalProfileExportFields,nationalAtlasCSVRow,nationalCoverage,nationalCoverageLabels} from './data/nationalExportFields.js';
-import {nationalMetricKeyForObservation} from './data/nationalMetrics.js';
-import {profileExtraRecords} from './data/profileExportSeries.js';
-import {NORMLEX_SOURCE} from './data/normlexSource.js';
-import {nationalValue,nationalObservations,readBi} from './data/nationalIndicators.js';
+import {nationalCoverage,nationalCoverageLabels} from './data/nationalCoverage.js';
+
+
+
+import {nationalValue,readBi} from './data/nationalFormat.js';
 import './harmony.css'; // shared final visual grammar
 import './editorial-design.css';
 import './controls.css';
@@ -86,20 +86,25 @@ import './wayfinding.css';
 import './data-discovery.css';
 import './mobility-structure.css';
 import './identity.css';
+import './separator-refinement.css';
+import './reading-pending.css';
+import './historical-reading.css';
+import './final-harmony-review.css';
+import './home-editorial-spread.css';
+import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
-import SharePage from './SharePage.jsx';
+
 import {PROJECT_CONTACT_EMAIL} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
-import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_POINTS,
-         AFRICA_CADRES_REGIONS, AFRICA_CADRES_PLANCHES, AFRICA_PETITS_ETATS } from './africaMapPaths';
-import { censusByCountry, censusRoundMeta, census2020Status } from './censusData';
+import {africaCountryPaths,AFRICA_VIEWBOX,AFRICA_POINTS,AFRICA_CADRES_PLANCHES} from './africaMapPaths';
+import {censusByCountry,censusRoundMeta} from './censusData';
 import { UNHCR_SOURCE } from './unhcrData';
 
 import { countryData } from './data/countries';
 import { visa2026, visaSource } from './data/visa2026.js';
-import {scopeCountries,regionSummary,countryMatches,regionLabels} from './data/atlasScope.js';
-import { SOURCE_MONDE, REGIONS_DESA, INTRA_AFRICAIN_UA } from './data/mondeData';
+import {scopeCountries,regionSummary,regionLabels} from './data/atlasScope.js';
+import {SOURCE_MONDE,REGIONS_DESA} from './data/mondeData';
 
 // ============================================================================
 // 1. FONCTIONS ET COMPOSANTS UTILITAIRES
@@ -823,63 +828,7 @@ const LinkedInIcon = ({ className = "w-3.5 h-3.5" }) => (
 //
 // La forme suit donc la donnée. À partir de trois points on trace ; à deux, on
 // écrit l'avant, l'après et l'écart, sur une seule ligne.
-const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) => {
-  if (!data || data.length === 0) return null;
-  const valeurs = data.map(d => parseFloat(d.value));
-  const maxVal = Math.max(1,...valeurs) * 1.08;
-  const enBref = (v) => {
-    if (unit === 'count') return formatNumber(v,lang);
-    if (unit === 'millions') return formatNumber(v,lang) + ' M';
-    return pourCent(v,lang);
-  };
 
-  if (data.length === 2) {
-    const [a, b] = valeurs;
-    // L ecart n a de sens que si le point de depart n est pas nul.
-    const ecart = a > 0 ? Math.round(((b - a) / a) * 100) : null;
-    return (
-      <div className="evolution-deux">
-        <span className="evolution-borne">
-          <b>{enBref(a)}</b>
-          <small>{data[0].year}</small>
-        </span>
-        <ArrowRight className="evolution-fleche" aria-hidden="true" />
-        <span className="evolution-borne evolution-borne--fin">
-          <b>{enBref(b)}</b>
-          <small>{data[1].year}</small>
-        </span>
-        {ecart !== null && (
-          <span className="evolution-ecart">
-            {ecart > 0 ? '+' : ''}{formatNumber(ecart, lang)} % <small>{tr({fr:'variation relative',en:'relative change'},lang)}</small>
-          </span>
-        )}
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex items-end justify-between h-28 w-full gap-2 mt-5 pt-6 border-b-2 border-slate-100 pb-2">
-      {data.map((point, i) => {
-        const v = parseFloat(point.value);
-        const heightPct = (v / maxVal) * 100;
-        const dernier = i === data.length - 1;
-        return (
-          <div key={i} className="flex flex-col items-center flex-1 relative h-full justify-end">
-            <span className="absolute -top-5 start-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold tabular-nums"
-                  style={{ color: dernier ? 'var(--accent-deep)' : 'var(--label)' }}>
-              {enBref(v)}
-            </span>
-            <div
-              className={`w-full max-w-[32px] rounded-t-sm transition-all duration-1000 ease-out ${colorClass}`}
-              style={{ height: `${heightPct}%`, opacity: dernier ? 1 : .78 }}
-            />
-            <span className="text-[10px] font-bold tabular-nums mt-2" style={{ color: 'var(--label)' }}>{point.year}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
 
 
 // ---------- LE RANG CONTINENTAL -------------------------------------------
@@ -933,64 +882,7 @@ const ordinal = (n, lang) => {
 // Reste donc ce que le lecteur cherche : où se place ce pays, et de quel côté
 // de la médiane. Le rang s'écrit en toutes lettres, la médiane est nommée là
 // où elle tombe, et les deux bouts portent leur rang plutôt qu'un superlatif.
-const RangContinental = ({ valeur, serie, libelle, lang }) => {
-  const v = nombreOuNull(valeur);
-  const valeurs = (serie || []).map(nombreOuNull).filter(x => x !== null).sort((a, b) => b - a);
-  if (v === null || valeurs.length < 5) return null;
 
-  const n = valeurs.length;
-  const trouve = valeurs.findIndex(x => x <= v);
-  const rang = trouve === -1 ? n : trouve + 1;
-  const mediane = sampleMedian(valeurs);
-  const pos = (i) => (n === 1 ? 50 : (i / (n - 1)) * 100);
-  const posRang = pos((rang - 1 + Math.max(rang - 1, valeurs.lastIndexOf(v))) / 2);
-  const posMed = 50;
-  // Au-dessus comme au-dessous, le rang se dit par rapport a la mediane : c est
-  // la seule comparaison que le lecteur peut faire sans connaitre les 54 valeurs.
-  const cote = v > mediane
-    ? tr({ fr: 'au-dessus de la médiane', en: 'above the median' }, lang)
-    : v < mediane
-      ? tr({ fr: 'au-dessous de la médiane', en: 'below the median' }, lang)
-      : tr({ fr: 'à la médiane', en: 'at the median' }, lang);
-
-  const lecture = tr({
-    fr: `${libelle} : ${ordinal(rang, 'fr')} rang sur ${n} pays africains, ${cote}.`,
-    en: `${libelle}: ranked ${ordinal(rang, 'en')} of ${n} African countries, ${cote}.`,
-  }, lang);
-
-  return (
-    <div className="rang-figure mt-5 pt-4 border-t border-slate-100 print:mt-3 print:pt-2 print:break-inside-avoid">
-      <div className="rang-heading flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-        <span className="surtitre">{libelle} · {tr({ fr: 'rang parmi les pays renseignés', en: 'rank among reporting countries' }, lang)}</span>
-        <span className="rang-value text-sm font-serif font-bold tabular-nums text-slate-900">
-          {ordinal(rang, lang)} <span className="text-slate-400 text-xs font-sans font-semibold">/ {n}</span>
-          {' '}<span className="ms-1 text-[11px] font-sans font-semibold text-slate-500">{cote}</span>
-        </span>
-      </div>
-
-      {/* Un rail, deux marques. Le point porte le rang ; l encoche porte la
-          mediane, et elle est nommee — sinon c est un trait de plus. */}
-      <div className="rang-rail" role="img" aria-label={lecture}>
-        <span className="rang-piste" aria-hidden="true" />
-        <span className="rang-mediane" aria-hidden="true" style={{ insetInlineStart: `${posMed}%` }} />
-        <span aria-hidden="true" className="rang-point print:!bg-slate-900"
-              style={{ insetInlineStart: `${posRang}%` }} />
-      </div>
-
-      {/* `surtitre` ne peut pas coiffer ce conteneur : il pose `display: block`
-          et il est declare plus loin dans la feuille, donc il gagnait sur le
-          `display: flex` — les deux bornes se retrouvaient collees a gauche,
-          « 1ER54E ». La classe descend sur les enfants, ou elle ne decide rien. */}
-      <div className="rang-bornes">
-        <span className="surtitre">{ordinal(1, lang)}</span>
-        <span className="rang-bornes-med surtitre" style={{ insetInlineStart: `${posMed}%` }}>
-          {tr({ fr: 'médiane', en: 'median' }, lang)}
-        </span>
-        <span className="surtitre">{ordinal(n, lang)}</span>
-      </div>
-    </div>
-  );
-};
 
 // ---------------------------------------------------------------------------
 // La marque.
@@ -1353,22 +1245,10 @@ const EditorialDepth = ({title,children,continuous=false,anchor}) => {
 // gabarit : le sommaire de l en-tete et les sections du document la lisent tous
 // les deux, si bien qu un libelle reecrit une fois se propage aux deux endroits
 // — la meme discipline que pour les trois entrees de l accueil.
-const MOUVEMENTS_FICHE = [
-  {cle:'m1', court:{fr:'Mobilités',en:'Mobility'}, title:{fr:'Population migrante et déplacements',en:'Migrant population and displacement'}},
-  {cle:'m2', court:{fr:'Population',en:'Population'}, title:{fr:'Population et composition',en:'Population and composition'}},
-  {cle:'m3',court:{fr:'Économie',en:'Economy'},title:{fr:'Travail, économie et transferts',en:'Labour, economy and remittances'}},
-  {cle:'m4', court:{fr:'Gouvernance',en:'Governance'}, title:{fr:'Traités, visas et droit du travail',en:'Treaties, visas and labour law'}},
-  {cle:'m5', court:{fr:'Sources',en:'Sources'}, title:{fr:'Recensements et limites des données',en:'Censuses and data limitations'}},
-];
 
-const PROFILE_VIEWS=[
- {key:'demography',anchor:'m2',sections:['m2'],label:{fr:'Démographie',en:'Demography'}},
- {key:'geography',anchor:'m1',sections:['m1'],label:{fr:'Géographie & flux',en:'Geography & flows'}},
- {key:'economy',anchor:'m3',sections:['m3','m4'],label:{fr:'Économie & droits',en:'Economy & rights'}},
-];
-function ProfileHeading({index,lang}) {
-  return <h2 className="profile-title amh-profile-heading" tabIndex={-1}><SectionSeal className="amh-section-seal--profile" icon={[Globe,Users,Briefcase,Landmark,Database][index]}/><span>{tr(MOUVEMENTS_FICHE[index].title,lang)}</span></h2>;
-}
+
+
+
 
 // Keep the already public contact independent of Search Console/JSON-LD metadata.
 function ProjectContact({className,style,compact=false}){
@@ -1379,10 +1259,7 @@ function ProjectContact({className,style,compact=false}){
   </a>;
 }
 
-function ProfileSummary({lang,go,iso2}) {
- const L=faireL(lang),entry=nationalIndex[iso2],basis=entry?.citizenship?'citizenship':entry?.birth?'birth':null;
- return <nav className="profile-register-link" aria-label={L('Actions de la fiche pays','Country profile actions')}><a href="#fiche-m5" onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();go('m5')}}}>{L('Données et sources','Data and sources')}</a><a href="#profile-downloads">{L('Télécharger','Download')}</a>{basis&&<a href={'/'+lang+'/'+L('donnees','data')+'?nmetric='+basis+'&na='+iso2+'#national-comparison'}>{L('Comparer','Compare')}</a>}</nav>;
-}
+
 // Elle ne remplace pas `desc` — le registre institutionnel garde son role — elle
 // se pose en dessous, sur le papier, ou elle se lit sans effort.
 const CHIFFRES_DU_CORPUS = () => ({
@@ -2407,12 +2284,10 @@ Object.values(countryData).flat().forEach(c => { countryById[c.id] = c; });
 // derive donc de --accent, en oklab pour que les paliers restent
 // perceptivement reguliers ; en sRGB, les melanges vers le papier s’ecrasent
 // dans les clairs et la marche du milieu disparait.
-const CHORO_RAMP = [
-  'var(--choro-1)', 'var(--choro-2)', 'var(--choro-3)', 'var(--choro-4)', 'var(--choro-5)',
-];
-const CHORO_NODATA = 'var(--choro-vide)';
-const cutsFor = indicator => thresholds(Object.values(countryById).map(indicator.get));
-const shadeFor = (value, cuts) => CHORO_RAMP[interval(value,cuts)] ?? CHORO_NODATA;
+
+
+
+
 
 const mapIndicators = [
   {
@@ -2486,7 +2361,7 @@ const mapIndicators = [
 // couvre moins de 600 unités carrées sur une planche de 1006 × 1378 — les
 // Seychelles en occupent trois. Ils sont treize, et la liste se recalcule avec
 // le fond (scripts/composer-le-fond-de-carte.mjs).
-const PETITS_ETATS = AFRICA_PETITS_ETATS;
+
 
 // LE RAYON DE LA CIBLE TACTILE SE DÉDUIT DU VOISINAGE
 // ---------------------------------------------------------------------------
@@ -2502,15 +2377,8 @@ const PETITS_ETATS = AFRICA_PETITS_ETATS;
 // et restent difficiles à viser, ce que la carte seule ne peut pas résoudre.
 // Calculé sur les coordonnées, pas écrit à la main : une correction de position
 // ne peut donc pas périmer les rayons en silence.
-const CIBLE_MAX = 26;
-const RAYONS_TACTILES = Object.fromEntries(
-  PETITS_ETATS.map(([id, x, y]) => {
-    const voisin = Math.min(...PETITS_ETATS
-      .filter(([a]) => a !== id)
-      .map(([, bx, by]) => Math.hypot(x - bx, y - by)));
-    return [id, Math.min(CIBLE_MAX, voisin / 2)];
-  })
-);
+
+
 
 // Le cadrage d’une sous-région, calculé sur l’emprise réunie de ses pays plutôt
 // que choisi à la main : ajouter un pays à une région recalcule son cadre.
@@ -2519,7 +2387,7 @@ const RAYONS_TACTILES = Object.fromEntries(
 // Regarder l’Afrique de l’Ouest en affichant tout le continent oblige à
 // chercher la région dans l’image à chaque fois. Une carte régionale doit
 // cadrer sa région.
-const CADRES_REGIONS = AFRICA_CADRES_REGIONS;
+
 
 // Les cinq cadres n’ont pas le meme format — la bande mediterraneenne est large
 // et basse (709 x 423), l’Afrique centrale haute et etroite (346 x 756). Leur
@@ -2542,373 +2410,10 @@ const CADRES_REGIONS = AFRICA_CADRES_REGIONS;
 // du reglage, s’y serait perdue en silence. 101 000 est la plus grande aire
 // sous laquelle les cinq tiennent : la plus haute (Afrique centrale, 346 x 756)
 // arrive a 470 px tout juste, la plus large (mediterraneenne, 709 x 423) a 246.
-const AIRE_CARTE = 101000;
-const hauteurDuCadre = (region) => {
-  const c = CADRES_REGIONS[region];
-  if (!c) return null;
-  const r = c[2] / c[3];
-  return Math.round(Math.min(470, Math.max(240, Math.sqrt(AIRE_CARTE / r))));
-};
 
-const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = false, region = null, selectedPanel, overview, pairInfo }) => {
-  const categoriel = Array.isArray(indicator.categories);
-  const camera = useMapCamera((region && CADRES_REGIONS[region]) ? CADRES_REGIONS[region].join(' ') : AFRICA_VIEWBOX);
-  const { buckets, valueOf } = useMemo(() => {
-    if (categoriel) return { buckets: [], valueOf: (id) => (countryById[id] ? indicator.get(countryById[id]) : null) };
-    return {
-      buckets: cutsFor(indicator),
-      valueOf: (id) => { const c = countryById[id]; return c ? indicator.get(c) : NaN; },
-    };
-  }, [indicator, categoriel]);
 
-  // Les pays du cadre. Le cadrage par sous-region ne faisait que recadrer le
-  // viewBox : les 54 pays restaient dessines et colories, de sorte que les
-  // voisins tombant dans le rectangle s’affichaient avec la meme intensite que
-  // ceux de la region choisie. La carte disait donc autre chose que la
-  // question posee.
-  const dansLeCadre = useMemo(() => {
-    if (!region) return null;
-    return new Set((countryData[region] || []).map(c => String(c.id)));
-  }, [region]);
 
-  const colorFor = (v) => {
-    if (categoriel) return indicator.categories.find(c => c.key === v)?.color || CHORO_NODATA;
-    return shadeFor(v, buckets);
-  };
 
-  const fmt = (v) => {
-    if (categoriel) {
-      const c = indicator.categories.find(x => x.key === v);
-      return c ? tr(c.label, lang) : (tr({ fr: 'donnée indisponible', en: 'no data' }, lang));
-    }
-    if (!Number.isFinite(v)) return tr({ fr: 'donnée indisponible', en: 'no data' }, lang);
-    // La branche avec unité sautait le formateur : « 13.2% » au lieu de
-    // « 13,2 % ». Un séparateur décimal anglais sur une carte française se voit.
-    if (indicator.unit === '') return formatNumber(v, lang);
-    return `${formatNumber(v, lang)} ${indicator.unit}`;
-  };
-
-  // Le survol ne montrait rien et le clic ne faisait que selectionner en
-  // silence : de l’exterieur, la carte paraissait morte. Elle repond desormais
-  // immediatement, au doigt comme au clavier, et affiche a cote ce qu’elle sait
-  // du pays pointe. On ne s’appuie plus sur l’infobulle native du navigateur,
-  // qui se fait attendre une seconde et n’existe ni au toucher ni au clavier.
-  const [survole, setSurvole] = useState(null);
-
-  // LE BROSSAGE DE LA LÉGENDE.
-  //
-  // Une légende de choroplèthe dit à quoi correspond chaque teinte, et s'arrête
-  // là. Elle laisse donc sans réponse la question qu'on se pose vraiment devant
-  // une carte : QUI est dans cette bande ? On la lit alors teinte par teinte, en
-  // balayant le continent des yeux, et l'on se trompe.
-  //
-  // Chaque cran devient un bouton. Le survol éteint tout ce qui n'est pas de la
-  // classe ; le clic l'épingle, pour qu'on puisse lâcher la souris et lire. Le
-  // cran porte aussi le NOMBRE de pays qu'il contient — une information que la
-  // carte ne donne pas d'elle-même, et qu'il faudrait sinon compter à la main.
-  const [classeSurvolee, setClasseSurvolee] = useState(null);
-  const [classeEpinglee, setClasseEpinglee] = useState(null);
-  const classeActive = classeSurvolee ?? classeEpinglee;
-
-  // LA SONDE. Le relevé latéral est riche mais loin : l'œil fait l'aller-retour
-  // entre le pays pointé et le panneau. Une étiquette au curseur garde la main et
-  // le regard au même endroit ; le panneau reste pour le détail.
-  const [sonde, setSonde] = useState(null);
-  const cadre = useRef(null);
-  const suivre = (e, id) => {
-    const b = cadre.current?.getBoundingClientRect();
-    if (!b) return;
-    const x=e.clientX-b.left;
-    setSonde({ x, y: e.clientY-b.top, id, side:x>b.width/2?'left':'right' });
-  };
-
-  const lu = survole || selectedId;
-  const L = faireL(lang);
-
-  // Le rang du pays lu sur la couche courante.
-  //
-  // Un chiffre seul ne situe pas : « 0,6 % » ne dit rien tant qu’on ignore si
-  // c’est beaucoup. Le rang le dit d’un coup, et il change avec la couche —
-  // c’est l’interaction qui produit l’information, pas un ornement pose dessus.
-  const scope=region?countryData[region]||[]:Object.values(countryData).flat();
-  // Label the actual disjoint intervals, not cumulative upper bounds.
-  // The map's classification still uses the original unrounded thresholds.
-  const legendUnit=indicator.unit==='/100'?L('score sur 100','score out of 100'):
-    indicator.unit==='/6'?L('sur 6','out of 6'):
-    indicator.unit==='/100 000'?L('pour 100 000 hab.','per 100,000 residents'):
-    indicator.unit==='M USD'?L('millions USD','million USD'):
-    indicator.unit||L('personnes','people');
-  const preciseBound=v=>new Intl.NumberFormat(localeOf(lang),{maximumFractionDigits:20}).format(v);
-  const displayedBound=v=>formatNumber(v,lang);
-  const approximateBounds=buckets.some(v=>Math.round(v*1000)/1000!==v);
-  const intervalLabel=(index,precise=false)=>scaleLabel(buckets,index,precise?preciseBound:displayedBound);
-  // LA COMPARAISON À DEUX.
-  //
-  // Un atlas de cinquante-quatre États n'ouvre qu'une fiche à la fois, et le geste
-  // analytique premier — mettre deux pays côte à côte — demandait deux onglets et
-  // une mémoire. Elle vit dans le relevé plutôt que dans une surface de plus : le
-  // panneau sait déjà lire un pays, il en lit deux.
-  //
-  // On s'arrête à DEUX. Trois colonnes dans une bande de quinze rem donnent des
-  // chiffres qu'on ne compare plus, on les déchiffre ; et l'écart, qui est ce
-  // qu'on vient chercher, n'a de sens qu'entre deux termes.
-  const [duo, setDuo] = useState([]);
-  const enDuo = duo.length === 2;
-  const ajouterAuDuo = (id) => setDuo(d=>d.includes(id)?[]:[id]);
-  useEffect(()=>{setDuo([]);setClasseEpinglee(null);setClasseSurvolee(null);},[region]);
-  const selectOnMap=id=>{
-    if(duo.length===1&&duo[0]!==id)setDuo([duo[0],id]);
-    else if(duo.length===2)setDuo([]);
-    onSelect?.(id);
-  };
-  useEffect(()=>{
-    // A ranked list or country search also chooses the second country.
-    if(!selectedId&&duo.length)setDuo([]);
-    else if(duo.length===1&&selectedId&&selectedId!==duo[0])setDuo([duo[0],selectedId]);
-    else if(duo.length===2&&selectedId!==duo[1])setDuo([]);
-  },[selectedId,duo]);
-
-  // À quelle classe appartient un pays, et combien sont-ils par classe.
-  // On calcule sur les pays DU CADRE : sur une carte de sous-région, compter le
-  // continent entier donnerait un nombre qui ne correspond à rien de visible.
-  const classeDe = (id) => {
-    const v = valueOf(id);
-    if (categoriel) return Number.isFinite(v) || typeof v === 'string' ? String(v) : null;
-    if (!Number.isFinite(v)) return null;
-    return String(interval(v,buckets));
-  };
-
-  const comptes = useMemo(() => {
-    const t = {};
-    for (const id of Object.keys(africaCountryPaths)) {
-      if (dansLeCadre && !dansLeCadre.has(String(id))) continue;
-      const c = classeDe(id);
-      if (c === null) continue;
-      t[c] = (t[c] || 0) + 1;
-    }
-    return t;
-  }, [valueOf, categoriel, buckets, dansLeCadre]);
-
-  // Un pays s'éteint quand une classe est brassée et qu'il n'en est pas.
-  const eteint = (id) => classeActive !== null && classeDe(id) !== classeActive;
-
-  const brosser = (cle) => ({
-    onMouseEnter: () => setClasseSurvolee(cle),
-    onMouseLeave: () => setClasseSurvolee(null),
-    onFocus: () => setClasseSurvolee(cle),
-    onBlur: () => setClasseSurvolee(null),
-    onClick: () => setClasseEpinglee(p => (p === cle ? null : cle)),
-    'aria-pressed': classeEpinglee === cle,
-    className: 'choro-cran',
-    type: 'button',
-  });
-
-  // Les mêmes quatre lignes pour un pays, quel qu'il soit : le relevé simple les
-  // affiche pour celui qu'on pointe, la comparaison pour chacun des deux.
-  const lignesDe = (id) => {
-    const c=countryById[id];if(!c)return [];
-    const nationalBasis=['national-birth','national-citizenship'].includes(indicator.key)?indicator.key.slice(9):null;
-    const nationalDate=nationalBasis?nationalIndex[c.iso2]?.[nationalBasis]?.source.referenceDate:null;
-    const rows=[{l:tr(indicator.label,lang)+(nationalDate?' · '+nationalDate:''),v:fmt(valueOf(id)),brut:valueOf(id),unit:indicator.unit}];
-    const other=pairInfo?.compInfo;
-    if(other){const v=pairedValue(c,other.key);rows.push({l:tr(other.label,lang),v:v==null?'—':formatNumber(v,lang)+(other.unit?' '+other.unit:''),brut:v,unit:other.unit});}
-    return rows;
-  };
-
-  return (
-    <div className="carte-continent grid lg:grid-cols-[1fr_15rem] gap-4 items-start"
-         ref={cadre}
-         data-brossage={classeActive !== null ? 'true' : 'false'}>
-      {/* Légende. Une rampe se lit « faible → élevé » ; des catégories se
-          nomment une par une — les confondre ferait passer un statut pour
-          une grandeur. */}
-      <div className="atlas-legend flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label={tr(indicator.label,lang)}>
-        <span className="surtitre" style={{ color: 'var(--label)' }}>
-          {categoriel?L("Catégories · pays","Categories · countries"):L("Classes · ","Classes · ")+legendUnit+(approximateBounds?L(" · seuils arrondis"," · rounded cutoffs"):'')}
-          {!categoriel&&<span className="atlas-legend-count-hint">{L('Pays par intervalle','Countries per interval')}</span>}
-        </span>
-        {categoriel ? (
-          <span className="atlas-bins atlas-bins--categorical">{indicator.categories.map(c => (
-            <button key={c.key} {...brosser(String(c.key))}>
-              <span className="w-3.5 h-2.5 rounded-[1px] shrink-0" style={{ background: c.color }} />
-              <span className="text-[11px]" style={{ color: 'var(--ink-soft)' }}>{tr(c.label, lang)}</span>
-              <em className="choro-compte">{comptes[String(c.key)]||0}</em>
-            </button>
-          ))}</span>
-        ) : (
-          <>
-            <span className="atlas-bins">
-              {CHORO_RAMP.map((c, i) => i > 0 && i < buckets.length && buckets[i] === buckets[i-1] ? null : (
-                <button key={i} {...brosser(String(i))}
-                      title={intervalLabel(i,true)+' · '+legendUnit}
-                      aria-label={intervalLabel(i,true)+' · '+legendUnit+' · '+L(`${comptes[String(i)] || 0} pays`,`${comptes[String(i)] || 0} countries`)}>
-                  <span className="w-6 h-2.5 rounded-[1px]" style={{ background: c }} />
-                    <em className="choro-compte">{comptes[String(i)] || 0}</em>
-                    {buckets.length>0 && <bdi dir="ltr" className="atlas-break">{intervalLabel(i).split(' – ').map(bound=><span key={bound}>{bound}</span>)}</bdi>}
-                </button>
-              ))}
-            </span>
-            <span className="text-[11px] font-semibold atlas-scale-direction" style={{ color: 'var(--label)' }}>
-              {L('faible → élevé', 'low → high')}
-            </span>
-          </>
-        )}
-        {/* Ce que le brossage vient de répondre, dit en toutes lettres : sans cela,
-            l'utilisateur voit la carte s'éteindre sans savoir ce qu'il a demandé. */}
-        {classeActive !== null && (
-          <span className="choro-brosse-dit">
-            {L(`${comptes[classeActive] || 0} pays dans cette classe`,
-               `${comptes[classeActive] || 0} countries in this class`)}
-            {classeEpinglee !== null && (
-              <button type="button" className="choro-liberer"
-                      onClick={() => setClasseEpinglee(null)}>
-                {L('Afficher tous les pays', 'show all')}
-              </button>
-            )}
-          </span>
-        )}
-        {Object.values(countryById).some(c=>(!dansLeCadre || dansLeCadre.has(String(c.id))) && classeDe(c.id)===null) && <span className="flex items-center gap-1.5 atlas-no-data">
-          <span className="w-3.5 h-2.5 rounded-[1px]" style={{ background: CHORO_NODATA }} />
-          <span className="text-[11px]" style={{ color: 'var(--label)' }}>{indicator.key?.startsWith('national-')?L('effectif non localisé','count not located'):L('sans donnée','no data')} · {scope.filter(c=>classeDe(c.id)===null).length}</span>
-        </span>}
-        {!compact&&<p className="atlas-reading-guide" data-chart-reading="atlas">{categoriel?L('Les couleurs distinguent des catégories, sans les classer. Sélectionnez une catégorie pour repérer les pays concernés.','Colours distinguish categories without ranking them. Select a category to identify its countries.'):L('Chaque teinte correspond à un intervalle. Sélectionnez une classe pour repérer les pays concernés.','Each colour corresponds to a range. Select a class to identify its countries.')}</p>}
-      </div>
-      <svg {...camera} preserveAspectRatio="xMidYMid meet" data-quantitative={!categoriel}
-           className="w-full h-auto block"
-           data-cadre={region ? 'region' : 'continent'}
-           style={region ? { '--carte-h': `${hauteurDuCadre(region)}px` } : undefined}
-           aria-label={L(`Carte de l’Afrique — ${indicator.label.fr}. Chaque pays est sélectionnable.`,
-                         `Map of Africa — ${indicator.label.en}. Each country is selectable.`)}
-           onMouseLeave={() => { setSurvole(null); setSonde(null); }}>
-        {Object.entries(africaCountryPaths).map(([id, d]) => {
-          const v = valueOf(id);
-          const hors = dansLeCadre ? !dansLeCadre.has(String(id)) : false;
-          const petit = PETITS_ETATS.some(([smallId])=>smallId===id);
-          const isSel = selectedId === id;
-          const isLu = lu === id;
-          const nom = tr(countryById[id]?.name, lang) || id;
-          return (
-            <path
-                key={id} data-current={isLu || isSel} data-duo={enDuo?(duo[0]===id?'first':duo[1]===id?'second':undefined):undefined}
-              data-country-id={hors||petit?undefined:id}
-              d={d}
-              fill={hors ? CHORO_NODATA : colorFor(v)}
-              stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#F7F6F2'}
-              strokeWidth={isSel ? 2.6 : isLu ? 2 : 0.7}
-              className={hors ? 'choro-pays choro-hors'
-                              : `cursor-pointer choro-pays${eteint(id) ? ' choro-eteint' : ''}`}
-              tabIndex={hors || petit ? -1 : 0}
-              role={hors || petit ? 'presentation' : 'button'}
-              aria-hidden={hors || petit ? 'true' : undefined}
-              aria-label={hors || petit ? undefined : `${nom} — ${fmt(v)}`}
-              onMouseMove={hors ? undefined : (e) => suivre(e, id)}
-              onMouseEnter={hors ? undefined : () => setSurvole(id)}
-              onFocus={hors ? undefined : () => setSurvole(id)}
-              onBlur={hors ? undefined : () => setSurvole(null)}
-              onClick={hors ? undefined : () => selectOnMap(id)}
-              onKeyDown={hors ? undefined : (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOnMap(id); }
-              }}
-            />
-          );
-        })}
-
-        {/* Les États trop petits pour être vus.
-            Les Seychelles occupent 1,9 × 3,9 unités sur une planche de
-            1006 × 1378 : à l’écran, une poussière. Treize pays sont dans ce cas,
-            dont Cabo Verde, Maurice, les Comores et São Tomé — l’essentiel des
-            États insulaires du continent. Une carte qui les rend invisibles les
-            efface de la comparaison.
-
-            Ils reçoivent une amorce : un cercle à leur position, de la teinte
-            que porte leur valeur, cerné de blanc pour se détacher de la mer.
-            Le cercle porte aussi l’interaction — le tracé, lui, est trop petit
-            pour être visé. */}
-        {PETITS_ETATS.map(([id, cx, cy]) => {
-          const v = valueOf(id);
-          if (dansLeCadre && !dansLeCadre.has(String(id))) return null;
-          const isSel = selectedId === id;
-          const isLu = lu === id;
-          const nom = tr(countryById[id]?.name, lang) || id;
-          return (
-            <circle
-              key={'amorce-' + id} data-country-id={id} data-duo={enDuo?(duo[0]===id?'first':duo[1]===id?'second':undefined):undefined}
-              cx={cx} cy={cy} r={isSel || isLu ? 11 : 8.5}
-              fill={colorFor(v)}
-              stroke={isSel ? '#14161C' : isLu ? 'var(--accent)' : '#FFFFFF'}
-              strokeWidth={isSel ? 2.6 : isLu ? 2.2 : 1.6}
-              className={`cursor-pointer choro-pays choro-amorce${eteint(id) ? ' choro-eteint' : ''}`}
-              tabIndex={0}
-              role="button"
-              aria-label={`${nom} — ${fmt(v)}`}
-              onMouseMove={(e) => suivre(e, id)}
-              onMouseEnter={() => setSurvole(id)}
-              onFocus={() => setSurvole(id)}
-              onBlur={() => setSurvole(null)}
-              onClick={() => selectOnMap(id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOnMap(id); }
-              }}
-            />
-          );
-        })}
-        {/* La cible tactile des archipels. Le disque visible fait 8,5 unites —
-            cinq pixels sur un ecran etroit, soit rien du tout pour un doigt.
-            Celui-ci ne peint rien et ne sert qu'a etre touche ; il ne s'active
-            qu'au pointeur grossier, la souris continuant de viser le disque.
-            Il vient APRES les autres pour passer au-dessus, et les archipels
-            sont assez ecartes pour que ces zones ne se recouvrent pas. */}
-        {PETITS_ETATS.map(([id, cx, cy]) => {
-          if (dansLeCadre && !dansLeCadre.has(String(id))) return null;
-          return (
-            <circle
-              key={'toucher-' + id}
-              cx={cx} cy={cy} r={RAYONS_TACTILES[id]}
-              className="choro-toucher"
-              aria-hidden="true" role="presentation"
-              onMouseEnter={() => setSurvole(id)}
-              onMouseMove={(e) => suivre(e, id)}
-              onClick={() => selectOnMap(id)}
-            />
-          );
-        })}
-      </svg>
-
-      {/* LA SONDE. Le relevé latéral est riche, mais il est loin : l'œil fait
-          l'aller-retour entre le pays pointé et le panneau, et l'on perd le pays
-          de vue en lisant son chiffre. Une étiquette au curseur garde la main et
-          le regard au même endroit. Elle ne dit que le strict minimum — le nom et
-          la valeur ; le détail reste au panneau, qui ne bouge pas. */}
-      {sonde && countryById[sonde.id] && (
-        <span className="carte-sonde" aria-hidden="true" data-side={sonde.side}
-              style={{ insetInlineStart: `${sonde.x}px`, top: `${sonde.y}px` }}>
-          <b>{tr(countryById[sonde.id].name, lang)}</b>
-          <i>{fmt(valueOf(sonde.id))}</i>
-        </span>
-      )}
-
-      <div className="atlas-map-note"><p className="atlas-definition">{tr(indicator.plain,lang)}</p></div>
-
-      <div className="atlas-reading-panel">
-        {enDuo ? <aside className="atlas-insight atlas-duo" aria-live="polite" aria-label={L('Comparaison de deux pays','Two-country comparison')}>
-          <div className="atlas-insight-head"><h3>{L('Deux pays, mêmes mesures','Two countries, same measures')}</h3>
-            <button type="button" className="panneau-fermer" aria-label={L('Fermer la comparaison','Close comparison')} onClick={()=>setDuo([])}><X size={17}/></button>
-          </div>
-          <div className="duo-tete">{duo.map((id,i)=><span key={id} data-duo={i===0?'first':'second'} className="duo-nom">{tr(countryById[id]?.name,lang)}</span>)}</div>
-          <dl className="duo-corps">{lignesDe(duo[0]).map((ra,i)=>{
-            const rb=lignesDe(duo[1])[i],a=ra.brut,b=rb?.brut;
-            const both=Number.isFinite(a)&&Number.isFinite(b);
-            const unit=ra.unit==='%'?L('points de pourcentage','percentage points'):ra.unit;
-            return <div key={ra.l} className="duo-ligne"><dt>{ra.l}</dt><dd><b>{ra.v}</b><b>{rb?.v||'—'}</b></dd>
-              {both&&<small className="duo-ecart">{L('Écart absolu','Absolute gap')} · {formatNumber(Math.abs(a-b),lang)} {unit}</small>}
-            </div>;
-          })}</dl>
-          <p className="text-sm">{L('Les unités et millésimes restent ceux de la couche sélectionnée.','Units and reference years are those of the selected layer.')}</p>
-        </aside>:selectedPanel?React.cloneElement(selectedPanel,{onCompare:indicator.key.startsWith('national-')?undefined:()=>ajouterAuDuo(selectedId),compareFirst:duo[0],onCancelCompare:()=>setDuo([])}):overview}
-      </div>
-    </div>
-  );
-};
 
 const CARTE_ANCRAGE = {
   label: { fr: "Dépôts enregistrés auprès de l’Union africaine (sur 6)", en: 'Deposits recorded by the African Union (out of 6)' },
@@ -3369,208 +2874,10 @@ const Chapitre = ({children}) => <div className="chapitre"><div className="chapi
 // on perdait le continent des yeux, donc le contexte, et il fallait revenir en
 // arriere pour comparer. Le panneau s’ouvre a cote, la carte se resserre, le
 // pays reste eclaire. La fiche complete demeure a un clic, pour qui la veut.
-function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
-  const L=faireL(lang),categorical=Array.isArray(indicateur.categories);
-  const valid=scope.filter(c=>categorical?indicateur.categories.some(k=>k.key===indicateur.get(c)):Number.isFinite(indicateur.get(c)));
-  const p=PAIRED_LAYERS[couche.cle],other=p&&PAIRED_LAYERS[p.comp],contrast=p&&pairedLeader(scope,couche.cle);
-  const top=!categorical?[...valid].sort((a,b)=>indicateur.get(b)-indicateur.get(a)):[],first=top[0];
-  const n=contrast?.n||valid.length;
-  const unit=(v,m)=>formatNumber(v,lang)+(m.unit?' '+m.unit:'');
-  if(couche.cle.startsWith('national-')){
-   const coverage=couche.cle==='national-coverage',basis=couche.cle.slice(9);
-   const n=scope.filter(c=>{const x=nationalIndex[c.iso2];return coverage?nationalCoverage(x)!=='missing':x?.[basis]}).length;
-   const example=coverage?null:scope.find(c=>c.iso2==='ma'&&nationalIndex[c.iso2]?.[basis])||scope.find(c=>nationalIndex[c.iso2]?.[basis]);
-   const source=example&&nationalIndex[example.iso2]?.[basis]?.source;
-   return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
-    <h2>{coverage?L('Couverture documentaire','Documentary coverage'):L('Lire une observation','Read an observation')}</h2>{coverage&&<p className="atlas-insight-coverage"><b>{n} / {scope.length}</b> {L('pays avec une observation pertinente','countries with a relevant observation')}</p>}
-    {!coverage&&!source&&<p>{L('Aucun effectif national localisé pour cette mesure dans ce périmètre.','No national count located for this measure within this scope.')}</p>}
-    {source&&<div className="atlas-example">
-      <small>{L('Exemple de lecture, sans classement','Illustrative observation, not a ranking')}</small>
-      <button type="button" onClick={()=>onChoisir(example.id)}><span>{tr(example.name,lang)}</span> <b>{nationalValue(source,lang)}</b><ArrowRight size={14} aria-hidden="true"/></button>
-      <small>{readBi(source.indicator,lang)} · {source.referenceDate} · <a href={source.url}>{source.institution}</a></small>
-    </div>}
-    <p>{L('Sélectionner un pays sur la carte ou dans la recherche.','Select a country on the map or in search.')}</p>
-    <a className="atlas-insight-link" href={L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')}>{L('Dossiers complets','Full country dossiers')} <ArrowRight size={14}/></a>
-   </aside>
-  }
-  return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
-    <span className="surtitre">{region?tr(regionLabels[region],lang):L('Toute l’Afrique','All Africa')}</span>
-    <h2>{tr(couche.question,lang)}</h2>
-    <p className="atlas-insight-coverage"><b>{valid.length} / {scope.length}</b> {L('pays renseignés','countries reporting')}</p>
-    {contrast?<div className="atlas-insight-pair">
-      <div><span className="surtitre">{L('Premier pour cette mesure','Highest on this measure')}</span>
-        <button type="button" onClick={()=>onChoisir(contrast.active.country.id)}><b>{tr(contrast.active.country.name,lang)}</b><strong>{unit(contrast.active.a,p)}</strong></button>
-        {contrast.activeTies>1&&<small>{contrast.activeTies} {L('pays ex æquo','countries tied')}</small>}</div>
-      <div><span className="surtitre">{tr(other.label,lang)}</span>
-        <button type="button" onClick={()=>onChoisir(contrast.other.country.id)}><b>{tr(contrast.other.country.name,lang)}</b><strong>{unit(contrast.other.b,other)}</strong></button>
-        {contrast.otherTies>1&&<small>{contrast.otherTies} {L('pays ex æquo','countries tied')}</small>}</div>
-      <small>{L('Premiers sur les','Leaders among the')} {n} {L('pays renseignés pour les deux indicateurs.','countries reporting both measures.')}</small>
-      <button className="atlas-insight-link" onClick={()=>onLayer(p.comp)}>{L('Afficher la mesure complémentaire','Show complementary measure')} <ArrowRight size={14}/></button>
-    </div>:first?<div className="atlas-insight-pair"><span className="surtitre">{L('Valeur la plus élevée','Highest value')}</span>
-      <button type="button" onClick={()=>onChoisir(first.id)}><b>{tr(first.name,lang)}</b><strong>{unit(indicateur.get(first),indicateur)}</strong></button>
-      {top.filter(c=>indicateur.get(c)===indicateur.get(first)).length>1&&<small>{top.filter(c=>indicateur.get(c)===indicateur.get(first)).length} {L('pays ex æquo','countries tied')}</small>}
-    </div>:null}
-    <p>{L('Sélectionnez un pays sur la carte, dans la recherche ou le classement pour explorer ses données.','Select a country on the map, in search or in the ranking to explore its data.')}</p>
-    {p&&<a className="atlas-insight-link" href={atlasComparisonPath(lang,couche.cle,region)}>{L('Comparer les deux classements','Compare the two rankings')} <ArrowRight size={14}/></a>}
-  </aside>;
-}
 
-function NationalAtlasCountry({iso2,lang,basis,showEstimate=true}){
- const L=faireL(lang),entry=nationalIndex[iso2],p=(basis?entry?.[basis]:entry?.primary);
- const profile='/'+lang+'/atlas/'+slugPays(lang==='fr'?entry?.countryFr:entry?.countryEn);
- return <dl className="national-atlas-country atlas-measure-list" aria-label={L('Mesures et sources','Measures and sources')}>
-  <div>{p?<><dt>{readBi(p.source.indicator,lang)}</dt><dd><strong>{nationalValue({...p.source,unit:''},lang)}</strong> <span>{nationalValue(p.source,lang).slice(nationalValue({...p.source,unit:''},lang).length).trim()}</span><small><a href={p.source.url}>{p.source.institution}</a> · {p.source.referenceDate} · <a href={profile+observationHref(p.source)}>{L('Observation exacte','Exact observation')}</a></small></dd></>:<><dt>{basis==='citizenship'?L('Effectif de nationalité étrangère','Foreign-national count'):basis==='birth'?L('Effectif selon le lieu de naissance','Count by birthplace'):L('Effectif selon la naissance ou la nationalité','Count by birthplace or citizenship')}</dt><dd>{L('Non localisé dans les sources consultées','Not located in the sources reviewed')}</dd></>}</div>
-  {showEstimate&&<div><dt>{L('Migrants internationaux estimés','Estimated international migrants')}</dt><dd><strong>{Number.isFinite(entry?.unDesa2024)?formatNumber(entry.unDesa2024,lang):'—'}</strong> <span>{L('personnes','people')}</span><small><a href={SOURCE_MONDE.url}>UN DESA</a> · {entry?.unDesaReferenceDate||'2024'} · {codeLabel(entry?.unDesaType,lang)}</small></dd></div>}
- </dl>
-}
-const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse, pairInfo, onLayer, scope, onCompare, compareFirst, onCancelCompare }) => {
-  const L = faireL(lang);
-  const ref = useRef(null);
 
-  // Le clavier doit pouvoir entrer dans le panneau et en sortir. On y place le
-  // focus a l’ouverture, et Echap le referme comme n’importe quel tiroir.
-  useEffect(() => {
-    const panel=ref.current;
-    if(panel&&!panel.contains(document.activeElement)){
-      panel.focus({preventScroll:true});
-      const bounds=panel.getBoundingClientRect();
-      const header=document.querySelector('.nav-chrome')?.getBoundingClientRect().bottom||0;
-      if(bounds.top<header+8||bounds.top>window.innerHeight-72)panel.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});
-    }
-    const surTouche = (e) => { if (e.key === 'Escape' && ref.current?.contains(document.activeElement) && !document.querySelector('[role="dialog"],dialog[open]')) {e.preventDefault();onFermer();} };
-    window.addEventListener('keydown', surTouche);
-    return () => window.removeEventListener('keydown', surTouche);
-  }, [onFermer]);
 
-  if (!pays) return null;
-  const peers = [...(countryData[countryRegionMap[pays.id]] || [])]
-    .sort((a,b)=>(tr(a.name,lang)||a.name.fr).localeCompare(tr(b.name,lang)||b.name.fr,tagDe(lang)));
-  const cursor = peers.findIndex(c=>c.id===pays.id);
-  const sibling = d => peers[(cursor+d+peers.length)%peers.length];
-  const ouverture = visaOpenToAllAfrica[pays.iso2];
-  const cer = countryRecAffiliations[pays.iso2] || [];
-  const ratifies = pays.au_treaties
-    ? ['constitutive', 'abuja', 'refugees_1969', 'zlecaf', 'kampala', 'free_movement']
-        .reduce((n, k) => n + (pays.au_treaties[k] ? 1 : 0), 0)
-    : null;
-  // La valeur de la couche en cours vient en tete : c’est la question posee.
-  const valeurCouche = indicateur?.get ? indicateur.get(pays) : null;
-  const compareBasis=indicateur?.key==='national-birth'?'birth':indicateur?.key==='national-citizenship'?'citizenship':indicateur?.key==='national-coverage'?(nationalIndex[pays.iso2]?.citizenship?'citizenship':nationalIndex[pays.iso2]?.birth?'birth':null):null;
-  const paired=pairInfo?pairedRanksFor(scope,pairByKey(indicateur.key)?.layer):null;
-  const comp=pairInfo&&PAIRED_LAYERS[pairInfo.comp];
-  const rank=paired?.ranks[pays.iso2];
-  const rankLabel=v=>L('Rang','Rank')+' '+formatNumber(v,lang)+' / '+paired.count;
-  const lisible = (v) => (v === null || v === undefined || Number.isNaN(v) ? '—' : formatNumber(v, lang));
 
-  // Le releve ne repete pas la valeur mise en avant : lire deux fois le meme
-  // chiffre a dix centimetres d’ecart fait douter qu’il s’agisse du meme.
-  const releve = [
-    { cle: 'evolution', l: L('Part de la population', 'Share of population'), v: `${formatNumber(pays.evolution, lang)} %`,source:'UN DESA · 2024',url:SOURCE_MONDE.url },
-    { cle: 'avoi', l: L('Ouverture des visas', 'Visa openness'), v: pays.avoi == null ? '—' : `${formatNumber(pays.avoi, lang)}/100`,source:'AVOI · 2026',url:visaSource },
-    {cle:'female',l:L('Part des femmes parmi les migrants','Women among migrants'),v:pourCent(pays.female,lang),source:'UN DESA · 2024',url:SOURCE_MONDE.url},
-  ].filter(r => r.cle !== indicateur?.key && r.cle !== PAIRED_LAYERS[pairInfo?.comp]?.key);
-
-  return (
-    <aside ref={ref} tabIndex={-1} className="panneau-pays" aria-label={tr(pays.name, lang)}>
-      <div className="flex items-start gap-3 mb-4">
-        <CountryFlag iso2={pays.iso2} emoji={pays.flag} size="md" />
-        <div className="min-w-0 flex-1">
-          <h3 className="font-serif font-bold text-xl leading-tight text-slate-900 truncate">
-            {tr(pays.name, lang)}
-          </h3>
-          <span className="surtitre" style={{ color: 'var(--label)' }}>
-            {tr(text.regions?.[countryRegionMap[pays.id]], lang) || ''}
-          </span>
-        </div>
-        <button type="button" onClick={onFermer} className="panneau-fermer"
-                aria-label={L('Fermer le panneau', 'Close the panel')}>
-          <X className="w-4 h-4" aria-hidden="true" />
-        </button>
-      </div>
-
-      {cursor>=0 && peers.length>1 && <div className="atlas-neighbours print:hidden" dir="ltr">
-        <button type="button" aria-label={L('Pays précédent','Previous country')+' · '+tr(sibling(-1).name,lang)}
-          onClick={()=>onBrowse(String(sibling(-1).id))}><ChevronLeft size={18} aria-hidden="true"/></button>
-        <span aria-live="polite" aria-atomic="true"><span className="sr-only">{tr(pays.name,lang)}</span>
-          <svg key={pays.id} viewBox={cadreDuPays(pays.id)} aria-hidden="true"><path fill="currentColor" d={africaCountryPaths[pays.id]}/></svg>
-          <bdi>{cursor+1} / {peers.length}</bdi>
-        </span>
-        <button type="button" aria-label={L('Pays suivant','Next country')+' · '+tr(sibling(1).name,lang)}
-          onClick={()=>onBrowse(String(sibling(1).id))}><ChevronRight size={18} aria-hidden="true"/></button>
-      </div>}
-      {indicateur?.key.startsWith('national-')&&<NationalAtlasCountry iso2={pays.iso2} lang={lang} basis={['national-birth','national-citizenship'].includes(indicateur?.key)?indicateur.key.slice(9):null}/>}
-      {/* La réponse à la question posée par la couche, mise en avant. */}
-      {indicateur&&!indicateur.key.startsWith('national-') && (
-        <div className="panneau-vedette">
-          <span className="surtitre" style={{ color: 'var(--label)' }}>
-            {tr(indicateur.label, lang)}
-          </span>
-          <span className="font-serif font-bold text-3xl tabular-nums leading-none" style={{ color: 'var(--accent-deep)' }}>
-            {Array.isArray(indicateur.categories)
-              ? (tr(indicateur.categories.find(c => c.key === valeurCouche)?.label, lang) || '—')
-              : Number.isFinite(valeurCouche) ? <>{lisible(valeurCouche)}<span className="text-base font-semibold"> {indicateur.unit}</span></> : L('Non renseigné','Not reported')}
-          </span>
-          {indicateur.key==='effectif'&&<small><a href={SOURCE_MONDE.url}>UN DESA · 2024</a></small>}
-          {rank&&<small>{rankLabel(rank.x)}</small>}
-          {comp&&<button type="button" className="atlas-paired-value" onClick={()=>onLayer(pairInfo.comp)}
-            aria-label={L('Afficher','Show')+' '+tr(comp.label,lang)}>
-            <span>{tr(comp.label,lang)} <ArrowRight size={14} aria-hidden="true"/></span>
-            <b>{lisible(pairedValue(pays,comp.key))} {comp.unit}</b>
-            {rank&&<small>{rankLabel(rank.y)}</small>}
-          </button>}
-        </div>
-      )}
-      {rank&&<small className="atlas-pair-note">{L('Rangs sur les pays renseignés pour les deux mesures (rang moyen en cas d’égalité).','Ranks among countries reporting both measures (mean rank for ties).')}</small>}
-      <div className="atlas-panel-actions">
-      {onCompare&&<button type="button" className="atlas-insight-link" onClick={compareFirst?onCancelCompare:onCompare}>
-        {compareFirst?L('Annuler la comparaison','Cancel comparison'):L('Comparer avec un autre pays','Compare with another country')} {compareFirst?<X size={14}/>:<ArrowRight size={14}/>}
-      </button>}
-      <button type="button" onClick={() => onFiche(pays.id)} className="panneau-fiche" aria-label={L('Ouvrir la fiche complète','Open the full profile')}>
-        {L('Fiche pays','Country profile')}
-        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-      </button>
-      <a className="atlas-insight-link" href={'/'+lang+'/atlas/'+slugPays(tr(pays.name,lang))+'#national-profile-sources'}>{L('Données et sources','Data and sources')} <ArrowRight size={14} aria-hidden="true"/></a>
-      {compareBasis&&<a className="atlas-insight-link" href={'/'+lang+'/'+L('donnees','data')+'?nmetric='+compareBasis+'&na='+pays.iso2+'#national-comparison'}>{L('Comparer ce pays','Compare this country')} <ArrowRight size={14} aria-hidden="true"/></a>}
-      </div>
-      {compareFirst&&<p className="atlas-pair-note" role="status">{L('Choisissez un second pays sur la carte ou dans le classement.','Choose a second country on the map or in the ranking.')}</p>}
-      {!indicateur?.key.startsWith('national-')&&<NationalAtlasCountry iso2={pays.iso2} lang={lang} showEstimate={indicateur?.key!=='effectif'}/>}
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mt-4">
-        {releve.map((r, i) => (
-          <div key={i}>
-            <dt className="text-[10px] leading-snug" style={{ color: 'var(--label)' }}>{r.l}</dt>
-            <dd className="font-serif font-bold text-[15px] tabular-nums text-slate-900">{r.v}{r.url&&<small className="atlas-panel-source"><a href={r.url}>{r.source}</a></small>}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-4 pt-3.5 border-t space-y-3" style={{ borderColor: 'var(--rule)' }}>
-        {ratifies !== null && (
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-[11px]" style={{ color: 'var(--label)' }}>
-              {L("Dépôts auprès de l’UA", 'Deposits with the AU')}
-            </span>
-            <span className="font-serif font-bold tabular-nums text-slate-900">{ratifies}<span className="text-[11px] font-semibold" style={{ color: 'var(--muted)' }}> / 6</span></span>
-          </div>
-        )}
-        {cer.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] me-1" style={{ color: 'var(--label)' }}>{L('CER', 'RECs')}</span>
-            {cer.map(k => <span key={k} className="panneau-cer">{recNames[k] ? tr(recNames[k], lang) : k}</span>)}
-          </div>
-        )}
-        {ouverture && (
-          <div className="flex items-start gap-2">
-            <Star className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${visaOpenTiers[ouverture.tier].dot}`} aria-hidden="true" />
-            <span className="text-[11px] leading-snug" style={{ color: 'var(--ink-soft)' }}>
-              {tr(visaOpenTiers[ouverture.tier].label, lang)}
-            </span>
-          </div>
-        )}
-      </div>
-
-    </aside>
-  );
-};
 
 // Le palmares de la couche affichee : les cinq premiers, les trois derniers.
 //
@@ -3580,91 +2887,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
 //
 // Il se recompose a chaque changement de couche : c’est ce qui donne au bouton
 // de question une consequence visible, au-dela du repeignage de la carte.
-const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection, pairInfo }) => {
-  const L = faireL(lang);
-  const categoriel = Array.isArray(indicateur?.categories);
-  const rankingTitle=L('Classement des pays : ','Country ranking: ')+(metricLabel||tr(indicateur?.label,lang));
 
-  // Un pays ne porte pas sa region : c’est `countryData` qui la lui donne, par
-  // la cle sous laquelle il est range. On part donc du decoupage, pas du pays.
-  const rangs = useMemo(() => {
-    if (categoriel || !indicateur?.get) return null;
-    const pays = region ? (countryData[region] || []) : Object.values(countryData).flat();
-    return pays
-      .map(c => ({ id: String(c.id), nom: tr(c.name, lang) || c.name?.fr, v: indicateur.get(c) }))
-      .filter(x => Number.isFinite(x.v))
-      .sort((a, b) => b.v - a.v);
-  }, [indicateur, categoriel, region, lang]);
-
-  const [complete,setComplete] = useState(false);
-  if (!rangs?.length) return null;
-  const showAll = complete || rangs.length<=8;
-
-  const tete = rangs.slice(0, 5);
-  const queue = rangs.slice(-3);
-  const max = tete[0].v || 1;
-  // La branche a unite concatenait la valeur BRUTE : « 17.7% » en francais, ou
-  // la decimale se marque par une virgule. Le defaut ne se voyait pas tant que
-  // ces valeurs restaient dans une colonne de chiffres ; il saute aux yeux des
-  // qu une phrase les reprend. Les deux branches passent par le meme format.
-  // Les deux branches passent par le même format : la branche à unité
-  // concaténait la valeur brute, ce qui donnait « 17.7% » en français.
-  const fmt = v => formatNumber(v,lang)+(indicateur.unit?' '+indicateur.unit:'');
-  const scope = region ? countryData[region] || [] : Object.values(countryData).flat();
-  const omitted = scope.filter(c=>!Number.isFinite(indicateur.get(c)));
-  const pairLink=pairInfo&&atlasComparisonPath(lang,pairInfo.layer,region,scope.find(c=>String(c.id)===String(selection))?.iso2);
-
-  const Ligne = ({ r }) => (
-    <li>
-      <button
-        type="button"
-        onClick={() => onChoisir?.(r.id)}
-        aria-current={selection === r.id ? 'true' : undefined}
-        className="classement-ligne w-full text-start"
-      >
-        <span className="classement-rang tabular-nums">{rangs.findIndex(x=>x.v===r.v)+1}</span>
-        <span className="classement-nom">{r.nom}</span>
-        <span className="classement-jauge" aria-hidden="true">
-          <span style={{ width: `${Math.max(0, (r.v / max) * 100)}%` }} />
-        </span>
-        <span className="classement-valeur tabular-nums">{fmt(r.v)}</span>
-      </button>
-    </li>
-  );
-
-  return (
-    <section className="bg-white border border-slate-200 overflow-hidden" aria-label={rankingTitle}>
-      <div className="px-6 md:px-8 pt-5 pb-3 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-serif font-bold text-lg text-slate-900 leading-snug">
-          {rankingTitle}
-        </h2>
-        <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
-          {region?tr(regionLabels[region],lang):L('Afrique','Africa')} · {rangs.length} {L('pays classés', 'countries ranked')}
-        </span>
-      </div>
-      <div className="px-6 md:px-8 pb-4 text-sm">
-        <p>{L('Couverture','Coverage')} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values')} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
-        {pairLink&&<p className="mt-2"><a className="underline font-semibold" href={pairLink}>{L('Comparer les deux classements','Compare the two rankings')}</a></p>}
-        {omitted.length>0 && <details className="hub-disclosure">
-          <summary>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</summary>
-          <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
-          <small>{L('Ces pays restent hors classement. Une donnée absente ne vaut pas zéro.','These countries are excluded from the ranking. Missing observations are not zeroes.')}</small>
-        </details>}
-      </div>
-      {rangs.length>8 && <button type="button" className="rank-expand print:hidden" aria-expanded={complete} onClick={()=>setComplete(!complete)}>
-        {complete ? L('Vue courte','Short view') : L('Voir tout le classement','View full ranking')}
-        <ChevronDown aria-hidden="true" size={16}/>
-      </button>}
-      <ol className="px-6 md:px-8 pb-3 space-y-1">
-        {(showAll ? rangs : tete).map(r => <Ligne key={r.id} r={r} />)}
-      </ol>
-      {!showAll && <div className="px-6 md:px-8 pb-5">
-        <span className="surtitre">{L('En bas du classement', 'At the bottom')}</span>
-        <ol className="space-y-1">{queue.map(r => <Ligne key={r.id} r={r}/>)}</ol>
-      </div>}
-    </section>
-  );
-};
 
 // La refonte de la fiche pays a été retirée, à sa demande.
 //
@@ -3739,44 +2962,26 @@ const atlasLayers = [
   })),
   {cle:'corridors',question:{fr:'Corridors et déplacements',en:'Corridors and displacement'}}
 ];
-const atlasGroups=[
-  [{fr:'Population et mobilité',en:'Population and mobility'},['national-citizenship','national-birth','accueil','effectif','femmes','femmes-effectif']],
-  [{fr:'Économie',en:'Economy'},['argent','argent-usd']],
-  [{fr:'Protection et déplacements',en:'Protection and displacement'},['refugies','refugies-taux','deplace','deplace-taux','climat','climat-taux','corridors']],
-  [{fr:'Gouvernance et mesure',en:'Governance and measurement'},['ouvre','ratifie','compte']],
-  [{fr:'Enquêtes',en:'Surveys'},opinionLayers.map(o=>o.cle)],
-  [{fr:'Communautés régionales',en:'Regional communities'},Object.keys(recNames).map(k=>'cer-'+k)],
-  [{fr:'Couverture documentaire',en:'Documentary coverage'},['national-coverage']]
-];
-function AtlasControl({lang,value,onChange}){
-  const L=faireL(lang);
-  const title=L('Vue de la carte','Map view');
-  const groups=atlasGroups.map(([name,keys])=>({
-    title:tr(name,lang),
-    options:keys.map(key=>{
-      const layer=atlasLayers.find(x=>x.cle===key);
-      return {key,group:tr(name,lang),label:(layer.rec?tr(recNames[layer.rec],lang)+' · ':'')+tr(layer.question,lang),
-        hint:key==='national-birth'?L('Naissance, pays de naissance, migration durée de vie','Birthplace, country of birth, lifetime migration'):key==='national-citizenship'?L('Nationalité, citoyenneté, étrangers','Citizenship, nationality, foreign nationals'):''};
-    })
-  }));
-  const options=groups.flatMap(g=>g.options);
-  return <MenuSheet kind="browse-atlas" lang={lang} title={L('Choisir une carte','Choose a map')} subtitle={title}
-    label={L('Carte : ','Map: ')+(options.find(o=>o.key===value)?.label||title)} icon={MapIcon} items={options}
-    current={value} onChoose={onChange}/>;
 
-}
+
 function AtlasRoutes({lang,go,corridorContent,corridorFailed,focal=false}){
   const L=faireL(lang);
   const [filter,setFilter]=useState('intra');
   const [running,play]=useState(false);
   return <section id="corridor-maps" tabIndex={-1} className="corridor-maps">
-    <label className="control-select corridor-subject"><span>{L('Vue de la carte','Map view')}</span>
+    {focal?<div className="corridor-view-picker print:hidden" role="group" aria-label={L('Objet cartographié','Mapped phenomenon')}>
+      {[
+        ['intra','Stocks de résidents','Resident stocks','Où les migrants résident-ils ?','Where do migrants live?'],
+        ['deplacement','Destinations de protection','Protection destinations','Où trouve-t-on refuge ?','Where do people seek refuge?'],
+        ['routes','Routes observées','Monitored routes','Quels espaces de circulation sont suivis ?','Which areas of circulation are monitored?']
+      ].map(([key,fr,en,frQ,enQ])=><button key={key} type="button" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}><strong>{L(fr,en)}</strong><span>{L(frQ,enQ)}</span></button>)}
+    </div>:<label className="control-select corridor-subject"><span>{L('Vue de la carte','Map view')}</span>
       <select value={filter} onChange={e=>{setFilter(e.target.value);play(false)}}>
         <option value="intra">{L('Stocks de résidents','Resident stocks')}</option>
         <option value="deplacement">{L('Destinations de protection','Protection destinations')}</option>
         <option value="routes">{L('Routes observées','Monitored routes')}</option>
       </select>
-    </label>
+    </label>}
     <div hidden={filter!=='intra'}>{corridorContent?<corridorContent.default lang={lang} focal={focal}/>:<CorridorLoading lang={lang} failed={corridorFailed}/>}</div>
     {filter!=='intra'&&<div className="atlas-routes">
       <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
@@ -3800,307 +3005,13 @@ function AtlasRoutes({lang,go,corridorContent,corridorFailed,focal=false}){
       <p>{tr(corridorCaveat,lang)}</p>
       <Sources lang={lang} items={corridorReferences}/>
     </aside>
-      {!go&&<a className="case-jump" href="#corridor-cases">{L('Voir les études de cas','See case studies')}<ArrowRight size={16} aria-hidden="true"/></a>}
-    {go&&<button className="atlas-jump" type="button" onClick={go}>{L('Lire les études de cas et l’analyse des corridors','Read the case studies and corridor analysis')}<ArrowRight size={16}/></button>}
+      {!go&&<a className="corridor-next-reading" href="#corridor-field-observations">{L('Examiner les données nationales','Explore national data')}<ArrowRight size={16} aria-hidden="true"/></a>}
+    {go&&<button className="atlas-jump" type="button" onClick={go}>{L('Approfondir l’analyse des corridors','Read the corridor analysis')}<ArrowRight size={16}/></button>}
   </section>;
 }
 
-const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtlas, setVoletMobilites, setSousOngletGouvernance,
-                    activeSubRegion, setActiveSubRegion, searchTerm, setSearchTerm,
-                    scope, display, exportCountriesCSV }) => {
-  const L = faireL(lang);
-  // La couche est pilotée depuis l'application : une carte d'accueil doit
-  // pouvoir l'avoir déjà choisie quand l'Atlas s'ouvre.
-  const [coucheCle, setCoucheCle] = [coucheAtlas, setCoucheAtlas];
-  const [paysOuvert, setPaysOuvert] = useState(null);
-  const panelOrigin=useRef(null);
-  useEffect(()=>{
-    if(paysOuvert && !scope.some(c=>c.id===paysOuvert))setPaysOuvert(null);
-  },[scope,paysOuvert]);
-  const browseCountry = id => {
-    if(!document.activeElement?.closest('.panneau-pays'))panelOrigin.current=document.activeElement;
-    setPaysOuvert(id);
-    if (activeSubRegion!=='all' && countryRegionMap[id]!==activeSubRegion) setActiveSubRegion('all');
-  };
-  const closePanel=useCallback(()=>{
-    const id=paysOuvert, origin=panelOrigin.current;
-    setPaysOuvert(null);
-    requestAnimationFrame(()=>{
-      if(origin?.isConnected&&origin!==document.body&&typeof origin.focus==='function')origin.focus({preventScroll:true});
-      else document.querySelector('[data-country-id="'+id+'"]')?.focus({preventScroll:true});
-    });
-  },[paysOuvert]);
-  const couche = atlasLayers.find(c => c.cle === coucheCle) || atlasLayers[0];
-  const routes = couche.cle==='corridors';
-  const community = couche.rec && regionalCommunities(lang).find(c=>c.id===couche.rec);
-  const indicateur = (routes ? atlasLayers[0] : couche).ind();
-  const {data:corridorContent,failed:corridorFailed}=useCorpusRecord('corridors',routes);
-  const corridorRows=useMemo(()=>routes&&corridorContent?corridorContent.rankedCorridors(2024,30):[],[routes,corridorContent]);
-  const chooseLayer=key=>{setCoucheCle(key);setSearchTerm('');if(key==='corridors'){setPaysOuvert(null);setActiveSubRegion('all')}};
-  const nationalLayer=couche.cle.startsWith('national-');
-  const atlasReport=routes?{id:'corridors',items:corridorRows}:nationalLayer?{id:'national-map',layer:couche.cle,items:scope}:{id:'atlas',layer:couche.cle,items:scope,community};
-
-  const plain = couche.plain || indicateur.plain;
-  const hint = couche.hint || indicateur.hint;
-
-  // Changer de sous-region recadre la planche : on ne regarde plus le continent
-  // en entier avec cinq pays eclaires, on regarde la region seule.
-  const regions = Object.keys(regionLabels);
-  const cadre = activeSubRegion === 'all' ? null : activeSubRegion;
-
-  // Country search always covers all 54 countries; selecting outside the
-  // current region returns the map to the continental scope.
-  const suggestions = useMemo(()=> searchTerm.trim().length<2 ? [] :
-    countryMatches(scopeCountries('all'),searchTerm,lang).slice(0,6),[searchTerm,lang]);
-  const pickCountry=c=>{browseCountry(c.id);setSearchTerm('')};
-
-  return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
-      <div className="atlas-tools">
-        <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
-        {!routes && <>
-          <label className="atlas-scope">
-            <span>{L('Région','Region')}</span>
-            <select value={activeSubRegion} onChange={e=>{setActiveSubRegion(e.target.value);setPaysOuvert(null);setSearchTerm('')}}>
-              {['all',...regions].map(r=><option key={r} value={r}>{r==='all'?L('Toute l’Afrique','All Africa'):tr(regionLabels[r],lang)}</option>)}
-            </select>
-          </label>
-
-        <div className="atlas-search">
-          <label htmlFor="atlas-country">{L('Pays','Country')}</label>
-          <div className="relative">
-          <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none"
-                  style={{ color: 'var(--label)' }} aria-hidden="true" />
-          <input id="atlas-country"
-            type="search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyDown={e=>{
-              if(e.nativeEvent.isComposing)return;
-              if(e.key==='Escape')setSearchTerm('');
-              if(e.key==='Enter' && suggestions.length===1)pickCountry(suggestions[0]);
-            }}
-            aria-label={L('Chercher un pays sur la carte', 'Search for a country on the map')}
-            placeholder={L('Nom ou code…', 'Name or code…')}
-            className="w-full text-[13px] ps-9 pe-3 py-2 border"
-            
-          />
-          {searchTerm.trim().length>=2 && !suggestions.length && <p className="atlas-no-match" role="status">
-            {L('Aucun pays trouvé.','No country found.')}
-          </p>}
-          {suggestions.length > 0 && (
-            <ul className="absolute z-20 mt-1 w-full overflow-hidden border shadow-sm"
-                style={{ backgroundColor: 'var(--paper-raised)', borderColor: 'var(--rule)', borderRadius: 10 }}>
-              {suggestions.map(c => (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    onClick={() => pickCountry(c)}
-                    className="w-full text-start px-3 py-2 text-[13px] hover:bg-slate-50"
-                  >
-                    {tr(c.name, lang) || c.name?.fr}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        </div>
-        </>}
-      </div>
-      {['national-birth','national-citizenship'].includes(couche.cle)&&<p className="atlas-coverage-note note-source">{scope.filter(c=>Number.isFinite(indicateur.get(c))).length}/{scope.length} {L('pays renseignés. Les dates varient selon les recensements ; le gris indique un effectif non localisé, et non zéro.','countries reported. Dates vary by census; grey indicates an unlocated count, not zero.')}</p>}
-      {routes ? <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
-
-      {/* La carte et sa lecture. Choisir un pays ouvre le panneau a cote au
-          lieu de quitter l’ecran : le continent reste sous les yeux, le pays
-          choisi reste eclaire, et la comparaison d’un pays a l’autre se fait
-          sans aller-retour. */}
-      <div className="atlas-scene atlas-reading-scene" data-panneau={paysOuvert ? 'ouvert' : 'ferme'}>
-        <div className="atlas-carte">
-          <AfricaChoropleth key={couche.cle}
-            indicator={{ ...indicateur, plain, hint }}
-            lang={lang} region={cadre} selectedId={paysOuvert}
-            onSelect={(id)=>id===paysOuvert ? closePanel() : browseCountry(id)}
-            pairInfo={pairByKey(indicateur.key)}
-            overview={<AtlasInsight lang={lang} scope={scope} region={cadre} indicateur={indicateur} couche={couche} onChoisir={browseCountry} onLayer={chooseLayer}/>}
-            selectedPanel={paysOuvert&&countryById[paysOuvert]?<PanneauPays pays={countryById[paysOuvert]} lang={lang} text={text} indicateur={indicateur}
-              onBrowse={browseCountry} onFermer={closePanel} pairInfo={PAIRED_LAYERS[couche.cle]} onLayer={chooseLayer} onFiche={ouvrirPays} scope={scope}/>:null}
-          />
-        </div>
-      </div>
-
-      {/* Ce que la couche montre, d’ou elle le tient, et par ou continuer.
-
-          La provenance manquait. Chaque couche portait pourtant la sienne —
-          « UN DESA, 2024 », « BAD/CUA, 2024 », « IDMC » — passee a la carte et
-          jamais affichee. La porte d’entree du site montrait donc un chiffre
-          par pays sans dire d’ou il venait ni de quand il datait, sur une
-          plateforme dont la premiere regle est qu’un chiffre sans annee ne se
-          lit pas. */}
-      <div className="atlas-source-row flex flex-wrap items-baseline justify-between gap-4 pt-1 border-t" style={{ borderColor: 'var(--rule)' }}>
-        {/* La consigne de lecture et la provenance en UNE note, pas en deux
-            paragraphes. C’est la forme `.note-source` employée partout
-            ailleurs sur le site : un filet fin, un corps de note, la couleur
-            d’étiquette. Elles disaient comment lire un aplat et d’où il vient
-            — cela se met en note, pas en texte courant. */}
-          <div className="map-reading">
-            {community ? <Sources lang={lang} items={community.sources}/> :
-              PAIRED_LAYERS[couche.cle] ? <Sources lang={lang} items={PAIRED_LAYERS[couche.cle].source}/> : hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:nationalLayer?L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'):layerSource(couche.cle)}]}/>}
-
-          </div>
-        {/* Une couche sans destination repond ici meme : le bouton ne s’affiche
-            que s’il mene reellement quelque part. */}
-        {couche.mene && (
-          <button
-            type="button"
-            onClick={() => {
-              // La question posee sur la carte doit retomber sur le volet qui y
-              // repond, pas sur la premiere page de la section.
-              if (couche.volet) setVoletMobilites?.(couche.volet);
-              if (couche.sousOnglet) setSousOngletGouvernance?.(couche.sousOnglet,couche.rec);
-              allerVers(couche.mene);
-            }}
-            className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest"
-            style={{ color: 'var(--accent-deep)' }}
-          >
-            {community ? L('Fiche de la communauté','Community profile')+' · '+tr(recNames[community.id],lang) : L('Analyse thématique', 'Thematic analysis')}
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        )}
-      </div>
-      </>}
-      {(!routes||corridorContent)&&<BarreSection lang={lang} report={atlasReport}>
-        {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))}/> :
-        community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
-        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>nationalAtlasCSVRow(c.iso2,tr(c.name,lang),nationalIndex[c.iso2],couche.cle,lang))))}/><a href="/data/national-sources/observations.zip" download className="barre-section-csv">{L('Toutes les observations nationales (ZIP : CSV)','All national observations (ZIP: CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
-      </BarreSection>}
-      {!routes && <>
-      {/* Le palmares de la couche courante.
-
-          Une carte repond « ou », un classement repond « qui » — et la question
-          posee en haut de page commence par « qui ». Les cinq premiers et les
-          trois derniers, cliquables : la reponse devient un chemin vers le pays
-          plutot qu’une image a contempler. Il se recompose a chaque changement
-          de couche, ce qui donne au bouton une consequence visible. */}
-      {!nationalLayer&&<ClassementCouche
-        lang={lang}
-        indicateur={indicateur}
-        metricLabel={tr(couche.question,lang)}
-        pairInfo={pairByKey(indicateur.key)}
-        region={cadre}
-        onChoisir={browseCountry}
-        selection={paysOuvert}
-      />}
-
-      {/* L’ensemble, sous le detail. La carte repond pays par pays ; ce releve
-          repond pour le cadrage choisi — le continent, ou la sous-region qu’on
-          vient de selectionner. */}
-      <section className="bg-white border border-slate-200 overflow-hidden">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 px-6 md:px-8 pt-6 pb-4">
-          <div>
-            <span className="surtitre">
-              {activeSubRegion === 'all'
-                ? L("Vue d’ensemble du continent", 'Continental overview')
-                : L("Vue d’ensemble de la sous-région", 'Sub-regional overview')}
-            </span>
-            <h2 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">{L("Indicateurs démographiques et économiques","Demographic and economic indicators")} · {display.name}</h2>
-          </div>
-          <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
-            {display.countryCount}{' '}
-            {L('pays','countries')} · 2024
-          </span>
-        </div>
-
-        <dl className="atlas-summary grid md:grid-cols-4 border-t border-slate-100">
-          {[
-            {v:formatNumber(display.stock,lang),l:L('Migrants internationaux résidents','Resident international migrants')},
-            {v:pourCent(display.female,lang),l:L('Femmes parmi ces résidents','Women among these migrants')+' · '+formatNumber(display.female_count,lang)},
-            {v:pourCent(display.remittances,lang),l:L('Transferts reçus, médiane en % du PIB','Remittances received, median % of GDP')},
-            {v:display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e9,lang)+' '+L('Md USD','bn USD'),l:L('Transferts reçus, somme observée','Remittances received, observed sum')+' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+L('pays','countries')},
-          ].map((k, i) => (
-            <div key={i} className="tuile-agregat">
-              <dt>{k.l}</dt>
-              <dd className="font-serif font-bold tabular-nums">{k.v}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {display.distribution && (
-          <div className="px-6 md:px-8 py-4 border-t border-slate-100">
-            <p className="mb-2">{L('Répartition géographique des migrants originaires des 54 pays', 'Geographical distribution of migrants from the 54 countries')}</p>
-            <div className="flex flex-wrap justify-between gap-2 text-[11px] font-bold mb-2">
-              <span style={{ color: 'var(--accent-deep)' }}>
-                {tr(display.distribution[0].label, lang)} ({pourCent(display.distribution[0].value,lang)})
-              </span>
-              <span style={{ color: 'var(--label)' }}>
-                {tr(display.distribution[1].label, lang)} ({pourCent(display.distribution[1].value,lang)})
-              </span>
-            </div>
-            <div className="h-2.5 w-full flex overflow-hidden" style={{ backgroundColor: 'var(--rule)', borderRadius: 999 }}>
-              <div style={{ width: display.distribution[0].value+'%', backgroundColor: 'var(--accent)' }} />
-              <div style={{ width: display.distribution[1].value+'%', backgroundColor: 'var(--rule-strong)' }} />
-            </div>
-          </div>
-        )}
-
-        <div className="px-6 md:px-8 py-4 border-t border-slate-100" style={{ backgroundColor: 'var(--paper-sunk)' }}>
-          <Prose className="text-[12px] leading-relaxed" style={{ color: 'var(--ink-soft)' }} lang={lang}>
-            {text.comparative_view_desc}{' '}
-            {L(`La médiane retient les valeurs observées en 2024 (${display.remittanceCoverage} pays sur ${display.countryCount}). Le montant additionne uniquement les ${display.remittanceUSDCoverage} pays renseignés ; il ne constitue pas un total exhaustif.`,
-              `The median uses the 2024 observations (${display.remittanceCoverage} of ${display.countryCount} countries). The amount sums only the ${display.remittanceUSDCoverage} reporting countries; it is not an exhaustive total.`)}
-          </Prose>
-          <Sources lang={lang} items={[
-            {label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url},
-            {label:L('Banque mondiale · Transferts personnels reçus','World Bank · Personal remittances received'),url:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS'},USD_SOURCE
-          ]}/>
-        </div>
-      </section>
-      <EditorialDepth title={L('Indicateurs et sources des fiches pays','Country profile indicators and sources')}><Reperes hideTitle
-        lang={lang}
-        chapo={{ fr: "Comment lire cette section", en: 'How to read this section' }}
-        titre={{ fr: "Indicateurs et sources des fiches pays",
-                 en: 'Country profile indicators and sources' }}
-        chapeau={{
-          fr: "Choisissez un pays pour ses données ou une région pour les agrégats harmonisés. Les observations nationales gardent leur champ.",
-          en: "Choose a country to see its figures or a region to see how harmonised series are combined. National observations retain their own scope.",
-        }}
-        notions={[
-          {mot:{fr:"Stock de migrants internationaux",en:"International migrant stock"},sens:{fr:"Nombre de résidents à une date donnée. Une variation du stock ne mesure pas les entrées de l’année.",en:"Residents at a given date. A change in stock does not measure annual arrivals."}},
-          {mot:{fr:"Part intra-africaine",en:"Intra-African share"},sens:{fr:"Le calcul porte sur les migrants originaires des 54 pays. La proportion continentale ne permet pas de déduire celle d’un pays.",en:"The calculation covers migrants from the 54 countries. The continental share cannot be used to infer a national share."}},
-          {mot:{fr:"Ouverture des visas",en:"Visa openness"},sens:{fr:"Le score national AVOI est multiplié par 100. Il décrit les conditions de visa pour les autres nationalités africaines.",en:"National AVOI scores are multiplied by 100. They describe visa requirements for other African nationalities."}},
-
-        ]}
-        colonnes={[
-          { fr: "Famille d’indicateurs", en: 'Family of indicators' },
-          { fr: 'Source statistique', en: 'Statistical source' },
-          { fr: 'Précisions méthodologiques', en: 'Methodological notes' },
-        ]}
-        lignes={[
-          { source: { fr: 'Démographie', en: 'Demography' },
-            mesure: { fr: 'Instituts et administrations nationales ; UN DESA, révision 2024 (série harmonisée).', en: 'National statistical offices and administrations; UN DESA, 2024 revision (harmonised series).' },
-            angle: { fr: "Naissance, nationalité et résidence selon la source ; les stocks de deux années ne s’additionnent pas pour calculer un flux.", en: 'Birthplace, citizenship and residence depend on the source; stocks from two years cannot be added to calculate a flow.' } },
-          { source: { fr: 'Mobilité contrainte', en: 'Forced mobility' },
-            mesure: { fr: 'IDMC et HCR.', en: 'IDMC and UNHCR.' },
-            angle: { fr: "Périmètres distincts. Effectifs et ratios pour 100 000 habitants ; populations à mi-année UN DESA 2024 et Banque mondiale 2025.", en: 'Distinct monitoring scopes. Counts and rates per 100,000 residents; mid-year populations from UN DESA 2024 and World Bank 2025.' } },
-          { source: { fr: 'Économie', en: 'Economy' },
-            mesure: { fr: 'Banque mondiale.', en: 'World Bank.' },
-            angle: {fr:"Transferts personnels et rémunération des salariés : montant en USD courants et part du PIB.",en:"Personal transfers and compensation of employees: current USD amount and GDP share."} },
-          { source: { fr: 'Droit', en: 'Law' },
-            mesure: { fr: "Listes officielles de statut de l’Union africaine.", en: 'Official African Union status lists.' },
-            angle: { fr: "La matrice comptabilise les dépôts, distincts des signatures.", en: 'The matrix counts deposits separately from signatures.' } },
-        ]}
-        pied={{
-          fr: "Les fiches pays indiquent les années disponibles. Les comparaisons entre cartes doivent retenir les pays renseignés dans les deux séries et tenir compte des unités et populations de référence.",
-          en: "Country profiles show observation years. Map comparisons should retain countries reported in both series and account for units and reference populations.",
-        }}
-      /></EditorialDepth>
-      </>}
-
-    </div>
-  );
-};
+const TabAtlas=React.lazy(()=>import('./PageAtlas.jsx'));
+const PageProfile=React.lazy(()=>import('./PageProfile.jsx'));
 
 const AtlasJump = ({lang,layer,label}) => {
   const go = React.useContext(AtlasNavigation);
@@ -4126,17 +3037,7 @@ const continentalAvoiAvg = (() => {
 // les cinquante-trois autres, pas contre une moyenne. Les entités sans donnée sur
 // un indicateur sortent de la série de cet indicateur seulement — un pays qui n’a
 // pas de série de transferts garde son rang démographique.
-const seriesContinentales = (() => {
-  const tous = Object.values(countryData).flat();
-  return {
-    stock:        tous.map(c => c.stock),
-    part:         tous.map(c => c.evolution),
-    female:       tous.map(c => c.female),
 
-    remittances: year => tous.map(c=>remittanceAt(c,year)).filter(Number.isFinite),
-    labour:       tous.map(c => c.labour_participation),
-  };
-})();
 
 const indicatorThemes = [
   {
@@ -4261,108 +3162,27 @@ const TabHome = ({ text, lang }) => (
 // d’angle : il s’affiche en texte et en pictogramme, sans note ordinale de robustesse.
 // ---------------------------------------------------------------------------
 
-const EVIDENCE_TIERS = {
-  "🟢": { rank: 4, color: 'var(--tier-4)', Icon: CheckCircle2, label:{fr:'Étayé',en:'Supported'} },
-  "🟡": { rank: 3, color: 'var(--tier-3)', Icon: HelpCircle, label:{fr:'À nuancer',en:'Needs qualifying'} },
-  "🟠": { rank: 2, color: 'var(--tier-2)', Icon: AlertTriangle, label:{fr:'Insuffisamment étayé / à préciser',en:'Insufficient support / needs clarification'} },
-  "🔴": { rank: 1, color: 'var(--tier-1)', Icon: XCircle, label:{fr:'Non étayé / contredit',en:'Not substantiated / contradicted'} },
-};
-const tierOf = (level) => EVIDENCE_TIERS[level] || { rank: 0, color: 'var(--ink-mute)', Icon: MinusCircle };
+
+
 
 // Verdict icon: categorical, not a numerical score of evidence quality.
-const VerdictMark = ({ level, className = "" }) => {
-  const { Icon, color } = tierOf(level);
-  return <Icon className={`w-3.5 h-3.5 shrink-0 ${className}`} style={{color}} aria-hidden="true" />;
-};
 
-const evidenceCategoryIcons = {
-  "G\u00e9ographie & Flux": Globe,
-  "D\u00e9mographie": Users,
-  "R\u00e9fugi\u00e9s & S\u00e9curit\u00e9": ShieldAlert,
-  "Politiques & Gouvernance": Scale,
-  "\u00c9conomie & Diasporas": Briefcase,
-  "Climat & Environnement": Leaf,
-  "Concepts & Aspirations": Brain,
-  "M\u00e9thodologie & Donn\u00e9es": Database,
-};
+
+
 
 // Pastille de filtre : filet fin sur papier, encre pleine lorsqu’elle est retenue.
 
 
 // Dossier d’une affirmation : citation, verdict, donnees, puis l’appareil critique.
-const ClaimHeading = ({fiche,lang,printComplete=false,plate=false}) => {
-  const t=tierOf(fiche.confidence_level);
-  const VerdictIcon=t.Icon;
-  const CatIcon=evidenceCategoryIcons[fiche.category.fr]||Globe;
-  const L=faireL(lang);
-  return <header className="claim-heading px-6 md:px-8 pt-6 pb-5">
-        <div className="claim-metadata">
-          <span className="claim-category">{!plate&&<CatIcon size={15} aria-hidden="true"/>}{tr(fiche.category,lang)}</span>
-          <span className="claim-verdict" style={{'--verdict-tone':t.color}}>
-            <VerdictIcon size={16} aria-hidden="true"/> {tr(fiche.verdict,lang)}
-          </span>
-        </div>
-        <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900">{tr(fiche.narrative,lang)}</blockquote>
-        {!plate&&<p className="text-xs text-slate-500 mt-2">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p>}
-        {!plate&&!printComplete&&<PermanentLink key={fiche.id+lang} lang={lang} path={claimPath(lang,fiche.id)} label={L('Lien de cette affirmation','Link to this claim')}/>}
-  </header>;
-};
 
-const ClaimResult = ({fiche,lang,plate=false}) => {
-  const L=faireL(lang);
-  return <section className={'claim-result'+(plate?' claim-result--plate':' px-6 md:px-8 py-5')} aria-label={L('Ce que montrent les données','What the data show')}>
-    <p className="surtitre">{L('Ce que montrent les données','What the data show')}</p>
-    <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
-    {String(fiche.id)==='001'&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays · 2024','Destinations of migrants from the 54 countries · 2024')}</span></figcaption><div className="claim-share-labels"><div><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{L('Dans un autre des 54 pays','In another of the 54 countries')}</span></div><div><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{L('Hors des 54 pays','Outside the 54 countries')}</span></div></div><div aria-hidden="true" className="analytic-share" style={{'--share':INTRA_AFRICAIN_UA.part+'%'}}/></figure>}
-    {String(fiche.id)==='002'&&<figure className="claim-populations"><figcaption>{L('Deux populations qui se recoupent · 2024','Two overlapping populations · 2024')}</figcaption><div><strong>{formatNumber((INTRA_AFRICAIN_UA.residentsPerimetreBilateral/1e6).toFixed(1),lang)} M</strong><span>{L('Résidents dans les 54 pays','Residents in the 54 countries')}</span></div><div><strong>{formatNumber((INTRA_AFRICAIN_UA.partants/1e6).toFixed(1),lang)} M</strong><span>{L('Originaires des 54 pays','Originating from the 54 countries')}</span></div><small>{L('Stocks de migrants internationaux · ne pas additionner','International migrant stocks · do not add')}</small></figure>}
-    
-  </section>;
-};
+
+
 // Reuse document URLs already cited elsewhere in the Hub, but only when
 // the title/year (and chapter or protocol where applicable) match exactly.
-const knownClaimSource=label=>label.includes('International Migrant Stock 2024')?IMS_SOURCE.url:
-  label.includes('Global Report on Internal Displacement 2026, country data, end of 2025')?PAIRED_LAYERS.deplace.source[0].url:
-  /\(2026\)\. Africa Visa Openness Report, annexe?x? 2\./i.test(label)?visaSource:
-  label.includes('Climate Change 2022: Impacts, Adaptation and Vulnerability, ch. 9, Africa')?'https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/':
-  /(?:CEDEAO|ECOWAS) \(1979\)\. (?:Protocole|Protocol) A\/P\.1\/5\/79\./.test(label)?'https://ecowas.int/wp-content/uploads/2024/08/PROTOCOL-RELATING-TO-FREE-MOVEMENT-OF-PERSONS.pdf':null;
-const ClaimSources = ({fiche,lang})=><Sources lang={lang} items={[...(fiche.source_links||[]),...tr(fiche.sources,lang).map(label=>{
-  const url=!label.includes('https://')&&knownClaimSource(label);
-  return url?label+' · '+url:label;
-})]} qualifyUnlinked/>;
 
-const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, withoutHeading=false, withoutResult=false }) => {
-  const L = faireL(lang);
-  return (
-    <article className="evidence-dossier bg-white border border-slate-200 break-inside-avoid">
-      {showBack && onBack && (
-        <button onClick={onBack} className="lg:hidden flex items-center gap-1.5 px-6 pt-5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-          <ChevronRight className="w-3 h-3 rotate-180" /> {L("Retour au registre", "Back to register")}
-        </button>
-      )}
-      {!withoutHeading&&<ClaimHeading fiche={fiche} lang={lang} printComplete={printComplete}/>}
-      {!withoutResult&&<ClaimResult fiche={fiche} lang={lang}/>}
-      <div className="claim-evidence-body">
-        {!withoutResult&&<ClaimSources fiche={fiche} lang={lang}/>}
-        <section className="claim-limits" aria-label={L('Limites de la preuve','Limits of the evidence')}>
-          <p className="surtitre flex items-center gap-1.5"><ShieldAlert size={15} aria-hidden="true"/>{L('Limites de la preuve','Limits of the evidence')}</p>
-          <Prose lang={lang}>{tr(fiche.limits,lang)}</Prose>
-        </section>
-        <section className="claim-notes">
-          <div className="depth-content">
-            <section><p className="surtitre">{L('Indicateurs mobilisés','Indicators used')}</p>
-              <ul className="claim-bullets">{tr(fiche.indicators,lang).map((ind,i)=><li key={i}>{ind}</li>)}</ul>
-            </section>
-            {!!tr(fiche.why_persists,lang)?.length&&<section><p className="surtitre">{L('Pistes d’interprétation du Hub','The Hub’s possible explanations')}</p>
-              <p className="claim-interpretation" data-editorial-hypothesis>{tr(fiche.why_persists,lang).join(' ')}</p>
-              <p className="note-source">{L('Ces pistes constituent des hypothèses de lecture. Elles ne mesurent ni la fréquence des affirmations dans le débat public ni les mécanismes de leur diffusion.','These are interpretative hypotheses. They measure neither the frequency of claims in public debate nor the mechanisms through which they circulate.')}</p>
-            </section>}
-          </div>
-        </section>
-        {!printComplete&&<p className="note-source print:hidden"><a href={lang==='fr'?'/fr/donnees/sources#national-sources':'/en/data/sources#national-sources'}>{L('Vérifier dans les dossiers nationaux','Check against national dossiers')}</a> · <a href={lang==='fr'?'/fr/donnees#national-comparison':'/en/data#national-comparison'}>{L('Comparer les mesures','Compare measures')}</a></p>}
-      </div>
-    </article>
-  );
-};
+
+
+
 
 function RouteChoice({href,current,onChoose,children,...props}){
   return <a href={href} aria-current={current||undefined} {...props} onClick={e=>{
@@ -4386,241 +3206,10 @@ const DataSwitch = ({lang,mode,go}) => (
 // The selected claim is the carousel's centre and the dossier's heading.
 // Only adjacent previews are mounted: navigation is linear, not a competing
 // lecture/selection interface. The content and permanent ID stay shared.
-function EvidenceCarousel({items,selected,choose,lang}) {
-  const L=faireL(lang);
-  const index=items.findIndex(f=>f.id===selected.id);
-  const previous=items[index-1],next=items[index+1];
-  const touch=useRef(null),stage=useRef(null);
-  const direction=useRef('forward');
-  const move=(i,fromSlide=false)=>{
-    if(!items[i]||i===index)return;direction.current=i<index?'back':'forward';choose(items[i].id);
-    if(fromSlide)requestAnimationFrame(()=>stage.current?.querySelector('.claim-carousel-current')?.focus({preventScroll:true}));
-    else if(i===0||i===items.length-1)requestAnimationFrame(()=>{if(document.activeElement?.matches('.claim-neighbor:disabled')||document.activeElement===document.body)stage.current?.focus({preventScroll:true});});
-  };
-  const edge=(fiche,direction)=>{
-    const isNext=direction===1;
-    const label=isNext?L('Affirmation suivante','Next claim'):L('Affirmation précédente','Previous claim');
-    const Arrow=isNext?ChevronRight:ChevronLeft;
-    return <button type="button" className="claim-neighbor" data-side={isNext?'next':'previous'}
-      disabled={!fiche} aria-label={label} onClick={()=>move(index+direction)}>
-      <span className="claim-neighbor-direction"><Arrow size={21} aria-hidden="true"/><span>{isNext?L('Suivante','Next'):L('Précédente','Previous')}</span></span>
-      {fiche&&<span className="claim-neighbor-title">{tr(fiche.narrative,lang)}</span>}
-    </button>;
-  };
-  return <section className="claim-carousel print:hidden" id="evidence-deck" ref={stage} role="region" aria-roledescription={L('carrousel','carousel')}
-    aria-label={L('Parcourir les affirmations','Browse claims')} tabIndex={-1}
-    onKeyDown={e=>{
-      if(!e.target.closest('.claim-neighbor')&&e.target!==e.currentTarget&&!e.target.matches('.claim-carousel-current'))return;
-      const dest={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:items.length-1}[e.key];
-      if(dest==null)return;e.preventDefault();move(dest,e.target.matches('.claim-carousel-current'));
-    }}>
-    <div className="claim-carousel-top claim-carousel-nav" data-single={items.length===1}>
-      {items.length>1&&edge(previous,-1)}
-      <span role="status" className="claim-position" aria-live="polite" aria-atomic="true">{L('Dossier','Claim')} <strong>{String(index+1).padStart(2,'0')}</strong> / {items.length}<span className="sr-only">. {tr(selected.narrative,lang)}</span></span>
-      {items.length>1&&edge(next,1)}
-    </div>
-    <div className="claim-carousel-track" data-single={items.length===1}>
-      <div className="claim-carousel-current" key={selected.id} data-direction={direction.current} data-result={selected.id} role="group" tabIndex={-1}
-        aria-roledescription={L('diapositive','slide')} aria-label={L('Affirmation','Claim')+' '+(index+1)+' / '+items.length}
-        onTouchStart={e=>{const p=e.changedTouches[0];touch.current=e.target.closest('a,button')?null:[p.clientX,p.clientY];}}
-        onTouchCancel={()=>{touch.current=null;}}
-        onTouchEnd={e=>{if(!touch.current)return;const p=e.changedTouches[0],dx=p.clientX-touch.current[0],dy=p.clientY-touch.current[1];touch.current=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(index+(dx<0?1:-1));}}>
-        <ClaimHeading fiche={selected} lang={lang} plate/>
-        <ClaimResult fiche={selected} lang={lang} plate/>
-        <div className="claim-plate-sources"><ClaimSources fiche={selected} lang={lang}/><p className="claim-strength">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p><PermanentLink key={selected.id+lang} lang={lang} path={claimPath(lang,selected.id)} label={L('Lien de cette affirmation','Link to this claim')}/></div>
-      </div>
-    </div>
-  </section>;
-}
-
-const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {
-  const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [activeTier, setActiveTier] = useState('All');
-  const [sortMode, setSortMode] = useState('sequence');   // legacy sort key 'robustness' groups editorial verdicts
-
-  // Les 70 dossiers de la version imprimee ne sont montes que le temps de
-  // l’impression : les garder en permanence coutait ~5 900 noeuds pour un
-  // onglet qui n’en affiche qu’un. flushSync garantit que le DOM est a jour
-  // avant que le navigateur ne capture la page.
-  const [isPrinting, setIsPrinting] = useState(false);
-  useEffect(() => {
-    const before = () => flushSync(() => setIsPrinting(true));
-    const after = () => setIsPrinting(false);
-    window.addEventListener('beforeprint', before);
-    window.addEventListener('afterprint', after);
-    return () => {
-      window.removeEventListener('beforeprint', before);
-      window.removeEventListener('afterprint', after);
-    };
-  }, []);
-
-  const categories = useMemo(() => [...new Set(evidenceCheckData.map(i => i.category.fr))], []);
-  const categoryLabel = (key) => {
-    const found = evidenceCheckData.find(i => i.category.fr === key);
-    return found ? tr(found.category, lang) : key;
-  };
-
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return evidenceCheckData
-      .filter(f => activeCategory === 'All' || f.category.fr === activeCategory)
-      .filter(f => activeTier === 'All' || f.confidence_level === activeTier)
-      .filter(f => !q
-        || sansAccents(tr(f.narrative, lang)).includes(sansAccents(q))
-        || sansAccents(tr(f.reality, lang)).includes(sansAccents(q))
-        || sansAccents(tr(f.category, lang)).includes(sansAccents(q)))
-      .sort((a, b) => {
-        if(sortMode==='sequence')return a.id.localeCompare(b.id);
-        if (sortMode === 'theme') {
-          const c = tr(a.category, lang).localeCompare(tr(b.category, lang));
-          if (c !== 0) return c;
-        }
-        return tierOf(a.confidence_level).rank - tierOf(b.confidence_level).rank;
-      });
-  }, [query, activeCategory, activeTier, lang, sortMode]);
-
-  // Le dossier n’est jamais vide : la premiere fiche du rail filtre est
-  // ouverte d’office, a toutes les largeurs. Le visiteur arrive donc sur une
-  // lecture, et non sur une invitation a choisir.
-  useEffect(() => {
-    if (!results.some(r => r.id === selectedId)) setSelectedId(results[0]?.id ?? null);
-  }, [results, selectedId]);
-
-  const selected = results.find(r => r.id === selectedId) || null;
-  const tierFilters = ["🟢", "🟡", "🟠", "🔴"];
-  const L = faireL(lang);
-  const tierName = level => tr(EVIDENCE_TIERS[level]?.label,lang)||level;
-
-  const selectedIndex=results.findIndex(r=>r.id===selectedId);
-  const following=results[selectedIndex+1];
-  const continueReading=()=>{
-    if(!following)return;
-    setSelectedId(following.id);
-    requestAnimationFrame(()=>{
-      const el=document.getElementById('evidence-deck');
-      el?.focus({preventScroll:true});
-      el?.scrollIntoView({block:'start',behavior:prefersReducedMotion()?'instant':'smooth'});
-    });
-  };
-  return (
-    <div className="verification-flow space-y-8 animate-in fade-in duration-500">
-      <PageHeader
-        badge={text.headers.evidence.badge}
-        plate={"Pl. III"}
-        lang={lang}
-        title={text.headers.evidence.title}
-        highlight={text.headers.evidence.highlight}
-        desc={text.headers.evidence.desc}
-        icon={Search}
-      />
-      <DataSwitch mode="evidence" lang={lang} go={go}/>
-      <div className="claim-workspace">
-
-        <div className="claim-tools print:hidden">
-        <div className="claim-search-row">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              id="claim-query" type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label={L('Rechercher parmi les affirmations v\u00e9rifi\u00e9es', 'Search the fact-checked claims')}
-              placeholder={L("Rechercher…", "Search…")}
-              className="w-full ps-9 pe-3 py-2.5 text-sm bg-transparent border border-slate-200 focus:outline-none"
-            />
-          </div>
-          <span className="claim-filter-count" role="status" aria-label={L('Affirmations correspondantes','Matching claims')}>{results.length}/{evidenceCheckData.length}</span>
-          {(query || activeCategory !== 'All' || activeTier !== 'All' || sortMode !== 'sequence') && (
-            <button className="filter-clear claim-reset" type="button" onClick={() => {
-              setQuery(''); setActiveCategory('All'); setActiveTier('All'); setSortMode('sequence');
-            }}><X size={15} aria-hidden="true" /><span>{L('Réinitialiser','Reset')}</span></button>
-          )}
-        </div>
-        <details className="claim-filter-disclosure">
-          <summary aria-label={L('Filtres et classement','Filters and sorting')}><span className="claim-filter-full">{L('Filtres et classement','Filters and sorting')}</span><span className="claim-filter-short" aria-hidden="true">{L('Filtres','Filters')}</span><ChevronDown size={17} aria-hidden="true"/></summary>
-        <div className="claim-selects">
-          <label><span>{L('Verdict éditorial','Editorial verdict')}</span>
-            <select aria-label={L('Verdict éditorial','Editorial verdict')} value={activeTier} onChange={e=>setActiveTier(e.target.value)}>
-              <option value="All">{L('Tous les verdicts','All verdicts')}</option>
-              {tierFilters.map(lv=><option key={lv} value={lv}>{tierName(lv)}</option>)}
-            </select>
-          </label>
-          <label><span>{L('Thème','Theme')}</span>
-            <select aria-label={L('Thème','Theme')} value={activeCategory} onChange={e=>setActiveCategory(e.target.value)}>
-              <option value="All">{L('Tous les thèmes','All themes')}</option>
-              {categories.map(c=><option key={c} value={c}>{categoryLabel(c)}</option>)}
-            </select>
-          </label>
-          <label><span>{L('Classer par','Sort by')}</span>
-            <select aria-label={L('Classer par','Sort by')} value={sortMode} onChange={e=>setSortMode(e.target.value)}>
-              <option value="sequence">{L('Ordre de lecture','Reading order')}</option>
-              <option value="theme">{L('Thème','Theme')}</option>
-              <option value="robustness">{L('Verdict éditorial','Editorial verdict')}</option>
-            </select>
-          </label>
-        </div>
-        </details>
-        </div>
-        {selected&&<EvidenceCarousel items={results} selected={selected} choose={setSelectedId} lang={lang}/>}
-        <p className="claim-scope">{L('Sélection éditoriale, non mesure de la fréquence des affirmations. Les verdicts portent sur les données examinées.','Editorial selection, not a measure of how widely claims are held. Verdicts refer to the evidence examined.')}</p>
-      </div>
-
-      {results.length === 0 ? (
-        <div className="bg-white border border-slate-200 p-10 text-center">
-          <Search className="w-6 h-6 mx-auto mb-3 text-slate-300" />
-          <Prose className="text-sm text-slate-500" lang={lang}>{L("Aucune affirmation ne correspond \u00e0 cette recherche.", "No claim matches this search.")}</Prose>
-        </div>
-      ) : (
-        <div className="print:hidden evidence-dossier-wrap" id="evidence-dossier" tabIndex={-1}>
-          {selected&&<div key={selected.id} className="fiche-entree">
-            <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} withoutHeading withoutResult/>
-          </div>}
-          {selected&&following&&<button type="button" className="claim-continue" onClick={continueReading}>
-            <span>{L('Dossier suivant','Next claim')}<strong>{tr(following.narrative,lang)}</strong></span><ArrowRight size={20} aria-hidden="true"/>
-          </button>}
-        </div>
-      )}
-
-      <BarreSection lang={lang} report={{id:'evidence',items:selected?[selected]:[]}}>
-        {results.length>1 && <ReportButton secondary lang={lang} report={{id:'evidence',items:results}}/>}
-        {results.length>0 && <CsvButton onClick={()=>exportEvidenceCSV(results)} label={tr({fr:'Résultats · CSV',en:'Results · CSV'},lang)}/>}
-      </BarreSection>
-
-      <Reperes
-        lang={lang}
-        titre={{ fr: "Critères d’appréciation des affirmations",
-                 en: 'Claim assessment criteria' }}
-        chapeau={{
-          fr: "Chaque fiche confronte une affirmation aux données examinées. Le verdict indique ce que ces données permettent d’en dire. La robustesse des preuves n’est pas cotée séparément. Les pistes d’interprétation demeurent des hypothèses.",
-          en: 'Each entry tests a claim against the evidence examined. The verdict describes what the evidence supports. Evidence strength is not rated separately. Suggested explanations remain hypotheses.'
-        }}
-        notions={[
-          { mot: EVIDENCE_TIERS['🟢'].label,
-            sens: { fr: "Les éléments examinés étayent l’affirmation telle qu’elle est formulée.", en: 'The evidence examined supports the claim as formulated.' } },
-          { mot: EVIDENCE_TIERS['🟡'].label,
-            sens: { fr: "Le fond tient, mais la formulation généralise, exagère ou omet une condition.", en: 'The substance holds, but the formulation generalises, overstates or drops a condition.' } },
-          { mot: EVIDENCE_TIERS['🟠'].label,
-            sens: { fr: "Les données disponibles sont insuffisantes, ou la formulation doit être précisée pour pouvoir trancher.", en: 'The available evidence is insufficient, or the claim needs clarification before it can be assessed.' } },
-          { mot: EVIDENCE_TIERS['🔴'].label,
-            sens: { fr: "Les résultats examinés ne soutiennent pas l’affirmation telle qu’elle est formulée. Selon la fiche, ils peuvent la contredire ou ne pas permettre de l’établir.", en: 'The results examined do not substantiate the claim as formulated. Depending on the entry, they may contradict it or fail to establish it.' } },
-        ]}
->
-        <p className="orientation-lead">{L('Le rapport Afrobarometer et la carte du Hub sur la libre circulation reprennent la même enquête dans 38 pays. Leur concordance vérifie la transcription,','The Afrobarometer report and the Hub’s free movement map draw on the same survey in 38 countries. Their agreement verifies transcription,')} <mark className="editorial-emphasis">{L('sans constituer une confirmation indépendante.','not independent corroboration.')}</mark></p>
-        <Sources lang={lang} items={readingFor('evidence',lang).refs}/>
-      </Reperes>
 
 
-      {/* Version imprimee : le registre filtre se deplie en dossiers successifs,
-          pour que l’export PDF reste exhaustif. */}
-      <div className="hidden print:block space-y-6">
-        {isPrinting && results.map(f => (
-          <EvidenceDossier key={f.id} fiche={f} lang={lang} onBack={null} showBack={false} printComplete/>
-        ))}
-      </div>
-    </div>
-  );
-};
+const loadEvidencePage=()=>import('./PageEvidence.jsx');
+const TabEvidenceCheck=React.lazy(loadEvidencePage);
 
 // Panneau de contrepoint : a cote de chaque cadre mondial, l’instrument
 // africain equivalent, ses dates, et les sources qui l’attestent.
@@ -4884,172 +3473,10 @@ const TabMobilites=React.lazy(loadMobility);
 const loadGovernance=()=>import('./PageGovernance.jsx');
 const TabGovernance=React.lazy(loadGovernance);
 
-const LibraryCard = ({ item, lang, essential = false }) => {
-  const CardTag = item.url ? 'a' : 'div';
-  const cardProps = item.url ? { href: item.url, target: "_blank", rel: "noopener noreferrer" } : {};
-  return (
-    <CardTag id={resourceAnchor('library',item.title)} data-reference="" data-result={item.title}
-      {...cardProps}
-      className={essential
-        ? `p-5 rounded-lg border border-amber-200 bg-amber-50 flex flex-col gap-2 transition-colors duration-200 ${item.url ? 'hover:border-amber-500 group cursor-pointer' : ''}`
-        : `p-4 rounded-lg border border-slate-200 bg-slate-50 flex flex-col gap-1.5 transition-colors ${item.url ? 'hover:border-amber-300 hover:bg-amber-50/50 group cursor-pointer' : ''}`}
-    >
-      {/* La nature et l’année passent en pied de fiche. La grille égalise la
-          hauteur d’une rangée ; le vide tombait donc sous la description des
-          fiches courtes — jusqu’à 95 px pendants. Poussées en bas, elles
-          alignent leur ligne d’une fiche à l’autre et le vide se range entre
-          le texte et elles, ce qui se lit comme une intention. L’ordre du
-          document ne bouge pas : on lit toujours la nature avant le titre. */}
-      <div className="fiche-nature flex items-center justify-between gap-2">
-        <span className="text-[9px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded-sm uppercase tracking-widest">{tr(item.type, lang)}</span>
-        {essential ? <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" /> : <span className="text-[9px] font-bold text-slate-400">{item.year}</span>}
-      </div>
-      <div className="flex items-start justify-between gap-2">
-        <span className={`font-bold text-slate-800 leading-snug group-hover:text-amber-900 ${essential ? 'text-sm' : 'text-xs'}`}>{item.title}</span>
-        {item.url && !essential && <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0 mt-0.5" />}
-      </div>
-      <Prose className={`text-slate-500 leading-relaxed text-xs ${essential ? 'flex-1' : ''}`} lang={lang}>{tr(item.desc, lang)}</Prose>
-      {essential && (
-        <span className="text-[10px] font-bold text-amber-700 flex items-center gap-1 mt-1">
-          {item.url ? <>{tr({ fr: 'Consulter', en: 'View source' }, lang)} <ExternalLink className="w-3 h-3" /></> : (tr({ fr: `Année ${item.year}`, en: `Year ${item.year}` }, lang))}
-        </span>
-      )}
-      {!item.url && <small className="text-xs">{tr(item.accessNote||{fr:'Lien public non identifié',en:'No public link identified'},lang)}</small>}
-    </CardTag>
-  );
-};
 
-const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children, entry=null }) => {
-  const [view,updateView]=useDocumentView('library',libraryData.length,Boolean(entry));
-  const {query:searchTerm,collection:activeFilter,type:filtreType,period:filtrePeriode,scope:activeScope}=view;
-  const seulementEssentielles=activeScope==='essential';
-  const FAMILLES_TYPE=LIBRARY_TYPE_GROUPS;
-  const PERIODES = {
-    recent: { fr: 'Depuis 2020', en: 'Since 2020', test: (a) => a >= 2020 },
-    dix:    { fr: '2010–2019', en: '2010–2019', test: (a) => a >= 2010 && a < 2020 },
-    avant:  { fr: 'Avant 2010', en: 'Before 2010', test: (a) => a < 2010 },
-  };
 
-  const totalDocs = libraryData.reduce((sum, s) => sum + s.items.length, 0);
-  const essentials = libraryData.flatMap(s => s.items.filter(i => i.essential));
-  // Le panneau de lecture annoncait « douze essentielles » ; elles sont
-  // quatorze. Le compte se prend sur la liste, comme le total juste au-dessus.
-  const nbEssentiels = essentials.length;
-
-  const query = searchTerm.trim().toLowerCase();
-  const matchesSearch=(item,section)=>!query||libraryMatches(item,section,query);
-
-  const passeType = (it) => {
-    if (filtreType === 'tous') return true;
-    return (FAMILLES_TYPE[filtreType]?.types || []).includes(it.type?.fr);
-  };
-  const passePeriode = (it) => {
-    if (filtrePeriode === 'toutes') return true;
-    const a = Number(it.year);
-    return !Number.isNaN(a) && PERIODES[filtrePeriode].test(a);
-  };
-  const retenu = (it,section) => matchesSearch(it,section) && passeType(it) && passePeriode(it)
-    && (!seulementEssentielles || it.essential);
-
-  const filteredSections = libraryData
-    .map((section, idx) => ({ ...section, idx, items: section.items.filter(it=>retenu(it,section.section)) }))
-    .filter(section => (activeFilter === 'all' || activeFilter === String(section.idx)) && section.items.length > 0);
-  const nbResultats = filteredSections.reduce((n, s) => n + s.items.length, 0);
-
-  const noResults = filteredSections.length === 0;
-
-  const L = faireL(lang);
-  const hasFilters = !!query || activeFilter!=='all' || filtreType!=='tous' || filtrePeriode!=='toutes';
-  const clearFilters=()=>updateView({query:'',collection:'all',type:'tous',period:'toutes',scope:'all'});
-  const scope=essential=>updateView({query:'',collection:'all',type:'tous',period:'toutes',scope:essential?'essential':'all'});
-  return (
-    <section className="library-editorial animate-in fade-in duration-500">
-      {children}
-      <header className="library-heading project-intro-heading">
-        <h1 className="amh-title-with-seal"><SectionSeal icon={BookOpen}/><span>{text.headers.library.title} {text.headers.library.highlight}</span></h1>
-        <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
-        <p className="library-access-note">{L(`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} références avec lien ; certains textes nécessitent un abonnement.`,`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} references have a link; some texts require a subscription.`)} <a href={L('/fr/donnees/sources','/en/data/sources')}>{L('Données et sources par pays','Country data and sources')} →</a></p>
-      </header>
-
-      <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>
-        <label htmlFor="library-search-input" className="library-search-label">{L('Rechercher une référence','Find a reference')}</label>
-        <div className="library-search-input">
-          <Search size={20} aria-hidden="true"/>
-          <input
-            id="library-search-input"
-            type="search"
-            placeholder={L("Une source, un auteur, un mot-clé…","A source, author, keyword…")}
-            value={searchTerm}
-            onChange={e=>updateView({query:e.target.value,...(e.target.value.trim()?{scope:'all'}:{})})}
-          />
-        </div>
-        <div className="resource-index library-scope" role="group" aria-label={L('Étendue de la bibliothèque','Library scope')}>
-          <button type="button" aria-pressed={seulementEssentielles} onClick={()=>scope(true)}><span>{L('Pour commencer','Start here')}</span><b>{nbEssentiels}</b></button>
-          <button type="button" aria-pressed={!seulementEssentielles&&!hasFilters} onClick={()=>scope(false)}><span>{L('Toutes les références','All references')}</span><b>{totalDocs}</b></button>
-        </div>
-        <div className="library-result-bar">
-          <div className="library-result-count">
-            <span aria-live="polite">{nbResultats===totalDocs?L(`${totalDocs} références`,`${totalDocs} references`):L(`${nbResultats} sur ${totalDocs} références`,`${nbResultats} of ${totalDocs} references`)}</span>
-            {hasFilters&&<button type="button" className="library-clear print:hidden" onClick={clearFilters}><X size={15} aria-hidden="true"/>{L('Effacer les filtres','Clear filters')}</button>}
-            {(hasFilters||!seulementEssentielles)&&<PermanentLink lang={lang} path={location.pathname+location.search} label={L('Lien de la sélection','Link to this selection')}/>}
-          </div>
-        </div>
-        <details className="library-filters-disclosure">
-          <summary>{L('Filtres : famille, type, période','Filters: collection, type, period')}</summary>
-        <div className="library-filter-fields">
-          <label>
-            <span>{L('Famille','Collection')}</span>
-            <select value={activeFilter} onChange={e=>updateView({collection:e.target.value,scope:'all'})}>
-              <option value="all">{L('Toutes les familles','All collections')} ({totalDocs})</option>
-              {libraryData.map((section,idx)=><option key={idx} value={String(idx)}>{tr(section.section,lang)} ({section.items.length})</option>)}
-            </select>
-          </label>
-          <label>
-            <span>{L('Type','Type')}</span>
-            <select value={filtreType} onChange={e=>updateView({type:e.target.value,scope:'all'})}>
-              <option value="tous">{L('Tous les types','All types')}</option>
-              {Object.entries(FAMILLES_TYPE).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
-            </select>
-          </label>
-          <label>
-            <span>{L('Période','Period')}</span>
-            <select value={filtrePeriode} onChange={e=>updateView({period:e.target.value,scope:'all'})}>
-              <option value="toutes">{L('Toutes les périodes','All periods')}</option>
-              {Object.entries(PERIODES).map(([cle,f])=><option key={cle} value={cle}>{tr(f,lang)}</option>)}
-            </select>
-          </label>
-        </div>
-        </details>
-      </section>
-
-      <div className="library-results">
-        {noResults?(
-          <div className="etat-vide">
-            <Search aria-hidden="true"/>
-            <Prose lang={lang}>{L("Aucune source ne correspond à votre recherche.","No source matches your search.")}</Prose>
-          </div>
-        ):filteredSections.map(section=>(
-          <section key={section.idx} className="library-collection" aria-labelledby={'library-collection-'+section.idx}>
-            <header className="library-collection-heading">
-              <h2 id={'library-collection-'+section.idx}>{tr(section.section,lang)}</h2>
-              <span data-hors-ancre>{section.items.length}</span>
-            </header>
-            <div className="library-reference-list">
-              {section.items.map((item,iIdx)=><LibraryCard key={item.title+iIdx} item={item} lang={lang}/>)}
-            </div>
-          </section>
-        ))}
-      </div>
-      <BarreSection lang={lang} report={{id:'library',items:libraryData}}>
-        {nbResultats!==totalDocs&&filteredSections.length>0&&<>
-          <CsvButton onClick={()=>exportLibraryCSV(filteredSections,true)} label={L('Références affichées (CSV)','Shown references (CSV)')}/>
-          <ReportButton lang={lang} secondary report={{id:'library',items:filteredSections,selection:true}}/>
-        </>}
-        <CsvButton onClick={()=>exportLibraryCSV(libraryData)} label={L('Bibliothèque intégrale (CSV)','Full library (CSV)')}/>
-      </BarreSection>
-    </section>
-  );
-};
+const loadLibraryPage=()=>import('./PageLibrary.jsx');
+const TabLibrary=React.lazy(loadLibraryPage);
 
 // ----------------------------------------------------------------------------
 // Données & statistiques : la production statistique africaine, ses volumes réels
@@ -5057,95 +3484,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
 // ----------------------------------------------------------------------------
 
 // Frise des cycles de recensement d’un pays (base : compilation de l’auteur d’apres l’UNSD).
-const CensusTimeline = ({ iso2, lang, compact = false }) => {
-  const rec = iso2 ? censusByCountry[iso2] : null;
-  if (!rec) return null;
-  const L = faireL(lang);
-  const st = census2020Status[rec.status2020] || census2020Status.none;
 
-  return (
-    <div className={compact ? 'census-register' : 'bg-white p-7 rounded-lg border border-slate-200 shadow-sm'}>
-      {!compact && (
-        <>
-          <h3 className="font-serif font-bold text-slate-900 mb-1.5 flex items-center text-lg">
-            <Calendar className="w-5 h-5 me-2.5 text-slate-400" /> {L("Recensements de la population", "Population censuses")}
-          </h3>
-          <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L("Dates des recensements nationaux par cycle décennal. Le recensement reste la source la plus complète sur les migrants présents sur un territoire.",
-               "National census dates by decennial round. The census remains the most comprehensive source on migrants present in a territory.")}</Prose>
-        </>
-      )}
-      {/* Sept cases fixes : dans la colonne étroite du rapport pays, chacune
-          tombait à 120 px et la date — 10/10/1996 — débordait de vingt-quatre
-          pixels sur sa voisine. La grille s’adapte désormais à la place qu’elle a. */}
-      <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(84px, 1fr))' }}>
-        {censusRoundMeta.map((r) => {
-          const c = censusMark(rec[r.key]);
-          // Le statut ne teinte que la case du cycle qu’il decrit : 2020, ou 2030
-          // pour les Etats qui ont recense apres la cloture du cycle precedent.
-          const carries = r.key === (rec.status2020 === 'late' ? 'r2030' : 'r2020');
-          const tone = carries ? st.cls
-            : c.counted ? 'bg-slate-50 border-slate-200 text-slate-800'
-            : c.empty ? 'bg-slate-50 border-slate-200 text-slate-300'
-            : 'border-dashed';  // indiquee, non comptabilisee
-          return (
-            <div key={r.key} className={`rounded-md border px-2 py-2 text-center ${tone}`}
-                 style={!carries && !c.counted && !c.empty
-                   ? { backgroundColor: 'var(--paper-sunk)', borderColor: 'var(--rule-strong)', color: 'var(--label)' }
-                   : undefined}
-                 title={!c.counted && !c.empty ? markLegend(c.mark, lang) : undefined}>
-              <span className="surtitre opacity-70">{tr(r.label, lang)}</span>
-              <span className="block text-[11px] font-bold tabular-nums mt-0.5 leading-tight">
-                {c.year ? (
-                  <>{c.raw.replace(/\*+/, '')}<sup className="font-normal">{c.mark}</sup></>
-                ) : c.mark ? (
-                  <>—<sup className="font-normal">{c.mark}</sup></>
-                ) : '—'}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3">
-        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-sm border ${st.cls}`}>
-          {rec.status2020 === 'late'
-            ? tr(st, lang)
-            : `${L("Cycle 2020 : ", "2020 round: ")}${tr(st, lang)}`}
-        </span>
-        {rec.updated2026 && (
-          <span className="text-[10px] font-medium" style={{ color: 'var(--label)' }}>
-            <span className="font-bold" style={{ color: 'var(--accent-2)' }}>
-              {rec.verifiedAt?L('Vérifié en décembre 2026 — ','Verified December 2026 — '):L("Vérifié en août 2026 — ", "Verified August 2026 — ")}
-            </span>
-            {typeof rec.updated2026 === 'string' ? rec.updated2026 : tr(rec.updated2026, lang)} {rec.source2026&&<a href={rec.source2026} className="underline">{L('Source nationale','National source')}</a>}
-          </span>
-        )}
-      </div>
-      {/* La legende ne liste que les marques reellement presentes chez ce pays —
-          elle ne portait que sur r1970, l’Erythree et la Namibie n’en voyaient aucune. */}
-      {(() => {
-        const marks = [...new Set(censusRoundMeta
-          .map(r => censusMark(rec[r.key]).mark)
-          .filter(Boolean))].sort((a, b) => a.length - b.length);
-        if (!marks.length) return null;
-        return (
-          <ul className="mt-2 space-y-0.5">
-            {marks.map(mk => (
-              <li key={mk} className="text-[10px] leading-snug" style={{ color: 'var(--label)' }}>
-                <sup className="not-italic font-bold">{mk}</sup> {markLegend(mk, lang)}
-              </li>
-            ))}
-          </ul>
-        );
-      })()}
-      <Sources
-        lang={lang}
-        items={[{label:'UNSD · Population and housing censuses',url:'https://unstats.un.org/unsd/demographic-social/census/censusdates/'},{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url}]}
-        note={L("Compilation de l’auteur (Ben Mokhtar, 2024) ; statuts du cycle 2020 vérifiés en août 2026 auprès des instituts nationaux.",
-                "Author’s own compilation (Ben Mokhtar, 2024); 2020-round statuses verified in August 2026 against national statistical institutes.")}
-      />
-    </div>
-  );
-};
 
 // Reperes : le b.a.-ba d’une section, avant d’entrer dans le detail.
 //
@@ -5237,120 +3576,9 @@ const loadDataPage=()=>import('./PageData.jsx');
 const TabDataStats=React.lazy(loadDataPage);
 
 
-const GLOSSARY_START=new Set(['Migration','Migration internationale','Migration interne','Migration de travail','Migrant international','Réfugié','Demandeur d’asile','Personne déplacée interne (PDI)','Apatride','Corridor migratoire','Gouvernance des migrations','Transferts de fonds (Remittances)']);
-const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, children,entry=null }) => {
-  const [view,updateView]=useDocumentView('glossary',0,Boolean(entry));
-  const {query:searchTerm,scope:glossaryScope}=view;
-  const query = searchTerm.trim().toLowerCase();
-  const [expanded,setExpanded] = useState(false);
-  const L = faireL(lang);
-  const filteredCategories = glossaryData
-    .map(cat => ({
-      ...cat,
-      terms: cat.terms
-        .filter(t => query?glossaryDocumentMatches(t,cat.category,query):(glossaryScope==='all'||GLOSSARY_START.has(t.term)))
-        .sort((a, b) => (tr({ fr: a.term, en: a.en_term }, lang)).localeCompare(tr({ fr: b.term, en: b.en_term }, lang)))
-    }))
-    .filter(cat => cat.terms.length > 0);
 
-  const totalTerms = glossaryData.reduce((sum, c) => sum + c.terms.length, 0);
-  const noResults = filteredCategories.length === 0;
-  const shownTerms=filteredCategories.reduce((count,cat)=>count+cat.terms.length,0);
-
-  return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      {children}
-      <header className="library-heading project-intro-heading glossary-heading">
-        <h1 className="amh-title-with-seal"><SectionSeal icon={Quote}/><span>{text.headers.glossary.title} {text.headers.glossary.highlight}</span></h1>
-        <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
-        <p className="glossary-intro">{L('Une même personne peut relever de plusieurs catégories. Il faut donc vérifier leur périmètre avant d’additionner des effectifs.','One person may fall into several categories. Their scope must therefore be checked before adding counts.')}</p>
-      </header>
-
-      <section className="library-search glossary-search" aria-label={L('Rechercher dans le glossaire','Search the glossary')}>
-        <label className="library-search-label" htmlFor="glossary-search-input">{L('Rechercher un terme','Find a term')}</label>
-        <div className="library-search-input">
-          <Search size={20} aria-hidden="true"/>
-          <input id="glossary-search-input" type="search"
-            placeholder={L('Un terme, une définition, un mot-clé…','A term, definition or keyword…')}
-            value={searchTerm} onChange={e=>updateView({query:e.target.value,...(e.target.value.trim()?{scope:'all'}:{})})}/>
-        </div>
-        <div className="resource-index glossary-scope" role="group" aria-label={L('Étendue du glossaire','Glossary scope')}>
-          <button type="button" aria-pressed={!query&&glossaryScope==='essential'} onClick={()=>{updateView({query:'',scope:'essential'});setExpanded(false);}}><span>{L('Pour commencer','Start here')}</span><b>{GLOSSARY_START.size}</b></button>
-          <button type="button" aria-pressed={!query&&glossaryScope==='all'} onClick={()=>{updateView({query:'',scope:'all'});setExpanded(false);}}><span>{L('Toutes les notions','All terms')}</span><b>{totalTerms}</b></button>
-        </div>
-        <div className="glossary-search-foot">
-          <div className="library-result-count glossary-result-count" role="status">{L(`${shownTerms} sur ${totalTerms} termes`,`${shownTerms} of ${totalTerms} terms`)}</div>
-          {query&&<button type="button" className="library-clear print:hidden" onClick={()=>updateView({query:'',scope:'all'})}>{L('Effacer','Clear')}</button>}
-          {(query||glossaryScope==='all')&&<PermanentLink lang={lang} path={location.pathname+location.search} label={L('Lien de la sélection','Link to this selection')}/>}
-          {!query&&<button type="button" className="gloss-toggle print:hidden" aria-pressed={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?L('Replier les définitions','Collapse definitions'):L('Afficher les définitions','Show definitions')}</button>}
-        </div>
-      </section>
-      {/* LE SOMMAIRE.
-          Il ne parait qu en pleine liste : des qu une recherche restreint le
-          corpus, la page se lit d un coup et un sommaire de sept entrees pour
-          trois resultats serait du bruit. Chaque lien porte le compte de sa
-          rubrique — on sait ce qu on va trouver avant d y aller. Les
-          identifiants sont ceux que l ancrage de citation pose deja sur les
-          titres ; le sommaire ne fait que les relier. */}
-      {!noResults && !query && glossaryScope==='all' && (
-        <nav className="glossaire-sommaire print:hidden" aria-label={tr({ fr: 'Les rubriques du glossaire', en: 'Glossary sections' }, lang)}>
-          {filteredCategories.map((cat, cIdx) => (
-            <a key={cIdx} href={'#' + ardoise(tr(cat.category, lang))} className="glossaire-rubrique">
-              {tr(cat.category, lang)}
-              <span className="glossaire-compte">{cat.terms.length}</span>
-            </a>
-          ))}
-        </nav>
-      )}
-
-      {noResults ? (
-        <div className="etat-vide">
-          <Search aria-hidden="true" />
-          <Prose className="text-slate-500 text-sm" lang={lang}>{tr({ fr: "Aucun terme ne correspond à votre recherche.", en: "No term matches your search." }, lang)}</Prose>
-        </div>
-      ) : (
-        filteredCategories.map((cat, cIdx) => (
-          <div key={cIdx} className="glossary-collection bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm">
-            <h2 id={ardoise(tr(cat.category,lang))} className="gloss-category-title flex items-center text-lg font-serif font-bold text-slate-800 mb-5 border-b border-slate-100 pb-3">
-              <cat.icon className="w-5 h-5 me-2.5 text-teal-700" />
-              {tr(cat.category, lang)}
-              <span data-hors-ancre className="ms-2.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">{cat.terms.length}</span>
-            </h2>
-            <div className="glossary-term-list">
-              {cat.terms.map((t) => (
-              <details id={resourceAnchor('glossary',t.term)} data-result={t.term} key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query || location.hash==='#'+resourceAnchor('glossary',t.term)}>
-                  <summary><h3 className="gloss-term-title font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h3></summary>
-                  <Prose className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
-
-                  {/* Ce que le choix du mot produit : la definition n’est pas descriptive,
-                      elle ouvre ou ferme des droits. */}
-                  {t.stakes && (
-                    <div className="aparte mt-3">
-                      <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
-                        {tr({ fr: "Portée de la définition", en: "Implications of the definition" }, lang)}
-                      </p>
-                      <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(t.stakes, lang)}</Prose>
-                    </div>
-                  )}
-
-                  {t.source && <Sources lang={lang} items={[{label:typeof t.source==="string"?t.source:tr(t.source,lang),url:t.source.url}]}/>}
-
-              </details>
-              ))}
-            </div>
-          </div>
-        ))
-      )}
-      <BarreSection lang={lang} report={{id:'glossary',items:glossaryData}}>
-        {shownTerms!==totalTerms&&filteredCategories.length>0&&<>
-          <CsvButton onClick={()=>exportGlossaryCSV(filteredCategories,true)} label={L('Termes affichés (CSV)','Shown terms (CSV)')}/>
-          <ReportButton lang={lang} secondary report={{id:'glossary',items:filteredCategories,selection:true}}/>
-        </>}
-        <CsvButton onClick={()=>exportGlossaryCSV(glossaryData)} label={L('Glossaire intégral (CSV)','Full glossary (CSV)')}/>
-      </BarreSection>
-    </div>
-  );
-};
+const loadGlossaryPage=()=>import('./PageGlossary.jsx');
+const TabGlossary=React.lazy(loadGlossaryPage);
 
 // ----------------------------------------------------------------------------
 // Méthodologie : conventions, chaîne de traitement et limites déclarées.
@@ -5376,68 +3604,11 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
 // distribution, et une distribution se lit en longueurs.
 //
 // Les comptes sont calculés au rendu depuis la base. Aucun n'est écrit en clair.
-const DispersionMillesimes = ({ lang }) => {
-  const L = faireL(lang);
-  const context=remittanceContext(lang);
-  return (
-    <div className="method-vintage-example" role="group" aria-labelledby="vintage-example-title">
-      <h4 id="vintage-example-title">{L('Transferts reçus : années et couverture','Remittances received: reference years and coverage')}</h4>
-      <Prose className="method-vintage-lead" lang={lang}>{context.vintage}</Prose>
-      <table className="method-vintage-table">
-        <caption>{L('Dernière observation disponible depuis 2015, nombre de pays','Latest available observation since 2015, number of countries')}</caption>
-        <thead><tr><th scope="col">{L('Année de référence','Reference year')}</th><th scope="col">{L('% du PIB','% of GDP')}</th><th scope="col">{L('USD courants','Current USD')}</th></tr></thead>
-        <tbody>{context.distribution.map(r=><tr key={r.year}><th scope="row">{r.year==='none'?L('Non renseigné','Not reported'):r.year}</th><td>{r.shares}</td><td>{r.amounts}</td></tr>)}</tbody>
-        <tfoot><tr><th scope="row">{L('Total des pays','Total countries')}</th><td>{context.total}</td><td>{context.total}</td></tr></tfoot>
-      </table>
-      <Sources lang={lang} items={remittanceReferences}/>
-    </div>
-  );
-};
 
-const TabMethodology = ({ text, lang, children, embedded=false }) => {
-  const [methodData,setMethodData]=useState(null);
-  useEffect(()=>{let active=true;import('./data/methodConventions').then(data=>{if(active)setMethodData(data)},()=>{if(active)setMethodData(false)});return()=>{active=false}},[]);
-  const {methodConventions=[],methodNarrative=[]}=methodData||{};
-  return (
-  <div className={embedded?'method-content':'space-y-8 animate-in fade-in duration-500'}>
-    {!embedded && <PageHeader
-      badge={text.headers.methodology.badge}
-      plate={"Pl. XI"}
-      lang={lang}
-      title={text.headers.methodology.title}
-      highlight={text.headers.methodology.highlight}
-      desc={text.headers.methodology.desc}
-      icon={Database}
-    />}
 
-    <BarreSection lang={lang} report={{id:'method'}} sectionId={embedded?'method-exports':'section-exports'}/>
-    {children}
 
-    <div className="framing-copy method-narrative">
-      {!methodData&&<p role="status">{tr(methodData===false?{fr:'Méthode temporairement indisponible.',en:'Method temporarily unavailable.'}:{fr:'Chargement de la méthode…',en:'Loading the method…'},lang)}</p>}
-      {methodNarrative.map((paragraph,i)=><p key={i}>{tr(paragraph,lang)}</p>)}
-      <p>{tr(estimationNote,lang)}</p>
-      <Sources lang={lang} items={estimateReferences}/>
-    </div>
-    <section id="method-conventions" className="framing-conventions dossier-anchor">
-      <h3 id="conventions-de-lecture"><span id="reading-conventions">{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</span></h3>
-      <dl>{[
-        {title:{fr:'Périmètre géographique et institutionnel',en:'Geographic and institutional coverage'},items:[0,1,7]},
-        {title:{fr:'Définitions et règles juridiques',en:'Definitions and legal rules'},items:[3,6]},
-        {title:{fr:'Unités, dates et valeurs manquantes',en:'Units, reference years and missing values'},items:[2,4,5],wdi:true},
-        {title:{fr:'Vérification et indicateurs de recherche',en:'Evidence check and research indicators'},items:[8,9]}
-      ].map(group=><div key={group.title.fr}><dt>{tr(group.title,lang)}</dt><dd>{group.items.map(i=><p key={i} className="mb-1.5">{tr(methodConventions[i]?.detail,lang)}</p>)}{group.wdi&&<DispersionMillesimes lang={lang}/>}</dd></div>)}</dl>
-    </section>
-    
-  </div>
-);
-};
 
-const mediaKindStyle = {
-  tv: { dot: 'bg-rose-500', chip: 'bg-rose-50 text-rose-700 border-rose-200' },
-  podcast: { dot: 'bg-violet-500', chip: 'bg-violet-50 text-violet-700 border-violet-200' },
-  press: { dot: 'bg-slate-500', chip: 'bg-slate-100 text-slate-700 border-slate-300' },
-};
+
 
 // ---------------------------------------------------------------------------
 // La marque, expliquee.
@@ -5461,264 +3632,12 @@ const mediaKindStyle = {
 // Chaque entree porte donc le nom de sa composante et ce qu’elle signifie, en
 // une phrase. Et la composante s’allume sur la figure entiere plutot que d’etre
 // decrite a cote : le lecteur voit ce dont on parle sans avoir a le chercher.
-const MARQUE_SENS = [
-  ['afrique', ['Le continent','The continent'],
-    ['Les contours des 54 pays dessinent une seule silhouette.','The outlines of 54 countries form one silhouette.']],
-  ['anneau', ['L’anneau ouvert','The open ring'],
-    ['Le tracé délimite un espace tout en laissant un passage.','The ring marks a boundary and leaves a passage open.']],
-  ['pointes', ['Les deux flèches','The two arrows'],
-    ['Les flèches évoquent les départs, les retours et les circulations.','The arrows evoke departures, returns and movement in both directions.']],
-  ['point', ['Le point de convergence','The meeting point'],
-    ['Le point représente ce que les États africains construisent ensemble.','The dot represents what African states build together.']],
-  ['fond', ['L’ouverture','The opening'],
-    ['L’ouverture du disque évoque les liens de l’Afrique avec le reste du monde.','The opening evokes Africa’s connections with the rest of the world.']],
-];
-
-function MarqueExpliquee({lang = 'fr'}) {
-  const [part, select] = useState(null);
-  const L = faireL(lang);
-  const col = lang === 'en' ? 1 : 0;
-  const entry = MARQUE_SENS.find(([key]) => part === key);
-  return <section className="brand-study" aria-labelledby="marque-sens-titre">
-    <div className="brand-canvas">
-      <BrandMark tone="dark" className="study-symbol" isoler={part} />
-    </div>
-    <div>
-      <span className="essay-kicker">{L("L’identité visuelle du Hub","The Hub’s visual identity")}</span>
-      <h3 id="marque-sens-titre"><i lang="la">E pluribus unum</i></h3>
-      <p>{L('De plusieurs, un. Découvrez les cinq éléments de l’emblème.', 'Out of many, one. Explore the five parts of the emblem.')}</p>
-      <div className="study-controls">
-        {[[null,['Ensemble','All']], ...MARQUE_SENS].map(([key,labels]) =>
-          <button type="button" key={key || 'all'} aria-pressed={part === key} onClick={() => select(key)}>{labels[col]}</button>)}
-      </div>
-      <p aria-live="polite">{entry ? entry[2][col] : L('L’emblème réunit les 54 pays en une seule Afrique.', 'The emblem brings 54 countries together in one Africa.')}</p>
-    </div>
-  </section>;
-}
 
 
-const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) => {
-  const L=faireL(lang);
-  const denominatorNote=readingFor('methodology',lang);
-  const [isCopied, setIsCopied] = useState(false);
-  // Rien d’ouvert au depart : les travaux de l’auteur se consultent, ils ne
-  // s’exposent pas.
-  const [voletAuteur, setVoletAuteur] = useState(null);
-  const {data:authorWorks,failed:authorWorksFailed}=useCorpusRecord('authorWorks',Boolean(voletAuteur));
-  const authorPublications=authorWorks?.authorPublications||[],authorMedia=authorWorks?.authorMedia||[];
 
 
-  const handleCopyCitation = async () => {
-    try {
-      await navigator.clipboard.writeText(text.about.citation_text);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch (err) {
-      console.error("Erreur lors de la copie de la citation : ", err);
-    }
-  };
 
-  return (
-    <section className="space-y-8 animate-in fade-in duration-500">
-      {children}
-      {!methodOpen&&!noteOpen&&<section className="framing-essay about-project-overview" aria-labelledby="about-project-title">
-        <header className="project-intro-heading">
-          <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet African Mobility Hub','The African Mobility Hub project')}</span></h1>
-          <p className="project-lead">{sectionIntro('about',lang).desc}</p>
-        </header>
-        <div className="framing-copy">
-          <p>{L('Le projet part des réalités des mobilités sur le continent, des données produites par les institutions africaines et des engagements formulés par leurs États et communautés régionales. Il propose ainsi un espace de recherche et de consultation ouvert, où les données, les textes et leurs interprétations peuvent être examinés ensemble.','The project begins with the realities of mobility across the continent, the evidence produced by African institutions and the commitments formulated by their states and regional communities. It thus offers an open space for research and consultation, where data, legal texts and their interpretations can be examined together.')}</p>
-          <p>{L('Pour comprendre le raisonnement qui fonde le Hub,','To understand the argument underpinning the Hub,')} <a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('lisez la note de cadrage','read the framing essay')}</a>. {L('Vous pouvez ensuite consulter','You can then consult')} <a href={L('/fr/a-propos/methode','/en/about/method')}>{L('la méthode de collecte et d’analyse','the data collection and analysis methods')}</a> {L('pour connaître les sources, les définitions et les limites de chaque mesure. La bibliothèque et le glossaire complètent cette démarche.','to understand the sources, definitions and limitations of each measure. The library and glossary support that inquiry.')}</p>
-        </div>
-      </section>}
-      {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
-      {methodOpen&&<section id="methode" className="framing-method method-section">
-        <header className="project-intro-heading">
-          <h1 className="amh-title-with-seal"><SectionSeal icon={Database}/><span>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</span></h1>
-          <p className="project-lead">{sectionIntro('methodology',lang).desc}</p>
-        </header>
-        <DossierIndex lang={lang} items={[
-          ['method-conventions','Conventions de lecture','Reading conventions'],
-          ['method-data-sources','Sources des données','Data sources'],
-          ['method-contribution','Collecte locale','Local data collection'],
-          ['method-privacy','Confidentialité','Privacy'],
-          ['telechargements','Téléchargements','Downloads']
-        ]}/>
-        <TabMethodology text={text} lang={lang} embedded/>
-        <section id="method-data-sources" className="framing-conventions method-source-section dossier-anchor">
-          <h3 id="producteurs-de-donnees"><span id="data-producers">{text.about.data_title}</span></h3>
-          <p>{denominatorNote.body} {denominatorNote.question}</p>
-          <Sources lang={lang} items={[...text.about.data_list.map(item=>({label:item.name,url:item.url||L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')})),...denominatorNote.refs]}/>
-          <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>
-        </section>
-        <div id="method-contribution" className="dossier-anchor"><ContributionKit lang={lang} exportRows={exportRows}/></div>
-        <AudiencePrivacy lang={lang}/>
-      </section>}
-
-
-      {noteOpen&&<p className="project-method-return">{L('Pour prolonger cette lecture, consultez','To continue exploring the argument, consult')} <a href={L('/fr/a-propos/methode','/en/about/method')}>{L('la méthode détaillée et les sources des données','the detailed methods and data sources')}</a> {L('ou retrouvez','or learn more about')} <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('le Hub et son auteur','the Hub and its author')}</a>.</p>}
-      {methodOpen?<p className="project-method-return">{L('Pour replacer ces choix dans la démarche du Hub, vous pouvez lire','To situate these choices within the Hub’s approach, read')} <a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('la note de projet','the project note')}</a> {L('ou retrouver','or learn more about')} <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('le Hub et son auteur','the Hub and its author')}</a>.</p>:!noteOpen&&<section className="hub-identity-panel" aria-labelledby="identity-panel-title">
-        <header className="hub-identity-heading">
-          <span className="essay-kicker">{L('African Mobility Hub','African Mobility Hub')}</span>
-          <h2 id="identity-panel-title">{L('Le Hub et son auteur','The Hub and its author')}</h2>
-        </header>
-        <MarqueExpliquee lang={lang}/>
-        <div className="hub-identity-columns">
-          <div className="hub-identity-bio">
-            <h3 id="auteur-du-projet"><span id="project-author">{text.about.founder_title}</span></h3>
-            <Prose lang={lang}>{text.about.founder_p1}</Prose>
-            <Prose lang={lang}>{text.about.founder_p2}</Prose>
-            <Prose lang={lang}>{text.about.founder_p3}</Prose>
-            <Prose className="identity-note" lang={lang}>{text.about.founder_p4}</Prose>
-          </div>
-          <div className="hub-identity-contact">
-            <h3 id="collaboration-et-contact"><span id="collaboration-and-contact">{text.about.collab_title}</span></h3>
-            <Prose lang={lang}>{text.about.collab_p1}</Prose>
-            <Prose className="identity-note" lang={lang}>{text.about.contact_p}</Prose>
-            <div className="identity-contact-links">
-              <ProjectContact className="identity-link"/>
-              <a href="https://www.linkedin.com/in/yassine-b-m" target="_blank" rel="noopener noreferrer" className="identity-link">
-                <LinkedInIcon className="w-4 h-4" /><span>Yassine Ben Mokhtar</span><ExternalLink size={13} aria-hidden="true"/>
-              </a>
-            </div>
-            <p className="identity-note">{text.about.disclaimer}</p>
-          </div>
-        </div>
-      {/* Travaux de l’auteur : replies par defaut.
-
-          Les deux registres s’affichaient en grand, cote a cote, en
-          permanence. Sur la page qui explique d’ou vient la plateforme, un
-          palmares deploye passe avant la methode qu’on est venu lire. Ils
-          gardent leur place et tout leur contenu, mais ne s’ouvrent que si on
-          le demande — un volet a la fois. */}
-      <div className="hub-identity-works">
-        <div className="identity-works-heading">
-          <h3>{L('Travaux de l’auteur','Author’s work')}</h3>
-          {/* Le cadre serre les boutons, pas l’étiquette de la rangée. */}
-          <span className="bascule-groupe">
-          {[
-            { cle: 'publications', Icone: FileText, n: 7,
-              label: { fr: 'Publications', en: 'Publications' } },
-            { cle: 'medias', Icone: Mic, n: 13,
-              label: { fr: 'Interventions médiatiques', en: 'Media appearances' } },
-          ].map(({ cle, Icone, n, label }) => (
-            <button
-              key={cle}
-              type="button"
-              onClick={() => setVoletAuteur(voletAuteur === cle ? null : cle)}
-              aria-expanded={voletAuteur === cle}
-              className="couche-btn"
-              data-actif={voletAuteur === cle ? 'true' : 'false'}
-            >
-              <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {tr(label, lang)}
-              <span className="tabular-nums opacity-55">{n}</span>
-              <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${voletAuteur === cle ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-          ))}
-          </span>
-        </div>
-
-        {voletAuteur&&!authorWorks&&<p className="note-source" role={authorWorksFailed?'alert':'status'}>{authorWorksFailed?L('Chargement impossible. Fermez et rouvrez ce volet pour réessayer.','Unable to load. Close and reopen this section to retry.'):L('Chargement des références…','Loading references…')}</p>}
-        {voletAuteur === 'publications' && authorWorks && (
-          <div className="identity-works-body animate-in fade-in duration-300">
-            <div className="identity-work-profile">
-              <a href="https://shs.cairn.info/publications-de-yassine-ben-mokhtar--773358?lang=fr" target="_blank" rel="noopener noreferrer"
-                 className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-blue-700 hover:underline">
-                {tr({ fr: "Profil Cairn.info", en: "Cairn.info profile" }, lang)} <ExternalLink className="w-2.5 h-2.5" />
-              </a>
-            </div>
-            <ol className="identity-publications">
-            {[...authorPublications].sort((a, b) => Number(Boolean(b.featured))-Number(Boolean(a.featured)) || b.year-a.year).map((pub, idx) => (
-            <li key={pub.ref} className="identity-publication-row" data-featured={pub.featured||undefined}>
-            <span className="identity-publication-year shrink-0 w-10 pt-0.5 font-serif font-bold text-sm tabular-nums">
-            {pub.year}
-            </span>
-            <div className="min-w-0">
-            <p className="text-xs text-slate-700 leading-relaxed">{lang==='en'&&pub.refEn?pub.refEn:pub.ref}</p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-            <span className="surtitre">{tr(pub.kind, lang)}</span>
-            {pub.url && (
-            <a href={pub.url} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-blue-700 hover:underline">
-            {tr(pub.linkLabel||{fr:'Consulter',en:'View'},lang)} <ExternalLink className="w-2.5 h-2.5" />
-            </a>
-            )}
-            {pub.extraUrl&&<a href={pub.extraUrl} target="_blank" rel="noopener noreferrer" className="identity-work-link">{tr(pub.extraLabel,lang)} <ExternalLink size={12} aria-hidden="true"/></a>}
-            {pub.accessNote&&<span className="identity-access-note">{tr(pub.accessNote,lang)}</span>}
-            </div>
-            </div>
-            </li>
-            ))}
-            </ol>
-          </div>
-        )}
-
-        {voletAuteur === 'medias' && authorWorks && (
-          <div className="identity-works-body animate-in fade-in duration-300">
-            {[...new Set(authorMedia.map(m => m.year))].map((yr) => (
-            <div key={yr} className="identity-media-year">
-            <div className="flex items-center gap-3 mb-2.5">
-            <span className="font-serif font-bold text-slate-800 text-sm tabular-nums">{yr}</span>
-            <span className="h-px flex-1 bg-slate-100"></span>
-            </div>
-            <ul className="identity-media-list">
-            {authorMedia.filter(m => m.year === yr).map((m, idx) => {
-            const st = mediaKindStyle[m.kind] || mediaKindStyle.press;
-            return (
-            <li key={idx} className="identity-media-row">
-            <div className="flex flex-wrap items-center gap-2 mb-0.5">
-            <span className={`text-[9px] font-bold uppercase tracking-widest border px-1.5 py-0.5 rounded-sm ${st.chip}`}>{m.outlet}</span>
-            <span className="text-[10px] font-bold text-slate-400 tabular-nums">{tr(m.date, lang)}</span>
-            </div>
-            {m.url ? (
-            /* Une video ne se signale pas comme un article : quand le lien
-               mene a YouTube, le libelle le dit et l’icone change. */
-            <a href={m.url} target="_blank" rel="noopener noreferrer"
-            className="text-xs text-slate-700 leading-relaxed hover:text-rose-800 hover:underline inline-flex items-start gap-1.5">
-            {tr(m.title, lang)}
-            {m.kind==='tv'||m.kind==='podcast'||/youtu\.?be/.test(m.url)
-              ? <span className="surtitre not-italic inline-flex items-center gap-1 shrink-0 mt-0.5" style={{ color: 'var(--accent-deep)' }}>
-                  <PlayCircle className="w-3 h-3" aria-hidden="true" />
-                  {m.kind==='podcast'?L('Écouter','Listen'):L('Voir','Watch')}
-                </span>
-              : <ExternalLink className="w-2.5 h-2.5 shrink-0 mt-1" />}
-            </a>
-            ) : (
-            <><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(m.title, lang)}</Prose><span className="identity-access-note">{L('Lien public non identifié','Public link not identified')}</span></>
-            )}
-            {m.extraUrl&&<div className="identity-media-excerpt"><a className="identity-work-link" href={m.extraUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} aria-hidden="true"/>{tr(m.extraLabel,lang)}</a></div>}
-            </li>
-            );
-            })}
-            </ul>
-            </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="hub-identity-citation">
-        <div className="identity-citation-heading">
-          <div className="flex items-center space-x-2">
-            <Quote className="w-5 h-5" aria-hidden="true" />
-            <h3>{text.about.citation_title}</h3>
-          </div>
-          
-          <button 
-            onClick={handleCopyCitation}
-            className="identity-copy" data-copied={isCopied}
-          >
-            {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-            <span>{isCopied ? (tr({ fr: 'Copié !', en: 'Copied!' }, lang)) : (tr({ fr: 'Copier', en: 'Copy' }, lang))}</span>
-          </button>
-        </div>
-        <Prose className="identity-citation-text" lang={lang}>{text.about.citation_text}</Prose>
-      </div>
-      </section>}
-    </section>
-  );
-};
+const TabAbout=React.lazy(()=>import('./PageAbout.jsx'));
 
 // ============================================================================
 // 4. COMPOSANT PRINCIPAL (App)
@@ -5919,7 +3838,15 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
 const paysParSlug = s => s && Object.values(countryById).find(x =>
   slugPays(x.name.fr)===s || slugPays(x.name.en)===s);
 
-function PageLoading({lang}){return <p className="note-source" role="status" aria-live="polite">{tr({fr:"Chargement de la rubrique…",en:"Loading section…"},lang)}</p>}
+const pendingNames={
+  home:{fr:'Accueil',en:'Home'},atlas:{fr:'Atlas des mobilités africaines',en:'Atlas of African mobility'},
+  evidence:{fr:'Vérification des affirmations',en:'Evidence assessment'},mobilites:{fr:'Mobilités africaines',en:'African mobility'},
+  governance:{fr:'Gouvernance des mobilités',en:'Mobility governance'},about:{fr:'À propos du projet',en:'About the project'},
+  data:{fr:'Données et indicateurs',en:'Data and indicators'},library:{fr:'Bibliothèque',en:'Library'},
+  glossary:{fr:'Glossaire',en:'Glossary'},profile:{fr:'Fiche pays',en:'Country profile'},
+  projectNote:{fr:'Note de cadrage',en:'Project note'}
+};
+function PageLoading({lang,id,label}){return <PagePending lang={lang} label={label||tr(pendingNames[id],lang)}/>;}
 
 class PageLoadBoundary extends React.Component {
   state={failed:false};
@@ -5931,8 +3858,8 @@ class PageLoadBoundary extends React.Component {
   }
 }
 
-function DeferredPage({lang,id,children}){
-  return <PageLoadBoundary key={id} lang={lang}><React.Suspense fallback={<PageLoading lang={lang}/>}>{children}</React.Suspense></PageLoadBoundary>
+function DeferredPage({lang,id,label,children}){
+  return <PageLoadBoundary key={id} lang={lang}><React.Suspense fallback={<PageLoading lang={lang} id={id} label={label}/>}>{children}</React.Suspense></PageLoadBoundary>
 }
 
 export default function App() {
@@ -5957,6 +3884,8 @@ export default function App() {
   // Keep the established URL/state contract, but read a country as a true
   // document rather than an overlay. Keep the map mounted for a seamless return.
   const [showModal, setCountryPage] = useState(!!depart.country);
+  const atlasVisited=useRef(depart.tab==='atlas'&&!depart.country);
+  useEffect(()=>{if(activeTab==='atlas'&&!showModal)atlasVisited.current=true;},[activeTab,showModal]);
   const profileOpen = useRef(!!depart.country);
   const profileReturn = useRef(null);
   const setShowModal = useCallback(next => {
@@ -6189,7 +4118,7 @@ export default function App() {
     return {...copy,headers,regions};
   }, [lang]);
 
-  const currentCountries=scopeCountries(activeSubRegion);
+  const currentCountries=useMemo(()=>scopeCountries(activeSubRegion),[activeSubRegion]);
   const overview=useMemo(()=>{
     const all=activeSubRegion==='all';
     return {
@@ -6296,6 +4225,19 @@ export default function App() {
   };
 
   const exportCountryProfileCSV = async () => {
+    setProfileExportError(null);
+    // A reader who only consults the site never downloads the full metric
+    // export machinery. A requested export still uses the exact same functions.
+    let requireNationalProfileRecord,nationalProfileExportFields,nationalMetricKeyForObservation,nationalObservations,profileExtraRecords;
+    try {
+      const [fields,metrics,indicators,series]=await Promise.all([
+        import('./data/nationalExportFields.js'),import('./data/nationalMetrics.js'),import('./data/nationalIndicators.js'),import('./data/profileExportSeries.js')
+      ]);
+      ({requireNationalProfileRecord,nationalProfileExportFields}=fields);
+      ({nationalMetricKeyForObservation}=metrics);
+      ({nationalObservations}=indicators);
+      ({profileExtraRecords}=series);
+    } catch {setProfileExportError(display.iso2);return;}
     const records = [
       ['International migrant stock',display.stock,2024,'UN DESA','persons',exportSources.stock],
       ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA','percent of resident population',exportSources.stock]] : []),
@@ -6584,8 +4526,8 @@ export default function App() {
           if(tab==='about')setActiveResourceTab(topic||'about');
           allerVers(tab);
         }}/> }><AtlasNavigation.Provider value={allerAtlas}>
-        {activeTab === 'atlas' && (
-          <TabAtlas
+        {activeTab === 'atlas' && (!showModal || atlasVisited.current) && (
+          <DeferredPage lang={lang} id="atlas"><TabAtlas
             lang={lang} text={text} allerVers={allerVers}
             coucheAtlas={coucheAtlas} setCoucheAtlas={setCoucheAtlas}
             /* La fiche complete s’ouvre sur place, dans le dossier qui porte
@@ -6597,19 +4539,19 @@ export default function App() {
             searchTerm={searchTerm} setSearchTerm={setSearchTerm}
             scope={currentCountries} display={overview}
             exportCountriesCSV={exportCountriesCSV}
-          />
+          /></DeferredPage>
         )}
         {activeTab === 'home' && (
           <DeferredPage lang={lang} id="home"><TabHome text={text} lang={lang} /></DeferredPage>
         )}
         {activeTab === 'evidence' && (
-          <CorpusView kind="evidence" Component={TabEvidenceCheck} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} />
+          <DeferredPage lang={lang} id="evidence"><CorpusView kind="evidence" Component={TabEvidenceCheck} preload={loadEvidencePage} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} /></DeferredPage>
         )}
         {activeTab === 'mobilites' && (
-          <DeferredPage lang={lang} id="mobilites"><TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} /></DeferredPage>
+          <DeferredPage lang={lang} id="mobilites" label={tr(VOLETS_MOBILITES[voletMobilites],lang)}><TabMobilites text={text} lang={lang} volet={voletMobilites} setVolet={setVoletMobilites} /></DeferredPage>
         )}
         {activeTab === 'governance' && (
-          <DeferredPage lang={lang} id="governance"><TabGovernance expandedRec={expandedRec} setExpandedRec={setExpandedRec} text={text} lang={lang} activeSdgzTab={activeSdgzTab} setActiveSdgzTab={setActiveSdgzTab} /></DeferredPage>
+          <DeferredPage lang={lang} id="governance" label={governanceTitle(activeSdgzTab,lang)}><TabGovernance expandedRec={expandedRec} setExpandedRec={setExpandedRec} text={text} lang={lang} activeSdgzTab={activeSdgzTab} setActiveSdgzTab={setActiveSdgzTab} /></DeferredPage>
         )}
         {activeTab === 'about' && (
           <div className="space-y-8">
@@ -6622,15 +4564,15 @@ export default function App() {
 
               );
               if (['about','methodology','projectNote'].includes(activeResourceTab))
-                return <TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'} noteOpen={activeResourceTab==='projectNote'}>{resourceSwitch}</TabAbout>;
+                return <DeferredPage lang={lang} id="about"><TabAbout text={text} lang={lang} methodOpen={activeResourceTab==='methodology'} noteOpen={activeResourceTab==='projectNote'}>{resourceSwitch}</TabAbout></DeferredPage>;
               return activeResourceTab === 'library'
-                ? <CorpusView kind="library" Component={TabLibrary} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</CorpusView>
-                : <CorpusView kind="glossary" Component={TabGlossary} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</CorpusView>;
+                ? <DeferredPage lang={lang} id="library"><CorpusView kind="library" Component={TabLibrary} preload={loadLibraryPage} text={text} lang={lang} exportLibraryCSV={exportLibraryCSV}>{resourceSwitch}</CorpusView></DeferredPage>
+                : <DeferredPage lang={lang} id="glossary"><CorpusView kind="glossary" Component={TabGlossary} preload={loadGlossaryPage} lang={lang} text={text} exportGlossaryCSV={exportGlossaryCSV}>{resourceSwitch}</CorpusView></DeferredPage>;
             })()}
           </div>
         )}
         {['data','sources'].includes(activeTab) && (
-          <DeferredPage lang={lang} id="data"><TabDataStats mode={activeTab} go={allerVers}
+          <DeferredPage lang={lang} id="data" label={activeTab==='sources'?tr({fr:"Base de données",en:"Database"},lang):tr({fr:"Comparaison des indicateurs",en:"Comparison of indicators"},lang)}><TabDataStats mode={activeTab} go={allerVers}
             text={text} lang={lang} exportCensusCSV={exportCensusCSV}
             expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}
             exportIndicatorsCSV={exportIndicatorsCSV}
@@ -6663,347 +4605,7 @@ export default function App() {
       {showModal && (
         <main id="contenu" tabIndex={-1} aria-labelledby="country-name" data-section="atlas"
           className="reader profile-page print:hidden">
-          <RouteChoice href={viewPath({lang,tab:'atlas',couche:coucheAtlas,region:activeSubRegion})} className="profile-return" onChoose={()=>setShowModal(false)}>
-            <ChevronLeft size={19} aria-hidden="true"/>{tr({fr:'Revenir à l’Atlas',en:'Back to the Atlas'},lang)}
-          </RouteChoice>
-          <article className="fiche-boite w-full">
-            {/* L EN-TÊTE MESURAIT 200 px SUR UNE FICHE DE 855.
-                Avec le pied de page, un tiers de la fenêtre partait en chrome et
-                il ne restait que 522 px pour le contenu — chaque onglet demandait
-                alors deux à trois écrans de défilement. La gouttière verticale
-                passe donc de 32 à 16 px, et l’étiquette « Fiche de données
-                brutes » remonte à côté du nom au lieu de tenir une ligne à elle
-                seule. La gouttière latérale, elle, ne bouge pas : c’est celle qui
-                aligne l’en-tête sur le corps. */}
-            {/* L’EN-TÊTE ÉTAIT UNE BANDE BLANCHE, ET LA FICHE ÉTAIT PLATE.
-                Elle avait gagné en clarté et perdu toute présence : un profil
-                de pays qui ne montre jamais le pays, sur une bande de la même
-                matière que son corps. Elle prend le plan d’encre du site — la
-                même coulée que les bandeaux de section, pas une invention — et
-                la silhouette du pays s’y déverse par la droite, tirée des mêmes
-                tracés que la carte de l’Atlas. L’identité, la matière et le sens
-                arrivent d’un seul geste, et c’est le pays lui-même qui les
-                porte. */}
-            <div className="fiche-tete px-6 py-4 flex flex-col md:flex-row md:justify-between md:items-center print:border-b-2 print:border-slate-900 print:pb-4 gap-4 print:break-inside-avoid">
-              {display.id && africaCountryPaths[display.id] && (
-                <svg className="fiche-tete-silhouette" viewBox={cadreDuPays(display.id)}
-                     preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                  <path d={africaCountryPaths[display.id]} />
-                </svg>
-              )}
-              <div className="flex items-center gap-4">
-                {display.flagIcon ? (
-                  <span className={`border border-slate-200 rounded-sm bg-slate-50 p-2 shadow-sm print:border-none shrink-0 ${display.flagColor || 'text-blue-700'}`}>
-                    <display.flagIcon className="w-7 h-7 md:w-8 md:h-8" />
-                  </span>
-                ) : (
-                  <CountryFlag iso2={display.iso2} emoji={display.flag} size="lg" className="border border-slate-200 rounded-sm bg-slate-50 p-1 shadow-sm print:border-none shrink-0" />
-                )}
-                {/* L etiquette est revenue SOUS le nom. Posee a cote, elle
-                    elargissait le bloc de gauche assez pour que la barre des
-                    quatre onglets passe a la ligne — l en-tete gagnait alors
-                    une rangee, soit plus que ce que l etiquette faisait
-                    economiser. La gouttiere verticale, elle, reste a 16. */}
-                <div className="min-w-0">
-                  <h1 id="country-name" tabIndex={-1} className="font-serif font-bold">{display.name}</h1>
-                  {/* L etiquette ne parait que lorsqu elle apprend quelque chose.
-                      Sous le nom d un pays elle disait « Fiche de donnees brutes »
-                      -- on venait de cliquer ce pays pour ouvrir sa fiche, et le
-                      document s ouvre trois lignes plus bas sur « 01/05 ». Elle
-                      coutait 213 px sur une rangee qui en manquait vingt, et
-                      c est elle qui renvoyait « Reserve » a la ligne. Au-dessus
-                      d une region, en revanche, elle dit ce que le titre ne dit
-                      pas : que la fiche est une lecture d ensemble et non un
-                      Etat. Elle y reste. */}
-                  {display.isRegion && text.modal.south_view && (
-                    <Prose className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1.5 border border-slate-200 inline-block px-2 py-0.5 rounded-sm" lang={lang}>{text.modal.south_view}</Prose>
-                  )}
-                </div>
-              </div>
-                
-            </div>
-            <nav id="profile-chapters" className="profile-tabs profile-three" aria-label={tr({fr:'Les trois chapitres de la fiche',en:'Three profile chapters'},lang)}>
-              {PROFILE_VIEWS.map(v=><button key={v.key} type="button" aria-controls={v.sections.includes(mouvementLu)?v.sections.map(m=>'fiche-'+m).join(' '):undefined}
-                aria-current={v.sections.includes(mouvementLu)?'location':undefined}
-                onClick={()=>allerAuMouvement(v.anchor,true)}>{tr(v.label,lang)}</button>)}
-            </nav>
-            <div key={display.id || 'region'} data-reading={mouvementLu} ref={corpsFiche} className="fiche-corps">
-
-              {/* The country views retain one register and independent exports. */}
-              {!display.isRegion&&<ProfileSummary lang={lang} go={allerAuMouvement} iso2={display.iso2}/>}
-              {display.isRegion&&<p className="note-source px-4"><a href="#fiche-m5">{tr({fr:'Sources et limites',en:'Sources and limitations'},lang)} ↓</a> · <a href="#profile-downloads">{tr({fr:'Téléchargements',en:'Downloads'},lang)} ↓</a></p>}
-              {(display.isRegion||mouvementLu==='m2')&&<section id="fiche-m2" data-mvt="m2" className="fiche-mvt">
-                <ProfileHeading index={1} lang={lang}/>
-                {!display.isRegion&&<p className="fiche-note profile-reading-note">{tr({fr:'L’examen de la situation démographique constitue un préalable à l’étude de la mobilité. Les recensements et les estimations documentent les populations résidentes selon des catégories qui peuvent différer, notamment la nationalité ou le lieu de naissance. Il convient donc de rapprocher ces observations sans additionner des effectifs établis selon des définitions, des dates ou des périmètres distincts.',en:'Understanding the demographic context is a prerequisite for studying mobility. Censuses and estimates document resident populations using categories that may differ, notably citizenship and birthplace. These observations should therefore be compared without adding counts established under different definitions, dates or scopes.'},lang)} <a href="#national-profile-sources">{tr({fr:'Définitions et limites',en:'Definitions and limitations'},lang)} →</a></p>}
-                <dl className="fiche-releve profile-measures">
-                  {!display.isRegion&&<><NationalProfileSummary record={nationalRecord} iso2={display.iso2} error={nationalRecordError} lang={lang} populationFallback={display.population_2025==null?null:{indicator:{fr:"Population à mi-année",en:"Mid-year population"},value:display.population_2025,unit:{fr:"personnes",en:"people"},referenceDate:"2025",institution:"Banque mondiale / World Bank · SP.POP.TOTL",url:POP_SOURCE.url}}><NationalThemeEvidence record={nationalRecord} lang={lang} theme="demography" rest/></NationalProfileSummary></>}
-                  {!display.isRegion&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Migrants internationaux dans la population',en:'International migrants in the population'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.evolution==null?'—':pourCent(display.evolution,lang)}</dd></div>}
-                  <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Part des femmes dans le stock migratoire',en:'Women as a share of migrant stock'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.female==null?'—':pourCent(display.female,lang)}</dd></div>
-                  {display.female_count!=null&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Femmes migrantes internationales',en:'International migrant women'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{formatNumber(display.female_count,lang)}</dd></div>}
-                </dl>
-                {!display.isRegion&&<><details className="national-inline-detail"><summary>{tr({fr:'Position dans les séries comparables',en:'Position in comparable series'},lang)}</summary><RangContinental valeur={display.evolution} serie={seriesContinentales.part} libelle={tr({fr:'Part des migrants dans la population',en:'Migrants as a share of population'},lang)} lang={lang}/><RangContinental valeur={display.female} serie={seriesContinentales.female} libelle={tr({fr:'Part des femmes dans le stock migratoire',en:'Women in the migrant stock'},lang)} lang={lang}/><Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]}/></details></>}
-              </section>}
-              {(display.isRegion||mouvementLu==='m1')&&<section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
-                <ProfileHeading index={0} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="0">{tr({"fr": "L’étude des mobilités à l’échelle du territoire implique de distinguer plusieurs temporalités et formes de déplacement. Les séries de résidence retracent des populations à une date donnée, tandis que les opérations de suivi aux frontières renseignent sur des passages et que les sources relatives au déplacement forcé éclairent d’autres situations. Leur rapprochement doit respecter les périmètres propres à chaque mesure.", "en": "The study of mobility at the territorial level involves distinct time frames and forms of movement. Residence series describe populations at a given date, border monitoring documents crossings, and forced-displacement sources illuminate other situations. Comparing them requires attention to the scope of each measure."},lang)}</p>
-                {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="mobility" standalone/>}
-                <div className="fiche-paire">
-                  <div className="fiche-bloc">
-                    <span className="surtitre">
-                    {tr({fr:'Série historique estimée · UN DESA',en:'Estimated historical series · UN DESA'},lang)}
-                    </span>
-                  <p className="fiche-note" data-chart-reading="profile-history">{tr({fr:'La série retrace les effectifs de migrants internationaux résidant dans ce territoire aux dates indiquées. Une variation de stock ne correspond pas directement au nombre d’entrées ou de sorties.',en:'The series tracks counts of international migrants residing in this territory at the stated dates. A change in stock does not directly equal the number of arrivals or departures.'},lang)}</p>
-                  <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
-                    <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
-                  </div>
-
-                  {display.retention != null && <div className="fiche-bloc">
-                  <span className="surtitre">{tr({fr:'Mobilité intra-africaine',en:'Intra-African mobility'},lang)}</span>
-                    <p className="fiche-mesure"><span className="fiche-mesure-n">{pourCent(display.retention,lang)}</span></p>
-                    <p className="fiche-note">{tr({fr:'Part des migrants originaires d’Afrique qui résident dans un autre pays africain.',en:'Share of migrants from Africa who reside in another African country.'},lang)}</p>
-                    <Sources lang={lang} items={['African Mobility Hub · UN DESA (2024)']} />
-
-                  </div>}
-                </div>
-{!display.isRegion&&<p className="fiche-note">{countryReading(display,lang,true)}</p>}
-
-                {!display.isRegion && <div className="fiche-sous">
-                  <span className="surtitre">{text.modal.idp_title}</span>
-                  <dl className="fiche-releve profile-measures">
-                    <NationalThemeEvidence record={nationalRecord} lang={lang} theme="protection"/>
-                    {[[text.modal.hcr_hosted,display.refugees_hosted,tr({fr:'HCR (2024)',en:'UNHCR (2024)'},lang),display.refugees_per100k],
-                      [text.modal.idp_conflict,display.idp_conflict,'IDMC · 2025 (GRID 2026)',display.idp_conflict_per100k],
-                      [text.modal.idp_disaster,display.idp_disaster,'IDMC · 2025 (GRID 2026)',display.idp_disaster_per100k]].map(([label,value,source,rate]) =>
-                      <div className="fiche-releve-ligne" key={label}>
-                        <dt>{label}<small>{source}</small></dt>
-                        <dd>{value == null ? tr({fr:'Non renseigné',en:'Not reported'},lang) : <Num value={value} lang={lang} />}{rate!=null && <small className="block font-normal">{formatNumber(rate,lang)} {tr({fr:'pour 100 000 habitants',en:'per 100,000 residents'},lang)}</small>}</dd>
-                      </div>)}
-                  </dl>
-                </div>}
-
-{!display.isRegion && <p className="fiche-note">{tr({fr:"Le HCR dénombre les réfugiés accueillis en 2024. L’IDMC recense les personnes encore déplacées dans leur propre pays fin 2025. Ces effectifs ne s’additionnent pas. Les ratios utilisent la population à mi-année (UN DESA 2024 et Banque mondiale 2025) et décrivent une présence relative.",en:"UNHCR counts refugees hosted in 2024. IDMC counts people still displaced within their own country at the end of 2025. These figures cannot be added together. Ratios use mid-year population (UN DESA 2024 and World Bank 2025) and describe relative presence."},lang)}</p>}
-
-                {!display.isRegion && <SurveyPanel lang={lang} iso={display.iso2} />}
-              </section>}
-
-              {/* 03 — CE QUE ÇA PÈSE --------------------------------------- */}
-              {(display.isRegion||['m3','m4'].includes(mouvementLu))&&<section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
-                <ProfileHeading index={2} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="2">{tr({"fr": "Les mobilités entretiennent des relations étroites avec les marchés du travail et les économies des territoires. Les données relatives à l’emploi, à la participation économique et aux transferts financiers éclairent différentes dimensions de ces relations, sous réserve de distinguer les effectifs, les montants monétaires et leurs poids relatifs dans la population ou dans le produit intérieur brut.", "en": "Mobility is closely connected to labour markets and territorial economies. Evidence on employment, economic participation and financial transfers illuminates different aspects of those relationships, provided that counts, monetary amounts and their relative weights within the population or gross domestic product are distinguished."},lang)}</p>
-                <dl className="fiche-releve profile-measures">
-                  {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="economy"/>}
-                  <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Transferts reçus, part du PIB',en:'Remittances received, share of GDP'},lang)}<small><a href={REMITTANCE_SOURCE.url}>{tr({fr:'Banque mondiale',en:'World Bank'},lang)}</a> · {display.remittances_year||(display.isRegion?2024:'—')}</small></dt><dd>{display.remittances==null?'—':pourCent(display.remittances,lang)}</dd></div>
-                  <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Transferts reçus, montant',en:'Remittances received, amount'},lang)}<small><a href={USD_SOURCE.url}>{tr({fr:'Banque mondiale',en:'World Bank'},lang)}</a> · {display.isRegion?2024:display.remittances_usd_year||'—'}</small></dt><dd>{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)} <small>{tr({fr:'M USD courants',en:'million current USD'},lang)}{display.isRegion?' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang):''}</small></dd></div>
-                </dl>
-                {!display.isRegion&&display.remittances_year!=null&&display.remittances_usd_year!=null&&display.remittances_year!==display.remittances_usd_year&&<p className="fiche-note">{tr({fr:'Dernières observations disponibles à des dates différentes ; elles ne constituent pas un couple comparable.',en:'Latest available observations have different reference years; they cannot be compared as a matched pair.'},lang)}</p>}
-                {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
-
-                {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Dernière observation ancienne : elle ne décrit pas la situation actuelle.',en:'Older last observation: it does not describe the current situation.'},lang)}</p>}
-
-                {!display.isRegion && display.remittances != null && display.remittances_year != null && (
-                  <RangContinental valeur={display.remittances} serie={seriesContinentales.remittances(display.remittances_year)}
-                                   libelle={tr({ fr: 'Transferts reçus, en part du PIB', en: 'Remittances received as a share of GDP' }, lang)}
-                                   lang={lang} />
-                )}
-
-                <Sources lang={lang} items={[{label:tr({fr:'Banque mondiale',en:'World Bank'},lang)+' · BX.TRF.PWKR.DT.GD.ZS · '+tr({fr:'mise à jour du 16 décembre 2026',en:'updated 16 December 2026'},lang),url:REMITTANCE_SOURCE.url},USD_SOURCE]} />
-                <p className="fiche-note">{tr({fr:'La série inclut les transferts personnels et la rémunération des salariés. Les circuits informels peuvent être sous-estimés.',en:'The series includes personal transfers and compensation of employees. Informal transfers may be undercounted.'},lang)}</p>
-
-
-              </section>}
-
-              {/* 04 — CE QUE L’ÉTAT A SIGNÉ -------------------------------- */}
-              {(display.isRegion||['m3','m4'].includes(mouvementLu))&&<section id="fiche-m4" data-mvt="m4" className="fiche-mvt">
-                <ProfileHeading index={3} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="3">{tr({"fr": "Les conditions dans lesquelles les mobilités se déploient dépendent également des dispositions juridiques et administratives. Les engagements internationaux, régionaux et nationaux contribuent à définir les droits et les procédures applicables ; leur existence ne suffit toutefois pas à établir les conditions de leur exercice effectif.", "en": "The conditions in which mobility takes place also depend on legal and administrative provisions. International, regional and national commitments help define applicable rights and procedures; their existence alone does not establish the conditions in which those rights are exercised in practice."},lang)}</p>
-                {!display.isRegion&&<dl className="fiche-releve profile-measures"><NationalThemeEvidence record={nationalRecord} lang={lang} theme="administration"/></dl>}
-
-                {display.au_treaties && (() => {
-                  const INSTRUMENTS = [
-                    { key: 'constitutive',  fr: 'Acte constitutif de l’Union africaine', en: 'Constitutive Act of the African Union' },
-                    { key: 'abuja',         fr: 'Traité d’Abuja (Communauté économique africaine)', en: 'Abuja Treaty (African Economic Community)' },
-                    { key: 'refugees_1969', fr: 'Convention de l’OUA sur les réfugiés (1969)', en: 'OAU Refugee Convention (1969)' },
-                    { key: 'kampala',       fr: 'Convention de Kampala (personnes déplacées internes)', en: 'Kampala Convention (internally displaced persons)' },
-                    { key: 'free_movement', fr: 'Protocole sur la libre circulation des personnes', en: 'Protocol on Free Movement of Persons' },
-                    { key: 'zlecaf',        fr: 'Accord portant création de la ZLECAf', en: 'Agreement establishing the AfCFTA' },
-                  ];
-                  // Ratifies d abord, chaque groupe dans l ordre canonique. La
-                  // grille precedente suivait l ordre des cles : ratifies et
-                  // non-ratifies y alternaient au hasard, et le compte — la
-                  // seule question qu on pose a ce bloc — n etait ecrit nulle
-                  // part. Il fallait parcourir six cases et les additionner.
-                  const ranges = [...INSTRUMENTS].sort((a, b) =>
-                    (display.au_treaties[b.key] ? 1 : 0) - (display.au_treaties[a.key] ? 1 : 0));
-                  const n = INSTRUMENTS.filter(t => display.au_treaties[t.key]).length;
-                  return (
-                    <div className="fiche-bloc">
-                      <span className="surtitre">{text.modal.au_instruments}</span>
-                      <p className="ratif-compte">
-                        <span className="ratif-n">{n}</span>
-                        <span className="ratif-sur"> / {INSTRUMENTS.length}</span>
-                          <span className="ratif-dit">{tr({ fr: 'dépôts enregistrés', en: 'recorded deposits' }, lang)}</span>
-                      </p>
-                      <ul className="ratif-liste profile-treaty-register">
-                        {ranges.map((t) => {
-                          const ratified = !!display.au_treaties[t.key];
-                          return (
-                            <li key={t.key} className="ratif-ligne" data-ratifie={ratified ? 'oui' : 'non'}>
-                              <span className="ratif-marque" aria-hidden="true">{ratified ? <Check className="w-3.5 h-3.5" /> : null}</span>
-                                <span className="ratif-nom"><a href={treatyLists[t.key].url} target="_blank" rel="noopener noreferrer">{tr({fr:t.fr,en:t.en},lang)} ↗</a><small style={{display:'block'}}>{tr({fr:'Liste de l’UA du',en:'AU list dated'},lang)} {treatyLists[t.key].asOf}</small></span>
-                              <span className="ratif-etat">
-                                  {treatyLabel(t.key,display.iso2,lang)}
-                              </span>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                      <p className="fiche-note">{tr({fr:'Chaque lien ouvre la liste officielle. Un dépôt plus récent peut ne pas y figurer.',en:'Each link opens the official list. Later deposits may be missing.'},lang)}</p>
-                    </div>
-                  );
-                })()}
-                {display.iso2 && stayNotes[display.iso2] && (
-                  <div className="fiche-bloc">
-                    <span className="surtitre">{tr({fr:'Entrée et séjour · Cas documenté',en:'Entry and stay · Documented case'},lang)}</span>
-                    <p className="fiche-note">{tr(stayNotes[display.iso2].tableNotes,lang)}</p>
-                    <Sources lang={lang} items={[{label:tr(stayNotes[display.iso2].instrument,lang),url:stayNotes[display.iso2].url}]} />
-                  </div>
-                )}
-                {display.iso2 && countryRecAffiliations[display.iso2] && (
-                  <div className="fiche-sous">
-                    <span className="surtitre">{tr({ fr: 'Communautés économiques régionales', en: 'Regional economic communities' }, lang)}</span>
-                    {/* La pastille précédente répétait le sigle dans un
-                        monogramme — « UMA UMA », « CS CEN-SAD » — et ne donnait
-                        le nom complet nulle part. */}
-                    <ul className="ratif-liste">
-                      {countryRecAffiliations[display.iso2].map((recId) => (
-                        <li key={recId} className="ratif-ligne ratif-ligne--cer">
-                          <span className="ratif-sigle">{tr(recNames[recId], lang)}</span>
-                          <span className="ratif-nom">{recFullNames[recId] ? tr(recFullNames[recId], lang) : ''}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {countryRecNotes[display.iso2] && (
-                      <p className="fiche-reserve">
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{tr(countryRecNotes[display.iso2], lang)}</span>
-                      </p>
-                    )}
-                    {visaOpenToAllAfrica[display.iso2] && (
-                      <p className="fiche-reserve fiche-reserve--bonne">
-                        <Star className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>
-                          <b>{tr(visaOpenTiers[visaOpenToAllAfrica[display.iso2].tier].label, lang)}</b>{' — '}
-                          {tr(visaOpenToAllAfrica[display.iso2].note, lang)}
-                        </span>
-                      </p>
-                    )}
-                  </div>
-                )}
-
-                {!display.isRegion && display.avoi !== null && (
-                  <div className="fiche-sous">
-                    <span className="surtitre">{text.modal.avoi_title}</span>
-                    <p className="fiche-mesure">
-                      <span className="fiche-mesure-n">{formatNumber(display.avoi, lang)}<span className="fiche-mesure-sur"> / 100</span></span>
-                      {continentalAvoiAvg !== null && (
-                        <span className="fiche-mesure-quoi">
-                          {tr({ fr: `moyenne continentale : ${formatNumber(continentalAvoiAvg, lang)} / 100`, en: `continental average: ${formatNumber(continentalAvoiAvg, lang)} / 100` }, lang)}
-                        </span>
-                      )}
-                    </p>
-                  <p className="fiche-note">{tr({fr:'Sur 53 nationalités africaines',en:'Of 53 African nationalities'},lang)} · {[
-                    ['free',{fr:'sans visa',en:'visa-free'}],
-                    ['arrival',{fr:'visa à l’arrivée',en:'visa on arrival'}],
-                    ['before',{fr:'formalité préalable',en:'prior clearance'}]
-                  ].map(([key,label])=>tr(label,lang)+' '+formatNumber(visa2026[display.iso2][key],lang)).join(' · ')}</p>
-                  {display.iso2==='sc' && <p className="fiche-note">{tr({fr:"Les Seychelles exigent une autorisation électronique. L’indice la classe parmi les formalités préalables. Le score nul ne signifie pas que l’entrée est interdite.",en:"The index treats Seychelles’ electronic travel authorisation as prior clearance. A zero score does not mean an entry ban."},lang)}</p>}
-                  <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026, Annex 2, p. 53',url:visaSource}]} />
-                  </div>
-                )}
-
-                {display.normlex && (
-                  <div className="fiche-sous">
-                    <span className="surtitre">{tr({ fr: 'Instruments ratifiés (OIT, NORMLEX, consulté le 25/12/2026)', en: 'Ratified instruments (ILO NORMLEX, consulted 25 Dec 2026)' }, lang)}</span>
-                    {/* Quatre nombres tenaient dans quatre pavés bordés et
-                        centrés. Ils prennent le relevé — la forme des déplacés,
-                        plus haut — et le total se détache, parce qu’il
-                        additionne les trois autres au lieu de se ranger à côté
-                        d’eux. */}
-                    <dl className="fiche-releve">
-                      <div className="fiche-releve-ligne">
-                        <dt>{tr({ fr: 'Instruments fondamentaux', en: 'Fundamental instruments' }, lang)}</dt>
-                        <dd>{display.normlex.fundamental} <span className="fiche-releve-sur">/ 11</span></dd>
-                      </div>
-                      <div className="fiche-releve-ligne">
-                        <dt>{tr({ fr: 'Conventions de gouvernance', en: 'Governance conventions' }, lang)}</dt>
-                        <dd>{display.normlex.governance} <span className="fiche-releve-sur">/ 4</span></dd>
-                      </div>
-                      <div className="fiche-releve-ligne">
-                        <dt>{tr({ fr: 'Instruments techniques', en: 'Technical instruments' }, lang)}</dt>
-                        <dd>{display.normlex.technical}</dd>
-                      </div>
-                      <div className="fiche-releve-ligne fiche-releve-ligne--somme">
-                        <dt>{tr({ fr: 'Total ratifié', en: 'Total ratified' }, lang)}</dt>
-                        <dd>{display.normlex.total}</dd>
-                      </div>
-                    </dl>
-                    <Sources lang={lang} items={[{label:tr({fr:'OIT · Tableau comparatif NORMLEX',en:'ILO · NORMLEX comparative table'},lang),url:NORMLEX_SOURCE.url}]} note={tr(NORMLEX_SOURCE.note,lang)}/>
-                    {display.normlex.link && (
-                      <a href={display.normlex.link} target="_blank" rel="noopener noreferrer" className="fiche-lien">
-                        {tr({ fr: 'Consulter le profil national NORMLEX', en: 'View the NORMLEX national profile' }, lang)}
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                )}
-              </section>}
-
-              {/* 05 — CE QU’ON SAIT EN SAVOIR ------------------------------ */}
-              {(display.isRegion||mouvementLu==='m5')&&<section id="fiche-m5" data-mvt="m5" className="fiche-mvt">
-                <ProfileHeading index={4} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="4">{tr({"fr": "Les sources réunies dans ce dossier renseignent sur les conditions de production des données auxquelles les analyses font référence. Le registre permet de retrouver les observations originales et de préciser leur définition, leur période et leur champ. Les mesures non localisées sont signalées afin de préserver la distinction entre une donnée manquante et un effectif nul.", "en": "The sources assembled in this file document the conditions under which the evidence used in the analyses was produced. The register provides access to original observations and clarifies their definitions, periods and scope. Measures that have not been located are identified to preserve the distinction between missing data and zero."},lang)}</p>
-
-                {display.iso2 && censusByCountry[display.iso2] ? (
-                  <details className="national-inline-detail"><summary>{tr({fr:"Chronologie des recensements",en:"Census chronology"},lang)}</summary><CensusTimeline iso2={display.iso2} lang={lang} compact/></details>
-                ) : (
-                  <Prose className="fiche-note" lang={lang}>{tr({
-                    fr: 'Aucune série de recensements n’est enregistrée pour cette entité.',
-                    en: 'No census series is recorded for this entity.',
-                  }, lang)}</Prose>
-                )}
-
-                {display.iso2&&<NationalProfileSources iso2={display.iso2} lang={lang} initialData={nationalRecord}/>}
-
-                <p className="fiche-reserve">
-                  <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{tr({
-                    fr:'Les années varient selon les sources. Un zéro indique une valeur publiée. Un tiret ou la mention « Non renseigné » signale une donnée absente.',
-                    en:'Reference years vary. Zero is a reported value. A dash or “Not reported” indicates missing data.',
-                  }, lang)}</span>
-                </p>
-              </section>}
-            </div>
-
-            {/* Le pied prenait 130 px pour une ligne de sources et deux boutons,
-                sur une fiche où le contenu n’en avait que 522. Sa gouttière
-                verticale passe de 32 à 16 : les sources restent visibles en
-                permanence — c’est leur raison d’être ici — sans coûter la
-                hauteur d’un bloc de lecture. */}
-            {/* Le pied reprend le plan de l’en-tête. Une fiche encadrée par deux
-                bandes d’encre se lit comme une planche : le papier devient un
-                objet posé, et non le fond de la fenêtre. C’est aussi ce qui rend
-                les deux boutons d’export lisibles — ils flottaient sur un gris
-                à peine distinct du corps. */}
-            <div id="profile-downloads" className="fiche-pied px-6 py-3 flex flex-col sm:flex-row justify-between items-center gap-3 print:hidden">
-              <span className="hidden md:block">{tr({fr:'Télécharger la fiche',en:'Download profile'},lang)}</span>
-              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                <CsvButton onClick={exportCountryProfileCSV} label={tr({fr:"Profil complet (CSV)",en:"Full profile (CSV)"},lang)} className="flex-1 sm:flex-none justify-center" />{display.iso2&&profileExportError===display.iso2&&<p className="note-source w-full" role="alert">{tr({fr:'Dossier national indisponible.',en:'National dossier unavailable.'},lang)} <a href={'/data/national-sources/'+display.iso2+'.csv'} download>{tr({fr:'CSV national',en:'National CSV'},lang)}</a>.</p>}
-                {display.iso2 && <><CountryCSVLink className="barre-section-csv" iso={display.iso2} lang={lang}>{tr({fr:'CSV national',en:'National CSV'},lang)}</CountryCSVLink><ReportButton lang={lang} compact report={{id:'country',iso:display.iso2,nationalData:nationalRecord}}/><ReportButton lang={lang} secondary report={{id:'country',iso:display.iso2,nationalData:nationalRecord,fullNational:true}}/></>}
-                <SharePage path={viewPath({lang,tab:'atlas',detail:display.iso2?paysSlug:null})} lang={lang} profile/>
-                {!display.iso2&&<button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border text-xs font-bold"><Printer className="w-4 h-4" aria-hidden="true" />{tr({fr:'Imprimer',en:'Print'},lang)}</button>}
-              </div>
-            </div>
-          </article>
+          <DeferredPage lang={lang} id="profile" label={display.name}><PageProfile lang={lang} coucheAtlas={coucheAtlas} activeSubRegion={activeSubRegion} setShowModal={setShowModal} display={display} text={text} mouvementLu={mouvementLu} allerAuMouvement={allerAuMouvement} corpsFiche={corpsFiche} nationalRecord={nationalRecord} nationalRecordError={nationalRecordError} exportCountryProfileCSV={exportCountryProfileCSV} profileExportError={profileExportError} paysSlug={paysSlug}/></DeferredPage>
         </main>
       )}
 
@@ -7073,4 +4675,4 @@ export default function App() {
   );
 }
 
-export {AfricanCounterpoint,AtlasJump,AtlasRoutes,BandeChiffres,BarreSection,Chapitre,CompareRegions,CountryFlag,CsvButton,DataSwitch,EditorialDepth,MOBILITY_ORDER,NationalComparisonExplorer,NationalSourceRegistry,PageHeader,Prose,QuickContents,Reperes,ReservePerimetre,Reveal,RouteChoice,VOLETS_MOBILITES,censusMark,downloadCSV,exportRows,formatNumber,governanceViews,indicatorThemes,pourCent,segmentDuVolet,slugPays,t,toCSV,treatyLabel,treatyStatus,useReadingChoice,viewPath,visaOpenTiers,visaOpenToAllAfrica};
+export {AfricanCounterpoint,AtlasJump,AtlasRoutes,BandeChiffres,BarreSection,Chapitre,CompareRegions,CountryFlag,CsvButton,DataSwitch,EditorialDepth,MOBILITY_ORDER,NationalComparisonExplorer,NationalSourceRegistry,PageHeader,Prose,QuickContents,Reperes,ReservePerimetre,Reveal,RouteChoice,VOLETS_MOBILITES,censusMark,downloadCSV,exportRows,formatNumber,governanceViews,indicatorThemes,pourCent,segmentDuVolet,slugPays,t,toCSV,treatyLabel,treatyStatus,useReadingChoice,viewPath,visaOpenTiers,visaOpenToAllAfrica,sansAccents,prefersReducedMotion,ReportButton,poserLesChiffres,ardoise,BrandMark,DeferredPage,ProjectAnalysis,ProjectContact,LinkedInIcon,countryById,localeOf,countryRegionMap,cadreDuPays,atlasLayers,atlasReference,layerSource,NationalThemeEvidence,Num,countryRecNotes,continentalAvoiAvg,NationalProfileSources,nombreOuNull,ordinal,markLegend};

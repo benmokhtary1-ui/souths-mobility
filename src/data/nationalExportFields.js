@@ -1,3 +1,5 @@
+import {nationalCoverage,nationalCoverageLabels,nationalCoverageMeasures} from './nationalCoverage.js';
+export {nationalCoverage,nationalCoverageLabels,nationalCoverageMeasures} from './nationalCoverage.js';
 // National exports keep the observation identity and provenance; never pass
 // off an international-only file as a complete country profile.
 import {readBi} from './nationalIndicators.js';
@@ -11,22 +13,6 @@ export async function requireNationalProfileRecord(iso,record,loader){
 }
 export function nationalProfileExportFields(source){
  return {Portal:source?.portal??'',Document_access:source?.documentAccess??'',Method_kind:source?nationalMethodKind(source)??'':'',Duplicate_of:source?.duplicateOf??''};
-}
-// Identical classification for the map and both documentary exports.
-// This is a measure-availability category, not a quality score or a count.
-export function nationalCoverage(entry){
- return entry?.birth&&entry?.citizenship?'both':entry?.birth?'birth':entry?.citizenship?'citizenship':entry?.primary?'other':'missing';
-}
-export const nationalCoverageLabels={
- both:{fr:'Naissance et nationalité',en:'Birthplace and citizenship'},
- birth:{fr:'Naissance / durée de vie',en:'Birthplace / lifetime'},
- citizenship:{fr:'Nationalité étrangère',en:'Foreign citizenship'},
- other:{fr:'Part ou autre champ national',en:'Share or other national scope'},
- missing:{fr:'Stock non localisé',en:'Stock not located'},
-};
-export function nationalCoverageMeasures(entry){
- const status=nationalCoverage(entry);
- return [...(entry?.birth?[['birth',entry.birth]]:[]),...(entry?.citizenship?[['citizenship',entry.citizenship]]:[]),...(status==='other'?[['other',entry.primary]]:[])];
 }
 const measureFields=(s,lang)=>({metric:readBi(s?.indicator,lang),value:s?.value??null,unit:readBi(s?.unit,lang),value_relation:s?.valueRelation??'',reference_date:s?.referenceDate??'',scope:readBi(s?.territorialScope,lang),limitation:readBi(s?.limitation,lang),source:s?.url??'',observation_id:s?.observationId??'',report_key:s?.reportKey??'',source_origin:s?.sourceOrigin??'',method_kind:s?nationalMethodKind(s)??'':'',comparability:s?.comparability??'',institution:s?.institution??''});
 export function nationalAtlasCSVRow(iso,name,entry,layer,lang){

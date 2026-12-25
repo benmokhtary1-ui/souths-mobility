@@ -1,3 +1,4 @@
+import DossierIndex from "./DossierIndex.jsx";
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect} from "react";
 import {censusQuestionDepth,base2010,strict2010} from "./data/measurement.js";
@@ -371,6 +372,18 @@ const IndicatorsMatrix = ({ text, lang, expandedIndicator, setExpandedIndicator,
     </section>
 );
 
+// The three questions used in the original institutional reading path are
+// retained as navigable signposts, grounded in today's documented corpus.
+const METHOD_STAGES=[
+ ['data-measurement','Production et concepts','Production and concepts'],
+ ['data-coverage-review','Couverture et lacunes documentaires','Coverage and documentary gaps'],
+ ['data-harmonisation','Harmonisation et indicateurs','Harmonisation and indicators']
+];
+function MethodStage({index,lang}){
+ const L=faireL(lang),[id,fr,en]=METHOD_STAGES[index];
+ return <p id={id} tabIndex={-1} className="data-method-stage"><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span><span>{L(fr,en)}</span></p>;
+}
+
 const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => {
   const L = faireL(lang);
   const reading=()=>{
@@ -428,6 +441,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>
+      <DossierIndex lang={lang} items={[...METHOD_STAGES,['telechargements','Téléchargements','Downloads']]}/>
+      <MethodStage index={0} lang={lang}/>
       <DataStory lang={lang} mode={mode}/>
       <BarreSection lang={lang} report={{id:'data',items:indicatorThemes}} />
 
@@ -491,6 +506,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <BandeChiffres lang={lang}
         chiffres={headline.map(h => ({ valeur: h.val, quoi: h.lbl, source: h.sub }))} />
 
+      <MethodStage index={1} lang={lang}/>
       <Reveal anchor="census-coverage" className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
           {L('Période de référence du cycle 2010', 'Reference period for the 2010 census round')}
@@ -759,6 +775,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
 
 
       {/* SHaSA : la reponse africaine, endogene, a la question de l’harmonisation. */}
+      <MethodStage index={2} lang={lang}/>
       <Reveal delay={30}>
         <AfricanCounterpoint
           lang={lang}

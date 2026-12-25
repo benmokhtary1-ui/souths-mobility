@@ -13,7 +13,7 @@
 //   node scripts/verifier-l-echelle.mjs
 import { readFileSync } from 'node:fs';
 
-const jsx = ['App','PageGovernance','PageMobility','PageData'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n');
+const jsx = ['App','PageGovernance','PageMobility','PageData','PageAtlas','PageEvidence','PageLibrary','PageGlossary','PageAbout','PageProfile'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n');
 const css = readFileSync('src/theme.css', 'utf8').replace(/\r\n/g, '\n');
 
 // La table de Tailwind, en pixels.

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {INTRA_AFRICAIN_UA as intra} from '../src/data/mondeData.js';
+import {nationalTotals} from '../src/data/nationalIndex.js';
+import {homeEditorial} from '../src/data/homeEditorial.js';
+const read=f=>readFileSync(f,'utf8'),home=read('src/HomeOpening.jsx'),figures=read('src/HomeKeyFigures.jsx'),css=read('src/home-editorial-spread.css');
+const landing=home.slice(home.indexOf('export function HomeNote'));
+assert.ok(landing.indexOf('home-masthead')<landing.indexOf('project-intro-teaser'));
+assert.ok(landing.indexOf('project-intro-teaser')<landing.indexOf('<OpeningArt'));
+assert.ok(landing.indexOf('<OpeningArt')<landing.indexOf('<HomeKeyFigures'));
+assert.ok(landing.indexOf('<HomeKeyFigures')<landing.indexOf('id="note"'));
+assert.ok(landing.indexOf('note.home[0]')<landing.indexOf('note.proof.text')&&landing.indexOf('note.proof.text')<landing.indexOf('note.home[1]')&&landing.indexOf('note.home[1]')<landing.indexOf('note.home[2]'));
+assert.equal((landing.match(/<OpeningArt /g)||[]).length,1);
+assert.match(landing,/nationalTotals\.observations/);
+assert.equal(nationalTotals.observations,106813);
+assert.equal(intra.serie.length,3);
+assert.deepEqual(intra.serie.map(d=>[d.annee,d.part]),[[2015,51.9],[2020,53],[2024,54.4]]);
+assert.match(home,/intra\.serie\.map/);assert.match(home,/style=\{\{width:d\.part\+'%'\}\}/);
+assert.match(home,/aria-label=\{L\('Part résidant dans un autre des 54 pays, par millésime'/);
+assert.match(figures,/homeKeyFigures\(lang\)\.map/);
+for(const key of ['resident','national','work','transfers','refugees','conflict','disasters','kampala'])assert.ok(figures.includes(`id:'${key}'`),key);
+assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+assert.match(css,/prefers-reduced-motion:reduce/);
+assert.match(css,/html\[data-theme=nuit\]/);
+assert.match(landing,/\/fr\/donnees\/sources#national-sources/);
+for(const lang of ['fr','en']){const note=homeEditorial(lang);assert.equal(note.home.length,3);assert.ok(note.proof.url.includes('#page=36'));}
+console.log('Accueil : titre magistral, preuve quantitative et série exacte, huit repères avant note complète, cinq accès, continuité des données et sources, mouvement réduit.');

@@ -11,9 +11,10 @@ for(const key of keys) for(const lang of ['fr','en']){
   assert.ok((desc.match(/[.!?](?=\s|$)/g)||[]).length>=2,key+' '+lang);
   assert.ok(key==='evidence'||!desc.includes('{'),key);
 }
-const app=readFileSync('src/App.jsx','utf8');
-assert.match(app,/!methodOpen&&!noteOpen&&<section className="framing-essay about-project-overview"/);
-assert.match(app,/noteOpen&&<DeferredPage/);
+const app=readFileSync('src/App.jsx','utf8')+'\n'+readFileSync('src/PageProfile.jsx','utf8');
+const about=readFileSync('src/PageAbout.jsx','utf8');
+assert.match(about,/!methodOpen&&!noteOpen&&<section className="framing-essay about-project-overview"/);
+assert.match(about,/noteOpen&&<DeferredPage/);
 assert.match(app,/legacyProject/);
 assert.match(app,/identityHash/);
 assert.equal((app.match(/profile-reading-note/g)||[]).length,5);

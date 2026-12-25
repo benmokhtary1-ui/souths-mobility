@@ -1,0 +1,80 @@
+/* A single visual boundary for one reading transition.
+   Keep graphic scales, table rules, inputs, focus indicators and the outlines
+   of independent data cards. Only repeated decorative borders are suppressed.
+   Transparent borders preserve the established spacing and print is untouched. */
+@media screen {
+  /* The pastel fills already make these guide entries distinct. */
+  html body #contenu[data-section=home] .project-reading-guide .reading-guide-lines>li {
+    border-color:transparent!important;
+  }
+
+  /* The boxed export section already closes this part of the page. */
+  html body main#contenu[data-section] .page-downloads + .next-reading {
+    border-block-start-color:transparent!important;
+  }
+
+  /* Let the two registry tools be distinguished by their fills, not four
+     consecutive rules; keep the country cards' outer frame, not its inner one. */
+  html body #contenu .national-registry > .registry-discovery-summary,
+  html body #contenu .national-registry > .national-register-controls,
+  html body #contenu .national-registry .national-country-card > header {
+    border-color:transparent!important;
+  }
+  html body #contenu .national-registry > .national-register-controls + #national-register-hint {
+    border-block-start-color:transparent!important;
+  }
+
+  /* A source line immediately after a framed explanation does not require
+     another ruler. Sources remain legible, in place, and interactive. */
+  html body #contenu .treaty-art > details.editorial-depth + .provenance,
+  html body #contenu .counterpoint-body > details.editorial-depth + .provenance,
+  html body #contenu .strategic-reading > details.editorial-depth + .strategic-references > .provenance,
+  html body #contenu .case-copy > .case-policy + .provenance {
+    border-block-start-color:transparent!important;
+  }
+
+  /* Profile observations formerly inherited a top rule in addition to the
+     newer bottom rule. Keep one rule per row and the enclosing frame. */
+  html body #contenu.reader .profile-measures > .fiche-releve-ligne:not(.fiche-releve-ligne--somme) {
+    border-block-start-color:transparent!important;
+  }
+  html body #contenu.reader .profile-measures > .fiche-releve-ligne:last-child {
+    border-block-end-color:transparent!important;
+  }
+  html body #contenu.reader .profile-measures + details.national-inline-detail {
+    border-block-start-color:transparent!important;
+  }
+
+  /* The surrounding list is the boundary, not each pastel objective card. */
+  html body main#contenu[data-section=governance] .objective-list--refugees > li {
+    border-color:transparent!important;
+  }
+
+  /* Preserve the methodological disclosure's outline/affordance. The
+     neighbouring disclosure keeps its sides and lower edge. */
+  html body #contenu #comparateur > details.comparison-method-disclosure + details {
+    border-block-start-color:transparent!important;
+  }
+}
+@media screen and (min-width:900px) {
+  /* At two columns, an even final pair shares the enclosing frame. */
+  html body #contenu.reader .profile-measures > .fiche-releve-ligne:nth-last-child(2):nth-child(odd) {
+    border-block-end-color:transparent!important;
+  }
+}
+@media screen and (max-width:900px) {
+  /* Adjacent legend and map note share a single edge in the stacked map. */
+  html body #contenu[data-section=atlas] .carte-continent > .atlas-legend ~ .atlas-map-note {
+    border-block-start-color:transparent!important;
+  }
+}
+@media screen and (max-width:768px) {
+  /* A neutral background and its gap already frame the summary metrics.
+     Their internal quantitative scales and the adjacent controls are intact. */
+  html body #contenu #comparateur .lab-stats > div {
+    border-color:transparent!important;
+  }
+  html body #contenu .library-search:has(> details.library-filters-disclosure) {
+    border-block-end-color:transparent!important;
+  }
+}

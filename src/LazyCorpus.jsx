@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {loadCorpus,peekCorpus} from './data/lazyCorpus.js';
 import {faireL} from './i18n/tr.js';
+import PagePending from './PagePending.jsx';
 
 const titles={
   evidence:{fr:'Vérification des affirmations',en:'Evidence check'},
@@ -33,17 +34,18 @@ export function CorridorLoading({lang,failed}){
 }
 
 // Keep navigation mounted while the requested collection arrives.
-export default function CorpusView({kind,Component,lang,children,...props}){
+export default function CorpusView({kind,Component,preload,lang,children,...props}){
   const L=faireL(lang);
   const {data,failed}=useCorpusRecord(kind);
+  // Fetch the requested view and its corpus in parallel, never on unrelated pages.
+  useEffect(()=>{preload?.().catch(()=>{});},[preload]);
   if(data)return <Component {...props} lang={lang} corpus={data}>{children}</Component>;
   return <div className="space-y-8">
     {children}
-    <section className="corpus-loading" aria-busy={!failed}>
+    {failed?<section className="corpus-loading">
       <h1>{titles[kind][lang]||titles[kind].fr}</h1>
-      {failed?<><p role="alert">{L('Le contenu n’a pas pu être chargé. Vérifiez votre connexion.','The content could not be loaded. Check your connection.')}</p>
-        <button type="button" className="couche-btn" onClick={()=>window.location.reload()}>{L('Recharger la page','Reload page')}</button></>:
-        <p role="status">{L('Chargement des données…','Loading data…')}</p>}
-    </section>
+      <p role="alert">{L('Le contenu n’a pas pu être chargé. Vérifiez votre connexion.','The content could not be loaded. Check your connection.')}</p>
+      <button type="button" className="couche-btn" onClick={()=>window.location.reload()}>{L('Recharger la page','Reload page')}</button>
+    </section>:<PagePending lang={lang} label={titles[kind][lang]||titles[kind].fr} corpus/>}
   </div>;
 }

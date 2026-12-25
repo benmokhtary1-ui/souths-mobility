@@ -1,0 +1,60 @@
+/* Restitution and reading alignment: preserve dates verbatim and anchor
+   provenance to the first line of its actual reference. No new frames,
+   colours, decorative rules or changes to data or reading order. */
+@media screen{
+ html body #contenu .observation-date--iso{
+   display:inline-block!important;
+   max-inline-size:100%;
+   white-space:nowrap!important;
+   overflow-wrap:normal!important;
+   word-break:normal!important;
+   font-variant-numeric:tabular-nums;
+ }
+ html body :is(main#contenu[data-section],main#contenu.reader) .provenance>.provenance-lbl{
+   align-self:start!important;
+ }
+ html body :is(main#contenu[data-section],main#contenu.reader) .provenance:has(.source-list>.provenance-item:only-child){
+   align-items:start!important;
+ }
+}
+
+/* The profile download rail is now a pale (or night-theme) jade surface,
+   not the older dark footer. Its ghost share action must use the local ink. */
+@media screen{
+ html body main#contenu.reader #profile-downloads .amh-share-button{
+   color:var(--accent-deep)!important;
+   border-color:transparent!important;
+   background:transparent!important;
+   text-decoration:underline;
+   text-underline-offset:.18em;
+ }
+ html body main#contenu.reader #profile-downloads .amh-share-button :is(span,svg){
+   color:inherit!important;
+ }
+ html body main#contenu.reader #profile-downloads .amh-share-button:is(:hover,:focus-visible){
+   color:var(--accent-deep)!important;
+   background:var(--paper-raised)!important;
+   border-color:var(--rule-strong)!important;
+   filter:none!important;
+ }
+ html body main#contenu.reader #profile-downloads .amh-share-button:focus-visible{
+   outline:2px solid var(--accent-deep)!important;
+   outline-offset:2px;
+ }
+}
+@media screen and (max-width:760px){
+ html body main#contenu.reader #profile-downloads>div:has(>a[download])>:is(a,button){
+   align-self:stretch!important;
+ }
+ /* Four file actions form the two-column grid. Sharing is not a fifth
+    download: put it on its own centered line, without another solid card. */
+ html body main#contenu.reader #profile-downloads>div:has(>a[download])>.amh-share{
+   grid-column:1/-1;
+   display:flex;
+   flex-direction:column;
+   align-items:center;
+ }
+ html body main#contenu.reader #profile-downloads>div:has(>a[download])>.amh-share .amh-share-manual{
+   align-self:stretch;
+ }
+}

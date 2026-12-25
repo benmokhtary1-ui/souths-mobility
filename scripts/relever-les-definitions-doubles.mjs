@@ -12,7 +12,7 @@
 //   node scripts/relever-les-definitions-doubles.mjs
 import { readFileSync } from 'node:fs';
 
-const src = ['App','PageGovernance','PageMobility','PageData'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n').replace(/\r\n/g, '\n');
+const src = ['App','PageGovernance','PageMobility','PageData','PageAtlas','PageEvidence','PageLibrary','PageGlossary','PageAbout','PageProfile'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n').replace(/\r\n/g, '\n');
 
 const sac = (t) => new Set(
   (t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')

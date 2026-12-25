@@ -1,0 +1,27 @@
+/* An editorial loading surface, without artificial metrics, animation or
+   abrupt displacement of the navigation and export controls. */
+@media screen {
+  #contenu .amh-page-pending {
+    display:grid;
+    place-items:center;
+    min-height:clamp(15rem,40vh,24rem);
+    margin-block:clamp(.35rem,1vw,.9rem) clamp(1rem,2.5vw,2rem);
+    background:var(--paper-raised,var(--paper));
+    border-radius:var(--amh-control-radius,8px);
+    padding:clamp(1.25rem,4vw,2.5rem);
+  }
+  #contenu .amh-pending-inner {width:min(100%,36rem);max-width:100%;text-align:start}
+  #contenu .amh-pending-rule {width:2.65rem;height:2px;background:var(--editorial-bronze,var(--accent));margin-block-end:.9rem}
+  #contenu .amh-pending-label {font-size:clamp(1.2rem,2.8vw,1.8rem);font-weight:700;color:var(--ink);margin:0 0 .4rem;line-height:1.2}
+  #contenu .amh-pending-status {color:var(--ink-soft);font-size:.92rem;margin:0;line-height:1.55}
+  #contenu .amh-pending-lines {display:grid;gap:.55rem;margin-block-start:1.25rem}
+  #contenu .amh-pending-lines span {height:.35rem;border-radius:4px;background:var(--rule);width:100%}
+  #contenu .amh-pending-lines span:nth-child(2) {width:84%}
+  #contenu .amh-pending-lines span:nth-child(3) {width:59%}
+  /* Exports and next-page controls become available when their owning view
+     does. Keep their geometry while avoiding an empty shareable block. */
+  main#contenu:has(.amh-page-pending) > :is(.page-downloads,.next-reading) {visibility:hidden}
+}
+@media print {
+  .amh-page-pending {display:none!important}
+}

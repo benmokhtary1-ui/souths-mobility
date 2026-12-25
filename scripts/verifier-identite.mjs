@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {SEARCH_ANCHORS,rankSearchItems} from '../src/data/searchRanking.js';
 const read=p=>readFileSync(p,'utf8');
-const app=read('src/App.jsx'),seal=read('src/SectionSeal.jsx'),css=read('src/identity.css'),sharing=read('src/SharePage.jsx'),pageExports=read('src/PageExports.jsx'),seo=read('scripts/seo-pages.mjs');
+const app=read('src/App.jsx')+'\n'+read('src/PageProfile.jsx'),seal=read('src/SectionSeal.jsx'),css=read('src/identity.css'),sharing=read('src/SharePage.jsx'),pageExports=read('src/PageExports.jsx'),seo=read('scripts/seo-pages.mjs');
 const originalRing='M89.84 73 A46 46 0 1 1 89.84 27';
 assert.ok(app.includes(originalRing)&&seal.includes(originalRing));
 assert.ok(seal.includes('cx="96" cy="50" r="6.3"')&&seal.includes('aria-hidden="true"'));

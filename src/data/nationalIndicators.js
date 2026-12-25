@@ -1,3 +1,5 @@
+import {readBi,nationalValue} from './nationalFormat.js';
+export {readBi,nationalValue} from './nationalFormat.js';
 import {nationalMetricThemes,nationalMetricMeasure,NATIONAL_METRIC_DEFINITIONS,eligibleNationalSource} from './nationalMetrics.js';
 // Census first, then a documented national survey/register where no census
 // count exists. The pointer identifies a specific observation, not a blended
@@ -17,14 +19,6 @@ export const NATIONAL_PRIMARY = {
  tz:[C,0,'citizenship'], td:[C,0,'restricted'], tg:[C,1,'birth'], tn:[C,0,'citizenship'],
  zm:[C,0,'birth'], zw:[C,0,'restricted']
 };
-export const readBi=(v,lang)=>typeof v==='string'?v:v?.[lang]??v?.fr??v?.en??'';
-const relation={eq:'',gt:'> ',gte:'≥ ',lt:'< ',lte:'≤ ',approx:'≈ '};
-const units={persons:['personnes','people'],people:['personnes','people'],percent:['%','%'],events:['événements','events'],acts:['actes','acts'],personnes:['personnes','people'],ménages:['ménages','households'],households:['ménages','households']};
-export function nationalValue(s,lang='fr',precision=3){
- if(!s||s.value==null)return lang==='fr'?'Non renseigné':'Not reported';
- const raw=readBi(s.unit,lang).trim(),mapped=units[raw.toLowerCase()]?.[lang==='fr'?0:1]??raw;
- return (relation[s.valueRelation]||'')+new Intl.NumberFormat(lang,{maximumFractionDigits:precision}).format(s.value)+(mapped?' '+mapped:'');
-}
 export function nationalPrimary(record){
  if(!record)return null;
  const ptr=NATIONAL_PRIMARY[record.iso2];

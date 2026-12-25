@@ -22,8 +22,8 @@ export function homeKeyFigures(lang='fr'){
   const coverage=x=>L(x+' pays renseignés',x+' countries covered');
   return [
     {id:'resident',tone:'jade',value:millions(summary.stock),label:L('Migrants internationaux résidant dans les 54 pays','International migrants residing in the 54 countries'),source:'UN DESA · 2024',href:L('/fr/atlas','/en/atlas')+'?couche=effectif'},
-    {id:'national',tone:'jade',value:documented+'/'+scope,label:L('Pays documentant les résidents de nationalité étrangère','Countries documenting foreign-national residents'),source:L('AMH · sources nationales','AMH · national sources'),href:L('/fr/donnees','/en/data')+'?nmetric=citizenship#national-comparison'},
-    {id:'work',tone:'sand',value:n(labourSeries.find(r=>r.year===2022).total)+L(' M','m'),label:L('Migrants internationaux dans la population active','International migrants in the labour force'),source:L('UA · JLMP · 2022','AU · JLMP · 2022'),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-series'},
+    {id:'national',tone:'jade',value:documented+'/'+scope,label:L('Pays documentant les résidents de nationalité étrangère','Countries documenting foreign-national residents'),source:L('AMH · sources nationales · dates variables','AMH · national sources · varying dates'),href:L('/fr/donnees','/en/data')+'?nmetric=citizenship#national-comparison'},
+    {id:'work',tone:'sand',value:n(labourSeries.find(r=>r.year===2022).total)+L(' M','m'),label:L('Migrants internationaux dans la population active en Afrique','International migrants in the labour force in Africa'),source:L('UA · JLMP · réf. 2022','AU · JLMP · ref. 2022'),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-series'},
     {id:'transfers',tone:'sand',value:n(transfers.value/1e9)+L(' Md USD','bn USD'),label:L('Transferts personnels reçus en dollars courants','Personal remittances received in current dollars'),source:L('Banque mondiale','World Bank')+' · 2024 · '+coverage(transfers.coverage),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-remittances'},
     {id:'refugees',tone:'blue',value:millions(refugees.value),label:L('Réfugiés accueillis dans les pays renseignés','Refugees hosted in countries covered'),source:L('HCR','UNHCR')+' · '+L('fin 2024','end 2024')+' · '+coverage(refugees.coverage),href:L('/fr/mobilites','/en/mobilities')+'?population=refugees#forced-country-ranking'},
     {id:'conflict',tone:'blue',value:millions(conflict.value),label:L('Personnes déplacées dans leur pays par les conflits','People internally displaced by conflict'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(conflict.coverage),href:L('/fr/mobilites','/en/mobilities')+'#forced-stock'},
@@ -33,11 +33,11 @@ export function homeKeyFigures(lang='fr'){
 }
 export default function HomeKeyFigures({lang}){
  const L=faireL(lang);
- return <aside className="home-key-figures" aria-labelledby="home-key-figures-title">
-  <h3 id="home-key-figures-title">{L('Les mobilités en quelques repères','Mobility at a glance')}</h3>
+ return <section className="home-key-figures" aria-labelledby="home-key-figures-title">
+  <div className="home-figures-heading"><h2 id="home-key-figures-title">{L('Les mobilités en quelques repères','Mobility at a glance')}</h2><p>{L('Chaque chiffre renvoie à sa rubrique et à ses sources.','Each figure links to its topic and sources.')}</p></div>
   <div className="home-metric-grid">{homeKeyFigures(lang).map(r=><a key={r.id} data-metric={r.id} data-tone={r.tone} className="home-metric-tile" href={r.href}>
-   <strong>{r.value}</strong><span>{r.label}</span><small>{r.source}</small><ArrowRight size={14} aria-hidden="true"/>
+   <div className="home-metric-value"><strong>{r.value}</strong><ArrowRight size={16} aria-hidden="true"/></div><span className="home-metric-label">{r.label}</span><small>{r.source}</small>
   </a>)}</div>
   <p>{L('Les mesures ont des périmètres, des dates et des définitions propres. Elles ne s’additionnent pas ; les rubriques permettent de consulter les sources et les limites.','Measures have distinct dates, scopes and definitions. They cannot be added together; each section provides sources and limitations.')}</p>
- </aside>;
+ </section>;
 }

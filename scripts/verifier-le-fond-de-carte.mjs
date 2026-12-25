@@ -16,7 +16,7 @@
 import { readFileSync } from 'node:fs';
 
 const fond = readFileSync('src/africaMapPaths.js', 'utf8');
-const app = readFileSync('src/App.jsx', 'utf8');
+const app = readFileSync('src/App.jsx', 'utf8')+'\n'+readFileSync('src/PageAtlas.jsx','utf8');
 const methode = readFileSync('src/data/methodConventions.js', 'utf8');
 
 const paths = {};

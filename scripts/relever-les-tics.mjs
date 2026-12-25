@@ -27,7 +27,7 @@ import { readFileSync } from 'node:fs';
 // Le texte du site n'est pas tout entier dans App.jsx : les 79 dossiers de
 // l'Observatoire des narratifs vivent dans narrativesData.js, et les libellés
 // de source dans les fichiers de données. « Partout » veut dire partout.
-const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/PageAtlas.jsx', 'src/PageEvidence.jsx', 'src/PageLibrary.jsx', 'src/PageGlossary.jsx', 'src/PageAbout.jsx', 'src/PageProfile.jsx', 'src/narrativesData.js',
                   'src/data/library.js', 'src/data/mondeData.js'];
 const src = FICHIERS
   .map((f) => { try { return readFileSync(f, 'utf8'); } catch { return ''; } })

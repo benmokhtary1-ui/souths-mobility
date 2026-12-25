@@ -57,7 +57,7 @@ for(const layer of ['national-coverage','national-birth','national-citizenship']
  const report=buildReport({id:'national-map',layer,items:all},lang);assert.equal(report.blocks[0].rows.length,54);
  assert.ok((await renderReport(report).text()).startsWith('%PDF-1.4'));count++;
 }
-const app=readFileSync('src/App.jsx','utf8');assert.ok(app.indexOf('<NationalProfileSummary record={nationalRecord}')>app.indexOf('id="fiche-m2"'));
+const app=readFileSync('src/App.jsx','utf8')+'\n'+readFileSync('src/PageAtlas.jsx','utf8')+'\n'+readFileSync('src/PageProfile.jsx','utf8');assert.ok(app.indexOf('<NationalProfileSummary record={nationalRecord}')>app.indexOf('id="fiche-m2"'));
 assert.match(app,/toCSV\(\[\.\.\.nationalRows,\.\.\.intlRows\]\)/);
 assert.match(app,/NationalComparisonExplorer/);assert.ok(!app.includes('<NationalThematicSnapshot'));for(const page of ["PageGovernance","PageMobility"])assert.match(readFileSync("src/"+page+".jsx","utf8"),/id="national-thematic-evidence"/);
 for(const s of ['national-coverage','national-birth','national-citizenship'])assert.ok(app.includes(s));

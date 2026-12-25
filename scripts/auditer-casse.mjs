@@ -12,7 +12,7 @@
 // tenir a jour : ce sont les usages majoritaires du site qui tranchent.
 import fs from 'fs';
 
-const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js', 'src/data/glossary.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/PageAtlas.jsx', 'src/PageEvidence.jsx', 'src/PageLibrary.jsx', 'src/PageGlossary.jsx', 'src/PageAbout.jsx', 'src/PageProfile.jsx', 'src/narrativesData.js', 'src/data/glossary.js',
                   'src/data/library.js', 'src/data/countries.js', 'src/data/methodConventions.js'];
 
 // Le catalogue anglais vit dans le meme fichier que le francais, et l'anglais

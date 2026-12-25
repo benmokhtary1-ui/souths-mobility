@@ -1,7 +1,7 @@
 import React from 'react';
 import DossierIndex from './DossierIndex.jsx';
 const MOBILITY_INDEX={
- corridors:[['corridor-global-context','Contexte mondial','Global context'],['corridor-maps','Carte et comparaison','Map and comparison'],['corridor-cases','Études de cas','Case studies']],
+ corridors:[['corridor-global-context','Panorama et comparaison','Overview and comparison'],['corridor-maps','Explorer les liaisons','Explore connections'],['corridor-field-observations','Données nationales','National data']],
  travail:[['labour-series','Population active','Labour force'],['labour-remittances','Transferts','Remittances'],['labour-rights','Droits sociaux','Social rights']],
  contraintes:[['forced-stock','Effectifs','Counts'],['forced-country-ranking','Comparer les pays','Compare countries'],['forced-rights','Protection et droits','Protection and rights']],
  climat:[['climate-context','Définitions et analyse','Definitions and analysis'],['climate-stock','Effectifs','Counts'],['climate-country-ranking','Classement par pays','Country ranking']]

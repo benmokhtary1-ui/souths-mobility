@@ -13,7 +13,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/narrativesData.js', 'src/censusData.js',
+const FICHIERS = ['src/App.jsx', 'src/PageGovernance.jsx', 'src/PageMobility.jsx', 'src/PageData.jsx', 'src/PageAtlas.jsx', 'src/PageEvidence.jsx', 'src/PageLibrary.jsx', 'src/PageGlossary.jsx', 'src/PageAbout.jsx', 'src/PageProfile.jsx', 'src/narrativesData.js', 'src/censusData.js',
                   'src/data/glossary.js', 'src/data/library.js', 'src/data/methodConventions.js'];
 
 const OUTILS_FR = /\b(le|la|les|des|du|une|un|et|dans|pour|sur|par|aux|avec|est|sont|leur|cette|qui|que|plus|ne|pas)\b/gi;

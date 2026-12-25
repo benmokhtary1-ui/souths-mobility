@@ -34,7 +34,7 @@ for(const lang of ['fr','en']){
   assert.ok(atlas.mapNote.includes('41 / 54'));
   assert.ok(atlas.blocks[0].rows.some(r=>r[0]===ma.name[lang]&&r[1]===Number(remittanceAt(ma,2024)).toLocaleString(lang,{maximumFractionDigits:3})));
 }
-const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+const app=['App','PageProfile','PageAtlas'].map(n=>readFileSync(new URL('../src/'+n+'.jsx',import.meta.url),'utf8')).join('\n');
 assert.ok(app.includes('remittances_map_2024_pct:remittanceAt(c,2024)'));
 assert.ok(app.includes('tous.map(c=>remittanceAt(c,year)).filter(Number.isFinite)'));
 assert.ok(app.includes('get:c=>remittanceAt(c,2024)??NaN'));

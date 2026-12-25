@@ -177,3 +177,73 @@
 @media screen and (max-width:850px){
   html body #contenu :is(.bilateral-map,.bilateral-focal .bilateral-map) svg{height:clamp(23rem,128vw,36rem);padding:.5rem 0}
 }
+
+/* Corridors reading mode: controls must precede the result. The map and its
+   numeric reading form one plate, with the historical series below the readout. */
+@media screen{
+ html body #contenu .bilateral-focal .bilateral-primary-controls{display:grid;gap:.6rem;min-width:0;background:var(--pastel-neutral,var(--paper-sunk));padding:.75rem;border-radius:var(--editorial-radius,.5rem)}
+ html body #contenu .bilateral-focal .bilateral-primary-controls .bilateral-controls{grid-template-columns:minmax(5.5rem,.65fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:.6rem}
+ html body #contenu .bilateral-primary-controls .bilateral-main-links{justify-content:flex-start;margin:0!important}
+ html body #contenu .bilateral-focal .bilateral-grid{grid-template-areas:"map detail" "map history";grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start!important}
+ html body #contenu .bilateral-focal .bilateral-map{grid-area:map;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+ html body #contenu .bilateral-focal .bilateral-map svg{height:auto!important;min-height:25rem;max-height:36rem;padding:.6rem 0;flex:1;object-fit:contain}
+ html body #contenu .bilateral-focal .bilateral-detail{grid-area:detail;padding:.85rem .85rem 0}
+ html body #contenu .bilateral-focal .bilateral-feature{padding:.65rem!important}
+ html body #contenu .bilateral-focal .bilateral-history-panel{grid-area:history;min-width:0;padding:.2rem .85rem .85rem}
+ html body #contenu .bilateral-focal .bilateral-history-panel .bilateral-trend{border:0;padding:0;margin:0!important}
+ html body #contenu .bilateral-focal .bilateral-history-panel .bilateral-trend svg{max-height:12rem}
+ html body #contenu .bilateral-focal .bilateral-inline-source{font-size:var(--reference-size);margin:.25rem 0!important}
+ html body #contenu .bilateral-focal .bilateral-coverage-details{font-size:var(--reference-size);color:var(--ink-soft)}
+ html body #contenu .bilateral-focal .bilateral-coverage-details summary{cursor:pointer;font-weight:650;padding:.3rem 0;line-height:1.4;min-height:36px;display:list-item}
+ html body #contenu .bilateral-focal .bilateral-coverage-details .bilateral-coverage{border:0;padding-top:.3rem}
+ html body #contenu .bilateral-focal .bilateral-list{max-height:20rem;overflow:auto}
+}
+@media screen and (max-width:850px){
+ html body #contenu .bilateral-focal .bilateral-primary-controls .bilateral-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body #contenu .bilateral-focal .bilateral-grid{grid-template-areas:"detail" "map" "history";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ html body #contenu .bilateral-focal .bilateral-detail{padding:.7rem .7rem .65rem}
+ html body #contenu .bilateral-focal .bilateral-map svg{min-height:20rem;max-height:29rem}
+ html body #contenu .bilateral-focal .bilateral-history-panel{padding:.7rem}
+}
+@media print{
+ .bilateral-coverage-details>summary{display:block}
+ .bilateral-coverage-details>div{display:grid}
+}
+@media screen{
+ html body #contenu .bilateral-focal .bilateral-map svg{max-height:none}
+ html body #contenu .bilateral-focal .bilateral-coverage-details{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
+ html body #contenu .bilateral-focal .bilateral-coverage-details summary{background:none!important;border:0!important;padding:.3rem 0!important;font-size:var(--reference-size)!important;line-height:1.35!important}
+ html body #contenu .bilateral-focal .bilateral-feature h3{margin-block:.2rem!important}
+ html body #contenu .bilateral-focal .bilateral-feature>p{margin-block:.3rem!important;line-height:1.4!important}
+}
+@media screen and (max-width:850px){
+ html body #contenu .bilateral-focal .bilateral-map svg{max-height:28rem}
+}
+@media screen and (min-width:851px){
+ html body #contenu .bilateral-focal .bilateral-map{align-self:start}
+ html body #contenu .bilateral-focal .bilateral-map svg{height:clamp(25rem,42vw,34rem)!important;min-height:0;max-height:34rem;flex:0 0 auto}
+}
+
+/* Two directions, one historical scale. The reverse series is differentiated
+   by colour and dash, not colour alone; both exact values remain available. */
+#contenu .bilateral-trend-legend{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;margin:.25rem 0 .35rem}
+#contenu .bilateral-trend-legend>span{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:var(--reference-size);line-height:1.25;color:var(--ink-soft)}
+#contenu .bilateral-trend-legend i{flex:0 0 1.2rem;height:0;border-block-start:3px solid var(--accent)}
+#contenu .bilateral-trend-legend .trend-line-reverse{border-color:#ab7437;border-block-start-style:dashed}
+#contenu .bilateral-sparkline-reverse{stroke:#ab7437;stroke-width:2;stroke-dasharray:5 3}
+#contenu .bilateral-point-direct{fill:var(--accent)}
+#contenu .bilateral-point-reverse{fill:#ab7437}
+#contenu .bilateral-point-current{stroke:var(--paper-raised);stroke-width:1.6}
+#contenu .bilateral-history-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#contenu .bilateral-history-table :is(td,th){font-size:var(--reference-size);padding:.35rem .2rem;line-height:1.3;text-align:end;border-bottom:1px solid var(--rule);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#contenu .bilateral-history-table :is(td,th):first-child{text-align:start;width:19%}
+#contenu .bilateral-history-table thead th{vertical-align:bottom;font-weight:650}
+#contenu .bilateral-share-note,#contenu .bilateral-region-note{font-size:var(--reference-size);line-height:1.4;color:var(--ink-soft);margin:0!important}
+@media screen{
+ html body #contenu .bilateral-focal .bilateral-history-panel .bilateral-trend svg{max-height:12rem}
+ html body #contenu .bilateral-focal .regional-corridor-matrix{margin:0!important}
+}
+@media screen and (max-width:360px){
+ html body #contenu .bilateral-focal .bilateral-primary-controls .bilateral-controls{grid-template-columns:minmax(0,1fr)}
+ html body #contenu .bilateral-focal .bilateral-primary-controls .bilateral-controls label{grid-template-columns:minmax(6.7rem,.9fr) minmax(0,1.1fr);align-items:center}
+}

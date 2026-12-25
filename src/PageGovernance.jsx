@@ -6,6 +6,8 @@ import React,{useState,useMemo,useEffect,useCallback} from "react";
 import {regionalCommunities,recNames,recFullNames,recMean,countryMean,scoreText} from "./data/communities.js";
 import {treatyLists} from "./data/treatyLists.js";
 import {countryData} from "./data/countries";
+import {africaCountryPaths,AFRICA_VIEWBOX,AFRICA_PETITS_ETATS} from "./africaMapPaths.js";
+import "./historic-rec-map.css";
 import {makeStayMatrix} from "./data/stayNotes.js";
 import {countryRecAffiliations} from "./data/recMembers.js";
 import {visa2026,visaSource} from "./data/visa2026.js";
@@ -537,6 +539,33 @@ function RecIdentityMark({id,lang,large=false}) {
   </span>;
 }
 
+// The compact membership map restores the geographical reading of the
+// regional community profile (September 2026), using the current Atlas
+// geometry and today's authoritative membership set, never an historical list.
+function RecMembershipMap({rec,members,lang}) {
+  const L=faireL(lang);
+  const memberIds=new Set(members.map(c=>c.id));
+  const countries=Object.values(countryData).flat();
+  const byId=Object.fromEntries(countries.map(c=>[c.id,c]));
+  const name=tr(recNames[rec.id],lang);
+  const label=name+' · '+L('États membres','Member states');
+  const status=id=>memberIds.has(id)?L('État membre','Member state'):L('Autre État','Other state');
+  return <figure className="historic-rec-map print:hidden" aria-labelledby="rec-membership-caption">
+    <figcaption id="rec-membership-caption">{label}</figcaption>
+    <svg viewBox={AFRICA_VIEWBOX} role="img" aria-label={label+' · '+members.length+'. '+L('La liste adjacente donne les noms des membres.','The adjacent list identifies the members.')} preserveAspectRatio="xMidYMid meet">
+      {Object.entries(africaCountryPaths).map(([id,d])=><path key={id} d={d} data-member={memberIds.has(id)?'true':'false'}>
+        <title>{tr(byId[id]?.name,lang)||id} · {status(id)}</title>
+      </path>)}
+      {AFRICA_PETITS_ETATS.map(([id,x,y])=><circle key={'marker-'+id} cx={x} cy={y} r="12" data-member={memberIds.has(id)?'true':'false'}>
+        <title>{tr(byId[id]?.name,lang)||id} · {status(id)}</title>
+      </circle>)}
+    </svg>
+    <div className="historic-rec-map-legend">
+      <span><i data-member="true" aria-hidden="true"/>{L('Membres','Members')}</span>
+      <span><i data-member="false" aria-hidden="true"/>{L('Autres États','Other states')}</span>
+    </div>
+  </figure>;
+}
 const DossierCER = ({ rec, lang, onSelect, list }) => {
   const L=faireL(lang);
   const members=Object.values(countryData).flat().filter(c=>rec.members.includes(c.iso2))
@@ -561,12 +590,17 @@ const DossierCER = ({ rec, lang, onSelect, list }) => {
     <p>{L('Dans les '+members.length+' pays retenus pour cette communauté, les scores nationaux vont de '+score(rec.min)+' à '+score(rec.max)+'. La moyenne du groupe est de '+score(rec.avoi)+'.',
       'National scores for the '+members.length+' countries included in this group range from '+score(rec.min)+' to '+score(rec.max)+'. The group average is '+score(rec.avoi)+'.')}</p>
     <AtlasJump lang={lang} layer={'cer-'+rec.id}/>
-    <h4>{L('Fiches pays','Country profiles')} · {members.length}</h4>
-    <div className="rec-members">
-    {members.map(c=><a key={c.iso2} href={viewPath({lang,tab:'atlas',detail:slugPays(lang==='en'?c.name.en:c.name.fr),couche:'cer-'+rec.id})}>
-      <CountryFlag iso2={c.iso2} emoji="" size="sm"/><span>{tr(c.name,lang)}</span>
-      <ArrowRight size={14} aria-hidden="true"/>
-    </a>)}
+    <div className="historic-rec-membership">
+      <RecMembershipMap rec={rec} members={members} lang={lang}/>
+      <div className="historic-rec-member-list">
+        <h4>{L('Fiches pays','Country profiles')} · {members.length}</h4>
+        <div className="rec-members">
+        {members.map(c=><a key={c.iso2} href={viewPath({lang,tab:'atlas',detail:slugPays(lang==='en'?c.name.en:c.name.fr),couche:'cer-'+rec.id})}>
+          <CountryFlag iso2={c.iso2} emoji="" size="sm"/><span>{tr(c.name,lang)}</span>
+          <ArrowRight size={14} aria-hidden="true"/>
+        </a>)}
+        </div>
+      </div>
     </div>
     <Sources lang={lang} items={rec.sources}/>
   </section>;
