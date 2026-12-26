@@ -80,3 +80,4 @@ export function glossaryMatches(text, lang, limit=2) {
   }
   return hits;
 }
+export const glossaryKeys=Object.keys(MOTIFS_TERMES);

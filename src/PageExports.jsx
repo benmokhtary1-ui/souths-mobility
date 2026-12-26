@@ -17,7 +17,7 @@ export function PageExports({children,lang,afterDownloads,sharePath}){
   return <ExportContext.Provider value={destination}>
     {children}
     <section className="page-downloads print:hidden" id="telechargements" aria-labelledby="downloads-title">
-      <div className="amh-download-heading"><h2 id="downloads-title">{L('Téléchargements','Downloads')}</h2>{sharePath&&<SharePage path={sharePath} lang={lang}/>}</div>
+      <div className="amh-download-heading"><h2 id="downloads-title">{L('Téléchargements','Downloads')}</h2>{sharePath&&<SharePage key={sharePath} path={sharePath} lang={lang}/>}</div>
       <div className="download-actions" ref={setDestination}/>
     </section>
     {afterDownloads}

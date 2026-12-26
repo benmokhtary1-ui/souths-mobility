@@ -8,7 +8,7 @@ const landing=home.slice(home.indexOf('export function HomeNote'));
 assert.ok(landing.indexOf('home-masthead')<landing.indexOf('project-intro-teaser'));
 assert.ok(landing.indexOf('project-intro-teaser')<landing.indexOf('<OpeningArt'));
 assert.ok(landing.indexOf('<OpeningArt')<landing.indexOf('<HomeKeyFigures'));
-assert.ok(landing.indexOf('<HomeKeyFigures')<landing.indexOf('id="note"'));
+assert.ok(landing.indexOf('id="note"')<landing.indexOf('<HomeKeyFigures'));
 assert.ok(landing.indexOf('note.home[0]')<landing.indexOf('note.proof.text')&&landing.indexOf('note.proof.text')<landing.indexOf('note.home[1]')&&landing.indexOf('note.home[1]')<landing.indexOf('note.home[2]'));
 assert.equal((landing.match(/<OpeningArt /g)||[]).length,1);
 assert.match(landing,/nationalTotals\.observations/);
@@ -25,8 +25,18 @@ assert.match(css,/prefers-reduced-motion:reduce/);
 assert.match(css,/html\[data-theme=nuit\]/);
 assert.match(landing,/\/fr\/donnees\/sources#national-sources/);
 for(const lang of ['fr','en']){const note=homeEditorial(lang);assert.equal(note.home.length,3);assert.ok(note.proof.url.includes('#page=36'));}
-console.log('Accueil : titre magistral, preuve quantitative et série exacte, huit repères avant note complète, cinq accès, continuité des données et sources, mouvement réduit.');
-assert.match(landing,/const lead=split<0\?intro.desc:intro.desc.slice\(0,split\)/);
-assert.match(landing,/const context=split<0\?'':intro.desc.slice\(split\+1\)/);
-assert.ok(landing.indexOf('home-historical-lead')<landing.indexOf('<OpeningArt')&&landing.indexOf('<OpeningArt')<landing.indexOf('home-hero-context'));
-assert.match(css,/grid-template-areas:"masthead" "copy" "proof" "context"/);
+console.log('Accueil : titre magistral, preuve quantitative et série exacte, note et huit repères, cinq accès, continuité des données et sources, mouvement réduit.');
+// The first screen must be legible before JavaScript starts.
+import {sectionIntro} from '../src/editorial.js';
+import {htmlFor,pages} from './seo-pages.mjs';
+for(const lang of ['fr','en']){
+ const info=sectionIntro('home',lang);
+ assert.ok(info.desc.split(/\s+/).length<=36 && info.desc.includes('54'));
+ const page=htmlFor('<!-- SEO_BODY_START --><!-- SEO_BODY_END -->',pages.find(p=>p.key==='home'),lang);
+ assert.equal((page.match(/<h1[ >]/g)||[]).length,1);
+ assert.ok(page.includes(info.title)&&page.includes(info.highlight)&&page.includes(info.desc));
+ assert.ok(page.indexOf('class="amh-cover"')>=0 && page.indexOf('class="amh-cover"')<page.indexOf('<nav'));
+ assert.ok(page.includes('href="/'+lang+'/atlas"'));
+}
+assert.ok(landing.indexOf('<MenuSheet')<landing.indexOf('<OpeningArt'));
+assert.match(landing,/className="cover-continent"[^>]+alt=""/);

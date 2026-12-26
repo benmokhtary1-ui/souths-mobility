@@ -11,7 +11,7 @@ const normal = text => String(text??'').normalize('NFD').replace(/[\u0300-\u036f
 
 // A native modal owns focus and Escape even when opened above a country profile.
 export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind, items,
-  current, actions=[], onChoose, numbered=false, counter, quiet=false}) {
+  current, actions=[], onChoose, numbered=false, counter, quiet=false, searchLabel}) {
   const L=faireL(lang);
   const ref=useRef(null), triggerRef=useRef(null), searchRef=useRef(null);
   const keyboardOpen=useRef(false);
@@ -24,7 +24,7 @@ export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind
   // when an actual code is supplied in the existing choice's hint.
   const codeMatches=/^[a-z]{2}$/.test(query)?choices.filter(item=>normal(item.hint)===query):[];
   const matches=codeMatches.length?codeMatches:choices
-    .filter(item=>{const words=normal([item.label,item.group,item.hint].join(' '));return terms.every(term=>words.includes(term));});
+    .filter(item=>{const words=normal([item.label,item.group,item.hint,item.alias].join(' '));return terms.every(term=>words.includes(term));});
   const close=(restore=true)=>{
     ref.current?.close();setOpen(false);search('');
     if(restore)triggerRef.current?.focus({preventScroll:true});
@@ -73,8 +73,8 @@ export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind
           <Search size={18} aria-hidden="true"/>
           <input ref={searchRef} type="search" value={q} onChange={e=>{search(e.target.value);ref.current.querySelector('.sheet-options').scrollTop=0}}
             onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'&&matches.length){e.preventDefault();focusOption(0)}else if(e.key==='Enter'&&matches.length){e.preventDefault();if(matches.length===1)choose(matches[0].key);else focusOption(0)}}}
-            aria-label={L('Filtrer la liste','Filter the list')} aria-controls={id+'-options'}
-            placeholder={L('Filtrer la liste…','Filter the list…')}/>
+            aria-label={searchLabel||L('Filtrer la liste','Filter the list')} aria-controls={id+'-options'}
+            placeholder={searchLabel||L('Filtrer la liste…','Filter the list…')}/>
         </label>}
         {terms.length>0&&matches.length>0&&<p className="sheet-result-count" role="status">{L(matches.length+' / '+items.length+' choix',matches.length+' / '+items.length+' choices')}</p>}
         <div className="sheet-options" id={id+'-options'} onKeyDown={e=>{

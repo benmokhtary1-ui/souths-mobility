@@ -9,7 +9,6 @@ import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from '
 
 import {PAIRED_LAYERS,pairedValue,pairByKey,pairedCountryFields,USD_SOURCE,POP_SOURCE,IMS_SOURCE} from './data/pairedIndicators.js';
 import {remittance2024,REMITTANCE_SOURCE} from './data/remittanceOverview.js';
-import {PLAIN_TERMS} from './data/plainTerms.js';
 import {glossaryMatches} from './data/glossaryMatching.js';
 import {exportSources,nationalProvenance} from './data/exportMetadata.js';
 import {editorialAnchors} from './data/editorialAnchors.js';
@@ -23,7 +22,7 @@ import {HomeNote} from './HomeOpening.jsx';
 
 import AudienceAnalytics from './AudienceAnalytics.jsx';
 import {recordDownload,markGeneratedDownload,csvScope} from './analyticsEvents.js';
-import {applyPageMetadata} from './pageMetadata.js';
+import {applyPageMetadata,publicationYears} from './pageMetadata.js';
 import {searchMetadata} from './data/searchTopics.js';
 
 import {readChoice,writeChoice} from './data/readingControls.js';
@@ -248,7 +247,6 @@ const marquerLesNotions = (texte, lang) => {
   let dernier=0;
   for(const match of glossaryMatches(texte,lang)){
     const {key:k,index,text}=match;
-    if(!PLAIN_TERMS[k])continue;
     if(index>dernier)morceaux.push(texte.slice(dernier,index));
     morceaux.push(<Terme key={k+index} k={k} lang={lang}>{text}</Terme>);
     dernier=index+text.length;
@@ -278,6 +276,18 @@ const Prose = ({ children, lang = 'fr', className, nu = false, ...reste }) => {
   );
 };
 
+// La première lecture ne charge que les motifs. Les définitions bilingues
+// sont partagées par tous les paragraphes dès la première consultation.
+let inlineTerms, termsRequest;
+function loadInlineTerms(){
+  return termsRequest ??= import('./data/plainTerms.js')
+    .then(({PLAIN_TERMS}) => (inlineTerms = PLAIN_TERMS))
+    .catch(() => { termsRequest = null; return null; });
+}
+function prepareDefinition(){
+  if (!navigator.connection?.saveData) void loadInlineTerms();
+}
+
 // Le mot technique s’explique la ou il est lu. Le panneau est en position fixe :
 // cale sur la position reelle du bouton, il ne peut etre ni rogne par un parent
 // a overflow cache, ni provoquer de debordement horizontal.
@@ -285,7 +295,14 @@ const Terme = ({ k, lang = 'fr', children }) => {
   const [open, setOpen] = useState(false);
   const [box, setBox] = useState(null);
   const ref = useRef(null);
-  const entry = PLAIN_TERMS[k];
+  const [dictionary, setDictionary] = useState(() => inlineTerms);
+  const entry = dictionary?.[k];
+  useEffect(() => {
+    if (!open || entry) return;
+    let current = true;
+    loadInlineTerms().then(terms => { if (current) setDictionary(terms || false); });
+    return () => { current = false; };
+  }, [open, entry]);
   const popRef = useRef(null);
   const popId = useId();
 
@@ -309,7 +326,7 @@ const Terme = ({ k, lang = 'fr', children }) => {
   };
 
   // useLayoutEffect : on recale avant peinture, sinon le panneau saute a l’ecran.
-  useLayoutEffect(() => { if (open && popRef.current) place(); }, [open, box?.w]);
+  useLayoutEffect(() => { if (open && popRef.current) place(); }, [open, box?.w, dictionary, lang]);
 
   useEffect(() => {
     if (!open) return;
@@ -330,14 +347,15 @@ const Terme = ({ k, lang = 'fr', children }) => {
     };
   }, [open]);
 
-  if (!entry) return <>{children}</>;
-  const label = tr(entry.label, lang) || entry.label.fr;
+  const label = entry ? tr(entry.label, lang) || entry.label.fr : children;
   return (
     <span className="terme-wrap" onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}>
       <button
         ref={ref}
         type="button"
         className="terme"
+        onFocus={prepareDefinition}
+        onMouseEnter={prepareDefinition}
         aria-expanded={open}
         aria-controls={open && box ? popId : undefined}
         aria-label={`${typeof children === 'string' ? children : label} — ${tr({ fr: 'voir la définition simple', en: 'show the plain definition' }, lang)}`}
@@ -355,10 +373,14 @@ const Terme = ({ k, lang = 'fr', children }) => {
           style={{ left: box.left, width: box.w, top: box.top }}
         >
           <span className="terme-pop-lbl">{tr({ fr: 'Définition', en: 'Definition' }, lang)}</span>
-          <span className="terme-pop-txt">{tr(entry, lang) || entry.fr}</span>
+          <span className="terme-pop-txt" role="status">
+            {entry ? tr(entry, lang) || entry.fr : dictionary === false
+              ? tr({fr:"Définition indisponible. Rouvrez ce terme pour réessayer.",en:"Definition unavailable. Reopen this term to retry."},lang)
+              : tr({fr:"Chargement…",en:"Loading…"},lang)}
+          </span>
           {/* Une notion empruntee a un auteur se cite la ou elle est expliquee,
               pas seulement dans la bibliographie. */}
-          {entry.source && (
+          {entry?.source && (
             <a className="terme-pop-src" href={entry.source.url} target="_blank" rel="noopener noreferrer">
               {entry.source.label}
               <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -1346,7 +1368,7 @@ const PrintCitationFooter = ({lang,sectionLabel,siteUrl}) => {
         <span className="italic">{tr(PRINT_CITATION, lang)}</span>
       </p>
       <p className="text-[9px] text-slate-400 mt-1.5">
-        {tr({ fr: 'Document généré le', en: 'Document generated on' }, lang)} {printDate} — © 2026 Yassine Ben Mokhtar
+        {tr({ fr: 'Document généré le', en: 'Document generated on' }, lang)} {printDate} — © {publicationYears()} Yassine Ben Mokhtar
       </p>
     </div>
   );
@@ -2632,9 +2654,9 @@ const indicatorThemes = [
 // 3. COMPOSANTS DES ONGLETS
 // ============================================================================
 
-const TabHome = ({ text, lang }) => (
+const TabHome = ({ text, lang, onCountry }) => (
   <div className="space-y-8 animate-in fade-in duration-500">
-    <HomeNote lang={lang} intro={text.headers.home}/>
+    <HomeNote lang={lang} intro={text.headers.home} onCountry={onCountry}/>
     <BarreSection lang={lang} report={{id:'home'}}/>
   </div>
 );
@@ -3497,8 +3519,9 @@ export default function App() {
 
   useAncresDeCitation(lang, `${activeTab}/${segmentDetail||''}`);
 
-  const citationURL='https://souths-mobility.vercel.app'+viewPath({lang,tab:activeTab,detail:segmentDetail,rec:expandedRec,
+  const readingPath=viewPath({lang,tab:activeTab,detail:segmentDetail,rec:expandedRec,
     couche:activeTab==='atlas'?coucheAtlas:null,region:activeTab==='atlas'?activeSubRegion:null});
+  const citationURL='https://souths-mobility.vercel.app'+readingPath;
   const initialURL=useRef(true);
   const previousRoute=useRef({tab:activeTab,detail:segmentDetail});
   useEffect(() => {
@@ -4013,7 +4036,7 @@ export default function App() {
       {/* data-section : c’est lui qui redefinit --accent pour toute la section.
           Aucun composant n’a besoin de connaitre la couleur de l’onglet. */}
       <main id={showModal?'atlas-context':'contenu'} hidden={showModal} tabIndex={-1} data-section={activeTab} className={`${mainMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 ${showModal ? 'print:hidden' : ''}`}>
-        <PageExports lang={lang} sharePath={viewPath({lang,tab:activeTab,detail:segmentDetail})} afterDownloads={<NextReading lang={lang} tab={activeTab} continuation={nextSubsection(lang,activeTab,activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:activeResourceTab)} go={(tab,topic)=>{
+        <PageExports lang={lang} sharePath={readingPath} afterDownloads={<NextReading lang={lang} tab={activeTab} continuation={nextSubsection(lang,activeTab,activeTab==='mobilites'?voletMobilites:activeTab==='governance'?activeSdgzTab:activeResourceTab)} go={(tab,topic)=>{
           if(tab==='mobilites')setVoletMobilites(topic||'corridors');
           if(tab==='governance')setActiveSdgzTab(topic||'au');
           if(tab==='about')setActiveResourceTab(topic||'about');
@@ -4035,7 +4058,10 @@ export default function App() {
           /></DeferredPage>
         )}
         {activeTab === 'home' && (
-          <DeferredPage lang={lang} id="home"><TabHome text={text} lang={lang} /></DeferredPage>
+          <DeferredPage lang={lang} id="home"><TabHome text={text} lang={lang} onCountry={id=>{
+            setActiveSubRegion('all');setSearchTerm('');setCoucheAtlas('national-citizenship');
+            setActiveSubTab(id);setShowModal(true);setActiveTab('atlas');
+          }}/></DeferredPage>
         )}
         {activeTab === 'evidence' && (
           <DeferredPage lang={lang} id="evidence"><CorpusView kind="evidence" Component={TabEvidenceCheck} preload={loadEvidencePage} selectedId={claimId} setSelectedId={setClaimId} go={allerVers} text={text} lang={lang} exportEvidenceCSV={exportEvidenceCSV} /></DeferredPage>
@@ -4158,7 +4184,7 @@ export default function App() {
 
           <div className="mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3" style={{ borderTop: '1px solid color-mix(in oklab, var(--reserve) 10%, transparent)' }}>
             <p className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }}>
-              © 2026 Yassine Ben Mokhtar — {tr({ fr: 'recherche indépendante', en: 'independent research' }, lang)}
+              © {publicationYears()} Yassine Ben Mokhtar — {tr({ fr: 'recherche indépendante', en: 'independent research' }, lang)}
             </p>
             <Prose className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }} lang={lang}>{tr({ fr: 'Pour citer un chiffre, précisez sa source, sa date et le périmètre retenu.', en: 'When citing a figure, give its source, reference period and scope.' }, lang)}</Prose>
           </div>

@@ -51,3 +51,10 @@ export function applyPageMetadata({title,description,lang,path,alternatePath}){
  link('alternate',language==='fr'?canonical:alternate,'x-default');
  announceRoute();
 }
+
+// The citation year identifies the original edition. Only the copyright
+// range follows the calendar, independently from the dates of the data.
+export function publicationYears(date=new Date()){
+ const year=date.getFullYear();
+ return year>2026?'2026–'+year:'2026';
+}
