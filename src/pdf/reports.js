@@ -522,10 +522,10 @@ export function buildReport(input,language) {
       doc.nationalObservationIds=observations.map(r=>r.source.observationId);
       const reportRefs=new Map(),originCode={national:'N',joint:'J',national_republication:'R',international:'I',research:'S',unknown:'?'};
       for(const {source} of observations){const url=source.url.split('#')[0],key=nationalReportKey(source);if(!reportRefs.has(key)){const label='R'+(reportRefs.size+1);reportRefs.set(key,label);doc.sources.push([[label,source.institution,source.title,source.publicationDate].filter(Boolean).join(' · '),url]);}}
-      doc.lead+=' '+l('Origine des données : N nationale, J conjointe, R republiée, I internationale, S recherche, ? non qualifiée.','Data origin: N national, J joint, R republished, I international, S research, ? unqualified.');
+      doc.lead+=' '+l('Origine des données : N nationale, J conjointe, R republiée, I internationale, S recherche, ? non qualifiée. * Vérification partielle.','Data origin: N national, J joint, R republished, I international, S research, ? unqualified. * Partially checked.');
       for(const [category,title] of categories){
         const rows=observations.filter(r=>r.category===category).sort((a,b)=>nationalOriginPriority(a.source)-nationalOriginPriority(b.source));
-        if(rows.length)nationalTable(title,[[l('Observation / identifiant','Observation / identifier'),245],[l('Date','Date'),71],[l('Valeur','Value'),86],[l('Source exacte','Exact source'),115]],rows.map(({source})=>[source.observationId+' · '+readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang,20),[reportRefs.get(nationalReportKey(source)),source.pageTable,originCode[source.sourceOrigin]||'?'].filter(Boolean).join(' · ')]),rows.map(r=>r.source.url),rows.map(r=>linkObservation(r.source)));
+        if(rows.length)nationalTable(title,[[l('Observation / identifiant','Observation / identifier'),245],[l('Date','Date'),71],[l('Valeur','Value'),86],[l('Source exacte','Exact source'),115]],rows.map(({source})=>[source.observationId+' · '+readBi(source.indicator,lang),source.referenceDate||missing,nationalValue(source,lang,20),[reportRefs.get(nationalReportKey(source)),source.pageTable,(originCode[source.sourceOrigin]||'?')+(source.sourceStatus==='partial'?'*':'')].filter(Boolean).join(' · ')]),rows.map(r=>r.source.url),rows.map(r=>linkObservation(r.source)));
         // Every row links to the exact source page; report identifiers refer to the bibliography.
       }
       doc.lead+=' '+readBi(national.comparison?.reason,lang);
