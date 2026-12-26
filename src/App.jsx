@@ -8,7 +8,7 @@ import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from '
 
 
 import {PAIRED_LAYERS,pairedValue,pairByKey,pairedCountryFields,USD_SOURCE,POP_SOURCE,IMS_SOURCE} from './data/pairedIndicators.js';
-import {remittanceAt,REMITTANCE_SOURCE} from './data/remittances.js';
+import {remittance2024,REMITTANCE_SOURCE} from './data/remittanceOverview.js';
 import {PLAIN_TERMS} from './data/plainTerms.js';
 import {glossaryMatches} from './data/glossaryMatching.js';
 import {exportSources,nationalProvenance} from './data/exportMetadata.js';
@@ -30,7 +30,9 @@ import {readChoice,writeChoice} from './data/readingControls.js';
 import "./corridor-reading.css";
 
 import {censusQuestionDepth, base2010, strict2010} from './data/measurement.js';
-import {opinionLayers} from './EvidencePanels.jsx';
+import './readings.css';
+import './data-visuals.css';
+import {opinionLayers} from './data/opinionLayers.js';
 import {surveyCSV,voicesURL} from './data/africanEvidence.js';
 
 import {recNames,recFullNames} from './data/communities.js';
@@ -1936,7 +1938,7 @@ const mapIndicators = [
   },
   {
     key: 'remittances', label: { fr: "Transferts reçus (% du PIB) · 2024", en: "Remittances received (% of GDP) · 2024" },
-    unit:'%',get:c=>remittanceAt(c,2024)??NaN,
+    unit:'%',get:c=>remittance2024(c)??NaN,
     hint:{fr:"Banque mondiale · BX.TRF.PWKR.DT.GD.ZS · extraction du 16 décembre 2026. Toutes les valeurs disponibles en 2024 sont retenues.",en:"World Bank · BX.TRF.PWKR.DT.GD.ZS · extract dated 16 December 2026. All available 2024 observations are used."},
     plain:{fr:"Transferts personnels reçus en pourcentage du PIB en 2024. Les fiches retiennent la dernière valeur observée depuis 2015, qui peut dater d’une autre année. Une hausse du ratio peut aussi résulter d’une baisse du PIB.",en:"Personal remittances received as a share of GDP in 2024. Profiles use the latest observation since 2015, which may be from a different year. A fall in GDP can also raise the ratio."},
   },
@@ -3768,7 +3770,7 @@ export default function App() {
       refugees_per_100000_2024:c.refugees_per100k,idp_conflict_per_100000_2025:c.idp_conflict_per100k,idp_disaster_per_100000_2025:c.idp_disaster_per100k,
       population_2024_source_url:IMS_SOURCE.url,population_2025_source_url:POP_SOURCE.url,population_2025_source_as_of:POP_SOURCE.asOf,
       rate_denominator_basis:'mid-year resident population; end-year humanitarian stocks', 
-      ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:remittanceAt(c,2024),
+      ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:remittance2024(c),
       idp_reference_year:2025, refugees_reference_year:2024,
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
       avoi_0_100:c.avoi, avoi_year:2026, avoi_2024_rounded:c.avoi_2024, visa_free:visa2026[c.iso2].free, visa_on_arrival:visa2026[c.iso2].arrival, visa_prior:visa2026[c.iso2].before,

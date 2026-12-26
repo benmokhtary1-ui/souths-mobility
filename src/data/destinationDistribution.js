@@ -45,12 +45,12 @@ const labels={
 export const destinationDistribution2024=Object.keys(labels).map(id=>({id,label:labels[id],count:data[id],share:100*data[id]/n}));
 export const destinationTotal2024=n;
 export const destinationSource={...SOURCE_MONDE,table:'Destination and origin, Table 1, both sexes',csv:'/data/amh-destinations-2024.csv'};
-export const destinationDetail=lang=>{
+export const destinationDetail=(lang,inContext=false)=>{
  const L=(fr,en)=>lang==='en'?en:fr,fmt=(value,d=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits:d,minimumFractionDigits:d}).format(value), pct=v=>fmt(v)+(lang==='en'?'%':' %');
  const share=id=>pct(destinationDistribution2024.find(r=>r.id===id).share);
  return L(
-  `À mi-2024, parmi les ${fmt(n/1e6)} millions de migrants internationaux originaires des 54 pays, ${share('intra')} résidaient dans un autre de ces pays, ${share('europe')} en Europe, ${share('asia')} en Asie, ${share('americas')} dans les Amériques, ${share('oceania')} en Océanie et ${share('other_africa')} dans les autres territoires africains. Les parts ont le même dénominateur et sont arrondies séparément.`,
-  `At mid-2024, of the ${fmt(n/1e6)} million international migrants from the 54 countries, ${share('intra')} lived in another of these countries, ${share('europe')} in Europe, ${share('asia')} in Asia, ${share('americas')} in the Americas, ${share('oceania')} in Oceania and ${share('other_africa')} in other African territories. All shares use the same denominator and are rounded separately.`
+  `${inContext?'Parmi ces personnes,':`À mi-2024, parmi les ${fmt(n/1e6)} millions de migrants internationaux originaires des 54 pays,`} ${share('intra')} résidaient dans un autre de ces pays, ${share('europe')} en Europe, ${share('asia')} en Asie, ${share('americas')} dans les Amériques, ${share('oceania')} en Océanie et ${share('other_africa')} dans les autres territoires africains. Les parts ont le même dénominateur et sont arrondies séparément.`,
+  `${inContext?'Of this group,':`At mid-2024, of the ${fmt(n/1e6)} million international migrants from the 54 countries,`} ${share('intra')} lived in another of these countries, ${share('europe')} in Europe, ${share('asia')} in Asia, ${share('americas')} in the Americas, ${share('oceania')} in Oceania and ${share('other_africa')} in other African territories. All shares use the same denominator and are rounded separately.`
  );
 };
 export const destinationScopeNote={

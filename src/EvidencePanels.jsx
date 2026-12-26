@@ -5,36 +5,15 @@ import {ArrowUpRight} from 'lucide-react';
 import React, {useState} from 'react';
 import {faireL,tr} from './i18n/tr';
 import {countryData} from './data/countries.js';
-import './readings.css';
-import './data-visuals.css';
 import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,surveyCSV} from './data/africanEvidence.js';
 import MenuSheet from './MenuSheet.jsx';
-import {comparison,measures,pairs,producers,comparisonSources,questions,matchedMeasurePairs,measureUnit} from './data/comparisons.js';
+import {prepareComparison,measures,pairs,producers,comparisonSources,questions,matchedMeasurePairs,measureUnit} from './data/comparisons.js';
 
 const countries=Object.entries(countryData).flatMap(([region,list])=>list.map(c=>({...c,region})));
 const name=(c,lang)=>tr(c.name,lang)||c.name.fr;
 const link=(url,label)=><a href={url} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>;
 import Sources from './Sources.jsx';
-const topics=[
-  ['support','Soutien à la libre circulation régionale','Support for regional free movement'],
-  ['difficult','Frontières difficiles à franchir pour travailler ou commercer','Crossing borders for work or trade seen as difficult'],
-  ['lot','A beaucoup envisagé d’émigrer','Considered emigrating a lot']
-];
-export const opinionLayers=topics.map(([key,fr,en],i)=>({
-  cle:['opinion','frontieres','aspirations'][i],
-  question:[
-    {fr:'Soutien à la libre circulation régionale',en:'Support for regional free movement'},
-    {fr:'Difficultés perçues de franchissement des frontières',en:'Perceived difficulties crossing borders'},
-    {fr:'Intentions d’émigration',en:'Emigration intentions'}
-  ][i],
-  ind:()=>({key,label:{fr,en},unit:'%',get:c=>voices[c.iso2]?.[key]??NaN,
-    hint:{fr:'Afrobarometer · 2024–2025 · 38 pays · figure '+(7+i),en:'Afrobarometer · 2024–2025 · 38 countries · Figure '+(7+i)},
-    plain:[
-      {fr:'Part des adultes interrogés favorables à la liberté de vivre et de travailler dans un autre pays de la région. La question porte sur un principe, indépendamment des formalités en vigueur.',en:'Adults who favour the freedom to live and work elsewhere in the region. This is a policy preference, distinct from entry rules.'},
-      {fr:'Part jugeant le passage difficile ou très difficile. Le pays est celui de l’enquête. La réponse ne désigne ni un poste-frontière ni une destination.',en:'Share describing crossing as difficult or very difficult. The map locates the survey, not a destination or border post.'},
-      {fr:'Part ayant beaucoup réfléchi à une installation à l’étranger. Le calendrier, la destination et la réalisation du départ restent inconnus.',en:'Share who have thought a lot about moving abroad. Timing, destination and actual departure remain unknown.'}
-    ][i]})
-}));
+import {topics} from './data/opinionLayers.js';
 
 export function SurveyPanel({lang,iso,exportRows}) {
   const L=faireL(lang);
@@ -133,7 +112,8 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
   const [pair,setPair]=useState(()=>Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===params.get('comparaison'))));
   const [region,setRegion]=useState(()=>Object.keys(countryData).includes(params.get('zone'))?params.get('zone'):'all');
   const [spot,setSpot]=useState(()=>params.get('pays'));
-  const {x,y,fr,en,label,rows,valid,rho,tests,range,hit,path,question,example,interpretation,ranks,matched,extents,leaders}=comparison(pair,region,lang,spot);
+  const selectCountry=React.useMemo(()=>prepareComparison(pair,region,lang),[pair,region,lang]);
+  const {x,y,fr,en,label,rows,valid,rho,tests,range,hit,path,question,example,interpretation,ranks,matched,extents,leaders,unavailable}=selectCountry(spot);
   const areas=[{key:'all',label:L('Tous les pays','All countries')},
     ...Object.keys(countryData).map(key=>({key,label:tr(text.regions[key],lang)}))];
   const coeff=n=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:3}):'—';
@@ -155,10 +135,10 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         box.bottom-e.clientY-box.height*scale('y',r.y)/100);
       if(d<distance){near=r;distance=d;}
     }
-    if(near) setSpot(near.iso);
+    if(near&&near.iso!==hit?.iso) setSpot(near.iso);
   }
   const tick=n=>n.toLocaleString(lang,{notation:n>=100000?'compact':'standard',maximumFractionDigits:2});
-  const regionControl=<label className="control-select comparison-region"><span>{L('Limiter à une région','Limit to a region')}</span><select value={region} onChange={e=>setRegion(e.target.value)}>{areas.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>;
+  const regionControl=<label className="control-select comparison-region"><span>{L('Limiter à une région','Limit to a region')}</span><select value={region} onChange={e=>{setRegion(e.target.value);setSpot(null);}}>{areas.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>;
   return <section id="comparateur" className="evidence-panel" tabIndex={-1}>
     <h2>{L('Comparer deux indicateurs','Compare two indicators')}</h2>
     <a className="note-source" href="#national-comparison">{L('Comparer des mesures par pays','Compare measures by country')} ↑</a>
@@ -168,6 +148,10 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         label={L('Comparaison : ','Comparison: ')+question}/>
     </div>
     {regionControl}
+    {hit&&unavailable&&<p role="status" className="note-source">{L(
+      'Données incomplètes pour '+unavailable.name+'. Le graphique présente '+hit.name+' comme exemple.',
+      'Incomplete data for '+unavailable.name+'. The chart uses '+hit.name+' as an example.'
+    )}</p>}
     {!hit && <p role="status">{L('Aucun pays de cette région ne dispose des deux valeurs pour ces périodes.','No country in this region has both values for these periods.')}</p>}
     {hit && <>
       <p data-chart-reading="comparison">{L('Chaque point représente un pays disposant des deux valeurs : sa position horizontale correspond au premier indicateur, et sa hauteur au second. Sélectionnez un point ou un pays dans la liste pour consulter ses résultats.','Each dot represents a country with both values: its horizontal position corresponds to the first indicator, and its height to the second. Select a dot or a country in the list to read its results.')}</p>
@@ -194,15 +178,18 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
         <span>{label(x)} {readoutValue(x,hit.x)}<small className="plot-producer">{producers[x]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].x)}</small>}</span>
         <span>{label(y)} {readoutValue(y,hit.y)}<small className="plot-producer">{producers[y]}</small>{matched&&<small className="lab-rank">{rankLabel(ranks[hit.iso].y)}</small>}</span>
       </div></div>
-      <p className="pair-example" aria-live="polite">{leaders
-      ? <>{L('Sur les ','Among the ')}{valid.length}{L(' pays comparables : ',' comparable countries: ')}
+      <p className="pair-example" aria-live="polite">{matched&&hit?<><strong>{hit.name}</strong> · {ranks[hit.iso].x===ranks[hit.iso].y
+        ? L('Même rang sur les deux axes','Same rank on both axes')+' · '+f(ranks[hit.iso].x)
+        : L('Rang selon le premier indicateur','Rank on the first measure')+' '+f(ranks[hit.iso].x)+L(', selon le second ', ', on the second ')+f(ranks[hit.iso].y)
+      }{L(' sur ',' out of ')}{valid.length}.</>:example}</p>
+      {leaders&&<p className="note-source">
+      {L('Valeurs les plus élevées · ','Highest values · ')}
       <strong>{leaders.x[0].name}{leaders.x.length>1?' ('+leaders.x.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(x,leaders.x[0].x)}) {L('pour le premier indicateur ; ','for the first indicator; ')}
-      <strong>{leaders.y[0].name}{leaders.y.length>1?' ('+leaders.y.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(y,leaders.y[0].y)}) {L('pour le second.','for the second.')}</>
-      : example}</p>
+      <strong>{leaders.y[0].name}{leaders.y.length>1?' ('+leaders.y.length+' '+L('ex æquo','tied')+')':''}</strong> ({readingValue(y,leaders.y[0].y)}) {L('pour le second.','for the second.')}</p>}
       <p>{L(fr,en)} {interpretation}</p>
     </>}
 
-    <p className="note-source" data-chart-reading="comparison-correlation">{L('Le nombre de pays indique la couverture commune. La corrélation de rang mesure si les pays tendent à occuper des rangs similaires ou opposés dans les deux séries ; elle ne démontre pas une relation de cause à effet. La plage obtenue en retirant un pays à la fois indique la sensibilité du résultat.','The country count shows shared coverage. Rank correlation measures whether countries tend to occupy similar or opposite ranks in the two series; it does not establish a causal relationship. The range obtained by omitting one country at a time shows the sensitivity of the result.')}</p>
+    <p className="note-source" data-chart-reading="comparison-correlation">{L('Un coefficient proche de +1 indique des classements semblables. Près de −1, leur ordre s’inverse. Près de zéro, aucun ordre commun net ne se dégage. Une association entre pays ne prédit pas le parcours d’une personne.','Near +1, the rankings are similar. Near −1, their order is reversed. Near zero, there is no clear shared order. An association between countries does not predict an individual’s experience.')}</p>
     <dl className="lab-stats" aria-live="polite">
       <div><dt>{L('Pays avec les deux valeurs','Countries with both values')}</dt><dd>{valid.length} / {rows.length}</dd></div>
       <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd>{Number.isFinite(rho)&&<div className="rho-scale" aria-hidden="true"><div><i style={{left:((rho+1)/2*100)+'%'}}/></div><span>−1</span><span>0</span><span>+1</span></div>}</div>
@@ -211,7 +198,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     <section id={L('methode-et-valeurs-par-pays','method-and-country-values')} className="comparison-method-section">
       <h3>{L('Comment la corrélation est calculée','How the correlation is calculated')}</h3>
       <div className="comparison-method">
-      <p>{L('Spearman compare les rangs sur les mêmes pays : +1 indique des rangs identiques, −1 des rangs inversés. Chaque pays pèse autant ; les ex æquo reçoivent le rang moyen. Le coefficient exige au moins huit observations appariées et deux séries non constantes.','Spearman compares ranks across the same countries: +1 indicates identical ranks and −1 reversed ranks. Each country has equal weight; ties receive the mean rank. The coefficient requires at least eight paired observations and two non-constant series.')}</p>
+      <p>{L('Le Hub calcule le coefficient de Spearman à partir de huit pays disposant des deux valeurs. Chaque pays pèse autant. Le rang 1 désigne la valeur la plus élevée, les ex æquo reçoivent le rang moyen. Si une série est constante, le coefficient est indéfini.','The Hub reports Spearman’s coefficient for at least eight countries with both values. Each country has equal weight. Rank 1 is the highest value and ties receive the mean rank. A constant series makes the coefficient undefined.')}</p>
       <p>{L('À partir de neuf pays, la plage indique le minimum et le maximum du coefficient après retrait de chaque pays à tour de rôle. Elle ne constitue pas un intervalle de confiance. Une corrélation, même forte, n’établit pas de causalité ; une relation non monotone peut donner un coefficient proche de zéro.','From nine countries, the range shows the minimum and maximum coefficient after omitting each country in turn. It is not a confidence interval. Even a strong correlation does not establish causality; a non-monotonic relationship may yield a near-zero coefficient.')}</p>
       </div>
     </section>

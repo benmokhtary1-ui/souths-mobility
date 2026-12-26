@@ -116,9 +116,15 @@ export function renderReport(doc, tightFlow=false) {
     }
     return sum*size/1000;
   };
-  const wrap=(s,size,font,limit)=>{
+  const wrap=(s,size,font,limit,essay=false)=>{
     const out=[]; let row='';
-    for(let word of clean(s).split(' ')){
+    // Keep a numeric citation with the last words of the sentence in long essays.
+    const text=clean(s);
+    const citation=essay&&text.match(/(?:\S+ ){1,3}\[\d+(?:, \d+)*\]$/u);
+    const words=citation&&citation.index>0&&measure(citation[0],size,font)<limit*.7
+      ? [...text.slice(0,citation.index).trim().split(' '),citation[0]]
+      : text.split(' ');
+    for(let word of words){
       if(row && measure(row+' '+word,size,font)>limit*.968){out.push(row);row='';}
       while(measure(word,size,font)>limit*.968){
         let i=1;
@@ -180,7 +186,7 @@ export function renderReport(doc, tightFlow=false) {
   start();
   const lines=(rows,sz,font,color,step,x=X,max=width,prose=false)=>{
     rows.forEach((s,i)=>{
-      room(step);
+      room(doc.essay&&prose&&i===rows.length-2?step*2:step);
       text(s,x,y+sz,sz,font,color,max,prose&&i<rows.length-1?justify(s,sz,font,max):0);
       y+=step;
     });
@@ -193,7 +199,7 @@ export function renderReport(doc, tightFlow=false) {
       for(const paragraph of chapter.paragraphs){
         // Retain paragraph boundaries, with at least three lines before a
         // page break when possible; long paragraphs may flow onto the next.
-        const rows=wrap(paragraph,size,1,width);
+        const rows=wrap(paragraph,size,1,width,true);
         room(Math.min(rows.length,3)*step);
         lines(rows,size,1,ink,step,X,width,true);y+=gap;
       }

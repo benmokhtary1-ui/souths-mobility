@@ -482,3 +482,45 @@
 }
 
 .opening-data .opening-scope-context{font-size:var(--reference-size);line-height:1.45;margin:.25rem 0 .65rem;color:#e2eee8;max-width:65ch}
+
+/* Keep the way back to the cited passage available without a separate panel. */
+@media screen {
+  html body main#contenu[data-section=about] #note .note-length {
+    font-size:var(--compact-size);color:var(--ink-soft);line-height:1.4;
+    font-variant-numeric:tabular-nums;text-wrap:balance;
+  }
+  html body main#contenu[data-section=about] #note .framing-references li {
+    position:relative;padding-inline-end:2.5rem!important;
+  }
+  html body main#contenu[data-section=about] #note .framing-references li .source-return {
+    position:absolute;inset-inline-end:0;inset-block-start:0;
+    display:inline-grid!important;place-items:center;inline-size:2.1rem;block-size:2.1rem;
+    color:var(--accent-deep)!important;font-size:1.12rem!important;
+    text-decoration:none!important;border-radius:.35rem;
+  }
+  #contenu #note .source-return:is(:focus-visible,:hover) {background:var(--paper-sunk)}
+  #contenu #note .framing-copy p[id] {scroll-margin-top:clamp(9rem,23vh,16rem)}
+  #contenu #note .framing-copy p:target {
+    box-shadow:-3px 0 0 var(--accent-2);padding-inline-start:.8rem;
+  }
+  #contenu #note .framing-meta a:focus-visible,
+  #contenu #note .framing-references a:focus-visible {
+    outline:2px solid var(--accent-deep);outline-offset:2px;
+  }
+}
+@media screen and (max-width:640px) {
+  html body main#contenu#contenu[data-section=about] #note .framing-copy p[id] {
+    line-height:1.56!important;text-align:start!important;text-wrap:pretty;
+    overflow-wrap:anywhere;hyphens:manual;
+  }
+  html body #contenu #note .framing-cites>a {
+    min-inline-size:30px!important;min-block-size:30px!important;
+  }
+  html body main#contenu[data-section=about] #note .framing-references li {
+    min-height:2.7rem;
+  }
+  html body main#contenu[data-section=about] #note .framing-meta {
+    row-gap:0;justify-content:center;text-align:center;
+  }
+}
+@media print {#note :is(.source-return,.note-length){display:none!important}}

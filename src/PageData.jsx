@@ -1,3 +1,4 @@
+import {median as medianOf} from "./data/africanEvidence.js";
 import DossierIndex from "./DossierIndex.jsx";
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect} from "react";
@@ -49,8 +50,8 @@ const CensusRhythm = ({ lang }) => {
     });
 
     const allGaps = perCountry.flatMap(c => c.gaps);
-    const sorted = [...allGaps].sort((a, b) => a - b);
-    const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    const median = medianOf(allGaps);
+
     const mean = allGaps.length ? allGaps.reduce((a, b) => a + b, 0) / allGaps.length : 0;
 
     // Repartition du nombre d’operations datees par pays
@@ -70,8 +71,8 @@ const CensusRhythm = ({ lang }) => {
       .sort((x, y) => y.gap - x.gap)
       .slice(0, 8);
 
-    // Les metronomes : six operations datees et aucun trou de plus de 12 ans
-    const metronomes = perCountry.filter(c => c.count === 6 && c.maxGap <= 12);
+    // Include countries with a seventh completed round.
+    const regular = perCountry.filter(c => c.count >= 6 && c.maxGap <= 12);
     const jamais = perCountry.filter(c => c.count <= 1);
     const conformes = allGaps.filter(g => g <= 10).length;
 
@@ -83,7 +84,7 @@ const CensusRhythm = ({ lang }) => {
     }));
 
     return {
-      perCountry, allGaps, median, mean, byCount, longest, metronomes, jamais,
+      perCountry, allGaps, median, mean, byCount, longest, regular, jamais,
       conformes, exclus, total: allGaps.length,
     };
   }, []);
@@ -99,23 +100,23 @@ const CensusRhythm = ({ lang }) => {
             {L('Calculé depuis la compilation de l’auteur', "Computed from the author’s compilation")}
           </span>
           <h3 className="font-serif font-bold text-xl md:text-2xl text-slate-900 leading-snug">
-            {L("Ce que la moyenne de "+fmt(data.mean.toFixed(1))+" ans cache : des périodicités différentes",
-               'What the '+data.mean.toFixed(1)+'-year average hides: different census intervals')}
+            {L('Combien de temps sépare deux recensements ?',
+               'How long is the interval between censuses?')}
           </h3>
         </div>
   
         <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
           <Prose className="text-start" lang={lang}>{L(
-              `La compilation porte, pour chaque pays, la date de chaque recensement depuis le cycle 1970. On peut donc calculer ${data.total} intervalles réels au lieu de se contenter d’une moyenne. Et la distribution ne ressemble pas à la moyenne : elle superpose deux régimes que le chiffre unique fusionne.`,
-              `The compilation carries, for each country, the date of every census since the 1970 round. That makes ${data.total} actual intervals computable instead of relying on an average. And the distribution does not look like the average: it superimposes two regimes that a single figure merges.`
+              `Depuis le cycle de 1970, les dates documentées permettent de mesurer ${data.total} intervalles entre deux recensements successifs dans un même pays. Leur durée moyenne atteint ${fmt(data.mean.toFixed(1))} ans. Un pays qui a mené six opérations contribue cinq intervalles au calcul. Un pays qui en a mené deux en apporte un seul.`,
+              `Since the 1970 round, the recorded dates yield ${data.total} intervals between successive censuses in the same country. The mean interval is ${data.mean.toFixed(1)} years. A country with six censuses contributes five intervals to the calculation. A country with two contributes just one.`
             )}</Prose>
   
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 stagger">
             {[
-              { v: `${data.total}`, l: L('intervalles calculables', 'computable intervals'), tone: 'figure-inkblue' },
-              { v: `${data.median} ${L('ans', 'yrs')}`, l: L('intervalle médian', 'median interval'), tone: 'figure-ok' },
-              { v: `${data.metronomes.length}`, l: L('pays au rythme de métronome', 'metronomic countries'), tone: 'figure-terra' },
-              { v: `${data.longest[0].gap} ${L('ans', 'yrs')}`, l: L('le trou le plus long', 'the longest gap'), tone: 'figure-warn' },
+              { v: `${data.total}`, l: L('intervalles observés', 'observed intervals'), tone: 'figure-inkblue' },
+              { v: `${fmt(data.median)} ${L('ans', 'yrs')}`, l: L('intervalle médian', 'median interval'), tone: 'figure-ok' },
+              { v: `${data.regular.length}`, l: L('pays avec au moins six recensements espacés de 12 ans au plus', 'countries with at least six censuses and no gap over 12 years'), tone: 'figure-terra' },
+              { v: `${data.longest[0].gap} ${L('ans', 'yrs')}`, l: L('intervalle le plus long', 'longest interval'), tone: 'figure-warn' },
             ].map((k, i) => (
               <div key={i} className="border border-slate-200 rounded p-4 lift">
                 <div className={`text-2xl font-serif font-bold tabular-nums leading-none ${k.tone}`}>{k.v}</div>
@@ -126,7 +127,7 @@ const CensusRhythm = ({ lang }) => {
   
           <div>
             <p className="surtitre">
-              {L('Combien d’opérations datées par pays, depuis 1970', 'How many dated operations per country, since 1970')}
+              {L('Combien d’opérations datées par pays, depuis le cycle de 1970', 'How many dated operations per country, since the 1970 round')}
             </p>
             <div className="space-y-2">
               {Object.entries(data.byCount).sort((a, b) => Number(b[0]) - Number(a[0])).map(([k, v], i) => (
@@ -170,23 +171,23 @@ const CensusRhythm = ({ lang }) => {
   
           <div className="aparte">
             <p className="surtitre">
-              {L('Pourquoi la moyenne trompe ici', 'Why the average misleads here')}
+              {L('Comment lire la médiane', 'Reading the median')}
             </p>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
           "La médiane décrit le délai central entre deux recensements dans la série. Quelques intervalles très longs peuvent relever la moyenne.",
           "The median gives the middle interval between censuses. A few long intervals can raise the mean."
               )}</Prose>
             <p className="text-[11px] mt-3 leading-relaxed" style={{ color: 'var(--label)' }}>
-              <span className="surtitre">{L('Au rythme de métronome :', 'Metronomic:')}</span>{' '}
-              {data.metronomes.map(c => censusName(c.iso2, c.name, lang)).join(', ')}.
+              <span className="surtitre">{L('Au moins six recensements sans intervalle supérieur à 12 ans', 'At least six censuses with no gap over 12 years')}</span>{' '}
+              {data.regular.map(c => censusName(c.iso2, c.name, lang)).join(', ')}.
             </p>
           </div>
         </div>
   
         <div className="px-6 md:px-8 py-4" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
         <Sources lang={lang} items={[L(
-              `Calcul effectué sur la compilation de l’auteur (d’après UNSD / UN DESA), qui recense la date de chaque opération nationale des cycles 1970 à 2030. Deux règles écartent une opération du calcul. D’abord, une date annoncée n’est pas une donnée : les recensements programmés puis reportés, longtemps portés dans la base comme s’ils avaient eu lieu, ont été retirés lors de l’audit d’août 2026. Ensuite, une opération conduite sur un territoire non encore indépendant, ou par un État tiers, est signalée dans la frise du pays mais n’est pas comptabilisée. Mesurer la régularité d’un État depuis un dénombrement colonial reviendrait à lui imputer le rythme de la puissance qui l’administrait. Ces ${data.exclus} opérations pré-indépendance sont donc visibles et non comptées — la frise de l’Angola, de la Namibie ou du Mozambique les porte en clair. La ligne de couverture par cycle, plus haut, reste celle publiée par l’auteur et n’est pas recalculée ici. Les dénominateurs varient donc d’un pays à l’autre — c’est précisément ce que ce calcul rend visible.`,
-              `Computed from the author’s compilation (after UNSD / UN DESA), which records the date of every national operation from the 1970 to the 2030 round. Two rules remove an operation from the calculation. First, an announced date is not data: censuses scheduled and then postponed, long carried in the base as though they had happened, were removed in the August 2026 audit. Second, an operation conducted on a territory not yet independent, or by a third state, is flagged in that country’s timeline but not counted. Measuring a state’s regularity from a colonial enumeration would credit it with the rhythm of the power that administered it. Those ${data.exclus} pre-independence operations are therefore visible and uncounted — the timelines for Angola, Namibia and Mozambique carry them plainly. The coverage-by-round row above remains the author’s published figure and is not recomputed here. Denominators therefore vary between countries — which is precisely what this calculation makes visible.`
+              `Compilation de l’auteur d’après la Division de statistique des Nations Unies (UNSD), cycles 1970 à 2030. Seules les opérations réalisées à une date connue sont retenues. Les annonces et reports sont exclus. La frise conserve ${data.exclus} opérations antérieures à l’indépendance ou conduites par un autre État, exclues du calcul des intervalles. Une lacune documentaire peut allonger l’intervalle observé.`,
+              `Author’s compilation based on the UN Statistics Division (UNSD), 1970–2030 rounds. Only completed censuses with a known date are included. Planned and postponed operations are excluded. The timeline retains ${data.exclus} operations before independence or conducted by another state, excluded from the interval calculation. A gap in documentation can lengthen the observed interval.`
         )]}/>
         </div>
       </section>

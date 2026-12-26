@@ -30,7 +30,7 @@ for(const name of ['amh-destinations-2024.csv','amh-europe-administration-2024.c
 const sums=admin.slice(1).map(l=>l.split(',')).reduce((s,r)=>[s[0]+Number(r[2]),s[1]+Number(r[4])],[0,0]);
 assert.deepEqual(sums,[a.firstPermits,a.detections]);
 for(const lang of ['fr','en']){
- const note=openingNote(lang);assert.ok(note.chapters[0].paragraphs[0].includes(destinationDetail(lang)));
+ const note=openingNote(lang);assert.ok(note.chapters[0].paragraphs[0].includes(destinationDetail(lang,true)));
  assert.ok(note.paragraphRefs.geography.flat().includes('euPermits2024')&&note.paragraphRefs.geography.flat().includes('frontex2024'));
  const claim=evidenceCheckData.find(x=>x.id==='004');assert.ok(claim.reality[lang].includes(europeanAdministrativeLimit[lang]));
 }

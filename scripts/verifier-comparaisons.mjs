@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {pairs,comparison,comparisonRanks,axisExtent,atlasComparisonPath,matchedMeasurePairs,pairedRanksFor} from '../src/data/comparisons.js';
+import {pairs,prepareComparison,comparison,comparisonRanks,axisExtent,atlasComparisonPath,matchedMeasurePairs,pairedRanksFor} from '../src/data/comparisons.js';
 import {regionLabels,scopeCountries} from '../src/data/atlasScope.js';
 import {buildReport} from '../src/pdf/reports.js';
 import {renderReport} from '../src/pdf/renderReport.js';
@@ -10,6 +10,20 @@ for(const lang of ['fr','en']){
     for(const [pair,[x,y]] of pairs.entries()){
       const view=comparison(pair,region,lang,'ma');
       const report=buildReport({id:'comparison',pair,region,spot:'ma'},lang);
+      const select=prepareComparison(pair,region,lang);
+      const first=select();
+      assert.equal(first.hit?.iso,comparison(pair,region,lang==='en'?'fr':'en').hit?.iso);
+      for(const row of first.rows){
+        const next=select(row.iso);
+        assert.equal(next.hit?.iso===row.iso,first.valid.includes(row));
+        assert.strictEqual(next.tests,first.tests);
+        assert.strictEqual(next.ranks,first.ranks);
+        assert.equal(next.unavailable?.iso,first.valid.includes(row)?undefined:row.iso);
+      }
+      if(view.valid.length<9){
+        assert.equal(view.range,null);
+        assert.doesNotMatch(view.interpretation,/Le sens de la relation change|reverse the direction/);
+      }
       assert.ok(view.question);
       assert.doesNotMatch(view.label(x)+' '+view.label(y),/20\d\d · 20\d\d/);
       assert.ok(view.valid.every(r=>r.x<=view.extents.x&&r.y<=view.extents.y));

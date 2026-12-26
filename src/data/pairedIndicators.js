@@ -1,5 +1,5 @@
 import {NATIONAL_PAIRS,USD_RELEASE,POP_RELEASE,WESTERN_SAHARA_STOCK_2024} from './nationalPairsData.js';
-import {remittanceAt,REMITTANCE_SOURCE} from './remittances.js';
+import {remittance2024,REMITTANCE_SOURCE} from './remittanceOverview.js';
 import {SOURCE_MONDE} from './mondeData.js';
 import {UNHCR_SOURCE} from '../unhcrData.js';
 export {NATIONAL_PAIRS,USD_RELEASE,POP_RELEASE,WESTERN_SAHARA_STOCK_2024};
@@ -48,7 +48,7 @@ export const PAIRED_LAYERS={
  climat:pair('idp_disaster','climat-taux','Déplacés internes · catastrophes · personnes · fin 2025','Internally displaced · disasters · people · end 2025','',2025,[IDMC_SOURCE],'Personnes encore déplacées à l’intérieur de leur pays fin 2025 à la suite de catastrophes, y compris géophysiques.','People still internally displaced at end 2025 by disasters, including geophysical hazards.'),
  'climat-taux':pair('idp_disaster_per100k','climat','Déplacés internes · catastrophes · pour 100 000 habitants · 2025','Internally displaced · disasters · per 100,000 residents · 2025','/100 000',2025,[IDMC_SOURCE,POP_SOURCE],'Stock de déplacés internes par catastrophe fin 2025 divisé par la population à mi-2025 (WDI SP.POP.TOTL), multiplié par 100 000. Ratio descriptif, non risque individuel et non mesure attribuable au seul changement climatique.','End-2025 disaster-related IDP stock divided by mid-2025 population (WDI SP.POP.TOTL), multiplied by 100,000. A descriptive ratio, not individual risk or a measure attributable solely to climate change.',true),
 };
-export function pairedValue(c,key){return key==='remittances'?remittanceAt(c,2024):numeric(c[key])}
+export function pairedValue(c,key){return key==='remittances'?remittance2024(c):numeric(c[key])}
 export function pairByKey(key){const entry=Object.entries(PAIRED_LAYERS).find(([,v])=>v.key===key);return entry?{layer:entry[0],...entry[1],compInfo:PAIRED_LAYERS[entry[1].comp]}:null}
 export function pairedLeader(countries,layer){
  const m=PAIRED_LAYERS[layer],o=m&&PAIRED_LAYERS[m.comp];if(!o)return null;
