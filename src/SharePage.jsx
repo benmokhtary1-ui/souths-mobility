@@ -1,19 +1,20 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Share2,Check} from 'lucide-react';
+import {shareResourceURL} from './data/shareResource.js';
 import {faireL} from './i18n/tr.js';
 
 export default function SharePage({path,lang='fr',profile=false}){
   const L=faireL(lang),[status,setStatus]=useState(''),[manual,setManual]=useState('');
   const timer=useRef(null),field=useRef(null),trigger=useRef(null);
-  useEffect(()=>()=>clearTimeout(timer.current),[]);
+  useEffect(()=>{setManual('');setStatus('');return ()=>clearTimeout(timer.current);},[path,lang]);
   useEffect(()=>{if(manual){field.current?.focus();field.current?.select();}},[manual]);
-  const label=profile?L('Partager la fiche','Share profile'):L('Partager cette page','Share this page');
+  const map=/^\/(?:fr|en)\/atlas(?:\?|$)/.test(path);
+  const label=profile?L('Partager la fiche','Share profile'):map?L('Partager la carte','Share map'):L('Partager cette page','Share this page');
   function closeManual(){setManual('');trigger.current?.focus();}
   async function share(){
     if(manual){closeManual();return;}
-    if(!path)return;
-    let url;
-    try{const u=new URL(path,location.origin);if(u.origin!==location.origin)return;u.search='';u.hash='';url=u.href;}catch{return;}
+    const url=shareResourceURL(path,location.origin);
+    if(!url)return;
     if(typeof navigator.share==='function'){
       try{await navigator.share({title:document.title,url});return;}catch(e){if(e?.name==='AbortError')return;}
     }

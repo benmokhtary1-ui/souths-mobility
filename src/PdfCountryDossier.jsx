@@ -7,6 +7,7 @@ import {censusByCountry,censusRoundMeta} from './censusData.js';
 import {nationalIndex} from './data/nationalIndex.js';
 import {nationalValue,readBi} from './data/nationalFormat.js';
 import {visaOpenToAllAfrica,visaOpenTiers,formatNumber,BrandMark,CountryFlag,Num,Prose,countryRecNotes,treatyLabel,censusMark} from './App.jsx';
+import {publicationYears} from "./pageMetadata.js";
 export default function PdfCountryDossier({ display, lang, text, continentalAvoiAvg,siteUrl,citation }) {
   if (!display) return null;
   const iso = display.iso2;
@@ -215,7 +216,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
         <div style={{ marginBottom: '.8mm' }}><strong>{L('Citation', 'Citation')} · </strong><em>{tr(citation, lang)}</em></div>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
           <span>African Mobility Hub — {siteUrl}</span>
-          <span>© 2026 Yassine Ben Mokhtar · {L('Généré le', 'Generated')} {date}</span>
+          <span>© {publicationYears()} Yassine Ben Mokhtar · {L('Généré le', 'Generated')} {date}</span>
         </div>
       </div>
     </div>

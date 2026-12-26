@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {glossaryMatches} from '../src/data/glossaryMatching.js';
+import {glossaryMatches,glossaryKeys} from '../src/data/glossaryMatching.js';
 import fs from 'node:fs';
 const values=(s,lang)=>glossaryMatches(s,lang).map(m=>[m.key,m.text]);
 assert.deepEqual(values('First residence permits, migrant stocks and refugee status.','en'),[['residence','residence permits'],['stock','migrant stocks']]);
@@ -17,6 +17,8 @@ assert.ok(app.includes('aria-controls={open && box ? popId : undefined}'));
 assert.ok(app.includes('ouvert&&searchMeta?construireIndex(lang,searchCorpus||{},searchMeta):[]'));
 console.log('Glossaire : frontières de mots, pluriels, positions exactes, deux notions distinctes au maximum, accès aux sources.');
 const {PLAIN_TERMS}=await import('../src/data/plainTerms.js');
+for(const key of glossaryKeys)assert.ok(PLAIN_TERMS[key],key);
+assert.ok(app.includes("import('./data/plainTerms.js')"));
 for(const [key,term] of Object.entries(PLAIN_TERMS)){
   assert.ok(term.fr&&term.en&&term.label.fr&&term.label.en,key);
   if(term.source)assert.ok(/^https:\/\//.test(term.source.url),key);

@@ -8,6 +8,7 @@ import {PROJECT_CONTACT_EMAIL} from '../src/data/projectIdentity.js';
 import { countryData } from '../src/data/countries.js';
 import { nationalIndex } from '../src/data/nationalIndex.js';
 import { nationalValue,readBi } from '../src/data/nationalIndicators.js';
+import {coverImage} from '../src/data/homeCover.js';
 import { sectionIntro } from '../src/editorial.js';
 import { openingNote } from '../src/data/openingNote.js';
 import { homeEditorial } from '../src/data/homeEditorial.js';
@@ -104,7 +105,7 @@ function content(page,lang){
  const opening=()=>p((sectionIntro(key,lang).desc||page.descs[lang]).replace('{enonces}',String(evidenceCheckData.length)));
  if(key==='home'){
   const note=homeEditorial(lang);
-  return p(sectionIntro('home',lang).desc)+h(2,note.title)+p(note.home[0])+p(note.proof.text)+'<p>'+link(note.proof.label,note.proof.url)+'</p>'+p(note.home[1])+h(2,L('À qui s’adresse le Hub ?','Who is the Hub for?'))+p(note.home[2])+h(2,L('Explorer le Hub','Explore the Hub'))+readingGuide(lang).plainShort.map(p).join('')+subList(['evidence','sources','data','atlas','corridors','forced','labour','climat','au','note','methodology','library','glossary'],lang);
+  return h(2,note.title)+p(note.home[0])+p(note.proof.text)+'<p>'+link(note.proof.label,note.proof.url)+'</p>'+p(note.home[1])+h(2,L('À qui s’adresse le Hub ?','Who is the Hub for?'))+p(note.home[2])+h(2,L('Explorer le Hub','Explore the Hub'))+readingGuide(lang).plainShort.map(p).join('')+subList(['evidence','sources','data','atlas','corridors','forced','labour','climat','au','note','methodology','library','glossary'],lang);
  }
  if(key==='note'){
   const note=noteFor(lang);
@@ -170,7 +171,16 @@ export function htmlFor(template,page,lang){
   '<script type="application/ld+json" id="amh-structured-data" data-canonical="'+esc(m.url)+'">'+JSON.stringify(m.json).replace(/</g,'\\u003c')+'</script>'
  ].join('\n    ');
  const nav='<nav aria-label="'+tr(lang,'Navigation principale','Main navigation')+'">'+['home','atlas','evidence','sources','note'].map(k=>pageLink(k,lang)).join(' · ')+' · '+link(lang==='fr'?'English':'Français',m.alternate)+'</nav>';
- const body='<main id="secours">'+nav+h(1,page.titles[lang])+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.'))+'<p>'+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
+ const intro=sectionIntro('home',lang);
+ const first=page.key==='home' ? `<header class="amh-cover" aria-labelledby="home-title">
+   <div class="home-masthead"><div class="cover-brand">${esc(intro.badge)}</div>
+   <h1 id="home-title">${esc(intro.title)} <span>${esc(intro.highlight)}</span></h1></div>
+   <img class="cover-continent" src="${coverImage}" width="1302" height="1488" alt="" fetchpriority="high">
+   <div class="cover-copy"><p class="project-intro-teaser">${esc(intro.desc)}</p>
+   <div class="cover-actions"><a class="home-primary" href="/${lang}/atlas">${tr(lang,'Explorer l’Atlas','Explore the Atlas')} →</a>
+   <a class="home-country" href="${tr(lang,'/fr/donnees/sources','/en/data/sources')}">${tr(lang,'Sources nationales','National sources')}</a></div></div>
+   </header>${nav}` : nav+h(1,page.titles[lang]);
+ const body='<main id="secours">'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.'))+'<p>'+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
  // Explicit template markers retain Vite’s built asset URLs and shared CSS.
  return template.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'">').replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,()=>"<!-- SEO_HEAD_START -->\n"+head+"\n<!-- SEO_HEAD_END -->").replace(/<!-- SEO_BODY_START -->[\s\S]*?<!-- SEO_BODY_END -->/,()=>"<!-- SEO_BODY_START -->\n"+body+"\n<!-- SEO_BODY_END -->");
 }

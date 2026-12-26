@@ -22,13 +22,13 @@ export function globalContext(lang='fr'){
  const displacement=L(`À la fin de 2025, les valeurs renseignées par l’IDMC totalisent ${m(c.world)} de personnes encore déplacées par les conflits dans le monde, dont ${m(c.africa)} dans les ${c.coverage} pays africains renseignés (${p(c.africa,c.world)} du total observé). Pour les catastrophes, les sommes observées à l’échelle mondiale et africaine atteignent respectivement ${m(d.world)} et ${m(d.africa)} dans ${d.coverage} pays africains (${p(d.africa,d.world)}). Les couvertures diffèrent et les deux stocks ne doivent pas être additionnés sans contrôle des recoupements.`,`At end-2025, reported IDMC data total ${m(c.world)} people still displaced by conflict worldwide, including ${m(c.africa)} in the ${c.coverage} African countries with data (${p(c.africa,c.world)} of the observed total). For disasters, the respective sums are ${m(d.world)} and ${m(d.africa)} in ${d.coverage} African countries (${p(d.africa,d.world)}). Coverage differs by cause; the two stocks may also overlap and cannot simply be added.`);
  const tiles={
   resident:L(`Monde : ${m(g.world)} · ${p(g.resident,g.world)} du stock mondial`,`World: ${m(g.world)} · ${p(g.resident,g.world)} of world stock`),
-  national:L('Couverture du registre AMH, pas une part mondiale.','AMH register coverage, not a world share.'),
-  work:L(`OIT, même année : ${m(l.africa)} en Afrique sur ${m(l.world)} dans le monde (${p(l.africa,l.world)}).`,`ILO, same year: ${m(l.africa)} in Africa out of ${m(l.world)} worldwide (${p(l.africa,l.world)}).`),
+  national:L('Les sources classent les résidents par nationalité.','The criterion is citizenship.'),
+  work:L(`Estimation distincte de l’OIT en 2022 : ${m(l.africa)} en Afrique sur ${m(l.world)} dans le monde (${p(l.africa,l.world)}).`,`Separate ILO estimate for 2022: ${m(l.africa)} in Africa out of ${m(l.world)} worldwide (${p(l.africa,l.world)}).`),
   transfers:L(`Monde : ${b(t.world)} · ${p(t.africa,t.world)} du montant publié`,`World: ${b(t.world)} · ${p(t.africa,t.world)} of published amount`),
   refugees:L(`Monde (HCR) : ${m(r.world)} · ${p(r.africa,r.world)} de l’effectif`,`World (UNHCR): ${m(r.world)} · ${p(r.africa,r.world)} of the count`),
   conflict:L(`Monde (somme IDMC) : ${m(c.world)} · ${p(c.africa,c.world)} du total observé`,`World (IDMC sum): ${m(c.world)} · ${p(c.africa,c.world)} of observed total`),
   disasters:L(`Monde (somme IDMC) : ${m(d.world)} · ${p(d.africa,d.world)} du total observé`,`World (IDMC sum): ${m(d.world)} · ${p(d.africa,d.world)} of observed total`),
-  kampala:L('Convention continentale : dénominateur de 54 pays.','Continental convention: denominator of 54 countries.'),
+  kampala:L('Un dépôt documente un engagement juridique.','A deposit records a legal commitment.'),
  };
  return {origin,originFull,resident,sex,labour,remittances,refugees,displacement,tiles};
 }
