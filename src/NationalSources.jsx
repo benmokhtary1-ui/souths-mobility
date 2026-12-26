@@ -1,7 +1,7 @@
 import {nationalObservationCounts} from './data/nationalMapIndex.js';
 import {recordDownload,markGeneratedDownload} from './analyticsEvents.js';
 import {loadNationalCSV,loadNationalRecord} from './data/nationalTransport.js';
-import {nationalComparisonRows,nationalComparisonGap} from './data/nationalComparisonExport.js';
+import {nationalComparisonAdvice,nationalComparisonRows,nationalComparisonGap} from './data/nationalComparisonExport.js';
 import CountryCSVLink from './CountryCSVLink.jsx';
 import {searchCountryRegister} from './data/registrySearch.js';
 import {nationalSearchQuery} from './data/documentSearch.js';
@@ -16,9 +16,9 @@ import {nationalIndex} from './data/nationalIndex.js';
 import {nationalInternationalReference} from './data/nationalInternationalReferences.js';
 import {NATIONAL_PAGE_SIZE,nationalReportKey,groupNationalRows,flattenNationalGroups,nationalPage,nationalAnchorPage} from './data/nationalPagination.js';
 import {NATIONAL_METRIC_DEFINITIONS,nationalMetricMeasures,nationalMetricMeasure,nationalMetricIndex} from './data/nationalMetrics.js';
-import {nationalRegistrySummary,nationalMethodLabel} from './data/nationalSummary.js';
+import {matchesAudit,nationalRegistrySummary,nationalMethodLabel} from './data/nationalSummary.js';
 import {PageExport} from './PageExports.jsx';
-import {nationalStockMeasure,nationalValue,nationalObservations,nationalOriginLabel} from './data/nationalIndicators.js';
+import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalOriginLabel} from './data/nationalIndicators.js';
 import {faireL} from './i18n/tr.js';
 
 import {root,categories,pick,fmt,norm,countrySlug,missing,codeLabel,referenceStatus,comparisonName,formatValue,useRecord,sourceName,SourceLink,PortalLink,ErrorOrLoading,categoryLabel,useNationalProfile,ProfileObservationRow,observationHref,ReferenceDate} from './NationalProfileCore.jsx';
@@ -59,18 +59,21 @@ export function NationalSourceRegistry({lang='fr',initialData}){
  useEffect(()=>{const sync=()=>setPrefs(registerPreferences());sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
  const update=patch=>{const next={...prefs,...patch};setPrefs(next);history.replaceState({...history.state,nationalRegister:next},'',location.href)};
  const matches=useMemo(()=>searchCountryRegister(data?.records||[],query,filter,lang),[data,query,filter,lang]);
+ const audit=useMemo(()=>data?.records?.every(c=>c.provenance)?data.records.reduce((a,{provenance:p})=>({national:a.national+p.national,joint:a.joint+p.joint,partial:a.partial+p.partial}),{national:0,joint:0,partial:0}):null,[data]);
  const rows=expanded||query.trim()?matches:matches.slice(0,12);
  return <section className="national-registry" id="national-sources" aria-labelledby="national-sources-title">
  <header><h2 id="national-sources-title">{L('Registre par pays','Country register')}</h2><p data-chart-reading="register">{L('Chaque dossier associe les données nationales disponibles à leur source. Sélectionnez un pays pour ouvrir sa synthèse, le nombre d’observations pour consulter les données détaillées, ou le CSV pour télécharger son registre.','Each file connects available national data to their source. Select a country to open its overview, the observation count to consult detailed data, or CSV to download its register.')}</p></header>
  {!data?<ErrorOrLoading error={error} lang={lang}/>:<>
  <div className="registry-discovery-summary"><b>{data.totals.countries} {L('dossiers','dossiers')} · {fmt(data.totals.observations,lang)} {L('observations et références','observations and references')}</b><span>{data.records.filter(c=>c.hasStock).length}/{data.totals.countries} {L('pays avec un effectif selon la naissance ou la nationalité.','countries with a count by birthplace or citizenship.')}</span></div>
  <p className="note-source national-coverage-precision">{L(`Le corpus contient ${fmt(nationalObservationCounts.numeric,lang)} valeurs numériques et ${fmt(nationalObservationCounts.documentary,lang)} notices documentaires. Selon le suivi de la collecte, ${data.totals.complete} dossiers sont classés traités et ${data.totals.partial} partiels. Ces statuts ne signifient pas que tous les indicateurs existent ou soient comparables.`,`The corpus contains ${fmt(nationalObservationCounts.numeric,lang)} numerical values and ${fmt(nationalObservationCounts.documentary,lang)} documentary records. In the collection tracker, ${data.totals.complete} dossiers are marked reviewed and ${data.totals.partial} partial. These statuses do not imply that all indicators exist or are comparable.`)}</p>
+ {audit&&<p className="note-source">{L(`Parmi les valeurs chiffrées, ${fmt(audit.national,lang)} sont de production nationale et ${fmt(audit.joint,lang)} de production conjointe. Toutes origines confondues, ${fmt(audit.partial,lang)} restent partiellement vérifiées.`,`Of the numerical values, ${fmt(audit.national,lang)} were produced nationally and ${fmt(audit.joint,lang)} jointly. Across all origins, ${fmt(audit.partial,lang)} are only partially checked.`)}</p>}
  <div className="national-register-controls"><label><span>{L('Rechercher un pays','Find a country')}</span><div className="national-search"><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>update({query:e.target.value,expanded:false})} placeholder={L('Nom du pays ou code ISO','Country name or ISO code')} aria-describedby="national-register-hint"/></div></label><label><span>{L('Effectif par naissance ou nationalité','Count by birthplace or citizenship')}</span><select value={filter} onChange={e=>update({filter:e.target.value,expanded:false})}><option value="all">{L('Tous les pays','All countries')}</option><option value="stock">{L('Avec effectif localisé','With a count located')}</option><option value="missing">{L('Sans effectif localisé','Without a count located')}</option></select></label></div>
  <p id="national-register-hint" className="note-source">{L('Vous pouvez rechercher un pays en français ou en anglais, par son nom, son abréviation ou son code ISO à deux lettres.','You can search for a country in English or French by its name, abbreviation or two-letter ISO code.')}</p>
  <p className="note-source registry-result-line"><span role="status" aria-live="polite">{L('Affichage de ','Showing ')}{rows.length} {L('sur ','of ')}{matches.length} {L(matches.length===1?'pays correspondant':'pays correspondants',matches.length===1?'matching country':'matching countries')}</span>{(query.trim()||filter!=='all')&&<button type="button" className="registry-reset" onClick={()=>update({query:'',filter:'all',expanded:false})}>{L('Effacer les filtres','Clear filters')}</button>}<a href={(lang==='en'?'/en/data':'/fr/donnees')+'#national-comparison'}>{L('Comparer deux pays','Compare two countries')} →</a><a href="#telechargements">{L('Télécharger la base','Download data')} ↓</a></p>
  <div className="national-country-grid" id="national-register-results">{rows.map(c=>{
   const entry=nationalIndex[c.iso2],path='/'+lang+'/atlas/'+countrySlug(lang==='en'?c.countryEn:c.countryFr),stock=[entry?.birth,entry?.citizenship].filter(Boolean),sources=stock.length?stock:entry?.primary?[entry.primary]:[];
-  return <article className="national-country-card" key={c.iso2}><header><h3><a href={path}>{lang==='en'?c.countryEn:c.countryFr}</a></h3><span className="registry-card-actions"><a href={path+'#national-profile-sources'}>{fmt(c.observationCount,lang)} {L('obs.','obs.')} →</a><CountryCSVLink iso={c.iso2} lang={lang} aria-label={L('Observations du pays (CSV) : ','Country observations (CSV): ')+(lang==='en'?c.countryEn:c.countryFr)}>CSV <Download size={13} aria-hidden="true"/></CountryCSVLink></span></header>
+  return <article className="national-country-card" key={c.iso2}><header><h3><a href={path}>{lang==='en'?c.countryEn:c.countryFr}</a></h3><span className="registry-card-actions"><a href={path+'#national-profile-sources'}>{fmt(c.observationCount,lang)} {L('entrées','entries')} →</a><CountryCSVLink iso={c.iso2} lang={lang} aria-label={L('Observations du pays (CSV) : ','Country observations (CSV): ')+(lang==='en'?c.countryEn:c.countryFr)}>CSV <Download size={13} aria-hidden="true"/></CountryCSVLink></span></header>
+  {c.provenance&&<p className="note-source">{L('Production nationale','National production')} · {fmt(c.provenance.national,lang)} / {fmt(c.provenance.numeric,lang)} {L('valeurs','values')}{c.provenance.joint>0&&' · '+L('Coproduction','Joint production')+' '+fmt(c.provenance.joint,lang)}</p>}
   <dl className="country-register-measures">{!stock.length&&<div><dt>{L('Effectif selon la naissance ou la nationalité','Count by birthplace or citizenship')}</dt><dd>{L('Non localisé','Not located')}</dd></div>}{sources.map(({source})=><div key={source.observationId}><dt>{pick(source.indicator,lang)}<small><ReferenceDate value={source.referenceDate}/> · <a href={source.url} rel="noopener noreferrer">{source.institution}</a> · <a href={path+observationHref(source)}>{L('Définition','Definition')}</a></small></dt><dd><span>{nationalValue({...source,unit:''},lang)}</span>{source.value!=null&&pick(source.unit,lang)&&<small>{nationalValue(source,lang).slice(nationalValue({...source,unit:''},lang).length).trim()}</small>}</dd></div>)}<div><dt>{L('Migrants internationaux estimés','Estimated international migrants')}<small><a href={c.unDesa2024.url}>UN DESA</a> · <ReferenceDate value={c.unDesa2024.referenceDate}/> · {codeLabel(c.unDesa2024.sourceType,lang)}</small></dt><dd><span>{fmt(c.unDesa2024.value,lang)}</span> <small>{L('personnes','people')}</small></dd></div></dl>
   <div className="country-register-counts">{categories.map(([k,fr,en])=><a key={k} href={path+'#national-profile-sources--category-'+k}>{L(fr,en)} <b>{c.categories[k]?.count||0}</b></a>)}</div>
   </article>})}</div>
@@ -112,12 +115,14 @@ function NationalPagination({page,setPage,total,lang}){
 export function NationalProfileSources({iso2,lang='fr',initialData}){
  const L=faireL(lang), {data,error}=useRecord(iso2+'.json',initialData);
  const [query,setQuery]=useState(()=>nationalSearchQuery(location.search)),[theme,setTheme]=useState('all'),[category,setCategory]=useState('all'),[report,setReport]=useState('all'),[referenceOnly,setReferenceOnly]=useState(false),[page,setPage]=useState(0);
+ const [origin,setOrigin]=useState('all'),[quality,setQuality]=useState('all');
+ const qualities={all:L('Toutes les entrées','All entries'),verified:L('Valeurs classées vérifiées','Values marked verified'),partial:L('Valeurs partiellement vérifiées','Partially checked values'),notice:L('Notices sans chiffre','Records without a value')};
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [exportState,setExportState]=useState('ready');
  const [citation,setCitation]=useState(null);
  const resultsStart=useRef(null), pageJump=useRef(false);
  useEffect(()=>{
-  setCitation(null);setExportState('ready');setQuery(nationalSearchQuery(location.search));setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);
+  setCitation(null);setExportState('ready');setQuery(nationalSearchQuery(location.search));setTheme('all');setCategory('all');setOrigin('all');setQuality('all');setReport('all');setReferenceOnly(false);setPage(0);setFiltersOpen(false);
  },[iso2]);
  function updateQuery(next){
   setQuery(next);setPage(0);
@@ -138,24 +143,25 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
  const all=useMemo(()=>nationalObservations(data,{numericOnly:false}),[data]);
  const groups=useMemo(()=>groupNationalRows(all,lang),[all,lang]);
  const ordered=useMemo(()=>flattenNationalGroups(groups),[groups]);
- const references=useMemo(()=>new Set(nationalMetricMeasures(data).map(r=>r.source.observationId)),[data]);
+ const references=useMemo(()=>new Set([...nationalMetricMeasures(data),nationalPrimary(data),nationalStockMeasure(data,'birth'),nationalStockMeasure(data,'citizenship')].filter(Boolean).map(r=>r.source.observationId)),[data]);
  const tokens=useMemo(()=>norm(query).trim().split(/\s+/).filter(Boolean),[query]);
  // Cache normalized, bilingual text per observation; filtering does not repeatedly
  // normalize entire reports for every keystroke. Do not index until search is used.
  const searchCache=useMemo(()=>new WeakMap(),[ordered]);
  const rows=useMemo(()=>ordered.filter(r=>{
   const x=r.source;
+  if(!matchesAudit(x,origin,quality))return false;
   if((referenceOnly&&!references.has(x.observationId))||(theme!=='all'&&!r.themes.includes(theme))||(category!=='all'&&r.category!==category)||(report!=='all'&&nationalReportKey(x)!==report))return false;
   if(!tokens.length)return true;
   let searchable=searchCache.get(x);
   if(searchable===undefined){searchable=norm([x.indicator,x.definition,x.method,x.territorialScope,x.limitation,x.title,x.institution,x.referenceDate,x.publicationDate,x.pageTable,x.url,x.unit,x.value,x.observationId].map(v=>v&&typeof v==='object'?[v.fr,v.en].filter(Boolean).join(' '):v).join(' '));searchCache.set(x,searchable);}
   return tokens.every(q=>searchable.includes(q));
- }),[ordered,category,theme,report,tokens,searchCache,referenceOnly,references]);
+ }),[ordered,origin,quality,category,theme,report,tokens,searchCache,referenceOnly,references]);
  const visible=nationalPage(rows,page);
  function changePage(next){pageJump.current=true;setPage(next);}
  useEffect(()=>{if(pageJump.current){pageJump.current=false;resultsStart.current?.focus({preventScroll:true});resultsStart.current?.scrollIntoView({block:'start'});}},[visible.current]);
- const activeFilters=Boolean(query.trim()||theme!=='all'||category!=='all'||report!=='all'||referenceOnly);
- function resetSearch(){resultsStart.current?.focus({preventScroll:true});updateQuery('');setTheme('all');setCategory('all');setReport('all');setReferenceOnly(false);setPage(0);}
+ const activeFilters=Boolean(origin!=='all'||quality!=='all'||query.trim()||theme!=='all'||category!=='all'||report!=='all'||referenceOnly);
+ function resetSearch(){resultsStart.current?.focus({preventScroll:true});updateQuery('');setTheme('all');setCategory('all');setOrigin('all');setQuality('all');setReport('all');setReferenceOnly(false);setPage(0);}
  const reports=useMemo(()=>groupNationalRows(visible.rows,lang,false),[visible.rows,lang]);
  async function exportFiltered(){
   if(exportState==='busy'||!rows.length)return;
@@ -173,12 +179,12 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
   const handle=()=>{
    const prefix='#national-observation-',hash=window.location.hash;
    const filter=hash.match(/^#national-profile-sources--(category|theme|references)-([a-z_]+)$/);
-   if(filter){setFiltersOpen(true);setReferenceOnly(filter[1]==='references');setQuery('');setReport('all');setPage(0);setTheme(filter[1]==='theme'||filter[1]==='references'?filter[2]:'all');setCategory(filter[1]==='category'?filter[2]:'all');return;}
+   if(filter){setOrigin('all');setQuality('all');setFiltersOpen(true);setReferenceOnly(filter[1]==='references');setQuery('');setReport('all');setPage(0);setTheme(filter[1]==='theme'||filter[1]==='references'?filter[2]:'all');setCategory(filter[1]==='category'?filter[2]:'all');return;}
    if(!hash.startsWith(prefix))return;
    let id;try{id=decodeURIComponent(hash.slice(prefix.length));}catch{return;}
    const next=nationalAnchorPage(ordered,id);
    if(next===null)return;
-   setFiltersOpen(false);setReferenceOnly(false);setQuery('');setTheme('all');setCategory('all');setReport('all');setPage(next);
+   setFiltersOpen(false);setReferenceOnly(false);setQuery('');setTheme('all');setCategory('all');setOrigin('all');setQuality('all');setReport('all');setPage(next);
   };
   handle();window.addEventListener('hashchange',handle);
   return ()=>window.removeEventListener('hashchange',handle);
@@ -200,11 +206,13 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
        <button type="button" aria-pressed={referenceOnly} onClick={()=>{setReferenceOnly(true);setPage(0)}}>{L('Repères de référence','Reference measures')} · {fmt(references.size,lang)}</button>
      </div>
      <details className="control-disclosure national-advanced" open={filtersOpen} onToggle={e=>setFiltersOpen(e.currentTarget.open)}>
-       <summary><span>{L('Affiner par thème ou source','Filter by theme or source')}</span><small>{[(theme!=='all'&&themeNames[theme]?.[lang==='fr'?0:1]),(category!=='all'&&categoryLabel(category,lang)),(report!=='all'&&L('Document sélectionné','Selected report'))].filter(Boolean).join(' · ')||L('Aucun filtre supplémentaire','No additional filter')}</small></summary>
+       <summary><span>{L('Affiner par thème, origine ou vérification','Filter by theme, origin or verification')}</span><small>{[(origin!=='all'&&nationalOriginLabel({sourceOrigin:origin},lang)),(quality!=='all'&&qualities[quality]),(theme!=='all'&&themeNames[theme]?.[lang==='fr'?0:1]),(category!=='all'&&categoryLabel(category,lang)),(report!=='all'&&L('Document sélectionné','Selected report'))].filter(Boolean).join(' · ')||L('Aucun filtre supplémentaire','No additional filter')}</small></summary>
        <div className="control-disclosure-body">
        <div className="national-register-controls national-profile-filter">
        <label>{L('Thème','Theme')}<select value={theme} onChange={e=>{setTheme(e.target.value);setPage(0);}}><option value="all">{L('Tous les thèmes','All themes')}</option>{Object.entries(themeNames).map(([k,labels])=><option key={k} value={k}>{labels[lang==='fr'?0:1].split(' · ')[0]}</option>)}</select></label>
        <label>{L('Type de source','Source type')}<select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}><option value="all">{L('Toutes les sources','All sources')}</option>{categories.map(([k,fr,en])=><option key={k} value={k}>{L(fr,en)}</option>)}</select></label>
+       <label>{L('Origine des données','Data origin')}<select value={origin} onChange={e=>{setOrigin(e.target.value);setPage(0);}}><option value="all">{L('Toutes les origines','All origins')}</option>{['national','joint','national_republication','research','international','unknown'].map(k=><option key={k} value={k}>{nationalOriginLabel({sourceOrigin:k},lang)}</option>)}</select></label>
+       <label>{L('Vérification','Verification')}<select value={quality} onChange={e=>{setQuality(e.target.value);setPage(0);}}>{Object.entries(qualities).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
        <label>{L('Rapport','Report')}<select value={report} onChange={e=>{setReport(e.target.value);setPage(0);}}><option value="all">{L('Tous les documents','All documents')}</option>{groups.map(g=><option key={g.key} value={g.key}>{sourceName(g.source)} ({fmt(g.rows.length,lang)})</option>)}</select></label>
        </div>
        </div>
@@ -302,7 +310,7 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
      <strong>{n?nationalValue({...n.source,unit:''},lang):metricMode&&state.error?L('Source indisponible','Source unavailable'):metricMode&&!state.data?L('Chargement…','Loading…'):L('Non localisée','Not located')}</strong>
      {n&&<><span>{nationalValue(n.source,lang).slice(nationalValue({...n.source,unit:''},lang).length).trim()}</span><small>{pick(n.source.indicator,lang)} · <span className={/^(?:\d{4})(?:-\d{2}(?:-\d{2})?)?$/.test(n.source.referenceDate||'')?'observation-date observation-date--iso':'observation-date'}>{n.source.referenceDate}</span></small><small>{nationalMethodLabel(n.source,lang)}</small><small><a href={n.source.url}>{n.source.institution}</a></small><a href={path+observationHref(n.source)}>{L('Observation exacte','Exact observation')}</a></>}
    </article>)}</div>
-   <p className="note-source national-pair-caution" role="status">{metricMode&&values.some(v=>v.state.error)?L('Chargement impossible pour une observation.','Unable to load an observation.'):metricMode&&values.some(v=>!v.state.data)?L('Chargement des observations…','Loading observations…'):a===b?L('Sélectionnez deux pays différents pour établir une comparaison.','Select two different countries to compare.'):values.every(v=>v.n)?values[0].n.source.referenceDate!==values[1].n.source.referenceDate?L('Dates différentes : ces valeurs ne sont pas une comparaison à date commune.','Different dates: these values are not a common-date comparison.'):L('Même date déclarée ; vérifier les définitions et les périmètres.','Same reported date; check definitions and coverage.'):L('Valeur non localisée : aucune substitution par zéro.','Count not located: no substitution with zero.')}</p>
+   <p className="note-source national-pair-caution" role="status">{metricMode&&values.some(v=>v.state.error)?L('Chargement impossible pour une observation.','Unable to load an observation.'):metricMode&&values.some(v=>!v.state.data)?L('Chargement des observations…','Loading observations…'):a===b?L('Sélectionnez deux pays différents pour établir une comparaison.','Select two different countries to compare.'):nationalComparisonAdvice(values[0]?.n?.source,values[1]?.n?.source,lang)}</p>
    <PermanentLink lang={lang} path={share} label={L('Lien de cette comparaison','Link to this comparison')}/>
    {exportRows&&<PageExport><button type="button" className="barre-section-csv" aria-busy={exportStatus==='busy'} disabled={exportStatus==='busy'||values.length!==2} onClick={exportPair}><Download size={14} aria-hidden="true"/>{exportStatus==='busy'?L('Préparation du CSV…','Preparing CSV…'):L('Deux pays · mesure nationale choisie (CSV)','Two countries · selected national measure (CSV)')}</button>{exportStatus==='error'&&<span role="alert">{L('Dossiers indisponibles : comparaison non exportée. Réessayez.','Dossiers unavailable: comparison not exported. Try again.')}</span>}</PageExport>}
 

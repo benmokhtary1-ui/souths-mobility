@@ -49,6 +49,9 @@ export function nationalMethodKind(s){
  // Classify the process actually producing the figure, not a word in a
  // caveat. A postcensal survey or administrative-status criterion does not
  // turn a census count into a survey or administrative register.
+ // Baseline counts and revised estimates may appear in projection reports.
+ if(s?.observationId?.startsWith('lr-')&&/^base rgph\b/.test(indicator)&&method.includes('donnees de base'))return 'census_data';
+ if(s?.observationId?.startsWith('eg-')&&indicator.includes('estimation capmas'))return 'estimate';
  if(projection.test(method)||projection.test(title)||projection.test(indicator))return 'projection';
  if(/balance des paiements|balance of payments|balanca de pagamentos/.test(title))return 'balance_of_payments';
  // Distinguish national reports tabulating multiple data systems from an
@@ -82,6 +85,22 @@ export function nationalMethodLabel(s,lang='fr'){
 // Copy the exact display fields; no definitions, notes or rows unrelated to
 // the one visible registry cell are transported on the summary route.
 const compactSource=s=>s?{...Object.fromEntries(['observationId','reportKey','title','institution','url','portal','documentAccess','indicator','value','unit','referenceDate','publicationDate','pageTable','valueRelation','sourceOrigin','comparability','sourceStatus'].map(k=>[k,s[k]??null])),methodKind:nationalMethodKind(s)}:null;
+// Count published rows, never people. A documentary notice has no numeric value.
+export function matchesAudit(source,origin='all',quality='all'){
+ if(origin!=='all'&&(source.sourceOrigin||'unknown')!==origin)return false;
+ if(quality==='all')return true;
+ return Number.isFinite(source.value)?source.sourceStatus===quality:quality==='notice';
+}
+export function nationalProvenance(record){
+ const counts={numeric:0,documentary:0,national:0,joint:0,national_republication:0,international:0,research:0,unknown:0,partial:0};
+ for(const cat of NATIONAL_CATEGORIES)for(const source of record[cat]?.sources||[]){
+  if(!Number.isFinite(source.value)){counts.documentary++;continue;}
+  counts.numeric++;
+  counts[source.sourceOrigin||'unknown']++;
+  if(source.sourceStatus==='partial')counts.partial++;
+ }
+ return counts;
+}
 export function nationalRegistrySummary(registry){
  if(!registry)return null;
  if(registry.summaryVersion===1)return registry;
@@ -97,6 +116,7 @@ export function nationalRegistrySummary(registry){
    if(String(review.checkedAt||'')>lot.checkedAt)lot.checkedAt=review.checkedAt;
   }
   return {iso2:r.iso2,countryFr:r.countryFr,countryEn:r.countryEn,checkedAt:r.checkedAt,status:r.status,deepening,
+   provenance:nationalProvenance(r),
    observationCount:NATIONAL_CATEGORIES.reduce((n,k)=>n+(r[k]?.sources?.length||0),0),
    hasStock:!!(nationalStockMeasure(r,'birth')||nationalStockMeasure(r,'citizenship')),gap:nationalGap(r),
    stockDetails:Object.fromEntries(['birth','citizenship'].map(basis=>{const m=nationalStockMeasure(r,basis);return [basis,m?{observationId:m.source.observationId,title:m.source.title,portal:m.source.portal??null,documentAccess:m.source.documentAccess??null,definition:m.source.definition,method:m.source.method,territorialScope:m.source.territorialScope,limitation:m.source.limitation}:null];})),

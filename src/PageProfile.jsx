@@ -172,7 +172,6 @@ const seriesContinentales = (() => {
     female:       tous.map(c => c.female),
 
     remittances: year => tous.map(c=>remittanceAt(c,year)).filter(Number.isFinite),
-    labour:       tous.map(c => c.labour_participation),
   };
 })();
 
