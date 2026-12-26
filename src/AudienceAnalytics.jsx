@@ -47,11 +47,13 @@ export default function AudienceAnalytics({lang='fr'}){
  return <>
   {allowed&&analyticsConfig.provider==='vercel'&&<Analytics mode="production" beforeSend={beforeVercelSend}/>}
   {choice===null&&<aside className="audience-choice print:hidden" aria-labelledby="audience-choice-title">
-    <h2 id="audience-choice-title">{L('Aider à améliorer le Hub','Help improve the Hub')}</h2>
-    <p>{L('Autoriser des statistiques d’audience agrégées, facultatives et sans cookies publicitaires. Les données du Hub restent librement accessibles quel que soit votre choix.','Allow optional aggregated audience statistics without advertising cookies. The Hub’s data remain freely accessible whatever you choose.')} <a href={L('/fr/a-propos/methode#method-privacy','/en/about/method#method-privacy')}>{L('Confidentialité','Privacy')}</a></p>
-    <div className="audience-choice-actions">
-     <button type="button" onClick={()=>setAnalyticsConsent('declined')}>{L('Continuer sans mesure','Continue without analytics')}</button>
-     <button className="audience-accept" type="button" onClick={()=>setAnalyticsConsent('accepted')}>{L('Autoriser les statistiques','Allow analytics')}</button>
+    <div className="audience-choice-copy">
+     <h2 id="audience-choice-title">{L('Autoriser les statistiques de fréquentation ?','Allow audience statistics?')}</h2>
+     <p>{L('Données agrégées, sans cookies publicitaires. L’accès reste libre dans les deux cas.','Aggregate statistics, no advertising cookies. Access stays free either way.')} <a href={L('/fr/a-propos/methode#method-privacy','/en/about/method#method-privacy')}>{L('Confidentialité','Privacy')}</a></p>
+    </div>
+    <div className="audience-choice-actions" role="group" aria-labelledby="audience-choice-title">
+     <button type="button" onClick={()=>setAnalyticsConsent('declined')}>{L('Refuser','Decline')}</button>
+     <button type="button" onClick={()=>setAnalyticsConsent('accepted')}>{L('Accepter','Accept')}</button>
     </div>
   </aside>}
  </>;
