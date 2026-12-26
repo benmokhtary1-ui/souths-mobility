@@ -1188,7 +1188,8 @@ const markLegend = (mark, lang) => {
 // qu’il vient de corriger.
 // Secondary material is still available in full; the summary is a navigation
 // target and browser print expands it temporarily.
-const EditorialDepth = ({title,children,continuous=false,anchor}) => {
+const EditorialDepth = ({title,children,continuous=false,anchor,headingLevel=2}) => {
+  const Heading=headingLevel===3?"h3":"h2";
   const ref=useRef(null);
   useEffect(()=>{
     if(continuous)return;
@@ -1199,7 +1200,7 @@ const EditorialDepth = ({title,children,continuous=false,anchor}) => {
     window.addEventListener('beforeprint',before);window.addEventListener('afterprint',after);window.addEventListener('hashchange',hash);
     return()=>{window.removeEventListener('beforeprint',before);window.removeEventListener('afterprint',after);window.removeEventListener('hashchange',hash);};
   },[continuous]);
-  if(continuous)return <section id={anchor} className="editorial-continuous"><h2>{title}</h2><div className="depth-content">{children}</div></section>;
+  if(continuous)return <section id={anchor} className="editorial-continuous"><Heading>{title}</Heading><div className="depth-content">{children}</div></section>;
   return <details id={anchor} ref={ref} className={"editorial-depth"+(anchor?" dossier-anchor":"")}><summary data-chapter>{title}</summary><div className="depth-content">{children}</div></details>;
 };
 
@@ -2990,10 +2991,11 @@ const TabLibrary=React.lazy(loadLibraryPage);
 // lecture a tout le monde. L’intention est l’inverse : celui qui veut lire
 // deroule, celui qui connait passe. Il demarre donc ferme, et son titre dit
 // assez ce qu’il contient pour qu’on decide sans l’ouvrir.
-const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes = [], pied = null, hideTitle=false, children }) => {
+const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes = [], pied = null, hideTitle=false, headingLevel=2, children }) => {
+  const Heading=headingLevel===3?"h3":"h2";
   return (
     <section className="reading-orientation" key={tr(titre,lang)} aria-label={tr(titre,lang)}>
-      {!hideTitle&&<h2>{tr(titre,lang)}</h2>}
+      {!hideTitle&&<Heading>{tr(titre,lang)}</Heading>}
       <div className="orientation-body">
 
           <Prose nu className="orientation-lead" style={{ color: 'var(--ink-soft)' }} lang={lang}>
@@ -3728,6 +3730,11 @@ export default function App() {
       ...(!display.isRegion ? [['International migrants (% population)',display.evolution,2024,'UN DESA','percent of resident population',exportSources.stock]] : []),
       ['Women (% international migrants)',display.female,2024,'UN DESA','percent of international migrant stock',exportSources.stock],
       ['International migrant women',display.female_count,2024,'UN DESA','persons',IMS_SOURCE.url],
+      ...(Number.isFinite(display.stock)&&display.stock>0&&Number.isFinite(display.female_count)&&display.female_count<=display.stock?[
+        ['Male complement (persons)',display.stock-display.female_count,2024,'AMH / UN DESA','persons',IMS_SOURCE.url,undefined,{definition:'Total resident migrant stock minus women and girls recorded in the same stock.'}],
+        ['Male complement (% international migrants)',100*(display.stock-display.female_count)/display.stock,2024,'AMH / UN DESA','percent of international migrant stock',IMS_SOURCE.url,undefined,{definition:'Male complement calculated from published counts, not from rounded percentage.'}]
+      ]:[]),
+
       [display.isRegion?'Personal remittances (sum of reporting countries, USD)':'Personal remittances (USD)',display.remittances_usd,display.isRegion?2024:display.remittances_usd_year,'World Bank BX.TRF.PWKR.CD.DT','current USD',USD_SOURCE.url,USD_SOURCE.asOf],
       ...(display.retention != null ? [['Intra-African share (%)',display.retention,2024,'Hub / UN DESA bilateral matrix','percent',exportSources.stock]] : []),
       [display.isRegion ? 'Personal remittances (% GDP), country median' : 'Personal remittances (% GDP)',display.remittances,display.remittances_year,'World Bank BX.TRF.PWKR.DT.GD.ZS','percent of GDP',exportSources.cash,REMITTANCE_SOURCE.asOf],
@@ -3764,7 +3771,7 @@ export default function App() {
       ...nationalCountryCSVFields(c.iso2),
       migrant_stock_2024: c.stock, share_national_pop_pct: c.evolution, female_share_pct: c.female,
       remittances_pct_gdp:c.remittances,remittances_year:c.remittances_year,
-      female_count_2024:c.female_count,population_2024:c.population_2024,population_2025:c.population_2025,
+      female_count_2024:c.female_count,male_complement_count_2024:Number.isFinite(c.stock)&&Number.isFinite(c.female_count)&&c.female_count<=c.stock?c.stock-c.female_count:null,male_complement_share_pct:Number.isFinite(c.stock)&&c.stock>0&&Number.isFinite(c.female_count)&&c.female_count<=c.stock?100*(c.stock-c.female_count)/c.stock:null,population_2024:c.population_2024,population_2025:c.population_2025,
       remittances_usd_2024:c.remittances_usd_2024,remittances_usd_latest:c.remittances_usd,remittances_usd_latest_year:c.remittances_usd_year,
       remittances_usd_source_url:USD_SOURCE.url,remittances_usd_source_as_of:USD_SOURCE.asOf,
       refugees_per_100000_2024:c.refugees_per100k,idp_conflict_per_100000_2025:c.idp_conflict_per100k,idp_disaster_per_100000_2025:c.idp_disaster_per100k,

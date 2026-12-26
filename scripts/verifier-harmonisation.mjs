@@ -13,9 +13,9 @@ assert.match(css,/nav\.section-switch\.governance-subnav \{--amh-tabs:6/);
 assert.match(css,/nav\.section-switch\.mobility-subnav \{--amh-tabs:4/);
 assert.match(css,/max-width:640px/);
 assert.match(css,/editorial-columns \{grid-template-columns:minmax\(0,1fr\)/);
-assert.equal((app.match(/<ul className="institution-sessions">/g)||[]).length,2);
+assert.equal((app.match(/<ul className="institution-sessions">/g)||[]).length,3);
 assert.equal((app.match(/<li key=\{idx\} className="institution-session">/g)||[]).length,2);
-assert.ok(app.includes('stcSessions.map')&&app.includes('pafomSessions.map'));
+assert.ok(app.includes('stcSessions.map')&&app.includes('pafomSessions.map')&&app.includes('stcExtraordinarySessions.map'));
 assert.match(pdf,/fonts=\['Helvetica','Helvetica-Bold','Helvetica-Bold'\]/);
 assert.ok(pdf.includes('numericColumns[j]')&&pdf.includes('rect(X,y+actualHeight-.4,width,.4,line)')&&pdf.includes('const actualHeight=wrapped?Math.max(rowHeight,'));
 const colors=[...css.matchAll(/--amh-search-(wash|rule|ink):(#[a-f0-9]{6})/g)].map(m=>m[2]);
@@ -24,7 +24,7 @@ for(const i of [0,3]){
  assert.ok(contrast(colors[i],colors[i+1])>=3,'Search boundary must be distinct');
  assert.ok(contrast(colors[i],colors[i+2])>=4.5,'Search text/ink contrast');
 }
-console.log('Direction artistique : recherches bronze jour/nuit, 4 navigations, 2 chronologies, colonnes ouvertes, tableaux et PDF cohérents. Contrastes vérifiés.');
+console.log('Direction artistique : recherches bronze jour/nuit, 4 navigations, 2 chronologies et session extraordinaire distincte, colonnes ouvertes, tableaux et PDF cohérents. Contrastes vérifiés.');
 
 // The physical reading shell is distinct from the line-length preference.
 assert.match(css,/--amh-shell:88rem/);
@@ -108,7 +108,7 @@ for(const lang of ['fr','en']){
  assert.match(home,/homeEditorial\(lang\)/);assert.doesNotMatch(home,/openingNote\.js/);assert.match(app,/React\.lazy\(\(\)=>import\('.\/ProjectAnalysis\.jsx'\)\)/);
  const required=['evidence','register','compare','atlas','corridors','labour','forced','climate','governance','method','library','glossary'];
  assert.ok(home.includes('reading-guide-lines'));
- assert.deepEqual(keys(guide.short),['evidence','atlas','corridors','governance','method']);
+ assert.deepEqual(keys(guide.short),['evidence','atlas','corridors','governance','about']);
  for(const k of required){assert.ok(keys(guide.long).includes(k));assert.ok(guide.paths[k].startsWith('/'+lang+'/'));}
  for(const k of ['matrix','stay'])assert.ok(keys(guide.long).includes(k));
  assert.match(guide.plainShort.join(' '),lang==='fr'?/54 pays.*zéro/:/54 countries.*zero/);

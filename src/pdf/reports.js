@@ -1,5 +1,6 @@
-import {stcSessions,pafomSessions,gcmGuidingPrinciples} from '../data/institutionSessions.js';
-import {MPFA,PAFOM} from '../data/governanceTopics.js';
+import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcmGuidingPrinciples} from '../data/institutionSessions.js';
+import {MPFA} from '../data/governanceTopics.js';
+import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample,auProgrammeRows,auAgencyRows} from '../data/auGovernanceRegister.js';
 import {regionalCorridors} from '../data/corridorViews.js';
 import {globalContext,WORLD_CONTEXT,evidenceGlobalContext,evidenceGlobalSources} from '../data/globalContext.js';
 import {recordDownload,markGeneratedDownload} from '../analyticsEvents.js';
@@ -394,12 +395,21 @@ export function buildReport(input,language) {
     const keys=Object.keys(treatyNames);
     chart(l('Instrument','Instrument'),keys.map(k=>[treatyNames[k],all.filter(c=>c.au_treaties[k]).length]),l('Dépôts','Deposits'),l('Participation par instrument','Participation by instrument'),54);
     cards(l('Textes et cadres','Instruments and frameworks'),[{title:t(MPFA.title),paragraphs:[t(MPFA.desc),t(MPFA.detail)],url:t(MPFA.source)},...items.map(f=>({title:t(f.title),paragraphs:[t(f.desc),t(f.article.ref)+' : '+t({fr:f.article.textFr,en:f.article.textEn})],note:treatyDateNote(f.sourceKey,lang),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)}))]);
+    const auRefs=refs=>refs.map(r=>({label:t(r.label),url:t(r.url)}));
+    cards(l('Positions africaines : textes, statut et portée','African positions: texts, status and scope'),auCommonPositions.map(d=>({title:d.year+' · '+t(d.title),paragraphs:[t(d.reference)+' · '+t(d.nature),t(d.reading),t(d.limit)],refs:auRefs(d.refs)})));
     table(l('Dépôts par pays · 1 enregistré, 0 non recensé','Deposits by country · 1 recorded, 0 not listed'),
       [[country,151],...[l('Acte','Act'),'Abuja','1969','Kampala',l('Circul.','Move.'),l('ZLECAf','AfCFTA')].map(k=>[k,61])],
       ordered(all).map(c=>[name(c),...keys.map(k=>c.au_treaties[k]?'1':'0')]));
     for(const k of keys)doc.sources.push([treatyNames[k]+'   ·   '+treatyLists[k].asOf,treatyLists[k].url]);
-    cards(l('Institutions et mise en œuvre','Institutions and implementation'),[{title:t(PAFOM.title),paragraphs:[t(PAFOM.desc),t(PAFOM.detail)],url:t(PAFOM.source),refs:[{label:'UA · PAFoM V',url:'https://au.int/sites/default/files/newsevents/workingdocuments/37266-wd-5th_pafom_-_terms_of_reference-_english.pdf#page=2'},{label:'IOM · 2015–2016 meetings',url:'https://www.iom.int/sites/default/files/our_work/ICP/RCP/2016/Compendium-of-updates-from-interstate-consultation-mechanisms-for-6th-GRCP-Meeting-Final.pdf#page=38'},{label:'AU · PAFoM IX',url:'https://au.int/en/pressreleases/20251216/digital-borders-one-africa-pafom-ix-charts-new-course-seamless-mobility'}]}]);
-    for(const [title,sessions] of [[l('Annexe · Comité technique spécialisé','Annex · Specialized Technical Committee'),stcSessions],[l('Annexe · Forum panafricain sur la migration','Annex · Pan-African Forum on Migration'),pafomSessions]]) cards(title,sessions.map(s=>({title:t(s.num)+' · '+t(s.date),paragraphs:[t(s.focus),t(s.outcome)],note:t(s.format)})));
+    for(const group of auMechanismGroups)cards(t(group.title),group.ids.map(id=>auInstitutionMechanisms.find(m=>m.id===id)).map(m=>({title:t(m.title),paragraphs:[t(m.role),t(m.reading),t(m.limit)],refs:auRefs(m.refs)})));
+    cards(l('Dialogues et coopérations ciblées','Targeted dialogues and cooperation'),auExternalDialogues.map(d=>({title:t(d.title),paragraphs:[t(d.reading)],refs:auRefs(d.refs)})));
+    cards(t(auProcessExample.title),[{title:l('Lecture du processus','Reading the process'),paragraphs:[t(auProcessExample.intro),t(auProcessExample.limit)]},...auProcessExample.steps.map(s=>({title:s.date+' · '+t(s.title),paragraphs:[t(s.reading)],refs:auRefs([s.ref])}))]);
+    cards(l('Annexe · Sessions ordinaires du CTS','Annex · Ordinary STC sessions'),stcSessions.map((s,i)=>({title:t(s.num)+' · '+t(s.date),paragraphs:[t(s.focus),t(s.outcome)],note:t(s.format),url:stcSessionSources[i]})));
+    cards(l('Annexe · Session extraordinaire du CTS','Annex · Extraordinary STC session'),stcExtraordinarySessions.map(s=>({title:t(s.num)+' · '+t(s.date),paragraphs:[t(s.focus),t(s.outcome)],note:t(s.format),url:s.source})));
+    cards(l('Annexe · Forum panafricain sur la migration','Annex · Pan-African Forum on Migration'),pafomSessions.map(s=>({title:t(s.num)+' · '+t(s.date),paragraphs:[t(s.focus),t(s.outcome)]})));
+    cards(l('Programmes et partenariats de mobilité','Mobility programmes and partnerships'),auProgrammeRows.map(r=>({title:t(r.title),paragraphs:[t(r.nature),t(r.reading),t(r.limit)],refs:auRefs(r.refs)})));
+    cards(l('Institutions africaines spécialisées','Specialised African institutions'),auAgencyRows.map(r=>({title:t(r.title),paragraphs:[t(r.nature),t(r.reading)],refs:auRefs(r.refs)})));
+
   } else if(['sdgs','gcm','gcr'].includes(id)){
     doc.brief=true;
     doc.compact=true;
@@ -496,7 +506,7 @@ export function buildReport(input,language) {
     doc.title=name(c)+' · '+(fullNational?l('Données intégrales','Full data'):l('Synthèse','Summary'));
     const observations=national?nationalObservations(national,{numericOnly:false}):[];
     doc.lead=fullNational
-      ?l('Registre intégral des observations et références nationales, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité. L’identifiant ouvre l’observation dans le Hub ; la dernière colonne ouvre la page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of national observations and references, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report. The identifier opens the Hub observation; the last column opens the exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
+      ?l('Registre intégral des observations et références du dossier national, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité. L’identifiant ouvre l’observation dans le Hub ; la dernière colonne ouvre la page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of observations and references in the country dossier, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report. The identifier opens the Hub observation; the last column opens the exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
       :l('Synthèse non exhaustive : mesures nationales de référence sélectionnées, sans harmonisation. Le dossier intégral contient '+observations.length+' observations et références. Chaque mesure conserve son concept, son unité, sa date et son producteur. L’identifiant ouvre la définition complète ; la dernière colonne ouvre la source.','Non-exhaustive summary of selected national reference measures, without harmonisation. The full dossier contains '+observations.length+' observations and references. Each measure retains its concept, unit, date and producer. The identifier opens the full definition; the final column opens the source.');
     if(!national&&!fullNational)doc.lead=l('Résumé des références repérées. Le dossier pays contient les observations nationales complètes ; les estimations internationales conservent leur définition propre.','Summary of located reference measures. The country dossier contains the complete national observations; international estimates retain their own definition.');
     doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock résident 2024','UN DESA · resident stock 2024')],[num(c.evolution)+' %',l('UN DESA · part des habitants','UN DESA · share of residents')]];
@@ -538,9 +548,10 @@ export function buildReport(input,language) {
     }
     const comparable=[
       ['mobility',sources.stock[1],[l('Femmes migrantes : % / personnes','Migrant women: % / people'),2024,num(c.female)+' % / '+num(c.female_count),'UN DESA']],
-      ['protection',sources.hcr[1],[l('Réfugiés accueillis','Refugees hosted'),2024,num(c.refugees_hosted)+' / '+num(c.refugees_per100k),'UNHCR']],
-      ['protection',sources.idp[1],[l('Déplacement interne · conflits','Internal displacement · conflict'),2025,num(c.idp_conflict)+' / '+num(c.idp_conflict_per100k),'IDMC']],
-      ['protection',sources.idp[1],[l('Déplacement interne · catastrophes','Internal displacement · disasters'),2025,num(c.idp_disaster)+' / '+num(c.idp_disaster_per100k),'IDMC']],
+      ...(c.stock>0&&c.female_count!=null&&c.female_count<=c.stock?[['mobility',sources.stock[1],[l('Complément masculin : % / personnes','Male complement: % / people'),2024,num(100*(c.stock-c.female_count)/c.stock,1)+' % / '+num(c.stock-c.female_count),'UN DESA · '+l('calcul AMH','AMH calculation')]]]:[]),
+      ['protection',sources.hcr[1],[l('Réfugiés accueillis : effectif / taux pour 100 000 hab.','Refugees hosted: count / rate per 100,000 residents'),2024,num(c.refugees_hosted)+' / '+num(c.refugees_per100k),l('HCR · pop. UN DESA 2024','UNHCR · UN DESA population 2024')]],
+      ['protection',sources.idp[1],[l('Déplacés internes, conflits : effectif / taux pour 100 000 hab.','IDPs, conflict: count / rate per 100,000 residents'),2025,num(c.idp_conflict)+' / '+num(c.idp_conflict_per100k),l('IDMC · pop. Banque mondiale 2025','IDMC · World Bank population 2025')]],
+      ['protection',sources.idp[1],[l('Déplacés internes, catastrophes : effectif / taux pour 100 000 hab.','IDPs, disasters: count / rate per 100,000 residents'),2025,num(c.idp_disaster)+' / '+num(c.idp_disaster_per100k),l('IDMC · pop. Banque mondiale 2025','IDMC · World Bank population 2025')]],
       ['economy',sources.cash[1],[l('Transferts reçus (% du PIB)','Remittances (% GDP)'),c.remittances_year||missing,num(c.remittances),'World Bank']],
       ['economy',USD_SOURCE.url,[l('Transferts reçus (millions USD courants)','Remittances (million current USD)'),c.remittances_usd_year||missing,num(c.remittances_usd==null?null:c.remittances_usd/1e6,3),'World Bank']],
       ['administration',sources.ilo[1],[l('Instruments fondamentaux ratifiés','Fundamental instruments ratified'),NORMLEX_SOURCE.year,c.normlex.fundamental+' / 11','ILO · '+NORMLEX_SOURCE.consulted]]
@@ -586,7 +597,7 @@ export function buildReport(input,language) {
     const nationalSlug=name(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     doc.sources.push([USD_SOURCE.label,USD_SOURCE.url],[POP_SOURCE.label,POP_SOURCE.url],
       [l('Observations statistiques nationales et définitions','National statistical observations and definitions'),site+lang+'/atlas/'+nationalSlug+'#national-profile-sources'],
-      [l('Dossier pays intégral (JSON)','Full country dossier (JSON)'),site+'data/national-sources/'+c.iso2+'.json'],[l('Observations de ce pays (CSV)','Country observations (CSV)'),site+'data/national-sources/'+c.iso2+'.csv'],[l('Toutes les observations (ZIP)','All observations (ZIP)'),site+'data/national-sources/observations.zip']);
+      [l('Dossier pays intégral (JSON compressé)','Full country dossier (compressed JSON)'),site+'data/national-sources/'+c.iso2+'.json.gz'],[l('Observations du pays (CSV compressé)','Country observations (compressed CSV)'),site+'data/national-sources/'+c.iso2+'.csv.gz'],[l('JSON brut','Raw JSON'),site+'data/national-sources/'+c.iso2+'.json'],[l('CSV brut','Raw CSV'),site+'data/national-sources/'+c.iso2+'.csv'],[l('Toutes les observations (ZIP)','All observations (ZIP)'),site+'data/national-sources/observations.zip']);
     doc.lead+=' '+l('Protection : personnes / taux pour 100 000 habitants (population à mi-année : UN DESA 2024, WDI 2025).','Protection: people / rate per 100,000 residents (mid-year population: UN DESA 2024, WDI 2025).');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');

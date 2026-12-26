@@ -59,7 +59,7 @@
  .audience-choice p{font-size:.86rem}
  html:has(.audience-choice){scroll-padding-bottom:12rem}
 }
-@media screen and (max-height:450px){
+@media screen and (max-width:345px), screen and (max-height:450px){
  .audience-choice{position:static;max-height:none}
  html:has(.audience-choice){scroll-padding-bottom:0}
 }

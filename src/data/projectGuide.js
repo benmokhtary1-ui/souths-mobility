@@ -12,6 +12,7 @@ const guidePaths={
   governance:['/fr/gouvernance','/en/governance'],
   matrix:['/fr/gouvernance#au-deposit-matrix','/en/governance#au-deposit-matrix'],
   stay:['/fr/gouvernance/matrice','/en/governance/matrix'],
+  about:['/fr/a-propos','/en/about'],
   method:['/fr/a-propos/methode','/en/about/method'],
   library:['/fr/a-propos/bibliotheque','/en/about/library'],
   glossary:['/fr/a-propos/glossaire','/en/about/glossary']
@@ -26,7 +27,7 @@ const guideText={
       [['atlas','Atlas'],' : Les cartes situent les indicateurs dans l’espace, tandis que les fiches nationales en précisent les dimensions démographiques, géographiques, économiques et juridiques.'],
       [['corridors','Mobilités'],' : Les dossiers thématiques étudient les corridors, la migration de travail, les transferts, les déplacements contraints et les mobilités environnementales.'],
       [['governance','Gouvernance'],' : Cette rubrique examine les institutions, les engagements juridiques, les droits de circulation et les règles de séjour.'],
-      [['method','À propos'],' : La présentation introduit le projet. La note de cadrage intégrale, la méthode, la bibliothèque et le glossaire sont accessibles directement.'],
+      [['about','À propos'],' : La présentation introduit le projet. La note de cadrage intégrale, la méthode, la bibliothèque et le glossaire sont accessibles directement.'],
       ['Avant de citer ou de télécharger un chiffre, il convient de vérifier sa source, sa date, son unité et son champ. Une donnée absente ne vaut pas zéro.']
     ],
     long:[
@@ -45,7 +46,7 @@ const guideText={
       [['atlas','Atlas'],': Maps situate indicators geographically, while country profiles clarify demographic, geographical, economic and legal dimensions.'],
       [['corridors','Mobility'],': The thematic studies examine corridors, labour migration, remittances, forced displacement and environmental mobility.'],
       [['governance','Governance'],': This section examines institutions, legal commitments, movement rights and residence rules.'],
-      [['method','About'],': The overview introduces the project. The full framing essay, methodology, library and glossary are directly accessible.'],
+      [['about','About'],': The overview introduces the project. The full framing essay, methodology, library and glossary are directly accessible.'],
       ['Before citing or downloading a figure, check its source, date, unit and scope. Missing data do not mean zero.']
     ],
     long:[

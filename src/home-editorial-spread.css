@@ -355,3 +355,90 @@
 
 /* Context alongside African key figures, using the existing quiet visual hierarchy. */
 html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .home-metric-context{font-size:var(--reference-size);font-weight:400;color:var(--ink-soft);line-height:1.4;overflow-wrap:anywhere;margin:.18rem 0 .3rem}
+
+/* First impression. Do not vertically centre an essay against a tall
+   statistical figure: both begin on the same horizontal reading line.
+   The historical lead, entry points and proof are visible before the longer
+   explanation on a phone. The approved text is preserved in full. */
+@media screen {
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero {
+    align-items:start;row-gap:clamp(.85rem,1.65vw,1.45rem);
+    grid-template-areas:"masthead masthead" "copy proof" "context proof";
+    grid-template-rows:auto auto 1fr;
+    padding-block-start:clamp(.9rem,1.7vw,1.35rem)!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-copy {
+    align-self:start;justify-content:start;gap:0;padding:0!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero .home-historical-lead {
+    font-size:calc(clamp(1.04rem,1.35vw,1.2rem)*var(--corps,1))!important;line-height:1.5!important;
+    color:var(--ink)!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-context {
+    grid-area:context;align-self:start;min-width:0;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-context .project-intro-teaser {
+    font-size:calc(clamp(1rem,1.19vw,1.08rem)*var(--corps,1))!important;line-height:1.58!important;
+    max-width:100%!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-actions {
+    margin-block-start:.9rem!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-data {
+    height:auto!important;padding:clamp(.9rem,1.55vw,1.25rem)!important;align-content:start!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .opening-data .opening-scope-context {
+    max-width:100%!important;margin:.4rem 0 .25rem!important;font-size:calc(.84rem*var(--corps,1))!important;
+    line-height:1.45!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-data-focus {
+    margin:.5rem 0 .65rem!important;min-height:0!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-silhouette {
+    height:clamp(6.6rem,9vw,8.25rem)!important;max-height:8.25rem!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .opening-data .destination-detail {
+    max-width:100%!important;margin:.4rem 0 .2rem!important;font-size:calc(.72rem*var(--corps,1))!important;
+    line-height:1.45!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .opening-data .destination-compact {
+    margin-block:.4rem .25rem;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .opening-data .opening-history {
+    margin-block:.35rem .45rem;padding-block:.45rem;
+  }
+}
+@media screen and (max-width:850px) {
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero {
+    grid-template-areas:"masthead" "copy" "proof" "context";grid-template-rows:auto;
+    row-gap:1rem;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-context {
+    padding-block-start:.2rem;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero .home-historical-lead {
+    font-size:calc(1.03rem*var(--corps,1))!important;
+  }
+}
+@media screen and (max-width:600px){
+  html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-silhouette {
+    height:clamp(6rem,25vw,7.6rem)!important;
+  }
+}
+@media screen {
+  /* Short chart captions are functional labels, not essay paragraphs. */
+  html body main#contenu#contenu[data-section=home] .home-editorial-spread .opening-data :is(.opening-scope-context,.destination-detail,.opening-data-metric>p) {
+    text-align:start!important;text-align-last:auto!important;
+  }
+}
+@media screen and (max-width:345px) {
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-actions {
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem!important;
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-actions>a {
+    width:100%;min-height:48px;white-space:normal;text-align:center;justify-content:center;
+    font-size:calc(.8rem*var(--corps,1));
+  }
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-actions .home-primary {padding:.45rem .35rem;}
+  html body #contenu[data-section=home] .home-editorial-spread .home-hero-actions .home-primary svg {width:16px;flex:none;}
+}

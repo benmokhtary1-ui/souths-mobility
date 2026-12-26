@@ -15,6 +15,16 @@
       "source": "/en",
       "destination": "/en/home",
       "permanent": true
+    },
+    {
+      "source": "/fr/verification/001",
+      "destination": "/fr/verification",
+      "permanent": true
+    },
+    {
+      "source": "/en/evidence/001",
+      "destination": "/en/evidence",
+      "permanent": true
     }
   ],
   "headers": [
@@ -47,7 +57,11 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/:lang(fr|en)/:section(accueil|home|atlas|verification|evidence|donnees|data|mobilites|mobilities|gouvernance|governance|a-propos|about|methodologie|methodology|ressources|resources|pays|countries)",
+      "destination": "/"
+    },
+    {
+      "source": "/:lang(fr|en)/:section(accueil|home|atlas|verification|evidence|donnees|data|mobilites|mobilities|gouvernance|governance|a-propos|about|methodologie|methodology|ressources|resources|pays|countries)/:detail([^/.]+)",
       "destination": "/"
     }
   ],

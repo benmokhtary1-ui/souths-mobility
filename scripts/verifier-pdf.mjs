@@ -11,6 +11,7 @@ import { evidenceCheckData } from '../src/narrativesData.js';
 import { makeStayMatrix } from '../src/data/stayNotes.js';
 import { regionalCommunities } from '../src/data/communities.js';
 import { rankedCorridors } from '../src/data/corridorViews.js';
+import {auCommonPositions,auInstitutionMechanisms,auExternalDialogues,auProcessExample,auProgrammeRows,auAgencyRows} from '../src/data/auGovernanceRegister.js';
 import { treatyLists } from '../src/data/treatyLists.js';
 import { pairs } from '../src/data/comparisons.js';
 
@@ -45,7 +46,7 @@ const depositsFor=(key,effectiveDate)=>[{value:countries.filter(c=>c.au_treaties
 const au=eval('('+app.slice(app.indexOf('const auFrameworks = [')+21).split('\n  ];')[0]+'\n])');
 const themes=eval('('+app.slice(app.indexOf('const indicatorThemes = [')+24).split('\n];')[0].replace(/<\w+\s*\/>/g,'null')+'\n])');
 const pacts=eval('('+app.slice(app.indexOf('const t = {\n    fr: {')+10).split('\n};')[0]+'\n})');
-assert.equal(au.length,7);
+assert.equal(au.length,6);
 assert.equal(themes.flatMap(t=>t.items).length,12);
 const extras=lang=>[
   {id:'corridors',items:rankedCorridors(2024,30)},
@@ -88,17 +89,26 @@ for(const lang of ['fr','en']){
       assert.equal(report.blocks[1].cards.length,23);
     }
     if(input.id==='au'){
-      assert.equal(report.blocks.filter(b=>b.title.startsWith(lang==='fr'?'Annexe ·':'Annex ·')).reduce((n,b)=>n+b.cards.length,0),14);
+      assert.equal(report.blocks.filter(b=>b.title.startsWith(lang==='fr'?'Annexe ·':'Annex ·')).reduce((n,b)=>n+b.cards.length,0),15);
       const frameworks=report.blocks.find(b=>b.title===(lang==='fr'?'Textes et cadres':'Instruments and frameworks'));
-      assert.equal(frameworks.cards.length,8);
+      assert.equal(frameworks.cards.length,7);
       assert.ok(frameworks.cards.every(c=>c.paragraphs.length===2));
+      const cards=report.blocks.flatMap(b=>b.cards||[]);
+      for(const row of [...auCommonPositions,...auInstitutionMechanisms,...auExternalDialogues,...auProgrammeRows,...auAgencyRows]){
+        const card=cards.find(c=>c.title===(row.year?row.year+" · "+row.title[lang]:row.title[lang]));
+        assert.ok(card,row.id||row.title[lang]);
+        for(const ref of row.refs){const url=typeof ref.url==='string'?ref.url:ref.url[lang];assert.ok(card.refs.some(r=>r.url===url),url);}
+      }
+      assert.ok(cards.some(c=>c.title.includes(auProcessExample.steps[0].title[lang])));
+      console.log('PDF UA '+lang+' : '+pageCount+' pages, corpus de positions et mécanismes complets.');
+
     }
     if(input.id==='data'){
       const proposals=report.blocks.flatMap(b=>b.cards||[]).filter(c=>c.paragraphs?.length===3);
       assert.equal(proposals.length,12);
       assert.ok(proposals.every(c=>c.paragraphs[1].includes(lang==='fr'?'Méthodologie':'Methodology')&&c.paragraphs[2].includes(lang==='fr'?'Apport':'Contribution')));
     }
-    if(input.id==='library')assert.ok(pageCount<=7,'compact bibliography '+lang);
+    if(input.id==='library')assert.ok(pageCount<=8,'compact bibliography including the eleven documented African positions '+lang);
     if(input.id==='glossary'){
       // Seven substantive implications are now printed rather than omitted.
       assert.ok(pageCount<=9,'complete glossary '+lang);

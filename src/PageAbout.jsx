@@ -55,7 +55,7 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => {
       <Sources lang={lang} items={estimateReferences}/>
     </div>
     <section id="method-conventions" className="framing-conventions dossier-anchor">
-      <h3 id="conventions-de-lecture"><span id="reading-conventions">{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</span></h3>
+      <h2 id="conventions-de-lecture"><span id="reading-conventions">{tr({fr:"Conventions de lecture",en:"Reading conventions"},lang)}</span></h2>
       <dl>{[
         {title:{fr:'Périmètre géographique et institutionnel',en:'Geographic and institutional coverage'},items:[0,1,7]},
         {title:{fr:'Définitions et règles juridiques',en:'Definitions and legal rules'},items:[3,6]},
@@ -159,7 +159,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
         ]}/>
         <TabMethodology text={text} lang={lang} embedded/>
         <section id="method-data-sources" className="framing-conventions method-source-section dossier-anchor">
-          <h3 id="producteurs-de-donnees"><span id="data-producers">{text.about.data_title}</span></h3>
+          <h2 id="producteurs-de-donnees"><span id="data-producers">{text.about.data_title}</span></h2>
           <p>{denominatorNote.body} {denominatorNote.question}</p>
           <Sources lang={lang} items={[...text.about.data_list.map(item=>({label:item.name,url:item.url||L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')})),...denominatorNote.refs]}/>
           <p className="method-independence">{L('Le Hub est indépendant. La citation de ces institutions n’implique aucun partenariat ni soutien de leur part.','The Hub is independent. Citing these institutions does not imply partnership or endorsement.')}</p>

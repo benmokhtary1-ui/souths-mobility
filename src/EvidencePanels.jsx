@@ -221,13 +221,13 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
   </section>;
 }
 
-export function FieldNotes({lang,topic,exportRows}){
-  const L=faireL(lang);
+export function FieldNotes({lang,topic,exportRows,nested=false}){
+  const L=faireL(lang),Heading=nested?"h4":"h2",Subheading=nested?"h5":"h3";
   const [post,setPost]=useState('Busia');
   const row=ugandaBorders.find(r=>r.post===post);
   const label=r=>r.post==='Others'?L('Autres postes','Other posts'):r.post;
   if(topic==='borders')return <section className="evidence-panel">
-    <h2>{L('Ouganda · Passages frontaliers enregistrés','Uganda · Recorded border crossings')}</h2>
+    <Heading>{L('Ouganda · Passages frontaliers enregistrés','Uganda · Recorded border crossings')}</Heading>
     <p>{L('En 2024, les autorités ougandaises ont enregistré 2 060 795 entrées et 2 250 389 sorties aux points suivis par PISCES (tableau A.10). Une même personne peut traverser plusieurs fois ; l’écart ne donne donc pas le solde migratoire.','In 2024, Ugandan authorities recorded 2,060,795 arrivals and 2,250,389 departures at PISCES-monitored points (Table A.10). Repeat crossings count each time; the difference does not measure net migration.')}</p>
     <select aria-label={L('Point de passage','Crossing point')} value={post} onChange={e=>setPost(e.target.value)}>
       {ugandaBorders.map(r=><option value={r.post} key={r.post}>{label(r)}</option>)}
@@ -241,17 +241,17 @@ export function FieldNotes({lang,topic,exportRows}){
     <PageExport><button type="button" onClick={()=>exportRows('Uganda_PISCES_2024.csv',ugandaBorders.map(r=>({...r,year:2024,unit:'thousand crossings',source:ugandaURL,table:'6.3'})))}>PISCES · CSV</button></PageExport>
   </section>;
   if(topic==='climate')return <section className="evidence-panel">
-    <h2>{L('Mobilité transfrontalière et moyens de subsistance','Cross-border mobility and livelihoods')}</h2>
+    <Heading>{L('Mobilité transfrontalière et moyens de subsistance','Cross-border mobility and livelihoods')}</Heading>
     <p>{L('Dans la Corne de l’Afrique, les accords de transhumance traitent aussi des itinéraires, des pâturages et des mesures sanitaires. Un trajet pastoral saisonnier ne suffit pas à établir un déplacement forcé. Après une sécheresse, comparer le calendrier habituel, la durée de l’absence et la possibilité de revenir.','In the Horn of Africa, transhumance agreements also cover routes, pasture and animal health. A seasonal journey alone does not establish displacement. After drought, compare usual timing, duration away and the ability to return.')}</p>
     <small>{L('Un suivi de troupeaux mesure des animaux. Pour identifier les personnes immobilisées, il faut aussi enquêter auprès des ménages restés sur place.','Herd monitoring counts animals. Identifying involuntary immobility also requires interviewing households that stayed behind.')}</small>
     <Sources lang={lang} items={[{url:igadURL,label:'IGAD · ICPALD · 2025'}]}/>
   </section>;
   return <section className="evidence-panel">
-    <h2>{L('Afrique du Sud · Migrations interprovinciales','South Africa · Interprovincial migration')}</h2>
+    <Heading>{L('Afrique du Sud · Migrations interprovinciales','South Africa · Interprovincial migration')}</Heading>
     <p>{L('Statistics South Africa estime que 9,1 millions de personnes avaient changé de province au cours de leur vie. Pour la période de novembre 2017 à novembre 2022, l’enquête recense au moins 1,53 million de migrants internes. Les périodes se recoupent. Les additionner compterait deux fois une partie des personnes.','Statistics South Africa estimates that 9.1 million people had moved between provinces in their lifetimes. At least 1.53 million moved between November 2017 and November 2022. Adding the estimates would double-count some people.')}</p>
     <small>{L('Pour planifier les transports ou les services urbains, compléter les stocks internationaux par les changements de résidence internes. Les navettes quotidiennes demandent encore une autre enquête.','For transport or urban planning, combine international stock analysis with internal changes of residence. Daily commuting requires a separate survey.')}</small>
     <Sources lang={lang} items={[{url:statsSA,label:'Stats SA · IES 2022/23'}]}/>
-    <h3>{L('Maroc et Ghana · Échelles de mobilité interne','Morocco and Ghana · Scales of internal mobility')}</h3>
+    <Subheading>{L('Maroc et Ghana · Échelles de mobilité interne','Morocco and Ghana · Scales of internal mobility')}</Subheading>
     <p>{L('Au Maroc, le RGPH 2024 retient le changement de commune et une condition de durée de résidence. Une personne qui déménage dans la même province peut donc entrer dans le décompte marocain et échapper à une mesure interprovinciale. Au Ghana, le recensement de 2021 permet aussi de croiser la mobilité et les conditions de vie.','Morocco’s 2024 census combines a change of municipality with a residence-duration criterion. A move within a province may count in Morocco but disappear from an interprovincial measure. Ghana’s 2021 census also relates mobility to living conditions.')}</p>
     <Sources lang={lang} items={fieldSources.slice(0,2).map(s=>({label:s[1],url:s[3]}))}/>
   </section>;
@@ -269,12 +269,12 @@ export function ContributionKit({lang,exportRows}){
   </section>;
 }
 
-export function Ghana({lang,exportRows}){
-  const L=faireL(lang);
+export function Ghana({lang,exportRows,nested=false}){
+  const L=faireL(lang),Heading=nested?"h4":"h2";
   const [index,setIndex]=useState(0);
   const current=ghanaSeries[index];
   return <section className="evidence-panel">
-    <h2>{L('Ghana · Motifs de migration et lieux de résidence','Ghana · Reasons for migration and places of residence')}</h2>
+    <Heading>{L('Ghana · Motifs de migration et lieux de résidence','Ghana · Reasons for migration and places of residence')}</Heading>
     <p>{L('Le recensement de 2021 distingue les motifs déclarés des émigrés de 15 ans ou plus et les destinations de l’ensemble des émigrés recensés.','The 2021 census reports reasons for emigrants aged 15 or older and destinations for all recorded emigrants.')}</p>
     <div className="bascule-groupe flex flex-wrap gap-2">
       {ghanaSeries.map((s,i)=><button type="button" key={s.key} className="couche-btn" aria-pressed={i===index} data-actif={i===index?'true':'false'} onClick={()=>setIndex(i)}>{tr(s,lang)}</button>)}

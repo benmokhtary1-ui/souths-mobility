@@ -7,7 +7,7 @@ const MOBILITY_INDEX={
  climat:[['climate-stock','Effectifs','Counts'],['climate-country-ranking','Classement par pays','Country ranking'],['climate-context','Définitions et analyse','Definitions and analysis']]
 };
 const GOVERNANCE_INDEX={
- au:[['au-legal-reading','Portée juridique','Legal scope'],['au-instruments','Textes et dispositions','Instruments and provisions'],['au-deposit-matrix','Dépôts et comparaisons','Deposits and comparisons'],['au-institutions','Mise en œuvre','Implementation']],
+ au:[['au-legal-reading','Portée juridique','Legal scope'],['au-instruments','Textes et dispositions','Instruments and provisions'],['au-common-positions','Positions africaines','African positions'],['au-deposit-matrix','Dépôts et droits','Deposits and rights'],['au-institutions','Architecture institutionnelle','Institutional architecture'],['au-implementation','Programmes et agences','Programmes and agencies']],
  recs:[['rec-comparison','Comparaison AVOI','AVOI comparison'],['communaute','Fiche de la communauté','Community profile']],
  matrix:[['stay-scope','Durées et périmètre','Duration and coverage'],['stay-cases','Rechercher un pays','Find a country'],['national-thematic-evidence','Dossiers nationaux','National dossiers']],
  sdgs:[['sdg-targets','Cibles de l’Agenda 2030','Agenda 2030 targets'],['sdg-african-context','Agenda 2063','Agenda 2063']],

@@ -897,82 +897,12 @@ const TabCorridors = ({ lang, children }) => {
         </figure>
         <p>{L(`Le stock intra-africain a augmenté de ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)} % depuis 2020. Cette progression indique une hausse de la population migrante résidente, sans permettre de déduire le nombre de départs ou de passages frontaliers sur la période.`,`The intra-African stock increased by ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)}% since 2020. This growth indicates an increase in the resident migrant population; it does not establish the number of departures or border crossings over the period.`)}</p>
         <p className="corridor-measure-note">{L('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays étudiés, et non la population totale du continent. La part de 64 % publiée par UN DESA pour l’Afrique subsaharienne correspond à un périmètre plus restreint.','The denominator is the entire international migrant population originating in the 54 countries studied, not the continent’s total population. The 64% share published by UN DESA for sub-Saharan Africa refers to a narrower geographical scope.')}</p>
-      <EuropeanAdministrativeEvidence lang={lang}/>
-</section>
-      <section className="corridor-country-chapter">
-      <span className="corridor-chapter-label">{L('02 · Relations entre pays','02 · Relations between countries')}</span>
-      <h2>{L('Explorer les relations migratoires entre territoires','Explore migration relationships between territories')}</h2>
-      <p>{L('À l’intérieur du continent, la géographie des mobilités peut être étudiée à trois niveaux : les populations résidentes entre pays, les destinations de protection et les espaces de circulation suivis. Chaque carte emploie une mesure distincte. Le premier mode permet de comparer les stocks dans les deux sens sur une même période, de 1990 à 2024.','Within the continent, the geography of mobility can be examined at three levels: populations residing across countries, protection destinations and monitored areas of circulation. Each map uses a distinct measure. The first view compares stocks in both directions over the same period, from 1990 to 2024.')}</p>
-      <p className="orientation-lead">{L('Un stock bilatéral décrit les personnes d’une origine donnée qui résident dans un autre pays à une date précise. Le suivi de flux documente les passages pendant une période ; un itinéraire observé ne démontre pas une installation durable. Ces mesures se complètent, mais ne s’additionnent pas.','Bilateral stock describes people of a given origin who live in another country at a reference date. Flow monitoring records crossings during a period; an observed route does not establish long-term settlement. These measures complement one another, but cannot be added together.')}</p>
-
-      <p className="orientation-lead" data-reading-bridge="corridors">{L('Du continent aux relations bilatérales, le regroupement régional de la première carte situe la distribution des stocks disponibles entre cinq régions. Les filtres par pays prolongent cette lecture en précisant les lieux d’origine et de résidence.','From continent to bilateral relationships, the first map’s regional grouping situates reported stocks across five regions. Country filters extend this analysis to particular places of origin and residence.')}</p>
-      <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} focal/>
-      </section>
-      <section id="corridor-field-observations" tabIndex={-1} className="corridor-field-chapter">
-      <span className="corridor-chapter-label">{L('03 · Données nationales','03 · National data')}</span>
-      <h2>{L('Données nationales, mobilités et limites de mesure','National data, mobility and measurement limitations')}</h2>
-      <p>{L('Les statistiques nationales complètent l’analyse des stocks bilatéraux en renseignant des dimensions distinctes : lieu de naissance ou nationalité, changements de résidence au sein des États, motifs de migration et franchissements des frontières.','National statistics complement bilateral stock analysis by documenting distinct dimensions: birthplace or citizenship, changes of residence within countries, reasons for migration, and border crossings.')}</p>
-      <MobilityStory lang={lang} view="corridors" compact heading={false}/>
-      <p>{L('Ces séries nationales relèvent de dispositifs d’observation différents. Leurs effectifs ne s’additionnent pas : la comparaison doit tenir compte de la population, de l’unité de compte et de la période retenues.','These national series draw on different observation systems. Their counts cannot be added together; comparisons must account for the population, counting unit and reference period.')}</p>
-      <EditorialDepth continuous title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
-        <FieldNotes lang={lang} topic="internal"/>
-        <Ghana lang={lang} exportRows={exportRows}/>
-        <FieldNotes lang={lang} topic="borders" exportRows={exportRows}/>
-      </EditorialDepth>
-      </section>
-      <Reperes
-        lang={lang}
-        titre={{ fr: "Corridors, routes et stocks bilatéraux",
-                 en: 'Corridors, routes and bilateral stocks' }}
-        chapeau={{
-          fr: "Un corridor est un espace de relations et de mobilités. Sa composante résidentielle peut être approchée par les stocks bilatéraux ; les trajets et circulations demandent d’autres observations.",
-          en: 'A corridor is a space of relationships and mobilities. Its residential component can be approximated through bilateral stocks; journeys and circulation require other observations.'
-        }}
-        notions={[
-          { mot: { fr: 'Corridor', en: 'Corridor' },
-            sens: { fr: "Un espace de mobilité entre territoires. Le stock bilatéral estime le nombre de migrants d’une origine résidant dans une destination ; il laisse hors champ de nombreux séjours temporaires et allers-retours.",
-                    en: 'A space of mobility between territories. Bilateral stock estimates migrants of a given origin living in a destination; it misses many temporary stays and round trips.' } },
-          { mot: { fr: 'Route', en: 'Route' },
-            sens: { fr: "Une route désigne un itinéraire ou un espace de circulation qui peut être étudié par des observations de terrain. Ces observations renseignent sur les mouvements, sans mesurer à elles seules l’installation dans un pays.",
-                    en: 'A route is an itinerary or area of circulation that may be studied through field observations. Such observations describe movement rather than measuring settlement in a country.' } },
-          { mot: { fr: 'Stock bilatéral', en: 'Bilateral stock' },
-            sens: { fr: "Chaque cellule de la matrice origine × résidence publiée par UN DESA indique un effectif estimé. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté. Les valeurs de l’édition 2024 sont des estimations à huit dates.",
-                    en: 'Each cell of the UN DESA origin × residence matrix gives an estimated count. Origin generally uses birthplace, sometimes citizenship. The 2024 edition provides estimates at eight dates.' } },
-          { mot: { fr: 'Suivi de flux', en: 'Flow monitoring' },
-            sens: { fr: "Le suivi de flux repose sur le comptage ou l’échantillonnage répété des passages à des points suivis. Les dispositifs nationaux et de l’OIM couvrent aussi des circulations intracontinentales, avec des périmètres hétérogènes.",
-                    en: 'Flow monitoring is based on repeated counts or samples of movements at monitored points. National and IOM monitoring also cover intra-continental circulation, with heterogeneous coverage.' } },
-        ]}
-        pied={{
-          fr: "Un stock décrit une population résidente à une date ; un suivi de flux documente les passages pendant une période. Les deux grandeurs se complètent mais ne s’additionnent pas.",
-          en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
-        }}
-      >
-        <p>{L('Une personne née au Mali et résidant en Côte d’Ivoire peut être comptabilisée dans le stock Mali–Côte d’Ivoire sans avoir franchi la frontière pendant l’année de référence. À l’inverse, un passage frontalier observé ne démontre pas une installation durable.','A person born in Mali and living in Côte d’Ivoire may be counted in the Mali–Côte d’Ivoire stock without having crossed the border during the reference year. Conversely, an observed border crossing does not establish long-term settlement.')}</p>
-        <Prose className="orientation-lead" lang={lang}>{L('Pour comparer les passages observés, vérifiez les postes de suivi, les périodes et les itinéraires couverts. Les temps d’attente et les coûts éclairent notamment les circulations commerciales.','Comparing observed crossings requires knowing the monitored posts, periods and routes covered. Waiting times and costs help explain trade mobility.')}</Prose>
-      <Sources
-        lang={lang}
-        items={[
-          { label: L('UN DESA — International Migrant Stock 2024, tableaux de stocks bilatéraux',
-                     'UN DESA — International Migrant Stock 2024, bilateral stock tables'),
-            url: 'https://www.un.org/development/desa/pd/content/international-migrant-stock' },
-          { label: L('OIM — Rapport sur les migrations dans le monde 2026, chapitre Afrique',
-                     'IOM — World Migration Report 2026, Africa chapter'),
-            url: 'https://worldmigrationreport.iom.int/' },
-          { label: L('OIM — Global Overview of Migration Routes, janvier-avril 2026',
-                     'IOM — Global Overview of Migration Routes, January-April 2026'),
-            url: 'https://dtm.iom.int/global-overview-of-migration-routes-portal' },
-          { label: L('MIDEQ — Corridor Burkina Faso – Côte d’Ivoire, programme de recherche',
-                     'MIDEQ — Burkina Faso – Côte d’Ivoire corridor, research programme'),
-            url: 'https://www.mideq.org/en/migration-corridors/burkina-faso-cote-divoire/' },
-        ]}
-      />
-      </Reperes>
-      <EditorialDepth continuous title={L('Comparaisons internationales : régions du monde et séries européennes','International comparisons: world regions and European series')}>
+      <EditorialDepth continuous headingLevel={3} title={L('Comparaisons internationales : régions du monde et séries européennes','International comparisons: world regions and European series')}>
       <section className="mobility-reading">
-        <h3 data-chapter="" id={L("rester-dans-sa-region-lafrique-parmi-les-autres","staying-within-ones-region-africa-among-the-others")} className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
+        <h4 data-chapter="" id={L("rester-dans-sa-region-lafrique-parmi-les-autres","staying-within-ones-region-africa-among-the-others")} className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
           {L("Part des migrants internationaux résidant dans leur région d’origine",
              "International migrants residing within their region of origin")}
-        </h3>
+        </h4>
         <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L(
           "UN DESA calcule, pour chacune des régions du monde, la part des migrants internationaux qui résident dans un autre pays de leur région d’origine. La moyenne mondiale s’établit à 45 %.",
           "For each world region, UN DESA calculates the share of international migrants residing in another country within their region of origin. The global share is 45%."
@@ -1025,12 +955,83 @@ const TabCorridors = ({ lang, children }) => {
                  note={L("Le seuil de 7 millions est celui que la publication indique pour l’ensemble des corridors qu’elle ne détaille pas ; elle ne donne pas la valeur du corridor Afrique subsaharienne – Europe.",
                          "The 7-million threshold is the one the publication gives for all corridors it does not itemise; it does not report a value for the Sub-Saharan Africa – Europe corridor.")} />
       </section>
+<EuropeanAdministrativeEvidence lang={lang}/>
 <section className="space-y-2">
-        <h3 data-chapter="" className="font-serif text-xl font-bold">{tr({"fr":"Union européenne · titres de séjour et asile","en":"European Union · residence permits and asylum"},lang)}</h3>
+        <h4 data-chapter="" className="font-serif text-xl font-bold">{tr({"fr":"Union européenne en 2025 · titres de séjour et asile","en":"European Union in 2025 · residence permits and asylum"},lang)}</h4>
         <Prose lang={lang}>{tr({"fr":"En 2025, les pays de l’UE ont délivré 3,9 millions de premiers titres de séjour à des ressortissants de pays tiers, dont 202 100 à des ressortissants marocains. Eurostat recense séparément 669 710 premières demandes d’asile, toutes nationalités confondues. Eurostat comptabilise les autorisations de séjour d’au moins trois mois. Ces séries administratives distinctes ne s’additionnent pas.","en":"In 2025, EU countries issued 3.9 million first residence permits to non-EU citizens, including 202,100 to Moroccan citizens. Eurostat separately recorded 669,710 first-time asylum applications across all nationalities. Eurostat counts authorisations to stay for at least three months. The two administrative series cannot be added together."},lang)}</Prose>
         <Sources lang={lang} items={[{"label":"Eurostat — First residence permits in the EU, 2025","url":"https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260911-2"},{"label":"Eurostat — Asylum and temporary protection trends, 2014–2025","url":"https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260619-1"}]} />
       </section>
 </EditorialDepth>
+</section>
+      <section className="corridor-country-chapter">
+      <span className="corridor-chapter-label">{L('02 · Relations entre pays','02 · Relations between countries')}</span>
+      <h2>{L('Explorer les relations migratoires entre territoires','Explore migration relationships between territories')}</h2>
+      <p>{L('À l’intérieur du continent, la géographie des mobilités peut être étudiée à trois niveaux : les populations résidentes entre pays, les destinations de protection et les espaces de circulation suivis. Chaque carte emploie une mesure distincte. Le premier mode permet de comparer les stocks dans les deux sens sur une même période, de 1990 à 2024.','Within the continent, the geography of mobility can be examined at three levels: populations residing across countries, protection destinations and monitored areas of circulation. Each map uses a distinct measure. The first view compares stocks in both directions over the same period, from 1990 to 2024.')}</p>
+      <Reperes headingLevel={3}
+        lang={lang}
+        titre={{ fr: "Corridors, routes et stocks bilatéraux",
+                 en: 'Corridors, routes and bilateral stocks' }}
+        chapeau={{
+          fr: "Un corridor est un espace de relations et de mobilités. Sa composante résidentielle peut être approchée par les stocks bilatéraux ; les trajets et circulations demandent d’autres observations.",
+          en: 'A corridor is a space of relationships and mobilities. Its residential component can be approximated through bilateral stocks; journeys and circulation require other observations.'
+        }}
+        notions={[
+          { mot: { fr: 'Corridor', en: 'Corridor' },
+            sens: { fr: "Un espace de mobilité entre territoires. Le stock bilatéral estime le nombre de migrants d’une origine résidant dans une destination ; il laisse hors champ de nombreux séjours temporaires et allers-retours.",
+                    en: 'A space of mobility between territories. Bilateral stock estimates migrants of a given origin living in a destination; it misses many temporary stays and round trips.' } },
+          { mot: { fr: 'Route', en: 'Route' },
+            sens: { fr: "Une route désigne un itinéraire ou un espace de circulation qui peut être étudié par des observations de terrain. Ces observations renseignent sur les mouvements, sans mesurer à elles seules l’installation dans un pays.",
+                    en: 'A route is an itinerary or area of circulation that may be studied through field observations. Such observations describe movement rather than measuring settlement in a country.' } },
+          { mot: { fr: 'Stock bilatéral', en: 'Bilateral stock' },
+            sens: { fr: "Chaque cellule de la matrice origine × résidence publiée par UN DESA indique un effectif estimé. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté. Les valeurs de l’édition 2024 sont des estimations à huit dates.",
+                    en: 'Each cell of the UN DESA origin × residence matrix gives an estimated count. Origin generally uses birthplace, sometimes citizenship. The 2024 edition provides estimates at eight dates.' } },
+          { mot: { fr: 'Suivi de flux', en: 'Flow monitoring' },
+            sens: { fr: "Le suivi de flux repose sur le comptage ou l’échantillonnage répété des passages à des points suivis. Les dispositifs nationaux et de l’OIM couvrent aussi des circulations intracontinentales, avec des périmètres hétérogènes.",
+                    en: 'Flow monitoring is based on repeated counts or samples of movements at monitored points. National and IOM monitoring also cover intra-continental circulation, with heterogeneous coverage.' } },
+        ]}
+        pied={{
+          fr: "Un stock décrit une population résidente à une date ; un suivi de flux documente les passages pendant une période. Les deux grandeurs se complètent mais ne s’additionnent pas.",
+          en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
+        }}
+      >
+        <p>{L('Une personne née au Mali et résidant en Côte d’Ivoire peut être comptabilisée dans le stock Mali–Côte d’Ivoire sans avoir franchi la frontière pendant l’année de référence. À l’inverse, un passage frontalier observé ne démontre pas une installation durable.','A person born in Mali and living in Côte d’Ivoire may be counted in the Mali–Côte d’Ivoire stock without having crossed the border during the reference year. Conversely, an observed border crossing does not establish long-term settlement.')}</p>
+        <Prose className="orientation-lead" lang={lang}>{L('Pour comparer les passages observés, vérifiez les postes de suivi, les périodes et les itinéraires couverts. Les temps d’attente et les coûts éclairent notamment les circulations commerciales.','Comparing observed crossings requires knowing the monitored posts, periods and routes covered. Waiting times and costs help explain trade mobility.')}</Prose>
+      <Sources
+        lang={lang}
+        items={[
+          { label: L('UN DESA — International Migrant Stock 2024, tableaux de stocks bilatéraux',
+                     'UN DESA — International Migrant Stock 2024, bilateral stock tables'),
+            url: 'https://www.un.org/development/desa/pd/content/international-migrant-stock' },
+          { label: L('OIM — Rapport sur les migrations dans le monde 2026, chapitre Afrique',
+                     'IOM — World Migration Report 2026, Africa chapter'),
+            url: 'https://worldmigrationreport.iom.int/' },
+          { label: L('OIM — Global Overview of Migration Routes, janvier-avril 2026',
+                     'IOM — Global Overview of Migration Routes, January-April 2026'),
+            url: 'https://dtm.iom.int/global-overview-of-migration-routes-portal' },
+          { label: L('MIDEQ — Corridor Burkina Faso – Côte d’Ivoire, programme de recherche',
+                     'MIDEQ — Burkina Faso – Côte d’Ivoire corridor, research programme'),
+            url: 'https://www.mideq.org/en/migration-corridors/burkina-faso-cote-divoire/' },
+        ]}
+      />
+      </Reperes>
+
+
+      <p className="orientation-lead" data-reading-bridge="corridors">{L('Du continent aux relations bilatérales, le regroupement régional de la première carte situe la distribution des stocks disponibles entre cinq régions. Les filtres par pays prolongent cette lecture en précisant les lieux d’origine et de résidence.','From continent to bilateral relationships, the first map’s regional grouping situates reported stocks across five regions. Country filters extend this analysis to particular places of origin and residence.')}</p>
+      <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} focal/>
+      </section>
+      <section id="corridor-field-observations" tabIndex={-1} className="corridor-field-chapter">
+      <span className="corridor-chapter-label">{L('03 · Données nationales','03 · National data')}</span>
+      <h2>{L('Données nationales, mobilités et limites de mesure','National data, mobility and measurement limitations')}</h2>
+      <p>{L('Les statistiques nationales complètent l’analyse des stocks bilatéraux en renseignant des dimensions distinctes : lieu de naissance ou nationalité, changements de résidence au sein des États, motifs de migration et franchissements des frontières.','National statistics complement bilateral stock analysis by documenting distinct dimensions: birthplace or citizenship, changes of residence within countries, reasons for migration, and border crossings.')}</p>
+      <MobilityStory lang={lang} view="corridors" compact heading={false}/>
+      <p>{L('Ces séries nationales relèvent de dispositifs d’observation différents. Leurs effectifs ne s’additionnent pas : la comparaison doit tenir compte de la population, de l’unité de compte et de la période retenues.','These national series draw on different observation systems. Their counts cannot be added together; comparisons must account for the population, counting unit and reference period.')}</p>
+      <EditorialDepth continuous headingLevel={3} title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
+        <FieldNotes lang={lang} topic="internal" nested/>
+        <Ghana lang={lang} exportRows={exportRows} nested/>
+        <FieldNotes lang={lang} topic="borders" exportRows={exportRows} nested/>
+      </EditorialDepth>
+      </section>
+
       <AtlasJump lang={lang} layer="corridors"/>
 
 

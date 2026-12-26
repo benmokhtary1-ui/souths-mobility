@@ -3,6 +3,7 @@ import {mobilityAnalysisReferences as mobilityRefs} from './mobilityAnalysis.js'
 import {strategicReferences as strategicRefs} from './strategicMobility.js';
 import {estimateReferences} from './estimationNote.js';
 import {fieldSources} from './africanEvidence.js';
+import {auCommonPositions} from './auGovernanceRegister.js';
 // Bibliotheque : sources institutionnelles, juridiques et academiques, avec
 // leur lien d’origine. Toute source citee ailleurs sur la plateforme doit y
 // figurer.
@@ -106,6 +107,18 @@ export const libraryData = [
     section: { fr: "Cadres juridiques & instruments", en: "Legal Frameworks & Instruments" },
     icon: Scale,
     items: [
+      // Main documentary entry for each position, without copying its analytical dossier.
+      ...auCommonPositions.map(d=>({
+        title:d.title.en+(d.id==='marrakech-gcm'?' · endorsement decision':''),
+        year:Number(d.year.slice(0,4)),
+        type:d.id==='valletta'?{fr:'Document de travail',en:'Working document'}:
+          d.id==='new-york'?{fr:'Résolution institutionnelle',en:'Institutional resolution'}:
+          ['banjul','humanitarian','marrakech-gcm','capmd-revised'].includes(d.id)?{fr:'Position commune',en:'Common position'}:
+          d.id==='agenda'?{fr:'Cadre politique',en:'Policy Framework'}:{fr:'Déclaration politique',en:'Political declaration'},
+        desc:{fr:d.reference.fr+' · '+d.nature.fr+'.',en:d.reference.en+' · '+d.nature.en+'.'},
+        url:typeof d.refs[0].url==='string'?d.refs[0].url:d.refs[0].url.en
+      })),
+
       { title: "African Union — Treaties, Conventions & Protocols Database", year: 2025, essential: true, type: { fr: "Base de données", en: "Database" }, desc: { fr: "Le registre officiel des instruments continentaux : pour chaque texte, la liste des États qui l’ont signé, ratifié, et déposé leur instrument. C’est la source des comptes de ratification employés dans la section Gouvernance, et la raison pour laquelle la plateforme distingue ces trois actes plutôt que de parler de « ratification » en général.", en: "The official register of continental instruments: for each text, which states have signed it, ratified it, and deposited their instrument. It is the source of the ratification counts used in Governance, and the reason the platform distinguishes those three acts rather than speaking of “ratification” in general." }, url: "https://au.int/en/treaties" },
       { title: "ILO NORMLEX — International Labour Standards Database", year: 2026, type: { fr: "Base de données", en: "Database" }, desc: { fr: "Les ratifications des conventions de l’Organisation internationale du travail, pays par pays. La plateforme en retient les conventions qui concernent les travailleurs migrants — et rappelle qu’un État peut en avoir ratifié beaucoup sans avoir ratifié celles-là. Le tableau comparatif des instruments cumulés a été consulté le 25 décembre 2026 ; la date exacte de mise à jour n’est pas indiquée.", en: "Ratifications of International Labour Organization conventions, country by country. The platform retains those bearing on migrant workers — and notes that a state may have ratified many conventions without having ratified those. The comparative table of cumulative ratifications was consulted on 25 December 2026; its precise update date is not specified." }, url: "https://normlex.ilo.org/" },
       { title: "AU Protocol on Free Movement of Persons, Right of Residence and Right of Establishment", year: 2018, type: { fr: "Instrument juridique", en: "Legal Instrument" }, desc: { fr: "Protocole continental sur la libre circulation, la résidence et l’établissement.", en: "Continental protocol on free movement, residence, and establishment." }, url: "https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons" },

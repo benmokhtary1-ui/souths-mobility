@@ -1,0 +1,139 @@
+/* Continental dossier: the same reading axes, rhythm and typography as
+   governance's other views, with numbered chapters rather than nested cards. */
+@media screen {
+  html body main#contenu#contenu[data-section=governance] :is(.au-register-flow,.au-chapter){
+    min-width:0;width:100%;max-width:100%!important;margin-inline:0!important;
+    display:grid;grid-template-columns:minmax(0,1fr);gap:var(--amh-item-gap);
+  }
+  html body main#contenu#contenu[data-section=governance] .au-register-flow{gap:clamp(1.6rem,3.2vw,2.8rem);}
+  html body main#contenu#contenu[data-section=governance] .au-chapter{
+    border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter-heading{
+    display:flex;align-items:center;gap:.65rem;padding:.7rem 0 .6rem;margin:0!important;border-block-start:2px solid var(--editorial-bronze);
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter-number{
+    flex:none;font-variant-numeric:tabular-nums;font-size:var(--compact-size);font-weight:700;line-height:1.2;
+    color:var(--journey-bronze-ink);border-inline-end:1px solid var(--rule-strong);padding-inline-end:.65rem;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter-heading h2{
+    font-size:calc(clamp(1.42rem,2.55vw,2.08rem)*var(--corps,1))!important;
+    line-height:1.2!important;letter-spacing:-.025em;margin:0!important;padding:0!important;
+    color:var(--ink)!important;text-align:start!important;max-width:none!important;
+    font-weight:720;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter-intro{
+    max-width:100%!important;margin:0!important;
+  }
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-register,.au-mechanism-register){
+    width:100%;min-width:0;border-block-start:1px solid var(--rule-strong);
+  }
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-row,.au-mechanism-row){
+    display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,2.16fr);
+    gap:.5rem clamp(1rem,2.4vw,2rem);padding:clamp(.9rem,1.7vw,1.3rem) 0;border-block-end:1px solid var(--rule);min-width:0;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-position-row{grid-template-columns:minmax(0,.52fr) minmax(0,2.48fr);}
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-identity,.au-mechanism-identity){
+    min-width:0;display:grid;align-content:start;gap:.35rem;
+  }
+  .au-position-year{font-size:calc(1.6rem*var(--corps,1));font-weight:750;color:var(--accent-deep);line-height:1.15;font-variant-numeric:tabular-nums}
+  .au-position-nature{font-size:var(--reference-size);font-weight:700;color:var(--journey-bronze-ink);line-height:1.4}
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-body,.au-mechanism-row,.au-process-example) :is(h3,h4) {
+    text-align:start!important;color:var(--accent-deep)!important;font-size:calc(1.12rem*var(--corps,1))!important;
+    line-height:1.35!important;margin:0 0 .3rem!important;background:transparent!important;padding:0!important;
+  }
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-row,.au-mechanism-row,.au-process-example) p{
+    max-width:100%!important;margin:0 0 .5rem!important;
+  }
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-row,.au-mechanism-row) .au-position-reference{
+    text-align:start!important;font-size:var(--reference-size)!important;color:var(--ink-soft)!important;font-weight:600;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-position-limit{
+    font-size:var(--compact-size)!important;color:var(--ink-soft)!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-process-example{
+    padding:var(--amh-composition-inset)!important;border:1px solid var(--rule);border-radius:var(--editorial-radius);
+    background:var(--pastel-jade);min-width:0;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-process-example ol{list-style:none;padding:0;margin:.75rem 0;}
+  html body main#contenu#contenu[data-section=governance] .au-process-example li{
+    display:grid;grid-template-columns:minmax(6rem,.65fr) minmax(0,2.35fr);
+    gap:.5rem .9rem;padding:.65rem 0;border-block-start:1px solid var(--rule);min-width:0;
+  }
+  .au-process-example li>span{color:var(--journey-bronze-ink);font-weight:700;font-size:var(--compact-size)}
+  html body main#contenu#contenu[data-section=governance] :is(.au-chapter>.programme-register,.au-chapter>.institution-agencies,.au-chapter>.editorial-depth){
+    width:100%;max-width:100%!important;margin-inline:0!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter>.institution-agencies{
+    border-block-start:1px solid var(--rule)!important;padding-block-start:var(--amh-item-gap)!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter>h3[data-chapter]{
+    color:var(--accent-deep)!important;margin:0!important;padding:0!important;border:0!important;text-align:start!important;
+  }
+}
+@media screen and (max-width:700px){
+  html body main#contenu#contenu[data-section=governance] :is(.au-position-row,.au-mechanism-row,.au-process-example li){grid-template-columns:minmax(0,1fr);gap:.4rem;}
+  html body main#contenu#contenu[data-section=governance] .au-position-identity{display:flex;gap:.65rem;align-items:baseline;flex-wrap:wrap;}
+  .au-position-year{font-size:calc(1.35rem*var(--corps,1));}
+  html body main#contenu#contenu[data-section=governance] .au-chapter-heading{align-items:flex-start}
+  html body main#contenu#contenu[data-section=governance] .au-chapter-number{padding-block-start:.25rem}
+}
+@media print{
+ .au-chapter-heading{display:flex;gap:.5rem;align-items:center;break-after:avoid;}
+ .au-position-row,.au-mechanism-row,.au-process-example li{break-inside:avoid;}
+ .au-position-year,.au-position-nature{font-weight:700;}
+}
+@media screen {
+  html body main#contenu#contenu[data-section=governance] .au-chapter .institution-session>.source-list {grid-column:2;}
+  html body main#contenu#contenu[data-section=governance] .au-extraordinary-heading {margin-block:1rem .4rem!important;}
+}
+@media screen{
+ html body main#contenu#contenu[data-section=governance] :is(.au-mechanism-group,.au-dialogue-register){min-width:0}
+ html body main#contenu#contenu[data-section=governance] .au-subchapter-title{
+   font-size:calc(1.22rem*var(--corps,1))!important;line-height:1.35!important;color:var(--accent-deep)!important;
+   margin:.65rem 0 .45rem!important;padding:0!important;text-align:start!important;
+ }
+ html body main#contenu#contenu[data-section=governance] .au-dialogue-row{
+   display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,2.16fr);gap:.5rem clamp(1rem,2.4vw,2rem);
+   padding:.65rem 0;border-block-start:1px solid var(--rule)
+ }
+ html body main#contenu#contenu[data-section=governance] .au-dialogue-row :is(h4,p){margin:0 0 .35rem!important;max-width:100%!important;}
+ html body main#contenu#contenu[data-section=governance] .au-dialogue-row h4{font-size:var(--body-size)!important;line-height:1.35;text-align:start!important;color:var(--accent-deep)!important}
+}
+@media screen and (max-width:700px){
+ html body main#contenu#contenu[data-section=governance] .au-dialogue-row{grid-template-columns:minmax(0,1fr);gap:.3rem}
+}
+@media screen {
+  /* The older register now uses the same unboxed text rail as the positions
+     and the institutional register. Status badges remain meaningful. */
+  html body main#contenu#contenu[data-section=governance] .au-chapter .treaty-register-list{
+    border:0!important;border-block-start:1px solid var(--rule-strong)!important;background:transparent!important;
+    border-radius:0!important;padding:0!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter .treaty-row{
+    padding-block:clamp(.85rem,1.5vw,1.15rem)!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter .treaty-overview>h3{
+    background:transparent!important;padding:0!important;color:var(--accent-deep)!important;
+    line-height:1.35!important;
+  }
+  html body main#contenu#contenu[data-section=governance] .au-chapter .treaty-overview>span:first-child{
+    background:transparent!important;border:0!important;color:var(--journey-bronze-ink)!important;
+    border-radius:0!important;padding:0!important;margin:0 0 .3rem!important;
+    font-size:var(--reference-size)!important;letter-spacing:normal!important;text-transform:none!important;
+  }
+  html body main#contenu#contenu[data-section=governance] #au-deposit-matrix>.chapitre .chapitre-corps>section {
+    border-block-start:0!important;
+  }
+  html body main#contenu#contenu[data-section=governance] #au-implementation .programme-register :is(.flex.items-start,.programme-partnerships>.flex){
+    display:block!important;
+  }
+  html body main#contenu#contenu[data-section=governance] #au-implementation :is(.programme-register .flex.items-start>svg,.programme-partnerships>.flex>svg){
+    display:none!important;
+  }
+  html body main#contenu#contenu[data-section=governance] #au-implementation :is(.programme-register h3,.institution-agencies>h3){
+    font-size:calc(1.12rem*var(--corps,1))!important;line-height:1.35!important;color:var(--accent-deep)!important;text-align:start!important;
+    padding:0!important;margin:0 0 .4rem!important;
+  }
+  html body main#contenu#contenu[data-section=governance] #au-implementation>h3[data-chapter]::after {display:none!important;}
+}

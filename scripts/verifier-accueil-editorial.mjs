@@ -26,3 +26,7 @@ assert.match(css,/html\[data-theme=nuit\]/);
 assert.match(landing,/\/fr\/donnees\/sources#national-sources/);
 for(const lang of ['fr','en']){const note=homeEditorial(lang);assert.equal(note.home.length,3);assert.ok(note.proof.url.includes('#page=36'));}
 console.log('Accueil : titre magistral, preuve quantitative et série exacte, huit repères avant note complète, cinq accès, continuité des données et sources, mouvement réduit.');
+assert.match(landing,/const lead=split<0\?intro.desc:intro.desc.slice\(0,split\)/);
+assert.match(landing,/const context=split<0\?'':intro.desc.slice\(split\+1\)/);
+assert.ok(landing.indexOf('home-historical-lead')<landing.indexOf('<OpeningArt')&&landing.indexOf('<OpeningArt')<landing.indexOf('home-hero-context'));
+assert.match(css,/grid-template-areas:"masthead" "copy" "proof" "context"/);

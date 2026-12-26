@@ -89,7 +89,7 @@ for(const lang of ACTIVES){
   const guide=readingGuide(lang);
   assert.ok(prose?.paragraphs.includes(expected.home[2].split('. ')[0]+'.'));
   for(const paragraph of guide.plainShort) assert.ok(prose.paragraphs.includes(paragraph),'reading guide in synthesis PDF');
-  assert.deepEqual(guide.short.flat().filter(Array.isArray).map(x=>x[0]),['evidence','atlas','corridors','governance','method']);
+  assert.deepEqual(guide.short.flat().filter(Array.isArray).map(x=>x[0]),['evidence','atlas','corridors','governance','about']);
   assert.ok(prose.paragraphs.includes(expected.chapters[0].paragraphs[0]));
   assert.ok(prose.paragraphs.length>=4);
   assert.equal(doc.blocks.filter(b=>b.rows?.length).length,2);

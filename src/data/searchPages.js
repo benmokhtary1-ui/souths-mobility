@@ -29,6 +29,9 @@ export const SEARCH_PAGES = [
 // Exact, already existing documentary passages. Keep the 20 primary views
 // unchanged; these are precise destinations within the continental chapter.
 export const SEARCH_ANCHORS=[
+ {tab:'governance',view:'au',anchor:'au-common-positions',title:{fr:'Positions africaines communes sur la migration',en:'Common African positions on migration'},keywords:'position commune africaine cap capmd banjul la valette valletta marrakech pacte mondial humanitaire développement migration négociations african common position development',aliases:['capmd','position africaine commune','common african position','la valette','valletta','position africaine marrakech']},
+ {tab:'governance',view:'au',anchor:'au-institutions',title:{fr:'Architecture institutionnelle des migrations à l’UA',en:'AU migration institutional architecture'},keywords:'stc cts mridp comité technique spécialisé conseil exécutif pap parlement panafricain pafom ccm alec mac lmac processus process tracing institutions au governance',aliases:['stc','cts','stc-mridp','ccm','alec','lmac','mac','parlement panafricain']},
+
  {tab:'governance',view:'au',anchor:'au-pafom',title:{fr:'PAFoM · Forum panafricain sur la migration',en:'PAFoM · Pan-African Forum on Migration'},keywords:'pafom pofam forum panafricain migration pan african forum on migration sessions chronologie chronology african union',aliases:['pafom','pofam','forum panafricain sur la migration','pan african forum on migration','pan-african forum on migration']},
  {tab:'governance',view:'au',anchor:'au-mpfa',title:{fr:'MPFA · Cadre de politique migratoire pour l’Afrique',en:'MPFA · Migration Policy Framework for Africa'},keywords:'mpfa cpma cadre de politique migratoire 2018 2030 migration policy framework for africa plan of action african union',aliases:['mpfa','cpma','cadre de politique migratoire pour l afrique','cadre de politique migratoire pour l’Afrique','migration policy framework for africa']}
 ];

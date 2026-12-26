@@ -51,7 +51,7 @@ export function OpeningArt({lang='fr'}) {
 export function ReadingGuide({lang,long=false}){
   const guide=readingGuide(lang);
   const Tag=long?'h2':'h3';
-  const guideIcons={evidence:Database,atlas:MapIcon,corridors:GitMerge,governance:Landmark,method:BookOpen};
+  const guideIcons={evidence:Database,atlas:MapIcon,corridors:GitMerge,governance:Landmark,about:BookOpen,method:BookOpen};
   const inline=parts=>parts.map((part,j)=>Array.isArray(part)?<a key={j} href={guide.paths[part[0]]}>{part[1]}</a>:part);
   return <section id="reading-guide" className="project-reading-guide" aria-labelledby="reading-guide-title">
     <Tag id="reading-guide-title">{long?guide.title:<span id="parcours">{guide.title}</span>}</Tag>
@@ -70,17 +70,23 @@ const HomeKeyFigures=React.lazy(()=>import('./HomeKeyFigures.jsx'));
 // has a dedicated reading page rather than four nested controls on the landing.
 export function HomeNote({lang,intro,exportsBar}){
   const L=faireL(lang),note=homeEditorial(lang);
+  // Preserve the approved text verbatim while letting its historical lead
+  // and contemporary explanation breathe around the empirical plate.
+  const pivot=L(' À cette profondeur historique',' This historical depth');
+  const split=intro.desc.indexOf(pivot);
+  const lead=split<0?intro.desc:intro.desc.slice(0,split);
+  const context=split<0?'':intro.desc.slice(split+1);
   return <div className="home-landing home-editorial-spread">
     <header className="home-hero" aria-labelledby="home-title">
       <div className="home-masthead">
         <div className="home-masthead-rail">
           <p className="home-eyebrow"><SectionSeal icon={Compass} className="amh-section-seal--small"/>{L('Recherche indépendante · 54 pays africains','Independent research · 54 African countries')}</p>
-          <p className="home-corpus-meta"><b>{format(nationalTotals.observations,lang,0)}</b> {L('observations et références nationales','national observations and references')} · {L('Données ouvertes','Open data')}</p>
+          <p className="home-corpus-meta"><b>{format(nationalTotals.observations,lang,0)}</b> {L('observations et références dans les dossiers nationaux','observations and references in country dossiers')} · {L('Données ouvertes','Open data')}</p>
         </div>
         <h1 id="home-title">{intro.title} <span>{intro.highlight}</span></h1>
       </div>
       <div className="home-hero-copy">
-        <p className="project-intro-teaser">{intro.desc}</p>
+        <p className="project-intro-teaser home-historical-lead">{lead}</p>
         <div className="home-hero-actions">
           <a href={L('/fr/atlas','/en/atlas')} className="home-primary">{L('Explorer l’Atlas','Explore the Atlas')} <ArrowRight size={19} aria-hidden="true"/></a>
           <a className="project-guide-jump" href="#reading-guide">{L('Comment utiliser le Hub','How to use the Hub')}</a>
@@ -88,6 +94,7 @@ export function HomeNote({lang,intro,exportsBar}){
         <a className="home-secondary-entry" href={L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')}><Database size={17} aria-hidden="true"/>{L('Consulter le registre des sources nationales','Explore the national sources register')} <ArrowRight size={15} aria-hidden="true"/></a>
       </div>
       <div className="home-proof"><OpeningArt lang={lang}/></div>
+      {context&&<div className="home-hero-context"><p className="project-intro-teaser">{context}</p></div>}
     </header>
     <React.Suspense fallback={<p className="home-key-figures note-source home-figures-pending" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense>
     <article id="note" className="home-project-note" aria-labelledby="opening-title" tabIndex={-1}>

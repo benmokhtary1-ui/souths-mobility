@@ -18,3 +18,9 @@ for(const name of entry){
 }
 assert.ok(bytes<790_000&&gzip<280_000,`Initial JS budget exceeded: ${bytes} bytes; gzip ${gzip}`);
 console.log(`Budget du premier chargement JS : ${bytes} octets, gzip ${gzip} octets. Corpus éditoriaux, matrice bilatérale et rubriques lourdes chargés à la demande.`);
+
+const cssEntry=[...new Set([...html.matchAll(/["']\/assets\/([^"']+\.css)["']/g)].map(m=>m[1]))];
+let cssBytes=0,cssGzip=0;
+for(const name of cssEntry){const data=readFileSync(join('dist/assets',name));cssBytes+=data.length;cssGzip+=gzipSync(data,{level:9}).length;}
+assert.ok(cssEntry.length>0&&cssBytes<750000&&cssGzip<125000&&bytes+cssBytes<1450000&&gzip+cssGzip<380000,`Initial JS+CSS budget exceeded: ${bytes+cssBytes} bytes; gzip ${gzip+cssGzip}`);
+console.log(`Budget CSS : ${cssBytes} octets, gzip ${cssGzip} ; JS+CSS : ${bytes+cssBytes} octets, gzip ${gzip+cssGzip}.`);

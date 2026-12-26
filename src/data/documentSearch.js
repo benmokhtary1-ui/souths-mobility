@@ -40,7 +40,7 @@ export function documentMatches(query,...fields){
 }
 export const LIBRARY_TYPE_GROUPS={
  donnees:{fr:'Données',en:'Data',types:['Base de données','Norme statistique','Enquête','Recensement','Bilan administratif','Balance des paiements']},
- rapports:{fr:'Rapports',en:'Reports',types:['Rapport','Document de travail','Cadre politique','Rapport monétaire','Stratégie régionale','Communiqué institutionnel']},
+ rapports:{fr:'Rapports',en:'Reports',types:['Rapport','Document de travail','Cadre politique','Rapport monétaire','Stratégie régionale','Communiqué institutionnel','Résolution institutionnelle','Position commune','Déclaration politique']},
  institut:{fr:'Institutions',en:'Institutions',types:['CER','Agence de l’UA','Bureau technique spécialisé de l’UA']},
  droit:{fr:'Droit',en:'Law',types:['Instrument juridique','Pacte mondial']},
  recherche:{fr:'Recherche',en:'Research',types:['Article académique','Ouvrage','Thèse','Ouvrage collectif','Chapitre d’ouvrage']},

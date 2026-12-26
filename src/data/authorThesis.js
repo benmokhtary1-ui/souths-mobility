@@ -1,5 +1,5 @@
 // Public bibliographic metadata only. The manuscript itself is not public.
-const title = 'Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national';
+const title = 'Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve des pratiques de l’“entre-deux national”';
 export const authorThesis = {
   title,
   libraryTitle: 'Ben Mokhtar, Y. — '+title,

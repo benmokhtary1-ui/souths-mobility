@@ -3,6 +3,7 @@ import {evidenceGlobalContext,evidenceGlobalSources} from '../src/data/globalCon
 // pointers are the source of readable, indexable HTML. No data/JS copies.
 import { countrySearchTitle,countrySearchDescription,claimSearchTitle,topicForPath } from '../src/data/searchTopics.js';
 import { MPFA,PAFOM } from '../src/data/governanceTopics.js';
+import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample} from '../src/data/auGovernanceRegister.js';
 import {PROJECT_CONTACT_EMAIL} from '../src/data/projectIdentity.js';
 import { countryData } from '../src/data/countries.js';
 import { nationalIndex } from '../src/data/nationalIndex.js';
@@ -131,7 +132,10 @@ function content(page,lang){
  if(key==='atlas'||key==='sources')return opening()+reading(key,lang)+h(2,L('Les 54 pays','The 54 countries'))+countryList(lang)+subList(['atlas','sources','data','methodology'].filter(k=>k!==key),lang);
  if(key==='au'){
   const docs=[['au-mpfa',MPFA],['au-pafom',PAFOM]].map(([id,item])=>'<section id="'+id+'">'+h(2,item.title[lang])+p(item.desc[lang])+p(item.detail[lang])+'<p>'+link(L('Source officielle de l’Union africaine','Official African Union source'),item.source[lang])+'</p></section>').join('');
-  return opening()+docs+reading(key,lang)+h(2,L('Libre circulation, protection et coopération','Free movement, protection and cooperation'))+subList(['recs','matrix','sdgs','gcm','gcr','note','library'],lang);
+  const refs=xs=>'<p>'+xs.map(r=>link(r.label[lang],typeof r.url==='string'?r.url:r.url[lang])).join(' · ')+'</p>';
+  const positions='<section id="au-common-positions">'+h(2,L('Les positions africaines dans les négociations internationales','African positions in international negotiations'))+auCommonPositions.map(d=>'<section id="au-position-'+d.id+'">'+h(3,d.year+' · '+d.title[lang])+p(d.reference[lang]+' · '+d.nature[lang])+p(d.reading[lang])+p(d.limit[lang])+refs(d.refs)+'</section>').join('')+'</section>';
+  const mechanisms='<section id="au-institutions">'+h(2,L('Architecture institutionnelle','Institutional architecture'))+auMechanismGroups.map(group=>h(3,group.title[lang])+group.ids.filter(id=>id!=='pafom').map(id=>auInstitutionMechanisms.find(m=>m.id===id)).map(m=>'<section id="au-mechanism-'+m.id+'">'+h(4,m.title[lang])+p(m.role[lang])+p(m.reading[lang])+p(m.limit[lang])+refs(m.refs)+'</section>').join('')).join('')+h(3,L('Dialogues et coopérations ciblées','Targeted dialogues and cooperation'))+auExternalDialogues.map(d=>h(4,d.title[lang])+p(d.reading[lang])+refs(d.refs)).join('')+h(3,auProcessExample.title[lang])+p(auProcessExample.intro[lang])+auProcessExample.steps.map(d=>h(4,d.date+' · '+d.title[lang])+p(d.reading[lang])+refs([d.ref])).join('')+p(auProcessExample.limit[lang])+'</section>';
+  return opening()+docs+reading(key,lang)+positions+mechanisms+h(2,L('Libre circulation, protection et coopération','Free movement, protection and cooperation'))+subList(['recs','matrix','sdgs','gcm','gcr','note','library'],lang);
  }
  if(key==='library')return opening()+libraryData.map(group=>h(2,group.section[lang])+ul(group.items.map(s=>(s.url?link(s.title,s.url):esc(s.title))+' — '+esc(byLang(lang,s.desc))))).join('');
  if(key==='glossary')return opening()+glossaryData.map(group=>h(2,group.category[lang])+group.terms.map(t=>h(3,lang==='fr'?t.term:t.en_term||t.term)+p(omitMarkup(t[lang]))).join('')).join('');

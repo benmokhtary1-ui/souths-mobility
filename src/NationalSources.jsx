@@ -32,7 +32,7 @@ const themeNames={
  protection:['Protection','Protection']};
 function metricName(key,lang){return NATIONAL_METRIC_DEFINITIONS[key]?.[lang==='fr'?'fr':'en']||key;}
 const priority={
- demography:['population_total','population_census_total','urban_share','female_population_share','working_age_share','fertility_rate','older_population_share','foreign_birth_female','foreign_citizens_female'],
+ demography:['population_total','population_census_total','foreign_citizens_share','foreign_birth_share','foreign_citizens_female_share','foreign_birth_female_share','urban_share','female_population_share','working_age_share','fertility_rate','older_population_share','foreign_birth_female','foreign_citizens_female'],
  mobility:['internal_migrant_stock','recent_immigration','recent_emigration','recent_internal_migration','emigrant_stock_household','prior_residence_abroad','net_migration_estimated','border_entries'],
  economy:['unemployment_rate','unemployment_rate_adapted','unemployment_rate_broad','employed','labour_participation_rate','youth_unemployment_rate','worker_remittances_received','diaspora_transfers_received','remittances_personal_received','remittances_gdp'],
  protection:['refugee_stock','asylum_stock','idp_stock','refugees_asylum_combined','idp_conflict','idp_disaster'],
@@ -43,9 +43,10 @@ function prioritized(measures,theme){
  return [...measures].sort((a,b)=>rank(a)-rank(b)).filter(m=>{const id=m.source.observationId;if(ids.has(id))return false;ids.add(id);return true;});
 }
 export function NationalThemeEvidence({record,lang='fr',theme,headline=false,rest=false,fallback,standalone=false}){
- const references=useMemo(()=>prioritized(nationalMetricMeasures(record,theme).filter(r=>NATIONAL_METRIC_DEFINITIONS[r.key]?.themes[0]===theme),theme).slice(0,theme==='protection'||theme==='administration'?3:5),[record,theme]);
+ const references=useMemo(()=>prioritized(nationalMetricMeasures(record,theme).filter(r=>NATIONAL_METRIC_DEFINITIONS[r.key]?.themes[0]===theme),theme),[record,theme]);
  const first=theme==='demography'?(nationalMetricMeasure(record,'population_total')||nationalMetricMeasure(record,'population_census_total')):null;
- const chosen=headline?(first?[first]:fallback?[{source:fallback}]:[]):rest?references.filter(r=>r.source.observationId!==first?.source.observationId):references;
+ const limit=theme==='protection'||theme==='administration'?3:5;
+ const chosen=headline?(first?[first]:fallback?[{source:fallback}]:[]):(rest?references.filter(r=>r.source.observationId!==first?.source.observationId):references).slice(0,limit);
  const rows=chosen.map(({key,source})=><ProfileObservationRow key={source.observationId||key||'population'} source={source} lang={lang} metric={key}/>);
  return standalone?(rows.length>0&&<dl className="fiche-releve profile-measures">{rows}</dl>):rows;
 }

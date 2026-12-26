@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readingGuide} from '../src/data/projectGuide.js';
+import {auCommonPositions,auProgrammeRows,auAgencyRows} from '../src/data/auGovernanceRegister.js';
+import {libraryData} from '../src/data/library.js';
+import {globalContext,WORLD_CONTEXT} from '../src/data/globalContext.js';
+const read=p=>readFileSync(p,'utf8');
+const conf=JSON.parse(read('vercel.json'));
+assert.ok(conf.cleanUrls);
+assert.ok(conf.rewrites.every(r=>r.source.startsWith('/:lang(fr|en)/:section(')));
+assert.ok(conf.redirects.some(r=>r.source==='/fr/verification/001'&&r.destination==='/fr/verification'));
+for(const lang of ['fr','en']){
+ const g=readingGuide(lang);
+ assert.equal(g.paths.about,lang==='fr'?'/fr/a-propos':'/en/about');
+ assert.ok(g.short.some(parts=>Array.isArray(parts[0])&&parts[0][0]==='about'));
+ assert.ok(globalContext(lang).resident.includes('732'));
+ assert.ok(globalContext(lang).sex.includes(lang==='fr'?'complément masculin':'male complement'));
+}
+assert.equal(WORLD_CONTEXT.migration.world-WORLD_CONTEXT.migration.worldWomen,158009795);
+assert.equal(WORLD_CONTEXT.migration.resident-WORLD_CONTEXT.migration.residentWomen,15296534);
+const library=libraryData.flatMap(x=>x.items);
+for(const row of auCommonPositions)assert.ok(library.some(d=>d.title.startsWith(row.title.en)));
+assert.equal(auProgrammeRows.length,4);assert.equal(auAgencyRows.length,5);
+const app=read('src/App.jsx'),profile=read('src/PageProfile.jsx'),gov=read('src/PageGovernance.jsx'),mob=read('src/PageMobility.jsx');
+assert.ok(app.includes('male_complement_count_2024')&&app.includes('Male complement (% international migrants)'));
+assert.ok(profile.includes('national-profile-sources--theme-demography'));
+assert.ok(gov.includes('<AuImplementation lang={lang}/>')&&!gov.includes('120 diplômés formés'));
+const corridor=mob.slice(mob.indexOf('id="corridor-global-context"'),mob.indexOf('function ',mob.indexOf('id="corridor-global-context"'))>0?mob.indexOf('function ',mob.indexOf('id="corridor-global-context"')):mob.length);
+assert.ok(corridor.indexOf('Comparaisons internationales')<corridor.indexOf('corridor-country-chapter'));
+assert.ok(corridor.indexOf('Corridors, routes et stocks bilatéraux')<corridor.indexOf('<AtlasRoutes'));
+assert.ok(corridor.indexOf('<AtlasRoutes')<corridor.indexOf('corridor-field-chapter'));
+assert.ok(read('src/audience.css').includes('screen and (max-width:345px), screen and (max-height:450px)'));
+console.log('Clôture : parcours direct, routes anciennes bornées, dénominateurs et compléments, corpus bibliographique, programmes/export, rang de lecture et consentement mobile.');

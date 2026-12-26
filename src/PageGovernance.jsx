@@ -1,5 +1,5 @@
-import {stcSessions,pafomSessions,gcmGuidingPrinciples} from './data/institutionSessions.js';
-import {MPFA,PAFOM} from './data/governanceTopics.js';
+import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcmGuidingPrinciples} from './data/institutionSessions.js';
+import {MPFA} from './data/governanceTopics.js';
 import {sectionIntro} from './editorial.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import {tr,faireL} from "./i18n/tr";
@@ -14,6 +14,8 @@ import {countryRecAffiliations} from "./data/recMembers.js";
 import {visa2026,visaSource} from "./data/visa2026.js";
 import {Database,ArrowRight,Activity,TableProperties,Landmark,ExternalLink,FileText,Briefcase,Star,Network,Scale,Leaf,Handshake,ShieldCheck} from "lucide-react";
 import {GovernanceStory} from "./SectionStory.jsx";
+import {AuChapterHeading,AuPositions,AuInstitutionProcesses,AuImplementation} from "./AuGovernanceRegister.jsx";
+import "./au-register.css";
 import {readingFor} from "./data/interpretations.js";
 import Sources from "./Sources.jsx";
 import {iiagRank,IIAG_SOURCE} from "./iiagData";
@@ -25,14 +27,6 @@ const sdgIcons = { 4: "/logos/sdg04.svg", 8: "/logos/sdg08.svg", 10: "/logos/sdg
 
 
 
-const AuAgencyCard = ({ acronym, fullName, seat, founded, children, source, lang }) => (
-  <article className="agency-row">
-    <div><h4>{acronym}</h4><span>{fullName}</span></div>
-    <div><strong>{seat}</strong><span>{founded}</span></div>
-    <div><p>{children}</p><Sources items={source?[source]:[]} lang={lang}/></div>
-  </article>
-
-);
 
 const ANCHOR_INSTRUMENTS = [
   { key: 'constitutive',  short: { fr: 'Acte constitutif', en: 'Constitutive Act' },
@@ -706,20 +700,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         textEn: "« [Internally displaced persons are] persons or groups of persons who have been forced or obliged to flee or to leave their homes (…) in particular as a result of or in order to avoid the effects of armed conflict, situations of generalized violence, violations of human rights or natural or human-made disasters, and who have not crossed an internationally recognized state border. »"
       }
     },
-    {
-      title: { fr: "La Déclaration de Kampala sur la migration, l’environnement et le climat (2022)", en: "The Kampala Declaration on Migration, Environment and Climate Change (2022)" },
-      source:'https://eastandhornofafrica.iom.int/sites/g/files/tmzbdl701/files/documents/2024-09/eng.-addendum-kmdecc-declaration.pdf#page=3',
-      tag: { fr: "Mobilité climatique", en: "Climate Mobility" },
-      desc: {
-        fr: "La déclaration ministérielle de juillet 2022 formule des engagements politiques sur les mobilités liées au changement climatique. Un addendum continental a été préparé en présence de 48 pays en août 2023, puis présenté à la signature ministérielle au Sommet africain sur le climat en septembre. Il rappelle 15 États signataires du texte de 2022.",
-        en: "The July 2022 ministerial declaration sets out political commitments on climate-related mobility. A continental addendum was prepared in the presence of 48 countries in August 2023 and presented for ministerial signature at the Africa Climate Summit in September. It recalls 15 states that signed the 2022 text."
-      },
-      article: {
-        ref: { fr: "KDMECC (2022) - 12 engagements", en: "KDMECC (2022) - 12 commitments" },
-        textFr: "La déclaration engage les signataires sur trois points. Intégrer la mobilité liée au climat dans les stratégies nationales d’adaptation. Renforcer les données sur les déplacements environnementaux. Protéger les personnes déplacées par des chocs climatiques au titre des instruments existants (Convention de Kampala, 2009).",
-        textEn: "The declaration commits signatories in particular to mainstream climate-related mobility into national adaptation strategies, strengthen data on environmental displacement, and protect people displaced by climate shocks under existing instruments (2009 Kampala Convention)."
-      }
-    }
+
   ];
 
   // ========================================================================
@@ -798,7 +779,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       {['au','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
       {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
 
-        {activeSdgzTab === 'au' && <EditorialDepth continuous anchor="au-legal-reading" title={L('Signature, ratification, dépôt et entrée en vigueur','Signature, ratification, deposit and entry into force')}><Reperes hideTitle
+        {activeSdgzTab === 'au' && <section id="au-legal-reading" className="au-chapter dossier-anchor"><AuChapterHeading step="01" title={L('Signature, ratification, dépôt et entrée en vigueur','Signature, ratification, deposit and entry into force')}/><Reperes hideTitle
         lang={lang}
         titre={{ fr: "Signature, ratification, dépôt et entrée en vigueur",
                  en: 'Signature, ratification, deposit and entry into force' }}
@@ -843,7 +824,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
           fr: "Référence juridique · Convention de Vienne sur le droit des traités (1969), articles 11 à 18 et 24. Pour chaque instrument, consulter aussi les clauses finales.",
           en: 'Legal reference · Vienna Convention on the Law of Treaties (1969), Articles 11–18 and 24. See also the final clauses of each instrument.'
         }}
-      /></EditorialDepth>}
+      /></section>}
 
       <section className="gov-content">
 
@@ -997,6 +978,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             >
               <Prose className="text-start" lang={lang}>{tr({ fr: "Un an avant l’adoption du Pacte de Marrakech, l’Union africaine se dote d’une Position africaine commune. Élaborée en octobre 2017 sous le mot d’ordre « One Africa, One Voice, One Message », elle est portée devant les sessions ordinaires de 2018 du Conseil exécutif et de la Conférence. Cette position commune visait à coordonner les négociations des États africains sur le futur instrument mondial.", en: "A year before the Marrakech Compact was adopted, the African Union produced a Common African Position (CAP). It was drafted in October 2017 under the motto \"One Africa, One Voice, One Message\", and brought before the 2018 ordinary sessions of the Executive Council and the Assembly. The common position was intended to coordinate African states’ negotiations on the future global instrument." }, lang)}</Prose>
 
+              <p><a href={L('/fr/gouvernance#au-position-marrakech-gcm','/en/governance#au-position-marrakech-gcm')}>{L('Consulter le corpus des positions africaines et les différentes versions du texte','Consult the African positions corpus and the different textual versions')}</a>.</p>
+
               <div className="aparte">
                 <Prose className="text-[13px] text-slate-600 leading-relaxed" lang={lang}>{tr({ fr: "« L’adoption d’une Position africaine commune sur le Pacte mondial sur les migrations sera guidée par le fait que la mobilité humaine et la libre circulation de toutes les personnes à l’intérieur du continent constituent l’un des piliers d’une Afrique intégrée. » (PAC, § 1.6)", en: "\"The adoption of a Common African Position on the Global Compact on Migration will be guided by the fact that human mobility and free movement of all persons within the continent constitute one of the pillars of an integrated Africa.\" (CAP, § 1.6)" }, lang)}</Prose>
               </div>
@@ -1099,9 +1082,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
         {/* Rendu des Onglets Africains (UA, CER) */}
         {/* ============================================================== */}
         {activeSdgzTab === 'au' && (
-          <div className="space-y-6 animate-in fade-in duration-300">
-            <section id="au-instruments" className="treaty-register dossier-anchor" aria-labelledby={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")}>
-              <h2 id={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")}>{tr({"fr": "Traités et cadres : dispositions et portée", "en": "Treaties and frameworks: provisions and scope"},lang)}</h2>
+          <div className="au-register-flow">
+            <section id="au-instruments" className="au-chapter treaty-register dossier-anchor" aria-labelledby={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")}>
+              <AuChapterHeading step="02" id={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")} title={L("Traités et cadres : dispositions et portée","Treaties and frameworks: provisions and scope")}/>
               <Prose lang={lang} className="text-sm">{tr({"fr": "L’Union africaine a succédé à l’Organisation de l’unité africaine en 2002. Les textes juridiques et les programmes de coopération sont présentés selon leur portée.", "en": "The African Union succeeded the Organization of African Unity in 2002. Legal instruments and cooperation programmes are presented according to their scope."},lang)}</Prose>
 
                 <div className="treaty-register-list">
@@ -1161,188 +1144,18 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 </div>
               </section>
 
-            <div id="au-deposit-matrix" className="dossier-anchor space-y-6">
+            <AuPositions lang={lang}/>
+            <section id="au-deposit-matrix" className="au-chapter dossier-anchor">
+              <AuChapterHeading step="04" title={L("Des dépôts aux droits effectifs","From deposits to effective rights")}/>
               <AnchoringMatrix lang={lang}/>
               <AtlasJump lang={lang} layer="ratifie"/>
               <div id="au-cross-comparison" className="dossier-anchor"><GovernanceCross lang={lang}/></div>
-            </div>
-            <div className="space-y-6">
-              <div id="au-institutions" className="dossier-anchor"><EditorialDepth continuous title={L("Institutions et programmes de mise en œuvre","Implementation institutions and programmes")}>
-<div className="institution-register">
-                <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
-                  <Landmark className="w-5 h-5 me-2 text-emerald-700" />
-                 {tr({"fr": "Institutions chargées du suivi des politiques migratoires", "en": "Institutions responsible for migration policy monitoring"},lang)}
-                </h3>
-                <div className="institution-groups">
-                  <div className="institution-group">
-                    <div className="institution-group-heading">
-                      <div className="flex items-start justify-between gap-4 flex-wrap">
-                        <h4 className="font-bold text-emerald-900">
-                          {tr({ fr: "Comité technique spécialisé sur la migration, les réfugiés et les personnes déplacées (STC-MRIDPs)", en: "Specialized Technical Committee on Migration, Refugees & IDPs (STC-MRIDPs)" }, lang)}
-                        </h4>
-                        <span className="flex items-center gap-2 shrink-0">
-                          <span className="institution-count">
-                            {tr({ fr: "5 sessions depuis 2015", en: "5 sessions since 2015" }, lang)}
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-                    {/* Le paragraphe reste hors du bouton : ses termes de glossaire
-                        sont eux-memes cliquables. */}
-                    <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
-                    </div>
-
-
-
-                  </div>
-                  <div id="au-pafom" className="institution-group dossier-anchor">
-                    <div className="institution-group-heading">
-                      <div className="flex items-start justify-between gap-4 flex-wrap">
-                        <h4 className="font-bold text-amber-900">
-                          {tr(PAFOM.title,lang)}
-                        </h4>
-                        <span className="flex items-center gap-2 shrink-0">
-                          <span className="institution-count">
-                            {tr({ fr: "9 sessions depuis 2015", en: "9 sessions since 2015" }, lang)}
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-                    {/* Le paragraphe reste hors du bouton : ses termes de glossaire
-                        sont eux-memes cliquables. */}
-                    <div className="institution-group-intro">
-                      <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(PAFOM.desc,lang)}</Prose>
-                      <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr(PAFOM.detail,lang)}</Prose>
-                      <Sources lang={lang} items={[{label:L('Union africaine · PAFoM','African Union · PAFoM'),url:tr(PAFOM.source,lang)},{label:L('UA · Termes de référence PAFoM V, p. 2','AU · PAFoM V terms of reference, p. 2'),url:'https://au.int/sites/default/files/newsevents/workingdocuments/37266-wd-5th_pafom_-_terms_of_reference-_english.pdf#page=2'},{label:L('OIM · Réunions de 2015–2016, pp. 38–39','IOM · 2015–2016 meetings, pp. 38–39'),url:'https://www.iom.int/sites/default/files/our_work/ICP/RCP/2016/Compendium-of-updates-from-interstate-consultation-mechanisms-for-6th-GRCP-Meeting-Final.pdf#page=38'},{label:L('UA · Communiqué PAFoM IX','AU · PAFoM IX press release'),url:'https://au.int/en/pressreleases/20251216/digital-borders-one-africa-pafom-ix-charts-new-course-seamless-mobility'}]}/>
-                    </div>
-
-
-
-                  </div>
-                </div>
-              </div>
-
-              {/* ------- Quand le droit bloque -------
-                  JLMP et les partenariats de competences sont les deux cartes
-                  d'un meme temps de l'argument. Sans ce titre elles tombaient
-                  sous « Qui decide », qui ne parle pas d'elles. */}
-              <h3 data-chapter="" className="flex items-center text-lg font-serif font-bold text-slate-800 mb-6 border-b border-slate-100 pb-3">
-                <Briefcase className="w-5 h-5 me-2 text-blue-700" />
-                 {tr({"fr": "Coopération sur le travail et les compétences", "en": "Cooperation on labour and skills"},lang)}
-              </h3>
-
-              {/* JLMP */}
-              <div className="programme-register">
-                <div className="flex items-start gap-4 mb-5">
-                  <Activity className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold text-blue-900">{tr({ fr: "Le Programme conjoint sur la migration de main-d’œuvre (JLMP)", en: "The Joint Labour Migration Programme (JLMP)" }, lang)}</h3>
-              <Prose className="text-sm" lang={lang}>{tr({"fr": "La Commission de l’Union africaine, l’OIT, l’OIM et la CEA travaillent ensemble sur la reconnaissance des compétences, la portabilité des droits à la sécurité sociale, le recrutement équitable et la protection des travailleurs migrants.", "en": "The African Union Commission, ILO, IOM and ECA work together on skills recognition, portability of social security rights, fair recruitment and the protection of migrant workers."},lang)}</Prose>
-                  </div>
-                </div>
-                <div className="programme-detail">
-                  <span className="surtitre text-blue-600">{tr({ fr: "Trois phases, et une évaluation indépendante entre les deux dernières", en: "Three phases, and an independent evaluation between the last two" }, lang)}</span>
-                  <Prose className="text-xs text-blue-900 leading-relaxed" lang={lang}>{tr({ fr: "Déploiement ciblé dans cinq États membres — Cameroun, Côte d’Ivoire, Éthiopie, Malawi, Maroc — et deux CER partenaires, la CEEAC et le COMESA. JLMP Action s’est achevée en décembre 2024, JLMP Lead en juin 2025 ; les deux ont fait l’objet d’une évaluation indépendante conjointe portant sur juin 2021 – juin 2025. Le déploiement, lui, était un choix pilote, financé par la SIDA depuis la phase « JLMP Priority » en 2018.\n\nUne troisième phase a été lancée le 30 avril 2026 à Addis-Abeba, dotée de 16 millions de dollars et portée par la Commission de l’Union africaine avec l’OIM, l’OIT et la GIZ.", en: "Targeted rollout in five member states — Cameroon, Côte d’Ivoire, Ethiopia, Malawi, Morocco — and two partner RECs, ECCAS and COMESA. JLMP Action closed in December 2024, JLMP Lead in June 2025; both were covered by a joint independent evaluation running from June 2021 to June 2025. The rollout itself was a pilot approach, funded by SIDA since the \"JLMP Priority\" phase in 2018.\n\nA third phase was launched on 30 April 2026 in Addis Ababa, endowed with USD 16 million and carried by the African Union Commission with IOM, ILO and GIZ." }, lang)}</Prose>
-                </div>
-
-              {/* Les partenariats de compétences étaient une carte de plus, juste
-                  sous le JLMP et dans une troisième couleur. Ce sont deux
-                  programmes de la même politique : ils tiennent sous un seul toit,
-                  séparés par un filet. Les organes de pilotage et les agences,
-                  eux, restent des blocs à part — tout fondre en un seul pavé
-                  reviendrait à remplacer le morcellement par l’entassement. */}
-              <div className="programme-partnerships">
-                <div className="flex items-start gap-4 mb-5">
-                  <Briefcase className="w-6 h-6 text-teal-700 shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold text-teal-900">{tr({ fr: "Partenariats de compétences", en: "Skills partnerships" }, lang)}</h3>
-                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Au-delà des cadres continentaux, des accords bilatéraux appliquent déjà le modèle du « partenariat de compétences » entre États africains et européens. La formation y est financée conjointement avant le départ, de sorte que le pays d’origine reçoit une part de la valeur créée par la qualification, au lieu de la perdre entièrement au moment du départ. Le dispositif n’en est plus au stade de la proposition : il est documenté sur des promotions achevées.", en: "Beyond continental frameworks, bilateral agreements are already applying the \"skills partnership\" model between African and European states. Training is jointly funded before departure, so that the country of origin receives a share of the value the qualification creates instead of losing all of it at the moment of departure. The arrangement is no longer at the proposal stage: it is documented on completed cohorts." }, lang)}</Prose>
-                  </div>
-                </div>
-                <div className="editorial-columns">
-                  <div className="editorial-column">
-                    <span className="surtitre surtitre--accent">{tr({ fr: "PALIM — Maroc ↔ Belgique (depuis 2019)", en: "PALIM — Morocco ↔ Belgium (since 2019)" }, lang)}</span>
-                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "120 diplômés formés aux métiers du numérique, dont 40 sont partis travailler en Flandre et 80 sont restés au Maroc. Cette répartition décrit la mise en œuvre du dispositif ; elle ne mesure pas son impact économique ou professionnel.", en: "120 graduates trained in digital occupations, of whom 40 went to work in Flanders and 80 stayed in Morocco. This split describes programme delivery; it does not measure economic or employment impact." }, lang)}</Prose>
-                  </div>
-                  <div className="editorial-column">
-                    <span className="surtitre surtitre--accent">{tr({ fr: "THAMM / THAMM Plus (2019-2027)", en: "THAMM / THAMM Plus (2019-2027)" }, lang)}</span>
-                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Développement de compétences en Égypte, au Maroc et en Tunisie, avec des passerelles de mobilité vers la Belgique, la France et l’Allemagne.", en: "Skills development in Egypt, Morocco, and Tunisia, with mobility pathways to Belgium, France, and Germany." }, lang)}</Prose>
-                  </div>
-                  <div className="editorial-column">
-                    <span className="surtitre surtitre--accent">{tr({ fr: "Sénégal / Ghana ↔ Allemagne (dès 2026)", en: "Senegal / Ghana ↔ Germany (from 2026)" }, lang)}</span>
-                    <Prose className="text-xs text-teal-900 leading-relaxed" lang={lang}>{tr({ fr: "Formation professionnelle dans le secteur du bâtiment, avec un premier départ de candidats prévu durant l’été 2026.", en: "Vocational training in the construction sector, with the first candidates' departure planned for summer 2026." }, lang)}</Prose>
-                  </div>
-                </div>
-              </div>
-              </div>
-
-              {/* Agences et Infrastructures */}
-              <div className="institution-agencies">
-                <h3 className="flex items-center gap-2">
-                  <Database className="w-5 h-5 me-2 text-indigo-700" />
-                  {tr({fr:"Institutions africaines chargées des migrations et des statistiques",en:"African institutions working on migration and statistics"},lang)}
-                </h3>
-                <div className="agency-directory">
-                  <AuAgencyCard
-                    lang={lang}
-                    acronym={tr({ fr: "OAM", en: "AMO" }, lang)}
-                    fullName={tr({ fr: "Observatoire africain des migrations", en: "African Migration Observatory" }, lang)}
-                    seat={tr({ fr: "Rabat, Maroc", en: "Rabat, Morocco" }, lang)}
-                    founded={tr({ fr: "créé 2018 — lancé 2020", en: "created 2018 — launched 2020" }, lang)}
-                    source={{ url: "https://amo.au.int/en", label: tr({ fr: "Site de l’OAM", en: "AMO website" }, lang)}}
-                  >
-                    {tr({"fr": "L’Observatoire rassemble les données migratoires des États africains et travaille avec les organismes nationaux pour rendre leurs statistiques comparables.", "en": "The Observatory brings together migration data from African states and works with national agencies to make their statistics comparable."},lang)}
-                  </AuAgencyCard>
-
-                  <AuAgencyCard
-                    lang={lang}
-                    acronym={tr({ fr: "CERSM / ACSRM", en: "ACSRM" }, lang)}
-                    fullName={tr({ fr: "Centre d’études et de recherche sur les migrations", en: "African Centre for the Study and Research on Migration" }, lang)}
-                    seat={tr({ fr: "Bamako, Mali", en: "Bamako, Mali" }, lang)}
-                    founded={tr({ fr: "décidé 2020 — lancé 2021", en: "decided 2020 — launched 2021" }, lang)}
-                    source={{ url: "https://www.au.int/sites/default/files/decisions/46189-EX_CL_Decisions_E.pdf#page=38", label: tr({ fr: "Conseil exécutif · décision 1324, §9", en: "Executive Council · Decision 1324, §9" }, lang)}}
-                  >
-                    {tr({"fr": "Le Centre publie les African Migration Policy Briefs et accompagne les États et les communautés régionales dans le suivi des politiques migratoires.", "en": "The Centre publishes African Migration Policy Briefs and helps states and regional communities monitor migration policies."},lang)}
-                  </AuAgencyCard>
-
-                  <AuAgencyCard
-                    lang={lang}
-                    acronym="COC"
-                    fullName={tr({ fr: "Centre opérationnel continental de Khartoum", en: "Continental Operational Centre in Khartoum" }, lang)}
-                    seat={tr({ fr: "Siège statutaire : Khartoum ; relocalisation intérimaire au siège UA signalée en février 2026", en: "Statutory seat: Khartoum; interim relocation to AU headquarters reported in February 2026" }, lang)}
-                    founded={tr({ fr: "statut propre", en: "own statute" }, lang)}
-                    source={{ url: "https://www.au.int/sites/default/files/decisions/46189-EX_CL_Decisions_E.pdf#page=38", label: tr({ fr: "Conseil exécutif · décision 1324, §9", en: "Executive Council · Decision 1324, §9" }, lang)}}
-                  >
-                    {tr({"fr": "Le Centre a pour mandat de faciliter la coopération policière entre États africains contre la traite des personnes et le trafic illicite de migrants.", "en": "The Centre’s mandate is to facilitate police cooperation among African states against human trafficking and migrant smuggling."},lang)}
-                  </AuAgencyCard>
-
-                  <AuAgencyCard
-                    lang={lang}
-                    acronym="AIR"
-                    fullName={tr({ fr: "Institut africain pour les transferts de fonds", en: "African Institute for Remittances" }, lang)}
-                    seat={tr({ fr: "Nairobi, Kenya", en: "Nairobi, Kenya" }, lang)}
-                    founded="2014"
-                    source={{ url: "https://au.int/en/sa/air", label: tr({ fr: "Fiche AIR (UA)", en: "AIR page (AU)" }, lang)}}
-                  >
-                    {tr({"fr": "L’Institut aide les États à mieux mesurer les transferts de fonds et à réduire les frais d’envoi vers l’Afrique et entre pays africains.", "en": "The Institute helps states measure remittances and reduce the cost of sending money to Africa and between African countries."},lang)}
-                  </AuAgencyCard>
-
-                  <AuAgencyCard
-                    lang={lang}
-                    acronym="STATAFRIC"
-                    fullName={tr({ fr: "Institut panafricain de statistique de l’Union africaine", en: "African Union Institute for Statistics" }, lang)}
-                    seat={tr({ fr: "Tunis, Tunisie", en: "Tunis, Tunisia" }, lang)}
-                    founded={tr({ fr: "créé 2013 — activités 2019", en: "created 2013 — activities 2019" }, lang)}
-                    source={{ url: "https://statafric.au.int/en/mandate", label: tr({ fr: "Mandat de STATAFRIC", en: "STATAFRIC mandate" }, lang)}}
-                  >
-                    {tr({"fr": "L’Institut coordonne les travaux des organismes nationaux de statistique pour harmoniser leurs méthodes et produire des séries comparables à l’échelle africaine.", "en": "The Institute coordinates national statistical agencies’ work to harmonise methods and produce comparable data across Africa."},lang)}
-                  </AuAgencyCard>
-                </div>
-
-
-              </div>
-<EditorialDepth title={L('Chronologies institutionnelles · STC et PAFoM','Institutional chronologies · STC and PAFoM')}>
-                      <section className="institution-chronology"><h3>{L("Comité technique spécialisé","Specialized Technical Committee")}</h3>
+            </section>
+            <section id="au-institutions" className="au-chapter dossier-anchor">
+              <AuChapterHeading step="05" title={L("Architecture institutionnelle : décider, consulter, coordonner","Institutional architecture: decision, consultation and coordination")}/>
+              <AuInstitutionProcesses lang={lang}/>
+              <EditorialDepth title={L('Annexe documentaire · sessions du CTS et du PAFoM','Documentary annex · STC and PAFoM sessions')}>
+                      <p className="au-annex-intro">{L("Ces deux chronologies documentent des enceintes de nature différente. Une date de réunion ou une recommandation ne suffit pas à démontrer un acte adopté ou une mise en œuvre nationale.","These two chronologies document forums of different institutional character. A meeting or recommendation alone does not establish an adopted act or national implementation.")}</p><section className="institution-chronology"><h3>{L("Comité technique spécialisé","Specialized Technical Committee")}</h3>
                       <ul className="institution-sessions">
                         {stcSessions.map((s, idx) => (
                           <li key={idx} className="institution-session">
@@ -1352,9 +1165,12 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                             </div>
                             <Prose nu className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
                             <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
+                            <Sources lang={lang} items={[{label:L("Document de session","Session document"),url:stcSessionSources[idx]}]}/>
                           </li>
                         ))}
                       </ul>
+                      <h3 className="au-extraordinary-heading">{L("Session extraordinaire documentée","Documented extraordinary session")}</h3>
+                      <ul className="institution-sessions">{stcExtraordinarySessions.map(s=><li key={s.source} className="institution-session"><div><strong>{tr(s.date,lang)}</strong><span className="surtitre">{tr(s.format,lang)}</span></div><Prose nu className="institution-focus" lang={lang}>{tr(s.focus,lang)}</Prose><Prose lang={lang}>{tr(s.outcome,lang)}</Prose><Sources lang={lang} items={[{label:L("Rapport officiel de la session","Official session report"),url:s.source}]}/></li>)}</ul>
                       </section>
                       <section className="institution-chronology"><h3>{L("Forum panafricain sur la migration","Pan-African Forum on Migration")}</h3>
                       <ul className="institution-sessions">
@@ -1369,9 +1185,11 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                         ))}
                       </ul>
                       </section></EditorialDepth>
-</EditorialDepth></div>
-
-            </div>
+            </section>
+            <section id="au-implementation" className="au-chapter dossier-anchor">
+              <AuChapterHeading step="06" title={L("Programmes et moyens de mise en œuvre","Implementation programmes and resources")}/>
+              <AuImplementation lang={lang}/>
+            </section>
           </div>
         )}
 
