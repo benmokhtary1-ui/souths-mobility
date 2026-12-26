@@ -92,3 +92,27 @@
  html body #contenu .reading-journey li{border-inline-start:0!important}
  html body #contenu .reading-journey li+li{border-top:1px solid var(--rule)}
 }
+
+/* About is a genuine five-destination chapter; the essay and the method are
+   siblings, not nested links hidden at the end of the overview. */
+@media screen {
+ html body main#contenu[data-section=about] nav.section-switch.resource-subnav {
+   --amh-tabs:5;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+   width:100%!important;max-width:68rem!important;gap:.4rem!important;
+ }
+ html body main#contenu[data-section=about] nav.resource-subnav>a.couche-btn {
+   min-height:44px;overflow-wrap:normal!important;hyphens:auto;line-height:1.25;
+ }
+ html body main#contenu[data-section=about] .about-note-direct {
+   display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+   margin:.75rem auto 0;max-width:100%;min-height:44px;text-decoration:underline;
+   font-weight:650;color:var(--accent-deep);text-align:center;
+ }
+}
+@media screen and (max-width:640px) {
+ html body main#contenu[data-section=about] nav.section-switch.resource-subnav {
+   grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:.26rem!important;
+ }
+ html body main#contenu[data-section=about] nav.resource-subnav>a.couche-btn {grid-column:span 2!important}
+ html body main#contenu[data-section=about] nav.resource-subnav>a:is([data-about-view=about],[data-about-view=projectNote]) {grid-column:span 3!important}
+}

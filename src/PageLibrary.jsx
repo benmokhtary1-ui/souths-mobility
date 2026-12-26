@@ -91,7 +91,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
       <header className="library-heading project-intro-heading">
         <h1 className="amh-title-with-seal"><SectionSeal icon={BookOpen}/><span>{text.headers.library.title} {text.headers.library.highlight}</span></h1>
         <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
-        <p className="library-access-note">{L(`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} références avec lien ; certains textes nécessitent un abonnement.`,`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} references have a link; some texts require a subscription.`)} <a href={L('/fr/donnees/sources','/en/data/sources')}>{L('Données et sources par pays','Country data and sources')} →</a></p>
+        <p className="library-access-note">{L(`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} références disposent d’un lien vers la source ou sa notice ; certains textes nécessitent un abonnement.`,`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} references link to a source or publisher’s record; some texts require a subscription.`)} <a href={L('/fr/donnees/sources','/en/data/sources')}>{L('Données et sources par pays','Country data and sources')} →</a></p>
       </header>
 
       <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>

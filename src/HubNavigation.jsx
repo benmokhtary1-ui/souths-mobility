@@ -1,5 +1,5 @@
 import {rememberReadingPosition} from './navigationHistory.js';
-import {lazy,Suspense,useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState,useRef} from 'react';
 import {ChevronDown,Languages} from 'lucide-react';
 import { ACTIVES, LANGUES } from './i18n/langues';
 import { faireL, tr } from './i18n/tr';
@@ -18,8 +18,19 @@ export function LanguagePicker({ lang, setLang }) {
   );
 }
 
-export function SectionNav({ items, active, page, go, hrefFor, lang, children }) {
-  const L=faireL(lang);
+export function SectionNav({ items, active, page, go, hrefFor, lang, children, preload }) {
+  const L=faireL(lang), timer=useRef(null), warmed=useRef(new Set());
+  const cancel=()=>{if(timer.current!==null){clearTimeout(timer.current);timer.current=null;}};
+  const warm=id=>{
+    cancel();
+    const connection=navigator.connection;
+    if(!preload||id===page||warmed.current.has(id)||connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType))return;
+    timer.current=setTimeout(()=>{
+      timer.current=null;warmed.current.add(id);
+      Promise.resolve().then(()=>preload(id)).catch(()=>warmed.current.delete(id));
+    },140);
+  };
+  useEffect(()=>()=>cancel(),[]);
   return (
     <div className="hub-sections">
       <div className="hub-tabs" role="group" aria-label={L('Rubriques','Sections')}>
@@ -27,9 +38,11 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children })
           return <a key={id} href={hrefFor(id)} data-nav-id={id} className="nav-tab"
             aria-current={active === id ? (page===id?'page':'location') : undefined}
             aria-label={tr(label,lang)}
+            onPointerEnter={e=>{if(e.pointerType==='mouse')warm(id)}} onPointerLeave={cancel}
+            onFocus={()=>warm(id)} onBlur={cancel}
             onClick={e => {
               if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-              e.preventDefault();
+              e.preventDefault();cancel();
               if(page===id)window.scrollTo(0,0);
               else {rememberReadingPosition();go(id);}
             }}>

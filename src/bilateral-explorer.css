@@ -247,3 +247,16 @@
  html body #contenu .bilateral-focal .bilateral-primary-controls .bilateral-controls{grid-template-columns:minmax(0,1fr)}
  html body #contenu .bilateral-focal .bilateral-primary-controls .bilateral-controls label{grid-template-columns:minmax(6.7rem,.9fr) minmax(0,1.1fr);align-items:center}
 }
+
+/* SVG coordinates stay unchanged. At a phone width a 350-unit viewBox is
+   scaled down, so increase chart-label size in SVG units, not the card.
+   Axis labels retain the same scale and exact values stay in the table. */
+@media screen and (max-width:600px){
+ html body main#contenu#contenu[data-section] .bilateral-trend svg text{
+   font-size:15px!important;font-variant-numeric:tabular-nums;
+ }
+ #contenu .bilateral-history-panel .bilateral-trend-legend>span{
+   gap:.4rem;line-height:1.35;overflow-wrap:normal;
+ }
+ #contenu .bilateral-history-panel .bilateral-trend-source{line-height:1.45}
+}

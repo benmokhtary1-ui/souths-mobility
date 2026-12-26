@@ -4,6 +4,18 @@ const root='/data/national-sources/';
 const sourceStore=new Map(),pendingRecords=new Map();
 const countryJSON=/^[a-z]{2}\.json$/;
 const countryCSV=/^[a-z]{2}\.csv$/;
+const CACHE_COUNTRY_LIMIT=3, CACHE_OBSERVATION_LIMIT=16000;
+// Dossiers vary from a few observations to more than ten thousand. A count-
+// only LRU can retain three enormous dossiers and stall a phone. Keep the
+// most recent full record, then retain older records only within the budget.
+const dossierWeight=record=>['census','migration_survey_report','administrative'].reduce((total,k)=>total+(record?.[k]?.sources?.length||0),0);
+export function trimCountryCache(cache){
+ const keys=[...cache.keys()].filter(k=>countryJSON.test(k));
+ let total=keys.reduce((n,k)=>n+dossierWeight(cache.get(k)),0);
+ while(keys.length>1&&(keys.length>CACHE_COUNTRY_LIMIT||total>CACHE_OBSERVATION_LIMIT)){
+  const k=keys.shift();total-=dossierWeight(cache.get(k));cache.delete(k);
+ }
+}
 export const compressedAvailable=()=>import.meta.env?.PROD&&typeof DecompressionStream==='function';
 
 async function readCompressed(file,reader,validate){
@@ -41,8 +53,7 @@ export function loadNationalFile(file){
  if(!pendingRecords.has(file)){
   const task=fetchNationalFile(file).then(d=>{
    sourceStore.set(file,d);
-   const countries=[...sourceStore.keys()].filter(k=>countryJSON.test(k));
-   while(countries.length>3)sourceStore.delete(countries.shift());
+   trimCountryCache(sourceStore);
    return d;
   }).finally(()=>pendingRecords.delete(file));
   pendingRecords.set(file,task);

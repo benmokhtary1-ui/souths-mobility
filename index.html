@@ -13,7 +13,10 @@
          texte en Georgia sans attendre Fraunces. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <!-- Variable fonts preserve the typefaces/weights while consolidating files.
+         The stylesheet is non-blocking; no extra Vercel-hosted font transfer. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=IBM+Plex+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=IBM+Plex+Sans:wght@400..700&display=swap" /></noscript>
 
     <style>
       /* Visible only until the interactive app renders; also for non-JS readers. */

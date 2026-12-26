@@ -17,7 +17,8 @@ export const SEARCH_PAGES = [
   ['governance','sdgs','Objectifs de développement durable (ODD)','Sustainable Development Goals (SDGs)','ODD agenda 2030 objectifs développement durable recrutement transferts','SDG SDGs agenda 2030 sustainable development goals recruitment remittances'],
   ['governance','gcm','Pacte mondial sur les migrations','Global Compact for Migration','GCM pacte migrations marrakech position africaine commune','GCM compact migration marrakech common african position'],
   ['governance','gcr','Pacte mondial sur les réfugiés','Global Compact on Refugees','GCR pacte réfugiés partage responsabilité protection','GCR compact refugees responsibility sharing protection'],
-  ['about','about','Compter depuis l’Afrique · note de cadrage','Counting from Africa · project note','concept philosophie cadrage projet auteur Yassine Ben Mokhtar recherche','concept philosophy framing project author Yassine Ben Mokhtar research'],
+  ['about','about','Présentation du projet et de son auteur','Project and author overview','présentation projet auteur Yassine Ben Mokhtar recherche','overview project author Yassine Ben Mokhtar research'],
+  ['about','projectNote','Compter depuis l’Afrique · note de cadrage intégrale','Counting from Africa · full framing essay','note de projet note complète cadrage essai compter depuis Afrique concept philosophie histoire projet recherche','full project note framing essay counting from Africa concept philosophy history project research'],
   ['about','methodology','Méthode et sources','Methods and sources','méthodologie méthode sources définitions indicateurs calculs limites millésimes convention','methodology methods sources definitions indicators calculations limits dates conventions'],
   ['about','library','Bibliothèque','Library','bibliothèque documentation rapports publications références sources bibliographie','library documents reports publications references sources bibliography'],
   ['about','glossary','Glossaire','Glossary','glossaire vocabulaire termes définitions concepts','glossary vocabulary terms definitions concepts'],
@@ -25,7 +26,7 @@ export const SEARCH_PAGES = [
   tab,view,title:{fr,en},keywords:keywordsFr+' '+keywordsEn
 }));
 
-// Exact, already existing documentary passages. Keep the 19 primary views
+// Exact, already existing documentary passages. Keep the 20 primary views
 // unchanged; these are precise destinations within the continental chapter.
 export const SEARCH_ANCHORS=[
  {tab:'governance',view:'au',anchor:'au-pafom',title:{fr:'PAFoM · Forum panafricain sur la migration',en:'PAFoM · Pan-African Forum on Migration'},keywords:'pafom pofam forum panafricain migration pan african forum on migration sessions chronologie chronology african union',aliases:['pafom','pofam','forum panafricain sur la migration','pan african forum on migration','pan-african forum on migration']},

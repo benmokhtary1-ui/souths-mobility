@@ -175,10 +175,10 @@ const GovernanceCross = ({ lang }) => {
                 {L('Chaque point est un État', 'Each dot is a state')}
               </span>
               <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] gov-plot-key" style={{ color: 'var(--label)' }}>
-                <strong>{L('Dépôts enregistrés (6 instruments)','Recorded deposits (6 instruments)')}</strong><span className="inline-flex items-center gap-1.5"><span className="dot" style={{ backgroundColor: 'var(--ok)' }} />6/6</span>
-                <span className="inline-flex items-center gap-1.5"><span className="dot" style={{ backgroundColor: 'var(--warn-ink)' }} />5/6</span>
-                <span className="inline-flex items-center gap-1.5"><span className="dot" style={{ backgroundColor: 'var(--accent)' }} />4/6</span>
-                <span className="inline-flex items-center gap-1.5"><span className="dot" style={{ backgroundColor: 'var(--bad)' }} />&lt; 4/6</span>
+                <strong>{L('Dépôts enregistrés (6 instruments)','Recorded deposits (6 instruments)')}</strong><span className="inline-flex items-center gap-1.5"><span className="dot gov-key-marker" data-deposits="6" style={{ backgroundColor: 'var(--ok)' }} />6/6</span>
+                <span className="inline-flex items-center gap-1.5"><span className="dot gov-key-marker" data-deposits="5" style={{ backgroundColor: 'var(--warn-ink)' }} />5/6</span>
+                <span className="inline-flex items-center gap-1.5"><span className="dot gov-key-marker" data-deposits="4" style={{ backgroundColor: 'var(--accent)' }} />4/6</span>
+                <span className="inline-flex items-center gap-1.5"><span className="dot gov-key-marker" data-deposits="3" style={{ backgroundColor: 'var(--bad)' }} />&lt; 4/6</span>
               </span>
             </div>
             <p className="gov-plot-note" data-chart-reading="governance"><i aria-hidden="true"/>{L("Plus un point est à droite, plus le rang IIAG est proche de 1. Plus il est haut, plus le score AVOI est élevé. La couleur indique le nombre de dépôts enregistrés, tandis que les pointillés indiquent les médianes des pays comparés. Un rang reste ordinal, et non un score.","The further right a dot lies, the closer its IIAG rank is to 1. The higher it lies, the higher its AVOI score. Colour shows recorded deposits, while dashed lines mark the medians of the countries compared. A rank is ordinal, not a score.")}</p><figure className="gov-plot">
@@ -187,7 +187,7 @@ const GovernanceCross = ({ lang }) => {
                 {[0,25,50,75,100].map(v=><span className="gov-y-tick" key={v} style={{bottom:v+'%'}}>{v}</span>)}
                 {[54,40,27,14,1].map(rank=><span className="gov-x-tick" key={rank} style={{left:rankPosition(55-rank)}}>{rank}</span>)}
                 <i className="gov-median-x" style={{left:rankPosition(d.medGov)}}/><i className="gov-median-y" style={{bottom:d.medAvoi+'%'}}/>
-                {d.pts.map(p=><i className="gov-point" data-active={p.iso2===selectedIso} data-iso={p.iso2} key={p.iso2||p.n} style={{left:rankPosition(p.gov),bottom:p.avoi+'%',backgroundColor:tone(p.anchor)}} title={`${p.n} · IIAG ${p.rank}/54 · AVOI ${p.avoi} · ${L('Dépôts','Deposits')} ${p.anchor}/6`}/>)}
+                {d.pts.map(p=><i className="gov-point" data-active={p.iso2===selectedIso} data-iso={p.iso2} data-deposits={Math.min(6,Math.max(3,p.anchor))} key={p.iso2||p.n} style={{left:rankPosition(p.gov),bottom:p.avoi+'%',backgroundColor:tone(p.anchor)}} title={`${p.n} · IIAG ${p.rank}/54 · AVOI ${p.avoi} · ${L('Dépôts','Deposits')} ${p.anchor}/6`}/>)}
               </div>
               <p className="gov-x-label">{L('Rang IIAG 2025 (éd. 2026) · 54 → 1','IIAG rank 2025 (2026 ed.) · 54 → 1')}</p>
             </figure>
@@ -394,7 +394,7 @@ const AnchoringMatrix = ({ lang }) => {
                 );
               })}
             </div>
-            <p className="treaty-caption">{L('Le nombre de dépôts indique combien de pays ont formalisé leur participation. Il ne mesure ni la portée juridique du texte ni son application.', 'The deposit count shows how many countries formalised participation. It does not establish the legal scope of an instrument or its implementation.')}</p>
+            <p className="treaty-caption">{L('La partie remplie dénombre les dépôts recensés sur 54 pays ; la partie restante correspond aux pays sans dépôt considéré dans cette édition de la liste (signature seule ou absence d’inscription). Cela ne mesure ni la portée juridique du texte ni son application.', 'The filled portion counts deposits recorded across 54 countries; the remainder represents countries without a recorded deposit in that edition of the list (signature alone or no listing). This does not establish the legal scope of an instrument or its implementation.')}</p>
           </div>
 
           {/* L’asymetrie de protection */}
@@ -429,7 +429,7 @@ const AnchoringMatrix = ({ lang }) => {
   
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
-            <p className="note-source matrix-scroll-hint">{L('Le vert indique un dépôt enregistré, tandis que le gris signale son absence dans la liste consultée. Vous pouvez trier les pays par colonne.','Green indicates a recorded deposit, while grey indicates its absence from the list consulted. You can sort countries by column.')}</p>
+            <p className="note-source matrix-scroll-hint">{L('Le vert indique un dépôt enregistré ; le gris, l’absence de dépôt mentionné dans la liste consultée. Le tri par colonne compare des engagements enregistrés pour chaque instrument, sans mesurer l’application du texte.','Green indicates a recorded deposit; grey indicates no deposit listed in the source consulted. Sorting by column compares recorded commitments for each instrument without measuring implementation.')}</p>
             <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')} sticky>
         <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
@@ -1454,7 +1454,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
             <section id="stay-scope" className="stay-reading dossier-anchor">
               <h2>{L('Durées de séjour autorisées','Permitted duration of stay')}</h2>
               <Prose lang={lang}>{L('La validité du visa détermine quand on peut entrer. La durée de séjour indique combien de temps on peut rester. Un autre délai peut encadrer la demande de résidence.','Visa validity determines when you can enter. The authorised stay determines how long you can remain. A separate deadline may apply to residence applications.')}</Prose>
-              <p id={L('a-propos-de-ces-donnees','about-this-data')} className="note-source">{L('Les cas dépendent de la nationalité, du motif ou de la démarche ; leurs durées ne sont pas directement comparables. Les étoiles représentent le score AVOI 2026. Avant un voyage, consultez les autorités compétentes.','Cases depend on nationality, purpose or procedure; their durations cannot be directly compared. The stars represent the 2026 AVOI score. Check with relevant authorities before travel.')}</p>
+              <p id={L('a-propos-de-ces-donnees','about-this-data')} className="note-source">{L('Les situations varient selon la nationalité, le motif du séjour et la démarche administrative ; les durées indiquées ne sont donc pas directement comparables. Les étoiles représentent le score AVOI 2026, qui concerne les conditions de visa. Les règles applicables à un voyage doivent être confirmées auprès des autorités compétentes.','Situations vary by nationality, purpose of stay and procedure; the stated durations therefore cannot be compared directly. Stars represent the 2026 AVOI score, which concerns visa requirements. Applicable travel rules should be confirmed with the competent authorities.')}</p>
             </section>
 
 

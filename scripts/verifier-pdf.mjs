@@ -22,7 +22,7 @@ assert.equal((app.match(/<BarreSection lang=\{lang\} report=\{\{id:'home',fullNo
 assert.ok(app.includes("<ReportButton lang={lang} report={{id:'home'}} secondary/>"));
 for(const lang of ['fr','en']){
  const note=openingNote(lang),full=buildReport({id:'home',fullNote:true},lang);
- assert.ok(full.essay.length>=7&&full.blocks.filter(b=>b.rows?.length).length===4);
+ assert.ok(full.essay.length>=7&&full.blocks.filter(b=>b.rows?.length).length===5);
  assert.ok(note.chapters.every(c=>full.essay.find(s=>s.title===c.title)?.paragraphs.length===c.paragraphs.length));
  for(const chapter of note.chapters)for(const [i,h] of Object.entries(chapter.subheadings))assert.ok(full.essay.find(s=>s.title===chapter.title).paragraphs[i].startsWith(h.title));
  assert.deepEqual(full.essay.find(s=>s.title===note.conclusion.title).paragraphs,note.conclusion.paragraphs);

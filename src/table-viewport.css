@@ -126,3 +126,25 @@
     box-shadow:2px 0 4px color-mix(in srgb,var(--ink) 16%,transparent),0 2px 4px color-mix(in srgb,var(--ink) 16%,transparent);
   }
 }
+
+/* The six institutional status columns form a matrix, not prose.
+   Keep each symbol centred exactly below its heading, including sticky
+   horizontal-scroll mode; country names and aggregate values stay aligned
+   by their semantic role. */
+@media screen{
+ html body main#contenu[data-section=governance] table.deposit-matrix :is(thead,tbody) tr>:not(:first-child,:last-child){
+   text-align:center!important;text-align-last:auto!important;vertical-align:middle!important;
+ }
+ html body main#contenu[data-section=governance] table.deposit-matrix td:not(:first-child,:last-child)>.dot{
+   display:block!important;margin-inline:auto!important;
+ }
+ html body main#contenu[data-section=governance] table.deposit-matrix thead th:not(:first-child,:last-child) .tri-col{
+   justify-content:center!important;align-items:center!important;text-align:center!important;
+ }
+ html body main#contenu[data-section=governance] table.deposit-matrix td:last-child{
+   text-align:end!important;font-variant-numeric:tabular-nums;
+ }
+ html body main#contenu[data-section=governance] table.deposit-matrix tbody tr:is(:hover,:focus-within)>:not(:first-child){
+   background:color-mix(in srgb,var(--paper-raised) 70%,var(--accent-lavis))!important;
+ }
+}

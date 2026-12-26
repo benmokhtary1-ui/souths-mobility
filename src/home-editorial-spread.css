@@ -352,3 +352,6 @@
 @media screen and (max-width:345px){
   #contenu[data-section=home] .opening-history-points>div{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Context alongside African key figures, using the existing quiet visual hierarchy. */
+html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .home-metric-context{font-size:var(--reference-size);font-weight:400;color:var(--ink-soft);line-height:1.4;overflow-wrap:anywhere;margin:.18rem 0 .3rem}

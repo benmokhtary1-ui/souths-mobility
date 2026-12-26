@@ -437,7 +437,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       {mode==='data' ? <>
       <QuickContents lang={lang} group="comparison"/>
       <NationalComparisonExplorer lang={lang} exportRows={exportRows}/>
-      <p className="orientation-lead" data-reading-bridge="comparison">{L("Le rapprochement de deux mesures nationales documente les particularités des sources et de leur périmètre. Une comparaison transversale d’indicateurs permet d’aborder une autre question, celle des relations statistiques observables entre plusieurs pays. Ces associations peuvent nourrir des hypothèses dont la validation nécessite des éléments empiriques supplémentaires.","Comparing two national measures documents the particularities of their sources and scope. Cross-country comparison addresses a different question, namely the statistical relationships observable across several countries. These associations may inform hypotheses whose validation requires additional empirical evidence.")}</p>
+      <p className="orientation-lead" data-reading-bridge="comparison">{L("Une fois les mesures nationales rapprochées et leurs différences de définition explicitées, la comparaison d’indicateurs entre pays ouvre une autre question : quels phénomènes varient ensemble ? Ces associations peuvent orienter des hypothèses, mais leur validation requiert des observations supplémentaires et une analyse des mécanismes à l’œuvre.","Once national measures and their differences in definition are established, comparing indicators across countries opens a further question: which phenomena vary together? These associations may guide hypotheses, but testing them requires further observations and analysis of the mechanisms involved.")}</p>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>
@@ -762,8 +762,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
             {L("Ce que le croisement avec la norme révèle", "What the overlay with the standard reveals")}
           </p>
           <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
-            "Dans les 47 dossiers, 42 mentionnent la citoyenneté, 40 le pays de naissance et 7 la date d’arrivée. Sans date, on distingue mal une installation récente d’une installation ancienne. La présence d’une question ne suffit pas à établir le taux de réponse, la qualité du codage ou les raisons de son omission ailleurs.",
-            "Among 47 records, 42 cover citizenship, 40 country of birth and 7 the date of arrival. Without a date, recent and long-standing residence are hard to distinguish. Question presence alone cannot establish response rates, coding quality or reasons for omission elsewhere."
+            "Dans les 47 dossiers, 42 mentionnent la citoyenneté (5 sans cette question), 40 le pays de naissance (7 sans cette question) et 7 la date d’arrivée (40 sans cette question). Sans date, on distingue mal une installation récente d’une installation ancienne. La présence d’une question ne suffit pas à établir le taux de réponse, la qualité du codage ou les raisons de son omission ailleurs.",
+            "Among 47 records, 42 cover citizenship (5 without this question), 40 country of birth (7 without it) and 7 the date of arrival (40 without it). Without a date, recent and long-standing residence are hard to distinguish. Question presence alone cannot establish response rates, coding quality or reasons for omission elsewhere."
             )}</Prose>
         </div>
         <Sources lang={lang} items={[L(
@@ -833,7 +833,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         </AfricanCounterpoint>
       </Reveal>
 
-      <p className="orientation-lead" data-chart-reading="census-to-indicators">{L('Les comparaisons précédentes permettent de distinguer la disponibilité d’une source, le contenu d’un questionnaire et l’harmonisation statistique. Le cadre d’indicateurs qui suit précise les concepts à mobiliser pour mesurer et comparer les phénomènes.','The preceding comparisons distinguish source availability, questionnaire content and statistical harmonisation. The indicator framework below clarifies which concepts can be used to measure and compare these phenomena.')}</p>
+      <p className="orientation-lead" data-chart-reading="census-to-indicators">{L('Les comparaisons précédentes distinguent la disponibilité d’une publication, le contenu effectif du questionnaire et l’harmonisation des valeurs. Le cadre d’indicateurs précise ensuite les notions à documenter pour mesurer ces phénomènes et établir des comparaisons.','The preceding comparisons distinguish publication availability, the actual contents of questionnaires and harmonisation of values. The indicator framework then clarifies which concepts need to be documented to measure and compare these phenomena.')}</p>
       <IndicatorsMatrix
         text={text} lang={lang}
         expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}

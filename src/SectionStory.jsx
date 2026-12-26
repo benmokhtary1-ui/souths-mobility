@@ -8,7 +8,7 @@ import {labourSeries, voicesURL} from './data/africanEvidence.js';
 import {visa2026, visaSource} from './data/visa2026.js';
 import {treatyLists} from './data/treatyLists.js';
 import {BILATERAL_META} from './data/bilateralMeta.js';
-import {nationalTotals} from './data/nationalIndex.js';
+import {nationalTotals} from './data/nationalMapIndex.js';
 import {recNames} from './data/communities.js';
 
 const countries=scopeCountries('all');

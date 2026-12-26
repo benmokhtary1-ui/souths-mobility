@@ -2,7 +2,7 @@ import {faireL,tr} from "./i18n/tr";
 import {remittanceContext,remittanceReferences} from "./data/remittanceContext.js";
 import Sources from "./Sources.jsx";
 import {useState,useEffect} from "react";
-import {Database,Compass,ExternalLink,FileText,Mic,ChevronDown,PlayCircle,Quote,Check,Copy} from "lucide-react";
+import {Database,Compass,ExternalLink,ArrowRight,FileText,Mic,ChevronDown,PlayCircle,Quote,Check,Copy} from "lucide-react";
 import {estimationNote,estimateReferences} from "./data/estimationNote.js";
 import {readingFor} from "./data/interpretations.js";
 import {useCorpusRecord} from "./LazyCorpus.jsx";
@@ -139,10 +139,11 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
         <header className="project-intro-heading">
           <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet African Mobility Hub','The African Mobility Hub project')}</span></h1>
           <p className="project-lead">{sectionIntro('about',lang).desc}</p>
+          <a className="about-note-direct project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage intégrale','Read the full framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
         </header>
         <div className="framing-copy">
           <p>{L('Le projet part des réalités des mobilités sur le continent, des données produites par les institutions africaines et des engagements formulés par leurs États et communautés régionales. Il propose ainsi un espace de recherche et de consultation ouvert, où les données, les textes et leurs interprétations peuvent être examinés ensemble.','The project begins with the realities of mobility across the continent, the evidence produced by African institutions and the commitments formulated by their states and regional communities. It thus offers an open space for research and consultation, where data, legal texts and their interpretations can be examined together.')}</p>
-          <p>{L('Pour comprendre le raisonnement qui fonde le Hub,','To understand the argument underpinning the Hub,')} <a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('lisez la note de cadrage','read the framing essay')}</a>. {L('Vous pouvez ensuite consulter','You can then consult')} <a href={L('/fr/a-propos/methode','/en/about/method')}>{L('la méthode de collecte et d’analyse','the data collection and analysis methods')}</a> {L('pour connaître les sources, les définitions et les limites de chaque mesure. La bibliothèque et le glossaire complètent cette démarche.','to understand the sources, definitions and limitations of each measure. The library and glossary support that inquiry.')}</p>
+          <p>{L('La note de cadrage développe les fondements scientifiques et la perspective africaine du projet. La méthode précise ensuite les sources, les définitions et les limites de chaque mesure ; la bibliothèque et le glossaire permettent d’approfondir cette lecture.','The framing essay develops the project’s scientific foundations and African perspective. The methods then explain the sources, definitions and limitations of each measure; the library and glossary provide further reading.')}</p>
         </div>
       </section>}
       {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}

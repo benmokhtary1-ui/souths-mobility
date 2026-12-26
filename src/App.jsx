@@ -72,7 +72,7 @@ const deferredNational=(name,rows=false)=>{
  return function DeferredNational(props){return <React.Suspense fallback={rows?null:<p role="status" className="note-source">{props.lang==='en'?'Loading national sources…':'Chargement des sources nationales…'}</p>}><View {...props}/></React.Suspense>};
 };
 const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),NationalProfileSources=deferredNational('NationalProfileSources'),NationalThemeEvidence=deferredNational('NationalThemeEvidence',true),NationalComparisonExplorer=deferredNational('NationalComparisonExplorer');
-import { nationalIndex, nationalCountryCSVFields } from './data/nationalIndex.js';
+import { nationalMapIndex } from './data/nationalMapIndex.js';
 import {nationalCoverage,nationalCoverageLabels} from './data/nationalCoverage.js';
 
 
@@ -800,7 +800,7 @@ const flagSizes = {
 
 const CountryFlag = ({ iso2, emoji, size = "md", className = "" }) => {
   if (iso2) {
-    return <img src={`/flags/${iso2}.svg`} alt="" className={`inline-block align-middle object-cover ${flagSizes[size] || flagSizes.md} ${className}`} />;
+    return <img src={`/flags/${iso2}.svg`} alt="" loading="lazy" decoding="async" className={`inline-block align-middle object-cover ${flagSizes[size] || flagSizes.md} ${className}`} />;
   }
   const emojiTextSize = size === "sm" ? "text-base" : size === "lg" ? "text-4xl md:text-5xl" : "text-3xl";
   return <span className={`flag-emoji ${emojiTextSize} ${className}`}>{emoji}</span>;
@@ -938,6 +938,7 @@ const MARQUE_TONS = {
 // `isoler` eteint tout sauf une composante. Il sert a l’explication de la marque :
 // montrer l’element dont on parle, dans la figure entiere, vaut mieux qu’une
 // legende qui renvoie a un detail que le lecteur doit retrouver seul.
+const brandLandPath=Object.values(africaCountryPaths).join(' ');
 const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null }) => {
   const t = MARQUE_TONS[tone] || MARQUE_TONS.paper;
   // La composante dont on parle garde sa couleur, les autres passent au gris.
@@ -967,7 +968,7 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
       <g transform="translate(25.87444 21.12067) scale(0.04796)"
          fill={teinte('afrique', t.afrique)} stroke={teinte('afrique', t.afrique)}
          strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        {Object.entries(africaCountryPaths).map(([id, d]) => <path key={id} d={d} />)}
+        <path d={brandLandPath} />
       </g>
     </svg>
   );
@@ -1416,7 +1417,7 @@ const PRINT_CITATION = {
 // Dossier PDF « profil pays » : document conçu pour l’impression, indépendant de
 // la mise en page écran. Dense, sur une page si possible, avec identité et référence.
 // ----------------------------------------------------------------------------
-const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl }) => {
+const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl,nationalEntry }) => {
   if (!display) return null;
   const iso = display.iso2;
   const openness = iso ? visaOpenToAllAfrica[iso] : null;
@@ -1438,7 +1439,7 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl }) 
     return `${formatNumber(n, lang)}${liant}${suffix}`;
   };
 
-  const n=display.iso2?nationalIndex[display.iso2]:null;
+  const n=nationalEntry;
   const kpis = [
     ...(display.iso2?[{lbl:L('Observation nationale','National observation'),val:n?.primary?nationalValue(n.primary.source,lang):'—'}]:[]),
     { lbl: L('Stock estimé UN DESA (2024)', 'UN DESA estimated stock (2024)'), val: formatNumber(display.stock, lang) },
@@ -1631,6 +1632,8 @@ const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl }) 
   );
 };
 
+// Full provenance is loaded only in the print-ready country view, never at landing.
+const DeferredPdfCountryDossier=React.lazy(()=>import('./data/nationalIndex.js').then(({nationalIndex})=>({default:props=><PdfCountryDossier {...props} nationalEntry={nationalIndex[props.display?.iso2]}/> })));
 const PrintCitationFooter = ({lang,sectionLabel,siteUrl}) => {
   const printDate = new Date().toLocaleDateString(tr({ fr: 'fr-FR', en: 'en-US' }, lang), { year: 'numeric', month: 'long', day: 'numeric' });
   return (
@@ -2969,7 +2972,7 @@ const atlasReference = (key,lang)=>{
 const AtlasNavigation = React.createContext(null);
 const NATIONAL_ATLAS_LAYERS=[
  {cle:'national-coverage',question:{fr:'Couverture et définitions nationales',en:'National coverage and definitions'},ind:()=>({
-  key:'national-coverage',label:{fr:'Observations nationales',en:'National observations'},unit:'',get:c=>nationalCoverage(nationalIndex[c.iso2]),
+  key:'national-coverage',label:{fr:'Observations nationales',en:'National observations'},unit:'',get:c=>nationalCoverage(nationalMapIndex[c.iso2]),
   categories:[
     {key:'both',color:'#147c74',label:nationalCoverageLabels.both},
     {key:'birth',color:'#68bca8',label:nationalCoverageLabels.birth},
@@ -2982,7 +2985,7 @@ const NATIONAL_ATLAS_LAYERS=[
  ...['birth','citizenship'].map(basis=>({
   cle:'national-'+basis,question:basis==='birth'?{fr:'Personnes nées à l’étranger · données nationales',en:'Foreign-born people · national data'}:{fr:'Résidents de nationalité étrangère · données nationales',en:'Foreign-citizen residents · national data'},
   ind:()=>({key:'national-'+basis,label:basis==='birth'?{fr:'Naissance / durée de vie · personnes',en:'Birthplace / lifetime · people'}:{fr:'Nationalité étrangère · personnes',en:'Foreign citizenship · people'},unit:'',
-    get:c=>nationalIndex[c.iso2]?.[basis]?.source.value??NaN,
+    get:c=>nationalMapIndex[c.iso2]?.[basis]?.source.value??NaN,
     hint:{fr:'Dernières observations nationales identifiées ; millésimes, population et champs différents.',en:'Latest located national observations; years, population and scope differ.'},
     plain:{fr:'Cartographie documentaire de chiffres nationaux, pas un classement à date commune. Les millésimes et les univers varient ; aucune somme continentale ni comparaison de tendance n’est calculée.',en:'Documentary map of national counts, not a same-date ranking. Dates and universes vary; no continental total or trend comparison is computed.'}})
  }))
@@ -3053,7 +3056,8 @@ function AtlasRoutes({lang,go,corridorContent,corridorFailed,focal=false}){
   </section>;
 }
 
-const TabAtlas=React.lazy(()=>import('./PageAtlas.jsx'));
+const loadAtlasPage=()=>import('./PageAtlas.jsx');
+const TabAtlas=React.lazy(loadAtlasPage);
 const PageProfile=React.lazy(()=>import('./PageProfile.jsx'));
 
 const AtlasJump = ({lang,layer,label}) => {
@@ -3680,7 +3684,9 @@ const TabGlossary=React.lazy(loadGlossaryPage);
 
 
 
-const TabAbout=React.lazy(()=>import('./PageAbout.jsx'));
+const loadAboutPage=()=>import('./PageAbout.jsx');
+const TabAbout=React.lazy(loadAboutPage);
+const routePreloads={data:loadEvidencePage,atlas:loadAtlasPage,mobilites:loadMobility,governance:loadGovernance,about:loadAboutPage};
 
 // ============================================================================
 // 4. COMPOSANT PRINCIPAL (App)
@@ -3834,7 +3840,8 @@ function nextSubsection(lang,tab,topic){
   if(next)return target(next[0],L(next[1],next[2]));
  }
  if(tab==='about'){
-  if(topic==='about'||topic==='projectNote')return target('methodology',L('Méthode de collecte et d’analyse','Data collection and analysis methods'));
+  if(topic==='about')return target('projectNote',L('Note de cadrage intégrale','Full framing essay'));
+  if(topic==='projectNote')return target('methodology',L('Méthode de collecte et d’analyse','Data collection and analysis methods'));
   if(topic==='methodology')return target('library',L('Bibliothèque','Reference library'));
   if(topic==='library')return target('glossary',L('Glossaire','Glossary'));
   return null;
@@ -4315,7 +4322,8 @@ export default function App() {
   };
 
   // --- Exports CSV de tous les jeux de données affichés ---------------------
-  const exportCountriesCSV = () => {
+  const exportCountriesCSV = async () => {
+    const {nationalCountryCSVFields}=await import('./data/nationalIndex.js');
     const rows = currentCountries.map(c => ({
       id: c.id, iso2: c.iso2, country_fr: c.name?.fr, country_en: c.name?.en, au_region:countryRegionMap[c.id],
       ...nationalCountryCSVFields(c.iso2),
@@ -4548,14 +4556,14 @@ export default function App() {
           </div>
         </div>
 
-        <SectionNav items={navigation} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
+        <SectionNav preload={id=>routePreloads[id]?.()} items={navigation} hrefFor={id=>viewPath({lang,tab:id==='data'?'evidence':id,detail:id==='mobilites'?'corridors':null})} page={showModal?null:activeTab==='evidence'?'data':['sources','data'].includes(activeTab)||(activeTab==='about'&&activeResourceTab!=='about')||(activeTab==='mobilites'&&voletMobilites!=='corridors')||(activeTab==='governance'&&activeSdgzTab!=='au')?null:activeTab} active={['sources','evidence'].includes(activeTab)?'data':activeTab} go={id=>{if(id==='mobilites')setVoletMobilites('corridors');if(id==='governance')setActiveSdgzTab('au');if(id==='about')setActiveResourceTab('about');setShowModal(false);setActiveTab(id==='data'?'evidence':id)}} lang={lang}>
           {!showModal && <ReadingIndex key={[activeTab, activeResourceTab, activeSdgzTab, voletMobilites, lang].join('/')}
             section={activeTab==='evidence'?tr({fr:'Vérification',en:'Evidence check'},lang):
               activeTab==='sources'?tr({fr:'Base de données',en:'Database'},lang):
               activeTab==='data'?tr({fr:'Comparateur',en:'Compare indicators'},lang):
               activeTab==='governance'?governanceTitle(activeSdgzTab,lang):
               activeTab==='mobilites'?tr(VOLETS_MOBILITES[voletMobilites],lang):
-              activeTab==='about'?(activeResourceTab==='projectNote'?tr({fr:'Note de projet',en:'Project note'},lang):activeResourceTab==='library'?tr({fr:'Bibliothèque',en:'Library'},lang):activeResourceTab==='glossary'?tr({fr:'Glossaire',en:'Glossary'},lang):tr({fr:'À propos et méthode',en:'About and method'},lang)):
+              activeTab==='about'?(activeResourceTab==='projectNote'?tr({fr:'Note de cadrage',en:'Framing essay'},lang):activeResourceTab==='methodology'?tr({fr:'Méthode',en:'Methods'},lang):activeResourceTab==='library'?tr({fr:'Bibliothèque',en:'Library'},lang):activeResourceTab==='glossary'?tr({fr:'Glossaire',en:'Glossary'},lang):tr({fr:'Présentation',en:'Overview'},lang)):
               tr(navigation.find(row=>row.id===activeTab)?.label,lang)}
             lang={lang} />}
         </SectionNav>
@@ -4601,8 +4609,8 @@ export default function App() {
             {(() => {
               const resourceSwitch = (
                 <nav className="bascule-groupe section-switch resource-subnav" aria-label={tr({fr:'À propos',en:'About'},lang)}>
-                  {[['about','À propos','About'],['library','Bibliothèque','Library'],['glossary','Glossaire','Glossary']].map(([id,fr,en])=>
-                    <RouteChoice key={id} href={viewPath({lang,tab:'about',detail:segmentDuVolet('about',id,lang)})} className="couche-btn" data-actif={activeResourceTab===id||(id==='about'&&['methodology','projectNote'].includes(activeResourceTab))} current={activeResourceTab===id?'page':id==='about'&&['methodology','projectNote'].includes(activeResourceTab)?'location':undefined} onChoose={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</RouteChoice>)}
+                  {[['about','Présentation','Overview'],['projectNote','Note de cadrage','Framing essay'],['methodology','Méthode','Methods'],['library','Bibliothèque','Library'],['glossary','Glossaire','Glossary']].map(([id,fr,en])=>
+                    <RouteChoice key={id} href={viewPath({lang,tab:'about',detail:segmentDuVolet('about',id,lang)})} className="couche-btn" data-about-view={id} data-actif={activeResourceTab===id} current={activeResourceTab===id?'page':undefined} onChoose={()=>setActiveResourceTab(id)}>{tr({fr,en},lang)}</RouteChoice>)}
                 </nav>
 
               );
@@ -4643,7 +4651,7 @@ export default function App() {
       </main>
 
       {/* Dossier PDF dédié : seul élément imprimé quand la fiche pays est ouverte. */}
-      {showModal && <PdfCountryDossier siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} />}
+      {showModal && <React.Suspense fallback={null}><DeferredPdfCountryDossier siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} /></React.Suspense>}
 
       {showModal && (
         <main id="contenu" tabIndex={-1} aria-labelledby="country-name" data-section="atlas"
@@ -4692,6 +4700,7 @@ export default function App() {
               <div className="grid gap-2 mb-4 text-sm" style={{color:'var(--reserve-douce)'}}>
                 {[
                   ['sources',null,'Sources et indicateurs','Sources and indicators'],
+                  ['about','projectNote','Note de cadrage','Framing essay'],
                   ['about','library','Bibliothèque','Library'],
                   ['about','methodology','Méthode et calculs','Methods and calculations']
                 ].map(([tab,section,fr,en])=>

@@ -2,7 +2,9 @@ import { africaCountryPaths, AFRICA_VIEWBOX, AFRICA_PETITS_ETATS } from '../afri
 import { thresholds, interval } from '../editorial.js';
 import { census2020Status, censusByCountry } from '../censusData.js';
 
-const tones=['C6EAE2','87CDBF','41A496','147C74','074D50'];
+// Resolved web Atlas colours (carte-continent, day and night), preserving
+// the identical classes, cut points and missing-data distinction on paper.
+const tones=['DAF7E8','99E1BC','49BC8A','18825A','075039'];
 const censusColors={conducted:'2F5D46',late:'5A6C9C',started:'C8892B',planned:'8A5A16',none:'7A2E2E'};
 
 // Reuse the screen map's continental cut points even when only one region is selected.
@@ -22,7 +24,7 @@ export function atlasMap(all,items,key,lang,unit) {
   const bins=key==='census'?Object.keys(censusColors).map(k=>({
     color:censusColors[k],label:census2020Status[k][lang],match:v=>v===k
   })):tones.map((color,i)=>({color,label:range(i),match:v=>interval(v,cuts)===i}));
-  const other={color:'BDC5CC',label:lang==='en'?'No data':'Donnée absente',match:()=>true};
+  const other={color:'A4ACB9',label:lang==='en'?'No data':'Donnée absente',match:()=>true};
   bins.push(other);
   const colors={};
   for(const c of items){

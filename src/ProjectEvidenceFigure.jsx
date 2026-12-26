@@ -1,4 +1,5 @@
 import React from 'react';
+import DestinationDistribution from './DestinationDistribution.jsx';
 import {faireL} from './i18n/tr.js';
 import {INTRA_AFRICAIN_UA as intra} from './data/mondeData.js';
 import {scopeCountries} from './data/atlasScope.js';
@@ -20,11 +21,12 @@ export default function EvidenceFigure({id,lang,sources}) {
     </div>)}</div>
     <div className="proof-key"><span>{L('Dans les 54 pays étudiés','Within the 54-country scope')}</span><span>{L('Hors de ce périmètre','Outside this scope')}</span></div>
     <p className="proof-limit">{L('Chaque barre représente la répartition des migrants originaires des 54 pays entre deux destinations : au sein de ce périmètre ou en dehors. Ces stocks à trois dates ne mesurent ni les passages répétés ni les mobilités de courte durée.','Each bar shows the distribution of migrants originating in the 54 countries between two destinations: within this scope or outside it. These stocks at three dates measure neither repeated crossings nor short-term mobility.')}</p>
+    <DestinationDistribution lang={lang} omitIntra showScope={false}/>
   {sources}</figure>;
   if(id==='rights') return <figure className="chapter-figure">
     <figcaption>{L('Conventions africaines de protection','African protection conventions')} <span>1969–2009</span></figcaption>
     <div className="proof-timeline"><div><b>1969</b><span>{L('Convention de l’OUA sur les réfugiés','OAU Refugee Convention')}</span><small>{L('Protection transfrontalière élargie','Broader cross-border protection')}</small></div><div><b>2009</b><span>{L('Convention de Kampala','Kampala Convention')}</span><small>{L('Protection des déplacés internes','Protection of internally displaced persons')}</small></div></div>
-    <div className="proof-row"><div className="proof-row-label"><span>{L('Dépôts recensés pour Kampala','Recorded Kampala deposits')}</span><strong>{deposits('kampala')}/{countryScope.length}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:deposits('kampala')/countryScope.length*100+'%'}}/></div><small>{L('Liste UA du 8 juillet 2024','AU list dated 8 July 2024')}</small></div>
+    <div className="proof-row"><div className="proof-row-label"><span>{L('Dépôts recensés pour Kampala','Recorded Kampala deposits')}</span><strong>{deposits('kampala')}/{countryScope.length}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:deposits('kampala')/countryScope.length*100+'%'}}/></div><small>{L('Liste UA du 8 juillet 2024','AU list dated 8 July 2024')} · {countryScope.length-deposits('kampala')} {L('sans dépôt recensé','without a recorded deposit')}</small></div>
     <p className="proof-limit">{L('Le dépôt documente un engagement juridique, pas l’accès effectif à la protection.','A deposit documents a legal commitment, not effective access to protection.')}</p>
   {sources}</figure>;
   if(id==='integration') return <figure className="chapter-figure">
@@ -34,7 +36,7 @@ export default function EvidenceFigure({id,lang,sources}) {
       <small>Afrobarometer · {Object.keys(voices).length} {L('pays','countries')}</small>
     </div>
     <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts','Free Movement Protocol · deposits')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
-    <p className="proof-limit">{L('Les deux pourcentages proviennent de questions d’enquête distinctes : ils ne permettent pas de déduire une réponse individuelle. Le nombre de dépôts, lui, renseigne sur le seuil d’entrée en vigueur du protocole continental ; des accords régionaux peuvent déjà conférer des droits.','The two percentages come from distinct survey questions and do not establish any individual response. The deposit count relates to the entry-into-force threshold of the continental protocol; regional agreements may already confer rights.')}</p>
+    <p className="proof-limit">{L('Pour la première question, 40 % sont favorables aux restrictions et environ 4 % relèvent d’autres modalités ou des arrondis. Les deux pourcentages proviennent de questions d’enquête distinctes : ils ne permettent pas de déduire une réponse individuelle. Le nombre de dépôts, lui, renseigne sur le seuil d’entrée en vigueur du protocole continental ; des accords régionaux peuvent déjà conférer des droits.','For the first question, 40% favour restrictions and about 4% reflect other responses or rounding. The two percentages come from distinct survey questions and do not establish any individual response. The deposit count relates to the entry-into-force threshold of the continental protocol; regional agreements may already confer rights.')}</p>
   {sources}</figure>;
   const rows=censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key));
   return <figure className="chapter-figure">

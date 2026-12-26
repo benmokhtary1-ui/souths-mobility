@@ -1,4 +1,7 @@
+import {globalContext,WORLD_CONTEXT} from './data/globalContext.js';
 import DataTableViewport from './DataTableViewport.jsx';
+import DestinationDistribution from './DestinationDistribution.jsx';
+import EuropeanAdministrativeEvidence from './EuropeanAdministrativeEvidence.jsx';
 import {tr,faireL} from "./i18n/tr";
 import {MobilityStory} from "./SectionStory.jsx";
 import React,{useMemo} from "react";
@@ -152,19 +155,22 @@ const TabForced = ({ text, lang, children, context }) => {
       {children}
       {context}
       <section id="forced-stock" className="mobility-proof dossier-anchor">
-        <h2>{L('Les personnes encore déplacées dans leur propre pays','People still displaced within their own country')}</h2>
+        <h2>{L('De l’échelle mondiale aux situations africaines','From global scale to African realities')}</h2>
+        <p>{globalContext(lang).refugees}</p><p>{globalContext(lang).displacement}</p>
+        <Sources lang={lang} items={[unhcrFigureSource,idmcFigureSource]}/>
+        <h3>{L('Les personnes encore déplacées dans leur propre pays','People still displaced within their own country')}</h3>
         <MobilityBars lang={lang} items={[
           {label:L('Conflits','Conflict'),variable:'conflict',value:data.totalConflict,text:fmt(data.totalConflict)},
           {label:L('Catastrophes','Disasters'),variable:'disaster',value:data.totalDisaster,text:fmt(data.totalDisaster)}
         ]} caption={L(`Sommes observées de personnes encore déplacées fin 2025 · IDMC · conflits ${data.coverageConflict}/54 ; catastrophes ${data.coverageDisaster}/54 pays renseignés`,`Sums of observed people still displaced at end-2025 · IDMC · conflict ${data.coverageConflict}/54; disaster ${data.coverageDisaster}/54 countries reported`)} sources={[idmcFigureSource]}/>
-        <p>{L('Les périmètres de couverture diffèrent ; ces sommes ne sont pas des totaux exhaustifs du continent. Ces stocks ne sont pas des franchissements de frontière, ni des personnes à additionner sans contrôle des doubles comptes.','Coverage differs; these sums are not exhaustive continental totals. These stocks are not border crossings, nor counts to add without checking overlap.')}</p>
+        <p>{L('Les périmètres de couverture diffèrent ; ces sommes ne sont pas des totaux exhaustifs du continent. Les pays non renseignés ne sont pas considérés comme n’ayant aucun déplacement. Ces stocks ne sont pas des franchissements de frontière, ni des personnes à additionner sans contrôle des doubles comptes. Il serait donc trompeur d’en calculer une répartition par cause comme s’il s’agissait d’un total unique.','Coverage differs; these sums are not exhaustive continental totals. Countries without observations are not assumed to have no displacement. These stocks are not border crossings, nor counts to add without checking overlap. Calculating shares by cause as if they formed a single total would therefore be misleading.')}</p>
       </section>
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Déplacement forcé dans le monde","en":"Forced displacement worldwide"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"Selon le rapport de novembre 2026 du HCR, 118,2 millions de personnes dans le monde demeuraient déplacées de force fin juin, du fait de persécutions, conflits, violences, violations des droits humains ou événements troublant gravement l’ordre public. Cette estimation provisoire n’inclut pas l’ensemble des déplacements dus aux catastrophes. L’apatridie est une catégorie juridique distincte, sans déplacement nécessaire. Les tableaux africains présentés ici mobilisent les millésimes 2014, 2024 et fin 2025, non ce total mondial.","en":"According to UNHCR’s November 2026 report, 118.2 million people worldwide remained forcibly displaced at the end of June due to persecution, conflict, violence, human rights violations or events seriously disturbing public order. This provisional estimate does not encompass all disaster displacement. Statelessness is a separate legal category and does not necessarily imply displacement. The African tables presented here use 2014, 2024 and end-2025 reference years, not this global total."},lang)}</Prose>
         <Sources lang={lang} items={[{"label":"UNHCR — Mid-Year Trends 2026","url":"https://www.unhcr.org/media/mid-year-trends-2026"},{"label":"UNHCR — Global Trends 2025","url":"https://www.unhcr.org/media/global-trends-report-2025"}]} />
       </section>
-      <p className="orientation-lead" data-reading-bridge="forced">{L('L’ampleur des déplacements observés ne renseigne que partiellement sur leur distribution géographique. Le rapprochement des situations nationales doit notamment distinguer les territoires où des personnes demeurent déplacées à l’intérieur de leur propre pays et ceux où sont enregistrées ou accueillies des populations en quête de protection, sachant qu’un même pays peut connaître ces différentes situations.','The scale of recorded displacement provides only a partial account of its geographical distribution. Comparison of national situations must distinguish territories where people remain internally displaced from those where populations seeking protection are registered or hosted, recognising that the same country may face several of these situations.')}</p>
+      <p className="orientation-lead" data-reading-bridge="forced">{L('Les effectifs mondiaux et africains précédents situent les ordres de grandeur. Leur répartition par pays permet d’examiner des situations différentes : celles des populations encore déplacées au sein de leur pays et celles des populations qui y sont accueillies ou enregistrées en quête de protection. Un même pays peut connaître plusieurs de ces situations.','The preceding global and African counts establish orders of magnitude. Their distribution by country brings distinct situations into view: populations still displaced within their country and populations registered or hosted there in need of protection. A country may face several of these situations.')}</p>
       {/* Classements */}
       <Reveal anchor="forced-country-ranking" delay={30} className="bg-white border border-slate-200 p-8 md:p-10 dossier-anchor">
         <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
@@ -256,7 +262,7 @@ const TabForced = ({ text, lang, children, context }) => {
 
               <CsvButton atEnd onClick={exportCSV} label={L('Mobilités contraintes (CSV)', 'Forced mobility (CSV)')} />
 
-      <p className="orientation-lead" data-reading-bridge="protection">{L('L’analyse des effectifs doit être prolongée par un examen des cadres qui organisent la protection. Les engagements internationaux et africains des États, ainsi que leurs procédures nationales, renseignent sur les droits reconnus aux populations concernées, sans que leur seul dénombrement permette d’apprécier leur accès effectif à ces droits.','Analysis of population counts must be complemented by examination of the frameworks governing protection. States’ international and African commitments, alongside national procedures, document the rights recognised for the populations concerned; counts alone cannot establish actual access to those rights.')}</p>
+      <p className="orientation-lead" data-reading-bridge="protection">{L('La répartition des populations concernées renvoie aux cadres qui organisent leur protection. Les engagements internationaux et africains des États, ainsi que les procédures nationales, renseignent sur les droits reconnus. Apprécier leur accès effectif requiert également des observations relatives à l’application de ces dispositions.','The distribution of affected populations raises questions about the frameworks governing protection. States’ international and African commitments, alongside national procedures, document the recognised rights. Assessing actual access also requires evidence on the application of those provisions.')}</p>
       <section id="forced-rights" className="mobility-legal dossier-anchor"><h2>{L('Les engagements conventionnels','Treaty commitments')}</h2>
         <BandeChiffres lang={lang} chiffres={[
           { valeur: `${data.kampalaRatified}/${data.total}`,
@@ -530,6 +536,7 @@ const TabLabour = ({ text, lang, children, context }) => {
       <CsvButton atEnd onClick={exportCSV} label={L('Conventions OIT (CSV)', 'ILO conventions (CSV)')} />
 
       {context}
+      <p className="orientation-lead">{globalContext(lang).labour} <a href={WORLD_CONTEXT.labour.source}>OIT / ILO · 2022</a>.</p>
       <LabourTrend lang={lang} exportRows={exportRows} />
       <div className="inline-reading-note" id={L('comparabilite-des-editions-statistiques','comparability-across-statistical-editions')}>
         <Prose className="text-start" lang={lang}>{L(
@@ -596,7 +603,7 @@ const TabLabour = ({ text, lang, children, context }) => {
       </EditorialDepth>
       <p className="mobility-reading">{L('La série du JLMP décrit une population active, pas le nombre de postes occupés ni les conditions d’emploi. Pour anticiper les besoins, il faut aussi examiner la démographie et les marchés du travail.','The JLMP series describes a labour force, not the number of jobs held or employment conditions. Anticipating needs also requires examining demography and labour markets.')}</p>
       <StrategicMobilityReading view="travail" lang={lang} />
-      <p className="orientation-lead" data-reading-bridge="labour">{L('La participation au marché du travail n’épuise pas l’analyse des relations économiques engendrées par les mobilités. Une partie des ressources circule entre les sociétés d’installation et d’origine. Le montant des transferts reçus et leur poids dans le produit intérieur brut éclairent, à cet égard, deux dimensions distinctes des échanges financiers.','Labour-market participation does not encompass the full range of economic relationships associated with mobility. Some resources circulate between societies of residence and origin. In this regard, the amount of remittances received and their share of gross domestic product illuminate two distinct dimensions of financial exchange.')}</p>
+      <p className="orientation-lead" data-reading-bridge="labour">{L('Les mobilités de travail ont aussi des implications pour les économies des territoires d’origine et de résidence. Les transferts personnels en constituent une dimension. Pour apprécier leur importance, il convient de distinguer le volume reçu dans chaque pays du poids de ce montant dans son produit intérieur brut : ces deux mesures éclairent des réalités complémentaires.','Labour mobility also has implications for the economies of places of origin and residence. Personal remittances constitute one dimension. To assess their importance, distinguish the volume received by a country from its weight in that country’s GDP: the measures illuminate complementary realities.')}</p>
       <div id="labour-remittances" tabIndex={-1} className="mobility-remittance-analysis max-w-4xl mx-auto text-sm leading-relaxed">
         <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
         <p>{L('Pour la comparaison à millésime commun de 2024, les WDI (Banque mondiale) additionnent les transferts personnels et la rémunération des salariés selon la balance des paiements. Ces séries harmonisées ne se limitent pas aux envois de fonds effectués par des migrants résidents.','For the common-year 2024 comparison, World Bank WDI include personal transfers and compensation of employees under balance-of-payments definitions. These harmonised series are not limited to remittances sent by resident migrants.')}</p>
@@ -605,12 +612,13 @@ const TabLabour = ({ text, lang, children, context }) => {
           <MobilityBars lang={lang} unit="usd-bn" items={['eg','ng','ma','gm'].map(iso=>{const name=nm(Object.values(countryData).flat().find(c=>c.iso2===iso)),v=usdAt(iso,2024);return {label:name,href:chartProfile(lang,name),value:v,text:Number.isFinite(v)?(v/1e9).toLocaleString(lang,{maximumFractionDigits:2})+' '+L('Md USD','bn USD'):'—'}})} caption={L('Montants reçus · USD courants · 2024','Amounts received · current USD · 2024')} sources={[USD_SOURCE]}/>
           <MobilityBars lang={lang} unit="percent" items={['eg','ng','ma','gm'].map(iso=>{const c=Object.values(countryData).flat().find(c=>c.iso2===iso),v=remittanceAt(c,2024),name=nm(c);return {label:name,href:chartProfile(lang,name),value:v,text:Number.isFinite(v)?pourCent(Number(v.toFixed(1)),lang):'—'}})} caption={L('Part du PIB · 2024','Share of GDP · 2024')} sources={[remittanceReferences[0]]}/>
         </div>
-        <p>{L('En 2024, l’Égypte arrive en tête en montant parmi les pays comparables, suivie du Nigeria et du Maroc ; la Gambie représente la part du PIB la plus élevée. Les montants éclairent les besoins d’infrastructures de paiement ; la part du PIB situe le poids des transferts dans l’économie. Les deux mesures ne renseignent pas leur répartition entre ménages ni leur contribution au développement.','In 2024, Egypt leads in amount among comparable countries, followed by Nigeria and Morocco; The Gambia has the highest GDP share. Amounts inform payment infrastructure needs; GDP share shows the weight of remittances in the economy. Neither measure establishes distribution among households or the contribution to development.')}</p>
+        <p>{L('En 2024, l’Égypte arrive en tête en montant parmi les pays comparables, suivie du Nigeria et du Maroc ; la Gambie représente la part du PIB la plus élevée. Les montants éclairent les besoins d’infrastructures de paiement ; le ratio au PIB situe le poids des transferts dans l’économie. Il ne constitue pas une décomposition du PIB : son complément à 100 % ne mesure pas les autres composantes de la richesse produite. Les deux mesures ne renseignent pas leur répartition entre ménages ni leur contribution au développement.','In 2024, Egypt leads in amount among comparable countries, followed by Nigeria and Morocco; The Gambia has the highest GDP share. Amounts inform payment infrastructure needs; the GDP ratio shows the weight of remittances in the economy. It is not a decomposition of GDP: its complement to 100% does not measure other components of economic output. Neither measure establishes distribution among households or the contribution to development.')}</p>
         <AtlasJump lang={lang} layer="argent-usd" label={L("Atlas · Transferts : montants et part du PIB","Atlas · Remittances: amounts and GDP share")}/>
         <h3 className="reading-subheading">{L('Mesures nationales et définitions','National measures and definitions')}</h3>
         <p>{mobilityAnalysis('remittances',lang).nationalExample}</p>
         <Sources lang={lang} items={mobilityAnalysis('remittances',lang).nationalRefs}/>
         <h3 className="reading-subheading">{L('Coût des envois et accès aux services','Transfer costs and access to services')}</h3>
+        <p>{globalContext(lang).remittances} <a href={WORLD_CONTEXT.remittances.source}>WDI · 2024</a>.</p>
         {mobilityAnalysis('remittances',lang).lead.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
         <Sources lang={lang} items={mobilityAnalysis('remittances',lang).refs.filter(r=>!mobilityAnalysis('remittances',lang).nationalRefs.some(n=>n.url===r.url))}/>
       </div>
@@ -803,7 +811,8 @@ const TabClimat = ({ text, lang, children, context }) => {
       {context}
       <section id="climate-stock" className="mobility-proof dossier-anchor">
         <h2>{L('Déplacements internes : catastrophes et conflits','Internal displacement: disasters and conflict')}</h2>
-        <p>{L(`Dans ${nbDomine} des ${nbComparables} pays renseignés pour les deux causes, le stock lié aux catastrophes dépasse celui lié aux conflits. Les catastrophes comprennent aussi les séismes.`,`In ${nbDomine} of ${nbComparables} countries reporting both causes, disaster-related displacement exceeds conflict-related displacement. Disasters also include earthquakes.`)}</p>
+        <p>{globalContext(lang).displacement}</p>
+        <p>{L(`Dans ${nbDomine} des ${nbComparables} pays renseignés pour les deux causes, le stock lié aux catastrophes dépasse celui lié aux conflits ; dans les ${nbComparables-nbDomine} autres, il est inférieur ou égal. Les ${pays.length-nbComparables} pays sans les deux observations sont exclus de cette comparaison. Les catastrophes comprennent aussi les séismes.`,`In ${nbDomine} of ${nbComparables} countries reporting both causes, disaster-related displacement exceeds conflict-related displacement; in the other ${nbComparables-nbDomine}, it is lower or equal. The ${pays.length-nbComparables} countries lacking both observations are excluded from this comparison. Disasters also include earthquakes.`)}</p>
         <MobilityBars lang={lang} items={[
           {label:L('Catastrophes','Disasters'),variable:'disaster',value:totalCata,text:formatNumber(totalCata,lang)},
           {label:L('Conflits','Conflict'),variable:'conflict',value:totalConflit,text:formatNumber(totalConflit,lang)}
@@ -847,7 +856,7 @@ const TabClimat = ({ text, lang, children, context }) => {
 
       <p>{mobilityAnalysis('climat',lang).nationalExample}</p>
       <Sources lang={lang} items={mobilityAnalysis('climat',lang).nationalRefs}/>
-      <p className="orientation-lead" data-reading-bridge="climate">{L('Les écarts observés entre pays ne suffisent pas à expliquer les conditions dans lesquelles les populations se déplacent. Les observations nationales et les enquêtes de terrain apportent, à cet égard, des éléments de contextualisation concernant les vulnérabilités, les ressources des ménages et les possibilités de rester ou de partir.','Differences between countries do not, by themselves, explain the conditions in which populations move. National observations and field studies provide context on vulnerabilities, household resources and opportunities to remain or leave.')}</p>
+      <p className="orientation-lead" data-reading-bridge="climate">{L('La distribution des effectifs met en lumière des écarts nationaux, sans établir à elle seule leurs causes. Les sources nationales et les enquêtes de terrain permettent d’approfondir cette lecture en documentant les vulnérabilités, les ressources des ménages et les possibilités de rester ou de partir.','The distribution of counts highlights national differences without establishing their causes. National sources and field studies allow this analysis to be extended to vulnerabilities, household resources and opportunities to remain or leave.')}</p>
       <FieldNotes lang={lang} topic="climate"/>
       <StrategicMobilityReading view="climat" lang={lang} />
 
@@ -876,17 +885,18 @@ const TabCorridors = ({ text, lang, children, context }) => {
       <section id="corridor-global-context" tabIndex={-1} className="mobility-reading corridor-panorama">
         <span className="corridor-chapter-label">{L("01 · Échelle continentale","01 · Continental scale")}</span>
         <h2>{L('Les mobilités africaines dans le contexte mondial','African mobility in the global context')}</h2>
-        <p>{L('La majorité des migrants internationaux originaires des pays africains résident dans un autre pays du continent. Les estimations à mi-2024 distinguent les personnes originaires de ces 54 pays qui résident dans un autre pays africain de celles établies hors du continent.','Most international migrants originating in African countries live in another country on the continent. The mid-2024 estimates distinguish people originating in these 54 countries who reside in another African country from those living outside the continent.')}</p>
+        <p>{globalContext(lang).originFull} {L('Pour situer cette majorité, il importe également de distinguer les destinations du reste du stock.','Understanding this majority also requires distinguishing the destinations of the remaining stock.')}</p>
         <figure className="corridor-panorama-figure">
           <figcaption>{L('Où résident les migrants internationaux originaires des 54 pays ?','Where do international migrants from the 54 countries live?')}</figcaption>
           <div className="corridor-panorama-total"><strong>{formatNumber(Math.round(INTRA_AFRICAIN_UA.partants/1e5)/10,lang)} {L('millions','million')}</strong><span>{L('de migrants internationaux à mi-2024, toutes destinations confondues','international migrants at mid-2024, across all destinations')}</span></div>
-          <div className="corridor-panorama-share" role="img" aria-label={L(`${formatNumber(INTRA_AFRICAIN_UA.part,lang)} % dans un autre pays africain ; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} % hors du continent.`,`${formatNumber(INTRA_AFRICAIN_UA.part,lang)}% in another African country; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)}% outside the continent.`)}>
+          <div className="corridor-panorama-share" role="img" aria-label={L(`${formatNumber(INTRA_AFRICAIN_UA.part,lang)} % dans un autre des 54 pays ; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} % hors des 54 pays.`,`${formatNumber(INTRA_AFRICAIN_UA.part,lang)}% in another of the 54 countries; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)}% outside the 54 countries.`)}>
             <i style={{width:INTRA_AFRICAIN_UA.part+'%'}}/><i style={{width:INTRA_AFRICAIN_UA.partHorsContinent+'%'}}/>
           </div>
           <dl className="corridor-panorama-breakdown">
-            <div><dt>{L('Dans un autre pays africain','In another African country')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.dansUnAutreEtatUA/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
-            <div><dt>{L('Hors du continent','Outside the continent')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.horsDuContinent/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
+            <div><dt>{L('Dans un autre des 54 pays','In another of the 54 countries')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.dansUnAutreEtatUA/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
+            <div><dt>{L('Hors des 54 pays','Outside the 54 countries')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.horsDuContinent/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
           </dl>
+          <DestinationDistribution lang={lang} omitIntra/>
           <div className="corridor-panorama-history">
             <span>{L('Évolution de la part intra-africaine','Change in the intra-African share')}</span>
             <ol>{INTRA_AFRICAIN_UA.serie.map(({annee,part})=><li key={annee}><bdi>{formatNumber(part,lang)} %</bdi><small>{annee}</small></li>)}</ol>
@@ -896,6 +906,7 @@ const TabCorridors = ({ text, lang, children, context }) => {
         <p>{L(`Le stock intra-africain a augmenté de ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)} % depuis 2020. Cette progression indique une hausse de la population migrante résidente, sans permettre de déduire le nombre de départs ou de passages frontaliers sur la période.`,`The intra-African stock increased by ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)}% since 2020. This growth indicates an increase in the resident migrant population; it does not establish the number of departures or border crossings over the period.`)}</p>
         <p className="corridor-measure-note">{L('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays étudiés, et non la population totale du continent. La part de 64 % publiée par UN DESA pour l’Afrique subsaharienne correspond à un périmètre plus restreint.','The denominator is the entire international migrant population originating in the 54 countries studied, not the continent’s total population. The 64% share published by UN DESA for sub-Saharan Africa refers to a narrower geographical scope.')}</p>
       <EditorialDepth title={L('Comparer les régions du monde et les séries européennes','Compare world regions and European series')}>
+      <EuropeanAdministrativeEvidence lang={lang}/>
       <section className="mobility-reading">
         <h3 data-chapter="" id={L("rester-dans-sa-region-lafrique-parmi-les-autres","staying-within-ones-region-africa-among-the-others")} className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
           {L("Part des migrants internationaux résidant dans leur région d’origine",
@@ -1012,7 +1023,7 @@ const TabCorridors = ({ text, lang, children, context }) => {
       />
       </Reperes>
       </EditorialDepth>
-      <p className="orientation-lead" data-reading-bridge="corridors">{L('Choisissez la question qui vous intéresse. Dans la première carte, le regroupement régional montre la distribution des stocks disponibles à l’échelle des cinq régions ; les filtres par pays permettent d’affiner la comparaison.','Select the question you want to explore. In the first map, the regional matrix shows the distribution of available stocks across the five regions; country filters refine the comparison.')}</p>
+      <p className="orientation-lead" data-reading-bridge="corridors">{L('Du continent aux relations bilatérales, le regroupement régional de la première carte situe la distribution des stocks disponibles entre cinq régions. Les filtres par pays prolongent cette lecture en précisant les lieux d’origine et de résidence.','From continent to bilateral relationships, the first map’s regional grouping situates reported stocks across five regions. Country filters extend this analysis to particular places of origin and residence.')}</p>
       <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} focal/>
       </section>
       <section id="corridor-field-observations" tabIndex={-1} className="corridor-field-chapter">

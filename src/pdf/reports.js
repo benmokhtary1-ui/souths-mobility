@@ -1,3 +1,4 @@
+import {globalContext,WORLD_CONTEXT,evidenceGlobalContext,evidenceGlobalSources} from '../data/globalContext.js';
 import {recordDownload,markGeneratedDownload} from '../analyticsEvents.js';
 import {loadNationalRecord} from '../data/nationalTransport.js';
 import {observationURL} from '../data/observationCitation.js';
@@ -33,6 +34,7 @@ import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
 import { methodConventions, methodNarrative } from '../data/methodConventions.js';
 import {openingNote,readingGuide} from '../data/openingNote.js';
+import {destinationDistribution2024,destinationTotal2024,destinationScopeNote,europeanAdministrativeDetail,europeanAdministrativeLimit,EURO_ADMIN_2024} from '../data/destinationDistribution.js';
 import {claimPath} from '../data/deepLinks.js';
 import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from '../data/knowledgeLimits.js';
 import {BILATERAL_META} from '../data/bilateralMeta.js';
@@ -126,6 +128,9 @@ export function buildReport(input,language) {
       ];
       // The four web figures remain available as evidence tables in the PDF.
       const figureLabel=id=>' ['+note.figureRefs[id].map(ref=>numbers[ref]).join(', ')+']';
+      table(l('Destinations des migrants originaires des 54 pays · 2024','Destinations of international migrants from the 54 countries · 2024')+figureLabel('geography'),
+        [[l('Résidence','Residence'),250],[l('Effectif','Persons'),150],[l('% du total','% of total'),117]],
+        [...destinationDistribution2024.map(r=>[t(r.label),num(r.count,0),num(r.share,1)+' %']),[l('Total','Total'),num(destinationTotal2024,0),'100 %']]);
       table(l('Part des migrants originaires des 54 pays résidant dans un autre de ces pays','Share of migrants from the 54 countries living in another of them')+figureLabel('geography'),
         [[l('Année','Year'),70],[l('À l’étranger','Abroad'),129],[l('Dont dans les 54 pays','Of whom in the 54 countries'),173],[l('Part intra-africaine','Intra-African share'),145]],
         intra.serie.map(r=>[r.annee,num(r.partants),num(r.intra),num(100*r.intra/r.partants,1)+' %']));
@@ -171,7 +176,7 @@ export function buildReport(input,language) {
     }]);
   } else if(id==='national-map'){
     const basis=input.layer?.slice(9),title=basis==='birth'?l('Naissance et migration durée de vie','Birthplace and lifetime migration'):basis==='citizenship'?l('Nationalité étrangère','Foreign citizenship'):l('Sources nationales : couverture','National sources: coverage');
-    header(title,l('Atlas des données nationales','Atlas of national data'),l('Les observations restent distinctes selon leur définition, leur date et leur champ. Les chiffres internationaux ne remplacent pas une donnée nationale manquante.','Observations remain distinct by definition, date and scope. International estimates do not replace missing national observations.'));
+    header(title,l('Atlas des données nationales','Atlas of national data'),l('Chaque observation conserve sa définition, sa date et son champ. Une estimation internationale ne remplace pas une donnée nationale manquante.','Each observation retains its definition, reference date and scope. An international estimate does not replace a missing national observation.'));
     const entries=ordered(items).map(c=>{const n=nationalIndex[c.iso2];return {c,n,m:n?.[basis]};});
     if(basis==='coverage'){
       // One row per mapped country: explicitly retain the categorical value,
@@ -182,7 +187,7 @@ export function buildReport(input,language) {
       const details=entries.flatMap(({c,n})=>nationalCoverageMeasures(n).map(([kind,m])=>({c,kind,source:m.source})));
       const kindLabel=kind=>kind==='birth'?l('Naissance','Birthplace'):kind==='citizenship'?l('Nationalité','Citizenship'):l('Autre champ','Other scope');
       nationalTable(l('Mesures exactes, définitions et producteurs','Exact measures, definitions and producers'),[[country,104],[l('Mesure nationale','National measure'),172],[l('Valeur','Value'),79],[l('Date','Date'),66],[l('Source exacte','Exact source'),96]],details.map(({c,kind,source})=>[name(c)+' · '+source.observationId,kindLabel(kind)+' · '+readBi(source.indicator,lang),nationalValue(source,lang,20),source.referenceDate||missing,source.institution]),details.map(r=>r.source.url),details.map(r=>observationURL(r.c,r.source,lang)));
-      doc.lead+=' '+l('Les classes indiquent les définitions localisées, non la qualité des données. Les chiffres de naissance, de nationalité et d’autres champs ne s’additionnent pas. Un tiret indique que la mesure correspondante n’a pas été localisée.','Classes indicate located definitions, not data quality. Birthplace, citizenship and other measures cannot be added. A dash indicates that the corresponding measure was not located.');
+      doc.lead+=' '+l('Les classes distinguent les notions documentées selon les sources consultées ; elles ne classent pas la qualité des données. Les effectifs par lieu de naissance, par nationalité ou selon un autre champ peuvent se recouper. Un tiret indique une mesure non localisée.','Classes distinguish concepts documented in the sources reviewed; they do not rank data quality. Counts by birthplace, citizenship or other scope may overlap. A dash indicates that a measure was not located.');
     }else{
       nationalTable(l('Observations par pays','Country observations'),[[country,108],[l('Mesure nationale','National measure'),139],[l('Valeur','Value'),79],[l('Date','Date'),74],['UN DESA 2024',56],[l('Source','Source'),61]],entries.map(({c,n,m})=>[name(c)+(m?' · '+m.source.observationId:''),m?readBi(m.source.indicator,lang):missing,m?nationalValue(m.source,lang,20):missing,m?.source.referenceDate||missing,num(n?.unDesa2024),m?.source.institution||missing]),entries.map(r=>r.m?.source.url),entries.map(r=>r.m?observationURL(r.c,r.m.source,lang):null));
     }
@@ -261,12 +266,17 @@ export function buildReport(input,language) {
       chart(country,sorted,unit,l('Comparaison par pays','Country comparison'),key==='avoi'?100:key==='treaties'?6:null);
     }
     if(!pairInfo)cite(src);
+    if(items.length===54){
+      const ctx=globalContext(lang);const selectedContext=({stock:ctx.resident,evolution:ctx.resident,female:ctx.sex,remittances:ctx.remittances,remittances_usd_2024:ctx.remittances,refugees_hosted:ctx.refugees,idp_conflict:ctx.displacement,idp_disaster:ctx.displacement})[key];
+      if(selectedContext)cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Périmètres et dénominateurs','Scope and denominators'),body:selectedContext}]);
+    }
   } else if(id==='forced'||id==='climate'){
     const forced=id==='forced';
     const rows=forced || !input.filter || input.filter==='tous' ? all : all.filter(c=>items.some(p=>p.id===c.id));
     header(forced?l('Refuge et asile','Refuge and asylum'):l('Déplacements internes','Internal displacement'),size(rows.length,'pays','countries')+'   /   '+(forced?'HCR · UNHCR   /   2014 – 2024':'IDMC   /   GRID 2026'),
       forced?l('Effectifs par pays d’accueil ; catégories HCR distinctes, qui ne s’additionnent pas. L’apatridie n’implique pas nécessairement un déplacement. Les séries IDMC de fin 2025 ont un autre périmètre. Les effectifs ne renseignent pas les délais d’enregistrement ni l’accès aux services. Le tiret indique une observation manquante.','Counts by host country; distinct UNHCR categories that cannot be added. Statelessness does not necessarily imply displacement. End-2025 IDMC series have a different scope. Counts do not measure registration delays or access to services. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements de l’année ; les deux causes recensées dans un pays ne désignent pas nécessairement les mêmes ménages. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. The counts do not measure movements during the year; recording both causes in a country does not establish that the same households were affected. A dash indicates an unreported source value, not zero.'));
     const analysis=mobilityAnalysis(forced?'contraintes':'climat',lang);
+    cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Stocks et périmètres comparables','Comparable stocks and coverage'),paragraphs:[...(forced?[globalContext(lang).refugees]:[]),globalContext(lang).displacement],refs:[{label:'UNHCR · 2024',url:WORLD_CONTEXT.refugees.source},{label:'IDMC · GRID 2026',url:WORLD_CONTEXT.conflict.source}]}]);
     doc.lead+=' '+analysis.brief;
     doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     if(forced){
@@ -289,11 +299,13 @@ export function buildReport(input,language) {
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
     doc.lead+=' '+NORMLEX_SOURCE.note[lang];
     const labourAnalysis=mobilityAnalysis('travail',lang);
+    cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Population active migrante et transferts personnels','Migrant labour force and personal remittances'),paragraphs:[globalContext(lang).labour,globalContext(lang).remittances],refs:[{label:'ILO · 2022',url:WORLD_CONTEXT.labour.source},{label:'World Bank · WDI 2024',url:WORLD_CONTEXT.remittances.source}]}]);
     doc.lead+=' '+labourAnalysis.brief;
     doc.sources.push(...labourAnalysis.refs.map(r=>[r.label,r.url]));
     // The old and revised editions use distinct estimates of the same year.
     doc.lead+=' '+l('La troisième édition estimait 14,5 millions de migrants internationaux actifs en 2019 ; la quatrième a révisé cet effectif à 12,9 millions. Dans la série révisée, il atteint 13,1 millions en 2022. Comparer les estimations de deux éditions différentes confondrait évolution et révision.','The third edition estimated 14.5 million international migrants in the labour force in 2019; the fourth revised the figure to 12.9 million. In the revised series, it reaches 13.1 million in 2022. Comparing estimates from different editions would mix change over time with revision.');
     doc.sources.push(['AU · Labour Migration Statistics in Africa · 3rd edition','https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf']);
+    cards(l('Population active et complément','Labour force and complement'),[{title:l('Migrants en âge de travailler · 2022','Working-age migrants · 2022'),body:l('13,1 millions d’actifs sur 20,4 millions, soit 64 % selon le taux d’activité publié ; le complément est de 36 %, environ 7,3 millions d’après les effectifs arrondis.','13.1 million in the labour force out of 20.4 million, or 64% using the published participation rate; the complement is 36%, around 7.3 million from rounded totals.')}]);
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
     strategicCard('travail',l('fr/mobilites/travail','en/mobilities/labour'));
     cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact+' '+mobilityAnalysis('remittances',lang).brief,refs:[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}]);
@@ -301,10 +313,13 @@ export function buildReport(input,language) {
     const coverage=BILATERAL_META.coverage[2024];
     header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA 2024',l('Les trente principaux stocks bilatéraux estimés en 2024, sélectionnés dans la matrice origine–destination. Les stocks ne représentent ni les trajets ni les départs annuels.','The thirty largest estimated bilateral stocks in 2024, selected from the origin–destination matrix. Stocks represent neither journeys nor annual departures.'));
     const analysis=mobilityAnalysis('corridors',lang);
+    cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Origine et résidence','Origin and residence'),paragraphs:[globalContext(lang).origin,globalContext(lang).resident],refs:[{label:'UN DESA · 2024',url:WORLD_CONTEXT.migration.source}]}]);
     doc.lead+=' '+analysis.brief;
     doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     table(l('Résidence des migrants internationaux originaires des 54 pays africains','Residence of international migrants originating in the 54 African countries'),[[l('Année','Year'),70],[l('Toutes destinations','All destinations'),150],[l('Autre pays africain','Another African country'),150],[l('Part intra-africaine','Intra-African share'),147]],intra.serie.map(r=>[String(r.annee),num(r.partants),num(r.intra),num(r.part,1)+' %']));
-    cards(l('Lecture du panorama continental','Reading the continental overview'),[{title:num(intra.horsDuContinent)+' · '+l('personnes résidant hors du continent en 2024','people living outside the continent in 2024'),body:l('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays, non la population totale du continent. Les stocks sont des estimations de populations résidentes à une date ; ils ne dénombrent pas les passages frontaliers.','The denominator is all international migrants originating in the 54 countries, not the continent’s total population. Stocks estimate resident populations at a reference date; they do not count border crossings.'),refs:[{label:'UN DESA · International Migrant Stock 2024 · Table 1',url:SOURCE_MONDE.url}]}]);
+    cards(l('Lecture du panorama continental','Reading the continental overview'),[{title:num(intra.horsDuContinent)+' · '+l('personnes résidant hors des 54 pays en 2024','people living outside the 54 countries in 2024'),body:l('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays, non la population totale du continent. Les stocks sont des estimations de populations résidentes à une date ; ils ne dénombrent pas les passages frontaliers.','The denominator is all international migrants originating in the 54 countries, not the continent’s total population. Stocks estimate resident populations at a reference date; they do not count border crossings.'),refs:[{label:'UN DESA · International Migrant Stock 2024 · Table 1',url:SOURCE_MONDE.url}]}]);
+    table(l('Répartition mondiale des destinations · 2024','Global distribution of destinations · 2024'),[[l('Résidence','Residence'),250],[l('Effectif','Persons'),150],[l('% du total','% of total'),117]], [...destinationDistribution2024.map(r=>[t(r.label),num(r.count,0),num(r.share,1)+' %']),[l('Total','Total'),num(destinationTotal2024,0),'100 %']]);
+    cards(l('Dénominateur et statut de séjour','Denominator and residence status'),[{title:l('Le périmètre mondial et les registres administratifs','Global coverage and administrative registers'),paragraphs:[t(destinationScopeNote),europeanAdministrativeDetail(lang),t(europeanAdministrativeLimit)],refs:[{label:'Eurostat · migr_resfirst · 2024',url:EURO_ADMIN_2024.eurostatURL},{label:'Frontex · EUROSUR · 2024',url:EURO_ADMIN_2024.frontexURL}]}]);
     cards(l('Périmètre de la connaissance','Scope of the evidence'),[{title:l('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data'),body:t(corridorCaveat),refs:corridorReferences}]);
     cards(l('Couverture de la matrice','Matrix coverage'),[{title:num(coverage.total)+'   /   '+l('personnes résidentes estimées','estimated resident people'),
       body:l('54 pays, '+coverage.observed+' couples renseignés parmi '+BILATERAL_META.pairs+' possibles, dont '+coverage.positive+' positifs et '+coverage.zero+' zéros. Les '+coverage.missing+' couples sans valeur ne sont pas assimilés à zéro. Le code 732 est regroupé au code 504 selon la convention cartographique du Hub. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté.','54 countries, '+coverage.observed+' reported pairs among '+BILATERAL_META.pairs+' possible, including '+coverage.positive+' positive stocks and '+coverage.zero+' zeros. The '+coverage.missing+' pairs without values are not treated as zero. Code 732 is grouped with 504 under the Hub’s mapping convention. Origin generally refers to birthplace, sometimes citizenship.')}]);
@@ -327,15 +342,16 @@ export function buildReport(input,language) {
       })));
     }else{
       if(items.length===1)doc.url=new URL(claimPath(lang,items[0].id),site).href;
-      header(l('Vérification d’une affirmation','Evidence check'),items.length===1?l('Dossier','Claim')+' '+items[0].id:size(items.length,'affirmations','claims'),l('Le verdict porte sur les données examinées. La robustesse des preuves n’est pas cotée séparément.','The verdict concerns the evidence examined. Evidence strength is not rated separately.'));
+      header(l('Vérification d’une affirmation','Evidence check'),items.length===1?l('Dossier','Claim')+' '+items[0].id:size(items.length,'affirmations','claims'),l('Le verdict porte sur l’affirmation examinée dans son périmètre propre. Il ne constitue pas une note distincte de robustesse des sources.','The verdict addresses the specific claim within its scope. It does not separately rate the strength of its sources.'));
       cards(l('Résultat, limites et références','Result, limits and references'),items.map((f,i)=>({
       title:f.id+'. '+t(f.narrative),paragraphs:[
         t(f.verdict)+'   /   '+t(f.reality),
+        ...evidenceGlobalContext(f.id,lang),
         l('Limites méthodologiques : ','Methodological limits: ')+t(f.limits),
-        l('Indicateurs croisés : ','Crossed indicators: ')+(t(f.indicators)||[]).join(' · '),
+        l('Indicateurs mobilisés : ','Indicators considered: ')+(t(f.indicators)||[]).join(' · '),
         ...(t(f.why_persists)?.length?[l('Pistes d’interprétation (hypothèses) : ','Possible explanations (hypotheses): ')+t(f.why_persists).join(' ')]:[])
       ],note:[...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),
-      refs:[...(f.source_links||[]),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
+      refs:[...(f.source_links||[]),...evidenceGlobalSources(f.id).filter(r=>!(f.source_links||[]).some(s=>s.url===r.url)),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
       })));
     }
   } else if(id==='library'||id==='glossary'){
@@ -343,8 +359,8 @@ export function buildReport(input,language) {
 
     const lib=id==='library';
     const n=items.reduce((s,x)=>s+(lib?x.items:x.terms).length,0);
-    header(lib?l('Bibliothèque','Library'):l('Lexique','Glossary'),num(n)+' '+(lib?l('références','references'):l('définitions','definitions'))+(input.selection?l(' · sélection affichée',' · displayed selection'):l(' · intégral',' · complete')),
-      l('Les titres suivis du signe > ouvrent la source ou la notice de l’éditeur.','Titles followed by > link to the source or publisher’s page.')+(lib?l(' Citer le producteur, le millésime et le calcul utilisé.',' Cite the producer, reference year and calculation used.'):l(' Les catégories juridiques et statistiques peuvent se recouper ; les effectifs ne doivent pas être additionnés sans vérifier leur périmètre.',' Legal and statistical categories may overlap; counts must not be added without checking their scope.')));
+    header(lib?l('Bibliothèque','Library'):l('Glossaire','Glossary'),num(n)+' '+(lib?l('références','references'):l('définitions','definitions'))+(input.selection?l(' · sélection affichée',' · displayed selection'):l(' · intégral',' · complete')),
+      l('Les titres suivis du signe > ouvrent la source ou la notice de l’éditeur.','Titles followed by > link to the source or publisher’s page.')+(lib?l(' Citer le producteur, le millésime observé et, le cas échéant, l’auteur du calcul.',' Cite the producer, observation year and, where applicable, the author of the calculation.'):l(' Les catégories juridiques et statistiques peuvent se recouper ; les effectifs ne doivent pas être additionnés sans vérifier leur périmètre.',' Legal and statistical categories may overlap; counts must not be added without checking their scope.')));
     for(const group of items){
       if(lib)cards(t(group.section),group.items.map(x=>({title:t(x.title),body:t(x.desc),note:[x.year,t(x.type),linkName(x.url)||t(x.accessNote)||l('Lien public non identifié','No public link identified')].join('   ·   '),url:x.url})));
       else cards(t(group.category),group.terms.map(x=>({title:en?x.en_term:x.term,body:t(x),note:t(x.source),url:x.source?.url})));
@@ -354,7 +370,7 @@ export function buildReport(input,language) {
     doc.directory=items.reduce((n,g)=>n+g.countries.length,0)>1;
     const n=items.reduce((s,g)=>s+g.countries.length,0);
     header(l('Entrée et séjour','Entry and stay'),size(n,'pays','countries')+'   /   '+l('Sélection documentaire','Documentary selection'),
-      l('Chaque cas concerne une démarche ou une catégorie de voyageurs. La validité du visa, le séjour autorisé et le délai pour demander la résidence ont des significations distinctes. Consulter le lien de chaque notice avant un déplacement.','Each case covers a procedure or a category of travellers. Visa validity, authorised stay and application deadlines are distinct. Consult the linked authority before travel.'));
+      l('Chaque situation concerne une catégorie de voyageurs ou une démarche précise. La validité du visa, la durée de séjour autorisée et le délai pour demander la résidence ont des significations distinctes. Les règles applicables doivent être confirmées auprès de l’autorité compétente.','Each situation concerns a specific procedure or category of travellers. Visa validity, authorised duration of stay and residence application deadlines are distinct. Applicable rules should be confirmed with the competent authority.'));
     for(const group of items)cards(t(group.region),group.countries.map(stayCard));
   } else if(id==='recs'){
     header(l('Communautés économiques régionales','Regional economic communities'),'AVOI 2026   /   '+size(items.length,items.length===1?'communauté':'communautés',items.length===1?'community':'communities'),l('Une même destination peut appartenir à plusieurs communautés. Les scores portent sur les conditions d’entrée des ressortissants africains. Les chiffres des CER sont des moyennes simples non pondérées des scores nationaux des membres, et non des mesures de libre circulation réciproque interne.','Destinations can belong to more than one community. Scores describe entry requirements for African nationals. REC figures are simple unweighted averages of members’ national scores, not measures of reciprocal intra-REC free movement.'));
@@ -365,7 +381,7 @@ export function buildReport(input,language) {
       note:t(r.instruments)+'   /   '+ordered(all.filter(c=>countryRecAffiliations[c.iso2].includes(r.id))).map(name).join(', ')
     })));cite('visa');
   } else if(id==='au'){
-    header(l('Engagements continentaux','Continental commitments'),count+'   /   '+l('Six instruments','Six instruments'),l('La matrice compte les dépôts enregistrés dans les listes datées de l’Union africaine. Les listes peuvent précéder des évolutions ultérieures. L’application nationale suppose d’identifier les services compétents, les preuves exigées et les recours.','The matrix counts deposits in dated African Union lists. Later changes may not appear. National implementation requires identifying the responsible authorities, evidence requirements and avenues of appeal.'));
+    header(l('Engagements continentaux','Continental commitments'),count+'   /   '+l('Six instruments','Six instruments'),l('La matrice compte les dépôts enregistrés dans les listes datées de l’Union africaine. L’absence de dépôt dans une liste renseigne seulement sur la situation à sa date de publication. L’application nationale suppose d’identifier les services compétents, les preuves exigées et les recours.','The matrix counts deposits in dated African Union lists. An unlisted deposit concerns only the situation documented at the list’s publication date. National implementation requires identifying the responsible authorities, evidence requirements and avenues of appeal.'));
     const keys=Object.keys(treatyNames);
     chart(l('Instrument','Instrument'),keys.map(k=>[treatyNames[k],all.filter(c=>c.au_treaties[k]).length]),l('Dépôts','Deposits'),l('Participation par instrument','Participation by instrument'),54);
     cards(l('Textes et cadres','Instruments and frameworks'),items.map(f=>({title:t(f.title),body:t(f.desc),note:[t(f.article.ref),treatyDateNote(f.sourceKey,lang)].filter(Boolean).join(' · '),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)})));
@@ -470,8 +486,8 @@ export function buildReport(input,language) {
     doc.lead=fullNational
       ?l('Registre intégral des observations et références nationales, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité. L’identifiant ouvre l’observation dans le Hub ; la dernière colonne ouvre la page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of national observations and references, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report. The identifier opens the Hub observation; the last column opens the exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
       :l('Synthèse non exhaustive : mesures nationales de référence sélectionnées, sans harmonisation. Le dossier intégral contient '+observations.length+' observations et références. Chaque mesure conserve son concept, son unité, sa date et son producteur. L’identifiant ouvre la définition complète ; la dernière colonne ouvre la source.','Non-exhaustive summary of selected national reference measures, without harmonisation. The full dossier contains '+observations.length+' observations and references. Each measure retains its concept, unit, date and producer. The identifier opens the full definition; the final column opens the source.');
-    if(!national&&!fullNational)doc.lead=l('Résumé des références repérées. Les observations nationales complètes figurent dans le dossier pays ; les estimations internationales restent distinctes.','Summary of located reference measures. Complete national observations are in the country dossier; international estimates remain separate.');
-    doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock 2024','UN DESA · 2024 stock')],[num(c.evolution)+' %',l('Part estimée UN DESA','UN DESA estimated share')]];
+    if(!national&&!fullNational)doc.lead=l('Résumé des références repérées. Le dossier pays contient les observations nationales complètes ; les estimations internationales conservent leur définition propre.','Summary of located reference measures. The country dossier contains the complete national observations; international estimates retain their own definition.');
+    doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock résident 2024','UN DESA · resident stock 2024')],[num(c.evolution)+' %',l('UN DESA · part des habitants','UN DESA · share of residents')]];
     if(p)cards(l('Mesure de référence du pays','Country reference measure'),[{title:readBi(p.source.indicator,lang),body:(p.source.referenceDate||missing)+' · '+p.source.institution+' · '+nationalValue(p.source,lang),note:nationalOriginLabel(p.source,lang)+' · '+readBi(p.source.limitation,lang),url:p.source.url}]);
     if(!p){
       const alternatives=national?nationalSummaryMeasures(national):nationalIndex[c.iso2]?.supplementary||[];

@@ -666,3 +666,5 @@
 @media screen {
   #contenu :is(#data-producers,#project-author,#collaboration-and-contact,#reading-conventions) {display:inline-block;scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1rem)}
 }
+
+.opening-data .opening-scope-context{font-size:var(--reference-size);line-height:1.45;margin:.25rem 0 .65rem;color:#e2eee8;max-width:65ch}

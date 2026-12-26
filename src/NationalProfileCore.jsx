@@ -23,7 +23,7 @@ const missing=(lang)=>lang==='fr'?'Non renseigné':'Not reported';
 const statusName=(s,lang)=>({verified:lang==='fr'?'Source vérifiée':'Source verified',partial:lang==='fr'?'Documentation partielle':'Partial documentation',notLocated:lang==='fr'?'Source non localisée':'Source not located',inaccessible:lang==='fr'?'Source inaccessible':'Source inaccessible'}[s]||missing(lang));
 const codeLabel=(s,lang)=>String(s||'').split(/\s+/).map(x=>({B:lang==='fr'?'pays de naissance':'country of birth',C:lang==='fr'?'citoyenneté':'citizenship',I:lang==='fr'?'valeur imputée (estimée)':'imputed (estimated) value',R:lang==='fr'?'ajustement lié à la protection':'protection-related adjustment'}[x]||x)).join(' · ');
 const referenceStatus=(s,lang)=>({verified:lang==='fr'?'Référence documentée':'Documented reference',partial:lang==='fr'?'Vérification partielle':'Partial verification',notLocated:lang==='fr'?'Non localisée':'Not located',inaccessible:lang==='fr'?'Document inaccessible':'Document inaccessible'}[s]||missing(lang));
-const comparisonName=(s,lang)=>({direct:lang==='fr'?'Comparable à définition et date alignées':'Comparable at aligned definition and date',partial:lang==='fr'?'Rapprochement partiel':'Partial comparison',no:lang==='fr'?'Non comparable au stock UN DESA':'Not comparable with UN DESA stock',uncertain:lang==='fr'?'Comparabilité non établie':'Comparability not established'}[s]||missing(lang));
+const comparisonName=(s,lang)=>({direct:lang==='fr'?'Comparable si la définition et la date concordent':'Comparable when definition and date align',partial:lang==='fr'?'Rapprochement partiel':'Partial comparison',no:lang==='fr'?'Non comparable au stock UN DESA':'Not comparable with UN DESA stock',uncertain:lang==='fr'?'Comparabilité non établie':'Comparability not established'}[s]||missing(lang));
 const formatValue=nationalValue;
 function sourceName(s){return [s?.institution,s?.title].filter(Boolean).join(' · ');}
 function PortalLink({source,lang='fr'}){
@@ -70,8 +70,8 @@ export function NationalProfileSummary({record,iso2,lang='fr',error=false,popula
  return <>
  {(population||populationFallback)&&<ProfileObservationRow source={population?.source||populationFallback} lang={lang} metric={population?.key}/>}
  {measures.map(({source})=><ProfileObservationRow key={source.observationId} source={source} lang={lang}/>)}
- {!stocks.some(Boolean)&&<div className="fiche-releve-ligne"><dt>{L("Effectif selon la naissance ou la nationalité","Count by birthplace or citizenship")}</dt><dd><small>{L("Non localisé dans les sources consultées","Not located in the sources reviewed")}</small></dd></div>}
- <div className="fiche-releve-ligne profile-observation"><dt>{L('Migrants internationaux estimés','Estimated international migrants')}<small><a href={intl.url}>UN DESA</a> · <ReferenceDate value={intl.referenceDate}/> · {codeLabel(intl.sourceType,lang)}</small></dt><dd>{Number.isFinite(intl.value)?fmt(intl.value,lang):missing(lang)} <small>{L('personnes','people')}</small></dd></div>
+ {!stocks.some(Boolean)&&<div className="fiche-releve-ligne"><dt>{L("Effectif selon le lieu de naissance ou la nationalité","Count by birthplace or citizenship")}</dt><dd><small>{L("Mesure non localisée dans les sources consultées","Measure not located in the sources reviewed")}</small></dd></div>}
+ <div className="fiche-releve-ligne profile-observation"><dt>{L('Stock de migrants internationaux estimé','Estimated international migrant stock')}<small><a href={intl.url}>UN DESA</a> · <ReferenceDate value={intl.referenceDate}/> · {codeLabel(intl.sourceType,lang)}</small></dt><dd>{Number.isFinite(intl.value)?fmt(intl.value,lang):missing(lang)} <small>{L('personnes','people')}</small></dd></div>
  {children}
  {error&&!record&&<div className="fiche-releve-ligne"><dt>{L('Dossier statistique','Statistical dossier')}</dt><dd>{L('Indisponible pour le moment','Temporarily unavailable')}</dd></div>}
  </>;

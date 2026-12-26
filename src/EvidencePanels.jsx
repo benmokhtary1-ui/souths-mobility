@@ -46,7 +46,7 @@ export function SurveyPanel({lang,iso,exportRows}) {
   return <Tag className="evidence-panel" id={iso?undefined:L('perceptions-des-mobilites','perceptions-of-mobility')}>
     <Heading data-chapter={iso?undefined:''}>{iso?L('Perceptions des mobilités','Perceptions of mobility'):L('Perceptions des mobilités · enquête Afrobarometer','Perceptions of mobility · Afrobarometer survey')}</Heading>
     {!iso && <>
-      <p>{L('Dans les 38 pays enquêtés en 2024–2025, 45 % des adultes en moyenne ont envisagé d’émigrer, dont 25 % qui y ont beaucoup pensé. Sur les 31 pays également interrogés en 2016–2018, cette dernière part est passée de 18 à 25 %.','Across 38 countries surveyed in 2024–2025, 45% of adults on average considered emigrating, including 25% who gave it a lot of thought. Across 31 countries also surveyed in 2016–2018, the latter share rose from 18% to 25%.')}</p>
+      <p>{L('Dans les 38 pays enquêtés en 2024–2025, 45 % des adultes en moyenne ont envisagé d’émigrer, dont 25 % qui y ont beaucoup pensé. Les autres modalités et les éventuelles non-réponses représentent le complément de 55 %. Sur les 31 pays également interrogés en 2016–2018, cette dernière part est passée de 18 à 25 %.','Across 38 countries surveyed in 2024–2025, 45% of adults on average considered emigrating, including 25% who gave it a lot of thought. Other responses and any non-responses account for the remaining 55%. Across 31 countries also surveyed in 2016–2018, the latter share rose from 18% to 25%.')}</p>
       <select aria-label={L('Pays de l’enquête','Survey country')} value={pick} onChange={e=>setPick(e.target.value)}>
         {countries.filter(c=>voices[c.iso2]).sort((a,b)=>name(a,lang).localeCompare(name(b,lang))).map(c=><option key={c.iso2} value={c.iso2}>{name(c,lang)}</option>)}
       </select>
@@ -92,9 +92,9 @@ export function LabourTrend({lang,exportRows}){
       <div className="labour-composition-value"><bdi>{L('13,1','13.1')} M</bdi><span>{L('actifs sur 20,4 M','in the labour force out of 20.4 M')}</span></div>
       <div className="labour-composition-track" aria-hidden="true"><i style={{width:'64%'}}/><span>64 %</span></div>
       <div className="labour-composition-key"><span>{L('En emploi ou au chômage','Employed or unemployed')}</span><span>{L('Hors population active','Outside the labour force')}</span></div>
-      <small>{L('Taux d’activité publié : 64 %.','Published labour force participation rate: 64%.')} {link(labourURL+'#page=47',L('UA · JLMP · 4e édition, fig. 3.6–3.7.','AU · JLMP · 4th edition, fig. 3.6–3.7.'))}</small>
+      <small>{L('Taux d’activité publié : 64 % ; 36 % hors population active (environ 7,3 millions sur des effectifs arrondis).','Published labour force participation rate: 64%; 36% outside the labour force (around 7.3 million from rounded counts).')} {link(labourURL+'#page=47',L('UA · JLMP · 4e édition, fig. 3.6–3.7.','AU · JLMP · 4th edition, fig. 3.6–3.7.'))}</small>
     </figure>
-    <p>{L('Parmi ces actifs, 6,1 millions avaient entre 15 et 35 ans.','Of these economically active migrants, 6.1 million were aged 15–35.')}</p>
+    <p>{L('Parmi les 13,1 millions d’actifs, 6,1 millions avaient entre 15 et 35 ans (environ 47 %) ; environ 7 millions avaient plus de 35 ans, d’après les effectifs arrondis.','Of the 13.1 million economically active migrants, 6.1 million were aged 15–35 (around 47%); around 7 million were over 35, based on rounded counts.')}</p>
     <h3>{L('Évolution de la population active migrante · 2010–2022','Change in migrant labour force · 2010–2022')}</h3>
     <p id="labour-trend-reading" className="note-source" data-chart-reading="labour-trend">{L('Déplacez le curseur jusqu’à une année pour lire les trois effectifs correspondants. Les courbes représentent des personnes, et non des taux d’activité.','Move the slider to a year to read the three corresponding counts. The lines represent people, not labour force participation rates.')}</p>
     <div className="trend-stage">

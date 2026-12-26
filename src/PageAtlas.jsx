@@ -1,3 +1,5 @@
+import {globalContext} from './data/globalContext.js';
+import DestinationDistribution from './DestinationDistribution.jsx';
 import {thresholds,interval,scaleLabel,sectionIntro} from "./editorial.js";
 import {AFRICA_PETITS_ETATS,AFRICA_CADRES_REGIONS,AFRICA_VIEWBOX,africaCountryPaths} from "./africaMapPaths";
 import {useMapCamera} from "./SceneMotion.jsx";
@@ -425,7 +427,7 @@ function AtlasContinentalShare({scope,lang}){
  if(scope.length!==54||!scope.every(c=>c.stock!==null&&c.stock!==undefined&&c.stock!==''&&Number.isFinite(Number(c.stock))&&Number.isFinite(Number(c.population_2024))&&Number(c.population_2024)>0))return null;
  const stock=scope.reduce((sum,c)=>sum+Number(c.stock),0),pop=scope.reduce((sum,c)=>sum+Number(c.population_2024),0);
  const share=100*stock/pop,world=MONDE_2024.partPopulation,maximum=Math.max(5,Math.ceil(Math.max(share,world)));
- const rows=[[L('54 pays africains','54 African countries'),share],[L('Monde','World'),world]];
+ const rows=[[L('Monde','World'),world],[L('54 pays africains','54 African countries'),share]];
  return <figure className="atlas-world-share" aria-labelledby="atlas-world-share-title">
   <figcaption id="atlas-world-share-title">{L('Comparaison avec le monde · 2024','Comparison with the world · 2024')}</figcaption>
   {rows.map(([label,value])=><div className="atlas-world-share-row" key={label}><span>{label}</span><strong>{new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)}{lang==='fr'?' %':'%'}</strong><div className="atlas-world-share-track" aria-hidden="true"><i style={{width:(100*value/maximum)+'%'}}/></div></div>)}
@@ -804,6 +806,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
+      <p className="orientation-lead atlas-global-context">{globalContext(lang).origin} {globalContext(lang).resident} <a href={SOURCE_MONDE.url}>UN DESA · 2024</a>.</p>
       <div className="atlas-tools">
         <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
         {!routes && <>
@@ -975,6 +978,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           ))}
         </dl>
 
+        {Number.isFinite(display.stock)&&display.stock>0&&Number.isFinite(display.female_count)&&<p className="note-source px-6 md:px-8 pt-2">{L('Dans ce stock de résidents internationaux, les hommes représentent','In this international migrant resident stock, men account for')} {pourCent(Number((100*(display.stock-display.female_count)/display.stock).toFixed(1)),lang)} · {formatNumber(display.stock-display.female_count,lang)} {L('personnes (classification par sexe de la série UN DESA).','people (sex classification in the UN DESA series).')}</p>}
         {display.distribution && (
           <div className="px-6 md:px-8 py-4 border-t border-slate-100">
             <p className="mb-2">{L('Répartition géographique des migrants originaires des 54 pays', 'Geographical distribution of migrants from the 54 countries')}</p>
@@ -990,6 +994,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
               <div style={{ width: display.distribution[0].value+'%', backgroundColor: 'var(--accent)' }} />
               <div style={{ width: display.distribution[1].value+'%', backgroundColor: 'var(--rule-strong)' }} />
             </div>
+            <DestinationDistribution lang={lang} omitIntra/>
           </div>
         )}
 

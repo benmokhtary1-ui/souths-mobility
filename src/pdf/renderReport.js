@@ -22,6 +22,7 @@ const rgb = hex => hex.match(/../g).map(n=>(parseInt(n,16)/255).toFixed(3)).join
 const W=595, H=842, X=39, width=W-X*2, bottom=773;
 // Resolved web editorial tokens (system.css / editorial-design.css), on paper.
 const ink='142D29', teal='0D5B44', gold='A36832', soft='EDF8F2', muted='52635E', line='D8DED4', white='FFFFFF';
+const chartBackground='F4F8F8', headerInk='102A24';
 const base='https://souths-mobility.vercel.app/';
 const fonts=['Helvetica','Helvetica-Bold','Helvetica-Bold'];
 
@@ -132,10 +133,21 @@ export function renderReport(doc, tightFlow=false) {
   const pages=[];
   let page,y;
   const rect=(x,t,w,h,c)=>page.ops.push(rgb(c)+' rg '+[x,H-t-h,w,h].join(' ')+' re f');
-  const text=(s,x,t,size=10,font=1,c=ink,max=width)=>{
+  const text=(s,x,t,size=10,font=1,c=ink,max=width,wordSpace=0)=>{
     const str=clean(s);
-    const scale=Math.min(100,Math.floor(98*max/Math.max(1,measure(str,size,font))));
-    page.ops.push('BT /F'+font+' '+size+' Tf '+scale+' Tz '+rgb(c)+' rg '+x+' '+(H-t)+' Td '+literal(str)+' Tj ET');
+    const w=measure(str,size,font),spaces=(str.match(/ /g)||[]).length;
+    const scale=Math.min(100,Math.floor(98*max/Math.max(1,w+spaces*wordSpace)));
+    // Tw is persistent PDF text state: set it explicitly for each line, so
+    // justified prose never changes the spacing of tables, labels or numbers.
+    page.ops.push('BT /F'+font+' '+size+' Tf '+scale+' Tz '+wordSpace.toFixed(3)+' Tw '+rgb(c)+' rg '+x+' '+(H-t)+' Td '+literal(str)+' Tj ET');
+  };
+  const justify=(s,size,font,max)=>{
+    const n=(s.match(/ /g)||[]).length;
+    if(n<3)return 0;
+    const extra=(.978*max-measure(s,size,font))/n;
+    // Preserve a calm rhythm; don't spread a short line or the end of a
+    // paragraph into holes between words.
+    return extra>0&&extra<=size*.23?extra:0;
   };
   function link(url,x,t,w,h){
     if(!url)return;
@@ -147,24 +159,33 @@ export function renderReport(doc, tightFlow=false) {
   const start=()=>{
     page={ops:[],links:[]};pages.push(page);
     const first=pages.length===1;
-    const bandeau=first?(doc.directory?98:114):62;
-    rect(0,0,W,bandeau,'102A24');
+    const normalTitle=doc.directory?24:28;
+    const longTitle=first&&measure(doc.title,normalTitle,3)>width*.98/.85;
+    const titleSize=longTitle?(doc.directory?22:24):normalTitle;
+    const titleRows=longTitle?wrap(doc.title,titleSize,3,width):[doc.title];
+    const headerExtra=longTitle?(titleRows.length-1)*(titleSize+3):0;
+    const bandeau=(first?(doc.directory?98:114):62)+headerExtra;
+    rect(0,0,W,bandeau,headerInk);
     rect(0,0,6,bandeau,gold);
     page.ops.push('q .31 0 0 .31 37 '+(H-46)+' cm /Brand Do Q');
     text('African Mobility Hub',74,36,15,3,white,171);
     text(first?doc.series.toUpperCase():doc.title,266,35,10,2,'A6F2CD',289);
     if(first){
-      text(doc.title,X,doc.directory?72:82,doc.directory?24:28,3,white);
-      text(doc.subtitle,X,doc.directory?87:101,10,1,'D0E0D7');
+      titleRows.forEach((row,i)=>text(row,X,(doc.directory?72:82)+i*(titleSize+3),titleSize,3,white,width));
+      text(doc.subtitle,X,(doc.directory?87:101)+headerExtra,10,1,'D0E0D7');
     }
-    y=first?(doc.directory?113:doc.brief?129:139):(doc.directory?73:doc.brief?75:87);
+    y=(first?(doc.directory?113:doc.brief?129:139):(doc.directory?73:doc.brief?75:87))+headerExtra;
   };
   const room=h=>{if(y+h>bottom)start();};
   start();
-  const lines=(rows,sz,font,color,step,x=X,max=width)=>{
-    for(const s of rows){room(step);text(s,x,y+sz,sz,font,color,max);y+=step;}
+  const lines=(rows,sz,font,color,step,x=X,max=width,prose=false)=>{
+    rows.forEach((s,i)=>{
+      room(step);
+      text(s,x,y+sz,sz,font,color,max,prose&&i<rows.length-1?justify(s,sz,font,max):0);
+      y+=step;
+    });
   };
-  if(doc.lead){const sz=doc.brief?10.5:11;lines(wrap(doc.lead,sz,1,width),sz,1,ink,doc.brief?13:15);y+=doc.brief?8:13;}
+  if(doc.lead){const sz=doc.brief?10.5:11;lines(wrap(doc.lead,sz,1,width),sz,1,ink,doc.brief?13:15,X,width,true);y+=doc.brief?8:13;}
   if(doc.essay?.length){
     const size=11,step=tightFlow?14:15.5,gap=tightFlow?6:8;
     for(const chapter of doc.essay){
@@ -174,7 +195,7 @@ export function renderReport(doc, tightFlow=false) {
         // page break when possible; long paragraphs may flow onto the next.
         const rows=wrap(paragraph,size,1,width);
         room(Math.min(rows.length,3)*step);
-        lines(rows,size,1,ink,step);y+=gap;
+        lines(rows,size,1,ink,step,X,width,true);y+=gap;
       }
       y+=4;
     }
@@ -184,13 +205,25 @@ export function renderReport(doc, tightFlow=false) {
     doc.metrics.forEach(([v,k],i)=>{
       const x=X+i*w;
       rect(x,y,w-3,56,soft);rect(x,y,2,56,i===0?gold:teal);
-      text(v,x+10,y+24,19,3,teal,w-22);
+      // Identical numerical scale in all metric tiles. The familiar
+      // people/unit suffix is a secondary label (not a second number).
+      const quantity=clean(v).match(/^([0-9][0-9 ,.]+) (personnes|people)$/);
+      if(quantity){
+        const [,value,unit]=quantity;
+        const unitW=measure(unit,10.5,2);
+        const valueW=Math.min(measure(value,19,3),w-22-unitW-4);
+        text(value,x+10,y+24,19,3,teal,valueW/.98);
+        text(unit,x+10+valueW+4,y+24,10.5,2,teal,unitW/.98);
+      }else text(v,x+10,y+24,19,3,teal,w-22);
       text(k,x+10,y+43,9,2,ink,w-21);
     });y+=73;
   }
   function heading(title,space){
-    const step=doc.brief?23:tightFlow?24:28;room(step+space);rect(X,y+4,3,14,gold);
-    text(title,X+11,y+16,15,3,ink,width-11);y+=step;
+    const step=doc.brief?23:tightFlow?24:28;
+    const rows=measure(title,15,3)>(width-11)*.98/.85?wrap(title,15,3,width-11):[title];
+    const headH=step+(rows.length-1)*17;
+    room(headH+space);rect(X,y+4,3,14,gold);
+    rows.forEach((row,i)=>text(row,X+11,y+16+i*17,15,3,ink,width-11));y+=headH;
   }
   if(doc.plot){
     const {x,y:yLabel,points,hit,note}=doc.plot;
@@ -226,8 +259,11 @@ export function renderReport(doc, tightFlow=false) {
     lines(wrap(note,10,1,width),10,1,ink,14);y+=10;
     heading(doc.en?'Sources and scope':'Sources et périmètre',70);
     for(const [label,url] of doc.sources){
-      text('>   '+label,X,y+12,9.5,2,teal,width);
-      link(url,X,y,width,16);y+=18;
+      const rows=wrap(label,9.5,2,width-15);
+      room(rows.length*13+5);
+      const top=y;text(url?'>':'–',X,y+10,10,2,gold);
+      lines(rows,9.5,2,url?teal:muted,13,X+14,width-15);
+      link(url,X,top,width,y-top);y+=5;
     }
     start();
     const guide=()=>{
@@ -240,7 +276,8 @@ export function renderReport(doc, tightFlow=false) {
   }
   if(doc.map){
     const m=doc.map;
-    rect(X,y,width,384,'F4F8F8');
+    room(400);
+    rect(X,y,width,384,chartBackground);
     paintAtlas(page.ops,m.colors,X+9,H-y-15,274,353,rgb);
     const x=X+294;
     text(doc.en?'READING THE MAP':'LECTURE DE LA CARTE',x,y+39,9,2,teal,204);
@@ -261,9 +298,11 @@ export function renderReport(doc, tightFlow=false) {
     y+=11;
     if(m.selected>3){
       for(const [label,url] of doc.sources){
-        text(label,X,y+12,9.5,2,teal,width);
-        link(url,X,y,width,16);
-        y+=18;
+        const rows=wrap(label,9.5,2,width-15);
+        room(rows.length*13+5);
+        const top=y;text(url?'>':'–',X,y+10,10,2,gold);
+        lines(rows,9.5,2,url?teal:muted,13,X+14,width-15);
+        link(url,X,top,width,y-top);y+=5;
       }
       start();
     }
@@ -279,8 +318,8 @@ export function renderReport(doc, tightFlow=false) {
       if(col===0){leftEnd=y;col=1;y=columnTop;}
       else {start();col=0;columnTop=y;leftEnd=y;}
     };
-    function drawRows(rows,size,font,color,step,indent=0){
-      for(const row of rows){text(row,x()+indent,y+size,size,font,color,inner-indent);y+=step;}
+    function drawRows(rows,size,font,color,step,indent=0,prose=false){
+      rows.forEach((row,i)=>{text(row,x()+indent,y+size,size,font,color,inner-indent,prose&&i<rows.length-1?justify(row,size,font,inner-indent):0);y+=step;});
     }
     for(const block of doc.blocks){
       if(!block.cards?.length)throw new Error('Directory blocks must consist of entries');
@@ -288,10 +327,10 @@ export function renderReport(doc, tightFlow=false) {
       const head=wrap(block.title,11.8,2,inner-8),headH=head.length*14+7;
       for(const card of block.cards){
         const title=wrap(card.title,10.5,2,inner-8);
-        const body=(card.paragraphs||[card.body]).flatMap(p=>wrap(p,9.7,1,inner));
+        const body=(card.paragraphs||[card.body]).map(p=>wrap(p,9.7,1,inner));
         const note=wrap(card.note,8.9,1,inner);
         const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9,1,inner-9)}));
-        const h=title.length*12.6+body.length*11.8+note.length*10.8+refs.reduce((sum,r)=>sum+r.rows.length*11.1+2,0)+10;
+        const h=title.length*12.6+body.reduce((n,rows)=>n+rows.length,0)*11.8+note.length*10.8+refs.reduce((sum,r)=>sum+r.rows.length*11.1+2,0)+10;
         if(h+headH>bottom-columnTop)throw new Error('Directory entry exceeds a column');
         if(y+h+(needHeading?headH:0)>bottom){advance();needHeading=true;}
         if(needHeading){
@@ -301,7 +340,7 @@ export function renderReport(doc, tightFlow=false) {
         rect(x(),y,colWidth,.5,line);y+=3;
         const top=y;drawRows(title,10.5,2,teal,12.6);
         if(card.url){text('>',x()+colWidth-7,top+10,9.5,2,gold,7);link(card.url,x(),top,colWidth,y-top+1);}
-        drawRows(body,9.7,1,ink,11.8);
+        body.forEach(rows=>drawRows(rows,9.7,1,ink,11.8,0,true));
         if(note.length)drawRows(note,8.9,1,muted,10.8);
         for(const r of refs){y+=2;const top=y;text('>',x(),y+9,9,2,gold);drawRows(r.rows,9,1,teal,11.1,9);link(r.url,x(),top,colWidth,y-top);}
         y+=7;
@@ -317,11 +356,20 @@ export function renderReport(doc, tightFlow=false) {
       // Long country tables retain the original 9.2-point type, with a
       // slightly tighter line rhythm. Small analytical tables stay generous.
       const rowHeight=rows.length>25?(tightFlow?16.5:17):18.5;
+      const headerRows=cols.map(([label,w])=>measure(label,8.6,2)>(w-10)*.98/.85?wrap(label,8.6,2,w-10):[label]);
+      const headerHeight=21+(Math.max(...headerRows.map(r=>r.length))-1)*11;
       const head=()=>{
-        heading(block.title,22+Math.min(3,rows.length)*rowHeight);
-        rect(X,y,width,21,soft);
-        rect(X,y+20.4,width,.6,line);
-        let x=X;for(const [j,[label,w]] of cols.entries()){const labelWidth=Math.min(w-10,measure(label,8.6,2));text(label,numericColumns[j]?x+w-5-labelWidth:x+5,y+14,8.6,2,teal,w-10);x+=w;}y+=21;
+        heading(block.title,headerHeight+1+Math.min(3,rows.length)*rowHeight);
+        rect(X,y,width,headerHeight,soft);
+        rect(X,y+headerHeight-.6,width,.6,line);
+        let x=X;
+        for(const [j,[label,w]] of cols.entries()){
+          headerRows[j].forEach((r,k)=>{
+            const labelWidth=Math.min(w-10,measure(r,8.6,2));
+            text(r,numericColumns[j]?x+w-5-labelWidth:x+5,y+14+k*11,8.6,2,teal,w-10);
+          });x+=w;
+        }
+        y+=headerHeight;
       };
       head();
       rows.forEach((row,i)=>{
@@ -376,7 +424,7 @@ export function renderReport(doc, tightFlow=false) {
         y+=3;
         paragraphs.forEach((rows,i)=>{
           if(i)y+=paragraphGap;
-          lines(rows,bodySize,1,ink,bodyStep,X,width-12);
+          lines(rows,bodySize,1,ink,bodyStep,X,width-12,true);
         });
         for(const ref of refs){
           room(3+ref.rows.length*13);

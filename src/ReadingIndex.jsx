@@ -8,6 +8,7 @@ import {faireL} from './i18n/tr';
 export default function ReadingIndex({ lang, section }) {
   const L = faireL(lang);
   const [visible, show] = useState(false);
+  const [obstructing,setObstructing]=useState(false);
   const [current, setCurrent] = useState(null);
   const [chapters,setChapters] = useState([]);
   const [localIndex,setLocalIndex]=useState(false);
@@ -60,6 +61,37 @@ export default function ReadingIndex({ lang, section }) {
       window.removeEventListener('resize',invalidate);
     };
   }, []);
+  // A floating index is a convenience, never a lid over a data control.
+  // On narrow screens scan its small footprint only, on animation frames.
+  // Visibility (rather than removal) keeps the footprint measurable; the
+  // index returns as soon as the next usable controls clear it.
+  useEffect(()=>{
+    if(!visible || (!localIndex&&chapters.length<5))return;
+    const narrow=window.matchMedia('(max-width: 900px)');
+    let frame=0;
+    const check=()=>{
+      frame=0;
+      const dock=document.querySelector('aside.hub-index');
+      const root=document.getElementById('contenu');
+      if(!narrow.matches||!dock||!root||dock.contains(document.activeElement)){
+        setObstructing(false);return;
+      }
+      const r=dock.getBoundingClientRect();
+      const interactive='a[href],button,summary,input,select,textarea,[role="button"],[role="link"]';
+      const xs=[r.left+2,(r.left+r.right)/2,r.right-2];
+      const ys=[r.top+2,(r.top+r.bottom)/2,r.bottom-2];
+      const blocked=xs.some(x=>ys.some(y=>document.elementsFromPoint(x,y).some(el=>{
+        const target=el.closest(interactive);
+        return target&&root.contains(target)&&target.getClientRects().length&&!target.closest('[aria-hidden="true"],[disabled]');
+      })));
+      setObstructing(blocked);
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(check)};
+    schedule();
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
+  },[visible,localIndex,chapters.length]);
   const index = chapters.findIndex(item=>item.el===current);
   const jump = el => {
 
@@ -87,7 +119,7 @@ export default function ReadingIndex({ lang, section }) {
     />;
   // One optional index for genuinely long pages. No duplicate next-section
   // arrow or secondary menu in the main navigation.
-  return visible && (localIndex||chapters.length>=5) ? createPortal(<aside className="hub-index print:hidden">
+  return visible && (localIndex||chapters.length>=5) ? createPortal(<aside className="hub-index print:hidden" data-obstructing={obstructing?"true":"false"} aria-hidden={obstructing?true:undefined}>
     {localIndex?<a href="#reading-contents" className="contents-return" onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();jump(document.getElementById('reading-contents'));}}}><List size={16} aria-hidden="true"/>{title}</a>:menu('browse-floating')}
   </aside>,document.body):null;
 }

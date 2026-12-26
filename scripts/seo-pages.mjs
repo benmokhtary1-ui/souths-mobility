@@ -1,3 +1,4 @@
+import {evidenceGlobalContext,evidenceGlobalSources} from '../src/data/globalContext.js';
 // Build-time only. Existing editorial material and national observation
 // pointers are the source of readable, indexable HTML. No data/JS copies.
 import { countrySearchTitle,countrySearchDescription,claimSearchTitle,topicForPath } from '../src/data/searchTopics.js';
@@ -92,7 +93,7 @@ const reading=(key,lang)=>{
  return value?h(2,value.title)+p(value.body)+p(value.question)+ul(value.refs.map(r=>link(r.label,r.url))):'';
 };
 const countryList=lang=>ul(countryDefs.map(c=>link(c.country.name[lang],c.paths[lang])));
-const claimSummary=(c,lang)=>h(2,tr(lang,'Affirmation examinée','Claim assessed'))+p(c.narrative[lang])+h(2,c.verdict[lang])+p(c.reality[lang])+h(2,tr(lang,'Limites','Limitations'))+p(c.limits[lang])+h(2,tr(lang,'Sources','Sources'))+ul((c.source_links||[]).map(s=>link(s.label,s.url)));
+const claimSummary=(c,lang)=>h(2,tr(lang,'Affirmation examinée','Claim assessed'))+p(c.narrative[lang])+h(2,c.verdict[lang])+p(c.reality[lang])+evidenceGlobalContext(c.id,lang).map(p).join('')+h(2,tr(lang,'Limites','Limitations'))+p(c.limits[lang])+h(2,tr(lang,'Sources','Sources'))+ul([...(c.source_links||[]),...evidenceGlobalSources(c.id).filter(r=>!(c.source_links||[]).some(s=>s.url===r.url))].map(s=>link(s.label,s.url)));
 function citationList(note,ids){
  return ids?.length?' '+ids.map(id=>{const i=note.referenceList.findIndex(r=>r.id===id);return i<0?'':link('['+(i+1)+']','#reference-'+(i+1));}).join(' '):'';
 }

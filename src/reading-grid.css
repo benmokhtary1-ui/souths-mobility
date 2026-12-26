@@ -253,7 +253,7 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
   @supports (grid-template-rows:subgrid) {
     html body main#contenu#contenu[data-section=home] .home-editorial-spread .home-metric-tile {
       display:grid!important;
-      grid-row:span 3;
+      grid-row:span 4;
       grid-template-rows:subgrid;
       align-items:start;
       row-gap:.36rem!important;

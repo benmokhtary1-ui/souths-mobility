@@ -25,3 +25,9 @@
 @media print {
   .amh-page-pending {display:none!important}
 }
+
+/* A short entrance preserves visual continuity without making each route
+   appear to wait for the fade; accessibility preferences still win. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  html body #contenu .animate-in.fade-in {animation-duration:120ms!important}
+}

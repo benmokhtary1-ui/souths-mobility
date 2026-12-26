@@ -1,3 +1,5 @@
+import {evidenceGlobalContext,evidenceGlobalSources} from './data/globalContext.js';
+import DestinationDistribution from './DestinationDistribution.jsx';
 import {CheckCircle2,HelpCircle,AlertTriangle,XCircle,MinusCircle,Globe,Users,ShieldAlert,Scale,Briefcase,Leaf,Brain,Database,ChevronRight,ChevronLeft,Search,X,ChevronDown,ArrowRight} from "lucide-react";
 import {faireL,tr} from "./i18n/tr";
 import PermanentLink from "./PermanentLink.jsx";
@@ -59,7 +61,8 @@ const ClaimResult = ({fiche,lang,plate=false}) => {
   return <section className={'claim-result'+(plate?' claim-result--plate':' px-6 md:px-8 py-5')} aria-label={L('Ce que montrent les données','What the data show')}>
     <p className="surtitre">{L('Ce que montrent les données','What the data show')}</p>
     <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
-    {String(fiche.id)==='001'&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays · 2024','Destinations of migrants from the 54 countries · 2024')}</span></figcaption><div className="claim-share-labels"><div><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{L('Dans un autre des 54 pays','In another of the 54 countries')}</span></div><div><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{L('Hors des 54 pays','Outside the 54 countries')}</span></div></div><div aria-hidden="true" className="analytic-share" style={{'--share':INTRA_AFRICAIN_UA.part+'%'}}/></figure>}
+    {evidenceGlobalContext(fiche.id,lang).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+    {String(fiche.id)==='001'&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays · 2024','Destinations of migrants from the 54 countries · 2024')}</span></figcaption><DestinationDistribution lang={lang} compact={plate}/></figure>}
     {String(fiche.id)==='002'&&<figure className="claim-populations"><figcaption>{L('Deux populations qui se recoupent · 2024','Two overlapping populations · 2024')}</figcaption><div><strong>{formatNumber((INTRA_AFRICAIN_UA.residentsPerimetreBilateral/1e6).toFixed(1),lang)} M</strong><span>{L('Résidents dans les 54 pays','Residents in the 54 countries')}</span></div><div><strong>{formatNumber((INTRA_AFRICAIN_UA.partants/1e6).toFixed(1),lang)} M</strong><span>{L('Originaires des 54 pays','Originating from the 54 countries')}</span></div><small>{L('Stocks de migrants internationaux · ne pas additionner','International migrant stocks · do not add')}</small></figure>}
     
   </section>;
@@ -71,7 +74,7 @@ const knownClaimSource=label=>label.includes('International Migrant Stock 2024')
   label.includes('Climate Change 2022: Impacts, Adaptation and Vulnerability, ch. 9, Africa')?'https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/':
   /(?:CEDEAO|ECOWAS) \(1979\)\. (?:Protocole|Protocol) A\/P\.1\/5\/79\./.test(label)?'https://ecowas.int/wp-content/uploads/2024/08/PROTOCOL-RELATING-TO-FREE-MOVEMENT-OF-PERSONS.pdf':null;
 
-const ClaimSources = ({fiche,lang})=><Sources lang={lang} items={[...(fiche.source_links||[]),...tr(fiche.sources,lang).map(label=>{
+const ClaimSources = ({fiche,lang})=><Sources lang={lang} items={[...(fiche.source_links||[]),...evidenceGlobalSources(fiche.id).filter(r=>!(fiche.source_links||[]).some(s=>s.url===r.url)),...tr(fiche.sources,lang).map(label=>{
   const url=!label.includes('https://')&&knownClaimSource(label);
   return url?label+' · '+url:label;
 })]} qualifyUnlinked/>;
@@ -100,7 +103,7 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, w
             </section>
             {!!tr(fiche.why_persists,lang)?.length&&<section><p className="surtitre">{L('Pistes d’interprétation du Hub','The Hub’s possible explanations')}</p>
               <p className="claim-interpretation" data-editorial-hypothesis>{tr(fiche.why_persists,lang).join(' ')}</p>
-              <p className="note-source">{L('Ces pistes constituent des hypothèses de lecture. Elles ne mesurent ni la fréquence des affirmations dans le débat public ni les mécanismes de leur diffusion.','These are interpretative hypotheses. They measure neither the frequency of claims in public debate nor the mechanisms through which they circulate.')}</p>
+              <p className="note-source">{L('Ces pistes proposent des hypothèses d’interprétation. En l’absence d’une enquête sur la diffusion des discours, elles ne permettent pas de mesurer la fréquence des affirmations ni d’établir les mécanismes de leur diffusion.','These are hypotheses for interpretation. Without a study of how discourse circulates, they neither measure claim frequency nor establish the mechanisms of dissemination.')}</p>
             </section>}
           </div>
         </section>

@@ -58,3 +58,12 @@
    align-self:stretch;
  }
 }
+
+/* The optional floating contents control never covers an actionable
+   element in the reading area on a phone. Its measured footprint stays
+   intact and it returns once the underlying control has passed. */
+@media screen and (max-width:900px){
+  html body .hub-index[data-obstructing="true"]{
+    visibility:hidden!important;pointer-events:none!important;
+  }
+}

@@ -36,11 +36,11 @@ export function countryReading(c,lang,compact=false){
   const rate=pct(end-start,start);
   const fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:1,signDisplay:'exceptZero'});
   if(compact)return lang==='en'
-    ? 'The difference of '+fmt(end-start)+' residents between the two estimates may reflect movements, deaths and changes in counting or estimation methods. It does not establish the effect of border policy.'
-    : 'L’écart de '+fmt(end-start)+' résidents entre les deux estimations peut refléter des mobilités, des décès et des changements de méthode de comptage ou d’estimation. Il ne mesure pas l’effet d’une politique frontalière.';
+    ? 'The difference between the two stock estimates is '+fmt(end-start)+' international migrant residents. Arrivals, departures, deaths and changes in estimation methods may all contribute to that difference; it cannot establish the effect of border policy.'
+    : 'L’écart entre les deux stocks estimés est de '+fmt(end-start)+' migrants internationaux résidents. Les arrivées, départs, décès et changements de méthode peuvent tous contribuer à cet écart, qui ne mesure pas l’effet propre d’une politique frontalière.';
   return lang==='en'
-    ? 'Change in the international migrant population from 1990 to 2024, '+fmt(end-start)+' people ('+fmt(rate)+'% relative to 1990). This difference may reflect arrivals, departures and deaths, as well as changes in enumeration or estimation methods. It cannot establish the effect of a border policy.'
-    : 'Variation du nombre de migrants internationaux entre 1990 et 2024, '+fmt(end-start)+' personnes ('+fmt(rate)+' % par rapport à 1990). Cet écart peut refléter des arrivées, des départs, des décès et des changements de méthode de dénombrement ou d’estimation. Il ne suffit pas à établir l’effet d’une politique frontalière.';
+    ? 'In estimates of the resident international migrant population, the change from 1990 to 2024 is '+fmt(end-start)+' people ('+fmt(rate)+'% relative to 1990). This difference may reflect arrivals, departures and deaths, as well as changes in enumeration or estimation methods. It cannot establish the effect of a border policy.'
+    : 'Dans les estimations du nombre de migrants internationaux résidents, la variation entre 1990 et 2024 est de '+fmt(end-start)+' personnes ('+fmt(rate)+' % par rapport à 1990). Cet écart peut refléter des arrivées, des départs, des décès et des changements de méthode de dénombrement ou d’estimation. Il ne suffit pas à établir l’effet d’une politique frontalière.';
 }
 
 export function readingFor(key,lang,scope=all){

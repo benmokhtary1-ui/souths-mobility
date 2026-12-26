@@ -162,7 +162,7 @@ export const INTRA_AFRICAIN_UA = {
   dansUnAutreEtatUA: 24_895_606,
   residentsPerimetreBilateral: 28_900_886, // Table 1 bilatérale, origine World ; code 732 inclus (5 628).
   residentsCode732: 5_628,                 // distinct de la somme des 54 profils nationaux.
-  horsDuContinent: 20_845_159,
+  horsDuContinent: 20_845_159, // Nom historique : HORS DU PÉRIMÈTRE des 54 pays, incluant 147 513 dans d’autres territoires africains.
   part: 54.4,                    // %
   partHorsContinent: 45.6,
   // Ce que la même méthode donne sur le périmètre d'UN DESA, pour comparaison.

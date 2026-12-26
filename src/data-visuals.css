@@ -284,3 +284,39 @@
 
 /* Reading guidance belongs to its legend, not a separate card. */
 #contenu .atlas-legend>.atlas-reading-guide{flex:0 0 100%;margin:0!important;font-size:var(--reference-size);line-height:1.4;color:var(--ink-soft);text-align:start}
+
+/* Final scientific legibility pass: figures carry their own visual grammar.
+   Status marks use a shape as well as the existing semantic colour. Labels
+   and axis numbers are not prose; do not stretch them to justify. */
+@media screen{
+ html body main#contenu#contenu[data-section] p:is(.compare-denominator,.gov-plot-note,.gov-x-label,.compare-profile-link){
+   text-align:start!important;text-align-last:auto!important;hyphens:manual;
+ }
+ html body main#contenu#contenu #au-cross-comparison p.gov-x-label{text-align:center!important;width:100%!important;max-width:none!important}
+ #contenu .compare-axis span{white-space:nowrap;line-height:1.3}
+ #contenu .mobility-bars figcaption{line-height:1.42;hyphens:manual}
+ #contenu .gov-plot-key{align-items:center}
+ #contenu .gov-plot-key .gov-key-marker{width:.62rem;height:.62rem;flex:0 0 .62rem;opacity:1;border-radius:50%}
+ #contenu #au-cross-comparison .gov-point{width:10px;height:10px;opacity:1}
+ #contenu #au-cross-comparison .gov-point[data-deposits="5"],
+ #contenu .gov-plot-key .gov-key-marker[data-deposits="5"]{border-radius:1px}
+ #contenu #au-cross-comparison .gov-point[data-deposits="4"],
+ #contenu .gov-plot-key .gov-key-marker[data-deposits="4"]{border-radius:1px}
+ #contenu #au-cross-comparison .gov-point[data-deposits="4"]{transform:translate(-50%,50%) rotate(45deg) scale(.86)}
+ #contenu .gov-plot-key .gov-key-marker[data-deposits="4"]{transform:rotate(45deg) scale(.86)}
+ #contenu #au-cross-comparison .gov-point[data-deposits="3"],
+ #contenu .gov-plot-key .gov-key-marker[data-deposits="3"]{
+   background-color:transparent!important;border:2px solid var(--bad);
+ }
+ #contenu #au-cross-comparison .gov-point[data-deposits="3"][data-active=true]{outline-offset:2px}
+ #contenu .gov-plot-key>span{display:inline-flex;align-items:center;gap:.36rem}
+}
+@media screen and (max-width:600px){
+ #contenu #au-cross-comparison .gov-point{width:8px;height:8px}
+ #contenu #au-cross-comparison .gov-plot-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .25rem;width:100%;align-items:center}
+ #contenu #au-cross-comparison .gov-plot-key>strong{grid-column:1/-1}
+ #contenu #au-cross-comparison .gov-plot-key>span{justify-content:flex-start;white-space:nowrap;gap:.3rem}
+ /* Scientific prose remains justified; the correct FR/EN language drives
+    built-in hyphenation at mobile widths. Compact axis captions are exempt. */
+ #contenu .trend-dates{font-variant-numeric:tabular-nums}
+}
