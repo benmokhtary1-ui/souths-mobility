@@ -87,31 +87,33 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
       <a href="#reading-guide">{L('Guide de lecture','How to use the Hub')} <ArrowRight size={15} aria-hidden="true"/></a>
     </div>
     <div className="home-story">
-    <div className="home-proof"><OpeningArt lang={lang}/></div>
-    <article id="note" className="home-project-note" aria-labelledby="opening-title" tabIndex={-1}>
-      <div className="project-intro-text">
-        <div className="home-note-heading">
-          <span className="essay-kicker">{L('Recherche indépendante · Données ouvertes','Independent research · Open data')}</span>
-          <h2 id="opening-title">{note.title}</h2>
-        </div>
-        <div className="home-note-columns">
-          <div className="home-note-column">
-            <p>{note.home[0]}</p>
-            <p className="home-note-evidence">{note.proof.text} <a href={note.proof.url} target="_blank" rel="noreferrer" className="home-editorial-cite">{note.proof.label}</a></p>
+      <div className="home-proof"><OpeningArt lang={lang}/></div>
+      <article id="note" className="home-project-note" aria-labelledby="opening-title" tabIndex={-1}>
+        <div className="project-intro-text">
+          <div className="home-note-heading">
+            <span className="essay-kicker">{L('Recherche indépendante · Données ouvertes','Independent research · Open data')}</span>
+            <h2 id="opening-title">{note.title}</h2>
           </div>
-          <div className="home-note-column">
-            <p>{note.home[1]}</p>
-            <div className="home-audience">
-              <h3>{L('À qui s’adresse le Hub ?','Who is the Hub for?')}</h3>
-              <p>{note.home[2]}</p>
+          <div className="home-note-columns">
+            <div className="home-note-column">
+              <p>{note.home[0]}</p>
+              <p className="home-note-evidence">{note.proof.text} <a href={note.proof.url} target="_blank" rel="noreferrer" className="home-editorial-cite">{note.proof.label}</a></p>
+            </div>
+            <div className="home-note-column">
+              <p>{note.home[1]}</p>
             </div>
           </div>
         </div>
-        <div className="home-note-actions">
-          <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de projet complète','Read the full project note')} <ArrowRight size={17} aria-hidden="true"/></a>
-        </div>
+      </article>
+    </div>
+    <div className="home-use">
+      <section className="home-audience" aria-labelledby="audience-heading">
+        <h2 id="audience-heading">{L('À qui s’adresse le Hub ?','Who is the Hub for?')}</h2>
+        <p>{note.home[2]}</p>
+      </section>
+      <div className="home-note-actions">
+        <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de projet complète','Read the full project note')} <ArrowRight size={17} aria-hidden="true"/></a>
       </div>
-    </article>
     </div>
     <React.Suspense fallback={<p className="home-key-figures note-source home-figures-pending" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense>
     <ReadingGuide lang={lang}/>

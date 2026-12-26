@@ -2,8 +2,8 @@
 // Longer interpretations stay with their evidence in the sections below.
 const intros = {
   home: [
-    ['African Mobility Hub','Les mobilités','vues d’Afrique','Où vit-on, où travaille-t-on et quels droits a-t-on en franchissant une frontière ? Explorez les migrations à partir des données et des politiques de 54 pays africains.'],
-    ['African Mobility Hub','Mobility','seen from Africa','Where do people live and work, and what rights do they have when crossing a border? Explore migration through the data and policies of 54 African countries.'],
+    ['African Mobility Hub','Les mobilités','vues d’Afrique','Qui peut circuler, s’installer et travailler d’un pays à l’autre ? Comparez les données et les politiques migratoires de 54 pays africains.'],
+    ['African Mobility Hub','Mobility','seen from Africa','Who can cross a border, settle and work in another country? Compare migration data and policies across 54 African countries.'],
     ['African Mobility Hub']],
   atlas: [
     ['Atlas','Atlas des mobilités','africaines',"La place d’un pays dans les mobilités africaines varie selon ce que l’on mesure : les lieux de résidence, les déplacements contraints, les transferts financiers ou les conditions de circulation. L’Atlas montre comment ces phénomènes se distribuent entre les 54 pays étudiés. Chaque carte repose sur un indicateur, une date et une source. Les fiches nationales permettent ensuite de revenir aux observations qui donnent à ces écarts leur signification."],

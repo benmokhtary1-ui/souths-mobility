@@ -11,7 +11,7 @@
 
   /* A single bounded, factual visual. The data area follows its contents
      rather than stretching to the length of unrelated text. */
-  html body #contenu[data-section=home] .home-editorial-spread .home-proof{display:block;min-width:0}
+  html body main#contenu[data-section=home] .home-story>.home-proof{display:block;min-width:0;grid-area:1/2}
   html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-data{
     display:grid;align-content:start;justify-content:stretch;gap:0;min-width:0;height:auto!important;
     padding:clamp(1rem,2vw,1.45rem)!important;border:1px solid #3b6554!important;border-radius:.8rem!important;
@@ -138,8 +138,6 @@
     padding:.8rem 1rem;margin:.35rem 0 0!important;border-radius:0 .45rem .45rem 0;
   }
   #contenu[data-section=home] .home-note-evidence a{font-weight:700;text-decoration:underline;text-underline-offset:.16em}
-  #contenu[data-section=home] .home-editorial-spread .home-audience{padding-block-start:.65rem;margin-block-start:.2rem;border-block-start:1px solid var(--rule)}
-  html body #contenu[data-section=home] .home-editorial-spread .home-audience h3{font-size:calc(1.15rem*var(--corps,1))!important;margin:0 0 .5rem!important;color:var(--ink);line-height:1.25}
   #contenu[data-section=home] .home-note-actions{display:flex;justify-content:flex-start;margin-block-start:.65rem}
   html body #contenu[data-section=home] .home-note-actions .project-analysis-link{
     font-weight:650;font-size:var(--compact-size);background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.45rem;padding:.65rem .9rem;min-height:46px;text-decoration:none;
@@ -179,9 +177,6 @@
   #contenu[data-section=home] .home-note-actions{margin-block-start:0}
 }
 @media screen and (max-width:600px){
-  #contenu[data-section=home] .home-masthead-rail{gap:.35rem;margin-block-end:.7rem}
-  html body #contenu[data-section=home] .home-corpus-meta{text-align:start;font-size:.78rem!important}
-  #contenu[data-section=home] .home-masthead-rail .home-eyebrow .amh-section-seal{width:1.42rem;height:1.42rem}
   html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-data-number>span:first-child{font-size:clamp(2.6rem,10vw,3.8rem)!important}
   html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-data-caption>a.opening-proof-link{margin-inline-start:0}
   #contenu[data-section=home] .opening-history-points>div{display:grid;gap:.12rem}
@@ -339,6 +334,12 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
   #contenu[data-section=home] .cover-rail a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-size:var(--compact-size);font-weight:650;color:var(--accent-deep);text-underline-offset:.18em}
   #contenu[data-section=home] .cover-rail a:last-child{margin-inline-start:auto}
   .cover-rail span{font-size:var(--reference-size);color:var(--ink-soft)}
+  .amh-cover .cover-copy{--amh-narrative-align:left;--amh-narrative-hyphens:manual}
+  .home-use{display:flex;align-items:center;gap:2rem;border-top:1px solid var(--rule);padding-top:1.15rem;margin-top:-.85rem}
+  html body #contenu[data-section=home] .home-use .home-note-actions{flex:none;margin:0}
+  html body #contenu[data-section=home] .home-use .home-audience{border:0;margin:0;padding:0}
+  html body #contenu[data-section=home] .home-use #audience-heading{font-size:calc(1.25rem * var(--corps,1))!important;margin:0 0 .4rem!important;line-height:1.25!important}
+  html body #contenu[data-section=home] .home-use p{margin:0!important;font-size:var(--body-size)!important;color:var(--ink-soft)!important;max-width:76ch!important}
   .home-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:clamp(1.5rem,3.5vw,3rem);align-items:start}
   html body main#contenu[data-section=home] .home-story .home-proof .opening-scope-context{
     color:#e9f7ee!important;font-size:var(--compact-size)!important;text-align:left!important;margin:.65rem 0 .25rem!important;line-height:1.45!important;
@@ -348,6 +349,10 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
 }
 @media screen and (max-width:850px){
   .home-story{grid-template-columns:minmax(0,1fr)}
+  html body main#contenu[data-section=home] .home-story>.home-proof,
+  html body main#contenu[data-section=home] .home-story>.home-project-note{grid-area:auto!important;width:100%;min-width:0}
+  .home-use{flex-direction:column;gap:1rem;align-items:stretch}
+  .home-story,.home-use{--amh-narrative-align:start;--amh-narrative-hyphens:manual}
   .amh-cover .cover-brand{font-size:.74rem;margin-bottom:1rem}
   .cover-rail span{display:none}
 }
