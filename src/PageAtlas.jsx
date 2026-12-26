@@ -706,11 +706,11 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
       <div className="px-6 md:px-8 pb-4 text-sm">
         <p>{L('Couverture','Coverage')} · {rangs.length} / {scope.length} · {L('Valeurs observées','Observed values')} · {fmt(rangs.at(-1).v)}{rangs.at(-1).v!==rangs[0].v && <> – {fmt(rangs[0].v)}</>}</p>
         {pairLink&&<p className="mt-2"><a className="underline font-semibold" href={pairLink}>{L('Comparer les deux classements','Compare the two rankings')}</a></p>}
-        {omitted.length>0 && <details className="hub-disclosure">
-          <summary>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</summary>
+        {omitted.length>0 && <div className="atlas-coverage-note">
+          <p className="note-source"><strong>{L('Pays sans observation comparable','Countries without a comparable observation')} ({omitted.length})</strong></p>
           <p>{omitted.map(c=>tr(c.name,lang)||c.name.fr).sort((a,b)=>a.localeCompare(b,tagDe(lang))).join(' · ')}</p>
           <small>{L('Ces pays restent hors classement. Une donnée absente ne vaut pas zéro.','These countries are excluded from the ranking. Missing observations are not zeroes.')}</small>
-        </details>}
+        </div>}
       </div>
       {rangs.length>8 && <button type="button" className="rank-expand print:hidden" aria-expanded={complete} onClick={()=>setComplete(!complete)}>
         {complete ? L('Vue courte','Short view') : L('Voir tout le classement','View full ranking')}
@@ -1011,7 +1011,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           ]}/>
         </div>
       </section>
-      <EditorialDepth title={L('Indicateurs et sources des fiches pays','Country profile indicators and sources')}><Reperes hideTitle
+      <EditorialDepth continuous title={L('Indicateurs et sources des fiches pays','Country profile indicators and sources')}><Reperes hideTitle
         lang={lang}
         chapo={{ fr: "Comment lire cette section", en: 'How to read this section' }}
         titre={{ fr: "Indicateurs et sources des fiches pays",

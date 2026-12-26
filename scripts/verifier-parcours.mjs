@@ -42,7 +42,7 @@ assert.ok(authorMedia.every(m=>!m.extraUrl||/^https:\/\//.test(m.extraUrl)),'all
 assert.ok(authorMedia[0].url.includes('watch?v=4cC8oc77YBA')&&authorMedia.every(m=>!m.url.includes('416404.html')&&!m.url.includes('416463.html')),'official ATLAS video rather than stale article routes');
 const loader=readFileSync(new URL('../src/data/lazyCorpus.js',import.meta.url),'utf8');
 assert.ok(loader.includes("authorWorks:()=>import('./authorWorks.js')")&&app.includes("useCorpusRecord('authorWorks',Boolean(voletAuteur))")&&!app.includes('const authorPublications = ['),'author material is fetched only when a work panel is opened');
-assert.ok(app.includes("cle: 'publications', Icone: FileText, n: 7")&&app.includes("cle: 'medias', Icone: Mic, n: 13"),'visible work counts match validated arrays');
+assert.ok(app.includes('· {authorPublications.length}')&&app.includes('· {authorMedia.length}'),'visible work counts match validated arrays');
 console.log('Ordre du comparateur et treize liens médias contrôlés.');
 
 assert.ok(app.includes('className="reader profile-page print:hidden"')&&!app.includes('reader fixed inset-0'),'country dossier has document page, no modal panel');
@@ -132,7 +132,7 @@ assert.ok(corridors.indexOf('Une personne née au Mali')<corridors.indexOf('</Re
 assert.ok(!corridors.includes('title={L("Stocks migratoires et limites de la cartographie"'));
 assert.equal(editorialAnchors['stocks-migratoires-et-limites-de-la-cartographie'],'corridors-routes-et-stocks-bilateraux');
 const panels=readFileSync(new URL('../src/EvidencePanels.jsx',import.meta.url),'utf8');
-assert.ok(panels.indexOf('Chaque pays ayant les deux valeurs pèse autant')<panels.indexOf("<details><summary data-chapter=\"\">{L('Valeurs par pays'"),'comparison method outside folded values');
+assert.ok(panels.indexOf('Chaque pays pèse autant')<panels.indexOf("<details className=\"comparison-values-register\"><summary data-chapter=\"\">{L('Valeurs par pays'"),'comparison method outside folded values');
 assert.ok(app.includes("mot: EVIDENCE_TIERS['🟠'].label")&&app.includes('tr(EVIDENCE_TIERS[level]?.label,lang)'));
 assert.ok(app.includes('{libelle} · {tr({ fr: \'rang parmi les pays renseignés\''));
 assert.match(evidenceCheckData.find(f=>f.id==='015').limits.fr,/six des 47/);

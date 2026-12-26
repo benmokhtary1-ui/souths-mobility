@@ -1,3 +1,6 @@
+import {stcSessions,pafomSessions,gcmGuidingPrinciples} from '../data/institutionSessions.js';
+import {MPFA,PAFOM} from '../data/governanceTopics.js';
+import {regionalCorridors} from '../data/corridorViews.js';
 import {globalContext,WORLD_CONTEXT,evidenceGlobalContext,evidenceGlobalSources} from '../data/globalContext.js';
 import {recordDownload,markGeneratedDownload} from '../analyticsEvents.js';
 import {loadNationalRecord} from '../data/nationalTransport.js';
@@ -295,9 +298,7 @@ export function buildReport(input,language) {
     strategicCard(forced?'contraintes':'climat',forced?l('fr/mobilites','en/mobilities'):l('fr/mobilites/climat','en/mobilities/climate'));
   } else if(id==='labour'){
     header(l('Travail et migrations','Labour and migration'),count+'   /   NORMLEX · 25/12/2026',
-      l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne mesure pas l’accès effectif aux droits. La portabilité d’une pension suppose notamment de documenter les cotisations et leur prise en compte dans le pays de retour.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts do not measure access to rights. Assessing pension portability requires evidence on contributions and their recognition in the country of return.'));
-    table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
-    doc.lead+=' '+NORMLEX_SOURCE.note[lang];
+      l('Les statistiques de population active et les transferts sont présentés avant les engagements conventionnels. Les années et unités restent propres à chaque série.','Labour force statistics and remittances are presented before treaty commitments. Reference years and units remain specific to each series.'));
     const labourAnalysis=mobilityAnalysis('travail',lang);
     cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Population active migrante et transferts personnels','Migrant labour force and personal remittances'),paragraphs:[globalContext(lang).labour,globalContext(lang).remittances],refs:[{label:'ILO · 2022',url:WORLD_CONTEXT.labour.source},{label:'World Bank · WDI 2024',url:WORLD_CONTEXT.remittances.source}]}]);
     doc.lead+=' '+labourAnalysis.brief;
@@ -309,6 +310,8 @@ export function buildReport(input,language) {
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
     strategicCard('travail',l('fr/mobilites/travail','en/mobilities/labour'));
     cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact+' '+mobilityAnalysis('remittances',lang).brief,refs:[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}]);
+    cards(l('Droits sociaux et engagements conventionnels','Social rights and treaty commitments'),[{title:'OIT / ILO · NORMLEX',body:l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne mesure pas l’accès effectif aux droits. La portabilité d’une pension suppose notamment de documenter les cotisations et leur prise en compte dans le pays de retour.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts do not measure access to rights. Assessing pension portability requires evidence on contributions and their recognition in the country of return.'),note:NORMLEX_SOURCE.note[lang],url:NORMLEX_SOURCE.url}]);
+    table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
   } else if(id==='corridors'){
     const coverage=BILATERAL_META.coverage[2024];
     header(l('Territoires et corridors','Places and corridors'),choices+'   /   UN DESA 2024',l('Les trente principaux stocks bilatéraux estimés en 2024, sélectionnés dans la matrice origine–destination. Les stocks ne représentent ni les trajets ni les départs annuels.','The thirty largest estimated bilateral stocks in 2024, selected from the origin–destination matrix. Stocks represent neither journeys nor annual departures.'));
@@ -326,6 +329,12 @@ export function buildReport(input,language) {
     table(l('Principaux liens orientés en 2024 · personnes','Leading directed links in 2024 · people'),[[l('Origine > résidence','Origin > residence'),198],['2015',77],['2020',77],['2024',80],[l('% stock résidence¹','% destination stock¹'),85]],items.map(c=>[t(c.note),num(c.series?.[2015]),num(c.series?.[2020]),num(c.poids),num(c.destinationShare,2)]));
     doc.blocks.at(-1).title+=' · '+l('¹ Toutes origines, même périmètre','¹ All origins, same perimeter');
     doc.sources.push(['UN DESA · International Migrant Stock · Destination and origin · Table 1',SOURCE_MONDE.url],['IOM DTM · Global Overview of Migration Routes','https://dtm.iom.int/global-overview-of-migration-routes-portal']);
+    const regionKeys=['af_med','af_west','af_central','af_east','af_south'];
+    const shortRegions=[l('Nord','North'),l('Ouest','West'),l('Centre','Central'),l('Est','East'),l('Sud','South')];
+    const regional=regionalCorridors(2024);
+    table(l('Stocks estimés entre régions · personnes · 2024','Estimated regional stocks · people · 2024'),[[l('Origine / résidence','Origin / residence'),112],...shortRegions.map(label=>[label,81])],regionKeys.map((origin,i)=>[shortRegions[i],...regionKeys.map(destination=>num(regional.find(r=>r.origin===origin&&r.destination===destination)?.total,0))]));
+    table(l('Couverture des couples par région · renseignés / possibles','Regional pair coverage · reported / possible'),[[l('Origine / résidence','Origin / residence'),112],...shortRegions.map(label=>[label,81])],regionKeys.map((origin,i)=>[shortRegions[i],...regionKeys.map(destination=>{const cell=regional.find(r=>r.origin===origin&&r.destination===destination);return cell?cell.reported+'/'+cell.pairs:missing;})]));
+    cards(l('Interprétation de la matrice','Interpreting the matrix'),[{title:l('Stocks bilatéraux estimés','Estimated bilateral stocks'),body:l('Les cellules additionnent les valeurs disponibles. La diagonale concerne les liens entre pays différents d’une même région, non les déplacements internes à un pays. Les couples non renseignés restent distincts des zéros.','Cells sum the available values. The diagonal concerns links between different countries in the same region, not internal movements within a country. Missing pairs remain distinct from zeros.')}]);
     for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,v])=>[l(fr,english),num(v,1)]));
     cards(l('Limites du croisement','Limits to comparison'),[{title:'Ghana · 2021 PHC',body:l('Les motifs concernent les 15 ans ou plus, les destinations tous les âges. Impossible de déduire le motif par destination. Totaux arrondis.','Reasons cover ages 15+, destinations all ages. Reasons by destination cannot be inferred. Figures are rounded.')}]);
     doc.sources.push(['Ghana Statistical Service · Ghana in Numbers',ghanaURL]);
@@ -363,7 +372,7 @@ export function buildReport(input,language) {
       l('Les titres suivis du signe > ouvrent la source ou la notice de l’éditeur.','Titles followed by > link to the source or publisher’s page.')+(lib?l(' Citer le producteur, le millésime observé et, le cas échéant, l’auteur du calcul.',' Cite the producer, observation year and, where applicable, the author of the calculation.'):l(' Les catégories juridiques et statistiques peuvent se recouper ; les effectifs ne doivent pas être additionnés sans vérifier leur périmètre.',' Legal and statistical categories may overlap; counts must not be added without checking their scope.')));
     for(const group of items){
       if(lib)cards(t(group.section),group.items.map(x=>({title:t(x.title),body:t(x.desc),note:[x.year,t(x.type),linkName(x.url)||(!x.accessNote?l('Lien public non identifié','No public link identified'):''),t(x.accessNote)].filter(Boolean).join('   ·   '),url:x.url})));
-      else cards(t(group.category),group.terms.map(x=>({title:en?x.en_term:x.term,body:t(x),note:t(x.source),url:x.source?.url})));
+      else cards(t(group.category),group.terms.map(x=>({title:en?x.en_term:x.term,paragraphs:[t(x),...(x.stakes?[l('Portée : ','Implications: ')+t(x.stakes)]:[])],note:t(x.source),url:x.source?.url})));
     }
   } else if(id==='matrix'){
     // Country legal entries are an annex, not a brief; keep all cases in a compact register.
@@ -384,11 +393,13 @@ export function buildReport(input,language) {
     header(l('Engagements continentaux','Continental commitments'),count+'   /   '+l('Six instruments','Six instruments'),l('La matrice compte les dépôts enregistrés dans les listes datées de l’Union africaine. L’absence de dépôt dans une liste renseigne seulement sur la situation à sa date de publication. L’application nationale suppose d’identifier les services compétents, les preuves exigées et les recours.','The matrix counts deposits in dated African Union lists. An unlisted deposit concerns only the situation documented at the list’s publication date. National implementation requires identifying the responsible authorities, evidence requirements and avenues of appeal.'));
     const keys=Object.keys(treatyNames);
     chart(l('Instrument','Instrument'),keys.map(k=>[treatyNames[k],all.filter(c=>c.au_treaties[k]).length]),l('Dépôts','Deposits'),l('Participation par instrument','Participation by instrument'),54);
-    cards(l('Textes et cadres','Instruments and frameworks'),items.map(f=>({title:t(f.title),body:t(f.desc),note:[t(f.article.ref),treatyDateNote(f.sourceKey,lang)].filter(Boolean).join(' · '),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)})));
+    cards(l('Textes et cadres','Instruments and frameworks'),[{title:t(MPFA.title),paragraphs:[t(MPFA.desc),t(MPFA.detail)],url:t(MPFA.source)},...items.map(f=>({title:t(f.title),paragraphs:[t(f.desc),t(f.article.ref)+' : '+t({fr:f.article.textFr,en:f.article.textEn})],note:treatyDateNote(f.sourceKey,lang),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)}))]);
     table(l('Dépôts par pays · 1 enregistré, 0 non recensé','Deposits by country · 1 recorded, 0 not listed'),
       [[country,151],...[l('Acte','Act'),'Abuja','1969','Kampala',l('Circul.','Move.'),l('ZLECAf','AfCFTA')].map(k=>[k,61])],
       ordered(all).map(c=>[name(c),...keys.map(k=>c.au_treaties[k]?'1':'0')]));
     for(const k of keys)doc.sources.push([treatyNames[k]+'   ·   '+treatyLists[k].asOf,treatyLists[k].url]);
+    cards(l('Institutions et mise en œuvre','Institutions and implementation'),[{title:t(PAFOM.title),paragraphs:[t(PAFOM.desc),t(PAFOM.detail)],url:t(PAFOM.source),refs:[{label:'UA · PAFoM V',url:'https://au.int/sites/default/files/newsevents/workingdocuments/37266-wd-5th_pafom_-_terms_of_reference-_english.pdf#page=2'},{label:'IOM · 2015–2016 meetings',url:'https://www.iom.int/sites/default/files/our_work/ICP/RCP/2016/Compendium-of-updates-from-interstate-consultation-mechanisms-for-6th-GRCP-Meeting-Final.pdf#page=38'},{label:'AU · PAFoM IX',url:'https://au.int/en/pressreleases/20251216/digital-borders-one-africa-pafom-ix-charts-new-course-seamless-mobility'}]}]);
+    for(const [title,sessions] of [[l('Annexe · Comité technique spécialisé','Annex · Specialized Technical Committee'),stcSessions],[l('Annexe · Forum panafricain sur la migration','Annex · Pan-African Forum on Migration'),pafomSessions]]) cards(title,sessions.map(s=>({title:t(s.num)+' · '+t(s.date),paragraphs:[t(s.focus),t(s.outcome)],note:t(s.format)})));
   } else if(['sdgs','gcm','gcr'].includes(id)){
     doc.brief=true;
     doc.compact=true;
@@ -399,6 +410,7 @@ export function buildReport(input,language) {
     }[id];
     header(title,l('Gouvernance internationale','International governance'),lead);
     const contextual= id==='gcr'?null:readingFor(id,lang);
+    if(id==='gcm')cards(l('Les dix principes directeurs · paragraphe 15','Ten guiding principles · paragraph 15'),[{title:l('Grille de lecture des objectifs','Framework for interpreting the objectives'),paragraphs:gcmGuidingPrinciples[lang].map(([name,gloss])=>name+' : '+gloss+'.'),url:'https://docs.un.org/en/A/RES/73/195'}]);
     cards(id==='sdgs'?l('Cibles retenues','Selected targets'):l('Objectifs','Objectives'),rows.map((o,i)=>({
       title:[o.num,o.title].filter(Boolean).join('   /   '),
       body:o.desc+(i===0?(contextual?' '+contextual.body+(id==='gcm'?' '+contextual.question:''):l(' Le partage des responsabilités suppose de documenter les financements locaux, le coût des services et l’accès au travail.',' Responsibility sharing requires evidence on local funding, service costs and access to employment.')):''),
@@ -443,7 +455,7 @@ export function buildReport(input,language) {
     table(l('Années de référence par cycle','Reference years by round'),[[country,115],...[1970,1980,1990,2000,2010,2020,2030].map(y=>[String(y),42]),[l('Statut','Status'),108]],ordered(all).map(c=>[name(c),...[1970,1980,1990,2000,2010,2020,2030].map(y=>String(census(c)?.['r'+y]||'').match(/(?:19|20)\d{2}/)?.[0]||missing),status(c)]));
     table(l('Questions migratoires · cycle 2010','Migration questions · 2010 round'),[[l('Thème','Topic'),309],[l('Pays','Countries'),108],['%',100]],censusQuestionDepth.map(q=>[t(q.label),q.states+'/'+base2010,num(q.pctRound,1)]));
     cards(l('Périmètre','Scope'),[{title:'2005–2014 · '+strict2010+'/54',body:l('La compilation de Y. Ben Mokhtar (2024) inclut aussi deux opérations de 2015 (Guinée équatoriale et Sierra Leone). La présence des questions est calculée sur les 47 dossiers. Les indicateurs qui suivent sont des propositions de recherche.','The Y. Ben Mokhtar compilation (2024) also includes two 2015 censuses (Equatorial Guinea and Sierra Leone). Questions use all 47 records. The following indicators are research proposals.')}]);
-    for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],body:i['desc_'+lang],note:i['method_'+lang]})));
+    for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],paragraphs:[i['desc_'+lang],l('Méthodologie et collecte : ','Methodology and collection: ')+i['method_'+lang],l('Apport de l’indicateur : ','Contribution of the indicator: ')+i['contrast_'+lang]]})));
     cite('census');doc.sources.push([l('Indicateurs proposés par African Mobility Hub','Indicators proposed by African Mobility Hub'),site],
       [l('Registre des sources nationales (54 pays)','National sources register (54 countries)'),site+l('fr/donnees/sources','en/data/sources')+'#national-sources'],
       [l('Observations nationales : ZIP (CSV + couverture)','National observations: ZIP (CSV + coverage)'),site+'data/national-sources/observations.zip']);

@@ -91,6 +91,7 @@ import './historical-reading.css';
 import './final-harmony-review.css';
 import './home-editorial-spread.css';
 import './reading-grid.css';
+import './disclosure-audit.css';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 
@@ -1189,13 +1190,14 @@ const markLegend = (mark, lang) => {
 const EditorialDepth = ({title,children,continuous=false,anchor}) => {
   const ref=useRef(null);
   useEffect(()=>{
+    if(continuous)return;
     const before=()=>{const el=ref.current;if(el){el.dataset.printWasOpen=String(el.open);el.open=true;}};
     const after=()=>{const el=ref.current;if(el){el.open=el.dataset.printWasOpen==='true';delete el.dataset.printWasOpen;}};
     const hash=()=>{let key;try{key=decodeURIComponent(window.location.hash.slice(1));}catch{return;}const target=key&&document.getElementById(key);if(target&&ref.current?.contains(target))ref.current.open=true;};
     hash();
     window.addEventListener('beforeprint',before);window.addEventListener('afterprint',after);window.addEventListener('hashchange',hash);
     return()=>{window.removeEventListener('beforeprint',before);window.removeEventListener('afterprint',after);window.removeEventListener('hashchange',hash);};
-  },[]);
+  },[continuous]);
   if(continuous)return <section id={anchor} className="editorial-continuous"><h2>{title}</h2><div className="depth-content">{children}</div></section>;
   return <details id={anchor} ref={ref} className={"editorial-depth"+(anchor?" dossier-anchor":"")}><summary data-chapter>{title}</summary><div className="depth-content">{children}</div></details>;
 };
@@ -3108,7 +3110,7 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
       {!hideTitle&&<h2>{tr(titre,lang)}</h2>}
       <div className="orientation-body">
 
-          <Prose className="orientation-lead" style={{ color: 'var(--ink-soft)' }} lang={lang}>
+          <Prose nu className="orientation-lead" style={{ color: 'var(--ink-soft)' }} lang={lang}>
             {tr(chapeau, lang)}
           </Prose>
 
@@ -3426,7 +3428,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const localAnchor=sameTopic&&(['mobilites','governance','data'].includes(tab)&&['#reading-contents','#telechargements'].includes(hash)||tab==='mobilites'&&/^#(?:corridor|labour|forced|climate)-/.test(hash)||tab==='governance'&&(/^#(?:au|rec|stay|sdg|gcm|gcr)-/.test(hash)||hash==='#communaute')||tab==='data'&&hash==='#comparison-coverage');
   const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:history|context|geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
-    (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
+    (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#national-coverage-detail','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
     (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|full-note-title|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:history|context|geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
@@ -3498,7 +3500,7 @@ export default function App() {
   }, []);
 
   // Three actual chapters; permanent anchors select the matching view.
-  const profileChapterForHash=()=>{const h=window.location.hash;const m=h.match(/^#fiche-(m[1-5])$/);return m?.[1]||(/^#national-(?:profile-sources|observation-)/.test(h)?'m5':null);};
+  const profileChapterForHash=()=>{const h=window.location.hash;const m=h.match(/^#fiche-(m[1-5])$/);return m?.[1]||(/^#national-(?:profile-sources|coverage-detail|observation-)/.test(h)?'m5':null);};
   const [mouvementLu,setMouvementLu]=useState(()=>profileChapterForHash()||'m2');
   const corpsFiche=useRef(null),pendingProfileAnchor=useRef(null);
   const allerAuMouvement=useCallback((cle,fromTabs=false)=>{
@@ -3527,7 +3529,6 @@ export default function App() {
     });return()=>cancelAnimationFrame(frame);
   },[showModal,mouvementLu]);
 
-  const [expandedIndicator, setExpandedIndicator] = useState(null);
   // La Gouvernance ouvre sur l’Union africaine, pas sur l’Agenda 2030.
   const [expandedRec,setExpandedRec]=useState(depart.rec);
   const [activeSdgzTab, setActiveSdgzTab] = useState(depart.tab==='governance' && depart.view || 'au');
@@ -4173,7 +4174,6 @@ export default function App() {
         {['data','sources'].includes(activeTab) && (
           <DeferredPage lang={lang} id="data" label={activeTab==='sources'?tr({fr:"Base de données",en:"Database"},lang):tr({fr:"Comparaison des indicateurs",en:"Comparison of indicators"},lang)}><TabDataStats mode={activeTab} go={allerVers}
             text={text} lang={lang} exportCensusCSV={exportCensusCSV}
-            expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}
             exportIndicatorsCSV={exportIndicatorsCSV}
           /></DeferredPage>
         )}

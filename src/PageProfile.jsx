@@ -212,7 +212,7 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
                    ? { backgroundColor: 'var(--paper-sunk)', borderColor: 'var(--rule-strong)', color: 'var(--label)' }
                    : undefined}
                  title={!c.counted && !c.empty ? markLegend(c.mark, lang) : undefined}>
-              <span className="surtitre opacity-70">{tr(r.label, lang)}</span>
+              <span className="surtitre census-cycle-label">{tr(r.label, lang)}</span>
               <span className="block text-[11px] font-bold tabular-nums mt-0.5 leading-tight">
                 {c.year ? (
                   <>{c.raw.replace(/\*+/, '')}<sup className="font-normal">{c.mark}</sup></>
@@ -347,7 +347,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                   <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Part des femmes dans le stock migratoire',en:'Women as a share of migrant stock'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.female==null?'—':pourCent(display.female,lang)}</dd></div>
                   {display.female_count!=null&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Femmes migrantes internationales',en:'International migrant women'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{formatNumber(display.female_count,lang)}</dd></div>}
                 </dl>
-                {!display.isRegion&&<><details className="national-inline-detail"><summary>{tr({fr:'Position dans les séries comparables',en:'Position in comparable series'},lang)}</summary><RangContinental valeur={display.evolution} serie={seriesContinentales.part} libelle={tr({fr:'Part des migrants dans la population',en:'Migrants as a share of population'},lang)} lang={lang}/><RangContinental valeur={display.female} serie={seriesContinentales.female} libelle={tr({fr:'Part des femmes dans le stock migratoire',en:'Women in the migrant stock'},lang)} lang={lang}/><Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]}/></details></>}
+                {!display.isRegion&&<><section className="profile-reading-appendix"><h3>{tr({fr:'Position dans les séries comparables',en:'Position in comparable series'},lang)}</h3><RangContinental valeur={display.evolution} serie={seriesContinentales.part} libelle={tr({fr:'Part des migrants dans la population',en:'Migrants as a share of population'},lang)} lang={lang}/><RangContinental valeur={display.female} serie={seriesContinentales.female} libelle={tr({fr:'Part des femmes dans le stock migratoire',en:'Women in the migrant stock'},lang)} lang={lang}/><Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]}/></section></>}
               </section>}
               {(display.isRegion||mouvementLu==='m1')&&<section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
                 <ProfileHeading index={0} lang={lang} />
@@ -570,7 +570,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                 <p className="fiche-note profile-reading-note" data-profile-intro="4">{tr({"fr": "Les sources de cette fiche permettent de revenir aux données et à leurs conditions de production. Le registre donne accès aux références originales, à la définition, à la période et au champ de chaque observation. Lorsqu’une mesure n’a pas été localisée dans les documents consultés, elle est signalée comme telle : l’absence d’une valeur ne signifie pas que l’effectif est nul.", "en": "The sources in this profile trace the evidence and how it was produced. The register gives access to original references, definitions, periods and scope. When a measure was not located in the documents reviewed, it remains identified as such: a missing value does not establish a zero count."},lang)}</p>
 
                 {display.iso2 && censusByCountry[display.iso2] ? (
-                  <details className="national-inline-detail"><summary>{tr({fr:"Chronologie des recensements",en:"Census chronology"},lang)}</summary><CensusTimeline iso2={display.iso2} lang={lang} compact/></details>
+                  <section className="profile-reading-appendix"><h3>{tr({fr:"Chronologie des recensements",en:"Census chronology"},lang)}</h3><CensusTimeline iso2={display.iso2} lang={lang} compact/></section>
                 ) : (
                   <Prose className="fiche-note" lang={lang}>{tr({
                     fr: 'Aucune série de recensements n’est enregistrée pour cette entité.',

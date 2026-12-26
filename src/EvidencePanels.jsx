@@ -208,14 +208,14 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
       <div><dt>{L('Corrélation de rang','Rank correlation')} · Spearman</dt><dd dir="ltr">{coeff(rho)}</dd>{Number.isFinite(rho)&&<div className="rho-scale" aria-hidden="true"><div><i style={{left:((rho+1)/2*100)+'%'}}/></div><span>−1</span><span>0</span><span>+1</span></div>}</div>
       <div><dt>{L('En retirant un pays à la fois','Omitting one country at a time')}</dt><dd dir="ltr">{range?range.map(coeff).join(' … '):'—'}</dd></div>
     </dl>
-    <details id={L('methode-et-valeurs-par-pays','method-and-country-values')} className="comparison-method-disclosure" open={typeof window!=='undefined'&&window.location.hash.slice(1)===L('methode-et-valeurs-par-pays','method-and-country-values')}>
-      <summary>{L('Comment la corrélation est calculée','How the correlation is calculated')}</summary>
+    <section id={L('methode-et-valeurs-par-pays','method-and-country-values')} className="comparison-method-section">
+      <h3>{L('Comment la corrélation est calculée','How the correlation is calculated')}</h3>
       <div className="comparison-method">
       <p>{L('Spearman compare les rangs sur les mêmes pays : +1 indique des rangs identiques, −1 des rangs inversés. Chaque pays pèse autant ; les ex æquo reçoivent le rang moyen. Le coefficient exige au moins huit observations appariées et deux séries non constantes.','Spearman compares ranks across the same countries: +1 indicates identical ranks and −1 reversed ranks. Each country has equal weight; ties receive the mean rank. The coefficient requires at least eight paired observations and two non-constant series.')}</p>
       <p>{L('À partir de neuf pays, la plage indique le minimum et le maximum du coefficient après retrait de chaque pays à tour de rôle. Elle ne constitue pas un intervalle de confiance. Une corrélation, même forte, n’établit pas de causalité ; une relation non monotone peut donner un coefficient proche de zéro.','From nine countries, the range shows the minimum and maximum coefficient after omitting each country in turn. It is not a confidence interval. Even a strong correlation does not establish causality; a non-monotonic relationship may yield a near-zero coefficient.')}</p>
       </div>
-    </details>
-    <details><summary data-chapter="">{L('Valeurs par pays','Country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
+    </section>
+    <details className="comparison-values-register"><summary data-chapter="">{L('Valeurs par pays','Country values')}{excluded.length>0 && ' · '+L(excluded.length+' hors calcul',excluded.length+' excluded')}</summary>
       <p>{L('Un tiret signale une valeur absente ou hors période.','A dash indicates a missing or out-of-period value.')}</p>
       <DataTableViewport lang={lang} label={L('Valeurs des indicateurs par pays','Indicator values by country')} sticky long><table className="compare-values"><thead><tr><th scope="col">{L('Pays · ISO','Country · ISO')}</th><th scope="col">{label(x)}</th><th scope="col">{label(y)}</th></tr></thead>
         <tbody>{[...rows].sort((a,b)=>a.name.localeCompare(b.name,lang)).map(r=><tr key={r.iso}><th scope="row">{r.name} · {r.iso.toUpperCase()}</th><td>{f(r.x)}{matched&&ranks[r.iso]&&<small>{rankLabel(ranks[r.iso].x)}</small>}</td><td>{f(r.y)}{matched&&ranks[r.iso]&&<small>{rankLabel(ranks[r.iso].y)}</small>}</td></tr>)}</tbody>
@@ -325,13 +325,12 @@ export function Coverage({lang,exportRows}){
   return <section className="evidence-panel">
     <h2>{L('Couverture géographique des séries','Geographical coverage of the series')}</h2>
     <p>{L('Selon l’indicateur, le nombre de pays documentés varie de '+min+' à '+max+'. Pour comparer deux séries, on ne retient que les pays présents dans les deux. Changer d’indicateur peut donc changer le groupe étudié.','Depending on the indicator, coverage varies from '+min+' to '+max+' countries. Only countries present in both series enter a comparison. Choosing another indicator can therefore change the group being studied.')}</p>
-    <details><summary>{L('Couverture par indicateur','Coverage by indicator')} · {series.length}</summary>
+    <h3 className="coverage-subtitle">{L('Couverture par indicateur','Coverage by indicator')} · {series.length}</h3>
     <p>{L('Le fichier couvre les 54 pays avant filtrage régional. Une cellule vide signale une valeur indisponible pour la période retenue. Les zéros sont conservés. Deux publications qui reprennent la même enquête ne constituent pas deux observations indépendantes.','The file includes all 54 countries before regional filtering. Blanks indicate no value for the selected period. Zeros are retained. Two publications using the same survey are not independent observations.')}</p>
     <DataTableViewport lang={lang} label={L('Couverture par indicateur','Coverage by indicator')}><table className="coverage-table"><thead><tr><th scope="col">{L('Indicateur · année','Indicator · year')}</th><th scope="col">{L('Pays renseignés','Reporting countries')}</th></tr></thead>
       <tbody>{series.map(s=><tr key={s.key}><th scope="row">{s.label} · {s.period}<small className="coverage-source">{s.sources.map(m=><React.Fragment key={m.url}>{link(m.url,m.label||producers[s.key])}{' '}</React.Fragment>)}</small></th><td>{s.values.length-s.missing.length} / {s.values.length}</td></tr>)}</tbody></table></DataTableViewport>
     <h3 className="coverage-subtitle">{L('Périmètres non renseignés','Unreported coverage')}</h3>
     <dl className="coverage-gaps">{[...gaps.values()].map(g=><div key={g.labels.join('|')}><dt>{g.labels.join(' ; ')}</dt><dd><small>{g.missing.map(d=>d.country).sort((a,b)=>a.localeCompare(b,lang)).join(' · ')}</small></dd></div>)}</dl>
-    </details>
     <PageExport><button type="button" className="evidence-export" onClick={()=>exportRows('Hub_54.csv',series.flatMap(s=>s.values.map(({raw,...d})=>({...d,value:Number.isFinite(raw)?raw:null,status:Number.isFinite(raw)?'available':'unavailable_for_period'}))))}>{L('Indicateurs internationaux du comparateur · CSV','International comparator indicators · CSV')}</button></PageExport>
   </section>;
 }

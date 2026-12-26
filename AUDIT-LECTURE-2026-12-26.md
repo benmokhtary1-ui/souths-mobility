@@ -1,0 +1,21 @@
+# Audit de la lecture et des registres dépliables — 26 décembre 2026
+
+## Principe éditorial
+
+Les définitions, les dénominateurs, les limites d'interprétation, les méthodes de calcul et les dispositions juridiques qui permettent de comprendre les résultats sont visibles dans le déroulé. Une annexe dépliable est justifiée uniquement par son volume ou par une action de recherche : liste longue, tableau exhaustif, historique documentaire, filtrage. Aucun accordéon ne contient un autre accordéon. Une sélection de résultats, un changement de carte ou une recherche restent des interactions légitimes ; ils ne servent pas à dissimuler les explications.
+
+## Révision par famille
+
+- Accueil, note intégrale, présentation et méthode : le texte principal demeure continu. La présentation réunit les publications et interventions médiatiques de l'auteur dans une seule annexe finale, après la citation du projet.
+- Mobilités : la distinction stock/flux figure au niveau de la carte ; couverture, valeurs annuelles, matrice régionale et explications essentielles sont immédiatement lisibles. Les comparaisons internationales et les définitions détaillées sont regroupées dans une suite de lecture cohérente. Les révisions du JLMP et les analyses du travail sont ouvertes ; seul le tableau de 54 pays reste optionnel. Les catégories de protection et les distinctions climat/environnement sont explicitées avant les chiffres. Le classement complémentaire peut être ouvert.
+- Gouvernance : les conditions juridiques, dispositions de chacun des sept instruments et dix principes du GCM sont visibles. Les cinq sessions du CTS et les neuf sessions du PAFoM constituent une seule annexe chronologique. Les tableaux longs et listes sélectionnables restent consultables.
+- Données : le calcul de Spearman est expliqué avant les valeurs par pays. La couverture et l'enquête sont lisibles sans double repli. Les douze propositions d'indicateurs donnent directement leur description, méthode et apport. Le calendrier des recensements reste ouvert.
+- Atlas et fiches : les précisions méthodologiques, rangs, pays sans valeurs, chronologie des recensements et limites documentaires sont intégrés. Le filtre avancé de chaque dossier reste unique. L'ancre de couverture documentaire ouvre directement le bon chapitre.
+- Glossaire : les douze termes introductifs, les 82 définitions de la sélection intégrale et les résultats de recherche sont lisibles sans clic par terme. Les définitions n'introduisent pas de popovers supplémentaires. La bibliothèque et la vérification des affirmations conservent uniquement leurs filtres.
+- PDF : les exports restent des documents linéaires. Les sept dispositions, 14 sessions, dix principes directeurs, 12 méthodes et apports d'indicateurs, 82 définitions dont sept portées additionnelles et les 25 agrégats régionaux avec leur couverture sont présents dans les rapports concernés. Le rapport Travail place la population active et les transferts avant les instruments ratifiés. Les limites et références sont conservées. Le glossaire FR passe à neuf pages et la synthèse GCM à trois pages pour éviter de supprimer les informations ou réduire les caractères.
+
+## Vérifications
+
+Inventaire comparatif des 304 routes canoniques FR/EN : 194 registres éditoriaux dépliables initialement observés (hors filtres et commandes d'exploration), 10 après rationalisation. Ce décompte inclut les occurrences répétées des mêmes composants entre les fiches et les langues ; il ne correspond pas à 184 composants différents. Deux imbrications détectées avant la révision, aucune après. 398 configurations de route, écran ou thème contrôlées ; 108 fiches FR/EN testées dans les cinq chapitres et 44 parcours éditoriaux interactifs en deux tailles d'écran. 57 suites automatisées réussies, dont 510 PDF standards, 222 PDF nationaux enrichis et 34 contrôles de composition PDF. Inspection de 18 rapports remaniés, 95 pages, sans texte hors de la page ni fragment vérifié absent.
+
+Les fichiers de données, sources documentaires, identifiants, chiffres et géométries précédemment publiés sont conservés. Le transfert JavaScript initial respecte le budget de la version antérieure ; aucune dépendance supplémentaire.

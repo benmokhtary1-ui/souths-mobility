@@ -1,3 +1,4 @@
+import {stcSessions,pafomSessions,gcmGuidingPrinciples} from './data/institutionSessions.js';
 import {MPFA,PAFOM} from './data/governanceTopics.js';
 import {sectionIntro} from './editorial.js';
 import DataTableViewport from './DataTableViewport.jsx';
@@ -32,26 +33,6 @@ const recLogos = {
   comesa: "/logos/rec-comesa.png",
   ceeac: "/logos/rec-ceeac.png",
 };
-
-const stcSessions = [
-  { num: { fr: "1re session", en: "1st session" }, date: { fr: "16-20 nov. 2015, Addis-Abeba", en: "16-20 Nov. 2015, Addis Ababa" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Installation du CTS, humanitaire, Convention de Kampala", en: "Establishing the STC, humanitarian affairs, Kampala Convention" }, outcome: { fr: "Mise en ordre procédurale : adoption du Règlement intérieur ; consolidation de la position africaine pour le Sommet humanitaire mondial et opérationnalisation du suivi de la Convention de Kampala.", en: "Procedural set-up: adoption of Rules of Procedure; consolidation of the African position for the World Humanitarian Summit and operationalization of Kampala Convention follow-up." } },
-  { num: { fr: "2e session", en: "2nd session" }, date: { fr: "16-21 oct. 2017, Kigali", en: "16-21 Oct. 2017, Kigali" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Libre circulation, MPFA, passeport africain", en: "Free movement, MPFA, African passport" }, outcome: { fr: "Tournant normatif : validation technique du Protocole sur la libre circulation des personnes, adoption du Cadre de politique migratoire révisé (MPFA 2018-2030) et de son plan d’action décennal.", en: "Normative turning point: technical validation of the Free Movement of Persons Protocol, adoption of the revised Migration Policy Framework (MPFA 2018-2030) and its ten-year action plan." } },
-  { num: { fr: "3e session", en: "3rd session" }, date: { fr: "5-8 nov. 2019, Addis-Abeba", en: "5-8 Nov. 2019, Addis Ababa" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Réfugiés (thème de l’année), architecture institutionnelle", en: "Refugees (theme of the year), institutional architecture" }, outcome: { fr: "Densification par outillage : adoption des projets de statuts de quatre agences clés (OAM, AIR, COC, Agence humanitaire africaine) ; validation de la position sur l’apatridie.", en: "Densification through institution-building: adoption of draft statutes for four key agencies (AMO, AIR, COC, African Humanitarian Agency); validation of the position on statelessness." } },
-  { num: { fr: "4e session", en: "4th session" }, date: { fr: "23-24 mai 2022, Malabo", en: "23-24 May 2022, Malabo" }, format: { fr: "Ministérielle (Sommet extraordinaire)", en: "Ministerial (Extraordinary Summit)" }, focus: { fr: "Urgence humanitaire, climat, nutrition", en: "Humanitarian emergency, climate, nutrition" }, outcome: { fr: "Traduction politique : préparation de la Déclaration de Malabo, conversion de l’agenda politique d’urgence en mandats techniques et mécanismes de suivi post-sommet.", en: "Political translation: preparation of the Malabo Declaration, converting the emergency political agenda into technical mandates and post-summit follow-up mechanisms." } },
-  { num: { fr: "5e session", en: "5th session" }, date: { fr: "10-14 nov. 2025, Addis-Abeba", en: "10-14 Nov. 2025, Addis Ababa" }, format: { fr: "Experts et Ministres", en: "Experts and Ministers" }, focus: { fr: "Retour/réadmission/réintégration, GCM, traite et trafic", en: "Return/readmission/reintegration, GCM, trafficking and smuggling" }, outcome: { fr: "Validation par le CTS de lignes directrices sur le retour, la réadmission et la réintégration durable, puis aval du Conseil exécutif en février 2026 (EX.CL/Dec.1324(XLVIII), §10). Les ateliers d’août et novembre 2026 préparent la mise en œuvre ; ils n’établissent pas à eux seuls une réforme nationale. Examen des rapports de l’OAM, du COC et de l’ACSRM.", en: "STC validation of continental guidelines on return, readmission and sustainable reintegration, followed by Executive Council endorsement in February 2026 (EX.CL/Dec.1324(XLVIII), §10). Workshops in August and November 2026 prepare implementation; they do not in themselves establish national reform. Review of AMO, COC and ACSRM reports." } },
-];
-
-const pafomSessions = [
-  { num: "PAFoM 1", date: { fr: "Accra, 16-18 sept. 2015", en: "Accra, 16-18 Sept. 2015" }, focus: { fr: "Mobilité intrarégionale, libre circulation, migration de travail", en: "Intra-regional mobility, free movement, labour migration" }, outcome: { fr: "Point de départ du forum comme scène continentale de coordination ; nourrit la préparation africaine du Sommet de La Valette.", en: "Starting point for the forum as a continental coordination venue; fed into African preparation for the Valletta Summit." } },
-  { num: "PAFoM 2", date: { fr: "Lusaka, 4-6 mai 2016", en: "Lusaka, 4-6 May 2016" }, focus: { fr: "Facilitation des mobilités, commerce, gestion intégrée des frontières", en: "Mobility facilitation, trade, integrated border management" }, outcome: { fr: "Prolonge la dynamique d’Accra en liant explicitement mobilité, commerce et intégration régionale.", en: "Extends the Accra momentum by explicitly linking mobility, trade, and regional integration." } },
-  { num: "PAFoM 3", date: { fr: "Kampala, 15-17 mai 2017", en: "Kampala, 15-17 May 2017" }, focus: { fr: "Préparation de la position africaine sur le GCM", en: "Preparing the African position on the GCM" }, outcome: { fr: "Cadre initial de discussion et de consultation africaine sur le Pacte mondial pour les migrations.", en: "Initial framework for African discussion and consultation on the Global Compact for Migration." } },
-  { num: "PAFoM 4", date: { fr: "Djibouti, 19-21 nov. 2018", en: "Djibouti, 19-21 Nov. 2018" }, focus: { fr: "Libre circulation et bénéfices du régime continental", en: "Free movement and benefits of the continental regime" }, outcome: { fr: "Recentre les échanges sur les bénéfices de la libre circulation après l’adoption du protocole continental de 2018.", en: "Refocuses discussion on the benefits of free movement following the adoption of the 2018 continental protocol." } },
-  { num: "PAFoM 5", date: { fr: "Le Caire, sept. 2019", en: "Cairo, Sept. 2019" }, focus: { fr: "Données migratoires et recherche pour des politiques fondées sur la preuve", en: "Migration data and research for evidence-based policy" }, outcome: { fr: "Déplace l’agenda vers la production de données comme condition d’une gouvernance migratoire outillée.", en: "Shifts the agenda toward data production as a precondition for well-equipped migration governance." } },
-  { num: "PAFoM 6", date: { fr: "Dakar, 11-12 sept. 2021", en: "Dakar, 11-12 Sept. 2021" }, focus: { fr: "Gouvernance de la migration de travail en contexte pandémique", en: "Labour migration governance in the pandemic context" }, outcome: { fr: "Recentre le forum sur la migration de travail, la reprise socio-économique et l’intégration continentale.", en: "Refocuses the forum on labour migration, socio-economic recovery, and continental integration." } },
-  { num: "PAFoM 7", date: { fr: "Kigali, 18-21 oct. 2022", en: "Kigali, 18-21 Oct. 2022" }, focus: { fr: "Changement climatique, mobilité humaine et déplacements", en: "Climate change, human mobility, and displacement" }, outcome: { fr: "Ouvre plus nettement le forum aux liens entre climat, mobilité et résilience des communautés.", en: "Opens the forum more clearly to the links between climate, mobility, and community resilience." } },
-  { num: "PAFoM 8", date: { fr: "Gaborone, 31 oct. - 2 nov. 2023", en: "Gaborone, 31 Oct. - 2 Nov. 2023" }, focus: { fr: "Libre circulation, migration de travail et nexus commerce-ZLECAf", en: "Free movement, labour migration, and the AfCFTA-trade nexus" }, outcome: { fr: "Relie directement la libre circulation et la migration de travail à la mise en œuvre de la ZLECAf.", en: "Directly links free movement and labour migration to AfCFTA implementation." } },
-  { num: "PAFoM 9", date: { fr: "Le Cap, 16-18 déc. 2025", en: "Cape Town, 16-18 Dec. 2025" }, focus: { fr: "Digitalisation et intégration des systèmes de gestion des frontières", en: "Digitalization and integration of border management systems" }, outcome: { fr: "Confirme la pérennité du forum avec un accent nouveau sur les frontières numériques et l’interopérabilité.", en: "Confirms the forum’s continuity with a new emphasis on digital borders and interoperability." } },
-];
 
 const AuAgencyCard = ({ acronym, fullName, seat, founded, children, source, lang }) => (
   <article className="agency-row">
@@ -828,7 +809,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       {['au','matrix'].includes(activeSdgzTab)&&<GovernanceStory lang={lang} view={activeSdgzTab}/>}
       {activeSdgzTab === 'matrix' && <AtlasJump lang={lang} layer="ouvre"/>}
 
-        {activeSdgzTab === 'au' && <EditorialDepth anchor="au-legal-reading" title={L('Signature, ratification, dépôt et entrée en vigueur','Signature, ratification, deposit and entry into force')}><Reperes hideTitle
+        {activeSdgzTab === 'au' && <EditorialDepth continuous anchor="au-legal-reading" title={L('Signature, ratification, dépôt et entrée en vigueur','Signature, ratification, deposit and entry into force')}><Reperes hideTitle
         lang={lang}
         titre={{ fr: "Signature, ratification, dépôt et entrée en vigueur",
                  en: 'Signature, ratification, deposit and entry into force' }}
@@ -976,31 +957,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                 <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{tr({ fr: "Le principe de souveraineté laisse aux États une marge d’appréciation dans le respect du droit international. L’application de chaque mesure doit être appréciée au regard de l’ensemble des obligations pertinentes.", en: "The sovereignty principle leaves states a margin of discretion within international law. Each measure must be assessed against all relevant obligations." }, lang)}</Prose>
               </div>
 
-              <EditorialDepth title={L("Les dix principes directeurs (par. 15)","Ten guiding principles (para. 15)")}>
+              <EditorialDepth continuous title={L("Les dix principes directeurs (par. 15)","Ten guiding principles (para. 15)")}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
-                  {(tr({ fr: [
-                    ["Centré sur les personnes", "traite les migrants comme des sujets de droit"],
-                    ["Coopération internationale", "aucun État ne peut traiter seul un phénomène transnational"],
-                    ["Souveraineté nationale", "le droit de définir sa politique migratoire est réaffirmé"],
-                    ["État de droit et régularité de la procédure", "accès à la justice à tous les stades"],
-                    ["Développement durable", "adossé à l’Agenda 2030"],
-                    ["Droits humains", "non-régression et non-discrimination, quel que soit le statut"],
-                    ["Prise en compte du genre", "sortir du prisme de la seule victimité pour les femmes migrantes"],
-                    ["Prise en compte de l’enfance", "intérêt supérieur de l’enfant comme considération primordiale"],
-                    ["Approche pangouvernementale", "cohérence horizontale et verticale entre secteurs et niveaux"],
-                    ["Approche pansociétale", "migrants, diasporas, société civile, université, secteur privé, syndicats"],
-                  ], en: [
-                    ["People-centred", "treats migrants as bearers of rights"],
-                    ["International cooperation", "no state can address a transnational phenomenon alone"],
-                    ["National sovereignty", "the right to determine migration policy is reaffirmed"],
-                    ["Rule of law and due process", "access to justice at every stage"],
-                    ["Sustainable development", "rooted in the 2030 Agenda"],
-                    ["Human rights", "non-regression and non-discrimination, whatever the status"],
-                    ["Gender-responsive", "moving away from a victimhood-only lens on migrant women"],
-                    ["Child-sensitive", "the best interests of the child as a primary consideration"],
-                    ["Whole-of-government", "horizontal and vertical coherence across sectors and levels"],
-                    ["Whole-of-society", "migrants, diasporas, civil society, academia, private sector, unions"],
-                  ] }, lang)).map(([name, gloss], i) => (
+                  {(tr(gcmGuidingPrinciples, lang)).map(([name, gloss], i) => (
                     <div key={i} className="flex gap-2.5 py-1.5" style={{ borderBottom: '1px solid var(--rule)' }}>
                       <span className="shrink-0 text-[11px] font-bold tabular-nums pt-px" style={{ color: 'var(--accent-2)' }}>
                         {String(i + 1).padStart(2, '0')}
@@ -1203,9 +1162,9 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                         )}
                       </div>
                       <div className="treaty-art">
-                        <EditorialDepth title={tr(fw.article.ref,lang)}>
-                          <Prose className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
-                        </EditorialDepth>
+                        <div className="treaty-provision"><h4>{tr(fw.article.ref,lang)}</h4>
+                          <Prose nu className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
+                        </div>
                         {fw.sourceKey?<React.Suspense fallback={null}><TreatyTextSources kind={fw.sourceKey} lang={lang}/></React.Suspense>:fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
                       </div>
                     </article>
@@ -1244,20 +1203,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                     <div className="institution-group-intro"><Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: "Institué par l’article 5 de l’Acte constitutif de l’UA, ce comité technique spécialisé est l’organe politique de tutelle du régime migratoire continental. Il se réunit au niveau ministériel et technique, prépare les projets et programmes de l’Union sur les mobilités, et en supervise le suivi auprès du Conseil exécutif. C’est devant ce circuit de reddition de comptes que l’Observatoire africain des migrations (OAM) rend compte de ses travaux.", en: "Established under Article 5 of the AU Constitutive Act, this Specialized Technical Committee is the political oversight organ of the continental migration regime. It meets at ministerial and technical level, prepares the Union’s migration-related projects and programmes, and supervises their follow-up before the Executive Council. It is before this accountability circuit that the African Migration Observatory (AMO) reports on its work." }, lang)}</Prose>
                     </div>
 
-                      <EditorialDepth title={L("Chronologie des sessions","Session chronology")}>
-                      <ul className="institution-sessions">
-                        {stcSessions.map((s, idx) => (
-                          <li key={idx} className="institution-session">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-                              <span className="font-bold text-slate-900 text-xs">{tr(s.num, lang)} — {tr(s.date, lang)}</span>
-                              <span className="surtitre">{tr(s.format, lang)}</span>
-                            </div>
-                            <Prose className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
-                            <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
-                          </li>
-                        ))}
-                      </ul>
-                      </EditorialDepth>
+
 
                   </div>
                   <div id="au-pafom" className="institution-group dossier-anchor">
@@ -1281,19 +1227,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                       <Sources lang={lang} items={[{label:L('Union africaine · PAFoM','African Union · PAFoM'),url:tr(PAFOM.source,lang)},{label:L('UA · Termes de référence PAFoM V, p. 2','AU · PAFoM V terms of reference, p. 2'),url:'https://au.int/sites/default/files/newsevents/workingdocuments/37266-wd-5th_pafom_-_terms_of_reference-_english.pdf#page=2'},{label:L('OIM · Réunions de 2015–2016, pp. 38–39','IOM · 2015–2016 meetings, pp. 38–39'),url:'https://www.iom.int/sites/default/files/our_work/ICP/RCP/2016/Compendium-of-updates-from-interstate-consultation-mechanisms-for-6th-GRCP-Meeting-Final.pdf#page=38'},{label:L('UA · Communiqué PAFoM IX','AU · PAFoM IX press release'),url:'https://au.int/en/pressreleases/20251216/digital-borders-one-africa-pafom-ix-charts-new-course-seamless-mobility'}]}/>
                     </div>
 
-                      <EditorialDepth title={L("Chronologie des sessions","Session chronology")}>
-                      <ul className="institution-sessions">
-                        {pafomSessions.map((s, idx) => (
-                          <li key={idx} className="institution-session">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-                              <span className="font-bold text-slate-900 text-xs">{s.num} — {tr(s.date, lang)}</span>
-                            </div>
-                            <Prose className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
-                            <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
-                          </li>
-                        ))}
-                      </ul>
-                      </EditorialDepth>
+
 
                   </div>
                 </div>
@@ -1418,6 +1352,34 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
 
 
               </div>
+<EditorialDepth title={L('Chronologies institutionnelles · STC et PAFoM','Institutional chronologies · STC and PAFoM')}>
+                      <section className="institution-chronology"><h3>{L("Comité technique spécialisé","Specialized Technical Committee")}</h3>
+                      <ul className="institution-sessions">
+                        {stcSessions.map((s, idx) => (
+                          <li key={idx} className="institution-session">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                              <span className="font-bold text-slate-900 text-xs">{tr(s.num, lang)} — {tr(s.date, lang)}</span>
+                              <span className="surtitre">{tr(s.format, lang)}</span>
+                            </div>
+                            <Prose nu className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
+                            <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
+                          </li>
+                        ))}
+                      </ul>
+                      </section>
+                      <section className="institution-chronology"><h3>{L("Forum panafricain sur la migration","Pan-African Forum on Migration")}</h3>
+                      <ul className="institution-sessions">
+                        {pafomSessions.map((s, idx) => (
+                          <li key={idx} className="institution-session">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                              <span className="font-bold text-slate-900 text-xs">{s.num} — {tr(s.date, lang)}</span>
+                            </div>
+                            <Prose nu className="institution-focus" lang={lang}>{tr(s.focus, lang)}</Prose>
+                            <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(s.outcome, lang)}</Prose>
+                          </li>
+                        ))}
+                      </ul>
+                      </section></EditorialDepth>
 </EditorialDepth></div>
 
             </div>

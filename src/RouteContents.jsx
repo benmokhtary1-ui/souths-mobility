@@ -4,7 +4,7 @@ const MOBILITY_INDEX={
  corridors:[['corridor-global-context','Panorama et comparaison','Overview and comparison'],['corridor-maps','Explorer les liaisons','Explore connections'],['corridor-field-observations','Données nationales','National data']],
  travail:[['labour-series','Population active','Labour force'],['labour-remittances','Transferts','Remittances'],['labour-rights','Droits sociaux','Social rights']],
  contraintes:[['forced-stock','Effectifs','Counts'],['forced-country-ranking','Comparer les pays','Compare countries'],['forced-rights','Protection et droits','Protection and rights']],
- climat:[['climate-context','Définitions et analyse','Definitions and analysis'],['climate-stock','Effectifs','Counts'],['climate-country-ranking','Classement par pays','Country ranking']]
+ climat:[['climate-stock','Effectifs','Counts'],['climate-country-ranking','Classement par pays','Country ranking'],['climate-context','Définitions et analyse','Definitions and analysis']]
 };
 const GOVERNANCE_INDEX={
  au:[['au-legal-reading','Portée juridique','Legal scope'],['au-instruments','Textes et dispositions','Instruments and provisions'],['au-deposit-matrix','Dépôts et comparaisons','Deposits and comparisons'],['au-institutions','Mise en œuvre','Implementation']],

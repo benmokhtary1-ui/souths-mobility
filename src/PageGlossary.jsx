@@ -1,5 +1,4 @@
 import useDocumentView from "./useDocumentView.js";
-import {useState} from "react";
 import {faireL,tr} from "./i18n/tr";
 import {glossaryDocumentMatches} from "./data/documentSearch.js";
 import SectionSeal from "./SectionSeal.jsx";
@@ -15,7 +14,6 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
   const [view,updateView]=useDocumentView('glossary',0,Boolean(entry));
   const {query:searchTerm,scope:glossaryScope}=view;
   const query = searchTerm.trim().toLowerCase();
-  const [expanded,setExpanded] = useState(false);
   const L = faireL(lang);
   const filteredCategories = glossaryData
     .map(cat => ({
@@ -48,14 +46,13 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
             value={searchTerm} onChange={e=>updateView({query:e.target.value,...(e.target.value.trim()?{scope:'all'}:{})})}/>
         </div>
         <div className="resource-index glossary-scope" role="group" aria-label={L('Étendue du glossaire','Glossary scope')}>
-          <button type="button" aria-pressed={!query&&glossaryScope==='essential'} onClick={()=>{updateView({query:'',scope:'essential'});setExpanded(false);}}><span>{L('Pour commencer','Start here')}</span><b>{GLOSSARY_START.size}</b></button>
-          <button type="button" aria-pressed={!query&&glossaryScope==='all'} onClick={()=>{updateView({query:'',scope:'all'});setExpanded(false);}}><span>{L('Toutes les notions','All terms')}</span><b>{totalTerms}</b></button>
+          <button type="button" aria-pressed={!query&&glossaryScope==='essential'} onClick={()=>{updateView({query:'',scope:'essential'});}}><span>{L('Pour commencer','Start here')}</span><b>{GLOSSARY_START.size}</b></button>
+          <button type="button" aria-pressed={!query&&glossaryScope==='all'} onClick={()=>{updateView({query:'',scope:'all'});}}><span>{L('Toutes les notions','All terms')}</span><b>{totalTerms}</b></button>
         </div>
         <div className="glossary-search-foot">
           <div className="library-result-count glossary-result-count" role="status">{L(`${shownTerms} sur ${totalTerms} termes`,`${shownTerms} of ${totalTerms} terms`)}</div>
           {query&&<button type="button" className="library-clear print:hidden" onClick={()=>updateView({query:'',scope:'all'})}>{L('Effacer','Clear')}</button>}
           {(query||glossaryScope==='all')&&<PermanentLink lang={lang} path={location.pathname+location.search} label={L('Lien de la sélection','Link to this selection')}/>}
-          {!query&&<button type="button" className="gloss-toggle print:hidden" aria-pressed={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?L('Replier les définitions','Collapse definitions'):L('Afficher les définitions','Show definitions')}</button>}
         </div>
       </section>
       {/* LE SOMMAIRE.
@@ -91,9 +88,9 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
             </h2>
             <div className="glossary-term-list">
               {cat.terms.map((t) => (
-              <details id={resourceAnchor('glossary',t.term)} data-result={t.term} key={t.term+String(expanded)+String(!!query)} className="term-card" open={expanded || !!query || location.hash==='#'+resourceAnchor('glossary',t.term)}>
-                  <summary><h3 className="gloss-term-title font-serif font-bold text-slate-900 text-[15px] mb-2">{tr({ fr: t.term, en: t.en_term }, lang)}</h3></summary>
-                  <Prose className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
+              <article id={resourceAnchor('glossary',t.term)} data-result={t.term} key={t.term} className="term-card glossary-definition">
+                  <h3 className="gloss-term-title font-serif font-bold text-slate-900">{tr({ fr: t.term, en: t.en_term }, lang)}</h3>
+                  <Prose nu className="text-xs text-slate-600 leading-relaxed text-start" lang={lang}>{tr({ fr: t.fr, en: t.en }, lang)}</Prose>
 
                   {/* Ce que le choix du mot produit : la definition n’est pas descriptive,
                       elle ouvre ou ferme des droits. */}
@@ -108,7 +105,7 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
 
                   {t.source && <Sources lang={lang} items={[{label:typeof t.source==="string"?t.source:tr(t.source,lang),url:t.source.url}]}/>}
 
-              </details>
+              </article>
               ))}
             </div>
           </div>

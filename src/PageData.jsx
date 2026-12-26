@@ -2,7 +2,7 @@ import DossierIndex from "./DossierIndex.jsx";
 import {tr,faireL} from "./i18n/tr";
 import React,{useState,useMemo,useEffect} from "react";
 import {censusQuestionDepth,base2010,strict2010} from "./data/measurement.js";
-import {Database,Search,ChevronDown,AlertTriangle,Lightbulb,BarChart3} from "lucide-react";
+import {Database,Search,AlertTriangle,Lightbulb,BarChart3} from "lucide-react";
 import {Coverage,SurveyPanel,EvidenceLab} from "./EvidencePanels.jsx";
 import {DataStory} from "./SectionStory.jsx";
 import {sectionIntro} from "./editorial.js";
@@ -278,7 +278,7 @@ const censusNoRound2010 = ["Comores", "Centrafrique", "RDC", "Érythrée", "Mada
 
 const censusNoRound2010En = ["Comoros", "Central African Republic", "DR Congo", "Eritrea", "Madagascar", "Somalia", "South Sudan"];
 
-const IndicatorsMatrix = ({ text, lang, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => (
+const IndicatorsMatrix = ({ text, lang, exportIndicatorsCSV }) => (
     <section id="data">
       <Chapitre lang={lang}>
         <div className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 shadow-sm">
@@ -321,47 +321,30 @@ const IndicatorsMatrix = ({ text, lang, expandedIndicator, setExpandedIndicator,
                 </h3>
                 <div className="space-y-3">
                   {theme.items.map((ind, j) => (
-                    <div
-                      key={j}
-                      role="button"
-                      tabIndex={0}
-                      aria-expanded={expandedIndicator === ind.id}
-                      onClick={() => setExpandedIndicator(expandedIndicator === ind.id ? null : ind.id)}
-                      onKeyDown={(e) => {
-                        if (e.key !== 'Enter' && e.key !== ' ') return;
-                        e.preventDefault();
-                        setExpandedIndicator(expandedIndicator === ind.id ? null : ind.id);
-                      }}
-                      className={`p-4 border rounded-lg transition-all cursor-pointer group flex flex-col items-start relative overflow-hidden ${expandedIndicator === ind.id ? 'bg-slate-50 border-blue-300 shadow-md' : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'}`}
-                    >
+                    <article key={ind.id} className="indicator-proposal">
                       <div className="flex items-center justify-between w-full mb-2 relative z-10">
                         <span className="text-[9px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-sm tracking-widest shrink-0 uppercase">
                           Ind. {ind.id}
                         </span>
-                        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${expandedIndicator === ind.id ? 'rotate-180 text-blue-600' : 'group-hover:text-slate-600'}`} />
                       </div>
-                      <Prose className="text-sm font-bold text-slate-800 group-hover:text-slate-900 leading-snug relative z-10" lang={lang}>{tr({ fr: ind.fr, en: ind.en }, lang)}</Prose>
+                      <h4 className="indicator-proposal-title">{tr({ fr: ind.fr, en: ind.en }, lang)}</h4>
                       {(tr({ fr: ind.desc_fr, en: ind.desc_en }, lang)) && (
-                        <Prose className="text-xs text-slate-500 mt-1.5 leading-relaxed relative z-10" lang={lang}>{tr({ fr: ind.desc_fr, en: ind.desc_en }, lang)}</Prose>
+                        <Prose nu className="text-xs text-slate-500 mt-1.5 leading-relaxed relative z-10" lang={lang}>{tr({ fr: ind.desc_fr, en: ind.desc_en }, lang)}</Prose>
                       )}
                         
-                      {/* depliable : la hauteur reelle est animee. L’ancien
-                          max-h-96 imposait un plafond de 384 px — au-dela, la
-                          fiche etait tronquee sans que rien ne le signale. */}
-                      <div data-ouvert={expandedIndicator === ind.id ? 'true' : 'false'}
-                           className={`depliable w-full overflow-hidden transition-all duration-500 relative z-10 print:!max-h-none print:!opacity-100 print:mt-4 print:pt-4 print:border-t print:border-slate-200 print:break-inside-avoid ${expandedIndicator === ind.id ? 'max-h-96 opacity-100 mt-4 pt-4 border-t border-slate-200' : 'max-h-0 opacity-0'}`}>
+                      <div className="indicator-proposal-method">
                         <div className="space-y-4">
                           <div>
                             <span className="surtitre flex items-center gap-1"><Search className="w-3 h-3" />{tr({ fr: "Méthodologie et collecte", en: "Methodology and collection" }, lang)}</span>
-                            <Prose className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: ind.method_fr, en: ind.method_en }, lang)}</Prose>
+                            <Prose nu className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: ind.method_fr, en: ind.method_en }, lang)}</Prose>
                           </div>
-                          <div className="bg-white p-3 rounded-sm border border-slate-200">
+                          <div>
                             <span className="surtitre flex items-center gap-1"><Lightbulb className="w-3 h-3 shrink-0" />{tr({ fr: "Le déplacement qu’il opère", en: "The shift it makes" }, lang)}</span>
-                            <Prose className="text-xs text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: ind.contrast_fr, en: ind.contrast_en }, lang)}</Prose>
+                            <Prose nu className="text-xs text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: ind.contrast_fr, en: ind.contrast_en }, lang)}</Prose>
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </article>
                   ))}
                 </div>
               </div>
@@ -384,7 +367,7 @@ function MethodStage({index,lang}){
  return <p id={id} tabIndex={-1} className="data-method-stage"><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span><span>{L(fr,en)}</span></p>;
 }
 
-const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, setExpandedIndicator, exportIndicatorsCSV }) => {
+const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV }) => {
   const L = faireL(lang);
   const reading=()=>{
     const hash=location.hash;
@@ -439,7 +422,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <NationalComparisonExplorer lang={lang} exportRows={exportRows}/>
       <p className="orientation-lead" data-reading-bridge="comparison">{L("Une fois les mesures nationales rapprochées et leurs différences de définition explicitées, la comparaison d’indicateurs entre pays ouvre une autre question : quels phénomènes varient ensemble ? Ces associations peuvent orienter des hypothèses, mais leur validation requiert des observations supplémentaires et une analyse des mécanismes à l’œuvre.","Once national measures and their differences in definition are established, comparing indicators across countries opens a further question: which phenomena vary together? These associations may guide hypotheses, but testing them requires further observations and analysis of the mechanisms involved.")}</p>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
-      <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
+      <EditorialDepth continuous anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>
       <DossierIndex lang={lang} items={[...METHOD_STAGES,['telechargements','Téléchargements','Downloads']]}/>
       <MethodStage index={0} lang={lang}/>
@@ -532,7 +515,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
         <AtlasJump lang={lang} layer="compte"/>
       </Reveal>
 
-<EditorialDepth title={L("Calendrier des recensements et opérations tardives","Census timing and late operations")}>
+<EditorialDepth continuous title={L("Calendrier des recensements et opérations tardives","Census timing and late operations")}>
       <Reveal delay={15}>
         <CensusRhythm lang={lang} />
       </Reveal>
@@ -836,7 +819,6 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       <p className="orientation-lead" data-chart-reading="census-to-indicators">{L('Les comparaisons précédentes distinguent la disponibilité d’une publication, le contenu effectif du questionnaire et l’harmonisation des valeurs. Le cadre d’indicateurs précise ensuite les notions à documenter pour mesurer ces phénomènes et établir des comparaisons.','The preceding comparisons distinguish publication availability, the actual contents of questionnaires and harmonisation of values. The indicator framework then clarifies which concepts need to be documented to measure and compare these phenomena.')}</p>
       <IndicatorsMatrix
         text={text} lang={lang}
-        expandedIndicator={expandedIndicator} setExpandedIndicator={setExpandedIndicator}
         exportIndicatorsCSV={exportIndicatorsCSV}
       />
       </section>}

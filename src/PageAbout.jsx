@@ -2,7 +2,7 @@ import {faireL,tr} from "./i18n/tr";
 import {remittanceContext,remittanceReferences} from "./data/remittanceContext.js";
 import Sources from "./Sources.jsx";
 import {useState,useEffect} from "react";
-import {Database,Compass,ExternalLink,ArrowRight,FileText,Mic,ChevronDown,PlayCircle,Quote,Check,Copy} from "lucide-react";
+import {Database,Compass,ExternalLink,ArrowRight,PlayCircle,Quote,Check,Copy} from "lucide-react";
 import {estimationNote,estimateReferences} from "./data/estimationNote.js";
 import {readingFor} from "./data/interpretations.js";
 import {useCorpusRecord} from "./LazyCorpus.jsx";
@@ -199,44 +199,31 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
             <p className="identity-note">{text.about.disclaimer}</p>
           </div>
         </div>
-      {/* Travaux de l’auteur : replies par defaut.
 
-          Les deux registres s’affichaient en grand, cote a cote, en
-          permanence. Sur la page qui explique d’ou vient la plateforme, un
-          palmares deploye passe avant la methode qu’on est venu lire. Ils
-          gardent leur place et tout leur contenu, mais ne s’ouvrent que si on
-          le demande — un volet a la fois. */}
-      <div className="hub-identity-works">
-        <div className="identity-works-heading">
-          <h3>{L('Travaux de l’auteur','Author’s work')}</h3>
-          {/* Le cadre serre les boutons, pas l’étiquette de la rangée. */}
-          <span className="bascule-groupe">
-          {[
-            { cle: 'publications', Icone: FileText, n: 7,
-              label: { fr: 'Publications', en: 'Publications' } },
-            { cle: 'medias', Icone: Mic, n: 13,
-              label: { fr: 'Interventions médiatiques', en: 'Media appearances' } },
-          ].map(({ cle, Icone, n, label }) => (
-            <button
-              key={cle}
-              type="button"
-              onClick={() => setVoletAuteur(voletAuteur === cle ? null : cle)}
-              aria-expanded={voletAuteur === cle}
-              className="couche-btn"
-              data-actif={voletAuteur === cle ? 'true' : 'false'}
-            >
-              <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {tr(label, lang)}
-              <span className="tabular-nums opacity-55">{n}</span>
-              <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${voletAuteur === cle ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-          ))}
-          </span>
+
+      <div className="hub-identity-citation">
+        <div className="identity-citation-heading">
+          <div className="flex items-center space-x-2">
+            <Quote className="w-5 h-5" aria-hidden="true" />
+            <h3>{text.about.citation_title}</h3>
+          </div>
+          
+          <button 
+            onClick={handleCopyCitation}
+            className="identity-copy" data-copied={isCopied}
+          >
+            {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            <span>{isCopied ? (tr({ fr: 'Copié !', en: 'Copied!' }, lang)) : (tr({ fr: 'Copier', en: 'Copy' }, lang))}</span>
+          </button>
         </div>
-
+        <Prose className="identity-citation-text" lang={lang}>{text.about.citation_text}</Prose>
+      </div>
+      <details className="hub-identity-works author-works-annex" onToggle={e=>setVoletAuteur(e.currentTarget.open?'all':null)}>
+        <summary>{L('Travaux de l’auteur : publications et interventions médiatiques','Author’s work: publications and media appearances')}</summary>
         {voletAuteur&&!authorWorks&&<p className="note-source" role={authorWorksFailed?'alert':'status'}>{authorWorksFailed?L('Chargement impossible. Fermez et rouvrez ce volet pour réessayer.','Unable to load. Close and reopen this section to retry.'):L('Chargement des références…','Loading references…')}</p>}
-        {voletAuteur === 'publications' && authorWorks && (
+        {voletAuteur && authorWorks && (
           <div className="identity-works-body animate-in fade-in duration-300">
+            <h3>{L('Publications','Publications')} · {authorPublications.length}</h3>
             <div className="identity-work-profile">
               <a href="https://shs.cairn.info/publications-de-yassine-ben-mokhtar--773358?lang=fr" target="_blank" rel="noopener noreferrer"
                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-blue-700 hover:underline">
@@ -269,8 +256,9 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
           </div>
         )}
 
-        {voletAuteur === 'medias' && authorWorks && (
+        {voletAuteur && authorWorks && (
           <div className="identity-works-body animate-in fade-in duration-300">
+            <h3>{L('Interventions médiatiques','Media appearances')} · {authorMedia.length}</h3>
             {[...new Set(authorMedia.map(m => m.year))].map((yr) => (
             <div key={yr} className="identity-media-year">
             <div className="flex items-center gap-3 mb-2.5">
@@ -311,25 +299,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
             ))}
           </div>
         )}
-      </div>
-
-      <div className="hub-identity-citation">
-        <div className="identity-citation-heading">
-          <div className="flex items-center space-x-2">
-            <Quote className="w-5 h-5" aria-hidden="true" />
-            <h3>{text.about.citation_title}</h3>
-          </div>
-          
-          <button 
-            onClick={handleCopyCitation}
-            className="identity-copy" data-copied={isCopied}
-          >
-            {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-            <span>{isCopied ? (tr({ fr: 'Copié !', en: 'Copied!' }, lang)) : (tr({ fr: 'Copier', en: 'Copy' }, lang))}</span>
-          </button>
-        </div>
-        <Prose className="identity-citation-text" lang={lang}>{text.about.citation_text}</Prose>
-      </div>
+      </details>
       </section>}
     </section>
   );

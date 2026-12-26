@@ -81,9 +81,31 @@ for(const lang of ['fr','en']){
       if(input.items.length===1)assert.equal(pageCount,1,'individual claim remains one page');
     }
     if(input.id==='gcr')assert.equal(pageCount,1,'compact refugee compact');
-    if(input.id==='gcm'||input.id==='sdgs')assert.ok(pageCount<=2,input.id+' compact synthesis '+lang);
+    if(input.id==='sdgs')assert.ok(pageCount<=2,input.id+' compact synthesis '+lang);
+    if(input.id==='gcm'){
+      assert.ok(pageCount<=3,'GCM synthesis including ten principles '+lang);
+      assert.equal(report.blocks[0].cards[0].paragraphs.length,10);
+      assert.equal(report.blocks[1].cards.length,23);
+    }
+    if(input.id==='au'){
+      assert.equal(report.blocks.filter(b=>b.title.startsWith(lang==='fr'?'Annexe ·':'Annex ·')).reduce((n,b)=>n+b.cards.length,0),14);
+      const frameworks=report.blocks.find(b=>b.title===(lang==='fr'?'Textes et cadres':'Instruments and frameworks'));
+      assert.equal(frameworks.cards.length,8);
+      assert.ok(frameworks.cards.every(c=>c.paragraphs.length===2));
+    }
+    if(input.id==='data'){
+      const proposals=report.blocks.flatMap(b=>b.cards||[]).filter(c=>c.paragraphs?.length===3);
+      assert.equal(proposals.length,12);
+      assert.ok(proposals.every(c=>c.paragraphs[1].includes(lang==='fr'?'Méthodologie':'Methodology')&&c.paragraphs[2].includes(lang==='fr'?'Apport':'Contribution')));
+    }
     if(input.id==='library')assert.ok(pageCount<=7,'compact bibliography '+lang);
-    if(input.id==='glossary')assert.ok(pageCount<=8,'compact glossary '+lang);
+    if(input.id==='glossary'){
+      // Seven substantive implications are now printed rather than omitted.
+      assert.ok(pageCount<=9,'complete glossary '+lang);
+      const records=glossaryData.flatMap(g=>g.terms),cards=report.blocks.flatMap(b=>b.cards);
+      assert.equal(cards.length,records.length);
+      assert.equal(cards.filter(c=>c.paragraphs.length>1).length,records.filter(c=>c.stakes).length);
+    }
     if(input.id==='matrix'&&input.items.length>1)assert.ok(pageCount<=5,'compact stay register '+lang);
     if(input.id==='evidence'&&input.items.length>1){
       assert.ok(pageCount<=6,'compact claim register '+lang);
