@@ -66,10 +66,10 @@ Ce que le rapport demande, et où j'en suis.
 
 ### Reste, et pourquoi
 - [ ] A9. Micro-démo de 30 à 60 s. **C'est une vidéo à enregistrer, pas du code.**
-- [ ] A10. Les douze problèmes WCAG A relevés par Insites — il me faut le détail du rapport pour les traiter un par un.
+- [~] A10. Rapport Insites détaillé non disponible. Audit indépendant axe-core WCAG 2/2.1 A/AA sur 26 vues en décembre 2026 : aucune violation détectée ; pas de certification exhaustive.
 - [~] A11. LCP : polices sorties de l'import du CSS, preconnect posé. CLS : cause identifiée (échange de police sur le titre, Georgia 1,097× Fraunces) mais correction abandonnée — trois calibrages de size-adjust ont échoué et un repli mal calibré décale plus qu'aucun. Leçon consignée dans theme.css.
 - [x] A12. Bloc « Key Findings » sur l'accueil : deux ou trois constats, avec « pourquoi ça compte » et un lien vers la preuve.
 - [x] A13. Titre, unité, période et source sur chaque visualisation : relevé systématique fait (scripts/relever-les-visuels-nus.mjs). Une seule source échappait à la forme commune, normalisée.
 - [x] A14. URL partageable : la couche et la région entrent en paramètres, et se relisent à froid.
-- [ ] A15. Analytics — décision RGPD, pas technique.
+- [x] A15. Analytics : GoatCounter, consentement facultatif, respect DNT/GPC et événements de téléchargement, configurés et vérifiés (décembre 2026).
 - [x] A16. Lisibilité mesurée (scripts/mesurer-la-lisibilite.mjs) : 18 mots par phrase en moyenne, 66 % sous 21 mots. La longueur n'était pas le défaut. La phrase de 72 mots — une énumération — est devenue une liste rendue depuis la donnée.

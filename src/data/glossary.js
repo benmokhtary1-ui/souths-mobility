@@ -48,7 +48,7 @@ export const glossaryData = [
       {
         term: "Migration saisonnière",
         en_term: "Seasonal Migration (Labor)",
-        fr: "Déplacement temporaire lié aux fluctuations saisonnières de secteurs spécifiques (agriculture, tourisme). En Afrique, ce type de circulation contribue aux moyens de subsistance ; des protocoles régionaux comme celui de la CEDEAO peuvent faciliter le déplacement, sans ouvrir automatiquement un droit à l’emploi.",
+        fr: "Déplacement temporaire lié aux fluctuations saisonnières de secteurs spécifiques (agriculture, tourisme). En Afrique, ce type de circulation contribue aux moyens de subsistance ; des protocoles régionaux comme celui de la CEDEAO peuvent faciliter le déplacement, sans ouvrir automatiquement un droit à l’emploi.",
         en: "Temporary movement linked to seasonal fluctuations in specific industries (agriculture, tourism). In Africa, such circulation contributes to livelihoods; regional protocols such as ECOWAS may facilitate movement without automatically granting a right to employment.",
         source: { fr: "Protocole de la CEDEAO sur la libre circulation", en: "ECOWAS Protocol on Free Movement" }
       },
@@ -144,7 +144,7 @@ export const glossaryData = [
       {
         term: "Personne déplacée interne (PDI)",
         en_term: "Internally Displaced Person (IDP)",
-        fr: "Selon la Convention de Kampala (2009, Art. 1) : personne ou groupe forcé de fuir son foyer (conflit, violences, catastrophes) sans avoir franchi de frontière internationale. Le déplacement interne ne constitue pas en lui-même une migration internationale ; une personne déplacée peut néanmoins figurer dans le stock de migrants internationaux en raison de son parcours antérieur.",
+        fr: "Selon la Convention de Kampala (2009, Art. 1) : personne ou groupe forcé de fuir son foyer (conflit, violences, catastrophes) sans avoir franchi de frontière internationale. Le déplacement interne ne constitue pas en lui-même une migration internationale ; une personne déplacée peut néanmoins figurer dans le stock de migrants internationaux en raison de son parcours antérieur.",
         en: "Under the Kampala Convention (2009, Art. 1): persons or groups forced to flee their homes (conflict, violence, disasters) without crossing an internationally recognized State border. Internal displacement is not itself international migration; a displaced person may nevertheless appear in the international migrant stock due to an earlier migration history.",
         source: { fr: "Convention de Kampala (2009), art. 1", en: "Kampala Convention (2009), Art. 1", url: "https://au.int/en/treaties/african-union-convention-protection-and-assistance-internally-displaced-persons-africa" }
       },
@@ -172,7 +172,7 @@ export const glossaryData = [
       {
         term: "Survivant de la traite",
         en_term: "Survivor of Human Trafficking",
-        fr: "Personne ayant fait l’objet d’un recrutement, transport, transfert, hébergement ou accueil à des fins d’exploitation par des moyens tels que la menace, la force, la tromperie ou l’abus de vulnérabilité (Protocole de Palerme, art. 3). Ces moyens ne sont pas requis pour les enfants ; le consentement est sans pertinence lorsque ces moyens sont utilisés. L’exploitation effective n’est pas une condition de qualification.",
+        fr: "Personne ayant fait l’objet d’un recrutement, transport, transfert, hébergement ou accueil à des fins d’exploitation par des moyens tels que la menace, la force, la tromperie ou l’abus de vulnérabilité (Protocole de Palerme, art. 3). Ces moyens ne sont pas requis pour les enfants ; le consentement est sans pertinence lorsque ces moyens sont utilisés. L’exploitation effective n’est pas une condition de qualification.",
         en: "Person subjected to recruitment, transportation, transfer, harbouring or receipt for exploitation by means including threat, force, deception or abuse of vulnerability (Palermo Protocol, Art. 3). Such means are not required for children; consent is irrelevant where such means are used. Actual exploitation is not necessary to establish trafficking."
       ,
         source: "Protocole de Palerme (2000), art. 3 — ONUDC"
@@ -228,7 +228,7 @@ export const glossaryData = [
         fr: "Instrument bilatéral ou régional par lequel un État s’engage à reprendre ses ressortissants — et parfois des ressortissants de pays tiers ayant transité par son territoire — éloignés depuis un autre État. Souvent négocié en contrepartie de facilités de visa, d’aide au développement ou de coopération commerciale.",
         en: "A bilateral or regional instrument by which a state undertakes to take back its nationals — and sometimes third-country nationals who transited its territory — removed from another state. Often negotiated in exchange for visa facilitation, development aid or trade cooperation.",
         source: { fr: "Pratique conventionnelle bilatérale ; voir Adamson & Tsourapas (2019) sur la diplomatie migratoire, en Bibliothèque", en: "Bilateral treaty practice; see Adamson & Tsourapas (2019) on migration diplomacy, in the Library" },
-        stakes: { fr: "La clause « ressortissants de pays tiers » transforme un État de transit en dépositaire de personnes qui n’en sont pas originaires. Une réadmission peut entraîner des effets de séjour durables ; les droits et obligations de protection préexistants demeurent applicables.", en: "The \"third-country nationals\" clause turns a transit state into the custodian of people who are not from it. Readmission may produce lasting residence effects; pre-existing protection rights and duties continue to apply." }
+        stakes: { fr: "La clause « ressortissants de pays tiers » transforme un État de transit en dépositaire de personnes qui n’en sont pas originaires. Une réadmission peut entraîner des effets de séjour durables ; les droits et obligations de protection préexistants demeurent applicables.", en: "The \"third-country nationals\" clause turns a transit state into the custodian of people who are not from it. Readmission may produce lasting residence effects; pre-existing protection rights and duties continue to apply." }
       },
       {
         term: "Visa (régime de)",
@@ -247,21 +247,21 @@ export const glossaryData = [
       {
         term: "Principe de non-refoulement",
         en_term: "Non-Refoulement Principle",
-        fr: "Principe consacré par le droit international coutumier et les conventions : interdiction du renvoi vers un territoire où la vie ou la liberté seraient menacées pour les motifs visés. L’article 33(2) de la Convention de 1951 prévoit des exceptions étroites ; l’article II(3) de 1969 inclut le rejet à la frontière. L’interdiction de renvoyer vers un risque de torture est absolue (CAT, art. 3).",
+        fr: "Principe consacré par le droit international coutumier et les conventions : interdiction du renvoi vers un territoire où la vie ou la liberté seraient menacées pour les motifs visés. L’article 33(2) de la Convention de 1951 prévoit des exceptions étroites ; l’article II(3) de 1969 inclut le rejet à la frontière. L’interdiction de renvoyer vers un risque de torture est absolue (CAT, art. 3).",
         en: "Principle recognised by customary international law and treaties: prohibition of return to a territory where life or freedom would be threatened on the relevant grounds. Article 33(2) of the 1951 Convention provides narrow exceptions; Article II(3) of the 1969 Convention includes rejection at the frontier. The prohibition on return to a risk of torture is absolute (CAT, Art. 3).",
         source: { fr: "Convention de Genève (1951), art. 33 ; Convention de l’OUA (1969), art. II(3)", en: "Geneva Convention (1951), Art. 33; OAU Convention (1969), Art. II(3)", url: "https://au.int/en/treaties/oau-convention-governing-specific-aspects-refugee-problems-africa" }
       },
       {
         term: "Trafic illicite de migrants",
         en_term: "Smuggling of Migrants",
-        fr: "Fait de procurer, en vue d’un avantage financier ou matériel direct ou indirect, l’entrée irrégulière d’une personne dans un État partie dont elle n’est ni ressortissante ni résidente permanente (Protocole de 2000, art. 3). Le consentement n’est pas un élément constitutif ; des abus ou une exploitation peuvent survenir, y compris après l’entrée.",
+        fr: "Fait de procurer, en vue d’un avantage financier ou matériel direct ou indirect, l’entrée irrégulière d’une personne dans un État partie dont elle n’est ni ressortissante ni résidente permanente (Protocole de 2000, art. 3). Le consentement n’est pas un élément constitutif ; des abus ou une exploitation peuvent survenir, y compris après l’entrée.",
         en: "Procurement, for direct or indirect financial or other material benefit, of irregular entry into a State Party of which the person is neither a national nor a permanent resident (2000 Protocol, Art. 3). Consent is not a constituent element; abuse or exploitation may occur, including after entry.",
         source: { fr: "Protocole de Palerme (2000)", en: "Palermo Protocol (2000)" }
       },
       {
         term: "Traite des êtres humains",
         en_term: "Human Trafficking",
-        fr: "Recrutement, transport, transfert, hébergement ou accueil à des fins d’exploitation, avec des moyens tels que la force, la contrainte, la tromperie ou l’abus de vulnérabilité. Pour les enfants, ces moyens ne sont pas requis ; le consentement est sans pertinence lorsque ces moyens sont utilisés. Aucun franchissement de frontière n’est requis (Protocole de Palerme, art. 3).",
+        fr: "Recrutement, transport, transfert, hébergement ou accueil à des fins d’exploitation, avec des moyens tels que la force, la contrainte, la tromperie ou l’abus de vulnérabilité. Pour les enfants, ces moyens ne sont pas requis ; le consentement est sans pertinence lorsque ces moyens sont utilisés. Aucun franchissement de frontière n’est requis (Protocole de Palerme, art. 3).",
         en: "Recruitment, transportation, transfer, harbouring or receipt for exploitation by means such as force, coercion, deception or abuse of vulnerability. Such means are not required for children; consent is irrelevant where such means are used. No international border crossing is required (Palermo Protocol, Art. 3).",
         source: { fr: "Protocole de Palerme (2000)", en: "Palermo Protocol (2000)" }
       },
@@ -366,7 +366,7 @@ export const glossaryData = [
       {
         term: "Transferts de fonds (Remittances)",
         en_term: "Remittances",
-        fr: "L’indicateur de la Banque mondiale additionne les transferts personnels entre ménages résidents et non résidents et la rémunération des salariés concernés, notamment les travailleurs frontaliers et saisonniers. Le montant en dollars courants renseigne le volume reçu ; la part du PIB rapporte ce montant à la production du pays bénéficiaire. Les deux séries peuvent avoir des millésimes différents.",
+        fr: "L’indicateur de la Banque mondiale additionne les transferts personnels entre ménages résidents et non résidents et la rémunération des salariés concernés, notamment les travailleurs frontaliers et saisonniers. Le montant en dollars courants renseigne le volume reçu ; la part du PIB rapporte ce montant à la production du pays bénéficiaire. Les deux séries peuvent avoir des millésimes différents.",
         en: "The World Bank indicator combines personal transfers between resident and non-resident households with compensation of employees, including cross-border and seasonal workers. The current-dollar amount describes the volume received; the GDP share relates it to output in the recipient country. The two series can have different reference years.",
         source: {"fr": "Banque mondiale, BX.TRF.PWKR.DT.GD.ZS", "en": "World Bank, BX.TRF.PWKR.DT.GD.ZS", "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BX.TRF.PWKR.DT.GD.ZS"}
       },
@@ -434,10 +434,10 @@ export const glossaryData = [
       {
         term: "Corridor migratoire",
         en_term: "Migration Corridor",
-        fr: "Espace relationnel de mobilités entre territoires, structuré par des réseaux sociaux, économiques, historiques et des pratiques de circulation. Les stocks origine–résidence n’en mesurent qu’une composante ; ils ne localisent ni les routes, ni les étapes, ni les passages ou les mobilités non observées.",
+        fr: "Espace relationnel de mobilités entre territoires, structuré par des réseaux sociaux, économiques, historiques et des pratiques de circulation. Les stocks origine–résidence n’en mesurent qu’une composante ; ils ne localisent ni les routes, ni les étapes, ni les passages ou les mobilités non observées.",
         en: "A relational space of mobility between territories, shaped by social, economic and historical networks and practices of circulation. Origin–residence stocks measure only one component; they do not locate routes, stages, crossings or unobserved movements."
       ,
-        source: {fr:"Définition analytique du Hub · STATAFRIC (2025), p. 57 ; UN DESA (2024)",en:"Hub analytical definition · STATAFRIC (2025), p. 57; UN DESA (2024)",url:"https://statafric.au.int/sites/default/files/2025-12/statafric_guidelines_migration_statistics_en_20251215_0.pdf#page=57"}
+        source: {fr:"Définition analytique du Hub · STATAFRIC (2025), p. 57 ; UN DESA (2024)",en:"Hub analytical definition · STATAFRIC (2025), p. 57; UN DESA (2024)",url:"https://statafric.au.int/sites/default/files/2025-12/statafric_guidelines_migration_statistics_en_20251215_0.pdf#page=57"}
       },
       {
         term: "Régime (de gouvernance migratoire)",
@@ -587,7 +587,7 @@ export const glossaryData = [
       {
         term: "Protocole sur la libre circulation (2018)",
         en_term: "Free Movement Protocol (2018)",
-        fr: "Protocole au Traité d’Abuja relatif à la libre circulation des personnes, au droit de résidence et au droit d’établissement, adopté à Addis-Abeba le 29 janvier 2018. Il prévoit trois phases progressives : entrée, résidence et établissement. Son entrée en vigueur intervient 30 jours après le quinzième dépôt ; quatre dépôts sur 55 membres de l’UA figuraient dans la liste du 8 août 2023.",
+        fr: "Protocole au Traité d’Abuja relatif à la libre circulation des personnes, au droit de résidence et au droit d’établissement, adopté à Addis-Abeba le 29 janvier 2018. Il prévoit trois phases progressives : entrée, résidence et établissement. Son entrée en vigueur intervient 30 jours après le quinzième dépôt ; quatre dépôts sur 55 membres de l’UA figuraient dans la liste du 8 août 2023.",
         en: "Protocol to the Abuja Treaty on Free Movement of Persons, Right of Residence and Right of Establishment, adopted in Addis Ababa on 29 January 2018. It provides three progressive phases: entry, residence and establishment. Entry into force occurs 30 days after the fifteenth deposit; four deposits among 55 AU members were on the list of 8 August 2023.",
         source: { fr: "Union africaine — texte du traité", en: "African Union — treaty text", url: "https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons" },
         stakes: { fr: "La mise en œuvre progressive convenue à l’article 5 permet aussi une progression accélérée et des dispositions plus favorables. Le dépôt, l’entrée en vigueur et l’application restent distincts.", en: "Article 5 provides for progressive implementation, with accelerated progress and more favourable provisions possible. Deposit, entry into force and implementation remain distinct." }

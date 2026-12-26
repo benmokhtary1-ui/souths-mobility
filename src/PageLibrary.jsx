@@ -31,13 +31,13 @@ const LibraryCard = ({ item, lang, essential = false }) => {
         <span className={`font-bold text-slate-800 leading-snug group-hover:text-amber-900 ${essential ? 'text-sm' : 'text-xs'}`}>{item.title}</span>
         {item.url && !essential && <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0 mt-0.5" />}
       </div>
-      <Prose className={`text-slate-500 leading-relaxed text-xs ${essential ? 'flex-1' : ''}`} lang={lang}>{tr(item.desc, lang)}</Prose>
+      <Prose className={`text-slate-500 leading-relaxed text-xs ${essential ? 'flex-1' : ''}`} lang={lang} nu={Boolean(item.url)}>{tr(item.desc, lang)}</Prose>
       {essential && (
         <span className="text-[10px] font-bold text-amber-700 flex items-center gap-1 mt-1">
           {item.url ? <>{tr({ fr: 'Consulter', en: 'View source' }, lang)} <ExternalLink className="w-3 h-3" /></> : (tr({ fr: `Année ${item.year}`, en: `Year ${item.year}` }, lang))}
         </span>
       )}
-      {!item.url && <small className="text-xs">{tr(item.accessNote||{fr:'Lien public non identifié',en:'No public link identified'},lang)}</small>}
+      {(item.accessNote||!item.url) && <small className="text-xs">{tr(item.accessNote||{fr:'Lien public non identifié',en:'No public link identified'},lang)}</small>}
     </CardTag>
   );
 };
@@ -118,7 +118,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
           </div>
         </div>
         <details className="library-filters-disclosure">
-          <summary>{L('Filtres : famille, type, période','Filters: collection, type, period')}</summary>
+          <summary>{L('Filtres : famille, type, période','Filters: collection, type, period')}</summary>
         <div className="library-filter-fields">
           <label>
             <span>{L('Famille','Collection')}</span>

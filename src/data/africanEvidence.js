@@ -135,9 +135,9 @@ export const fieldSources=[
     "za",
     "Statistics South Africa · IES 2022/23",
     2026,
-    "https://www.statssa.gov.za/?p=19221",
-    "Changements de province au cours de la vie et sur cinq ans.",
-    "Interprovincial migration over a lifetime and a five-year window."
+    "https://www.statssa.gov.za/publications/Report-03-04-05/Report-03-04-052023.pdf#page=37",
+    "Rapport thématique issu de l’enquête sur les revenus et les dépenses des ménages de 2022/2023. Le chapitre 3 distingue les changements de province depuis la naissance et sur une période récente ; ces mesures décrivent les migrations internes, séparément de l’immigration internationale.",
+    "Thematic report based on the 2022/2023 household Income and Expenditure Survey. Chapter 3 distinguishes interprovincial movement since birth and over a recent period, measuring internal mobility separately from international immigration."
   ],
   [
     "ug",

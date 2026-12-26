@@ -18,7 +18,7 @@ const DispersionMillesimes = ({ lang }) => {
   const context=remittanceContext(lang);
   return (
     <div className="method-vintage-example" role="group" aria-labelledby="vintage-example-title">
-      <h4 id="vintage-example-title">{L('Transferts reçus : années et couverture','Remittances received: reference years and coverage')}</h4>
+      <h4 id="vintage-example-title">{L('Transferts reçus : années et couverture','Remittances received: reference years and coverage')}</h4>
       <Prose className="method-vintage-lead" lang={lang}>{context.vintage}</Prose>
       <table className="method-vintage-table">
         <caption>{L('Dernière observation disponible depuis 2015, nombre de pays','Latest available observation since 2015, number of countries')}</caption>
@@ -143,7 +143,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
         </header>
         <div className="framing-copy">
           <p>{L('Le projet part des réalités des mobilités sur le continent, des données produites par les institutions africaines et des engagements formulés par leurs États et communautés régionales. Il propose ainsi un espace de recherche et de consultation ouvert, où les données, les textes et leurs interprétations peuvent être examinés ensemble.','The project begins with the realities of mobility across the continent, the evidence produced by African institutions and the commitments formulated by their states and regional communities. It thus offers an open space for research and consultation, where data, legal texts and their interpretations can be examined together.')}</p>
-          <p>{L('La note de cadrage développe les fondements scientifiques et la perspective africaine du projet. La méthode précise ensuite les sources, les définitions et les limites de chaque mesure ; la bibliothèque et le glossaire permettent d’approfondir cette lecture.','The framing essay develops the project’s scientific foundations and African perspective. The methods then explain the sources, definitions and limitations of each measure; the library and glossary provide further reading.')}</p>
+          <p>{L('La note de cadrage développe les fondements scientifiques et la perspective africaine du projet. La méthode précise ensuite les sources, les définitions et les limites de chaque mesure ; la bibliothèque et le glossaire permettent d’approfondir cette lecture.','The framing essay develops the project’s scientific foundations and African perspective. The methods then explain the sources, definitions and limitations of each measure; the library and glossary provide further reading.')}</p>
         </div>
       </section>}
       {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}

@@ -118,3 +118,11 @@ Diffusion recommandée : d'abord quelques lecteurs testeurs, puis publication bi
 ### Dernière passe avant publication
 - Partage : le champ de copie de secours peut être fermé par le bouton ou Échap ; le focus revient au contrôle.
 - Confidentialité : préciser que seuls les codes de provenance prédéfinis des liens de lancement peuvent être comptabilisés ; les recherches et filtres restent exclus.
+
+## Contrôle de clôture · 26 décembre 2026
+
+- Le lot rédaction, harmonisation graphique et PDF, accès direct à la note de cadrage et performance a été publié sur l'adresse Vercel existante. Le lot complémentaire optimise encore le premier chargement sans toucher aux fiches complètes ni aux cartes statistiques.
+- Le registre des 54 pays conserve 106 813 entrées, dont 106 752 valeurs numériques et 61 notices documentaires sans valeur numérique. Les 25 statuts « traité » et 29 statuts partiels concernent le suivi de la collecte, pas une garantie d'exhaustivité ou d'homogénéité nationale. La mise à disposition de nouvelles données nationales reste un chantier scientifique continu.
+- Le contrôle de la bibliothèque ne signale plus de fiche incomplète : le papier de travail Go Green pointe vers la page institutionnelle du projet, pas vers un texte intégral inexistant ou privé; le rapport statistique sud-africain est accessible directement.
+- Contrôle complémentaire accessibilité automatisée axe-core (WCAG 2 A/AA et 2.1 A/AA) sur 26 vues éditoriales et fiches représentatives : aucune violation détectée dans ce périmètre. Ce contrôle n'est pas une certification d'accessibilité, et le rapport externe Insites d'origine n'était pas accessible pour comparaison détaillée.
+- Le domaine personnalisé et la diffusion externe restent des décisions distinctes du déploiement technique. Aucun achat, courriel, publication sociale ou démarchage n'est lancé automatiquement.

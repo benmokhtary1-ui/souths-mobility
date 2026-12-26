@@ -5,7 +5,7 @@ import {faireL} from './i18n/tr.js';
 import {homeEditorial} from './data/homeEditorial.js';
 import {readingGuide} from './data/projectGuide.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
-import {africaCountryPaths,AFRICA_VIEWBOX} from './africaMapPaths.js';
+import {AFRICA_DECORATIVE_PATH,AFRICA_PREVIEW_VIEWBOX} from './africaPreview.js';
 import {nationalTotals} from './data/nationalMapIndex.js';
 import './opening.css';
 import {WORLD_CONTEXT,share} from './data/globalContext.js';
@@ -17,9 +17,9 @@ const million=(value,lang)=>format(value/1e6,lang)+(lang==='fr'?' M':'m');
 
 // Flat equal-area silhouette; it is decorative and carries no quantitative
 // encoding. The continent remains continuous, without internal borders.
-const africaSilhouette = Object.values(africaCountryPaths).join(' ');
+const africaSilhouette = AFRICA_DECORATIVE_PATH;
 function AfricaSilhouette() {
-  return <svg className="opening-silhouette" viewBox={AFRICA_VIEWBOX} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  return <svg className="opening-silhouette" viewBox={AFRICA_PREVIEW_VIEWBOX} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
     <path d={africaSilhouette} fill="#a9dbc1" stroke="#a9dbc1" strokeWidth="2" strokeLinejoin="round"/>
   </svg>;
 }
@@ -75,7 +75,7 @@ export function HomeNote({lang,intro,exportsBar}){
       <div className="home-masthead">
         <div className="home-masthead-rail">
           <p className="home-eyebrow"><SectionSeal icon={Compass} className="amh-section-seal--small"/>{L('Recherche indépendante · 54 pays africains','Independent research · 54 African countries')}</p>
-          <p className="home-corpus-meta"><b>{format(nationalTotals.observations,lang,0)}</b> {L('observations nationales','national observations')} · {L('Données ouvertes','Open data')}</p>
+          <p className="home-corpus-meta"><b>{format(nationalTotals.observations,lang,0)}</b> {L('observations et références nationales','national observations and references')} · {L('Données ouvertes','Open data')}</p>
         </div>
         <h1 id="home-title">{intro.title} <span>{intro.highlight}</span></h1>
       </div>

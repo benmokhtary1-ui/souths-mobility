@@ -362,7 +362,7 @@ export function buildReport(input,language) {
     header(lib?l('Bibliothèque','Library'):l('Glossaire','Glossary'),num(n)+' '+(lib?l('références','references'):l('définitions','definitions'))+(input.selection?l(' · sélection affichée',' · displayed selection'):l(' · intégral',' · complete')),
       l('Les titres suivis du signe > ouvrent la source ou la notice de l’éditeur.','Titles followed by > link to the source or publisher’s page.')+(lib?l(' Citer le producteur, le millésime observé et, le cas échéant, l’auteur du calcul.',' Cite the producer, observation year and, where applicable, the author of the calculation.'):l(' Les catégories juridiques et statistiques peuvent se recouper ; les effectifs ne doivent pas être additionnés sans vérifier leur périmètre.',' Legal and statistical categories may overlap; counts must not be added without checking their scope.')));
     for(const group of items){
-      if(lib)cards(t(group.section),group.items.map(x=>({title:t(x.title),body:t(x.desc),note:[x.year,t(x.type),linkName(x.url)||t(x.accessNote)||l('Lien public non identifié','No public link identified')].join('   ·   '),url:x.url})));
+      if(lib)cards(t(group.section),group.items.map(x=>({title:t(x.title),body:t(x.desc),note:[x.year,t(x.type),linkName(x.url)||(!x.accessNote?l('Lien public non identifié','No public link identified'):''),t(x.accessNote)].filter(Boolean).join('   ·   '),url:x.url})));
       else cards(t(group.category),group.terms.map(x=>({title:en?x.en_term:x.term,body:t(x),note:t(x.source),url:x.source?.url})));
     }
   } else if(id==='matrix'){

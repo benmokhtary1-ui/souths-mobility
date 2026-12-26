@@ -1,3 +1,4 @@
+import AtlasRoutes from './AtlasRoutes.jsx';
 import {globalContext} from './data/globalContext.js';
 import DestinationDistribution from './DestinationDistribution.jsx';
 import {thresholds,interval,scaleLabel,sectionIntro} from "./editorial.js";
@@ -24,7 +25,7 @@ import MenuSheet from "./MenuSheet.jsx";
 import {useCorpusRecord} from "./LazyCorpus.jsx";
 import Sources from "./Sources.jsx";
 import {atlasReadingQuestion} from "./data/atlasQuestions.js";
-import {countryById,formatNumber,localeOf,slugPays,prefersReducedMotion,countryRegionMap,visaOpenToAllAfrica,pourCent,CountryFlag,cadreDuPays,visaOpenTiers,atlasLayers,PageHeader,AtlasRoutes,atlasReference,layerSource,BarreSection,CsvButton,downloadCSV,toCSV,Prose,EditorialDepth,Reperes} from "./App.jsx";
+import {countryById,formatNumber,localeOf,slugPays,prefersReducedMotion,countryRegionMap,visaOpenToAllAfrica,pourCent,CountryFlag,cadreDuPays,visaOpenTiers,atlasLayers,PageHeader,atlasReference,layerSource,BarreSection,CsvButton,downloadCSV,toCSV,Prose,EditorialDepth,Reperes} from "./App.jsx";
 
 const CHORO_RAMP = [
   'var(--choro-1)', 'var(--choro-2)', 'var(--choro-3)', 'var(--choro-4)', 'var(--choro-5)',
@@ -432,7 +433,7 @@ function AtlasContinentalShare({scope,lang}){
   <figcaption id="atlas-world-share-title">{L('Comparaison avec le monde · 2024','Comparison with the world · 2024')}</figcaption>
   {rows.map(([label,value])=><div className="atlas-world-share-row" key={label}><span>{label}</span><strong>{new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)}{lang==='fr'?' %':'%'}</strong><div className="atlas-world-share-track" aria-hidden="true"><i style={{width:(100*value/maximum)+'%'}}/></div></div>)}
   <div className="atlas-world-share-scale" aria-hidden="true"><span>0</span><span>{maximum}{lang==='fr'?' %':'%'}</span></div>
-  <p>{L('Part des migrants internationaux dans la population résidente à mi-2024, et non proportion d’émigrants. Agrégation des 54 pays à partir des tables 1 et 2 ; valeur mondiale publiée.','International migrants as a share of the mid-2024 resident population, not the proportion who have emigrated. Aggregation of the 54 countries from Tables 1 and 2; published world figure.')} <a href={SOURCE_MONDE.url}>UN DESA · IMS 2024</a>.</p>
+  <p>{L('Part des migrants internationaux dans la population résidente à mi-2024, et non proportion d’émigrants. Agrégation des 54 pays à partir des tables 1 et 2 ; valeur mondiale publiée.','International migrants as a share of the mid-2024 resident population, not the proportion who have emigrated. Aggregation of the 54 countries from Tables 1 and 2; published world figure.')} <a href={SOURCE_MONDE.url}>UN DESA · IMS 2024</a>.</p>
  </figure>;
 }
 function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
@@ -643,7 +644,7 @@ const PanneauPays = ({ pays, lang, text, indicateur, onFermer, onFiche, onBrowse
 const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoisir, selection, pairInfo }) => {
   const L = faireL(lang);
   const categoriel = Array.isArray(indicateur?.categories);
-  const rankingTitle=L('Classement des pays : ','Country ranking: ')+(metricLabel||tr(indicateur?.label,lang));
+  const rankingTitle=L('Classement des pays : ','Country ranking: ')+(metricLabel||tr(indicateur?.label,lang));
 
   // Un pays ne porte pas sa region : c’est `countryData` qui la lui donne, par
   // la cle sous laquelle il est range. On part donc du decoupage, pas du pays.
@@ -749,7 +750,7 @@ function AtlasControl({lang,value,onChange}){
   }));
   const options=groups.flatMap(g=>g.options);
   return <MenuSheet kind="browse-atlas" lang={lang} title={L('Choisir une carte','Choose a map')} subtitle={title}
-    label={L('Carte : ','Map: ')+(options.find(o=>o.key===value)?.label||title)} icon={MapIcon} items={options}
+    label={L('Carte : ','Map: ')+(options.find(o=>o.key===value)?.label||title)} icon={MapIcon} items={options}
     current={value} onChoose={onChange}/>;
 
 }
@@ -861,7 +862,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         </>}
       </div>
       {atlasReadingQuestion(couche.cle,lang)&&<p className="atlas-reading-question" aria-live="polite">{atlasReadingQuestion(couche.cle,lang)}</p>}
-      {['national-birth','national-citizenship'].includes(couche.cle)&&<p className="atlas-coverage-note note-source">{scope.filter(c=>Number.isFinite(indicateur.get(c))).length}/{scope.length} {L('pays renseignés. Les dates varient selon les recensements ; le gris indique un effectif non localisé, et non zéro.','countries reported. Dates vary by census; grey indicates an unlocated count, not zero.')}</p>}
+      {['national-birth','national-citizenship'].includes(couche.cle)&&<p className="atlas-coverage-note note-source">{scope.filter(c=>Number.isFinite(indicateur.get(c))).length}/{scope.length} {L('pays renseignés. Les dates varient selon les recensements ; le gris indique un effectif non localisé, et non zéro.','countries reported. Dates vary by census; grey indicates an unlocated count, not zero.')}</p>}
       {routes ? <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} go={()=>{setVoletMobilites('corridors');allerVers('mobilites')}}/> : <>
 
       {/* La carte et sa lecture. Choisir un pays ouvre le panneau a cote au
@@ -925,7 +926,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       {(!routes||corridorContent)&&<BarreSection lang={lang} report={atlasReport}>
         {routes ? <CsvButton label={L('Matrice bilatérale complète (CSV)','Full bilateral matrix (CSV)')} onClick={()=>downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))}/> :
         community ? <CsvButton label={L('Composition (CSV)','Membership (CSV)')} onClick={()=>downloadCSV(community.id+'.csv',toCSV(scope.map(c=>({iso2:c.iso2,country:tr(c.name,lang),group:community.id,member:indicateur.get(c)==='in',avoi_year:2026,avoi_0_1:visa2026[c.iso2].score,source:visaSource}))))}/> :
-        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>nationalAtlasCSVRow(c.iso2,tr(c.name,lang),nationalIndex[c.iso2],couche.cle,lang))))}/><a href="/data/national-sources/observations.zip" download className="barre-section-csv">{L('Toutes les observations nationales (ZIP : CSV)','All national observations (ZIP: CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
+        nationalLayer?<><CsvButton label={L('Carte nationale et sources (CSV)','National map and sources (CSV)')} onClick={()=>downloadCSV(couche.cle+'.csv',toCSV(scope.map(c=>nationalAtlasCSVRow(c.iso2,tr(c.name,lang),nationalIndex[c.iso2],couche.cle,lang))))}/><a href="/data/national-sources/observations.zip" download className="barre-section-csv">{L('Toutes les observations nationales (ZIP : CSV)','All national observations (ZIP: CSV)')}</a></>:<CsvButton onClick={exportCountriesCSV} label={L('Séries internationales par pays (CSV)','International series by country (CSV)')}/>}
       </BarreSection>}
       {!routes && <>
       {/* Le palmares de la couche courante.
@@ -1032,14 +1033,14 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         ]}
         lignes={[
           { source: { fr: 'Démographie', en: 'Demography' },
-            mesure: { fr: 'Instituts et administrations nationales ; UN DESA, révision 2024 (série harmonisée).', en: 'National statistical offices and administrations; UN DESA, 2024 revision (harmonised series).' },
-            angle: { fr: "Naissance, nationalité et résidence selon la source ; les stocks de deux années ne s’additionnent pas pour calculer un flux.", en: 'Birthplace, citizenship and residence depend on the source; stocks from two years cannot be added to calculate a flow.' } },
+            mesure: { fr: 'Instituts et administrations nationales ; UN DESA, révision 2024 (série harmonisée).', en: 'National statistical offices and administrations; UN DESA, 2024 revision (harmonised series).' },
+            angle: { fr: "Naissance, nationalité et résidence selon la source ; les stocks de deux années ne s’additionnent pas pour calculer un flux.", en: 'Birthplace, citizenship and residence depend on the source; stocks from two years cannot be added to calculate a flow.' } },
           { source: { fr: 'Mobilité contrainte', en: 'Forced mobility' },
             mesure: { fr: 'IDMC et HCR.', en: 'IDMC and UNHCR.' },
-            angle: { fr: "Périmètres distincts. Effectifs et ratios pour 100 000 habitants ; populations à mi-année UN DESA 2024 et Banque mondiale 2025.", en: 'Distinct monitoring scopes. Counts and rates per 100,000 residents; mid-year populations from UN DESA 2024 and World Bank 2025.' } },
+            angle: { fr: "Périmètres distincts. Effectifs et ratios pour 100 000 habitants ; populations à mi-année UN DESA 2024 et Banque mondiale 2025.", en: 'Distinct monitoring scopes. Counts and rates per 100,000 residents; mid-year populations from UN DESA 2024 and World Bank 2025.' } },
           { source: { fr: 'Économie', en: 'Economy' },
             mesure: { fr: 'Banque mondiale.', en: 'World Bank.' },
-            angle: {fr:"Transferts personnels et rémunération des salariés : montant en USD courants et part du PIB.",en:"Personal transfers and compensation of employees: current USD amount and GDP share."} },
+            angle: {fr:"Transferts personnels et rémunération des salariés : montant en USD courants et part du PIB.",en:"Personal transfers and compensation of employees: current USD amount and GDP share."} },
           { source: { fr: 'Droit', en: 'Law' },
             mesure: { fr: "Listes officielles de statut de l’Union africaine.", en: 'Official African Union status lists.' },
             angle: { fr: "La matrice comptabilise les dépôts, distincts des signatures.", en: 'The matrix counts deposits separately from signatures.' } },

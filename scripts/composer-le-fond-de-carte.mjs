@@ -406,5 +406,20 @@ ${petits.map(([id, x, y]) => `  ['${id}', ${x}, ${y}],`.padEnd(26) + ` // ${nomD
 `;
 
 writeFileSync('src/africaMapPaths.js', corps.replace(/\n/g, '\r\n'));
+// A decorative union in the exact same projection (without internal borders).
+// The original 54 detailed paths stay intact for atlas, profiles and PDFs.
+// At the landing silhouette's rendered scale a tolerance of 1.1 projection
+// units is below a display pixel. Keep all topological rings, including islands.
+const united=merge(topo,[...UA.map(id=>parId.get(id)),parId.get(SAHARA)]);
+const decorative=simplifierTrace(cheminCale({type:'Feature',geometry:united}),1.1);
+const frames=Object.fromEntries(Object.entries(paths).map(([id,d])=>{
+ const coords=[...d.matchAll(/(-?[0-9.]+)[ ,](-?[0-9.]+)/g)].map(m=>[+m[1],+m[2]]);
+ const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const margin=Math.max(x1-x0,y1-y0)*.05;
+ return [id,[x0-margin,y0-margin,x1-x0+margin*2,y1-y0+margin*2].map(n=>n.toFixed(1)).join(' ')];
+}));
+writeFileSync('src/africaPreview.js','// Generated from the same source and projection as africaMapPaths.js. Decorative only.\nexport const AFRICA_PREVIEW_VIEWBOX='+JSON.stringify(viewBox)+';\nexport const AFRICA_DECORATIVE_PATH='+JSON.stringify(decorative)+';\nexport const AFRICA_COUNTRY_FRAMES='+JSON.stringify(frames)+';\n');
+
 console.log(`${Object.keys(paths).length} tracés écrits, ${sommets} sommets, ${Object.keys(points).length} repères, cadre ${viewBox} (${NOMS_PROJECTION[choix]}).`);
 console.log(`${petits.length} États sous le seuil de visibilité ; les Seychelles occupent ${(seychelles[2] - seychelles[0]).toFixed(1)} × ${(seychelles[3] - seychelles[1]).toFixed(1)} unités.`);

@@ -437,7 +437,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
       {mode==='data' ? <>
       <QuickContents lang={lang} group="comparison"/>
       <NationalComparisonExplorer lang={lang} exportRows={exportRows}/>
-      <p className="orientation-lead" data-reading-bridge="comparison">{L("Une fois les mesures nationales rapprochées et leurs différences de définition explicitées, la comparaison d’indicateurs entre pays ouvre une autre question : quels phénomènes varient ensemble ? Ces associations peuvent orienter des hypothèses, mais leur validation requiert des observations supplémentaires et une analyse des mécanismes à l’œuvre.","Once national measures and their differences in definition are established, comparing indicators across countries opens a further question: which phenomena vary together? These associations may guide hypotheses, but testing them requires further observations and analysis of the mechanisms involved.")}</p>
+      <p className="orientation-lead" data-reading-bridge="comparison">{L("Une fois les mesures nationales rapprochées et leurs différences de définition explicitées, la comparaison d’indicateurs entre pays ouvre une autre question : quels phénomènes varient ensemble ? Ces associations peuvent orienter des hypothèses, mais leur validation requiert des observations supplémentaires et une analyse des mécanismes à l’œuvre.","Once national measures and their differences in definition are established, comparing indicators across countries opens a further question: which phenomena vary together? These associations may guide hypotheses, but testing them requires further observations and analysis of the mechanisms involved.")}</p>
       <EvidenceLab lang={lang} text={text} exportRows={exportRows} Exports={BarreSection}/>
       <EditorialDepth anchor="comparison-coverage" title={L('Couverture documentaire et enquête Afrobarometer','Documentary coverage and Afrobarometer survey')}><Coverage lang={lang} exportRows={exportRows}/><SurveyPanel lang={lang} exportRows={exportRows}/></EditorialDepth>
       </> : sourceReading==='methods'&&<section id="source-methods" tabIndex={-1}>
@@ -466,7 +466,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
             sens: { fr: "Un flux migratoire international compte les changements de pays de résidence sur une période. Les registres de passage peuvent compter plusieurs voyages sans déménagement.",
                     en: "International migration flows count changes of country of residence during a period. Border records can count repeated trips without relocation." } },
           { mot: { fr: 'Année de référence (millésime)', en: 'Reference year' },
-            sens: { fr: "Année de référence de la mesure, distincte de l’année de publication. Un rapport paru en 2024 peut présenter des stocks établis en 2020 ; les comparaisons doivent tenir compte de la période de référence.",
+            sens: { fr: "Année de référence de la mesure, distincte de l’année de publication. Un rapport paru en 2024 peut présenter des stocks établis en 2020 ; les comparaisons doivent tenir compte de la période de référence.",
                     en: 'Reference year of the measurement, distinct from the publication year. A report issued in 2024 may contain stocks established in 2020; comparisons must account for the reference period.' } },
           { mot: { fr: 'Compilateur', en: 'Compiler' },
             sens: { fr: "Organisme qui rassemble, harmonise ou estime des données issues de sources nationales et institutionnelles, selon les méthodes propres à la série. La couverture et la comparabilité dépendent des observations disponibles et des traitements appliqués.",
@@ -496,7 +496,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
           en: "Check year, population and territory. The share among 47 questionnaires differs from coverage relative to all 54 countries on the platform."
         }}
       >
-        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Rapport 2026 de l’OIM : périmètre et données","en":"Scope and data of the World Migration Report 2026"},lang)}</h2>
+        <h2 className="font-serif text-xl font-bold">{tr({"fr":"Rapport 2026 de l’OIM : périmètre et données","en":"Scope and data of the World Migration Report 2026"},lang)}</h2>
         <Prose lang={lang}>{tr({"fr":"Les chapitres 2 et 3 distinguent les effectifs résidents, les flux et les situations régionales. Pour l’Afrique, vérifiez le découpage retenu avant toute comparaison. Le rapport traite aussi des voies régulières, des réponses locales aux risques climatiques, du déplacement interne et du handicap. Chaque série conserve son année d’observation.","en":"Chapters 2 and 3 distinguish stocks, flows and regional patterns. Check regional definitions when comparing figures for Africa. The report also covers regular pathways, community responses to climate risks, internal displacement and disability. Reference years vary by series."},lang)}</Prose>
         <Sources lang={lang} items={[{label:"UNSD · Measuring international migration · annexe 3",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"},{"label":"IOM — World Migration Report 2026","url":"https://publications.iom.int/books/world-migration-report-2026"}]} />
             </Reperes>
@@ -636,7 +636,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
                 "\"It is recommended that a national census be taken at least every 10 years.\" The standard adds that countries should make all efforts to census in years ending in \"0\", or as close as possible, so that results remain comparable across countries."
               )}</Prose>
             <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{L(
-                "La recommandation décennale est un repère ; le graphique actualisé des intervalles par pays montre cependant des périodicités et des situations nationales différentes. La date d’une opération ne prouve pas que ses tableaux migratoires sont publiés.",
+                "La recommandation décennale est un repère ; le graphique actualisé des intervalles par pays montre cependant des périodicités et des situations nationales différentes. La date d’une opération ne prouve pas que ses tableaux migratoires sont publiés.",
                 "The decennial recommendation is a reference point; the updated chart of intervals by country shows varying national circumstances and frequency. A census date does not establish that migration tabulations have been published."
               )}</Prose>
           </div>
@@ -724,7 +724,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, expandedIndicator, 
             {L("Le cycle 2030 vient de s’ouvrir (fenêtre 2025-2034) : sa barre ne compte encore que les opérations abouties en moins de deux ans, et elle continuera de monter jusqu’en 2034.",
                "The 2030 round has just opened (2025-2034 window): its bar so far counts only the operations completed in under two years, and it will keep rising until 2034.")}
           </p>
-          <Prose className="text-[10px] text-slate-500 mt-1.5 leading-relaxed text-start" lang={lang}>{L("Le dénominateur varie selon le nombre d’États indépendants au moment de chaque cycle. En décembre 2026, les sources nationales ont permis de réconcilier les dates effectives et les opérations seulement programmées. Le corpus historique des questionnaires de 2010 reste distinct ; les recensements de 2015 sont traités selon leur date dans la fenêtre 2020. Le registre précise si les résultats migratoires sont effectivement publiés.",
+          <Prose className="text-[10px] text-slate-500 mt-1.5 leading-relaxed text-start" lang={lang}>{L("Le dénominateur varie selon le nombre d’États indépendants au moment de chaque cycle. En décembre 2026, les sources nationales ont permis de réconcilier les dates effectives et les opérations seulement programmées. Le corpus historique des questionnaires de 2010 reste distinct ; les recensements de 2015 sont traités selon leur date dans la fenêtre 2020. Le registre précise si les résultats migratoires sont effectivement publiés.",
                "The denominator varies by number of independent states at each round. In December 2026 national sources reconciled actual dates with merely scheduled operations. The historical 2010 questionnaire corpus remains distinct; 2015 censuses also fall in the 2020 chronological window. The register establishes whether migration results have actually been published.")}</Prose>
         </div>
 

@@ -16,7 +16,6 @@ import {editorialAnchors} from './data/editorialAnchors.js';
 import {NextReading} from './ReadingJourney.jsx';
 
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
-import {corridorCaveat,corridorReferences} from './data/knowledgeLimits.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 
 
@@ -55,7 +54,7 @@ import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallba
 import {sectionIntro} from './editorial.js';
 
 import {Globe,ShieldAlert,TrendingUp,ArrowRight,Scale,Leaf,Search,HeartPulse,X,BarChart3,GitMerge,Download,Map as MapIcon,Info,BookOpen,Landmark,ExternalLink,Check,Mail,Compass,Type} from 'lucide-react';
-import CorpusView,{useCorpusRecord,CorridorLoading} from './LazyCorpus.jsx';
+import CorpusView,{useCorpusRecord} from './LazyCorpus.jsx';
 import {corpusManifest} from './data/corpusManifest.js';
 import {cachedSearchCorpus,loadSearchCorpus} from './data/lazyCorpus.js';
 import { ACTIVES, LANGUE_DEFAUT, tagDe } from './i18n/langues';
@@ -77,7 +76,7 @@ import {nationalCoverage,nationalCoverageLabels} from './data/nationalCoverage.j
 
 
 
-import {nationalValue,readBi} from './data/nationalFormat.js';
+import {readBi} from './data/nationalFormat.js';
 import './harmony.css'; // shared final visual grammar
 import './editorial-design.css';
 import './controls.css';
@@ -98,7 +97,7 @@ import SectionSeal from './SectionSeal.jsx';
 import {PROJECT_CONTACT_EMAIL} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
-import {africaCountryPaths,AFRICA_VIEWBOX,AFRICA_POINTS,AFRICA_CADRES_PLANCHES} from './africaMapPaths';
+import {AFRICA_DECORATIVE_PATH,AFRICA_COUNTRY_FRAMES} from './africaPreview.js';
 import {censusByCountry,censusRoundMeta} from './censusData';
 import { UNHCR_SOURCE } from './unhcrData';
 
@@ -938,7 +937,7 @@ const MARQUE_TONS = {
 // `isoler` eteint tout sauf une composante. Il sert a l’explication de la marque :
 // montrer l’element dont on parle, dans la figure entiere, vaut mieux qu’une
 // legende qui renvoie a un detail que le lecteur doit retrouver seul.
-const brandLandPath=Object.values(africaCountryPaths).join(' ');
+const brandLandPath=AFRICA_DECORATIVE_PATH;
 const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null }) => {
   const t = MARQUE_TONS[tone] || MARQUE_TONS.paper;
   // La composante dont on parle garde sa couleur, les autres passent au gris.
@@ -1113,54 +1112,7 @@ const BrandLockup = ({ corps = 22, tone = "paper", ecart = 0.34, className = "",
 // leurs coordonnees reelles par scripts/composer-le-fond-de-carte.mjs. Ils
 // etaient auparavant poses a la main sur la planche, et s en ecartaient de
 // quarante-quatre unites en moyenne — cent neuf pour Le Cap.
-const LIEUX = AFRICA_POINTS;
 
-// Une planche par section, reperee par son numero — celui que le bandeau
-// affiche deja. Aucun appel de <PageHeader> n’a besoin d’etre modifie.
-// Le cadrage se lit d’abord comme une carte, ensuite comme un indice de lieu :
-// trop serre, il ne reste qu’une tache. Chaque planche garde donc au moins les
-// deux tiers d’une dimension du continent, et les onze centres sont ecartes les
-// uns des autres — deux sections ne doivent pas ouvrir sur la meme region.
-const ATLAS_CADRAGES = {
-  // Pl. I — l’Atlas : le continent entier, sans cadrage. C’est la premiere
-  // feuille du recueil, celle par laquelle on entre.
-  'Pl. I':     { crop: AFRICA_CADRES_PLANCHES['Pl. I'], arcs: [['dakar','lagos'], ['lagos','kinshasa'], ['kinshasa','nairobi'], ['nairobi','caire'], ['kinshasa','lecap']] },
-  // Pl. II — l’accueil : le meme continent entier, puisqu’on s’y oriente.
-  'Pl. II':    { crop: AFRICA_CADRES_PLANCHES['Pl. II'], arcs: [['dakar','lagos'], ['lagos','kinshasa'], ['kinshasa','nairobi'], ['nairobi','caire'], ['kinshasa','lecap']] },
-  // Quart nord-ouest : les traversees que le debat public imagine.
-  'Pl. III':   { crop: AFRICA_CADRES_PLANCHES['Pl. III'],  arcs: [['dakar','rabat'], ['bamako','tripoli'], ['niamey','tunis']] },
-  // Facade est, large : Corne, Grands Lacs et vallee du Nil ensemble.
-  'Pl. V':   { crop: AFRICA_CADRES_PLANCHES['Pl. V'], arcs: [['mogadiscio','nairobi'], ['khartoum','juba'], ['juba','kampala'], ['kampala','kinshasa']] },
-  // Facade ouest : le corridor CEDEAO d’un bout a l’autre.
-  'Pl. VI':    { crop: AFRICA_CADRES_PLANCHES['Pl. VI'], arcs: [['dakar','abidjan'], ['abidjan','accra'], ['accra','lagos'], ['bamako','ouaga'], ['ouaga','abidjan']] },
-  // Corridors : la largeur du continent d’ouest en est, ou passent les couples
-  // de pays les plus lourds. Les arcs sont ceux que le volet chiffre.
-  'Pl. VII':   { crop: AFRICA_CADRES_PLANCHES['Pl. VII'], arcs: [['ouaga','abidjan'], ['bamako','abidjan'], ['juba','kampala'], ['kinshasa','kampala']] },
-  // Gouvernance : le continent en entier. L’Union africaine gouverne 54 Etats,
-  // pas une region — un cadrage sur la Corne repetait celui du deplacement
-  // contraint et disait le contraire de ce que fait cette section. Les
-  // trajectoires, elles, partent bien d’Addis-Abeba vers les quatre horizons.
-  'Pl. VIII':   { crop: AFRICA_CADRES_PLANCHES['Pl. VIII'], arcs: [['addis','rabat'], ['addis','dakar'], ['addis','lecap'], ['addis','djibouti']] },
-  // Centre-sud : la ou se concentrent les appareils statistiques compares.
-  'Pl. IV':  { crop: AFRICA_CADRES_PLANCHES['Pl. IV'], arcs: [['ndjamena','juba'], ['juba','kinshasa'], ['kinshasa','dar'], ['dar','lusaka']] },
-  // Moitie sud, jusqu’a Madagascar.
-  'Pl. IX': { crop: AFRICA_CADRES_PLANCHES['Pl. IX'], arcs: [['luanda','lusaka'], ['lusaka','harare'], ['harare','maputo'], ['maputo','tana']] },
-  // Bassin centre-equatorial.
-  'Pl. X':   { crop: AFRICA_CADRES_PLANCHES['Pl. X'], arcs: [['juba','kampala'], ['kampala','nairobi'], ['kinshasa','juba']] },
-  // Bande mediterraneenne et saharienne, d’un ocean a l’autre.
-  'Pl. XI':    { crop: AFRICA_CADRES_PLANCHES['Pl. XI'],  arcs: [['rabat','tunis'], ['tunis','tripoli'], ['rabat','nouakchott']] },
-  // Facade atlantique, du detroit au golfe de Guinee.
-  'Pl. XII':   { crop: AFRICA_CADRES_PLANCHES['Pl. XII'], arcs: [['rabat','dakar'], ['dakar','bamako'], ['bamako','rabat']] },
-};
-
-// Une trajectoire se courbe : la corde droite dit une ligne sur une carte, la
-// courbe dit un deplacement. Le point de controle est deporte
-// perpendiculairement a la corde, proportionnellement a sa longueur.
-const arcTrajet = ([x1, y1], [x2, y2], k = 0.2) => {
-  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  const dx = x2 - x1, dy = y2 - y1;
-  return `M${x1} ${y1} Q${(mx - dy * k).toFixed(1)} ${(my + dx * k).toFixed(1)} ${x2} ${y2}`;
-};
 
 // ---------------------------------------------------------------------------
 // Ouverture de mouvement : la section Donnees est une demonstration en trois
@@ -1417,223 +1369,9 @@ const PRINT_CITATION = {
 // Dossier PDF « profil pays » : document conçu pour l’impression, indépendant de
 // la mise en page écran. Dense, sur une page si possible, avec identité et référence.
 // ----------------------------------------------------------------------------
-const PdfCountryDossier = ({ display, lang, text, continentalAvoiAvg,siteUrl,nationalEntry }) => {
-  if (!display) return null;
-  const iso = display.iso2;
-  const openness = iso ? visaOpenToAllAfrica[iso] : null;
-  const recs = iso ? (countryRecAffiliations[iso] || []) : [];
-  const date = new Date().toLocaleDateString(tr({ fr: 'fr-FR', en: 'en-GB' }, lang), { day: '2-digit', month: 'long', year: 'numeric' });
-  const L = faireL(lang);
-  // LE RAPPORT EXPORTÉ ÉCRIVAIT « 0.3% » QUAND L’ÉCRAN DIT « 0,3 % ».
-  // Ce raccourci posait la valeur brute contre son suffixe : point décimal
-  // anglais, et pas d’espace devant le signe. Le même chiffre se lisait donc
-  // de deux façons selon qu’on le regardait ou qu’on l’imprimait — dans le
-  // document destiné à être cité, celui des deux qui porte la référence.
-  // Dix emplois, tous en pourcentage.
-  const nn = (v, suffix = '') => {
-    if (v === null || v === undefined || v === '') return '—';
-    const n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.'));
-    if (!Number.isFinite(n)) return `${v}${suffix}`;
-    // L’espace fine insécable ne se pose qu’en français : l’anglais colle le %.
-    const liant = suffix === '%' && lang !== 'en' ? ' ' : '';
-    return `${formatNumber(n, lang)}${liant}${suffix}`;
-  };
-
-  const n=nationalEntry;
-  const kpis = [
-    ...(display.iso2?[{lbl:L('Observation nationale','National observation'),val:n?.primary?nationalValue(n.primary.source,lang):'—'}]:[]),
-    { lbl: L('Stock estimé UN DESA (2024)', 'UN DESA estimated stock (2024)'), val: formatNumber(display.stock, lang) },
-    { lbl: L('% pop. nationale', '% national pop.'), val: nn(display.evolution, '%') },
-    { lbl: L('Part des femmes', 'Female share'), val: nn(display.female, '%') },
-
-    { lbl: L('Transferts (% PIB)', 'Remittances (% GDP)'), val: nn(display.remittances, '%') },
-    { lbl: L('Ouverture visa (AVOI)', 'Visa openness (AVOI)'), val: display.avoi === null || display.avoi === undefined ? '—' : `${display.avoi}/100` },
-  ];
-
-  return (
-    <div className="hidden pdf-doc">
-      {/* En-tête : identité de la plateforme + sujet */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', borderBottom: '1pt solid #0f172a', paddingBottom: '2mm', marginBottom: '3mm' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2.5mm' }}>
-          <BrandMark className="" tone="paper" style={{ width: '8mm', height: '8mm' }} />
-          <div>
-            <div style={{ fontFamily: 'Merriweather, serif', fontWeight: 700, fontSize: '10pt', letterSpacing: '.04em' }}>AFRICAN MOBILITY HUB</div>
-            <div style={{ fontSize: '6.4pt', letterSpacing: '.14em', textTransform: 'uppercase', color: '#64748b' }}>
-              {L('Savoirs & Données sur les mobilités', 'Knowledge & Data on mobility')}
-            </div>
-          </div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2.5mm', textAlign: 'right' }}>
-          <div>
-          <div style={{ fontFamily: 'Merriweather, serif', fontWeight: 700, fontSize: '13pt', lineHeight: 1.1 }}>{display.name}</div>
-          <div style={{ fontSize: '6.4pt', letterSpacing: '.1em', textTransform: 'uppercase', color: '#64748b' }}>
-            {display.isRegion ? L('Profil régional', 'Regional profile') : L('Profil pays', 'Country profile')} · {date}
-          </div>
-          </div>
-          {!display.isRegion && display.iso2 && (
-            <CountryFlag iso2={display.iso2} emoji={display.flag} size="lg" className="pdf-drapeau" />
-          )}
-        </div>
-      </div>
-
-      {n?.primary&&<div style={{fontSize:'7.2pt',lineHeight:'1.3',marginBottom:'2mm'}}><b>{L('Source nationale','National source')} :</b> {readBi(n.primary.source.indicator,lang)} · {n.primary.source.referenceDate} · {n.primary.source.institution} · <a href={n.primary.source.url}>{L('Rapport','Report')}</a>. {['birth','citizenship'].filter(k=>n[k]&&n[k].source.observationId!==n.primary.source.observationId).map(k=><span key={k}> {readBi(n[k].source.indicator,lang)} : {nationalValue(n[k].source,lang)} ({n[k].source.referenceDate}).</span>)} {L('Définitions non interchangeables.','Non-interchangeable definitions.')}</div>}
-      {/* Bandeau d’indicateurs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '1.8mm', marginBottom: '3.5mm' }}>
-        {kpis.map((k, i) => (
-          <div key={i} className="kpi">
-            <span className="lbl">{k.lbl}</span>
-            <span className="val">{k.val}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="pdf-cols">
-        <div className="pdf-block">
-          <h2>{L('Démographie & structure', 'Demography & structure')}</h2>
-          <table><tbody>
-            <tr><th scope="row" className="k">{L('Stock de migrants (2024)', 'Migrant stock (2024)')}</th><td className="v"><Num value={display.stock} lang={lang} /></td></tr>
-            <tr><th scope="row" className="k">{L('Part de la population', 'Share of population')}</th><td className="v">{nn(display.evolution, '%')}</td></tr>
-            <tr><th scope="row" className="k">{L('Part des femmes', 'Female share')}</th><td className="v">{nn(display.female, '%')}</td></tr>
-
-          </tbody></table>
-        </div>
-
-        <div className="pdf-block">
-          <h2>{L('Déplacement & protection', 'Displacement & protection')}</h2>
-          <table><tbody>
-            <tr><th scope="row" className="k">{L('Réfugiés accueillis (HCR 2024)', 'Refugees hosted (UNHCR 2024)')}</th><td className="v">{display.refugees_hosted === null || display.refugees_hosted === undefined ? '—' : <Num value={display.refugees_hosted} lang={lang} />}</td></tr>
-            <tr><th scope="row" className="k">{L('Déplacés internes (conflit)', 'IDPs (conflict)')}</th><td className="v"><Num value={display.idp_conflict} lang={lang} /></td></tr>
-            <tr><th scope="row" className="k">{L('Déplacés internes (catastrophes)', 'IDPs (disasters)')}</th><td className="v"><Num value={display.idp_disaster} lang={lang} /></td></tr>
-
-          </tbody></table>
-        </div>
-
-        <div className="pdf-block">
-          <h2>{L('Économie de la mobilité', 'Mobility economy')}</h2>
-          <table><tbody>
-            <tr><th scope="row" className="k">{L('Transferts de fonds (% PIB)', 'Remittances (% GDP)')}</th><td className="v">{nn(display.remittances, '%')}{display.remittances_year ? ` (${display.remittances_year})` : ''}</td></tr>
-
-          </tbody></table>
-        </div>
-
-        <div className="pdf-block">
-          <h2>{L('Ouverture des frontières', 'Border openness')}</h2>
-          <table><tbody>
-            <tr><th scope="row" className="k">{L('Indice AVOI', 'AVOI index')}</th><td className="v">{display.avoi === null || display.avoi === undefined ? '—' : `${display.avoi}/100`}</td></tr>
-            {continentalAvoiAvg !== null && continentalAvoiAvg !== undefined && (
-              <tr><th scope="row" className="k">{L('Moyenne continentale', 'Continental average')}</th><td className="v">{continentalAvoiAvg}/100</td></tr>
-            )}
-          </tbody></table>
-          {openness && (
-            <p style={{ margin: '1.2mm 0 0', fontSize: '7pt', color: '#334155' }}>
-              <strong>{tr(visaOpenTiers[openness.tier].label, lang)} — </strong>{tr(openness.note, lang)}
-            </p>
-          )}
-        </div>
-
-        {recs.length > 0 && (
-          <div className="pdf-block">
-            <h2>{L('Appartenance aux CER', 'REC membership')}</h2>
-            <div>{recs.map(r => <span key={r} className="chip">{tr(recNames[r], lang)}</span>)}</div>
-            {countryRecNotes[iso] && (
-              <Prose style={{ margin: '.8mm 0 0', fontSize: '6.8pt', color: '#92400e' }} lang={lang}>{tr(countryRecNotes[iso], lang)}</Prose>
-            )}
-          </div>
-        )}
-
-        {display.au_treaties && (
-          <div className="pdf-block">
-            <h2>{L('Instruments de l’UA', 'AU instruments')}</h2>
-            <table><tbody>
-              {[
-                { key: 'constitutive', fr: "Acte constitutif de l’UA", en: 'AU Constitutive Act' },
-                { key: 'abuja', fr: "Traité d’Abuja (CEA)", en: 'Abuja Treaty (AEC)' },
-                { key: 'refugees_1969', fr: 'Convention réfugiés (1969)', en: 'Refugee Convention (1969)' },
-                { key: 'kampala', fr: 'Convention de Kampala (PDI)', en: 'Kampala Convention (IDPs)' },
-                { key: 'free_movement', fr: 'Protocole libre circulation', en: 'Free Movement Protocol' },
-                { key: 'zlecaf', fr: 'Accord ZLECAf', en: 'AfCFTA Agreement' },
-              ].map(t => (
-                <tr key={t.key}>
-                  <th scope="row" className="k">{tr({ fr: t.fr, en: t.en }, lang)}</th>
-                  <td className="v" data-etat={display.au_treaties[t.key] ? 'oui' : 'non'}>{treatyLabel(t.key, display.iso2, lang)} · {tr({fr:'Liste',en:'List'},lang)} {treatyLists[t.key].asOf}</td>
-                </tr>
-              ))}
-            </tbody></table>
-          </div>
-        )}
-
-
-        {display.normlex && (
-          <div className="pdf-block">
-            <h2>{L('Conventions OIT (NORMLEX)', 'ILO conventions (NORMLEX)')}</h2>
-            <table><tbody>
-              <tr><th scope="row" className="k">{L('Fondamentales', 'Fundamental')}</th><td className="v">{display.normlex.fundamental} / 11</td></tr>
-              <tr><th scope="row" className="k">{L('Gouvernance', 'Governance')}</th><td className="v">{display.normlex.governance} / 4</td></tr>
-              <tr><th scope="row" className="k">{L('Techniques', 'Technical')}</th><td className="v">{display.normlex.technical}</td></tr>
-              <tr><th scope="row" className="k">{L('Total ratifiées', 'Total ratified')}</th><td className="v">{display.normlex.total}</td></tr>
-            </tbody></table>
-          </div>
-        )}
-
-        {display.origDest && (
-          <div className="pdf-block">
-            <h2>{L('Origines & destinations', 'Origins & destinations')}</h2>
-            <p style={{ margin: 0, textAlign: 'justify' }}>{display.origDest}</p>
-          </div>
-        )}
-
-        {display.iso2 && censusByCountry[display.iso2] && (
-          <div className="pdf-block">
-            <h2>{L('Recensements de la population', 'Population censuses')}</h2>
-            <table><tbody>
-              {censusRoundMeta.map((r) => {
-                const c = censusMark(censusByCountry[display.iso2][r.key]);
-                return (
-                  <tr key={r.key}>
-                    <th scope="row" className="k">{tr(r.label, lang)}</th>
-                    <td className="v" data-etat={c.counted ? 'oui' : undefined}>{c.raw || '—'}</td>
-                  </tr>
-                );
-              })}
-            </tbody></table>
-          </div>
-        )}
-
-        {(display.trigger || display.response || display.impact) && (
-          <div className="pdf-block">
-            <h2>{L('Chaîne causale', 'Causal chain')}</h2>
-            {display.trigger && <p style={{ margin: '0 0 1mm', textAlign: 'justify' }}><strong>{text.modal.trigger} · </strong>{display.trigger}</p>}
-            {display.response && <p style={{ margin: '0 0 1mm', textAlign: 'justify' }}><strong>{text.modal.response} · </strong>{display.response}</p>}
-            {display.impact && <p style={{ margin: 0, textAlign: 'justify' }}><strong>{text.modal.impact} · </strong>{display.impact}</p>}
-          </div>
-        )}
-      </div>
-
-      {/* LA RESERVE, EN PIED DE PLANCHE.
-          Elle ne vit pas dans les colonnes : elle ne porte pas sur une rubrique,
-          elle porte sur toutes. Un lecteur qui ne lirait qu une ligne de ce
-          dossier doit tout de meme rencontrer la limite qui la gouverne. */}
-      <div className="pdf-reserve">
-        <strong>{L('Réserve', 'Caveat')} · </strong>
-        {L('Les années d’observation ne sont pas alignées d’un champ à l’autre, et ne le seront pas\u202F: chaque mesure porte la sienne. Ce profil se lit ligne à ligne, non comme un instantané.',
-           'Observation years are not aligned across fields, and will not be: each measure carries its own. This profile reads line by line, not as a snapshot.')}
-      </div>
-
-      {/* Pied de page : provenance et citation */}
-      <div style={{ borderTop: '1pt solid #0f172a', marginTop: '3mm', paddingTop: '1.8mm', fontSize: '6.4pt', color: '#475569' }}>
-        <div style={{ marginBottom: '.8mm' }}><strong>{L('Sources', 'Sources')} · </strong>{text.modal.data_source}</div>
-        <div style={{ marginBottom: '.8mm' }}><strong>{L('Citation', 'Citation')} · </strong><em>{tr(PRINT_CITATION, lang)}</em></div>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span>African Mobility Hub — {siteUrl}</span>
-          <span>© 2026 Yassine Ben Mokhtar · {L('Généré le', 'Generated')} {date}</span>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 // Full provenance is loaded only in the print-ready country view, never at landing.
-const DeferredPdfCountryDossier=React.lazy(()=>import('./data/nationalIndex.js').then(({nationalIndex})=>({default:props=><PdfCountryDossier {...props} nationalEntry={nationalIndex[props.display?.iso2]}/> })));
+const DeferredPdfCountryDossier=React.lazy(()=>import('./PdfCountryDossier.jsx'));
 const PrintCitationFooter = ({lang,sectionLabel,siteUrl}) => {
   const printDate = new Date().toLocaleDateString(tr({ fr: 'fr-FR', en: 'en-US' }, lang), { year: 'numeric', month: 'long', day: 'numeric' });
   return (
@@ -1822,7 +1560,7 @@ const t = {
         tab_sdg: "Objectifs de développement durable (ODD)",
         tab_gcm: "Pacte mondial pour les migrations (GCM)",
         tab_gcr: "Pacte mondial sur les réfugiés (GCR)",
-        sdg_desc: "L’Agenda 2030 inscrit les mobilités dans plusieurs objectifs : travail, éducation, protection, transferts et production statistique.",
+        sdg_desc: "L’Agenda 2030 inscrit les mobilités dans plusieurs objectifs : travail, éducation, protection, transferts et production statistique.",
         gcm_desc: "Adopté à Marrakech en 2018, le Pacte mondial pour des migrations sûres, ordonnées et régulières énonce 23 objectifs de coopération. Il est juridiquement non contraignant et s’inscrit dans le cadre du droit international.",
         gcr_desc: "Affirmé en 2018, le Pacte mondial sur les réfugiés organise une coopération volontaire pour un partage plus équitable des responsabilités. Fin 2025, les pays à revenu faible ou intermédiaire accueillaient 68 % des réfugiés et autres personnes ayant besoin d’une protection internationale selon le HCR.",
         link_text: "Accéder au portail officiel",
@@ -1904,7 +1642,7 @@ const t = {
           { name: "Instituts nationaux de statistique", url: null, logo: null }
         ],
         data_p2: "Chaque jeu de données conserve sa source d’origine. Lorsque les estimations diffèrent, le Hub documente les écarts, leurs définitions, leurs dates et les méthodes qui peuvent les expliquer. Les limites de comparaison sont précisées.",
-        data_p3: "Le Hub ne produit pas de statistiques officielles. Il rassemble et met en perspective des statistiques publiques ; ses propres calculs et analyses sont identifiés comme tels.",
+        data_p3: "Le Hub ne produit pas de statistiques officielles. Il rassemble et met en perspective des statistiques publiques ; ses propres calculs et analyses sont identifiés comme tels.",
 
         south_title: "Lacunes de couverture statistique",
         south_p1: "Les données nationales et internationales couvrent inégalement les dimensions des mobilités. Le Hub accorde une place prioritaire aux réalités africaines et aux relations entre les Suds :",
@@ -2263,25 +2001,7 @@ const visaOpenTiers = {
 // pays occupe quelques pour cent du cadre et se perd dans un coin. On relit
 // donc ses coordonnées pour en tirer sa boîte, avec une marge d un vingtième.
 // Le résultat est mis en cache : cinquante-quatre calculs au plus, une fois.
-const cadreDuPays = (() => {
-  const cache = new Map();
-  return (id) => {
-    if (cache.has(id)) return cache.get(id);
-    const d = africaCountryPaths[id];
-    if (!d) { cache.set(id, null); return null; }
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const m of d.matchAll(/(-?[0-9.]+)[ ,](-?[0-9.]+)/g)) {
-      const x = +m[1], y = +m[2];
-      if (x < x0) x0 = x; if (x > x1) x1 = x;
-      if (y < y0) y0 = y; if (y > y1) y1 = y;
-    }
-    if (!Number.isFinite(x0)) { cache.set(id, null); return null; }
-    const marge = Math.max(x1 - x0, y1 - y0) * 0.05;
-    const vb = `${(x0 - marge).toFixed(1)} ${(y0 - marge).toFixed(1)} ${(x1 - x0 + marge * 2).toFixed(1)} ${(y1 - y0 + marge * 2).toFixed(1)}`;
-    cache.set(id, vb);
-    return vb;
-  };
-})();
+const cadreDuPays = (()=>id=>AFRICA_COUNTRY_FRAMES[String(id)]||null)();
 
 const countryById = {};
 Object.values(countryData).flat().forEach(c => { countryById[c.id] = c; });
@@ -2671,7 +2391,7 @@ const RechercheGlobale = ({ lang }) => {
           {q.trim().length<2&&<p className="search-start-hint">{L('Saisissez au moins deux caractères. Vous pouvez associer un pays et un thème, par exemple Ghana recensement, pour trouver des pages, des sources ou les observations nationales.','Enter at least two characters. Combine a country and a topic, for example Ghana census, to find pages, sources or national observations.')}</p>}
 
           {(!searchCorpus||!searchMeta) && <div className="corpus-search-status">
-            {searchFailed?<><p role="status">{searchMeta?L('Recherche limitée aux pays et aux pages : les autres données sont indisponibles.','Search limited to countries and pages: other data unavailable.'):L('Recherche temporairement indisponible.','Search temporarily unavailable.')}</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>{L('Réessayer','Try again')}</button></>:<p role="status">{L('Chargement des dossiers et des références…','Loading claims and references…')}</p>}
+            {searchFailed?<><p role="status">{searchMeta?L('Recherche limitée aux pays et aux pages : les autres données sont indisponibles.','Search limited to countries and pages: other data unavailable.'):L('Recherche temporairement indisponible.','Search temporarily unavailable.')}</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>{L('Réessayer','Try again')}</button></>:<p role="status">{L('Chargement des dossiers et des références…','Loading claims and references…')}</p>}
           </div>}
           {q.trim().length >= 2 && (
             <>
@@ -2785,134 +2505,7 @@ const COUCHES_ATLAS = [
 // coordonnees reelles : Nouadhibou et Dakhla sur la cote atlantique, Conakry,
 // Obock et Bosasso sur la route orientale, Moyale a la frontiere
 // ethio-kenyane, Beitbridge a la frontiere zimbabweo-sud-africaine.
-const ESCALES_OIM = AFRICA_POINTS;
 
-// Les corridors du bandeau d’ouverture.
-//
-// Ils etaient jusqu’ici plausibles mais de mon fait : des arcs entre capitales,
-// sans reference. Ils suivent desormais les trois routes africaines documentees
-// par l’Organisation internationale pour les migrations dans son « Global
-// Overview of Migration Routes » (DTM, janvier-avril 2026), avec leurs points
-// de passage reels.
-//
-//   Route atlantique ouest-africaine — Bamako-Kayes, Nouakchott-Rosso, puis
-//   l’embarquement depuis Nouadhibou, Dakhla et la cote senegalaise vers les
-//   Canaries. L’OIM note le glissement des departs vers le sud (Guinee,
-//   Guinee-Bissau, Gambie) a mesure que les controles se durcissent au nord.
-//
-//   Route orientale de la Corne — de l’Ethiopie et de la Somalie vers la
-//   peninsule Arabique, par Obock a Djibouti et Bosasso au Puntland.
-//
-//   Route Afrique orientale-australe (ESAR) — du sud de l’Ethiopie (zones
-//   Hadiya et Kembata) vers l’Afrique du Sud, par Moyale, Nairobi, la Tanzanie
-//   et Beitbridge.
-//
-// La source est citee dans le bandeau : un trace sur une carte est une
-// affirmation comme une autre.
-const CORRIDORS = [
-  // ---- Le deplacement soudanais, 2023-2024 ---------------------------------
-  // Un objet distinct du corridor de peuplement : ce sont des personnes qui
-  // fuient, comptees a l’arrivee par le HCR et l’OIM, non un stock de residents
-  // releve par recensement. La carte les trace, la legende les separe.
-  { de: 'khartoum', vers: 'caire', deplacement: true,
-    note: { fr: 'Soudan → Égypte', en: 'Sudan → Egypt' } },
-  { de: 'khartoum', vers: 'juba', deplacement: true,
-    note: { fr: 'Soudan → Soudan du Sud', en: 'Sudan → South Sudan' } },
-  { de: 'khartoum', vers: 'ndjamena', deplacement: true,
-    note: { fr: 'Soudan → Tchad', en: 'Sudan → Chad' } },
-  { de: 'khartoum', vers: 'addis', deplacement: true,
-    note: { fr: 'Soudan → Éthiopie', en: 'Sudan → Ethiopia' } },
-
-  // ---- Routes extracontinentales, cartographiees par l’OIM -----------------
-  // Route atlantique ouest-africaine
-  { de: 'bamako', vers: 'nouakchott' },
-  { de: 'dakar', vers: 'nouadhibou' },
-  { de: 'conakry', vers: 'dakar' },
-  { de: 'nouadhibou', vers: 'dakhla' },
-  { de: 'dakhla', vers: 'rabat' },
-  // Route orientale de la Corne
-  { de: 'addis', vers: 'obock' },
-  { de: 'mogadiscio', vers: 'bosasso' },
-  { de: 'obock', vers: 'bosasso' },
-  // Route Afrique orientale-australe
-  { de: 'addis', vers: 'moyale' },
-  { de: 'moyale', vers: 'nairobi' },
-  { de: 'nairobi', vers: 'dar' },
-  { de: 'dar', vers: 'lusaka' },
-  { de: 'lusaka', vers: 'beitbridge' },
-  { de: 'beitbridge', vers: 'lecap' },
-  { de: 'harare', vers: 'maputo' },
-];
-
-// Une courbe qui passe par un point intermediaire quand il y en a un, sinon un
-// arc simple. La corde droite dirait une ligne sur une carte ; la courbe dit
-// un trajet.
-// Un seul repere pour les deux jeux de points : capitales et escales de l’OIM.
-const POINTS = { ...LIEUX, ...ESCALES_OIM };
-
-const traceCorridor = (c) => {
-  const a = POINTS[c.de], b = POINTS[c.vers], m = c.via ? POINTS[c.via] : null;
-  if (!a || !b) return null;
-  if (m) return `M${a[0]} ${a[1]} Q${m[0]} ${m[1]} ${b[0]} ${b[1]}`;
-  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  return `M${a[0]} ${a[1]} Q${(mx - dy * 0.22).toFixed(1)} ${(my + dx * 0.22).toFixed(1)} ${b[0]} ${b[1]}`;
-};
-
-// Le bandeau d’ouverture de l’Atlas : le continent en clair sur l’encre, les
-// corridors qui se tracent, et des grains qui les parcourent.
-//
-// Les grains sont portes par `offset-path` : le navigateur deplace l’element le
-// long du trace lui-meme, sur le compositeur, sans qu’aucun JavaScript ne
-// tourne. C’est la seule facon d’animer une douzaine de particules sans faire
-// chauffer la page — et cela suit exactement la courbe, pas une approximation.
-const SceneFlux = ({lang,filter,running}) => {
-  const group=CORRIDORS.filter(c=>filter==='routes' ? !c.intra && !c.deplacement : c[filter]);
-  const traces=group.map(traceCorridor).filter(Boolean);
-  return (
-    <div className="atlas-route-stage">
-      <svg viewBox={AFRICA_VIEWBOX} preserveAspectRatio="xMidYMid meet" role="img" aria-label={tr({fr:'Corridors africains',en:'African corridors'},lang)}>
-
-        <g className="flux-continent">
-          {Object.entries(africaCountryPaths).map(([id, d]) => <path key={id} d={d} />)}
-        </g>
-        <g className="flux-corridors">
-          {traces.map((d, i) => (
-            <path key={i} d={d} className={filter} fill="none"
-
-                  style={{ animationDelay: `${300 + i * 140}ms` }} />
-          ))}
-        </g>
-        {/* Les escales : elles battent, faiblement, decalees les unes des autres. */}
-        <g className="flux-escales">
-          {[...new Set(group.flatMap(c => [c.de, c.vers]))].map((k, i) => (
-            POINTS[k] ? <circle key={k} cx={POINTS[k][0]} cy={POINTS[k][1]} r="4"
-                               style={{ animationDelay: `${i * 260}ms` }} /> : null
-          ))}
-        </g>
-        {/* Les grains voyagent DANS le dessin, portes par animateMotion.
-            `offset-path` en CSS aurait ete tentant, mais il travaille en pixels
-            quand le trace est en unites du dessin : il aurait fallu recalculer
-            l’echelle a chaque redimensionnement, et la moindre erreur decalait
-            les grains hors de leur corridor. Ici la geometrie est la meme des
-            deux cotes, par construction. */}
-        {running && (
-          <g className="flux-grains">
-            {traces.flatMap((d, i) => [0, 1].map(j => (
-              <circle key={i + '-' + j} r="3.4">
-                <animateMotion path={d} rotate="auto" repeatCount="indefinite"
-                  dur={`${(5.5 + (i % 4) * 1.1).toFixed(1)}s`}
-                  begin={`${(i * 0.7 + j * 2.6).toFixed(2)}s`} />
-              </circle>
-            )))}
-          </g>
-        )}
-      </svg>
-    </div>
-
-
-  );
-};
 
 const Chapitre = ({children}) => <div className="chapitre"><div className="chapitre-corps">{children}</div></div>;
 
@@ -2979,15 +2572,15 @@ const NATIONAL_ATLAS_LAYERS=[
     {key:'citizenship',color:'#c7a16c',label:nationalCoverageLabels.citizenship},
     {key:'other',color:'#9e9c81',label:nationalCoverageLabels.other},
     {key:'missing',color:'#b2b6b6',label:nationalCoverageLabels.missing}],
-  hint:{fr:'Registre national AMH, 54 pays ; dernière source documentée par définition.',en:'AMH national register, 54 countries; latest documented source by definition.'},
+  hint:{fr:'Registre national AMH, 54 pays ; dernière source documentée par définition.',en:'AMH national register, 54 countries; latest documented source by definition.'},
   plain:{fr:'Les couleurs indiquent les types de mesure documentés, pas la qualité statistique ni un dénombrement harmonisé. Chaque fiche donne la date et le champ.',en:'Colours indicate documented measurement types, not statistical quality or a harmonised count. Profiles give dates and scope.'}
  })},
  ...['birth','citizenship'].map(basis=>({
   cle:'national-'+basis,question:basis==='birth'?{fr:'Personnes nées à l’étranger · données nationales',en:'Foreign-born people · national data'}:{fr:'Résidents de nationalité étrangère · données nationales',en:'Foreign-citizen residents · national data'},
   ind:()=>({key:'national-'+basis,label:basis==='birth'?{fr:'Naissance / durée de vie · personnes',en:'Birthplace / lifetime · people'}:{fr:'Nationalité étrangère · personnes',en:'Foreign citizenship · people'},unit:'',
     get:c=>nationalMapIndex[c.iso2]?.[basis]?.source.value??NaN,
-    hint:{fr:'Dernières observations nationales identifiées ; millésimes, population et champs différents.',en:'Latest located national observations; years, population and scope differ.'},
-    plain:{fr:'Cartographie documentaire de chiffres nationaux, pas un classement à date commune. Les millésimes et les univers varient ; aucune somme continentale ni comparaison de tendance n’est calculée.',en:'Documentary map of national counts, not a same-date ranking. Dates and universes vary; no continental total or trend comparison is computed.'}})
+    hint:{fr:'Dernières observations nationales identifiées ; millésimes, population et champs différents.',en:'Latest located national observations; years, population and scope differ.'},
+    plain:{fr:'Cartographie documentaire de chiffres nationaux, pas un classement à date commune. Les millésimes et les univers varient ; aucune somme continentale ni comparaison de tendance n’est calculée.',en:'Documentary map of national counts, not a same-date ranking. Dates and universes vary; no continental total or trend comparison is computed.'}})
  }))
 ];
 const atlasLayers = [
@@ -3010,51 +2603,6 @@ const atlasLayers = [
 ];
 
 
-function AtlasRoutes({lang,go,corridorContent,corridorFailed,focal=false}){
-  const L=faireL(lang);
-  const [filter,setFilter]=useState('intra');
-  const [running,play]=useState(false);
-  return <section id="corridor-maps" tabIndex={-1} className="corridor-maps">
-    {focal?<div className="corridor-view-picker print:hidden" role="group" aria-label={L('Objet cartographié','Mapped phenomenon')}>
-      {[
-        ['intra','Stocks de résidents','Resident stocks','Où les migrants résident-ils ?','Where do migrants live?'],
-        ['deplacement','Destinations de protection','Protection destinations','Où trouve-t-on refuge ?','Where do people seek refuge?'],
-        ['routes','Routes observées','Monitored routes','Quels espaces de circulation sont suivis ?','Which areas of circulation are monitored?']
-      ].map(([key,fr,en,frQ,enQ])=><button key={key} type="button" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}><strong>{L(fr,en)}</strong><span>{L(frQ,enQ)}</span></button>)}
-    </div>:<label className="control-select corridor-subject"><span>{L('Vue de la carte','Map view')}</span>
-      <select value={filter} onChange={e=>{setFilter(e.target.value);play(false)}}>
-        <option value="intra">{L('Stocks de résidents','Resident stocks')}</option>
-        <option value="deplacement">{L('Destinations de protection','Protection destinations')}</option>
-        <option value="routes">{L('Routes observées','Monitored routes')}</option>
-      </select>
-    </label>}
-    <div hidden={filter!=='intra'}>{corridorContent?<corridorContent.default lang={lang} focal={focal}/>:<CorridorLoading lang={lang} failed={corridorFailed}/>}</div>
-    {filter!=='intra'&&<div className="atlas-routes">
-      <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
-      <aside>
-        <h2>{filter==='deplacement'?L('Destinations de refuge depuis le Soudan','Refuge destinations from Sudan'):L('Des routes suivies et des dispositifs d’observation','Monitored routes and observation systems')}</h2>
-        {filter==='deplacement'?<>
-          <p>{L('Exemples de pays de destination documentés en 2023–2024. Les arcs sont schématiques et de largeur égale : ils ne décrivent ni les itinéraires ni les effectifs de personnes accueillies.','Examples of destination countries documented in 2023–2024. Curves are schematic and equal-width: they represent neither itineraries nor counts of people hosted.')}</p>
-          <ul>{CORRIDORS.filter(c=>c.deplacement&&c.note).map(c=><li key={c.de+c.vers}>{tr(c.note,lang)}</li>)}</ul>
-          <Sources lang={lang} items={[{label:'UNHCR · Sudan situation',url:'https://data.unhcr.org/en/situations/sudansituation'},{label:'UNHCR · P21 Chad · 2025',url:'https://data.unhcr.org/en/documents/details/121191'}]}/>
-        </>:<>
-          <p>{L('Les tracés indiquent schématiquement des espaces de circulation étudiés par l’OIM. Les réseaux évoluent ; une ligne ne démontre ni un trajet individuel ni un volume de passage. La carte n’est pas un inventaire des itinéraires.','Lines schematically indicate spaces of mobility studied by IOM. Networks evolve; a line establishes neither an individual trip nor a volume of crossings. This map is not a route inventory.')}</p>
-          <ul>{[L('Afrique de l’Ouest et Atlantique','West Africa and Atlantic'),L('Corne de l’Afrique','Horn of Africa'),L('Afrique orientale et australe','Eastern and Southern Africa')].map(v=><li key={v}>{v}</li>)}</ul>
-          <p>{L('Les routes méditerranéennes centrale et occidentale, ainsi que les mobilités intra-régionales, sont analysées dans le portail DTM. Elles restent des objets distincts des stocks bilatéraux.','The Central and Western Mediterranean routes, along with intraregional mobility, are analysed in the DTM portal. They remain distinct from bilateral stocks.')}</p>
-          {!prefersReducedMotion()&&<button type="button" className="couche-btn" onClick={()=>play(!running)}>{running?L('Suspendre l’animation','Pause animation'):L('Animer le schéma','Animate schematic')}</button>}
-          <Sources lang={lang} items={[{label:'IOM DTM · Global Overview of Migration Routes · 2026',url:'https://dtm.iom.int/global-overview-of-migration-routes-portal'},{label:'IOM DTM · Understanding intraregional migration',url:'https://dtm.iom.int/reports/understanding-intraregional-migration-mapping-routes-and-mobility-within-regions'}]}/>
-        </>}
-      </aside>
-    </div>}
-    <aside className="coverage-disclaimer" aria-labelledby="corridor-coverage-title">
-      <h2 id="corridor-coverage-title">{L('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data')}</h2>
-      <p>{tr(corridorCaveat,lang)}</p>
-      <Sources lang={lang} items={corridorReferences}/>
-    </aside>
-      {!go&&<a className="corridor-next-reading" href="#corridor-field-observations">{L('Examiner les données nationales','Explore national data')}<ArrowRight size={16} aria-hidden="true"/></a>}
-    {go&&<button className="atlas-jump" type="button" onClick={go}>{L('Approfondir l’analyse des corridors','Read the corridor analysis')}<ArrowRight size={16}/></button>}
-  </section>;
-}
 
 const loadAtlasPage=()=>import('./PageAtlas.jsx');
 const TabAtlas=React.lazy(loadAtlasPage);
@@ -4247,9 +3795,9 @@ export default function App() {
     const desc = activeTab === 'atlas' && showModal && activeSubTab !== 'perspective'
       ? tr({fr:`${display.name} : données nationales sur les mobilités, la démographie, le travail et les droits, avec sources et définitions.`,en:`${display.name}: national data on mobility, demography, labour and rights, with sources and definitions.`},lang)
       : activeTab==='about'&&activeResourceTab==='projectNote'
-      ? tr({fr:'Compter depuis l’Afrique : essai de cadrage, preuves empiriques et instruments africains pour comprendre les mobilités et leur gouvernance.',en:'Counting from Africa: a framing essay, empirical evidence and African instruments for understanding mobility and its governance.'},lang)
+      ? tr({fr:'Compter depuis l’Afrique : essai de cadrage, preuves empiriques et instruments africains pour comprendre les mobilités et leur gouvernance.',en:'Counting from Africa: a framing essay, empirical evidence and African instruments for understanding mobility and its governance.'},lang)
       : activeTab==='sources'
-      ? tr({fr:'Registre des 54 pays africains : recensements, enquêtes et données administratives, définitions, couverture et téléchargements.',en:'Register of 54 African countries: censuses, surveys and administrative data, definitions, coverage and downloads.'},lang)
+      ? tr({fr:'Registre des 54 pays africains : recensements, enquêtes et données administratives, définitions, couverture et téléchargements.',en:'Register of 54 African countries: censuses, surveys and administrative data, definitions, coverage and downloads.'},lang)
       : activeTab==='data'
       ? tr({fr:'Comparer les mesures et les définitions des indicateurs de mobilité, par pays et à l’échelle régionale.',en:'Compare mobility indicators, their measures and definitions by country and region.'},lang)
       : descriptor || text.headers[activeTab]?.desc || text.headers[activeTab]?.plain
@@ -4651,7 +4199,7 @@ export default function App() {
       </main>
 
       {/* Dossier PDF dédié : seul élément imprimé quand la fiche pays est ouverte. */}
-      {showModal && <React.Suspense fallback={null}><DeferredPdfCountryDossier siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} /></React.Suspense>}
+      {showModal && <React.Suspense fallback={null}><DeferredPdfCountryDossier citation={PRINT_CITATION} siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} /></React.Suspense>}
 
       {showModal && (
         <main id="contenu" tabIndex={-1} aria-labelledby="country-name" data-section="atlas"
@@ -4727,4 +4275,4 @@ export default function App() {
   );
 }
 
-export {AfricanCounterpoint,AtlasJump,AtlasRoutes,BandeChiffres,BarreSection,Chapitre,CompareRegions,CountryFlag,CsvButton,DataSwitch,EditorialDepth,MOBILITY_ORDER,NationalComparisonExplorer,NationalSourceRegistry,PageHeader,Prose,QuickContents,Reperes,ReservePerimetre,Reveal,RouteChoice,VOLETS_MOBILITES,censusMark,downloadCSV,exportRows,formatNumber,governanceViews,indicatorThemes,pourCent,segmentDuVolet,slugPays,t,toCSV,treatyLabel,treatyStatus,useReadingChoice,viewPath,visaOpenTiers,visaOpenToAllAfrica,sansAccents,prefersReducedMotion,ReportButton,poserLesChiffres,ardoise,BrandMark,DeferredPage,ProjectAnalysis,ProjectContact,LinkedInIcon,countryById,localeOf,countryRegionMap,cadreDuPays,atlasLayers,atlasReference,layerSource,NationalThemeEvidence,Num,countryRecNotes,continentalAvoiAvg,NationalProfileSources,nombreOuNull,ordinal,markLegend};
+export {AfricanCounterpoint,AtlasJump,BandeChiffres,BarreSection,Chapitre,CompareRegions,CountryFlag,CsvButton,DataSwitch,EditorialDepth,MOBILITY_ORDER,NationalComparisonExplorer,NationalSourceRegistry,PageHeader,Prose,QuickContents,Reperes,ReservePerimetre,Reveal,RouteChoice,VOLETS_MOBILITES,censusMark,downloadCSV,exportRows,formatNumber,governanceViews,indicatorThemes,pourCent,segmentDuVolet,slugPays,t,toCSV,treatyLabel,treatyStatus,useReadingChoice,viewPath,visaOpenTiers,visaOpenToAllAfrica,sansAccents,prefersReducedMotion,ReportButton,poserLesChiffres,ardoise,BrandMark,DeferredPage,ProjectAnalysis,ProjectContact,LinkedInIcon,countryById,localeOf,countryRegionMap,cadreDuPays,atlasLayers,atlasReference,layerSource,NationalThemeEvidence,Num,countryRecNotes,continentalAvoiAvg,NationalProfileSources,nombreOuNull,ordinal,markLegend};

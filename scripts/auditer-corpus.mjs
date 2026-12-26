@@ -86,7 +86,7 @@ const verifier = (id, champ, t) => {
   if (/\s{2,}/.test(s)) anomalies.push([id, champ, 'espaces doubles']);
   if (/[«"]/.test(s) && (s.split('«').length - 1) !== (s.split('»').length - 1)) anomalies.push([id, champ, 'guillemets desapparies']);
   if (/\.\s*\./.test(s)) anomalies.push([id, champ, 'points doubles']);
-  if (/\s[,;:!?]/.test(s) && !/\s[;:!?]/.test(s.replace(/\u00a0/g, ''))) anomalies.push([id, champ, 'espace avant virgule']);
+  if (/\s+,/.test(s)) anomalies.push([id, champ, 'espace avant virgule']);
   if (/[a-z]\)[A-Z]|\w"\w/.test(s)) anomalies.push([id, champ, 'ponctuation collee']);
   if (s.length > 40 && !/[.!?»)\]]$/.test(s.trim())) anomalies.push([id, champ, 'ne se termine pas']);
   if (/\bundefined\b|\bNaN\b|\[object/.test(s)) anomalies.push([id, champ, 'valeur technique visible']);

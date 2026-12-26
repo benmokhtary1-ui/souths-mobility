@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {nationalTotals,nationalObservationCounts} from '../src/data/nationalMapIndex.js';
+import {nationalObservations} from '../src/data/nationalIndicators.js';
+import {libraryData} from '../src/data/library.js';
+const records=JSON.parse(readFileSync('public/data/national-sources/registry.json','utf8')).records;
+let numeric=0,documentary=0;
+for(const r of records)for(const {source} of nationalObservations(r,{numericOnly:false})){if(Number.isFinite(source.value))numeric++;else documentary++;}
+assert.equal(numeric,nationalObservationCounts.numeric);assert.equal(documentary,nationalObservationCounts.documentary);
+assert.equal(numeric+documentary,nationalTotals.observations);assert.equal(nationalTotals.complete+nationalTotals.partial+nationalTotals.notFound,54);
+const items=libraryData.flatMap(s=>s.items);
+const working=items.find(i=>i.title.includes('Charting New Courses'));
+assert.match(working.url,/unibo\.it\/gogreen/);assert.match(working.accessNote.fr,/page institutionnelle/);assert.match(working.accessNote.en,/no public full-text/);
+const ies=items.find(i=>i.title.includes('Statistics South Africa')&&i.title.includes('IES'));
+assert.match(ies.url,/statssa\.gov\.za\/publications\/Report-03-04-05\//);assert.ok(ies.desc.fr.length>100&&ies.desc.en.length>100);
+assert.ok(items.every(i=>i.url||i.accessNote),'Every unlinked document has an explicit access limitation');
+const lib=readFileSync('src/PageLibrary.jsx','utf8');
+assert.match(lib,/nu=\{Boolean\(item.url\)\}/);
+assert.match(lib,/\(item.accessNote\|\|!item.url\)/);
+console.log('54 dossiers : 106752 numeric values + 61 documentary notices; publication and access labels aligned; linked cards have no nested glossary controls.');

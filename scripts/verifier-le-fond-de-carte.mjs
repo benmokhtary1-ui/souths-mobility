@@ -16,7 +16,7 @@
 import { readFileSync } from 'node:fs';
 
 const fond = readFileSync('src/africaMapPaths.js', 'utf8');
-const app = readFileSync('src/App.jsx', 'utf8')+'\n'+readFileSync('src/PageAtlas.jsx','utf8');
+const app = readFileSync('src/App.jsx', 'utf8')+'\n'+readFileSync('src/PageAtlas.jsx','utf8')+'\n'+readFileSync('src/AtlasRoutes.jsx','utf8');
 const methode = readFileSync('src/data/methodConventions.js', 'utf8');
 
 const paths = {};
@@ -88,10 +88,10 @@ const EPREUVES = [
    })],
 
   ['aucun pixel de carte n’est plus écrit à la main dans l’application',
-   () => app.includes('const LIEUX = AFRICA_POINTS;')
+   () => app.includes('const ESCALES_OIM = AFRICA_POINTS;') && app.includes('const POINTS = ESCALES_OIM;')
       && app.includes('const PETITS_ETATS = AFRICA_PETITS_ETATS;')
       && app.includes('const CADRES_REGIONS = AFRICA_CADRES_REGIONS;')
-      && app.includes("crop: AFRICA_CADRES_PLANCHES['Pl. I']")],
+      && app.includes('AFRICA_COUNTRY_FRAMES[String(id)]')],
 ];
 
 console.log('LE FOND DE CARTE, VÉRIFIÉ SUR SES TRACÉS');
