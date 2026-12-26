@@ -1,7 +1,7 @@
 import {faireL,tr} from "./i18n/tr";
 import {remittanceContext,remittanceReferences} from "./data/remittanceContext.js";
 import Sources from "./Sources.jsx";
-import {useState,useEffect} from "react";
+import {Fragment,useState,useEffect} from "react";
 import {Database,Compass,ExternalLink,ArrowRight,PlayCircle,Quote,Check,Copy} from "lucide-react";
 import {estimationNote,estimateReferences} from "./data/estimationNote.js";
 import {readingFor} from "./data/interpretations.js";
@@ -50,7 +50,9 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => {
 
     <div className="framing-copy method-narrative">
       {!methodData&&<p role="status">{tr(methodData===false?{fr:'Méthode temporairement indisponible.',en:'Method temporarily unavailable.'}:{fr:'Chargement de la méthode…',en:'Loading the method…'},lang)}</p>}
-      {methodNarrative.map((paragraph,i)=><p key={i}>{tr(paragraph,lang)}</p>)}
+      <h2 id="method-reading" className="dossier-anchor">{tr({fr:'Du chiffre à son interprétation',en:'From figure to interpretation'},lang)}</h2>
+      {methodNarrative.map(paragraph=><Fragment key={paragraph.title.fr}><h3>{tr(paragraph.title,lang)}</h3><p>{tr(paragraph,lang)}</p></Fragment>)}
+      <h3>{tr({fr:'Un exemple au Maroc',en:'An example from Morocco'},lang)}</h3>
       <p>{tr(estimationNote,lang)}</p>
       <Sources lang={lang} items={estimateReferences}/>
     </div>
@@ -140,8 +142,8 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
           <a className="about-note-direct project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage intégrale','Read the full framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
         </header>
         <div className="framing-copy">
-          <p>{L('Le projet part des réalités des mobilités sur le continent, des données produites par les institutions africaines et des engagements formulés par leurs États et communautés régionales. Il propose ainsi un espace de recherche et de consultation ouvert, où les données, les textes et leurs interprétations peuvent être examinés ensemble.','The project begins with the realities of mobility across the continent, the evidence produced by African institutions and the commitments formulated by their states and regional communities. It thus offers an open space for research and consultation, where data, legal texts and their interpretations can be examined together.')}</p>
-          <p>{L('La note de cadrage développe les fondements scientifiques et la perspective africaine du projet. La méthode précise ensuite les sources, les définitions et les limites de chaque mesure ; la bibliothèque et le glossaire permettent d’approfondir cette lecture.','The framing essay develops the project’s scientific foundations and African perspective. The methods then explain the sources, definitions and limitations of each measure; the library and glossary provide further reading.')}</p>
+          <p>{L('Un usage possible consiste à suivre une question d’un bout à l’autre du Hub. Pour étudier le travail dans un pays voisin, la fiche pays renseigne sur les personnes recensées, les textes régionaux précisent les droits reconnus et les enquêtes éclairent les obstacles rencontrés. Chaque source répond à une partie de la question.','One way to use the Hub is to follow a question across its sections. To study work in a neighbouring country, a country profile shows who was counted, regional instruments set out the rights recognised and surveys shed light on the obstacles people face. Each source answers part of the question.')}</p>
+          <p><a className="project-analysis-link" href={L('/fr/a-propos/methode','/en/about/method')}>{L('Comment lire et citer les chiffres','How to interpret and cite the figures')} <ArrowRight size={17} aria-hidden="true"/></a></p>
         </div>
       </section>}
       {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
@@ -151,6 +153,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
           <p className="project-lead">{sectionIntro('methodology',lang).desc}</p>
         </header>
         <DossierIndex lang={lang} items={[
+          ['method-reading','Lire un chiffre','Interpreting a figure'],
           ['method-conventions','Conventions de lecture','Reading conventions'],
           ['method-data-sources','Sources des données','Data sources'],
           ['method-contribution','Collecte locale','Local data collection'],

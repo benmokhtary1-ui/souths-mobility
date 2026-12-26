@@ -174,6 +174,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
   }catch(err){console.error('Filtered CSV unavailable',err);setExportState('error');}
  }
 
+ const numericRows=useMemo(()=>rows.reduce((n,r)=>n+Number(Number.isFinite(r.source.value)),0),[rows]);
  const filteredDocuments=useMemo(()=>new Set(rows.map(r=>nationalReportKey(r.source))).size,[rows]);
  useEffect(()=>{
   const handle=()=>{
@@ -217,8 +218,8 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
        </div>
        </div>
      </details>
-     <div className="national-results-line"><p ref={resultsStart} role="status" tabIndex={-1} className="note-source">{fmt(rows.length,lang)} / {fmt(all.length,lang)} {L('observations','observations')} · {fmt(filteredDocuments,lang)} {L('documents','documents')} · {fmt(rows.filter(r=>Number.isFinite(r.source.value)).length,lang)} {L('valeurs chiffrées','numerical values')}</p>{activeFilters&&<button className="national-show-all" type="button" onClick={resetSearch}>{L('Tout effacer','Clear all')}</button>}</div>
-     {activeFilters&&rows.length>0&&<div className="national-filter-export print:hidden"><button type="button" className="barre-section-csv" onClick={exportFiltered} disabled={exportState==='busy'} aria-busy={exportState==='busy'}><Download size={14} aria-hidden="true"/>{exportState==='busy'?L('Préparation du CSV…','Preparing CSV…'):L('Observations filtrées (CSV)','Filtered observations (CSV)')} · {fmt(rows.length,lang)}</button>{exportState==='error'&&<small role="alert">{L('Le CSV n’a pas pu être extrait. Les données originales restent disponibles.','The CSV could not be extracted. The original data remain available.')}</small>}</div>}
+     <div className="national-results-line"><p ref={resultsStart} role="status" tabIndex={-1} className="note-source">{fmt(rows.length,lang)} / {fmt(all.length,lang)} {L('observations','observations')} · {fmt(filteredDocuments,lang)} {filteredDocuments===1?'document':'documents'} · {fmt(numericRows,lang)} {numericRows===1?L('valeur chiffrée','numerical value'):L('valeurs chiffrées','numerical values')}</p>{activeFilters&&<button className="national-show-all" type="button" onClick={resetSearch}>{L('Tout effacer','Clear all')}</button>}</div>
+     {activeFilters&&rows.length>0&&<div className="national-filter-export print:hidden"><button type="button" className="barre-section-csv" onClick={exportFiltered} disabled={exportState==='busy'} aria-busy={exportState==='busy'}><Download size={14} aria-hidden="true"/>{exportState==='busy'?L('Préparation du CSV…','Preparing CSV…'):rows.length===1?L('Observation filtrée (CSV)','Filtered observation (CSV)'):L('Observations filtrées (CSV)','Filtered observations (CSV)')} · {fmt(rows.length,lang)}</button>{exportState==='error'&&<small role="alert">{L('Le CSV n’a pas pu être extrait. Les données originales restent disponibles.','The CSV could not be extracted. The original data remain available.')}</small>}</div>}
      <NationalPagination page={visible} setPage={changePage} total={rows.length} lang={lang}/>
      {!rows.length&&<p>{L('Aucune observation ne correspond aux filtres.','No observation matches these filters.')}</p>}
      {reports.map(({source,rows:reportRows,tables})=><section className="national-document" key={source.reportKey||source.url}>

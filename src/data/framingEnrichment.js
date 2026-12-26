@@ -9,7 +9,7 @@ const billions=(v,lang)=>number(v/1e9,lang,1);
 
 export const framingEnrichment={
  fr:{
-  orientation:'La formulation de ces questions n’est donc pas neutre : elle engage le choix des catégories, des échelles d’analyse et des interlocuteurs, ainsi que les priorités retenues par les États, les institutions africaines et leurs partenaires extérieurs. Le projet examine cette relation entre les réalités des mobilités, les instruments d’action publique et les connaissances disponibles. La démonstration se fonde sur le rapprochement de trois ordres de preuves : des mesures démographiques et socioéconomiques, des engagements inscrits dans les instruments africains, et des observations portant sur les conditions de circulation, de séjour et d’accès aux droits. Donner davantage de place aux données, aux textes et aux perspectives issus des sociétés africaines permet de mettre ces choix en discussion, sans soustraire les politiques du continent à l’examen critique. Le fil directeur de cette note part ainsi de la géographie des mobilités, puis revient sur les réponses juridiques et leur mise en œuvre, avant d’interroger les conditions de production des connaissances qui éclairent ces politiques.',
+  orientation:'Les instituts de statistique africains, les communautés économiques régionales et l’Union africaine proposent chacun des manières de décrire et de gouverner ces mobilités. Le Hub confronte leurs travaux sur trois questions. Où les personnes vivent-elles ? Quels droits leur sont reconnus ? Dans quelles conditions peuvent-elles les exercer ?',
   chapters:{
    geography:[
     {after:0,refs:['stock'],text:destinationScopeNote.fr},
@@ -56,14 +56,14 @@ export const framingEnrichment={
   conclusion:{
    title:'Pour une connaissance au service de l’action publique',
    paragraphs:[
-    'Une même frontière relie un bassin d’emploi, sépare deux administrations et délimite le champ d’un recensement. Selon que l’on interroge une travailleuse, une commune ou un institut national de statistique, on apprend quelque chose de différent sur le même trajet. Partir des réalités africaines oblige à tenir ensemble ces points de vue et à préciser, pour chaque chiffre, la question à laquelle il répond.',
+    'On peut connaître le nombre de titres de séjour délivrés et ignorer combien de personnes ont renoncé à déposer un dossier. Les deux questions engagent pourtant la même politique. Pour documenter la seconde, il faut aller au-delà des registres et interroger les personnes concernées sur les démarches entreprises, leur coût et les obstacles rencontrés.',
     'Un régime africain de gouvernance migratoire peut ainsi se consolider sans que les droits progressent partout au même rythme. Lorsque des administrations s’accordent sur les documents à reconnaître, elles rendent leurs décisions plus prévisibles. Reste à savoir qui peut obtenir ces documents, à quel coût et dans quel délai. Le premier constat porte sur la coopération entre institutions. Le second engage la liberté effective des personnes.',
     'C’est à cette double enquête que le Hub veut contribuer. Une association devrait pouvoir remonter d’une carte au tableau national, une collectivité y repérer les populations mal couvertes et un chercheur refaire le calcul. Le savoir produit sur les mobilités africaines acquiert une portée publique lorsque celles et ceux qu’il décrit peuvent en discuter les catégories, en signaler les lacunes et s’en servir pour demander des comptes.',
    ]
   }
  },
  en:{
-  orientation:'The way these questions are framed is therefore not neutral: it concerns the choice of categories, analytical scales and interlocutors, as well as the priorities set by states, African institutions and external partners. The project examines the relationship between realities of mobility, public policy instruments and available knowledge. The argument draws together three kinds of evidence: demographic and socioeconomic measures, commitments set out in African instruments, and observations of the conditions of movement, residence and access to rights. Giving greater weight to evidence, legal texts and perspectives emerging from African societies makes these choices open to scrutiny, while keeping policies within the continent subject to critical examination. The note therefore begins with the geography of mobility, examines the legal responses and their implementation, and then turns to the production of knowledge that informs these policies.',
+  orientation:'African statistical offices, regional economic communities and the African Union each bring their own ways of describing and governing mobility. The Hub reads their work together to ask three questions. Where do people live? What rights do they hold? Under what conditions can they exercise them?',
   chapters:{
    geography:[
     {after:0,refs:['stock'],text:destinationScopeNote.en},
@@ -110,7 +110,7 @@ export const framingEnrichment={
   conclusion:{
    title:'Knowledge in the service of public action',
    paragraphs:[
-    'A single border can connect a labour market, separate two administrations and mark the limit of a census. A worker, a municipality and a national statistics office each tell us something different about the same journey. Taking African experiences seriously means holding these perspectives together and asking which question each figure can answer.',
+    'A government may know how many residence permits it issued and have little idea how many people gave up before applying. Both questions concern the same policy. Answering the second requires asking people about the steps they took, what they paid and the obstacles they encountered.',
     'An African migration governance regime can take shape even as people gain access to rights at different rates. When administrations agree on the documents they will recognise, their decisions become more predictable. Who can obtain those documents, at what cost and after what delay? The first finding concerns cooperation between institutions. The second bears directly on people’s freedom to move.',
     'The Hub aims to support both lines of inquiry. A community organisation should be able to trace a map back to a national table, a local authority to identify groups the table misses and a researcher to repeat the calculation. Knowledge of African mobility gains public value when the people it describes can question its categories, point out omissions and use it to hold institutions to account.',
    ]

@@ -480,7 +480,7 @@ export function buildReport(input,language) {
     ]);
     if(!about)cards(l('Corpus national documenté','Documented national corpus'),[{title:num(nationalTotals.observations)+' · '+l('Observations et références','Observations and references'),body:l('54 dossiers : recensements, enquêtes et registres, sans agrégation de mesures incompatibles.','54 dossiers: censuses, surveys and registers, without aggregating incompatible measures.'),url:site+l('fr/donnees/sources','en/data/sources')+'#national-sources'}]);
     if(!about)cards(l('Démarche de recherche','Research approach'),[{title:l('Sources et comparabilité','Sources and comparability'),paragraphs:[
-      t(methodNarrative[0]),t(methodNarrative[1]),
+      ...methodNarrative.map(item=>t(item)),
       remittanceContext(lang).vintage,t(estimationCompact)
     ],refs:estimateReferences}]);
     cards(l('Portée du Hub','Scope of the Hub'),[{title:l('Une sélection de connaissances','A selection of knowledge'),body:t(coverageCaveat),refs:[coverageReference]}]);
