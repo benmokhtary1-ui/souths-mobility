@@ -20,7 +20,7 @@ import {tagDe} from "./i18n/langues";
 import {countryRecAffiliations} from "./data/recMembers.js";
 import {visaSource,visa2026} from "./data/visa2026.js";
 import {recNames,regionalCommunities} from "./data/communities.js";
-import {opinionLayers} from "./EvidencePanels.jsx";
+import {opinionLayers} from "./data/opinionLayers.js";
 import MenuSheet from "./MenuSheet.jsx";
 import {useCorpusRecord} from "./LazyCorpus.jsx";
 import Sources from "./Sources.jsx";

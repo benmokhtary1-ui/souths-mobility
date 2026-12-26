@@ -4,7 +4,7 @@ import {globalContext} from './globalContext.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './mondeData.js';
 import {treatyLists} from './treatyLists.js';
 import {scopeCountries} from './atlasScope.js';
-import {voices,labourURL,labourSeries} from './africanEvidence.js';
+import {voices,surveyResults,labourURL,labourSeries} from './africanEvidence.js';
 import {coverageCaveat,coverageReference} from './knowledgeLimits.js';
 import {remittanceContext,remittanceReferences} from './remittanceContext.js';
 import {estimationNote,estimateReferences} from './estimationNote.js';
@@ -117,7 +117,7 @@ export function openingNote(language='fr') {
   const year=intra.annee;
   const n=Object.keys(voices).length;
   // Published multi-country results, not reconstructed from rounded national percentages.
-  const support=56, difficult=63;
+  const {support,difficult}=surveyResults;
   const all=scopeCountries('all');
   const deposits=k=>all.filter(c=>c.au_treaties[k]).length;
   const both=Object.values(voices).filter(r=>r.support>50 && r.difficult>50).length;
@@ -140,7 +140,7 @@ export function openingNote(language='fr') {
         {
           id:'geography',title:'Une géographie des mobilités à restituer',
           paragraphs:[
-            `${globalContext('fr').origin} ${destinationDetail('fr')} L’effectif intra-africain dans ce périmètre était de ${within} millions en ${year}. En 2015, il s’établissait à ${before} millions (${priorPct} %). La matrice d’UN DESA rattache généralement l’origine au lieu de naissance ou, à défaut, à la citoyenneté. Ces stocks ne mesurent ni les déplacements internes ni les passages répétés.`,
+            `${globalContext('fr').origin} ${destinationDetail('fr',true)} L’effectif intra-africain dans ce périmètre était de ${within} millions en ${year}. En 2015, il s’établissait à ${before} millions (${priorPct} %). La matrice d’UN DESA rattache généralement l’origine au lieu de naissance ou, à défaut, à la citoyenneté. Ces stocks ne mesurent ni les déplacements internes ni les passages répétés.`,
             globalContext('fr').resident+' Cette géographie des résidences invite donc à prêter attention aux formes de circulation, d’installation et de protection. Le vocabulaire d’« invasion », employé dans les débats publics, confond souvent des situations que les données permettent de distinguer par leurs unités de mesure, leurs temporalités et leurs implications politiques. Les risques encourus au cours d’un parcours, les conditions de vie des personnes établies et les besoins de protection appellent des réponses distinctes.'
           ]
         },
@@ -148,7 +148,7 @@ export function openingNote(language='fr') {
           id:'rights',title:'Des réponses formulées depuis le continent',
           paragraphs:[
             'À cette diversité des mobilités correspond une histoire institutionnelle propre au continent. Dès 1969, l’Organisation de l’unité africaine a élargi la définition du réfugié, notamment aux personnes contraintes de chercher refuge à l’étranger par des événements troublant gravement l’ordre public. À l’échelle continentale, la Convention de Kampala de 2009 organise la protection des personnes déplacées à l’intérieur de leur pays. Le Cadre de politique migratoire pour l’Afrique, révisé pour 2018–2030, inscrit ces questions dans un ensemble plus large de huit piliers, parmi lesquels la migration interne, le travail et l’éducation, l’engagement des diasporas et les liens entre migration et commerce. Cette architecture éclaire la manière dont les institutions africaines ont formulé leurs propres priorités politiques.',
-            `Selon la liste du 8 juillet 2024, ${deposits('kampala')} des 54 pays documentés avaient déposé leur instrument de ratification ou d’adhésion à Kampala. La portée concrète d’un tel engagement dépend des ressources, des arbitrages et des démarches administratives qui en permettent l’application. L’existence d’un texte et l’accès effectif à un droit appellent chacun leur propre documentation.`
+            `Selon la liste du 8 juillet 2024, ${deposits('kampala')} des 54 pays documentés avaient déposé un instrument de ratification ou d’adhésion au titre de la Convention de Kampala. La portée concrète d’un tel engagement dépend des ressources, des arbitrages et des démarches administratives qui en permettent l’application. L’existence d’un texte et l’accès effectif à un droit appellent chacun leur propre documentation.`
           ]
         },
         {
@@ -183,7 +183,7 @@ export function openingNote(language='fr') {
         {
           id:'geography',title:'Recovering the geography of mobility',
           paragraphs:[
-            `${globalContext('en').origin} ${destinationDetail('en')} The intra-African stock within this scope amounted to ${within} million in ${year}. In 2015 the stock was ${before} million (${priorPct}%). UN DESA’s matrix generally defines origin through birthplace or, where unavailable, citizenship. These stocks measure neither internal movement nor repeated border crossings.`,
+            `${globalContext('en').origin} ${destinationDetail('en',true)} The intra-African stock within this scope amounted to ${within} million in ${year}. In 2015 the stock was ${before} million (${priorPct}%). UN DESA’s matrix generally defines origin through birthplace or, where unavailable, citizenship. These stocks measure neither internal movement nor repeated border crossings.`,
             globalContext('en').resident+' This geography of residence therefore draws attention to forms of movement, settlement and protection. In public debate, the language of “invasion” often conflates situations with different units of measure, timeframes and political implications. Risks encountered along a journey, the living conditions of established residents and protection needs call for distinct responses.'
           ]
         },
@@ -191,7 +191,7 @@ export function openingNote(language='fr') {
           id:'rights',title:'Responses developed within Africa',
           paragraphs:[
             'This diversity of mobility has a corresponding institutional history within Africa. In 1969, the Organisation of African Unity broadened the refugee definition to cover, among others, persons compelled to seek refuge abroad by events seriously disturbing public order. At continental level, the 2009 Kampala Convention addresses the protection of people displaced within their own country. The Migration Policy Framework for Africa, revised for 2018–2030, places such questions within a broader architecture of eight pillars, including internal migration, labour and education, diaspora engagement and migration and trade. Its structure sheds light on the priorities articulated by African institutions.',
-            `According to the list dated 8 July 2024, ${deposits('kampala')} of the 54 countries covered had deposited an instrument of ratification or accession to Kampala. The practical reach of such commitments depends on the resources, decisions and administrative procedures that enable implementation. The existence of a legal instrument and effective access to a right each require their own evidence.`
+            `According to the list dated 8 July 2024, ${deposits('kampala')} of the 54 countries covered had deposited an instrument of ratification or accession to the Kampala Convention. The practical reach of such commitments depends on the resources, decisions and administrative procedures that enable implementation. The existence of a legal instrument and effective access to a right each require their own evidence.`
           ]
         },
         {
@@ -226,12 +226,15 @@ export function openingNote(language='fr') {
   note.chapters.find(c=>c.id==='knowledge').paragraphs.splice(1,0,estimationNote[lang]);
   // One citation map for both languages, ordered by first use in the text.
   const paragraphRefs={
-    geography:[['stock'],[],['cashShare','cashAmount']],
+    geography:[['stock'],['stockDestination','stock'],['cashShare','cashAmount']],
     rights:[['refugees','kampala','mpfa'],['status']],
     integration:[['agenda','protocol','movement'],['survey'],[]],
     knowledge:[['nationalRegister'],['stockMethod','stockDestination','hcpForeign','stockFacts','hcpLifetime'],['observatory','jlmp'],['coverage'],[]]
   };
   const expansion=framingEnrichment[lang];
+  note.researchBackground=lang==='fr'
+    ? 'La notion d’« entre-deux national » est issue des recherches doctorales à l’origine du Hub. La rubrique « À propos » en donne la référence bibliographique. Les sources numérotées permettent de retrouver séparément les données et les textes mobilisés ici.'
+    : 'The concept of the “national in-between” comes from the doctoral research behind the Hub. The About section gives the bibliographic reference. The numbered sources trace the data and documents used here.';
   note.orientation.push(expansion.orientation);
   note.orientation.unshift(...historicalOrientation[lang]);
   note.historyParagraphCount=historicalOrientation[lang].length;

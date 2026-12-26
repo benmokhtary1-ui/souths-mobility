@@ -1,5 +1,5 @@
 import {pairedCountryFields} from './pairedIndicators.js';
-import {latestRemittance} from './remittances.js';
+import {latestRemittance} from './remittanceOverview.js';
 import { recordedDeposits } from './treatyLists.js';
 import { visa2026 } from './visa2026.js';
 import { genericDesc } from './genericDesc.js';

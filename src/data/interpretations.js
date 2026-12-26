@@ -52,14 +52,14 @@ export function readingFor(key,lang,scope=all){
       const n=scope.filter(c=>voices[c.iso2]).length;
       const residents=sum(scope.map(c=>Number(c.stock)));
       return read(L('Couverture et limites des données cartographiques','Coverage and limitations of map data'),
-        L('Dans cette sélection de '+scope.length+' pays, les Nations unies estiment à '+f(residents)+' le nombre de migrants internationaux résidents en 2024, toutes origines confondues. Afrobarometer couvre '+n+' de ces pays en 2024–2025. Une zone sans enquête reste une zone dont on ignore l’opinion des habitants.',
-          'The UN estimates that '+f(residents)+' international migrants of all origins lived in the '+scope.length+' selected countries in 2024. Afrobarometer surveyed '+n+' of these countries in 2024–2025. Public opinion in the remaining countries is unknown from this survey.'),
+        L('Dans cette sélection de '+scope.length+' pays, les Nations unies estiment à '+f(residents)+' le nombre de migrants internationaux résidents en 2024, toutes origines confondues. Afrobarometer couvre '+n+' de ces pays en 2024–2025.'+(n<scope.length?' Les pays non enquêtés restent hors du champ de cette comparaison.':''),
+          'The UN estimates that '+f(residents)+' international migrants of all origins lived in the '+scope.length+' selected countries in 2024. Afrobarometer surveyed '+n+' of these countries in 2024–2025.'+(n<scope.length?' Countries outside the survey are excluded from this comparison.':'')),
         L('Pour comparer deux cartes, commencez par les pays présents sur les deux, puis regardez quels territoires manquent.','Start with countries covered by both maps, then look at which territories are missing.'),stock,survey);
     }
     case 'contraintes':
       return read(L('Accueil des réfugiés et accès aux services','Refugee reception and access to services'),
-        L('Pour 2024, les '+refugees.length+' pays d’accueil documentés par le HCR totalisent '+f(sum(refugees))+' réfugiés. Les deux pays sans observation restent hors du calcul. Ce total situe les personnes accueillies. Il ne dit rien des moyens dont disposent les communes où elles vivent.',
-          'The '+refugees.length+' host countries with UNHCR data for 2024 account for '+f(sum(refugees))+' refugees. Two countries lack an observation. The total locates those hosted but tells us little about the resources of the municipalities where they live.'),
+        L('Pour 2024, les '+refugees.length+' pays pour lesquels le HCR publie une valeur totalisent '+f(sum(refugees))+' réfugiés. Les deux pays sans observation restent hors du calcul. Ce total situe les personnes accueillies. Il ne dit rien des moyens dont disposent les communes où elles vivent.',
+          'The '+refugees.length+' countries with UNHCR data for 2024 account for '+f(sum(refugees))+' refugees. Two countries lack an observation. The total locates those hosted but tells us little about the resources of the municipalities where they live.'),
         L('Pour évaluer la protection, il faut aussi documenter le délai d’enregistrement et l’accès à l’école ou aux soins dans les localités d’accueil.','Assessing protection also requires local evidence on registration delays and access to schools and health care.'),hcr);
     case 'travail': {
       const first=labourSeries[0],last=labourSeries.at(-1);

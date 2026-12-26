@@ -26,7 +26,7 @@ import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/commu
 import {comparison,pairs,comparisonSources} from '../data/comparisons.js';
 import {regionLabels} from '../data/atlasScope.js';
 import {ghanaURL,ghanaSeries,censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
-import {voices, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
+import {voices, surveyResults, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
 import {atlasMap} from './atlasMap.js';
 import { renderReport } from './renderReport.js';
 import { countryData } from '../data/countries.js';
@@ -127,7 +127,7 @@ export function buildReport(input,language) {
         {title:guide.title,paragraphs:guide.long.map((parts,i)=>guide.longHeadings[i]+' — '+parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
         ...note.chapters.map(chapter=>({title:chapter.title,paragraphs:chapter.paragraphs.map((p,i)=>citeText(chapter.subheadings?.[i]?chapter.subheadings[i].title+' : '+p:p,note.paragraphRefs[chapter.id][i]))})),
         note.conclusion,
-        {title:l('Ancrage du projet','Research background'),paragraphs:[l('Le projet s’inscrit notamment dans le prolongement des recherches doctorales de Yassine Ben Mokhtar, Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (Université internationale de Rabat, 2026). Le Hub en élargit la perspective à la production, à la circulation et à l’usage public des connaissances sur les mobilités.','The project builds in part on Yassine Ben Mokhtar’s doctoral research, Dynamiques multiniveaux du régime africain de gouvernance migratoire : Principes, normes, règles et procédures à l’épreuve de l’entre-deux national (International University of Rabat, 2026). The Hub extends that perspective to the production, circulation and public use of knowledge on mobility.')]},
+        {title:l('Ancrage du projet','Research background'),paragraphs:[note.researchBackground]},
       ];
       // The four web figures remain available as evidence tables in the PDF.
       const figureLabel=id=>' ['+note.figureRefs[id].map(ref=>numbers[ref]).join(', ')+']';
@@ -142,7 +142,7 @@ export function buildReport(input,language) {
         [[l('Convention de Kampala · liste du 8 juillet 2024','Kampala Convention · list dated 8 July 2024'),all.filter(c=>c.au_treaties.kampala).length+'/54']]);
       table(l('Libre circulation : opinions et engagements','Free movement: opinions and commitments')+figureLabel('integration'),
         [[l('Indicateur','Indicator'),350],[l('Valeur','Value'),167]],
-        [[l('Soutiennent la libre circulation régionale (Afrobarometer)','Support regional free movement (Afrobarometer)'),'56 %'],[l('Jugent difficile le passage pour travailler ou commercer','Find crossing for work or trade difficult'),'63 %'],[l('Protocole de 2018 · dépôts / seuil d’entrée en vigueur','2018 protocol · deposits / entry-into-force threshold'),all.filter(c=>c.au_treaties.free_movement).length+'/15']]);
+        [[l('Soutiennent la libre circulation régionale (Afrobarometer, 2024–2025)','Support regional free movement (Afrobarometer, 2024–2025)'),surveyResults.support+' %'],[l('Jugent difficile le passage pour travailler ou commercer (2024–2025)','Find crossing for work or trade difficult (2024–2025)'),surveyResults.difficult+' %'],[l('Protocole de 2018 · dépôts au 8 août 2023 / seuil requis','2018 protocol · deposits on 8 August 2023 / threshold'),all.filter(c=>c.au_treaties.free_movement).length+'/15']]);
       table(l('Questions migratoires des recensements · cycle 2010','Migration questions in censuses · 2010 round')+figureLabel('knowledge'),
         [[l('Question','Question'),350],[l('Dossiers','Records'),167]],censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key)).map(r=>[t(r.label),r.states+'/'+base2010]));
       doc.sources=note.referenceList.map((r,i)=>['['+(i+1)+'] '+r.label,r.url]);
@@ -153,7 +153,7 @@ export function buildReport(input,language) {
     doc.condensedSummary=true;
     const summary=[
       note.home[0],note.homeProof.text+' ('+note.homeProof.label+').',note.chapters[0].paragraphs[0],
-      l('Les conventions de 1969 sur les réfugiés et de Kampala sur les déplacés internes (2009) illustrent la production normative africaine. L’Agenda 2063 et le protocole de libre circulation de 2018 l’inscrivent dans une dynamique d’intégration dont l’application reste différenciée. Les instituts nationaux, les CER et l’Observatoire africain des migrations participent à la production de connaissances.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement exemplify African norm-setting. Agenda 2063 and the 2018 Free Movement Protocol place mobility within an integration agenda whose implementation varies. National statistics offices, RECs and the African Migration Observatory contribute to knowledge production.'),
+      l('Les conventions de 1969 sur les réfugiés et de Kampala (2009) sur le déplacement interne posent des obligations distinctes. Pour en suivre les effets, il faut relier engagements régionaux, procédures nationales et accès aux droits.','The 1969 Refugee Convention and the 2009 Kampala Convention on internal displacement set distinct obligations. Assessing their effects calls for tracing regional commitments through domestic procedures to people’s access to rights.'),
       remittanceContext(lang).compact,
       t(estimationCompact),
       t(coverageCaveat),note.home[2].split('. ')[0]+'.',...readingGuide(lang).plainShort,

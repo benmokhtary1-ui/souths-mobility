@@ -1,4 +1,4 @@
-import {REMITTANCE_SOURCE} from './remittances.js';
+import {REMITTANCE_SOURCE} from './remittanceOverview.js';
 // Provenance is carried with exported observations. Dates reflect the published
 // series or the status-list date, not the day on which a visitor downloads it.
 import {SOURCE_MONDE} from './mondeData.js';

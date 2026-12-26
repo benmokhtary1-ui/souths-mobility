@@ -1,6 +1,9 @@
 // Afrobarometer Round 10, African Insights 2026, figs 7–9. Published whole percentages.
 // Each column is an answer category. Do not reconstruct missing answers by subtraction.
 export const voicesURL = 'https://www.afrobarometer.org/wp-content/uploads/2026/08/Beyond-borders-Afrobarometer-flagship-report-English-digital.pdf';
+// Afrobarometer, African Insights 2026, figures 7 and 8. Published results
+// across the survey countries, not a mean of rounded national percentages.
+export const surveyResults={support:56,difficult:63,period:'2024–2025'};
 export const voices = {
   ao: {support:41, limit:39, difficult:46, easy:20, little:11, some:8, lot:38},
   bj: {support:74, limit:26, difficult:78, easy:21, little:13, some:10, lot:23},

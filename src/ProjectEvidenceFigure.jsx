@@ -3,7 +3,7 @@ import DestinationDistribution from './DestinationDistribution.jsx';
 import {faireL} from './i18n/tr.js';
 import {INTRA_AFRICAIN_UA as intra} from './data/mondeData.js';
 import {scopeCountries} from './data/atlasScope.js';
-import {voices} from './data/africanEvidence.js';
+import {voices,surveyResults} from './data/africanEvidence.js';
 import {censusQuestionDepth,base2010} from './data/measurement.js';
 const format=(value,lang,maximumFractionDigits=1)=>new Intl.NumberFormat(lang,{maximumFractionDigits}).format(value);
 const percent=(value,lang)=>format(value,lang)+(lang==='fr'?' %':'%');
@@ -30,12 +30,12 @@ export default function EvidenceFigure({id,lang,sources}) {
     <p className="proof-limit">{L('Le dépôt documente un engagement juridique, pas l’accès effectif à la protection.','A deposit documents a legal commitment, not effective access to protection.')}</p>
   {sources}</figure>;
   if(id==='integration') return <figure className="chapter-figure">
-    <figcaption>{L('Opinions et engagements pour la libre circulation','Views and commitments on free movement')} <span>2023 · 2024–2025</span></figcaption>
+    <figcaption>{L('Opinions et engagements pour la libre circulation','Views and commitments on free movement')} </figcaption>
     <div className="proof-rows">
-      {[[L('Soutiennent la libre circulation régionale','Support regional free movement'),56],[L('Jugent difficile le passage pour travailler ou commercer','Find crossing for work or trade difficult'),63]].map(([label,value])=><div className="proof-row" key={label}><div className="proof-row-label"><span>{label}</span><strong>{percent(value,lang)}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:value+'%'}}/></div></div>)}
-      <small>Afrobarometer · {Object.keys(voices).length} {L('pays','countries')}</small>
+      {[[L('Soutiennent la libre circulation régionale','Support regional free movement'),surveyResults.support],[L('Jugent difficile le passage pour travailler ou commercer','Find crossing for work or trade difficult'),surveyResults.difficult]].map(([label,value])=><div className="proof-row" key={label}><div className="proof-row-label"><span>{label}</span><strong>{percent(value,lang)}</strong></div><div className="proof-track" aria-hidden="true"><i style={{width:value+'%'}}/></div></div>)}
+      <small>Afrobarometer · {surveyResults.period} · {Object.keys(voices).length} {L('pays','countries')}</small>
     </div>
-    <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts','Free Movement Protocol · deposits')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
+    <div className="proof-threshold"><div className="proof-row-label"><span>{L('Protocole de libre circulation · dépôts au 8 août 2023','Free Movement Protocol · deposits on 8 August 2023')}</span><strong>{deposits('free_movement')}/15</strong></div><div className="proof-ticks" aria-hidden="true">{Array.from({length:15},(_,i)=><i key={i} data-filled={i<deposits('free_movement')}/>)}</div><small>{L('Liste UA du 8 août 2023 · seuil d’entrée en vigueur','AU list dated 8 August 2023 · entry-into-force threshold')}</small></div>
     <p className="proof-limit">{L('Pour la première question, 40 % sont favorables aux restrictions et environ 4 % relèvent d’autres modalités ou des arrondis. Les deux pourcentages proviennent de questions d’enquête distinctes : ils ne permettent pas de déduire une réponse individuelle. Le nombre de dépôts, lui, renseigne sur le seuil d’entrée en vigueur du protocole continental ; des accords régionaux peuvent déjà conférer des droits.','For the first question, 40% favour restrictions and about 4% reflect other responses or rounding. The two percentages come from distinct survey questions and do not establish any individual response. The deposit count relates to the entry-into-force threshold of the continental protocol; regional agreements may already confer rights.')}</p>
   {sources}</figure>;
   const rows=censusQuestionDepth.filter(r=>['citizenship','birth','arrival','reason'].includes(r.key));

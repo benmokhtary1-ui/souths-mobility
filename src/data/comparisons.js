@@ -1,5 +1,5 @@
 import {PAIRED_LAYERS,pairedValue} from './pairedIndicators.js';
-import {remittanceAt,REMITTANCE_SOURCE} from './remittances.js';
+import {remittance2024,REMITTANCE_SOURCE} from './remittanceOverview.js';
 import {voices,voicesURL,diagnostic} from './africanEvidence.js';
 import {visaSource} from './visa2026.js';
 import {UNHCR_SOURCE} from '../unhcrData.js';
@@ -15,7 +15,7 @@ export const measures={
   stock:['Migrants · personnes','Migrants · people',c=>c.stock==null || c.stock===''?null:Number(c.stock),SOURCE_MONDE.url,2024],
   women:['Femmes · % des migrants','Women · % of migrants',c=>parseFloat(c.female),SOURCE_MONDE.url,2024],
   visa:['Ouverture des visas · /100','Visa openness · /100',c=>c.avoi,visaSource,2026],
-  cash:['Transferts reçus · % PIB','Remittances · % GDP',c=>remittanceAt(c,2024),worldBank,2024],
+  cash:['Transferts reçus · % PIB','Remittances · % GDP',c=>remittance2024(c),worldBank,2024],
   refuge:['Réfugiés accueillis · personnes','Hosted refugees · people',c=>c.refugees_hosted,UNHCR_SOURCE.url,2024],
   cashUsd:['Transferts reçus · millions USD','Remittances received · million USD',c=>pairedValue(c,'remittances_usd_m'),PAIRED_LAYERS['argent-usd'].source[0].url,2024],
   womenCount:['Femmes migrantes · personnes','Migrant women · people',c=>pairedValue(c,'female_count'),SOURCE_MONDE.url,2024],
@@ -104,7 +104,10 @@ function reading(x,y,lang,hit,valid,rho,range){
     : unstable ? L('Le sens de la relation change lorsqu’on retire certains pays. La conclusion dépend donc de la composition du groupe.','Removing individual countries can reverse the direction of the association. The conclusion depends on which countries are included.')
     : Math.abs(rho)<0.1 ? L('Les deux classements se ressemblent peu. Connaître le rang d’un pays sur le premier axe donne peu d’indications sur son rang sur le second.','The two rankings show little correspondence. A country’s rank on the first axis tells us little about its rank on the second.')
     : L('Sur les '+valid.length+' pays comparables, les rangs ont tendance à évoluer '+(rho>0?'dans le même sens':'en sens inverse')+'.','Across the '+valid.length+' comparable countries, the rankings tend to move '+(rho>0?'together':'in opposite directions')+'.');
-  return {question,example,interpretation:interpretation+(Object.hasOwn({"cash-cashUsd": true, "stock-share": true, "women-womenCount": true, "refuge-refugeRate": true, "conflict-conflictRate": true, "disaster-disasterRate": true},x+"-"+y)?L(" Les mesures sont liées par construction ; leur corrélation ne constitue pas un test causal."," The measures are mechanically related; their correlation is not a causal test."):"")};
+  const shared=matchedMeasurePairs.has(x+'-'+y)
+    ? L(' Le même total entre dans les deux calculs. Un écart de rang renseigne sur le poids du dénominateur.','Both measures use the same underlying total. A change in rank reflects the size of the denominator.')
+    : '';
+  return {question,example,interpretation:interpretation+shared};
 }
 
 export const atlasComparisonKey={
@@ -139,23 +142,40 @@ export function axisExtent(values){
 }
 
 // One sample and one missing-data rule for the plot, the PDF and the CSV.
-export function comparison(pair,region,lang,spot){
+// Recompute ranks and leave-one-out tests only when the sample changes.
+export function prepareComparison(pair,region,lang){
   const [x,y,fr,en]=pairs[pair];
   const label=k=>measures[k][lang==='en'?1:0]+' · '+measures[k][4];
   const number=v=>Number.isFinite(v)?v:null;
   const rows=scopeCountries(region).map(c=>({
     iso:c.iso2,name:c.name[lang]||c.name.fr,x:number(measures[x][2](c)),y:number(measures[y][2](c))
   }));
-  const {valid,rho,tests,range}=diagnostic(rows);
+  const stats=diagnostic(rows);
+  const {valid}=stats;
+  const rho=valid.length>=8?stats.rho:null;
+  const tests=valid.length>=9?stats.tests:[];
+  const range=valid.length>=9?stats.range:null;
   const matched=matchedMeasurePairs.has(x+'-'+y);
   const ranks=comparisonRanks(valid);
-  const mostDifferent=matched?[...valid].sort((a,b)=>Math.abs(ranks[b.iso].x-ranks[b.iso].y)-Math.abs(ranks[a.iso].x-ranks[a.iso].y)||a.name.localeCompare(b.name,lang))[0]:null;
-  const hit=valid.find(r=>r.iso===spot)||(x==='cash'&&y==='cashUsd'?valid.find(r=>r.iso==='gm'):null)||mostDifferent||valid[0];
+  const mostDifferent=matched?[...valid].sort((a,b)=>Math.abs(ranks[b.iso].x-ranks[b.iso].y)-Math.abs(ranks[a.iso].x-ranks[a.iso].y)||a.iso.localeCompare(b.iso))[0]:null;
+  const fallback=(x==='cash'&&y==='cashUsd'?valid.find(r=>r.iso==='gm'):null)||mostDifferent||valid[0];
   const extents={x:axisExtent(valid.map(r=>r.x)),y:axisExtent(valid.map(r=>r.y))};
-  const leading=key=>valid.filter(r=>r[key]===Math.max(...valid.map(v=>v[key])));
+  const leading=key=>{
+    const max=Math.max(...valid.map(v=>v[key]));
+    return valid.filter(r=>r[key]===max);
+  };
   const leaders=matched&&valid.length?{x:leading('x'),y:leading('y')}:null;
-  const params=new URLSearchParams({comparaison:x+'-'+y,zone:region,...(hit?{pays:hit.iso}:{})});
-  const path='/'+lang+'/'+(lang==='en'?'data':'donnees')+'?'+params+'#comparateur';
-  return {...reading(x,y,lang,hit,valid,rho,range),x,y,fr,en,label,rows,valid,hit,path,ranks,matched,extents,leaders,rho:valid.length>=8?rho:null,
-    tests:valid.length>=9?tests:[],range:valid.length>=9?range:null};
+  return spot=>{
+    const selected=valid.find(r=>r.iso===spot);
+    const hit=selected||fallback;
+    const unavailable=spot&&!selected?rows.find(r=>r.iso===spot):null;
+    const params=new URLSearchParams({comparaison:x+'-'+y,zone:region,...(hit?{pays:hit.iso}:{})});
+    const path='/'+lang+'/'+(lang==='en'?'data':'donnees')+'?'+params+'#comparateur';
+    return {...reading(x,y,lang,hit,valid,rho,range),x,y,fr,en,label,rows,valid,hit,path,
+      ranks,matched,extents,leaders,rho,tests,range,unavailable};
+  };
+}
+
+export function comparison(pair,region,lang,spot){
+  return prepareComparison(pair,region,lang)(spot);
 }
