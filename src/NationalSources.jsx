@@ -18,10 +18,10 @@ import {NATIONAL_PAGE_SIZE,nationalReportKey,groupNationalRows,flattenNationalGr
 import {NATIONAL_METRIC_DEFINITIONS,nationalMetricMeasures,nationalMetricMeasure,nationalMetricIndex} from './data/nationalMetrics.js';
 import {nationalRegistrySummary,nationalMethodLabel} from './data/nationalSummary.js';
 import {PageExport} from './PageExports.jsx';
-import {nationalPrimary,nationalStockMeasure,nationalValue,nationalGap,nationalObservations,nationalSummaryMeasures,nationalOriginPriority,nationalOriginLabel,readBi} from './data/nationalIndicators.js';
+import {nationalStockMeasure,nationalValue,nationalObservations,nationalOriginLabel} from './data/nationalIndicators.js';
 import {faireL} from './i18n/tr.js';
 
-import {root,categories,pick,fmt,norm,countrySlug,relations,missing,statusName,codeLabel,referenceStatus,comparisonName,formatValue,useRecord,sourceName,SourceLink,PortalLink,ErrorOrLoading,categoryLabel,useNationalProfile,ProfileObservationRow,observationHref,ReferenceDate} from './NationalProfileCore.jsx';
+import {root,categories,pick,fmt,norm,countrySlug,missing,codeLabel,referenceStatus,comparisonName,formatValue,useRecord,sourceName,SourceLink,PortalLink,ErrorOrLoading,categoryLabel,useNationalProfile,ProfileObservationRow,observationHref,ReferenceDate} from './NationalProfileCore.jsx';
 export {NationalProfileSummary,useNationalProfile,loadNationalRecord} from './NationalProfileCore.jsx';
 const archiveSize=(entry,lang)=>entry?.bytes?' · '+new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(entry.bytes/1e6)+(lang==='fr'?' Mo':' MB'):'';
 const themeNames={
@@ -76,7 +76,7 @@ export function NationalSourceRegistry({lang='fr',initialData}){
  {matches.length>12&&!query.trim()&&<button type="button" className="national-show-all" aria-controls="national-register-results" aria-expanded={expanded} onClick={()=>{update({expanded:!expanded});if(expanded)requestAnimationFrame(()=>document.getElementById('national-register-results')?.scrollIntoView({block:'start'}));}}>{expanded?L('Revenir aux 12 premiers pays','Return to first 12 countries'):L('Afficher les','Show all')+' '+matches.length+' '+L('pays','countries')}</button>}
  {!rows.length&&<p role="status">{L('Aucun pays correspondant.','No matching country.')}</p>}
  <p className="note-source">{L('Un effectif non localisé n’est pas zéro. Les catégories reflètent la recherche documentaire, non une évaluation exhaustive.','A count not located is not zero. Categories reflect documentary research, not an exhaustive assessment.')} <a href={(lang==='en'?'/en/data':'/fr/donnees')+'#national-divergences'}>{L('Lire les divergences','Reading divergences')}</a></p>
- {data.lots?.length>0&&<div id="national-lot-history" className="national-batch-history"><h3>{L('Historique des lots de recherche','Research batch history')}</h3><p>{data.lots.map((lot,i)=><React.Fragment key={lot.lot}>{i>0?' · ':''}<strong>{lot.lot}</strong>: {fmt(lot.countries,lang)} {L('pays','countries')}, +{fmt(lot.addedObservations,lang)} {L('observations','observations')}</React.Fragment>)}</p></div>}
+
  <PageExport><div className="national-download"><a className="barre-section-csv" href={root+'observations.zip'} download><Download size={16} aria-hidden="true"/>{L('Toutes les observations (ZIP : CSV + couverture)','All observations (ZIP: CSV + coverage)')}{archiveSize(data.exports?.zip,lang)}</a><a className="barre-section-csv" href={root+'registry.json.gz'} download><Download size={16} aria-hidden="true"/>{L('Registre complet (JSON gzip)','Full register (JSON gzip)')}{archiveSize(data.exports?.gzip,lang)}</a><a className="barre-section-csv" href={root+'country-coverage.json'} download>{L('Couverture documentaire (JSON)','Documentary coverage (JSON)')}</a></div><p className="note-source">{L('Le CSV individuel est disponible dans chaque dossier.','An individual CSV is available in each country dossier.')} {data.exports?.csv?.published&&<a href={root+'observations.csv'} download>{L('CSV non compressé','Uncompressed CSV')}{archiveSize(data.exports.csv,lang)}</a>} {data.exports?.json?.published&&<a href={root+'registry.json'} download>{L('JSON non compressé','Uncompressed JSON')}{archiveSize(data.exports.json,lang)}</a>}</p></PageExport>
  </>}</section>;
 }

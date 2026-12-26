@@ -1,5 +1,6 @@
 // Legacy display-heading fragments remain valid after the editorial revision.
 export const editorialAnchors = {
+  "national-lot-history":"national-sources",
   "source-world-bank-remittances-data-2024":"source-world-bank-personal-remittances-received-of-gdp",
   "ou-la-catastrophe-deplace":"deplacements-internes-par-pays",
   "where-disaster-displaces":"internal-displacement-by-country",

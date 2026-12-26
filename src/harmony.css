@@ -336,17 +336,6 @@
   html body main#contenu.reader.profile-page .profile-title::before {
     content:'';width:4px;height:1em;border:0;border-radius:0;background:var(--journey-bronze);padding:0;
   }
-  html body main#contenu.reader.profile-page .profile-summary {
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 var(--amh-section-gap)!important;
-    background:var(--accent-lavis);border-block:1px solid var(--accent-filet);
-  }
-  html body main#contenu.reader.profile-page .profile-summary button {
-    border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
-    padding:.65rem .8rem!important;min-height:44px;animation:none!important;
-  }
-  html body main#contenu.reader.profile-page .profile-summary button+button {border-inline-start:1px solid var(--accent-filet)!important}
-  html body main#contenu.reader.profile-page .profile-summary button:is(:hover,:focus-visible) {background:var(--accent-soft)!important}
-  html body main#contenu.reader.profile-page .profile-summary button bdi {font-size:clamp(1.25rem,2.2vw,1.8rem)!important}
   html body main#contenu.reader.profile-page .fiche-mvt :is(.fiche-bloc,.fiche-sous) {
     background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
     padding:.5rem 0!important;margin-block:.3rem!important;
@@ -359,33 +348,15 @@
   html body main#contenu.reader.profile-page .fiche-paire>.fiche-bloc+.fiche-bloc {
     border-inline-start:1px solid var(--rule)!important;padding-inline-start:1rem!important;
   }
-  html body main#contenu.reader.profile-page .profile-remittance-pair {
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule);
-    margin:.35rem 0 .55rem;min-width:0;
-  }
-  html body main#contenu.reader.profile-page .profile-remittance-pair>div {min-width:0;padding:.6rem .8rem}
-  html body main#contenu.reader.profile-page .profile-remittance-pair>div+div {border-inline-start:1px solid var(--rule)}
-  html body main#contenu.reader.profile-page .profile-remittance-pair .fiche-mesure {
-    display:grid;gap:.2rem;margin:0!important;align-items:start;text-align:start;
-  }
-  html body main#contenu.reader.profile-page .profile-remittance-pair .fiche-mesure-n {
-    font-size:clamp(1.3rem,2.6vw,1.95rem)!important;line-height:1.16!important;overflow-wrap:anywhere;
-  }
   html body main#contenu.reader.profile-page .profile-treaty-register {
     margin:.55rem 0!important;border-block-start:1px solid var(--rule);padding:0!important;
   }
   html body main#contenu.reader.profile-page .profile-treaty-register .ratif-ligne {padding-block:.42rem!important}
 }
 @media screen and (max-width:640px) {
-  html body main#contenu.reader.profile-page .profile-summary {grid-template-columns:minmax(0,1fr)}
-  html body main#contenu.reader.profile-page .profile-summary button {padding:.4rem .65rem!important}
-  html body main#contenu.reader.profile-page .profile-summary button+button {
-    border-inline-start:0!important;border-block-start:1px solid var(--accent-filet)!important;
-  }
   html body main#contenu.reader.profile-page .fiche-paire>.fiche-bloc+.fiche-bloc {
     border-inline-start:0!important;border-block-start:1px solid var(--rule)!important;padding-inline-start:0!important;
   }
-  html body main#contenu.reader.profile-page .profile-remittance-pair>div {padding:.55rem .4rem}
 }
 
 @media screen {
@@ -526,27 +497,12 @@
 
 /* Landing: editorial banner, project note, measured evidence, then journey. */
 @media screen {
-  html body main#contenu[data-section=home] header.page-bandeau.hub-front {
-    width:100%;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;
-    gap:0!important;min-height:0!important;padding:clamp(1.1rem,2.5vw,1.9rem) clamp(1rem,3.2vw,2.4rem)!important;
-  }
-  html body main#contenu[data-section=home] header.page-bandeau.hub-front>.relative {max-width:100%!important}
-  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {
-    max-width:100%!important;font-size:calc(clamp(2.3rem,4.4vw,3.9rem)*var(--corps,1))!important;
-    margin-block:.45rem .5rem!important;line-height:1.08!important;
-  }
-  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 .titre-reprise {display:inline!important}
-  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>p {
-    max-width:84ch!important;font-size:calc(clamp(1.02rem,1.35vw,1.18rem)*var(--corps,1))!important;
-    margin:.3rem 0 0!important;
-  }
   html body main#contenu[data-section=home] .project-intro {
     width:100%;max-width:100%!important;padding:clamp(1rem,2.5vw,1.75rem) clamp(.85rem,3vw,2.2rem)!important;
   }
   html body main#contenu[data-section=home] :is(.project-intro-heading,.project-intro-copy,.project-intro-text) {
     width:100%;max-width:min(100%,98ch);margin-inline:auto!important;
   }
-  html body main#contenu[data-section=home] .project-intro-copy {margin-top:.65rem;gap:.65rem}
   html body main#contenu[data-section=home] .project-intro-text p {max-width:98ch!important;line-height:1.6!important}
   html body main#contenu[data-section=home] .home-proof {
     width:100%;min-width:0;max-width:100%;margin:.35rem 0 0;
@@ -574,10 +530,6 @@
   #contenu[data-section=home] .home-proof .opening-data-source {color:#c9e9d7!important}
   #contenu[data-section=home] .home-proof .opening-proportion {height:10px}
   /* Same gold index and two-level label in the navigation and landing journey. */
-  .journey-token {font-variant-numeric:tabular-nums;font-weight:750;line-height:1;letter-spacing:-.035em}
-  .journey-identity {display:grid;min-width:0;gap:.12rem;line-height:1.2}
-  .journey-identity strong {font-weight:700}
-  .journey-identity small {font-size:.78em;font-weight:500;line-height:1.25}
   html body #contenu[data-section=home] #parcours {width:100%;max-width:100%!important;padding:.7rem 0 .2rem!important}
   html body #contenu #parcours ol {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;background:var(--accent-lavis)}
   html body #contenu #parcours li {min-width:0;border:0!important}
@@ -587,9 +539,6 @@
     align-items:start;text-align:start;gap:.45rem .6rem;padding:.75rem .7rem!important;
     min-height:92px;border:0!important;border-radius:0!important;background:transparent;
   }
-  #contenu #parcours .journey-token {font-size:1.55rem;color:var(--journey-bronze-ink);margin-top:.15rem}
-  #contenu #parcours .journey-identity strong {font-size:1rem;color:var(--accent-deep)}
-  #contenu #parcours .journey-identity small {color:var(--ink-soft);font-size:var(--reference-size)}
   html body #contenu #parcours .journey-question {
     grid-column:1/-1;grid-row:2;margin:0!important;line-height:1.4!important;
     font-size:var(--compact-size)!important;color:var(--ink-soft);text-align:start!important;
@@ -597,11 +546,6 @@
   #contenu #parcours li>a>svg {grid-area:1/3;color:var(--journey-bronze-ink)}
   html body #contenu #parcours li>a:is(:hover,:focus-visible) {background:var(--accent-soft);outline-offset:-2px}
   html body .nav-chrome .hub-tabs .nav-tab:has(.journey-token) {display:flex;align-items:center;justify-content:center;gap:.42rem;text-align:start}
-  .nav-chrome .journey-token {font-size:.85rem;color:#d6b688}
-  .nav-chrome .journey-identity strong {font-size:.93rem}
-  .nav-chrome .journey-identity small {font-size:.72rem;color:#c4dad0}
-  .nav-chrome .nav-tab[aria-current=page] .journey-token {color:#835321}
-  .nav-chrome .nav-tab[aria-current=page] .journey-identity small {color:#365c4c}
 }
 @media screen and (max-width:850px) {
   html body #contenu #parcours ol {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -609,15 +553,10 @@
   html body #contenu #parcours li:nth-child(n+3) {border-block-start:1px solid var(--accent-filet)!important}
 }
 @media screen and (max-width:640px) {
-  html body main#contenu[data-section=home] header.page-bandeau.hub-front .relative>h1 {font-size:calc(clamp(1.95rem,7.5vw,3.05rem)*var(--corps,1))!important}
   html body .nav-chrome .hub-tabs .nav-tab:has(.journey-token) {
     display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
     gap:.12rem;justify-items:center;text-align:center;
   }
-  html body .nav-chrome .hub-tabs .nav-tab .journey-identity {display:grid;grid-column:1;grid-row:2;gap:.12rem;justify-items:center}
-  .nav-chrome .journey-token {font-size:.69rem}
-  .nav-chrome .journey-identity strong {font-size:clamp(.81rem,2.6vw,.92rem)}
-  .nav-chrome .journey-identity small {font-size:.75rem;overflow-wrap:anywhere}
 }
 @media screen and (max-width:540px) {
   html body main#contenu[data-section=home] .home-proof .opening-data-focus {grid-template-columns:minmax(0,1fr) minmax(0,.48fr)!important;gap:.4rem}
@@ -629,7 +568,6 @@
   html body #contenu #parcours ol {grid-template-columns:minmax(0,1fr)}
   html body #contenu #parcours li+li {border-inline-start:0!important;border-block-start:1px solid var(--accent-filet)!important}
   html body #contenu #parcours li>a {min-height:64px;gap:.28rem .5rem;padding:.55rem .7rem!important}
-  #contenu #parcours .journey-token {font-size:1.2rem}
 }
 
 /* Documentary collections are a focused reading selection, with the complete

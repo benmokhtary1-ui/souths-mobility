@@ -68,18 +68,12 @@ dialog.mobility-sheet::backdrop {background:rgba(3,18,27,.55);backdrop-filter:bl
   html body #contenu :is(h2,h3,#section-exports,#section-exports button) {scroll-margin-block-start:9rem}
 }
 @media screen and (max-width:850px) {
-  html body main#contenu[data-section] .atlas-tools>label.atlas-control {display:none!important}
   html body main#contenu[data-section] .atlas-tools .browse-atlas {
     display:flex;grid-column:1/-1;width:100%;justify-content:space-between;gap:.6rem;
     padding:.8rem .9rem;font-size:var(--body-size);line-height:1.35;color:var(--accent-deep);
     background:var(--accent-lavis);border:1px solid var(--accent-filet);border-radius:.9rem;font-weight:600;
   }
   .browse-atlas span {flex:1;overflow-wrap:anywhere}
-  html body .reader .profile-tabs .browse-profile {
-    display:flex; width:100%; gap:.6rem; background:var(--accent-lavis); border-radius:.85rem;
-    color:var(--accent-deep); border:1px solid var(--accent-filet); font-weight:600; text-align:start;
-  }
-  .browse-profile span {flex:1}
   html body .reader .profile-tabs>button:not(.browse-profile) {display:none}
   .reader .profile-tabs {padding:.45rem .85rem}
   html body .reader .fiche-boite .fiche-tete {min-height:0}
@@ -93,10 +87,9 @@ dialog.mobility-sheet::backdrop {background:rgba(3,18,27,.55);backdrop-filter:bl
   html body main#contenu[data-section] header.page-bandeau:not(.hub-front) {padding:1.05rem 1rem!important}
   html body main#contenu[data-section] header.page-bandeau:not(.hub-front) h1 {font-size:calc(1.52rem * var(--corps,1))!important}
   html body main#contenu[data-section] header.page-bandeau:not(.hub-front) .relative>p {margin-top:.3rem!important}
-  html body main#contenu[data-section] header.page-bandeau:not(.hub-front) .hub-kicker {display:none!important}
   html body main#contenu[data-section] .atlas-tools {gap:.65rem}
   html body main#contenu[data-section] .atlas-tools :is(input[type=search],select) {height:2.8rem!important}
-  .reader .profile-close,.reader .fiche-pied button {min-height:44px;min-width:44px}
+  .reader .fiche-pied button {min-height:44px;min-width:44px}
   html body .reader .fiche-pied {gap:.45rem}
   html body .reader .fiche-pied button {padding-inline:.5rem; font-size:.9rem}
   html body .reader .fiche-boite .fiche-tete {padding-block:.55rem!important}
@@ -131,11 +124,6 @@ dialog.mobility-sheet::backdrop {background:rgba(3,18,27,.55);backdrop-filter:bl
 }
 
 /* Center structurally so the global pressed-button transform never shifts the hit area. */
-html body .reader .fiche-boite .fiche-tete button.profile-close {
-  position:absolute;inset-block:0;margin-block:auto;transform:none;min-width:44px;min-height:44px;
-  z-index:4;touch-action:manipulation;
-}
-.reader .profile-close svg {pointer-events:none}
 .nav-chrome .search-bar {display:flex;align-items:center;color:var(--ink);gap:.25rem;padding-inline-end:.35rem;background:var(--paper-raised)}
 .nav-chrome .search-bar input {min-width:0;flex:1}
 .nav-chrome .search-bar button {color:inherit;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;flex:none}
@@ -150,14 +138,11 @@ html body .reader .fiche-boite .fiche-tete button.profile-close {
 #contenu .atlas-summary dd {font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.18;color:var(--accent-deep)}
 #contenu .treaty-overview,#contenu .treaty-overview :is(div,span,a,h4) {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
 #contenu .treaty-overview .treaty-count {gap:clamp(1px,.28vw,3px)}
-#contenu .vintage-row {display:grid;grid-template-columns:minmax(4rem,22%) minmax(0,1fr) max-content;gap:.65rem;align-items:center}
-#contenu .vintage-row span {width:auto;min-width:0;max-width:100%;overflow-wrap:anywhere}
 @media screen and (max-width:750px) {
   #contenu .atlas-summary {grid-template-columns:minmax(0,1fr)}
   #contenu .atlas-summary .tuile-agregat {padding:.85rem 1rem!important;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
   #contenu .atlas-summary dt {flex:1 1 8.5rem}
   #contenu .atlas-summary dd {font-size:1.28rem}
-  #contenu .vintage-row {gap:.45rem}
   .nav-chrome .search-bar {position:sticky;top:0;z-index:2}
 }
 @media screen and (max-height:500px) and (orientation:landscape){

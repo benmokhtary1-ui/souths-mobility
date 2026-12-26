@@ -846,36 +846,12 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
    max-height reste en secours pour les navigateurs qui l'ignorent.        */
 @supports (interpolate-size: allow-keywords) {
   :root { interpolate-size: allow-keywords; }
-  .depliable {
-    display: block;
-    height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: height var(--dur-slow) var(--ease-both),
-                opacity var(--dur) var(--ease);
-  }
-  .depliable[data-ouvert='true'] { height: auto; opacity: 1; }
-  .depliable.max-h-0, .depliable.max-h-96 { max-height: none !important; }
   /* A l'impression, tout est ouvert : un PDF ne se deplie pas. */
-  @media print { .depliable { height: auto !important; opacity: 1 !important; overflow: visible !important; } }
 }
 
 /* ---------- Le fil de lecture -----------------------------------------
    Une regle de progression en tete de page, pilotee par le defilement du
    document lui-meme : aucun ecouteur, aucun re-rendu React a chaque pixel.  */
-.fil-lecture {
-  display: block; height: 100%; width: 100%;
-  transform-origin: left center;
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent) 60%, var(--accent-light));
-  transform: scaleX(0);
-  pointer-events: none;
-}
-@supports (animation-timeline: scroll()) {
-  .fil-lecture {
-    animation: filProgression linear both;
-    animation-timeline: scroll(root block);
-  }
-}
 /* Le fil s'arrête aux cinq sixièmes, comme l'anneau de la marque s'arrête aux
    flèches. La marque ne referme pas son cercle — le régime africain de mobilité
    n'est pas clos ; le fil de lecture ne se referme pas davantage. Ce n'est pas
@@ -901,29 +877,13 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
 }
 @keyframes filPoint { from { left: 0; } to { left: 83.333%; } }
 @media (prefers-reduced-motion: reduce) { .fil-point { display: none; } }
-@media (prefers-reduced-motion: reduce) { .fil-lecture { display: none; } }
 
 /* ---------- Le trait qui se trace --------------------------------------
    La signature de mouvement du site : sous chaque titre de section, un filet
    se trace de gauche a droite quand la section entre dans le champ. Une
    trajectoire, pas un ornement — c'est le sujet meme de la plateforme.     */
-.trait-trace {
-  display: block; height: 2px; width: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light) 65%, transparent);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-@supports (animation-timeline: view()) {
-  .trait-trace {
-    animation: traitTrace linear both;
-    animation-timeline: view(block);
-    animation-range: entry 10% cover 22%;
-  }
-}
 @keyframes traitTrace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 /* Sans support du defilement pilote, le filet est simplement en place. */
-@supports not (animation-timeline: view()) { .trait-trace { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .trait-trace { transform: none !important; } }
 
 /* Le trait d'ouverture : sous le bandeau de titre, il se trace une fois a
    l'arrivee sur la section. C'est le geste qui ouvre la page.              */
@@ -982,58 +942,13 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
 .stat-ledger > button:hover { background-color: var(--paper-sunk); }
 .stat-ledger > button:hover span:last-child { color: var(--accent) !important; }
 
-.hub-card { transition: border-color .2s ease, background-color .2s ease; }
-.hub-card::before {
-  content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px;
-  background: var(--accent); transform: scaleY(0); transform-origin: top;
-  transition: transform .28s cubic-bezier(.2,.7,.3,1);
-}
-.hub-card:hover::before { transform: scaleY(1); }
-.hub-card:hover { border-color: var(--rule-strong) !important; }
-.hub-card:hover .hub-card-cta { color: var(--accent) !important; }
-
 /* Sous-navigation de Gouvernance. L'etat est porte par aria-current, jamais par
-   un style en ligne : rendu et accessibilite ne peuvent pas se desynchroniser. */
-
-.gov-subnav {
-  border-radius: 999px;
-  background-color: transparent;
-  border-color: var(--rule);
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
-}
-.gov-subnav .gov-subnav-label { color: var(--ink-soft); }   /* 12,08:1 sur le papier */
-.gov-subnav .gov-subnav-hint  { color: var(--ink-mute); }   /*  5,81:1 sur le papier */
-
-.gov-subnav[aria-current="true"] {
-  background-color: var(--plan-encre);
-  border-color: var(--plan-encre);
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-.gov-subnav[aria-current="true"] .gov-subnav-label { color: var(--reserve); }   /* 18,51:1 sur l'encre */
-.gov-subnav[aria-current="true"] .gov-subnav-hint  { color: #9BA0AC; }   /*  7,12:1 sur l'encre */
-
-.gov-subnav:not([aria-current="true"]):hover {
-  background-color: var(--paper-sunk);
-  border-color: var(--rule-strong);
-}
-.gov-subnav:not([aria-current="true"]):hover .gov-subnav-label { color: var(--ink); }
+   un style en ligne : rendu et accessibilite ne peuvent pas se desynchroniser. */   /* 12,08:1 sur le papier */   /*  5,81:1 sur le papier */   /* 18,51:1 sur l'encre */   /*  7,12:1 sur l'encre */
 
 /* ---------- Planche d'atlas : le filigrane des bandeaux de section --------- */
 /* Au large, le continent deborde a droite et se lit comme une gravure en
    marge. Sous 768 px il n'y a plus de marge : il recule en motif d'angle
    pour ne pas passer derriere le titre. */
-
-.atlas-plate {
-  right: -6%;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 215%;
-  width: auto;
-}
-@media (max-width: 767px) {
-  .atlas-plate { height: 145%; right: -26%; opacity: .085 !important; }
-}
-@media print { .atlas-plate { display: none; } }
 
 /* --- Les trajectoires du fond ------------------------------------------
    Elles se tracent au lieu d'apparaitre : un trajet a un sens de parcours,
@@ -1056,13 +971,6 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
 /* La planche glisse legerement pendant qu'on descend : le fond prend de la
    profondeur sans jamais entrer en concurrence avec le titre. Pilote par le
    defilement, donc sans ecouteur ni rendu supplementaire.                 */
-@supports (animation-timeline: view()) {
-  .atlas-plate {
-    animation: plancheDerive linear both;
-    animation-timeline: view(block);
-    animation-range: cover 0% cover 100%;
-  }
-}
 @keyframes plancheDerive {
   from { transform: translateY(-50%) translate3d(2.5%, -2%, 0) scale(1.04); }
   to   { transform: translateY(-50%) translate3d(-2.5%, 2%, 0) scale(1.04); }
@@ -1071,7 +979,6 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
 @media (prefers-reduced-motion: reduce) {
   .atlas-trajets path { stroke-dashoffset: 0; animation: none; }
   .atlas-escale { opacity: .8; animation: none; }
-  .atlas-plate { animation: none; }
 }
 
 /* ---------- Les fleches de parcours ------------------------------------
@@ -1270,11 +1177,6 @@ p.lede::first-line { letter-spacing: .006em; }
 /* Une ligne d'index se comporte comme une entree de repertoire : elle
    s'eclaire au survol, elle ne se souleve pas.                              */
 
-.evidence-row { transition: background-color .14s ease; }
-.evidence-row:hover { background-color: var(--paper-sunk) !important; }
-.evidence-row[aria-current="true"] { box-shadow: inset 3px 0 0 var(--accent); }
-.evidence-row[aria-current="true"] span { color: var(--ink); }
-
 /* Le champ de recherche et le selecteur suivent le meme filet que le reste. */
 input[type="search"]:focus, select:focus { border-color: var(--rule-strong) !important; }
 
@@ -1417,20 +1319,6 @@ input[type="search"]:focus, select:focus { border-color: var(--rule-strong) !imp
 }
 
 /* ---------- Lisibilite : le bloc dit d'abord ce qu'il montre -------------- */
-
-.en-clair {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--pas-1);
-  /* 1,15rem valait 18,4 px : un cinquième pas pour une seule boîte. */
-  margin: 0 0 var(--pas-2);
-  /* .9rem valait 14,4 px : une troisième gouttière pour une seule boîte. */
-  padding: var(--pas-1) var(--pas-2);
-  background: var(--accent-soft);
-  border-inline-start: 3px solid var(--accent);
-  text-align: start;
-}
 .en-clair--warn  { background: var(--warn-soft); border-inline-start-color: var(--warn); }
 .en-clair--ok    { background: var(--ok-soft);   border-inline-start-color: var(--ok); }
 
@@ -2113,30 +2001,6 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
    dire. C'est notre reponse au balayage radar de Climate Policy Radar : meme
    ambition d'objet vivant, mais tire de la donnee et non d'une metaphore
    empruntee.                                                                */
-.scene-flux {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  /* Le bandeau ecrasait la carte : 820 px contre 666, alors que c'est la
-     carte que le lecteur vient voir. Il annonce, il n'occupe plus l'ecran. */
-  min-height: clamp(17rem, 40vh, 24rem);
-  display: flex;
-  align-items: flex-end;
-  border: 1px solid var(--rule);
-  /* Le halo suit la marque. Il portait l'ancien bleu écrit en dur —
-     rgba(31, 73, 199, .38) — donc le bandeau d'entrée restait bleu quand tout le
-     reste passait au vert. Les valeurs viennent de l'échelle kola : #5C9975 pour
-     le halo, #0F2A1B pour le relèvement du fond, qui était en #131A33, un noir
-     bleuté. La seconde nappe garde --accent-2, inchangé par ailleurs. */
-  /* Le dégradé remonte du noir, et sa couleur est celle de la section : les deux
-     nappes et le relèvement du fond se dérivent de --accent, si bien qu'un même
-     bandeau vire au grenat dans Mobilités et à l'olive dans Données sans qu'une
-     seule valeur soit écrite deux fois. */
-  background:
-    radial-gradient(120% 90% at 78% 18%, color-mix(in oklab, var(--accent-light) 34%, transparent), transparent 62%),
-    radial-gradient(90% 80% at 12% 92%, color-mix(in oklab, var(--accent-2) 26%, transparent), transparent 58%),
-    linear-gradient(147deg, #05070B 0%, #0C0E12 46%, color-mix(in oklab, var(--accent) 26%, #0C0E12) 100%);
-}
 
 /* Le continent tient entier, cale a droite : le titre occupe la gauche,
    la carte la droite, et aucun corridor ne tombe hors cadre. Un cadrage
@@ -2265,17 +2129,9 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
    colonne et retombaient chacune sur deux lignes, la nav pesant 325 px à elle
    seule. La colonne s'élargit donc, et c'est le chapô qui garde sa mesure, là où
    elle se justifie. */
-.scene-flux-texte {
-  position: relative; z-index: 2;
-  width: 100%;
-  max-width: min(100%, 46rem);
-  padding: clamp(1.5rem, 4vw, 3.25rem);
-}
 /* La prose, elle, reste à la mesure de lecture. */
-.scene-flux-texte > div > p { max-width: 56ch; }
 
 @media (max-width: 767px) {
-  .scene-flux { min-height: 30rem; }
   .flux-corridors path { stroke-width: 2.4; }
 }
 
@@ -2283,7 +2139,6 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
   .flux-corridors path { stroke-dashoffset: 0; animation: none; }
   .flux-escales circle { animation: none; opacity: .6; }
 }
-@media print { .scene-flux { display: none; } }
 
 /* L'ecran Atlas respire sans se disloquer : l'espacement general de 3,5 rem
    etait juste pour une page de lecture, trop lache pour un tableau de bord. */
@@ -2292,33 +2147,12 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 /* Les questions posees sur l'encre du bandeau : meme mecanique que sur le
    papier, valeurs inversees. L'actif prend le clair, les autres restent en
    retrait sans jamais descendre sous le seuil de lecture. */
-.couche-btn--sombre {
-  /* #D6DAE4 était un gris bleuté, resté du chrome froid : dix boutons de
-     question, en plein bandeau d'entrée, dans une teinte que plus rien
-     n'accompagnait. Il suit la réserve du reste. */
-  color: #DFD9D3;
-  background: rgba(255, 255, 255, .07);
-  border-color: rgba(255, 255, 255, .20);
-  backdrop-filter: blur(6px);
-}
-.couche-btn--sombre:is(:hover, :focus-visible) {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, .14);
-  border-color: var(--accent-light);
-}
-.couche-btn--sombre[data-actif='true'] {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  color: #0E1116;
-}
-.couche-btn--sombre:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
 
 /* Le bandeau cale son contenu en bas : titre, phrase et questions forment un
    bloc qui pousse depuis le pied plutot que de flotter au centre. */
 /* La gouttiere horizontale reste fluide : c'est elle qui tient le texte au
    milieu de la scene, quelle que soit la largeur. La VERTICALE tombe sur le
    pas, comme partout - c'est le haut-bas qui rallonge les pages. */
-.scene-flux-texte { padding-block: var(--pas-3); }
 
 /* ---------- Le classement de la couche -------------------------------------
    Chaque ligne est une porte vers le pays. La jauge se redessine quand la
@@ -3305,7 +3139,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 /* ---------- Moins d'angles droits ----------------------------------------
    Les composants dessines a la main gardaient leurs aretes vives : ils
    detonnaient une fois les rayons desserres ailleurs. On les aligne.       */
-.scene-flux    { border-radius: 16px; }
 .atlas-scene   { border-radius: 12px; }
 .couche-btn    { border-radius: 999px; }
 .terme[aria-expanded="true"] { border-radius: 3px; }
@@ -3467,45 +3300,18 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
   overflow: hidden;
   transition: max-height var(--dur-slow) var(--ease-both);
 }
-.chapitre[data-replie='true'] .chapitre-corps {
-  /* La hauteur exacte de la pliure est posée par le composant, qui seul sait où
-     finit le dernier bloc entier. Cette valeur ne sert que de filet. */
-  max-height: 620px;
-}
-.chapitre[data-replie='false'] .chapitre-corps { max-height: none; }
 
 /* La pliure : une barre pleine largeur, posée sur un filet, avec le mot à gauche
    et le chevron à l'autre bout. Elle occupe toute la mesure du bloc plutôt que de
    flotter en pastille sous un texte estompé — on voit où l'analyse s'arrête, et
    qu'elle s'ouvre. La cible fait la largeur du bloc, ce qu'aucune pastille de
    quatre-vingts pixels ne donnait. */
-.chapitre-pliure {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--pas-1);
-  width: 100%;
-  margin-top: var(--pas-2);
-  padding: 8px 0 .1rem;
-  border-top: 1px solid var(--rule);
-  background: transparent;
-  color: var(--accent-deep);
-  text-align: start;
-  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-.chapitre-pliure-mot {
-  font-size: calc(13px * var(--corps)); font-weight: 600;
-  letter-spacing: .16em; text-transform: uppercase;
-}
-.chapitre-pliure:is(:hover, :focus-visible) { color: var(--accent); border-top-color: var(--accent); }
-.chapitre-pliure:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* Le sceau ne tourne pas. Un chevron retourné dit « c'est ouvert » ; un anneau
    retourné ne dit rien — sa brèche change de côté, et l'œil lit un défaut de
    rendu. L'état est portée par le mot, qui passe de « Lire la suite » à
    « Replier » : c'est plus clair qu'une rotation, et cela se lit à voix haute. */
 
 /* A l'impression, tout est deplie : un PDF ne se replie pas. */
-@media print {
-  .chapitre[data-replie='true'] .chapitre-corps { max-height: none !important; }
-  .chapitre-pliure { display: none; }
-}
 @media (prefers-reduced-motion: reduce) { .chapitre-corps { transition: none; } }
 
 /* ---------- L'Atlas : la carte a la bonne echelle -------------------------
@@ -3695,7 +3501,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
    symétrique — l'axe de la page tient. */
 :is(main, .reader) .bande-chiffres,
 :is(main, .reader) .page-bandeau,
-:is(main, .reader) .scene-flux,
 .pleine-largeur {
   width: min(100vw - 2 * var(--pas-carte), 78rem);
   max-width: none;
@@ -4293,7 +4098,7 @@ main[data-section] {
 }
 
 /* Le filet d'ouverture du bandeau prend le dégradé de la section. */
-.trait-trace, .trait-trace--ouverture { background: var(--degrade-filet); }
+ .trait-trace--ouverture { background: var(--degrade-filet); }
 
 /* Les surfaces qui portaient un aplat plat prennent la déclinaison. */
 .panneau-vedette { background: var(--degrade-doux); }
@@ -4318,12 +4123,8 @@ main[data-section] .couche-btn[data-actif='true']:not(.couche-btn--sombre) * {
   color: var(--reserve) !important;
 }
 /* Sur l'encre du bandeau, le rapport s'inverse : l'actif reste au clair. */
-.scene-flux .couche-btn--sombre[data-actif='true'] {
-  background: #FFFFFF; border-color: #FFFFFF; color: #0E1116;
-}
 
 /* Le chapeau d'une section : un lavis très pâle plutôt qu'un blanc nu. */
-main[data-section] .en-clair { background: var(--accent-lavis); border-color: var(--accent-filet); }
 
 /* ============================================================================
    Finitions — ce que le navigateur sait faire et qu'on n'utilisait pas
@@ -4335,7 +4136,6 @@ main[data-section] .en-clair { background: var(--accent-lavis); border-color: va
    difference entre un texte compose et un texte simplement affiche.        */
 :is(main, .reader) :is(h1, h2, h3, h4) { text-wrap: balance; }
 :is(main, .reader) :is(p, li, dd, figcaption) { text-wrap: pretty; }
-.scene-flux h1 { text-wrap: balance; }
 
 /* --- Les chapitres replies ne sont plus calcules tant qu'on ne les voit pas
    Sur une section de douze ecrans, le navigateur mettait en page l'integralite
@@ -4361,7 +4161,6 @@ main[data-section] .en-clair { background: var(--accent-lavis); border-color: va
 /* --- Le geste : un bouton s'enfonce quand on le presse -------------------- */
 :is(main, .reader) button:active:not(:disabled),
 .couche-btn:active:not(:disabled),
-.chapitre-pliure:active,
 .panneau-fiche:active { transform: translateY(1px) scale(.994); }
 @media (prefers-reduced-motion: reduce) {
   :is(main, .reader) button:active { transform: none; }
@@ -4472,7 +4271,6 @@ main[data-section] ::selection { background: var(--accent-soft); color: var(--ac
 :is(main, .reader) .bascule-groupe.grid { display: grid; width: 100%; }
 
 /* Sur l'encre du bandeau, le filet se lit en réserve et non en gris de papier. */
-.scene-flux .bascule-groupe { border-color: rgba(255, 253, 249, .16); }
 
 /* LA PASTILLE ELLE-MÊME.
 
@@ -4614,7 +4412,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    boutons posés à 5 px, et les deux orphelins de l'Atlas.                    */
 
 /* Les deux orphelins : le bandeau à 16, la scène à 12. */
-.scene-flux  { border-radius: 10px; }
 .atlas-scene { border-radius: 10px; }
 
 /* Les encadrés qui portent un fond ou un filet sont des cartes : ils en
@@ -4623,7 +4420,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
 
 /* Les blocs pleine largeur qui se cliquent restent des blocs, pas des pastilles :
    une pilule de 900 px de long ne dit plus qu'elle se clique, elle déforme. */
-:is(main, .reader) :is(.gov-subnav, .evidence-row) { border-radius: 10px !important; }
 
 /* Les contrôles en ligne, eux, rejoignent la pastille du site. */
 /* Les deux exports sont des CONTRÔLES : le site les pose en pastille, comme
@@ -4664,7 +4460,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    une colonne de texte flottant dans du blanc. Elle se compose desormais comme
    une page d'ouvrage — filet d'ouverture, chapeau et titre centres, puis la
    prose dans une justification confortable, centree dans sa carte.        */
-.note-cadrage { position: relative; overflow: hidden; }
 
 /* Le filet d'ouverture, a la teinte de la section, qui se trace a l'arrivee. */
 .note-cadrage-filet {
@@ -4694,44 +4489,14 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    titre courait sur toute la carte quand le texte tenait au milieu, et le
    decalage entre les deux bords gauches se lisait comme une marge d'un
    seul cote. Le filet decoratif est hors jeu, il double le bord. */
-.note-cadrage > *:not(.note-cadrage-filet) {
-  max-width: var(--mesure-note);
-  margin-inline: auto;
-}
-.note-cadrage-corps {
-  max-width: var(--mesure-note);
-  margin-inline: auto;
-}
 
 /* La lettrine ouvre la note : un signe que l'on entre dans un texte, pas dans
    un bloc d'interface. */
-.note-cadrage-corps > .lede::first-letter {
-  float: inline-start;
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 700;
-  font-size: 3.1em;
-  line-height: .82;
-  margin-inline-end: .09em;
-  margin-block-start: .06em;
-  color: var(--accent-deep);
-}
-.note-cadrage-corps > .lede { text-indent: 0; }
 
 /* La citation en exergue : elle sort de la colonne et respire. */
-.note-cadrage-corps blockquote {
-  margin-block: 24px;
-  padding-inline-start: 1rem;
-  border-inline-start: 3px solid var(--accent);
-  font-size: calc(17px * var(--corps));
-  text-align: start;
-}
 
 /* Les references de fin, centrees avec le reste. */
 /* Les references de fin suivent la regle generale ci-dessus. */
-
-@media (max-width: 640px) {
-  .note-cadrage-corps > .lede::first-letter { font-size: 2.5em; }
-}
 
 /* ---------- Atlas : un seul releve a la fois ------------------------------
    Le choropleth porte son propre releve au survol. Quand le panneau pays
@@ -5194,7 +4959,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    colonnes : dix questions tiennent en cinq rangs au lieu de dix.
    L'assise suit le même principe, deux colonnes plutôt qu'une pile. */
 @media (max-width: 767px) {
-  .scene-flux-texte { padding: 1rem 1rem 24px; }
 
   /* La bascule se resserre d'un cran sur téléphone. Elle vaut 13 px et 40 px de
      haut sur grand écran, où la place existe ; à 375 px, dans une colonne de
@@ -5209,10 +4973,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
   /* Deux colonnes dès que la largeur utile le permet : à 375 px chaque colonne
      reçoit 166 px, dont 143 pour le texte — la plupart des questions y tiennent
      sur une ligne, les plus longues sur deux, et le bouton reste à son plancher. */
-  .scene-flux-texte nav .grid {
-    gap: 4px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   /* L'assise passe en deux colonnes plutôt qu'en pile : quatre nombres sur
      quatre lignes prenaient 124 px pour dire quatre chiffres. */
@@ -5226,9 +4986,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
 
 /* Sous 360 px, une colonne de 152 px ne laisse plus de quoi lire une question :
    les questions reprennent la file simple. */
-@media (max-width: 359px) {
-  .scene-flux-texte nav .grid { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* ---------- L'ÉDITION DE NUIT --------------------------------------------
 
@@ -5420,31 +5177,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
       qu'au bloc replié — déplié, il fondrait le vrai dernier paragraphe.
    2. La barre est un bouton. Encre pleine, fond teinté, cadre net, hauteur de
       cible franche. Au survol, elle s'inverse : on sait qu'on peut cliquer. */
-.chapitre[data-replie='true'] .chapitre-corps {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4.5rem), transparent);
-          mask-image: linear-gradient(to bottom, #000 calc(100% - 4.5rem), transparent);
-}
-.chapitre-pliure {
-  justify-content: center;
-  gap: var(--pas-1);
-  margin-top: var(--pas-2);
-  padding: 10px var(--pas-2);
-  border: 1px solid var(--accent-filet, var(--rule));
-  /* Le site ne peint que DEUX rayons : 10 px pour ce qui porte un fond, 999 pour
-     la pastille. Relevé sur les sept sections — 302 blocs à 10, 260 à 999, et
-     ces cinq boutons-ci à 2, seuls de leur espèce. Deux pixels ne se lisent pas
-     comme une nuance ; ils se lisent comme un oubli. */
-  border-radius: 10px;
-  background: var(--accent-voile);
-  color: var(--accent-deep);
-  text-align: center;
-}
-.chapitre-pliure:is(:hover, :focus-visible) {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-.chapitre-pliure-mot { letter-spacing: .16em; }
 
 /* Le bloc de repères annonce ce qu'il fait. Un chevron seul se lit comme un
    ornement ; le mot dit l'action, et change avec l'état. */
@@ -5525,7 +5257,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    exactement le rôle du bandeau — ouvrir la page. Elle prend donc la largeur
    de la pile, comme lui : ni la colonne de lecture (1 022), ni le débordement
    réservé aux cartes (1 216). */
-:is(main, .reader) .scene-flux { /* même famille que le bandeau, plus haut. */ }
 
 /* La planche et sa légende dans un seul rectangle
    -------------------------------------------------------------------------
@@ -5622,13 +5353,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    On ne coupe pas la fonction, seulement le mouvement : plus de perspective,
    plus d'échelle, plus de rotation. Le carrousel se tire et se cale toujours,
    d'un seul coup. */
-@media (prefers-reduced-motion: reduce) {
-}
-
-@media (max-width: 639px) {
-}
-
-@media print { }
 
 /* Le logotype ramène à l'accueil
    -------------------------------------------------------------------------
@@ -5932,11 +5656,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    quarante-cinq de matiere. Seize suffit a poser la carte sur son filet, et
    c est le pas des autres items de grille — une seule marge pour tout ce qui
    vit dans une grille. */
-:is(main, .reader) :is(.hub-card, .carte-constat) { padding: var(--pas-2); }
-:is(main, .reader) :is(.hub-card, .carte-constat) > h3 { margin-bottom: var(--pas-1); }
-@media (max-width: 767px) {
-  :is(main, .reader) :is(.hub-card, .carte-constat) { padding: var(--pas-2); }
-}
 
 /* --- La bande des sections, sur l'axe de la page -------------------------
    Les sept onglets etaient cales a gauche dans une bande large de 1 216 px :
@@ -5990,14 +5709,7 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
    313 px, et surtout elle se lit par groupes.
    Meme geste sur les vignettes : un titre et ce qu'il introduit ne sont pas
    deux blocs, ils sont une phrase coupee en deux. */
-:is(main, .reader) :is(.hub-card, .carte-constat) > * + * { margin-top: var(--pas-1); }
-:is(main, .reader) :is(.hub-card, .carte-constat) > .note-source { margin-top: var(--pas-2); }
-:is(main, .reader) :is(.hub-card, .carte-constat) > :is(h3, h4) { margin-bottom: 0; }
 /* L'appel a l'action se detache du corps : c'est la seule chose qu'on clique. */
-:is(main, .reader) :is(.hub-card, .carte-constat) > :is(.hub-card-cta, button) {
-  margin-top: var(--pas-2);
-  margin-bottom: 0;
-}
 
 /* --- Une carte de grille n'est pas une boite de section -------------------
    Releve dans Gouvernance : cinq cartes d'agence de 510 a 585 px, portant
@@ -6031,20 +5743,12 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
    un appel a l'action visiblement casse.
    On lui rend sa disposition, et on interdit la coupure : « Ouvrir la carte »
    et sa fleche sont une seule chose. */
-:is(main, .reader) .hub-card-cta {
-  display: inline-flex !important;
-  align-items: center;
-  white-space: nowrap;
-}
 
 /* --- Ce qui se tient ne se separe pas de seize pixels --------------------
    Entre le titre d'une carte et le texte qu'il introduit, il y avait vingt-
    quatre pixels : seize sous le titre, huit au-dessus du texte, additionnes.
    Un titre et sa phrase sont une seule idee coupee en deux ; huit suffisent.
    Le seize est garde la ou il separe vraiment — entre le texte et l'action. */
-:is(main, .reader) :is(.hub-card, .carte-constat) > :is(h2, h3, h4) {
-  margin-bottom: 0;
-}
 
 /* --- Une grille ne tire pas ses cases a la hauteur de la plus haute ------
    Les cases de l'accueil portent `flex-1` sur leur description, ce qui pousse
@@ -6059,11 +5763,6 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
 /* Le rythme interne des cartes, impose. Les regles de rythme generales du site
    portent une specificite superieure ; dans le contexte borne d'une carte, on
    tranche. Huit entre ce qui se tient, seize avant l'action. */
-:is(main, .reader) :is(.hub-card, .carte-constat) > * { margin-bottom: 0 !important; }
-:is(main, .reader) :is(.hub-card, .carte-constat) > * + * { margin-top: var(--pas-1) !important; }
-:is(main, .reader) :is(.hub-card, .carte-constat) > :is(.hub-card-cta, button, .note-source) {
-  margin-top: var(--pas-2) !important;
-}
 
 /* --- Une grille ne tire pas ses cases, nulle part -------------------------
    La regle posee pour l'accueil ne valait que pour ses deux familles de

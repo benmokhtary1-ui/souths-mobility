@@ -138,10 +138,8 @@ const TabForced = ({ text, lang, children }) => {
 
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in duration-500 mobility-chapter-flow">
       <PageHeader
-        badge={text.headers.forced.badge}
-        plate={"Pl. V"}
         lang={lang}
         title={text.headers.forced.title}
         highlight={text.headers.forced.highlight}
@@ -472,7 +470,7 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {volet === 'climat' ? <TabClimat text={text} lang={lang}>{bascule}</TabClimat>
-        : volet === 'corridors' ? <TabCorridors text={text} lang={lang}>{bascule}</TabCorridors>
+        : volet === 'corridors' ? <TabCorridors lang={lang}>{bascule}</TabCorridors>
         : volet === 'travail' ? <TabLabour text={text} lang={lang}>{bascule}</TabLabour>
         : <TabForced text={text} lang={lang}>{bascule}</TabForced>}
       {contexte}
@@ -517,10 +515,8 @@ const TabLabour = ({ text, lang, children }) => {
 
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in duration-500 mobility-chapter-flow">
       <PageHeader
-        badge={text.headers.labour.badge}
-        plate={"Pl. VI"}
         lang={lang}
         title={text.headers.labour.title}
         highlight={text.headers.labour.highlight}
@@ -789,10 +785,8 @@ const TabClimat = ({ text, lang, children }) => {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in duration-500 mobility-chapter-flow">
       <PageHeader
-        badge={text.headers.climat.badge}
-        plate={"Pl. VIII"}
         lang={lang}
         title={text.headers.climat.title}
         highlight={text.headers.climat.highlight}
@@ -862,14 +856,14 @@ const TabClimat = ({ text, lang, children }) => {
   );
 };
 
-const TabCorridors = ({ text, lang, children }) => {
+const TabCorridors = ({ lang, children }) => {
   const L = faireL(lang);
 
   const {data:corridorContent,failed:corridorFailed}=useCorpusRecord('corridors');
   const rangs=useMemo(()=>corridorContent?.rankedCorridors(2024,30)||[],[corridorContent]);
   const exporterCorridors=()=>{if(corridorContent)downloadCSV('amh_corridors_1990-2024.csv',toCSV(corridorContent.corridorCsvRows()))};
   return (
-    <div className="corridor-reading-flow space-y-8 animate-in fade-in duration-500">
+    <div className="corridor-reading-flow space-y-8 animate-in fade-in duration-500 mobility-chapter-flow">
       <PageHeader {...sectionIntro("corridors",lang)} lang={lang} icon={GitMerge}/>
 
       {corridorContent&&<BarreSection lang={lang} report={{id:'corridors',items:rangs}}>

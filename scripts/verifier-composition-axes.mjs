@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8');
+const mobility=read('PageMobility.jsx'),claim=read('PageEvidence.jsx'),app=read('App.jsx'),style=read('composition-axes.css');
+assert.equal((mobility.match(/mobility-chapter-flow"/g)||[]).length,4);
+assert.ok(app.indexOf("import './composition-axes.css'")>app.indexOf("import './reading-grid.css'"));
+assert.ok(style.includes('--amh-composition-prose')&&style.includes('--amh-composition-inset')&&style.includes('--amh-composition-gap'));
+assert.ok(style.includes('data-lecture-mesure=courte')&&style.includes('data-lecture-corps=grand'));
+const deck=claim.split('function EvidenceCarousel(')[1].split('const TabEvidenceCheck')[0];
+assert.equal((deck.match(/<ClaimHeading fiche=\{selected\}/g)||[]).length,1);
+assert.equal((deck.match(/<ClaimResult fiche=\{selected\}/g)||[]).length,1);
+assert.equal((deck.match(/<ClaimSources fiche=\{selected\}/g)||[]).length,1);
+assert.ok(deck.indexOf('claim-heading')===-1||deck.includes('<ClaimHeading'));
+assert.ok(deck.indexOf('claim-plate-sources')<deck.indexOf('claim-sheet-apparatus'));
+assert.ok(deck.includes('withoutHeading withoutResult/>'));
+assert.equal((claim.match(/id="evidence-dossier"/g)||[]).length,1);
+assert.ok(claim.includes('showBack={false} printComplete/>'));
+assert.ok(claim.indexOf('claim-result-copy')<claim.indexOf("String(fiche.id)==='001'"));
+console.log('Grille : quatre volets analytiques, rail rédactionnel de la présentation, fiche de preuve unique et version imprimable préservée.');
+
+assert.ok(style.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important')&&style.includes('claim-neighbor[data-side=next] {grid-column:2!important;}'));
+assert.ok(deck.includes('summary,[contenteditable],.data-table-viewport,[role=slider]'));

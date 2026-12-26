@@ -38,8 +38,6 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => {
   return (
   <div className={embedded?'method-content':'space-y-8 animate-in fade-in duration-500'}>
     {!embedded && <PageHeader
-      badge={text.headers.methodology.badge}
-      plate={"Pl. XI"}
       lang={lang}
       title={text.headers.methodology.title}
       highlight={text.headers.methodology.highlight}
@@ -171,8 +169,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
       </section>}
 
 
-      {noteOpen&&<p className="project-method-return">{L('Pour prolonger cette lecture, consultez','To continue exploring the argument, consult')} <a href={L('/fr/a-propos/methode','/en/about/method')}>{L('la méthode détaillée et les sources des données','the detailed methods and data sources')}</a> {L('ou retrouvez','or learn more about')} <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('le Hub et son auteur','the Hub and its author')}</a>.</p>}
-      {methodOpen?<p className="project-method-return">{L('Pour replacer ces choix dans la démarche du Hub, vous pouvez lire','To situate these choices within the Hub’s approach, read')} <a href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('la note de projet','the project note')}</a> {L('ou retrouver','or learn more about')} <a href={L('/fr/a-propos#identity-panel-title','/en/about#identity-panel-title')}>{L('le Hub et son auteur','the Hub and its author')}</a>.</p>:!noteOpen&&<section className="hub-identity-panel" aria-labelledby="identity-panel-title">
+      {!methodOpen&&!noteOpen&&<section className="hub-identity-panel" aria-labelledby="identity-panel-title">
         <header className="hub-identity-heading">
           <span className="essay-kicker">{L('African Mobility Hub','African Mobility Hub')}</span>
           <h2 id="identity-panel-title">{L('Le Hub et son auteur','The Hub and its author')}</h2>
@@ -231,7 +228,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
               </a>
             </div>
             <ol className="identity-publications">
-            {[...authorPublications].sort((a, b) => Number(Boolean(b.featured))-Number(Boolean(a.featured)) || b.year-a.year).map((pub, idx) => (
+            {[...authorPublications].sort((a, b) => Number(Boolean(b.featured))-Number(Boolean(a.featured)) || b.year-a.year).map(pub => (
             <li key={pub.ref} className="identity-publication-row" data-featured={pub.featured||undefined}>
             <span className="identity-publication-year shrink-0 w-10 pt-0.5 font-serif font-bold text-sm tabular-nums">
             {pub.year}

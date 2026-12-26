@@ -193,9 +193,6 @@
  html body #contenu .bilateral-focal .bilateral-history-panel .bilateral-trend{border:0;padding:0;margin:0!important}
  html body #contenu .bilateral-focal .bilateral-history-panel .bilateral-trend svg{max-height:12rem}
  html body #contenu .bilateral-focal .bilateral-inline-source{font-size:var(--reference-size);margin:.25rem 0!important}
- html body #contenu .bilateral-focal .bilateral-coverage-details{font-size:var(--reference-size);color:var(--ink-soft)}
- html body #contenu .bilateral-focal .bilateral-coverage-details summary{cursor:pointer;font-weight:650;padding:.3rem 0;line-height:1.4;min-height:36px;display:list-item}
- html body #contenu .bilateral-focal .bilateral-coverage-details .bilateral-coverage{border:0;padding-top:.3rem}
  html body #contenu .bilateral-focal .bilateral-list{max-height:20rem;overflow:auto}
 }
 @media screen and (max-width:850px){
@@ -205,14 +202,8 @@
  html body #contenu .bilateral-focal .bilateral-map svg{min-height:20rem;max-height:29rem}
  html body #contenu .bilateral-focal .bilateral-history-panel{padding:.7rem}
 }
-@media print{
- .bilateral-coverage-details>summary{display:block}
- .bilateral-coverage-details>div{display:grid}
-}
 @media screen{
  html body #contenu .bilateral-focal .bilateral-map svg{max-height:none}
- html body #contenu .bilateral-focal .bilateral-coverage-details{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
- html body #contenu .bilateral-focal .bilateral-coverage-details summary{background:none!important;border:0!important;padding:.3rem 0!important;font-size:var(--reference-size)!important;line-height:1.35!important}
  html body #contenu .bilateral-focal .bilateral-feature h3{margin-block:.2rem!important}
  html body #contenu .bilateral-focal .bilateral-feature>p{margin-block:.3rem!important;line-height:1.4!important}
 }

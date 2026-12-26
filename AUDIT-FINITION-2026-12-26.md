@@ -1,0 +1,3 @@
+# Contrôle complémentaire avant publication
+
+Après restauration et vérification cryptographique du chantier précédent, 88 rendus (22 entrées, quatre largeurs de 320 à 1440 px) ont été inspectés. Les tableaux ne débordaient pas de la page. À 320 px, le libellé français « Précédente » débordait néanmoins de son bouton dans les fiches d'affirmation. La navigation conserve désormais deux commandes de largeur identique sous le numéro du dossier sur les petits écrans. Le geste horizontal de changement de fiche ne s'applique plus aux contrôles ni aux tableaux défilants. Le dossier unique, son accès direct et la version imprimable restent inchangés.

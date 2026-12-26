@@ -41,9 +41,6 @@
   html body #contenu.reader .profile-measures > .fiche-releve-ligne:last-child {
     border-block-end-color:transparent!important;
   }
-  html body #contenu.reader .profile-measures + details.national-inline-detail {
-    border-block-start-color:transparent!important;
-  }
 
   /* The surrounding list is the boundary, not each pastel objective card. */
   html body main#contenu[data-section=governance] .objective-list--refugees > li {
@@ -52,9 +49,6 @@
 
   /* Preserve the methodological disclosure's outline/affordance. The
      neighbouring disclosure keeps its sides and lower edge. */
-  html body #contenu #comparateur > details.comparison-method-disclosure + details {
-    border-block-start-color:transparent!important;
-  }
 }
 @media screen and (min-width:900px) {
   /* At two columns, an even final pair shares the enclosing frame. */

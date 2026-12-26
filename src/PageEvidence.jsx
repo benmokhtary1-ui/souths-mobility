@@ -22,11 +22,6 @@ const EVIDENCE_TIERS = {
 
 const tierOf = (level) => EVIDENCE_TIERS[level] || { rank: 0, color: 'var(--ink-mute)', Icon: MinusCircle };
 
-const VerdictMark = ({ level, className = "" }) => {
-  const { Icon, color } = tierOf(level);
-  return <Icon className={`w-3.5 h-3.5 shrink-0 ${className}`} style={{color}} aria-hidden="true" />;
-};
-
 const evidenceCategoryIcons = {
   "G\u00e9ographie & Flux": Globe,
   "D\u00e9mographie": Users,
@@ -59,9 +54,11 @@ const ClaimHeading = ({fiche,lang,printComplete=false,plate=false}) => {
 const ClaimResult = ({fiche,lang,plate=false}) => {
   const L=faireL(lang);
   return <section className={'claim-result'+(plate?' claim-result--plate':' px-6 md:px-8 py-5')} aria-label={L('Ce que montrent les données','What the data show')}>
+    <div className="claim-result-copy">
     <p className="surtitre">{L('Ce que montrent les données','What the data show')}</p>
     <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
     {evidenceGlobalContext(fiche.id,lang).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+    </div>
     {String(fiche.id)==='001'&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays · 2024','Destinations of migrants from the 54 countries · 2024')}</span></figcaption><DestinationDistribution lang={lang} compact={plate}/></figure>}
     {String(fiche.id)==='002'&&<figure className="claim-populations"><figcaption>{L('Deux populations qui se recoupent · 2024','Two overlapping populations · 2024')}</figcaption><div><strong>{formatNumber((INTRA_AFRICAIN_UA.residentsPerimetreBilateral/1e6).toFixed(1),lang)} M</strong><span>{L('Résidents dans les 54 pays','Residents in the 54 countries')}</span></div><div><strong>{formatNumber((INTRA_AFRICAIN_UA.partants/1e6).toFixed(1),lang)} M</strong><span>{L('Originaires des 54 pays','Originating from the 54 countries')}</span></div><small>{L('Stocks de migrants internationaux · ne pas additionner','International migrant stocks · do not add')}</small></figure>}
     
@@ -149,18 +146,27 @@ function EvidenceCarousel({items,selected,choose,lang}) {
     <div className="claim-carousel-track" data-single={items.length===1}>
       <div className="claim-carousel-current" key={selected.id} data-direction={direction.current} data-result={selected.id} role="group" tabIndex={-1}
         aria-roledescription={L('diapositive','slide')} aria-label={L('Affirmation','Claim')+' '+(index+1)+' / '+items.length}
-        onTouchStart={e=>{const p=e.changedTouches[0];touch.current=e.target.closest('a,button')?null:[p.clientX,p.clientY];}}
+        onTouchStart={e=>{const p=e.changedTouches[0];touch.current=e.target.closest('a,button,input,select,textarea,summary,[contenteditable],.data-table-viewport,[role=slider]')?null:[p.clientX,p.clientY];}}
         onTouchCancel={()=>{touch.current=null;}}
         onTouchEnd={e=>{if(!touch.current)return;const p=e.changedTouches[0],dx=p.clientX-touch.current[0],dy=p.clientY-touch.current[1];touch.current=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(index+(dx<0?1:-1));}}>
         <ClaimHeading fiche={selected} lang={lang} plate/>
         <ClaimResult fiche={selected} lang={lang} plate/>
-        <div className="claim-plate-sources"><ClaimSources fiche={selected} lang={lang}/><p className="claim-strength">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p><PermanentLink key={selected.id+lang} lang={lang} path={claimPath(lang,selected.id)} label={L('Lien de cette affirmation','Link to this claim')}/></div>
+        <div className="claim-plate-sources">
+          <ClaimSources fiche={selected} lang={lang}/>
+          <div className="claim-source-meta">
+            <p className="claim-strength">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p>
+            <PermanentLink key={selected.id+lang} lang={lang} path={claimPath(lang,selected.id)} label={L('Lien de cette affirmation','Link to this claim')}/>
+          </div>
+        </div>
+        <div id="evidence-dossier" className="evidence-dossier-wrap claim-sheet-apparatus" tabIndex={-1}>
+          <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} withoutHeading withoutResult/>
+        </div>
       </div>
     </div>
   </section>;
 }
 
-const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidenceCSV,go, entry, selectedId, setSelectedId }) => {
+const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidenceCSV,go, selectedId, setSelectedId }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeTier, setActiveTier] = useState('All');
@@ -233,8 +239,6 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
   return (
     <div className="verification-flow space-y-8 animate-in fade-in duration-500">
       <PageHeader
-        badge={text.headers.evidence.badge}
-        plate={"Pl. III"}
         lang={lang}
         title={text.headers.evidence.title}
         highlight={text.headers.evidence.highlight}
@@ -289,8 +293,8 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
         </div>
         </details>
         </div>
-        {selected&&<EvidenceCarousel items={results} selected={selected} choose={setSelectedId} lang={lang}/>}
         <p className="claim-scope">{L('Sélection éditoriale, non mesure de la fréquence des affirmations. Les verdicts portent sur les données examinées.','Editorial selection, not a measure of how widely claims are held. Verdicts refer to the evidence examined.')}</p>
+        {selected&&<EvidenceCarousel items={results} selected={selected} choose={setSelectedId} lang={lang}/>}
       </div>
 
       {results.length === 0 ? (
@@ -299,14 +303,9 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
           <Prose className="text-sm text-slate-500" lang={lang}>{L("Aucune affirmation ne correspond \u00e0 cette recherche.", "No claim matches this search.")}</Prose>
         </div>
       ) : (
-        <div className="print:hidden evidence-dossier-wrap" id="evidence-dossier" tabIndex={-1}>
-          {selected&&<div key={selected.id} className="fiche-entree">
-            <EvidenceDossier fiche={selected} lang={lang} onBack={null} showBack={false} withoutHeading withoutResult/>
-          </div>}
-          {selected&&following&&<button type="button" className="claim-continue" onClick={continueReading}>
-            <span>{L('Dossier suivant','Next claim')}<strong>{tr(following.narrative,lang)}</strong></span><ArrowRight size={20} aria-hidden="true"/>
-          </button>}
-        </div>
+        selected&&following&&<button type="button" className="claim-continue print:hidden" onClick={continueReading}>
+          <span>{L('Dossier suivant','Next claim')}<strong>{tr(following.narrative,lang)}</strong></span><ArrowRight size={20} aria-hidden="true"/>
+        </button>
       )}
 
       <BarreSection lang={lang} report={{id:'evidence',items:selected?[selected]:[]}}>

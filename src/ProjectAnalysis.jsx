@@ -60,7 +60,7 @@ export default function ProjectAnalysis({lang,exportsBar}){
     </div>
     <section className="framing-references" aria-labelledby="framing-references-title">
       <h2 id="framing-references-title">{L('Références de la note','References for the note')}</h2>
-      <ol>{references.map((r,i)=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><ReferenceText label={r.label} size={12}/></a></li>)}</ol>
+      <ol>{references.map(r=><li key={r.id}><a href={r.url} target="_blank" rel="noreferrer"><ReferenceText label={r.label} size={12}/></a></li>)}</ol>
     </section>
     {exportsBar}
   </article>;

@@ -1,11 +1,11 @@
 /* Reading hierarchy: explanatory material is part of the page. Only long
    registers, archive chronologies or interactive filters retain toggles. */
 @media screen {
-  html body #contenu[data-section] :is(.comparison-method-section,.profile-reading-appendix,.national-batch-history,.regional-corridor-visible) {
+  html body #contenu[data-section] :is(.comparison-method-section,.profile-reading-appendix,.regional-corridor-visible) {
     min-width:0; padding-block:.8rem; border-block-start:1px solid var(--rule);
     margin-block:.6rem; background:transparent;
   }
-  html body #contenu[data-section] :is(.comparison-method-section,.profile-reading-appendix,.national-batch-history,.regional-corridor-visible,.institution-chronology) > h3,
+  html body #contenu[data-section] :is(.comparison-method-section,.profile-reading-appendix,.regional-corridor-visible,.institution-chronology) > h3,
   html body #contenu[data-section] :is(.treaty-provision,.national-coverage-visible,.bilateral-year-values) > h4 {
     font-family:var(--font-serif, Georgia, serif); font-weight:650;
     font-size:var(--body-size,1rem); line-height:1.4; color:var(--ink);

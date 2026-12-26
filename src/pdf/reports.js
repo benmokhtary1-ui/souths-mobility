@@ -18,10 +18,10 @@ import {remittanceContext,remittanceReferences} from '../data/remittanceContext.
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import {strategicMobility} from '../data/strategicMobility.js';
 import {estimationCompact,estimateReferences} from '../data/estimationNote.js';
-import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE, IMS_SOURCE } from '../data/pairedIndicators.js';
+import { PAIRED_LAYERS, pairedValue, USD_SOURCE, POP_SOURCE } from '../data/pairedIndicators.js';
 import {remittanceAt,REMITTANCE_SOURCE} from '../data/remittances.js';
 import {authorThesis} from '../data/authorThesis.js';
-import {readingFor,countryReading} from '../data/interpretations.js';
+import {readingFor} from '../data/interpretations.js';
 import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
 import {comparison,pairs,comparisonSources} from '../data/comparisons.js';
 import {regionLabels} from '../data/atlasScope.js';
@@ -352,7 +352,7 @@ export function buildReport(input,language) {
     }else{
       if(items.length===1)doc.url=new URL(claimPath(lang,items[0].id),site).href;
       header(l('Vérification d’une affirmation','Evidence check'),items.length===1?l('Dossier','Claim')+' '+items[0].id:size(items.length,'affirmations','claims'),l('Le verdict porte sur l’affirmation examinée dans son périmètre propre. Il ne constitue pas une note distincte de robustesse des sources.','The verdict addresses the specific claim within its scope. It does not separately rate the strength of its sources.'));
-      cards(l('Résultat, limites et références','Result, limits and references'),items.map((f,i)=>({
+      cards(l('Résultat, limites et références','Result, limits and references'),items.map(f=>({
       title:f.id+'. '+t(f.narrative),paragraphs:[
         t(f.verdict)+'   /   '+t(f.reality),
         ...evidenceGlobalContext(f.id,lang),

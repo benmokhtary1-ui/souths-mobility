@@ -6,11 +6,6 @@
  html body #contenu[data-section] .section-switch>a.couche-btn{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px;width:100%;min-width:0;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
  html body #contenu[data-section] .section-switch>a[aria-current]{font-weight:650}
  html body #contenu[data-section] .section-switch>a:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
- html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=data] .journey-identity small{font-size:.73rem!important}
- html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=data] .journey-identity small::after{content:none!important}
-}
-@media screen and (max-width:850px){
- html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=data] .nav-mobile-label{white-space:normal!important;line-height:1.05!important;max-width:6rem}
 }
 
 /* Link destinations must clear sticky chrome, including on small phones. */

@@ -9,7 +9,6 @@ import {visa2026, visaSource} from './data/visa2026.js';
 import {treatyLists} from './data/treatyLists.js';
 import {BILATERAL_META} from './data/bilateralMeta.js';
 import {nationalTotals} from './data/nationalMapIndex.js';
-import {recNames} from './data/communities.js';
 
 const countries=scopeCountries('all');
 const sum=rows=>rows.reduce((a,b)=>a+b,0);
@@ -30,7 +29,7 @@ function jumpTo(id){
   element.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 
-function Story({lang,kicker,title,lead,proofs,limit,refs,jump,next,headingId}){
+function Story({lang,title,lead,proofs,limit,refs,jump,next,headingId}){
   const generatedId=useId();
   const id=headingId||generatedId;
   const attached=proofs.map(p=>p.ref).filter(Boolean);
@@ -102,13 +101,12 @@ export function MobilityStory({lang,view,compact=false,heading=true}){
     {item.jump&&<a className="story-jump" href={'#'+item.jump.id}>{item.jump.label} <ArrowDown size={15} aria-hidden="true"/></a>}
     {item.next&&<a className="story-jump" href={item.next.href}>{item.next.label} <ArrowRight size={15} aria-hidden="true"/></a>}
   </section>;
-  return <Story lang={lang} kicker={L('MOBILITÉS','MOBILITY')} {...item}/>;
+  return <Story lang={lang} {...item}/>;
 }
 
 export function GovernanceStory({lang,view='au'}){
   const L=faireL(lang);
-  const kicker=L('GOUVERNANCE','GOVERNANCE');
-  if(view==='matrix')return <Story lang={lang} kicker={kicker}
+  if(view==='matrix')return <Story lang={lang}
     headingId={L('visas-en-afrique-edition-2026','visa-openness-in-africa-2026')}
     title={L('Visas en Afrique · édition 2026','Visa openness in Africa · 2026')}
     lead={L('L’exemption de visa facilite l’entrée, mais ne confère pas automatiquement un droit de résidence ou de travail. En 2026, le Bénin, la Gambie, le Rwanda et le Togo accordent cette dispense aux 53 autres nationalités africaines selon l’indice. L’examen des règles nationales de séjour complète ainsi la lecture de l’indice, en précisant les conditions juridiques auxquelles demeure soumise la présence dans le pays de destination.','Visa exemptions facilitate entry but do not automatically confer residence or employment rights. In 2026, Benin, The Gambia, Rwanda and Togo grant this exemption to all 53 other African nationalities according to the index. Examining national stay regulations therefore complements the index by clarifying the legal conditions governing presence in the destination country.')}
@@ -126,7 +124,7 @@ export function DataStory({lang,mode}){
   const L=faireL(lang);
   const items={
     sources:{
-      kicker:L('STATISTIQUES','STATISTICS'),title:L('Comment les données sont produites','How the data are produced'),
+      title:L('Comment les données sont produites','How the data are produced'),
       lead:L('En Afrique, les instituts nationaux, les observatoires et les administrations mènent des recensements et des enquêtes, et tiennent des registres. Leurs travaux alimentent aussi les séries harmonisées par les institutions internationales. Comme dans les autres régions du monde, observations et estimations coexistent. Pour en tirer des enseignements utiles à la décision publique, il importe de connaître leur origine, la population qu’elles couvrent et ce qu’elles mesurent.','In Africa, national statistical offices, observatories and administrations conduct censuses and surveys and maintain registers. Their work also feeds into series harmonised by international institutions. As elsewhere in the world, observations and estimates coexist. To inform public decisions, it matters where the data come from, whom they cover and what they measure.'),
       proofs:[{value:fmt(nationalTotals.observations,lang,0),label:L('Observations et références documentaires','Observations and documentary references'),detail:L('54 dossiers','54 dossiers'),ref:source(L('Registre AMH','AMH register'),L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'))},{value:'60/233',label:L('Pays et territoires dont les estimations ont été entièrement réexaminées par l’ONU','Countries and areas whose estimates were fully reassessed by the UN'),detail:L('Périmètre mondial','Worldwide scope'),ref:source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')}],
       limit:L('Les autres estimations prolongent celles de l’édition 2020. Cela ne signifie pas que les pays concernés ne produisent aucune donnée.','Remaining estimates are extrapolated from the 2020 edition. This does not mean those countries produce no data.'),
@@ -134,7 +132,7 @@ export function DataStory({lang,mode}){
       next:{href:L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'),label:L('Consulter le registre national des 54 pays','View the 54-country national register')}
     },
     evidence:{
-      kicker:L('VÉRIFICATION','ASSESSMENT'),title:L('La preuve derrière une affirmation','The evidence behind a claim'),
+      title:L('La preuve derrière une affirmation','The evidence behind a claim'),
       lead:L('Une affirmation sur les migrations africaines s’apprécie au regard de sa source, de la population concernée et de ce qui est mesuré. Les dossiers rapprochent les énoncés formulés à des fins d’analyse des travaux et données disponibles.','Claims about African migration are assessed in light of their source, the population concerned and what is measured. The dossiers examine statements formulated for analysis against available research and data.'),
       proofs:[{value:'56'+L(' %','%'),label:L('Soutiennent la libre circulation dans leur région','Support regional free movement'),detail:L('38 pays · 2024–2025','38 countries · 2024–2025'),ref:source('Afrobarometer · African Insights 2026',voicesURL)}],
       limit:L('Une opinion déclarée ne mesure ni les passages aux frontières ni les droits effectivement accessibles.','A stated opinion measures neither border crossings nor access to rights.'),
@@ -142,7 +140,7 @@ export function DataStory({lang,mode}){
       jump:{id:'claim-query',label:L('Rechercher une affirmation','Find a claim')}
     },
     data:{
-      kicker:L('COMPARAISONS','COMPARISONS'),title:L('Ce que deux indicateurs permettent de comparer','What two indicators allow us to compare'),
+      title:L('Ce que deux indicateurs permettent de comparer','What two indicators allow us to compare'),
       lead:L('L’analyse des politiques de mobilité peut s’appuyer sur des sources qui documentent les opinions, les populations résidentes ou encore les dispositions nationales. Ces observations ne portent pas nécessairement sur les mêmes populations. En limitant la comparaison aux pays pour lesquels les deux indicateurs sont disponibles, il devient possible d’examiner des associations statistiques susceptibles de nourrir des hypothèses de recherche.','The analysis of mobility policies may draw on evidence documenting opinions, resident populations or national regulations. Such observations do not necessarily concern the same populations. Restricting the comparison to countries for which both indicators are available makes it possible to examine statistical associations that may inform research hypotheses.'),
       proofs:[{value:L('1 pays = 1 point','1 country = 1 dot'),label:L('Corrélation de Spearman : comparaison des rangs','Spearman correlation: comparing ranks'),detail:L('Les pays ne sont pas pondérés par leur population.','Countries are not population-weighted.')}],
       limit:L('Une association entre deux mesures n’établit pas de causalité. Les années de référence, les unités et les pays exclus de la comparaison importent pour interpréter le résultat.','An association between two measures does not establish causation. Reference years, units and the countries left out of a comparison matter when interpreting results.'),

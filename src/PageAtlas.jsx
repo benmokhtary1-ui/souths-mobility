@@ -949,7 +949,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
       {/* L’ensemble, sous le detail. La carte repond pays par pays ; ce releve
           repond pour le cadrage choisi — le continent, ou la sous-region qu’on
           vient de selectionner. */}
-      <section className="bg-white border border-slate-200 overflow-hidden">
+      <section className="atlas-overview-register bg-white border border-slate-200 overflow-hidden">
         <div className="flex flex-wrap items-baseline justify-between gap-3 px-6 md:px-8 pt-6 pb-4">
           <div>
             <span className="surtitre">

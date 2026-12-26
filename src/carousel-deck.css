@@ -67,13 +67,10 @@
 
 /* Keep genuinely informative figures, with no extra surface. */
 #contenu .claim-share--split figcaption {margin:0!important;line-height:1.25}
-#contenu .claim-share-labels,.claim-populations {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem;min-width:0}
-#contenu .claim-share-labels {align-items:start;margin:.4rem 0}
-#contenu .claim-share-labels>div,.claim-populations>div{display:grid;gap:.2rem;min-width:0}
-#contenu .claim-share-labels>div:last-child{text-align:end}
-#contenu .claim-share-labels strong,.claim-populations strong{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.02;color:var(--editorial-jade);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-#contenu .claim-share-labels>div:last-child strong{font-size:clamp(1.15rem,1.9vw,1.55rem);color:var(--ink-soft)}
-#contenu .claim-share-labels span,.claim-populations span,.claim-populations figcaption,.claim-populations small{font-size:var(--reference-size);line-height:1.35;color:var(--ink-soft)}
+.claim-populations {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem;min-width:0}
+.claim-populations>div{display:grid;gap:.2rem;min-width:0}
+.claim-populations strong{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.02;color:var(--editorial-jade);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.claim-populations span,.claim-populations figcaption,.claim-populations small{font-size:var(--reference-size);line-height:1.35;color:var(--ink-soft)}
 #contenu .claim-share--split .analytic-share{height:10px}
 #contenu .claim-populations{padding:.3rem 0;margin:.3rem 0 .65rem}
 #contenu .claim-populations>figcaption,#contenu .claim-populations>small{grid-column:1/-1}
@@ -89,8 +86,7 @@
   html body main#contenu[data-section=evidence] .claim-carousel-current .claim-metadata{margin-block-end:.25rem!important}
   html body main#contenu[data-section=evidence] .claim-carousel-current .claim-result--plate .surtitre{margin-block-end:.35rem!important}
   #contenu .claim-share--split{padding:.2rem 0!important}
-  #contenu .claim-share-labels strong,#contenu .claim-populations strong{font-size:1.5rem}
-  #contenu .claim-share-labels>div:last-child strong{font-size:1.2rem}
+  #contenu .claim-populations strong{font-size:1.5rem}
 }
 /* Existing search and optional filters stay operable when the row expands. */
 #contenu .claim-filter-short{display:none}

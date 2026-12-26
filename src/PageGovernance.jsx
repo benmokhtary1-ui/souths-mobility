@@ -23,16 +23,7 @@ import {AfricanCounterpoint,AtlasJump,BarreSection,Chapitre,CountryFlag,CsvButto
 
 const sdgIcons = { 4: "/logos/sdg04.svg", 8: "/logos/sdg08.svg", 10: "/logos/sdg10.svg", 16: "/logos/sdg16.svg", 17: "/logos/sdg17.svg" };
 
-const recLogos = {
-  cedeao: "/logos/rec-cedeao.png",
-  cae: "/logos/rec-cae.svg",
-  sadc: "/logos/rec-sadc.svg",
-  igad: "/logos/rec-igad.svg",
-  uma: "/logos/rec-uma.svg",
-  censad: "/logos/rec-censad.jpg",
-  comesa: "/logos/rec-comesa.png",
-  ceeac: "/logos/rec-ceeac.png",
-};
+
 
 const AuAgencyCard = ({ acronym, fullName, seat, founded, children, source, lang }) => (
   <article className="agency-row">
@@ -502,11 +493,11 @@ const recIdentity = {
   cedeao:{source:'https://www.ecowas.int/abidjan-is-hosting-the-first-workshop-for-communication-officers-of-institutions-and-agencies-on-the-graphic-charter-and-visual-identity-of-ecowas/'},
   cae:{source:'https://www.eac.int/statements/1857-press-statement'},
   sadc:{source:'https://www.sadc.int/latest-news/proper-use-sadc-name-logo-and-acronym'},
-  comesa:{logo:recLogos.comesa,source:'https://www.comesa.int/wp-content/uploads/2020/01/comesa-blue-png.png'},
+  comesa:{logo:"/logos/rec-comesa.png",source:'https://www.comesa.int/wp-content/uploads/2020/01/comesa-blue-png.png'},
   igad:{source:'https://igad.int/download/igad-corporate-identity-ci-manual/'},
   ceeac:{source:'https://www.ceeac-eccas.org/logo-et-identite-visuelle/'},
   uma:{logo:'/logos/rec-uma-official.png',source:'https://maghrebarabe.org/fr/espace-presse/'},
-  censad:{logo:recLogos.censad,source:'https://au.int/sites/default/files/documents/32855-doc-keystats_2015.pdf#page=13'},
+  censad:{logo:"/logos/rec-censad.jpg",source:'https://au.int/sites/default/files/documents/32855-doc-keystats_2015.pdf#page=13'},
 };
 
 function RecIdentityMark({id,lang,large=false}) {
@@ -788,8 +779,6 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
-        badge={text.headers.governance.badge}
-        plate={"Pl. VIII"}
         lang={lang}
         title={sectionIntro(activeSdgzTab,lang).title || text.headers.governance.title}
         highlight={sectionIntro(activeSdgzTab,lang).highlight || text.headers.governance.highlight}

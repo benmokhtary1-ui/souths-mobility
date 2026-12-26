@@ -1,0 +1,23 @@
+# Audit des éléments à retirer — 26 décembre 2026
+
+Périmètre : contenu visible, navigation, modèles de pages, code et ressources publiques. Base : version de production du 26 décembre comprenant la rationalisation des accordéons. Les données et sources documentaires ne constituent pas des déchets. Un élément ancien est retiré lorsqu'il n'est plus utilisé ou lorsque sa fonction est déjà remplie par un dispositif actuel, et non du seul fait de sa date.
+
+## Suppressions
+
+- **Registre public** : le détail des huit lots internes de collecte est retiré de la lecture principale. L'état de la collecte, les comptes, les observations, les références et les fichiers téléchargeables restent disponibles. Les lots sont toujours présents dans le registre documentaire et son index ; l'ancienne ancre conduit au registre.
+- **Note de cadrage et méthode** : deux paragraphes de renvois génériques à d'autres pages sont supprimés. Les onglets permanents et la progression de lecture, déjà en place, assurent cette fonction. Le texte scientifique et ses références ne sont pas modifiés.
+- **Présentation technique** : ancien bandeau des producteurs institutionnels retiré du code, puisqu'il n'est plus rendu depuis plusieurs versions. Le parcours guidé interactif historique de l'Atlas, sans aucun appel dans l'application ni dans les vérifications, est retiré. Le nouvel Atlas, ses couches, ses cartes et ses analyses restent inchangés. Le modèle commun de titre ne conserve que les paramètres effectivement utilisés.
+- **Ressources publiques** : 26 logos devenus inutilisés (2 170 248 octets) et le sprite d'icônes générique du modèle initial sont retirés. Les 12 logos effectivement utilisés (dont les identités sélectionnées des CER et les 5 ODD), les 54 drapeaux, l'emblème du Hub et les images de partage restent disponibles. Les fichiers retirés sont restaurables depuis l'historique et la sauvegarde de l'audit.
+- **CSS** : suppression contrôlée de 713 sélecteurs appartenant à des composants disparus (ancien bandeau, anciens volets, ancien parcours Atlas, anciens indicateurs d'interface, etc.). Les sélecteurs candidats ont été confrontés aux références du source et aux classes effectivement rendues avant modification. Les variantes encore utilisées, les exclusions de sélecteurs nécessaires à la spécificité, les styles dynamiques et l'accessibilité restent conservés. La progression de lecture conserve son animation indépendante.
+- **Libellés des téléchargements** : les rapports PDF de la carte nationale et des différentes sous-sections de gouvernance ne portent plus un libellé générique ou erroné. Aucun rapport n'est supprimé.
+
+## Résultats et contrôles
+
+- Inventaire des doublons textuels exacts et des identifiants : 312 vues avant ajustement, aucun doublon textuel exact substantiel et aucun identifiant dupliqué. Les redondances de navigation ont été traitées après lecture contextuelle.
+- Tous les chemins d'accès canoniques FR/EN ont été vérifiés : 304 pages, 398 configurations, aucun débordement ni erreur de rendu détecté.
+- Comparaison visuelle avant/après sur 62 vues représentatives : captures du haut de page et de sections ciblées. Les différences résiduelles sur le registre national de la fiche Maroc correspondent à l'état de focus, sans modification de données ni de géométrie. Les variations textuelles concernent les suppressions prévues, les libellés PDF et l'ordre asynchrone d'apparition de boutons d'export sur un comparateur.
+- Contrôle des huit CER dans quatre configurations FR/EN, de l'ancien lien des lots et des téléchargements. Les nouveaux contrôles de nettoyage font partie de la suite de vérification.
+- 213 fichiers protégés (sources, données compilées, géométries, observations et affirmations) comparés par empreintes SHA-256 : aucun changement. Les 54 dossiers et leurs 106 813 observations et références sont conservés. Les sept études de cas réservées à des travaux futurs sont conservées dans leur archive.
+- CSS produit : 753 024 → 679 009 octets (−74 015 octets, −9,8 %). Compression gzip calculée localement à titre indicatif : 127 807 → 115 799 octets. Les logos présents dans le répertoire public passent de 2 599 339 à 429 091 octets. Ces ressources autrefois inutilisées n'étaient pas nécessairement transférées lors de chaque visite : la réduction du volume public ne doit pas être assimilée à un gain de trafic réel identique.
+
+Ne pas supprimer les séries anciennes correctement datées, les traces de provenance, les données de recherche non publiées, la chronologie, les renvois de citation, les URL historiques encore utiles ou les fonctions d'accès et de téléchargement. Leur ancienneté seule ne constitue pas un motif de suppression.

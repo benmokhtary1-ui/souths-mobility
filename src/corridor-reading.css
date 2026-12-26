@@ -1,7 +1,6 @@
 /* Public corridor reading. The archived case-study component retains corridors.css unchanged. */
 @media screen {
  #contenu .corridor-maps {display:grid;gap:.8rem;min-width:0}
- #contenu .corridor-map-modes {margin-block:0!important}
  #contenu .corridor-maps .atlas-routes {min-width:0}
  #contenu .corridor-maps .atlas-jump {max-width:100%}
 }

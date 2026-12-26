@@ -92,6 +92,7 @@ import './final-harmony-review.css';
 import './home-editorial-spread.css';
 import './reading-grid.css';
 import './disclosure-audit.css';
+import './composition-axes.css';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 
@@ -99,7 +100,7 @@ import {PROJECT_CONTACT_EMAIL} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
 import {AFRICA_DECORATIVE_PATH,AFRICA_COUNTRY_FRAMES} from './africaPreview.js';
-import {censusByCountry,censusRoundMeta} from './censusData';
+import {censusByCountry} from './censusData';
 import { UNHCR_SOURCE } from './unhcrData';
 
 import { countryData } from './data/countries';
@@ -749,8 +750,6 @@ const useAncresDeCitation = (lang, tab) => {
         if(!focus.hasAttribute('tabindex')&&focus.tagName!=='A')focus.tabIndex=-1;
         focus.focus({preventScroll:true});
       }
-      const chapitre = cible.closest('.chapitre[data-replie="true"]');
-      if (chapitre) chapitre.querySelector('.chapitre-pliure')?.click();
       alignTarget(cible);
       return true;
     };
@@ -1234,75 +1233,24 @@ const poserLesChiffres = (t) => (typeof t === "string"
   ? t.replace(/\{(etats|references|notions|enonces)\}/g, (_, k) => CHIFFRES_DU_CORPUS()[k])
   : t);
 
-const PageHeader = ({ badge, title, highlight, desc, plate, plain, actions, front=false, lang = 'fr', icon: Icon = Globe }) => {
-  const intro = (
-    <div className={"relative z-10 max-w-4xl"+(!front?" amh-section-heading":"")}>
-      {!front&&<SectionSeal icon={Icon}/>}
-
-      {/* Le numero de planche, l’etiquette et le mot en italique du titre
-          prenaient le meme indigo dans les neuf sections : la couleur de
-          section s’arretait au fond du bandeau, sans jamais toucher la
-          typographie. Ils se calculent maintenant sur l’accent de la section,
-          au-dessus de l’encre. */}
-      {/* La marque ouvre la planche a la place du folio, et sur la MEME
-          ligne que l’etiquette : le bandeau perd une rangee entiere.
-          Elle prend la teinte de la section comme tout le reste. */}
-      {front&&<span className="hub-kicker">{badge}</span>}
-
-      <h1
-        className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]"
-        style={{ color: 'var(--reserve)' }}
-      >
-        {poserLesChiffres(title)}{' '}
-        {/* La seconde famille, ici et nulle part ailleurs : la reprise du titre
-            se dit dans la moderne quand le constat se dit dans la graphique. */}
-        <span className="titre-reprise" style={{ color: 'var(--accent-light)' }}>{poserLesChiffres(highlight)}</span>
-      </h1>
-
-      <p className="mt-6 text-base md:text-[1.05rem] leading-[1.6] max-w-3xl" style={{ color: '#D3D5DC' }}>
-        {poserLesChiffres(desc)}
-      </p>
-
-      {/* LES DEUX INTENTIONS, SÉPARÉES. Un visiteur arrive avec l'une ou
-          l'autre : voir les données, ou comprendre la démarche. Le bandeau ne
-          proposait rien — il fallait deviner qu'on pouvait cliquer ailleurs.
-          Un seul bandeau les porte, celui de l'accueil : les autres sections
-          sont déjà une réponse, elles n'ont pas à réorienter. */}
-      {actions && (
-        <div className="flex flex-wrap gap-3 mt-8">
-          {actions}
-        </div>
-      )}
-    </div>);
-  return (
-
-  <header
-    /* Le bandeau portait deux halos indigo écrits en dur : la même couleur dans
-       les neuf sections, quelle que soit leur teinte. Il prend maintenant la
-       gamme de la section — l’accent en haut à gauche, sa variante claire en
-       bas à droite, sur l’encre. C’est la plus grande surface du site : c’est
-       là que la couleur de section doit se voir. */
-    className={`page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16${front ? " hub-front" : ""}`}
-      >
-    {/* Voile d’encre cote texte : la planche emerge vers la droite au lieu de
-        traverser le titre.
-
-        Il était peint avec `var(--ink)`. De jour l'encre est sombre, donc le
-        voile assombrissait ; de nuit elle devient claire, et le voile posait un
-        dégradé BLANC en travers du titre de section. C'est le plan encré qu'il
-        lui faut — une surface, pas une couleur de texte. Le second arrêt, écrit
-        en dur rgba(20,17,15,.72), se compose maintenant du même plan. */}
+const PageHeader = ({ title, highlight, desc, icon: Icon = Globe }) => (
+  <header className="page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16">
     <div
       className="absolute inset-0 pointer-events-none"
       style={{ background: 'linear-gradient(90deg, var(--plan-encre) 18%, color-mix(in oklab, var(--plan-encre) 72%, transparent) 45%, transparent 78%)' }}
     />
-
-    {intro}
-
-
+    <div className="relative z-10 max-w-4xl amh-section-heading">
+      <SectionSeal icon={Icon}/>
+      <h1 className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]" style={{ color: 'var(--reserve)' }}>
+        {poserLesChiffres(title)}{' '}
+        <span className="titre-reprise" style={{ color: 'var(--accent-light)' }}>{poserLesChiffres(highlight)}</span>
+      </h1>
+      <p className="mt-6 text-base md:text-[1.05rem] leading-[1.6] max-w-3xl" style={{ color: '#D3D5DC' }}>
+        {poserLesChiffres(desc)}
+      </p>
+    </div>
   </header>
-  );
-};
+);
 
 
 // Generate the report on demand. Browser printing remains a separate action.
@@ -1318,6 +1266,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
   const empty = report.items?.length === 0;
   const label = report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Comparaison (PDF)',en:'Comparison (PDF)'},lang) :
+    report.id==='national-map' ? tr({fr:'Carte nationale et sources (PDF)',en:'National map and sources (PDF)'},lang) :
     report.id==='home' ? tr(report.fullNote?{fr:'Note intégrale (PDF)',en:'Full note (PDF)'}:{fr:'Synthèse de la note (PDF)',en:'Note summary (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
@@ -1326,6 +1275,11 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
     report.id==='library' ? tr(report.selection?{fr:'Références affichées (PDF)',en:'Shown references (PDF)'}:{fr:'Bibliothèque intégrale (PDF)',en:'Full library (PDF)'},lang) :
     report.id==='glossary' ? tr(report.selection?{fr:'Termes affichés (PDF)',en:'Shown terms (PDF)'}:{fr:'Glossaire intégral (PDF)',en:'Full glossary (PDF)'},lang) :
     report.id==='matrix' ? tr({fr:'Registre des séjours (PDF)',en:'Stay register (PDF)'},lang) :
+    report.id==='au' ? tr({fr:'Union africaine (PDF)',en:'African Union (PDF)'},lang) :
+    report.id==='recs' ? tr({fr:'Communautés régionales (PDF)',en:'Regional communities (PDF)'},lang) :
+    report.id==='sdgs' ? tr({fr:'Développement durable (PDF)',en:'Sustainable development (PDF)'},lang) :
+    report.id==='gcm' ? tr({fr:'Pacte sur les migrations (PDF)',en:'Migration compact (PDF)'},lang) :
+    report.id==='gcr' ? tr({fr:'Pacte sur les réfugiés (PDF)',en:'Refugee compact (PDF)'},lang) :
     (sectionIntro(report.id==='climate'?'climat':report.id,lang).badge||governanceTitle(report.id,lang))+' (PDF)';
   const start = async () => {
     if (busy || empty) return;
@@ -1394,76 +1348,6 @@ const PrintCitationFooter = ({lang,sectionLabel,siteUrl}) => {
     </div>
   );
 };
-
-// Toute institution dont une donnée ou une série est effectivement citée sur la plateforme
-// doit figurer ici. `src: null` => repli automatique sur les initiales (pas d’emblème
-// librement licencié disponible). Vérifié contre les champs `sources` de tout le site.
-const institutionLogos = [
-  { key: 'un', name: "United Nations", src: "/logos/un.svg" },
-  { key: 'worldbank', name: "World Bank", src: "/logos/worldbank.svg" },
-  { key: 'au', name: "African Union", src: "/logos/au-display.webp" },
-  { key: 'unhcr', name: "UNHCR", src: "/logos/unhcr.svg" },
-  { key: 'ilo', name: "OIT", full: "OIT / ILO — NORMLEX", src: null },   // embleme officiel a recuperer aupres de l’OIT : le fichier Commons portant ce sigle est celui d’un motoriste allemand
-  { key: 'iom', name: "IOM", src: "/logos/iom.png" },
-  { key: 'afdb', name: "AfDB", src: "/logos/afdb.svg" },
-  { key: 'oecd', name: "OECD", src: "/logos/oecd-display.webp" },
-  { key: 'idmc', name: "IDMC", src: "/logos/idmc.svg" },
-  { key: 'uneca', name: "UNECA", src: "/logos/uneca.svg" },
-  { key: 'undp', name: "UNDP", src: "/logos/undp.png" },
-  { key: 'who', name: "WHO", src: "/logos/who.svg" },
-  { key: 'knomad', name: "KNOMAD", src: null }, // programme hébergé par la Banque mondiale : pas d’emblème distinct accessible
-  { key: 'mmc', name: "Mixed Migration Centre", src: "/logos/mmc.png" },
-  { key: 'afrobarometer', name: "Afrobarometer", src: "/logos/afrobarometer.png" },
-  { key: 'iss', name: "ISS", full: "ISS African Futures", src: "/logos/iss.svg" },
-  { key: 'icmpd', name: "ICMPD", src: "/logos/icmpd-display.webp" },
-  { key: 'eurostat', name: "Eurostat", src: "/logos/eurostat.png" },
-  { key: 'frontex', name: "Frontex", src: "/logos/frontex.svg" },
-  { key: 'moibrahim', name: "Mo Ibrahim Foundation", full: "Mo Ibrahim Foundation — IIAG", src: "/logos/moibrahim.svg" },
-  { key: 'ecjrc', name: "EC JRC", full: "Commission européenne — Centre commun de recherche (JRC/KCMD)", src: "/logos/ec-jrc.svg" },
-  // Trois sources citees dans les fiches mais absentes du bandeau : le bandeau
-  // annonce « les sources institutionnelles suivantes », il doit donc les
-  // porter toutes. Emblemes officiels a recuperer.
-  { key: 'unodc', name: "UNODC", full: "ONUDC / UNODC — Global Study on Smuggling of Migrants", src: "/logos/unodc.jpg" },
-  { key: 'unesco', name: "UNESCO", full: "UNESCO — Global Education Monitoring", src: "/logos/unesco.svg" },
-];
-
-// Emblèmes officiels des huit CER — Wikimedia Commons pour la plupart, sites officiels
-// des organisations pour COMESA (comesa.int) et CEEAC (ceeac-eccas.org).
-// Usage identificatoire des marques institutionnelles citées comme sources.
-
-
-const InstitutionLogo = ({ name, src, className = "max-h-8 max-w-full" }) => {
-  const [failed,setFailed]=useState(null);
-  if(!src || failed===src){
-    const initials = name.includes(' ') ? name.split(/\s+/).map(w => w[0]).slice(0, 3).join('') : name;
-    return <span role="img" aria-label={name} className="font-serif font-bold text-slate-400 text-xs tracking-wide">{initials}</span>;
-  }
-  return <img src={src} alt={name} decoding="async"
-    onError={()=>setFailed(src)}
-    className={`${className} object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300`}/>;
-
-};
-
-// LE BANDEAU DES SOURCES INSTITUTIONNELLES
-// ===========================================================================
-// Vingt-trois logos posés dans une grille qui se replie : sur un écran large
-// c'est trois rangées inégales, et sur un téléphone une colonne de vingt-trois
-// lignes. Aucune des deux ne se regarde — on les compte plutôt qu'on ne les
-// lit, et la dernière rangée finit toujours par un trou.
-//
-// Ils défilent donc en continu, sur une seule ligne. C'est un motif ordinaire
-// du web, et c'est justement pour cela qu'il convient : le lecteur sait
-// immédiatement qu'il s'agit d'un ensemble dont il voit une partie, et la
-// bande occupe une hauteur constante quelle que soit la largeur.
-//
-// Trois choses le rendent utilisable, et sans elles ce serait un bandeau
-// publicitaire :
-//   · il s'arrête au survol ET au focus clavier, pour qu'un logo puisse être
-//     lu et son intitulé consulté ;
-//   · sous `prefers-reduced-motion` il ne défile pas du tout — il retombe sur
-//     la grille repliée d'avant, qui reste la forme honnête à l'arrêt ;
-//   · la seconde copie de la liste est masquée aux lecteurs d'écran, qui
-//     annonceraient sinon quarante-six sources pour vingt-trois.
 
 // ============================================================================
 // 2. DONNÉES STATIQUES

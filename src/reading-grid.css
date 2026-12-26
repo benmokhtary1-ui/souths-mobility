@@ -124,22 +124,22 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
   }
   /* L'axe extérieur porte les contrôles et les visualisations; les encadrés
      portent le même retrait, sans multiplier les marges imbriquées. */
-  html body main#contenu#contenu[data-section] :is(.mobility-proof,.corridor-panorama-figure,.rec-comparison,.evidence-panel:not(#labour-series),.labour-composition) {
+  html body main#contenu#contenu[data-section] :is(.corridor-panorama-figure,.rec-comparison,.labour-composition) {
     padding-inline:var(--amh-composition-inset)!important;
   }
   html body main#contenu#contenu[data-section] .corridor-panorama>p:not(.corridor-measure-note) {
     width:100%!important;
-    max-width:min(100%,var(--amh-composition-prose))!important;
-    margin-inline:auto!important;
+    max-width:100%!important;
+    margin-inline:0!important;
   }
   html body main#contenu#contenu[data-section] .corridor-panorama>h2 {
-    text-align:center!important;text-wrap:balance;
+    text-align:start!important;text-wrap:balance;
   }
   html body main#contenu#contenu[data-section] .corridor-panorama>.corridor-chapter-label {
-    display:block;text-align:center;
+    display:block;text-align:start;
   }
   html body main#contenu#contenu[data-section] #labour-series>h2 {
-    width:100%;max-width:min(100%,50rem)!important;margin-inline:auto!important;
+    width:100%;max-width:100%!important;margin-inline:0!important;
   }
   html body main#contenu#contenu[data-section] .page-downloads {
     width:100%!important;max-width:100%!important;

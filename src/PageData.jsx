@@ -320,7 +320,7 @@ const IndicatorsMatrix = ({ text, lang, exportIndicatorsCSV }) => (
                   {tr({ fr: theme.theme_fr, en: theme.theme_en }, lang)}
                 </h3>
                 <div className="space-y-3">
-                  {theme.items.map((ind, j) => (
+                  {theme.items.map(ind => (
                     <article key={ind.id} className="indicator-proposal">
                       <div className="flex items-center justify-between w-full mb-2 relative z-10">
                         <span className="text-[9px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-sm tracking-widest shrink-0 uppercase">
@@ -404,8 +404,6 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader
-        badge={text.headers.data.badge}
-        plate={"Pl. IV"}
         lang={lang}
         title={sectionIntro(mode==='data'?'data':'sources',lang).title}
         highlight={sectionIntro(mode==='data'?'data':'sources',lang).highlight}
