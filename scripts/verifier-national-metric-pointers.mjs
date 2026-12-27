@@ -36,6 +36,8 @@ assert.equal(exact('za','male_population',31211210,'2026-06-30').value+exact('za
 exact('za','population_census_total',62027503,'2022-02-02/03');
 exact('bf','unemployment_rate',6.5,'2025-S2');exact('rw','unemployment_rate',15.6,'2026-Q3 (August)');
 exact('sn','unemployment_rate',3.2,'2026-Q2');exact('sn','unemployment_rate_broad',19.1,'2026-Q2');
+assert.equal(exact('bi','foreign_citizens_male',33529,'2008').value+exact('bi','foreign_citizens_female',35097,'2008').value,68626);
+assert.equal(exact('bi','foreign_birth_male',82933,'2008').value+exact('bi','foreign_birth_female',89181,'2008').value,172114);
 const cv=exact('cv','foreign_citizens_male',7431,'2021').value+exact('cv','foreign_citizens_female',3444,'2021').value;assert.equal(cv,10875);
 const ngObserved=byIso.ng.census.sources.filter(s=>s.title==='Nigeria Population Projections and Demographic Indicators'&&s.referenceDate==='2006'&&/enumerated population/i.test(s.indicator?.en||''));assert.equal(ngObserved.length,2055);assert.ok(ngObserved.every(s=>s.methodKind==='census_data'));
 

@@ -871,7 +871,11 @@
     "fertility_rate": "bi-census-1435",
     "refugee_stock": "bi-administrative-809",
     "labour_underutilization_lu3": "bi-migration_survey_report-98",
-    "net_personal_transfers": "bi-administrative-16"
+    "net_personal_transfers": "bi-administrative-16",
+    "foreign_citizens_male": "bi-census-1439",
+    "foreign_citizens_female": "bi-census-1440",
+    "foreign_birth_male": "bi-census-1442",
+    "foreign_birth_female": "bi-census-1443"
   },
   "dj": {
     "foreign_birth_male": "dj-census-4",

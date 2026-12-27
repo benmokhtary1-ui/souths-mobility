@@ -39,6 +39,12 @@ const known=new Map([
 // generic. A linked contextual reading is not represented as the original
 // dataset, nor as proof of every conclusion in the claim.
 const contextualReadings={
+ '009':[['UA / AU · African Common Position on Migration and Development (2006)','https://au.int/sites/default/files/pages/32899-file-2._african_common_position_on_migration_and_development-banjul_gambia.pdf'],['UA / AU · Draft Common African Position on the Global Compact (2017)','https://au.int/sites/default/files/newsevents/workingdocuments/33023-wd-english_common_african_position_on_gcom.pdf'],['UA / AU · EX.CL/Dec.1324(XLVIII), §10(ii), revised common position (2026)','https://au.int/sites/default/files/decisions/46189-EX_CL_Decisions_E.pdf#page=39']],
+ '016':[['Czaika & Hobolth (2016) · Do restrictive asylum and visa policies increase irregular migration into Europe?','https://doi.org/10.1177/1465116516633299'],['Czaika & de Haas (2017) · The Effect of Visas on Migration Processes','https://doi.org/10.1111/imre.12261']],
+ '018':[['IFAD · Sending Money Home (2026)','https://www.ifad.org/documents/48415603/51629918/SendingMoneyHome-2026_e.pdf/1573723c-230f-5d4f-3942-2fe8953f6790#page=14']],
+ '023':[['OUA / OAU · AHG/Res.16(I) · Border disputes among African states (1964)','https://archives.au.int/handle/123456789/1092'],['UA / AU · Policy Framework for Pastoralism in Africa (2010)','https://au.int/sites/default/files/documents/30259-doc-pastoral_policy_framework_-_low_res.pdf#page=21']],
+ '053':[['Valletta Summit · Joint political declaration and action plan (2015)','https://www.consilium.europa.eu/en/press/press-releases/2015/11/12/valletta-final-docs/'],['European Commission · EU Emergency Trust Fund for Africa · Governance factsheet','https://home-affairs.ec.europa.eu/system/files/2020-09/2_factsheet_emergency_trust_fund_africa_en.pdf#page=2']],
+
  '007':[['UA / AU · Global African Diaspora Summit Declaration (2012)','https://au.int/sites/default/files/documents/30970-doc-global_diaspora_summit_declaration-e.pdf'],['World Bank · WDI · Remittances','https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT']],
  '014':[['de Haas (2021) · Aspirations–capabilities framework','https://doi.org/10.1186/s40878-020-00210-4'],['IOM · WMR 2024 · ch. 4','https://publications.iom.int/books/world-migration-report-2024-chapter-4']],
  '017':[['de Haas (2010) · Migration and Development','https://doi.org/10.1111/j.1747-7379.2009.00804.x'],['IOM · WMR 2024 · ch. 4','https://publications.iom.int/books/world-migration-report-2024-chapter-4']],

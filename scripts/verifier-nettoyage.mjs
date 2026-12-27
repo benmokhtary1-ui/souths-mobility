@@ -26,6 +26,6 @@ for(const c of countries)assert.ok(existsSync('public/flags/'+c.iso2.toLowerCase
 assert.equal(corridorCases.length,7,'research cases remain archived');
 const summary=JSON.parse(readFileSync('public/data/national-sources/summary.json','utf8'));
 assert.equal(summary.records.length,54);
-assert.equal(summary.totals.observations,106813);
+assert.equal(summary.totals.observations,106947);
 assert.ok(summary.lots.length>0,'research-batch history remains in the documentary register');
-console.log('Nettoyage : 12 emblèmes utilisés, 54 drapeaux, 7 cas archivés, 54 dossiers et 106813 entrées préservés ; aucun visuel référencé ne manque.');
+console.log('Nettoyage : 12 emblèmes utilisés, 54 drapeaux, 7 cas archivés, 54 dossiers et 106947 entrées préservés ; aucun visuel référencé ne manque.');

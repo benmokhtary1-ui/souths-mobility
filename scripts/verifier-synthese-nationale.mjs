@@ -12,7 +12,7 @@ assert.deepEqual(summary,{...nationalRegistrySummary(full),exports:JSON.parse(re
 assert.deepEqual(summary.totals,full.totals);
 assert.deepEqual(nationalTotals,full.totals);
 assert.equal(summary.records.length,54);
-const cases=JSON.parse(readFileSync(base+'divergences.json'));assert.deepEqual(cases,buildNationalDivergences(full.records));assert.equal(cases.length,8);
+const cases=JSON.parse(readFileSync(base+'divergences.json'));assert.deepEqual(cases,buildNationalDivergences(full.records));assert.equal(cases.length,10);
 assert.deepEqual(cases.find(c=>c.iso2==='mr').sources.map(s=>s.value),[125933,141857,116288]);
 assert.deepEqual(cases.find(c=>c.iso2==='dj').sources.map(s=>s.value),[83279,72123,60482,162408]);
 assert.equal(cases.find(c=>c.iso2==='tz').sources[1].observationId,'tz-census-8');
