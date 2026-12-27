@@ -15,15 +15,20 @@ export default function Sources({items=[],lang='fr',note=null,qualifyUnlinked=fa
     if(!label)continue;
     const raw=!source.url&&label.match(/^(.*?)\s*[·—–]\s*(https?:\/\/\S+)$/);
     const ref=raw?{...source,label:raw[1].trim(),url:raw[2],rawCitation:true}:{...source,label};
-    const duplicate=refs.find(r=>r.url===ref.url&&norm(r.label)===norm(ref.label));
-    if(duplicate)continue;
+    // A linked reference supersedes its plain-text twin in either order.
+    // Distinct URLs (including different pages) remain independently citable.
+    const sameLabel=r=>norm(r.label)===norm(ref.label);
+    if(refs.some(r=>sameLabel(r)&&(!ref.url||r.url===ref.url)))continue;
+    if(ref.url){
+      const plain=refs.findIndex(r=>!r.url&&sameLabel(r));
+      if(plain!==-1){refs[plain]=ref;continue;}
+    }
     // Merge the repeated raw URL, retaining differing citation details.
     const link=ref.rawCitation&&refs.find(r=>r.url===ref.url);
     if(link){
       if(!norm(link.label).includes(norm(ref.label))&&!norm(ref.label).includes(norm(link.label)))link.label=ref.label+' · '+link.label;
       else if(ref.label.length>link.label.length)link.label=ref.label;
-    }else if(!ref.url&&refs.some(r=>r.url&&norm(r.label)===norm(ref.label)))continue;
-    else refs.push(ref);
+    }else refs.push(ref);
   }
   if(!refs.length && !note) return null;
   const entry=({url,label},i)=><span className="provenance-item" key={i}>

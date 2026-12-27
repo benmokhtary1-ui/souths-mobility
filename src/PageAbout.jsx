@@ -70,12 +70,6 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => {
 );
 };
 
-const mediaKindStyle = {
-  tv: { dot: 'bg-rose-500', chip: 'bg-rose-50 text-rose-700 border-rose-200' },
-  podcast: { dot: 'bg-violet-500', chip: 'bg-violet-50 text-violet-700 border-violet-200' },
-  press: { dot: 'bg-slate-500', chip: 'bg-slate-100 text-slate-700 border-slate-300' },
-};
-
 const MARQUE_SENS = [
   ['afrique', ['Le continent','The continent'],
     ['Les contours des 54 pays dessinent une seule silhouette.','The outlines of 54 countries form one silhouette.']],
@@ -174,7 +168,6 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
 
       {!methodOpen&&!noteOpen&&<section className="hub-identity-panel" aria-labelledby="identity-panel-title">
         <header className="hub-identity-heading">
-          <span className="essay-kicker">{L('African Mobility Hub','African Mobility Hub')}</span>
           <h2 id="identity-panel-title">{L('Le Hub et son auteur','The Hub and its author')}</h2>
         </header>
         <MarqueExpliquee lang={lang}/>
@@ -267,18 +260,18 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
             </div>
             <ul className="identity-media-list">
             {authorMedia.filter(m => m.year === yr).map((m, idx) => {
-            const st = mediaKindStyle[m.kind] || mediaKindStyle.press;
+
             return (
             <li key={idx} className="identity-media-row">
             <div className="flex flex-wrap items-center gap-2 mb-0.5">
-            <span className={`text-[9px] font-bold uppercase tracking-widest border px-1.5 py-0.5 rounded-sm ${st.chip}`}>{m.outlet}</span>
-            <span className="text-[10px] font-bold text-slate-400 tabular-nums">{tr(m.date, lang)}</span>
+            <span className="identity-outlet">{m.outlet}</span>
+            <span className="identity-date">{tr(m.date, lang)}</span>
             </div>
             {m.url ? (
             /* Une video ne se signale pas comme un article : quand le lien
                mene a YouTube, le libelle le dit et l’icone change. */
             <a href={m.url} target="_blank" rel="noopener noreferrer"
-            className="text-xs text-slate-700 leading-relaxed hover:text-rose-800 hover:underline inline-flex items-start gap-1.5">
+            className="text-xs text-slate-700 leading-relaxed identity-work-link inline-flex items-start gap-1.5">
             {tr(m.title, lang)}
             {m.kind==='tv'||m.kind==='podcast'||/youtu\.?be/.test(m.url)
               ? <span className="surtitre not-italic inline-flex items-center gap-1 shrink-0 mt-0.5" style={{ color: 'var(--accent-deep)' }}>

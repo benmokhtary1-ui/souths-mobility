@@ -464,3 +464,144 @@
   html body main#contenu#contenu[data-section] .national-advanced .national-profile-filter {grid-template-columns:minmax(0,1fr)}
   html body main#contenu#contenu[data-section] .national-advanced select {font-size:1rem}
 }
+
+/* Shared interaction states. The cover, maps, legends and data status
+   indicators keep their own visual semantics. */
+@media screen {
+  :root {
+    --amh-action:#105a44;
+    --amh-action-hover:#0a4635;
+    --amh-action-text:#fffdf8;
+    --amh-action-border:#105a44;
+    --amh-field-line:#91aaa0;
+    --amh-control-radius:.625rem;
+    --amh-panel-radius:.75rem;
+    --amh-link-rule:color-mix(in srgb,var(--editorial-jade) 48%,transparent);
+    --amh-motion:150ms ease-out;
+  }
+  :root[data-theme=nuit] {
+    --amh-action:#215940;
+    --amh-action-hover:#286b50;
+    --amh-action-border:#79b79c;
+    --amh-field-line:#658b7d;
+  }
+  html body main#contenu[data-section] {
+    --paper-sunk:var(--pastel-neutral);
+    --accent-lavis:var(--pastel-jade);
+    --amh-panel-radius:.75rem;
+  }
+
+  /* Secondary actions, selectors, downloads and chapter navigation. */
+  html body main#contenu#contenu[data-section] :is(
+    .section-switch,.profile-tabs,.source-reading-views,.national-observation-mode,
+    .resource-index,.stay-toggle,.study-controls,.national-pagination,.table-shifts
+  )>:is(button,a),
+  html body main#contenu#contenu[data-section] :is(
+    .reading-index li>a,.atlas-tools .browse-atlas,.national-compare-controls .sheet-launch,
+    .national-filter-export button,.citation-permalink,.citation-copy,
+    .download-actions :is(a[download],button),.barre-section-csv,.barre-section-pdf
+  ){
+    border:1px solid var(--amh-field-line)!important;
+    border-radius:var(--amh-control-radius)!important;
+    background:var(--paper-raised)!important;color:var(--editorial-jade)!important;
+    font-weight:600!important;line-height:1.3!important;letter-spacing:normal!important;
+    min-height:var(--amh-control-height)!important;
+    text-decoration:none!important;box-shadow:none!important;
+    transition:background-color var(--amh-motion),border-color var(--amh-motion),color var(--amh-motion)!important;
+  }
+  html body main#contenu#contenu[data-section] :is(
+    .section-switch,.profile-tabs,.source-reading-views,.national-observation-mode,
+    .resource-index,.stay-toggle,.study-controls
+  )>:is(button,a):is([aria-current=page],[aria-current=true],[aria-pressed=true],[aria-selected=true],[data-actif=true]),
+  html body main#contenu#contenu[data-section] :is(.page-downloads .download-actions,.national-filter-export,.citation-body,.fiche-pied) :is(.barre-section-pdf,.citation-copy,button.bg-slate-900){
+    color:var(--amh-action-text)!important;background:var(--amh-action)!important;
+    border-color:var(--amh-action-border)!important;font-weight:700!important;
+    box-shadow:none!important;text-decoration:none!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-observation-mode,.resource-index,.study-controls,.download-actions) :is(a,button)>:is(span,svg):not(.sr-only){
+    color:inherit!important;
+  }
+  html body main#contenu#contenu[data-section] .reading-index li>a {
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:.45rem .7rem!important;border-color:var(--rule)!important;
+    font-size:var(--compact-size)!important;
+  }
+  html body main#contenu#contenu[data-section] .reading-index li::before,
+  html body main#contenu#contenu[data-section] .reading-index li::after {content:none!important}
+  html body main#contenu#contenu[data-section] .reading-index ul {gap:.38rem!important}
+  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-pagination,.download-actions,.table-shifts,.national-observation-mode) button:is(:disabled,[aria-disabled=true]){
+    opacity:.55!important;cursor:default!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.control-select,.national-register-controls,.national-compare-controls,.atlas-tools,.national-page-jump,.control-disclosure) :is(select,input[type=number]){
+    background-color:var(--paper-raised)!important;color:var(--ink)!important;
+    border:1px solid var(--amh-field-line)!important;border-radius:var(--amh-control-radius)!important;
+    min-height:var(--amh-control-height)!important;box-shadow:none!important;
+  }
+
+  /* Keep the text link distinct from a control, with one underline. */
+  html body main#contenu#contenu[data-section] :is(
+    .provenance-item>a,.framing-references li a,.national-document a,.permanent-link,
+    .observation-cite,.citation-actions a,.home-editorial-cite,.identity-work-link,
+    .framing-copy p a:not(.project-analysis-link),.national-coverage-note a,.national-country-card a:not([download])
+  ){
+    color:var(--editorial-jade)!important;
+    text-decoration:underline solid var(--amh-link-rule) 1px!important;
+    text-underline-offset:.2em!important;text-decoration-skip-ink:auto;
+    font-style:normal!important;border-block-end:0!important;box-shadow:none!important;
+    transition:text-decoration-color var(--amh-motion)!important;
+  }
+  html body main#contenu#contenu[data-section] .provenance .reference-tail {text-decoration:inherit!important}
+  html body main#contenu#contenu[data-section] .provenance {
+    border:0!important;background:transparent!important;box-shadow:none!important;
+    padding:.35rem 0 0!important;margin-block:.38rem 0!important;
+    font-size:var(--reference-size)!important;line-height:1.4!important;
+  }
+  html body main#contenu#contenu[data-section] .provenance .provenance-lbl{
+    font-size:inherit!important;font-weight:650!important;color:var(--ink-soft)!important;
+    letter-spacing:normal!important;text-transform:none!important;font-style:normal!important;
+  }
+  html body main#contenu#contenu[data-section] .provenance .source-list .provenance-item{margin:0!important}
+  html body main#contenu#contenu[data-section] .provenance .source-list{row-gap:.24rem!important}
+
+  /* One boundary at a transition. No second line inside the heading. */
+  html body main#contenu#contenu[data-section] :is(.page-downloads,.framing-references,.framing-passage,.national-document,.national-compare,.national-profile-sources,.au-chapter-heading){
+    border-block-start:1px solid var(--rule)!important;
+    box-shadow:none!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.framing-passage,.national-document,.national-compare,.national-profile-sources,.framing-references,.au-chapter-heading,.amh-download-heading)>:is(h2,h3,h4){
+    border:0!important;box-shadow:none!important;background:transparent!important;
+  }
+  html body main#contenu#contenu[data-section] .page-downloads+.next-reading {
+    border:0!important;margin-block-start:0!important;padding-block-start:0!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.national-register-controls,.national-compare-controls,.national-country-card,.national-pair-headlines>article,.control-disclosure,.home-metric-tile,.reading-guide-lines>li,.claim-carousel-current,.chapter-figure){
+    border-radius:var(--amh-panel-radius)!important;box-shadow:none!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.reading-guide-lines>li,.home-metric-tile,.national-country-card){
+    border:1px solid var(--rule)!important;background:var(--paper-raised)!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.national-country-card>header,.library-collection-heading,.glossary-collection>.gloss-category-title,.treaty-overview>h3,.fiche-mvt>.profile-title){
+    background:transparent!important;box-shadow:none!important;border:0!important;
+    color:var(--editorial-jade)!important;padding-inline:0!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.identity-outlet,.identity-date){
+    font-size:var(--reference-size)!important;line-height:1.4;letter-spacing:normal;
+    color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  }
+  html body main#contenu#contenu[data-section] .identity-outlet{font-weight:650;color:var(--editorial-jade)}
+  html body main#contenu#contenu[data-section] :is(.section-switch,.reading-index,.download-actions,.national-pagination,.national-observation-mode,.profile-tabs,.study-controls,.table-shifts,.control-disclosure) :is(a,button,input,summary,select):focus-visible{
+    outline:2px solid var(--editorial-jade)!important;outline-offset:3px!important;
+  }
+}
+@media screen and (hover:hover){
+  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.source-reading-views,.national-observation-mode,.resource-index,.stay-toggle,.study-controls,.national-pagination,.table-shifts,.reading-index li,.download-actions)>:is(button,a):not(:disabled,[aria-disabled=true],[aria-current=page],[aria-current=true],[aria-pressed=true],[aria-selected=true],[data-actif=true],.barre-section-pdf):hover,
+  html body main#contenu#contenu[data-section] :is(.home-metric-tile,.reading-guide-lines>li,.national-country-card,.citation-permalink,.atlas-tools .browse-atlas,.national-compare-controls .sheet-launch):hover{
+    border-color:var(--editorial-jade)!important;background:var(--pastel-jade)!important;
+    color:var(--editorial-jade)!important;box-shadow:none!important;
+  }
+  html body main#contenu#contenu[data-section] :is(.page-downloads .download-actions,.citation-body) :is(.barre-section-pdf,.citation-copy):enabled:hover{background:var(--amh-action-hover)!important}
+  html body main#contenu#contenu[data-section] :is(.provenance-item>a,.framing-references li a,.national-document a,.permanent-link,.observation-cite,.citation-actions a,.home-editorial-cite,.identity-work-link):hover{text-decoration-color:currentColor!important}
+}
+@media screen and (prefers-reduced-motion:reduce){
+  html body main#contenu#contenu[data-section] :is(a,button,summary,select,input,.home-metric-tile,.reading-guide-lines>li){transition:none!important;animation:none!important}
+}
