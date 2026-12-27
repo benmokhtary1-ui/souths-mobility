@@ -1048,16 +1048,12 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 
 /* Pastel surfaces: quiet, legible in both reading themes. */
 @media screen{
- :root{--pastel-jade:#eaf4ee;--pastel-sand:#f5efe3;--pastel-blue:#edf2f4;--pastel-rose:#f6eeea;--pastel-neutral:#f4f2eb}
- :root[data-theme=nuit]{--pastel-jade:#1a3730;--pastel-sand:#302e25;--pastel-blue:#22343c;--pastel-rose:#362c2a;--pastel-neutral:#202f2a}
- #contenu[data-section=home] .home-project-note>.home-key-figures{grid-area:example;margin:0;padding:.8rem;background:var(--paper-raised);border:1px solid var(--rule);border-radius:.4rem;align-self:start;min-width:0}
- #contenu[data-section=home] .home-key-figures h3{font-size:calc(1.18rem*var(--corps,1))!important;line-height:1.25;margin:0 0 .65rem;color:var(--ink)}
+ :root{--pastel-jade:#eaf4ee;--pastel-neutral:#f1f3ed;--pastel-sand:#f7f0e5;--pastel-blue:var(--pastel-jade);--pastel-rose:var(--pastel-jade)}
+ :root[data-theme=nuit]{--pastel-jade:#1a3730;--pastel-neutral:#1b302a;--pastel-sand:#302b25}
+
  #contenu[data-section=home] .home-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}
- #contenu[data-section=home] .home-metric-tile{position:relative;display:flex;flex-direction:column;gap:.24rem;min-width:0;padding:.62rem .58rem;border:1px solid var(--rule);border-radius:.3rem;color:var(--ink)!important;text-decoration:none!important;box-shadow:none;line-height:1.28;overflow-wrap:anywhere}
- #contenu[data-section=home] .home-metric-tile[data-tone=jade]{background:var(--pastel-jade)}
- #contenu[data-section=home] .home-metric-tile[data-tone=sand]{background:var(--pastel-sand)}
- #contenu[data-section=home] .home-metric-tile[data-tone=blue]{background:var(--pastel-blue)}
- #contenu[data-section=home] .home-metric-tile[data-tone=rose]{background:var(--pastel-rose)}
+ #contenu[data-section=home] .home-metric-tile{position:relative;background:var(--paper-raised);display:flex;flex-direction:column;gap:.24rem;min-width:0;padding:.62rem .58rem;border:1px solid var(--rule);border-radius:.3rem;color:var(--ink)!important;text-decoration:none!important;box-shadow:none;line-height:1.28;overflow-wrap:anywhere}
+
  #contenu[data-section=home] .home-metric-tile strong{font-variant-numeric:tabular-nums;font-size:calc(clamp(1.05rem,1.65vw,1.45rem)*var(--corps,1));line-height:1.1;color:var(--editorial-jade);letter-spacing:-.024em;padding-right:.5rem}
  #contenu[data-section=home] .home-metric-tile span{font-size:var(--compact-size);color:var(--ink);font-weight:600}
  #contenu[data-section=home] .home-metric-tile small{font-size:var(--reference-size);color:var(--ink-soft);margin-top:auto}
@@ -1065,8 +1061,8 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu[data-section=home] .home-metric-tile:is(:hover,:focus-visible){border-color:var(--editorial-jade);outline:2px solid var(--editorial-jade);outline-offset:1px}
  #contenu[data-section=home] .home-key-figures>p{font-size:var(--reference-size);line-height:1.4;color:var(--ink-soft);margin:.6rem 0 0!important}
  #contenu[data-section=home] .project-reading-guide .reading-guide-lines{gap:.35rem}
- #contenu[data-section=home] .project-reading-guide .reading-guide-lines li{border:1px solid var(--rule);border-radius:.3rem;background:var(--pastel-jade)}
- #contenu[data-section=home] .project-reading-guide .reading-guide-lines li:nth-child(2n){background:var(--pastel-neutral)}
+ #contenu[data-section=home] .project-reading-guide .reading-guide-lines li{border:1px solid var(--rule);border-radius:.3rem;background:var(--paper-raised)}
+
  html body #contenu[data-section=home] .project-reading-guide .reading-guide-lines li>a[href]{padding:.65rem .8rem}
 }
 @media screen and (max-width:420px){
@@ -1096,15 +1092,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen{
  html body #contenu .reading-index{gap:.35rem .65rem;align-items:center;padding:.34rem 0 .55rem}
  html body #contenu .reading-index ul{gap:.28rem .38rem;align-items:stretch}
- html body #contenu .reading-index a{min-height:30px;padding:.24rem .5rem;background:var(--pastel-neutral);border:1px solid var(--rule);border-radius:.28rem;text-decoration:none!important;line-height:1.2;color:var(--accent-deep)}
- html body #contenu .reading-index a:is(:hover,:focus-visible){border-color:var(--editorial-jade);text-decoration:underline!important}
- html body #contenu .section-switch>.couche-btn:not([aria-current=page]):not([aria-pressed=true]):not([data-actif=true]),
- html body #contenu .source-reading-views>a:not([aria-current=page]),
- html body #contenu.reader .profile-tabs>button:not([aria-pressed=true]):not([data-actif=true]){background:var(--pastel-neutral)!important;border-color:var(--rule)!important}
- html body #contenu .mobility-subnav>.couche-btn:nth-child(1):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-jade)!important}
- html body #contenu .mobility-subnav>.couche-btn:nth-child(2):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-sand)!important}
- html body #contenu .mobility-subnav>.couche-btn:nth-child(3):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-blue)!important}
- html body #contenu .mobility-subnav>.couche-btn:nth-child(4):not([aria-current=page]):not([data-actif=true]){background:var(--pastel-rose)!important}
  html body #contenu:not([data-section=home]) .page-downloads{background:var(--pastel-neutral)!important;border:1px solid var(--rule)!important;border-radius:.35rem!important;padding:.7rem .75rem!important}
 }
 
@@ -1130,9 +1117,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu#contenu[data-section=atlas] .atlas-insight{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
  #contenu[data-section=atlas] .map-reading{background:var(--pastel-neutral)!important;border-color:var(--rule)!important}
  html body #contenu.reader .fiche-mvt>.profile-title{background:var(--pastel-jade);padding:.45rem .6rem!important;border-radius:0 .3rem .3rem 0}
- html body #contenu.reader .fiche-mvt[data-mvt=m1]>.profile-title{background:var(--pastel-blue)}
- html body #contenu.reader .fiche-mvt[data-mvt=m3]>.profile-title{background:var(--pastel-sand)}
- html body #contenu.reader .fiche-mvt[data-mvt=m4]>.profile-title{background:var(--pastel-rose)}
+
  #contenu .national-documentary-register .national-document>header{background:var(--pastel-neutral);border-block-end:1px solid var(--rule);padding:.5rem .6rem}
 }
 
@@ -1144,13 +1129,13 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .bilateral-focal .bilateral-feature{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
  #contenu .bilateral-focal .bilateral-reverse{background:var(--pastel-neutral)!important}
  #contenu .bilateral-explore>summary{background:var(--pastel-jade);border-radius:.25rem}
- #contenu #labour-series .labour-composition{background:var(--pastel-sand)!important;border-color:var(--rule)!important}
- #contenu #labour-remittances .mobility-compare>figure{background:var(--pastel-sand);border:1px solid var(--rule);border-radius:.35rem;padding:.6rem}
- #contenu #forced-stock{background:var(--pastel-blue)!important;border-color:var(--rule)!important}
- #contenu #forced-country-ranking .population-selector{background:var(--pastel-blue);padding:.42rem .6rem;border-radius:.3rem;border:1px solid var(--rule)}
- #contenu #climate-stock{background:var(--pastel-rose)!important;border-color:var(--rule)!important}
- #contenu #climate-country-ranking .control-and-count{background:var(--pastel-rose);padding:.45rem .6rem;border-radius:.3rem;border:1px solid var(--rule)}
- #contenu .strategic-reading .strategic-figure{background:var(--pastel-sand)!important;border-color:var(--rule)!important}
+ #contenu #labour-series .labour-composition{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu #labour-remittances .mobility-compare>figure{background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.35rem;padding:.6rem}
+ #contenu #forced-stock{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu #forced-country-ranking .population-selector{background:var(--pastel-jade);padding:.42rem .6rem;border-radius:.3rem;border:1px solid var(--rule)}
+ #contenu #climate-stock{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
+ #contenu #climate-country-ranking .control-and-count{background:var(--pastel-jade);padding:.45rem .6rem;border-radius:.3rem;border:1px solid var(--rule)}
+ #contenu .strategic-reading .strategic-figure{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
 }
 
 /* 05 | Governance: a quiet register of legal texts, commitments and
@@ -1166,7 +1151,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu #gcm-legal .counterpoint-heading,#contenu #gcm-african-position .counterpoint-heading,#contenu #gcr-african-context .counterpoint-heading,#contenu #sdg-african-context .counterpoint-heading{background:var(--pastel-jade);padding:.5rem .6rem;border-radius:.3rem}
  #contenu .objective-register .objective-number{background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.25rem;padding:.22rem .35rem;color:var(--editorial-jade)}
  html body main#contenu[data-section=governance] .objective-list--refugees{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
- #contenu .objective-list--refugees>li{background:var(--pastel-blue);border:1px solid var(--rule)!important;border-radius:.35rem;padding:.65rem .7rem!important;min-width:0}
+ #contenu .objective-list--refugees>li{background:var(--pastel-jade);border:1px solid var(--rule)!important;border-radius:.35rem;padding:.65rem .7rem!important;min-width:0}
 }
 @media screen{
  html body main#contenu[data-section=governance] .objective-list--refugees li>div{grid-template-columns:minmax(0,1fr);gap:.18rem}
@@ -1179,8 +1164,8 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen{
  #contenu[data-section=about] .framing-copy>.project-reading-guide{background:var(--pastel-jade);border:1px solid var(--rule)!important;border-radius:.4rem;padding:clamp(.8rem,2vw,1.15rem)!important}
  #contenu #story-geography .chapter-figure{background:var(--pastel-jade)!important}
- #contenu #story-rights .chapter-figure{background:var(--pastel-blue)!important}
- #contenu #story-integration .chapter-figure{background:var(--pastel-sand)!important}
+ #contenu #story-rights .chapter-figure{background:var(--pastel-jade)!important}
+ #contenu #story-integration .chapter-figure{background:var(--pastel-jade)!important}
  #contenu #story-knowledge .chapter-figure{background:var(--pastel-neutral)!important}
  #contenu #method-conventions dl>div>dt{background:var(--pastel-jade);padding:.4rem .55rem;border-radius:.25rem}
  #contenu #method-data-sources>h3{background:var(--pastel-neutral);padding:.42rem .6rem;border-radius:.25rem}
@@ -1203,7 +1188,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    axis; analytic pages keep their native full-width figures within that same
    axis. Navigation retains its wider utility grid. */
 @media screen {
- :root{--amh-content-axis:64rem;--amh-essay-axis:48rem;--amh-control-radius:.4rem}
+ :root{--amh-content-axis:64rem;--amh-essay-axis:48rem}
  html body main#contenu[data-section],html body main#contenu.reader.profile-page,
  html body footer>.max-w-7xl{
    max-width:calc(var(--amh-content-axis) + 2 * var(--amh-gutter))!important;
@@ -1213,8 +1198,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    display:block!important;max-width:100%!important;
  }
  html body main#contenu[data-section=atlas] header.page-bandeau:not(.hub-front) .relative>p{margin:.2rem 0 0!important}
- /* Related pages use one understated button family, with the existing
-    analytic pastel tints and dark jade active state. */
+ /* Shared navigation geometry. */
  html body #contenu[data-section] nav.section-switch>.couche-btn,
  html body #contenu .source-reading-views>a,
  html body #contenu.reader.profile-page .profile-tabs>button{
@@ -1225,18 +1209,9 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu.reader.profile-page .profile-tabs{
    box-shadow:none!important;border-block-end:1px solid var(--rule)!important
  }
- /* Jump links are textual wayfinding rather than a second bank of buttons. */
+ /* Reading index spacing. */
  html body #contenu:not([data-section=home]) .reading-index{
    border:0;gap:.15rem .75rem;padding:.3rem 0 .4rem!important;
- }
- html body #contenu:not([data-section=home]) .reading-index ul{gap:.04rem .65rem!important}
- html body #contenu:not([data-section=home]) .reading-index a{
-   border:0!important;background:transparent!important;border-radius:.16rem;
-   min-height:30px;padding:.2rem .08rem!important;text-decoration:underline!important;
-   text-decoration-thickness:1px!important;text-underline-offset:.22em;line-height:1.28;
- }
- html body #contenu:not([data-section=home]) .reading-index a:is(:hover,:focus-visible){
-   background:var(--pastel-jade)!important;color:var(--accent-deep)!important;
  }
  /* The map and its observation pane read as a single surface rather than
     a mint card floating above a large white gap. */
@@ -1283,8 +1258,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 }
 @media screen and (max-width:640px){
  html body #contenu:not([data-section=home]) .reading-index{gap:.15rem .35rem}
- html body #contenu:not([data-section=home]) .reading-index ul{gap:0 .55rem!important}
- html body #contenu:not([data-section=home]) .reading-index a{min-height:28px}
  html body #contenu[data-section] nav.section-switch>.couche-btn{padding:.35rem .25rem!important;min-height:44px}
 }
 @media screen and (min-width:700px){

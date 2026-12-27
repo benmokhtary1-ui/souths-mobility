@@ -22,13 +22,13 @@ const guideText={
     title:'Comment utiliser le Hub',
     longHeadings:['Les données et leurs définitions','Explorer et comparer','Comprendre les mobilités et leurs politiques','Approfondir, citer et télécharger'],
     short:[
-      ['Les cinq rubriques articulent l’étude des données des 54 pays, l’analyse des mobilités africaines et celle des politiques qui les encadrent.'],
-      [['evidence','Preuves et données'],' : Cette rubrique confronte les affirmations du débat public aux sources et donne accès aux données comparables et téléchargeables.'],
-      [['atlas','Atlas'],' : Les cartes situent les indicateurs dans l’espace, tandis que les fiches nationales en précisent les dimensions démographiques, géographiques, économiques et juridiques.'],
-      [['corridors','Mobilités'],' : Les dossiers thématiques étudient les corridors, la migration de travail, les transferts, les déplacements contraints et les mobilités environnementales.'],
-      [['governance','Gouvernance'],' : Cette rubrique examine les institutions, les engagements juridiques, les droits de circulation et les règles de séjour.'],
-      [['about','À propos'],' : La présentation introduit le projet. La note de cadrage intégrale, la méthode, la bibliothèque et le glossaire sont accessibles directement.'],
-      ['Avant de citer ou de télécharger un chiffre, il convient de vérifier sa source, sa date, son unité et son champ. Une donnée absente ne vaut pas zéro.']
+      ['Par où commencer pour explorer les 54 pays ?'],
+      [['evidence','Preuves et données'],' : Vérifier une affirmation ou télécharger les données.'],
+      [['atlas','Atlas'],' : Situer un indicateur sur la carte et ouvrir une fiche pays.'],
+      [['corridors','Mobilités'],' : Étudier les corridors, le travail, les transferts et les déplacements liés aux conflits ou au climat.'],
+      [['governance','Gouvernance'],' : Retrouver un traité et examiner les règles de circulation et de séjour.'],
+      [['about','À propos'],' : Lire la note de cadrage et la méthode, consulter le glossaire et la bibliothèque.'],
+      ['Avant de citer un chiffre, vérifiez sa date, son unité et sa source. Une donnée absente ne vaut pas zéro.']
     ],
     long:[
       ['Le Hub rassemble les recensements, enquêtes, rapports et données administratives des 54 pays étudiés. Pour une mesure nationale, il privilégie le producteur du pays ; les séries africaines et internationales éclairent les comparaisons et les phénomènes que les sources nationales ne couvrent pas. Les valeurs sont conservées avec leur définition, leur année, leur unité et leur population de référence. Un effectif par nationalité ne se confond pas avec un effectif par lieu de naissance ; une estimation harmonisée peut différer du recensement. Une donnée non disponible ne signifie pas zéro. Le stock migratoire mondial ne mesure que les migrants internationaux à une date donnée, et non l’ensemble des mobilités humaines. Les comparaisons mondiales et africaines précisent toujours le périmètre retenu.'],
@@ -41,13 +41,13 @@ const guideText={
     title:'How to use the Hub',
     longHeadings:['Data and definitions','Explore and compare','Understand mobility and policy','Research, cite and download'],
     short:[
-      ['Five sections connect evidence from the 54 countries with the analysis of African mobility and the policies governing it.'],
-      [['evidence','Evidence and data'],': This section examines public claims against their sources and provides access to comparable, downloadable data.'],
-      [['atlas','Atlas'],': Maps situate indicators geographically, while country profiles clarify demographic, geographical, economic and legal dimensions.'],
-      [['corridors','Mobility'],': The thematic studies examine corridors, labour migration, remittances, forced displacement and environmental mobility.'],
-      [['governance','Governance'],': This section examines institutions, legal commitments, movement rights and residence rules.'],
-      [['about','About'],': The overview introduces the project. The full framing essay, methodology, library and glossary are directly accessible.'],
-      ['Before citing or downloading a figure, check its source, date, unit and scope. Missing data do not mean zero.']
+      ['Where should you start when exploring the 54 countries?'],
+      [['evidence','Evidence and data'],': Check a claim or download data.'],
+      [['atlas','Atlas'],': Map an indicator and open a country profile.'],
+      [['corridors','Mobility'],': Explore corridors, work, remittances and displacement linked to conflict or climate.'],
+      [['governance','Governance'],': Find a treaty and examine rules on movement and residence.'],
+      [['about','About'],': Read the framing essay and methods, or consult the glossary and library.'],
+      ['Check the date, unit and source before quoting a figure. A missing value is not zero.']
     ],
     long:[
       ['The Hub brings together censuses, surveys, reports and administrative data from the 54 countries studied. For a national measure, it prioritises the country’s own producer; African and international series inform comparisons and phenomena not covered by national sources. Values retain their definition, year, unit and reference population. A citizenship count differs from a birthplace count; a harmonised estimate can differ from the census. Missing data do not mean zero. The world migrant stock measures international migrants at a reference date, not human mobility as a whole. Global and African comparisons always specify the scope used.'],
