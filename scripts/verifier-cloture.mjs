@@ -4,10 +4,28 @@ import {readingGuide} from '../src/data/projectGuide.js';
 import {auCommonPositions,auProgrammeRows,auAgencyRows} from '../src/data/auGovernanceRegister.js';
 import {libraryData} from '../src/data/library.js';
 import {globalContext,WORLD_CONTEXT} from '../src/data/globalContext.js';
+import {canonical,aliases,redirectRules,expectedVercelConfig} from './routage-public.mjs';
 const read=p=>readFileSync(p,'utf8');
 const conf=JSON.parse(read('vercel.json'));
 assert.ok(conf.cleanUrls);
-assert.ok(conf.rewrites.every(r=>r.source.startsWith('/:lang(fr|en)/:section(')));
+assert.equal(conf.rewrites,undefined,'Unknown URLs must not rewrite to the homepage');
+assert.deepEqual(conf,expectedVercelConfig(conf),'Regenerate public redirects: node scripts/routage-public.mjs --write');
+assert.ok(redirectRules.length<1024,'Keep redirects within deployment budget');
+assert.equal(canonical.size,304);
+for(const [alias,destination] of aliases){assert.ok(!canonical.has(alias));assert.ok(canonical.has(destination));}
+for(const [alias,destination] of Object.entries({
+ '/fr/pays/tchad':'/fr/atlas/tchad','/en/countries/maroc':'/en/atlas/morocco','/fr/atlas/morocco':'/fr/atlas/maroc',
+ '/fr/ressources/bibliotheque':'/fr/a-propos/bibliotheque','/en/methodology':'/en/about/method',
+ '/fr/mobilites/contraintes':'/fr/mobilites','/en/governance/union-africaine':'/en/governance',
+ '/fr/evidence/002':'/fr/verification/002'
+}))assert.equal(aliases.get(alias),destination);
+for(const unknown of ['/fr/atlas/pays-inexistant','/fr/pays/pays-inexistant','/en/evidence/058','/en/evidence/999','/fr/mobilites/inconnu','/fr/gouvernance/inconnu','/fr/a-propos/inconnu','/fr/donnees/inconnu','/data/missing.json'])
+ assert.ok(!canonical.has(unknown)&&!aliases.has(unknown),unknown);
+const error=read('public/404.html');
+assert.ok(error.includes('name="robots" content="noindex,follow"'));
+assert.ok(error.includes('href="/fr/accueil"')&&error.includes('href="/en/home"'));
+assert.doesNotMatch(read('vite.config.js'),/copyFileSync.*404/);
+console.log(canonical.size+' pages canoniques, '+aliases.size+' alias, '+redirectRules.length+' redirections ; 404 dédiée.');
 assert.ok(conf.redirects.some(r=>r.source==='/fr/verification/001'&&r.destination==='/fr/verification'));
 for(const lang of ['fr','en']){
  const g=readingGuide(lang);
