@@ -599,7 +599,8 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
   // ========================================================================
   // 2. LES CADRES ET TEXTES FONDAMENTAUX DE L’UNION AFRICAINE
   // ========================================================================
-  const depositsFor = (key, effectiveDate) => {
+  const treatyDate=(iso,locale)=>new Date(iso+'T00:00:00Z').toLocaleDateString(locale,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const depositsFor = (key, effectiveDate) => {
     const list = treatyLists[key];
     const countries = Object.values(countryData).flat();
     return [{
@@ -607,17 +608,17 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
       total: countries.length,
       effectiveDate,
       source: list.url,
-      label: { fr: 'pays · liste UA du '+list.asOf, en: 'countries · AU list dated '+list.asOf }
+      label: { fr: 'pays · liste de l’UA du '+treatyDate(list.asOf,'fr-FR'), en: 'countries · AU list dated '+treatyDate(list.asOf,'en-GB') }
     }];
   };
   const auFrameworks = [
     {
-      title: { fr: "L’Agenda 2063 & STYIP (2024-2033)", en: "Agenda 2063 & STYIP (2024-2033)" },
+      title: { fr: "Agenda 2063 et deuxième plan décennal (2024–2033)", en: "Agenda 2063 and the Second Ten-Year Implementation Plan (2024–2033)" },
       source:'https://www.au.int/sites/default/files/Agenda%202063%20STYIP%20Feb%202024%20Launch%20Version_0.pdf#page=33',
       tag: {fr:'Planification continentale',en:'Continental planning'},
       desc: {
-        fr: "Adopté en 2015, c’est le grand parapluie stratégique de l’Union. Son second plan décennal de mise en œuvre (STYIP) fait de la libre circulation un levier de développement.",
-        en: "Adopted in 2015, it is the Union’s overarching strategic umbrella. Its Second Ten-Year Implementation Plan (STYIP) makes free movement a lever of development."
+        fr: "Dans l’Agenda 2063, adopté en 2015, l’Union africaine associe l’intégration du continent à la possibilité de circuler d’un pays à l’autre. Son deuxième plan décennal de mise en œuvre (STYIP) reprend cette priorité.",
+        en: "In Agenda 2063, adopted in 2015, the African Union links continental integration to people’s ability to move between countries. Its Second Ten-Year Implementation Plan (STYIP) carries that priority forward."
       },
       article: {
         ref: { fr: "Aspiration N°2 (Agenda 2063)", en: "Aspiration N°2 (Agenda 2063)" },
@@ -673,7 +674,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
     {
       title: { fr: "La Convention de l’OUA sur les Réfugiés (1969)", en: "The OAU Refugee Convention (1969)" },
       sourceKey:"refugees_1969",
-      tag: { fr: "Asile Élargi", en: "Broadened Asylum" },
+      tag: { fr: "Définition élargie du réfugié", en: "Broader refugee definition" },
       stats: depositsFor('refugees_1969','1974-06-20'),
       desc: {
         fr: "La Convention de l’OUA reprend les critères de la Convention de 1951 et étend la protection à certaines personnes contraintes de quitter leur pays en raison d’événements qui troublent gravement l’ordre public, y compris dans une partie du territoire.",
@@ -1118,7 +1119,7 @@ const TabGovernance = ({ text, lang, activeSdgzTab, setActiveSdgzTab, expandedRe
                                   <a className="text-xs font-bold text-slate-500" href={stat.source} target="_blank" rel="noopener noreferrer">/ {stat.total} {tr(stat.label,lang)} ↗</a>
                                 </div>
                                 <span className={`text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-sm border shrink-0 ${inForce ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700'}`}>
-                                  {inForce ? tr({fr:'En vigueur depuis le ',en:'In force since '},lang)+stat.effectiveDate : tr({fr:'Seuil de 15 dépôts non atteint',en:'15-deposit threshold not reached'},lang)}
+                                  {inForce ? tr({fr:'En vigueur depuis le ',en:'In force since '},lang)+treatyDate(stat.effectiveDate,lang==='en'?'en-GB':'fr-FR') : tr({fr:'Seuil de 15 dépôts non atteint',en:'15-deposit threshold not reached'},lang)}
                                 </span>
                               </div>
 
