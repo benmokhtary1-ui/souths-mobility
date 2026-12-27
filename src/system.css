@@ -115,12 +115,6 @@
   .source-list .provenance-item+.provenance-item {margin-top:.32rem}
   html body :is(#contenu[data-section],.reader) .provenance details {border:0; padding:0; margin:0; background:none}
   html body :is(#contenu[data-section],.reader) .provenance details>summary {width:fit-content; padding:.55rem 0!important}
-  html body #contenu .agency-directory {overflow:hidden}
-  .agency-row {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr) minmax(0,2fr); align-items:start; gap:1rem; padding:1.1rem var(--hub-pad); text-align:start}
-  .agency-row+.agency-row {border-top:1px solid var(--rule)}
-  .agency-row>div>span {display:block; font-size:var(--compact-size);line-height:1.4;color:var(--ink-soft);margin-top:.24rem}
-  .agency-row h4,.agency-row p {margin:0}
-  html body #contenu .agency-row .provenance {margin-top:.5rem;border-top:none;padding-top:0}
 }
 @media screen {
   #contenu .atlas-jump {display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:.4rem 1rem; padding:1rem 1.15rem; min-height:3rem; font-size:var(--compact-size); color:var(--accent-deep); text-decoration:none; text-align:start; margin-block:.8rem}
@@ -148,8 +142,6 @@
 }
 @media screen and (max-width:850px) {
   #contenu .atlas-routes {grid-template-columns:minmax(0,1fr)}
-  #contenu .agency-row {grid-template-columns:minmax(0,1fr) minmax(0,.75fr); gap:.65rem}
-  .agency-row>div:last-child {grid-column:1/-1}
   html body #contenu[data-section] .grid:has(>.hub-card) {grid-auto-rows:auto}
   html body #contenu .atlas-route-stage svg,html body #contenu .carte-continent>svg[data-cadre] { height:clamp(22rem,112vw,34rem)!important; padding:.5rem }
   html body #contenu .section-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem}
@@ -160,8 +152,6 @@
 @media screen and (max-width:540px) {
   html body #contenu[data-section] .barre-section>* {flex:1 1 9rem;min-width:0}
   html body #contenu[data-section] .section-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  html body #contenu .agency-row {grid-template-columns:1fr}
-  .agency-row>div:nth-child(2) {display:flex;gap:.5rem;flex-wrap:wrap;font-size:var(--reference-size);align-items:baseline}
   html body :is(#contenu[data-section],.reader) .provenance {grid-template-columns:1fr;gap:.18rem}
 }
 @media print {
@@ -191,8 +181,6 @@
   html body main#contenu[data-section] .gov-content :is(h3,h2).mb-6 {margin-bottom:.85rem!important}
   html body main#contenu[data-section] .section-switch {justify-content:flex-start!important}
   html body main#contenu[data-section] .section-switch button {flex:0 1 auto}
-  html body main#contenu[data-section] .agency-row>div {min-width:0;overflow-wrap:anywhere}
-  html body main#contenu[data-section] .agency-row .provenance {display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:.5rem}
   html body main#contenu[data-section] .atlas-tools {
     display:grid; grid-template-columns:minmax(0,2.7fr) minmax(10rem,1fr) minmax(11rem,1fr);
     gap:.8rem; align-items:end; position:relative; z-index:5;
@@ -269,7 +257,6 @@
   .reader .profile-tabs button {border-radius:.64rem!important;}
   .reader .profile-tabs button[aria-current] {background:var(--hub-green)!important;}
   .reader .fiche-pied button {border-radius:.64rem!important;}
-  html body #contenu[data-section] .claims-jump button {min-height:44px;border-radius:.7rem;}
   .hub-index > button {border-radius:.7rem;}
 }
 @media screen and (min-width:82rem) {
@@ -290,7 +277,6 @@
   .nav-chrome .barre-outils :is(.prefs-btn,.recherche-btn) {width:44px;height:44px;}
   .nav-chrome :is(.prefs-panneau,.recherche-panneau) {top:3.8rem;}
   .nav-chrome .hub-tabs .nav-tab {min-height:44px;}
-  html body main#contenu[data-section] .agency-row .provenance {grid-template-columns:1fr;gap:.18rem;}
   .reader .fiche-boite {border-radius:0!important;}
   .reader .fiche-pied button {min-height:44px;}
 }
@@ -624,7 +610,6 @@
   html body #contenu[data-section] .provenance {grid-template-columns:minmax(0,1fr);gap:.2rem!important;padding-top:.4rem}
   html body #contenu[data-section] .provenance .source-list {padding-inline-start:0;line-height:1.35}
   html body #contenu[data-section] .provenance-lbl {font-size:.76rem!important}
-  html body #contenu[data-section=home] .opening-switch {min-height:44px;justify-self:start;border:0!important;background:transparent!important;padding-inline:0!important;text-decoration:underline;text-underline-offset:.22em}
   html body #contenu[data-section=home] .chapter-figure {padding:.8rem!important}
 }
 @media screen and (max-width:640px) {
@@ -772,7 +757,6 @@
   html body main#contenu[data-section=atlas] .atlas-scene[data-panneau=ouvert] .carte-continent>.atlas-legend {width:100%;}
   html body main#contenu[data-section=atlas] .atlas-route-stage {min-width:0;width:100%;}
   html body main#contenu[data-section=atlas] .atlas-route-stage svg {max-width:52rem!important;}
-  #contenu .opening-silhouette {justify-self:center}
 }
 @media screen and (max-width:959px) {
   html body main#contenu[data-section=atlas] .atlas-scene .carte-continent>svg[data-cadre],

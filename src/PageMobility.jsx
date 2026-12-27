@@ -28,7 +28,7 @@ import {AtlasJump,BandeChiffres,BarreSection,CompareRegions,CsvButton,EditorialD
 const StrategicMobilityReading = ({view,lang}) => {
   const L=faireL(lang), item=strategicMobility(view,lang);
   const refNumber=url=>item.refs.findIndex(r=>r.url===url)+1;
-  const cite=refs=><sup className="strategic-citations">{refs.map(ref=><a key={ref.url} href={ref.url} title={ref.label} aria-label={ref.label} target="_blank" rel="noopener noreferrer">[{refNumber(ref.url)}]</a>)}</sup>;
+  const cite=refs=><sup className="strategic-citations">{refs.map(ref=><a key={ref.url} href={ref.url} title={ref.label} aria-label={`[${refNumber(ref.url)}] ${ref.label}`} target="_blank" rel="noopener noreferrer">[{refNumber(ref.url)}]</a>)}</sup>;
   const renderPart=(part,i)=><React.Fragment key={part.title}>
       <div className="strategic-paragraph">
         <h3>{part.title}</h3>
@@ -301,7 +301,7 @@ const TabForced = ({ text, lang, children }) => {
 
 const TabMobilites = ({ text, lang, volet, setVolet }) => {
   const L = faireL(lang);
-  const volets = MOBILITY_ORDER.map(cle=>({cle,label:VOLETS_MOBILITES[cle]}));
+  const volets = MOBILITY_ORDER.map(cle=>({cle,label:VOLETS_MOBILITES[cle],narrow:L(({corridors:'Corridors',travail:'Travail',contraintes:'Déplacements',climat:'Climat'})[cle],({corridors:'Corridors',travail:'Labour',contraintes:'Displacement',climat:'Climate'})[cle])}));
   // La bascule est passee en enfant au volet, qui la place sous son bandeau :
   // au-dessus du titre, elle flottait sans rien a quoi se rattacher.
   const bascule = (
@@ -315,9 +315,9 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
             onChoose={() => setVolet(v.cle)}
             current={volet===v.cle?'page':undefined}
             className="couche-btn"
-            data-actif={volet === v.cle ? 'true' : 'false'} aria-label={tr(v.label,lang)}
+            data-actif={volet === v.cle ? 'true' : 'false'} aria-label={tr(v.label,lang)===v.narrow?tr(v.label,lang):tr(v.label,lang)+" · "+v.narrow}
           >
-            <span className="wide-theme-label">{tr(v.label,lang)}</span><span className="narrow-theme-label">{L(({corridors:'Corridors',travail:'Travail',contraintes:'Déplacements',climat:'Climat'})[v.cle],({corridors:'Corridors',travail:'Labour',contraintes:'Displacement',climat:'Climate'})[v.cle])}</span>
+            <span className="wide-theme-label">{tr(v.label,lang)}</span><span className="narrow-theme-label">{v.narrow}</span>
           </RouteChoice>
       ))}
     </nav>

@@ -64,9 +64,6 @@
   html body main#contenu#contenu[data-section=governance] :is(.au-chapter>.programme-register,.au-chapter>.institution-agencies,.au-chapter>.editorial-depth){
     width:100%;max-width:100%!important;margin-inline:0!important;
   }
-  html body main#contenu#contenu[data-section=governance] .au-chapter>.institution-agencies{
-    border-block-start:1px solid var(--rule)!important;padding-block-start:var(--amh-item-gap)!important;
-  }
   html body main#contenu#contenu[data-section=governance] .au-chapter>h3[data-chapter]{
     color:var(--accent-deep)!important;margin:0!important;padding:0!important;border:0!important;text-align:start!important;
   }
@@ -124,9 +121,6 @@
   }
   html body main#contenu#contenu[data-section=governance] #au-deposit-matrix>.chapitre .chapitre-corps>section {
     border-block-start:0!important;
-  }
-  html body main#contenu#contenu[data-section=governance] #au-implementation .programme-register :is(.flex.items-start,.programme-partnerships>.flex){
-    display:block!important;
   }
   html body main#contenu#contenu[data-section=governance] #au-implementation :is(.programme-register .flex.items-start>svg,.programme-partnerships>.flex>svg){
     display:none!important;

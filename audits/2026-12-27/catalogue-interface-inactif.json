@@ -1,0 +1,116 @@
+{
+  "fr": {
+    "title": "African Mobility Hub",
+    "subtitle": "Savoirs & Données",
+    "desc": "Recherche indépendante sur les mobilités humaines, les dynamiques démographiques et la gouvernance depuis les réalités africaines.",
+    "sidebar": {
+      "title": "Niveaux d’Analyse",
+      "subregion": "Sous-région",
+      "search": "Rechercher un pays…"
+    },
+    "all_regions": "Toute l’Afrique",
+    "perspectives": {
+      "continent": "Perspective Continentale",
+      "subregion": "Perspective Sous-Régionale"
+    },
+    "badge": {
+      "regional": "Données Macro-Régionales & Gouvernance UA",
+      "country": "Profil National"
+    },
+    "metrics": {
+      "stock": "Stock Total (2024)",
+      "female": "Parité (Femmes % 2024)",
+      "evolution": "Part Pop. Nationale (2024)"
+    },
+    "comparative_view_title": "Analyse comparative : transition démographique & résilience Sud-Sud",
+    "global_stats": {
+      "world": "Total Mondial (2024)",
+      "europe": "Europe (2024)",
+      "asia": "Asie (2024)",
+      "na": "Amérique du Nord (2024)",
+      "africa": "Afrique (2024)",
+      "latam": "Amérique Latine (2024)",
+      "share": "Part mondiale :",
+      "note": "En 2024, les 54 pays africains de l’Atlas accueillaient ensemble 28,9 millions de migrants internationaux selon les estimations d’UN DESA."
+    },
+    "method": {
+      "summary": "Le Hub rassemble des séries publiques, calcule des indicateurs dérivés et documente ses propres compilations.",
+      "m1": "Chaque série doit être lue avec la définition et la couverture de son producteur. Les calculs du Hub sont distincts des résultats publiés.",
+      "m2": "Les fiches couvrent 54 pays africains. Les comparaisons mondiales conservent les regroupements de la source, notamment la distinction entre Afrique subsaharienne et Afrique du Nord.",
+      "m3": "L’année de référence indique quand la situation a été observée. Le rapport peut paraître plus tard. Un même tableau peut réunir plusieurs millésimes.",
+      "m4": "Les cartes quantitatives classent les pays selon les valeurs disponibles pour chaque indicateur. Les seuils restent identiques lors d’un zoom régional. Les valeurs égales restent dans la même classe.",
+      "m5": "Signature, ratification, dépôt et entrée en vigueur ont des effets distincts. Pour vérifier une situation juridique, consultez les clauses finales du texte et la liste de statut du dépositaire.",
+      "m6": "Pour reproduire une comparaison, conservez le fichier exporté, sa date de consultation, le périmètre et le millésime de chaque série.",
+      "sources_title": "Accès aux jeux de données, rapports & cadres juridiques :",
+      "s1": "Union africaine & CUA / OIT / OIM / CEA - 3e Rapport sur les statistiques migratoires (2021)",
+      "s2": "UNDESA - Stock migratoire mondial (2024)",
+      "s3": "UNHCR - Global Trends Report (2025)",
+      "s4": "IDMC · GRID 2026",
+      "s5": "OIM - World Migration Report (2024)",
+      "s6": "OIT NORMLEX — Normes internationales du travail (consultation 2026)",
+      "s7": "Union africaine — Traités, conventions et protocoles (2025)",
+      "s8": "Banque mondiale — Base de données des transferts de fonds (2024)"
+    },
+    "myth": "Postulat",
+    "reality": "Donnée Factuelle",
+    "analysis_title": "Tableau de bord détaillé",
+    "analysis_btn": "Accéder au rapport"
+  },
+  "en": {
+    "title": "African Mobility Hub",
+    "subtitle": "Knowledge & Data",
+    "desc": "Independent research on human mobility, demographic change and governance, grounded in African realities.",
+    "sidebar": {
+      "title": "Analysis Levels",
+      "subregion": "Sub-region",
+      "search": "Search country…"
+    },
+    "all_regions": "All Africa",
+    "perspectives": {
+      "continent": "Continental Perspective",
+      "subregion": "Sub-regional Perspective"
+    },
+    "badge": {
+      "regional": "Macro-Regional Data & AU Governance",
+      "country": "National Profile"
+    },
+    "metrics": {
+      "stock": "Total Stock (2024)",
+      "female": "Parity (Women % 2024)",
+      "evolution": "Nat. Pop. Share (2024)"
+    },
+    "comparative_view_title": "Comparative Analysis: Demographic Transition & South-South Resilience",
+    "global_stats": {
+      "world": "Global Total (2024)",
+      "europe": "Europe (2024)",
+      "asia": "Asia (2024)",
+      "na": "North America (2024)",
+      "africa": "Africa (2024)",
+      "latam": "Latin America (2024)",
+      "share": "Global share:",
+      "note": "In 2024, the 54 African countries in the Atlas hosted a combined 28.9 million international migrants according to UN DESA estimates."
+    },
+    "method": {
+      "summary": "The Hub brings together public series, calculates derived indicators and documents its own compilations.",
+      "m1": "Use the producer’s definition and coverage for each series. Hub calculations are distinct from published results.",
+      "m2": "Profiles cover 54 African countries. Global comparisons retain the source’s geographic groupings, including the distinction between sub-Saharan and Northern Africa.",
+      "m3": "The reference year describes when the situation was observed. Reports may appear later. One table can contain several reference years.",
+      "m4": "Quantitative maps group countries by the available values of each indicator. Thresholds are fixed across regional views and ties stay in the same class.",
+      "m5": "Signature, ratification, deposit and entry into force have distinct effects. Check the final clauses and the depositary’s status list for each instrument.",
+      "m6": "To reproduce a comparison, keep the exported file, access date, geographic coverage and reference year of each series.",
+      "sources_title": "Access Original Datasets, Reports & Legal Frameworks:",
+      "s1": "African Union & AUC / ILO / IOM / ECA - 3rd Labour Migration Statistics Report (2021)",
+      "s2": "UNDESA - International Migrant Stock Data (2024)",
+      "s3": "UNHCR - Global Trends Report (2025)",
+      "s4": "IDMC · GRID 2026",
+      "s5": "IOM - World Migration Report (2024)",
+      "s6": "ILO NORMLEX - International Labour Standards Database (consulted 2026)",
+      "s7": "African Union — Treaties, Conventions, and Protocols (2025)",
+      "s8": "World Bank — Migration and Remittances Data (2024)"
+    },
+    "myth": "Premise",
+    "reality": "Factual Data",
+    "analysis_title": "Detailed Dashboard",
+    "analysis_btn": "Access detailed report"
+  }
+}

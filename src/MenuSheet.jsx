@@ -19,7 +19,7 @@ export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind
   const [open,setOpen]=useState(false);
   const [q,search]=useState('');
   const query=normal(q),terms=query.split(' ').filter(Boolean);
-  const choices=items.map((item,i)=>({...item,number:i+1}));
+  const choices=open?items.map((item,i)=>({...item,number:i+1})):[];
   // Two-letter codes such as CI and MA identify a country unambiguously
   // when an actual code is supplied in the existing choice's hint.
   const codeMatches=/^[a-z]{2}$/.test(query)?choices.filter(item=>normal(item.hint)===query):[];

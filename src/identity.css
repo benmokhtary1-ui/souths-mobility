@@ -43,7 +43,6 @@ nav.nav-chrome .marque-accueil,body footer {
   html body main#contenu[data-section] header.page-bandeau:not(.hub-front)>.amh-section-heading>div:not(.amh-section-seal) {grid-column:2}
   html body #contenu[data-section=about] .project-intro-heading .amh-title-with-seal {justify-content:flex-start;align-items:center;text-align:start;max-width:100%}
   html body #contenu[data-section=about] .framing-essay .project-intro-heading .amh-title-with-seal {justify-content:center;text-align:center}
-  html body #contenu[data-section=home] .home-eyebrow {display:flex;align-items:center;gap:.45rem}
   html body #contenu.reader .fiche-mvt>.profile-title.amh-profile-heading {display:flex!important;gap:.5rem;align-items:center;border-inline-start:0!important;padding-inline:.5rem!important}
   html body #contenu.reader .fiche-mvt>.profile-title.amh-profile-heading::before {content:none!important;display:none!important}
   html body #contenu.reader .fiche-mvt>.profile-title.amh-profile-heading>span {min-width:0}

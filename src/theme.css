@@ -861,22 +861,10 @@ button, a { transition: color var(--dur-fast) var(--ease), background-color var(
 /* Le point de l'unum, en tête du fil. Il parcourt la même course et s'arrête au
    même endroit ; animé séparément parce qu'une pastille posée sur un élément
    étiré en scaleX se serait étirée avec lui. */
-.fil-point {
-  position: absolute; top: 50%; left: 0;
-  width: 6px; height: 6px; margin: -3px 0 0 -3px;
-  border-radius: 999px;
-  background: var(--accent-light);
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent-deep) 55%, transparent);
-  pointer-events: none;
-}
 @supports (animation-timeline: scroll()) {
-  .fil-point {
-    animation: filPoint linear both;
-    animation-timeline: scroll(root block);
-  }
 }
 @keyframes filPoint { from { left: 0; } to { left: 83.333%; } }
-@media (prefers-reduced-motion: reduce) { .fil-point { display: none; } }
+@media (prefers-reduced-motion: reduce) { }
 
 /* ---------- Le trait qui se trace --------------------------------------
    La signature de mouvement du site : sous chaque titre de section, un filet
@@ -1321,17 +1309,6 @@ input[type="search"]:focus, select:focus { border-color: var(--rule-strong) !imp
 /* ---------- Lisibilite : le bloc dit d'abord ce qu'il montre -------------- */
 .en-clair--warn  { background: var(--warn-soft); border-inline-start-color: var(--warn); }
 .en-clair--ok    { background: var(--ok-soft);   border-inline-start-color: var(--ok); }
-
-.en-clair-lbl {
-  flex: none;
-  font-size: calc(13px * var(--corps));
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
-.en-clair--warn .en-clair-lbl { color: var(--warn-ink); }
-.en-clair--ok   .en-clair-lbl { color: var(--ok); }
 
 .en-clair-txt {
   flex: 1 1 16rem;
@@ -1853,7 +1830,6 @@ html[data-lecture-mesure="courte"] :is(main, .reader) p:not(.en-clair) {
 
 /* Les trois exceptions, ou la capitale nomme un genre et non un contenu. */
 :is(main, .reader) header .uppercase,
-.en-clair-lbl,
 .provenance-lbl {
   text-transform: uppercase;
   letter-spacing: .16em;
@@ -2378,14 +2354,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 
    Le voile aux deux bords est ce qui distingue une bande d’un débordement :
    les logos s’y dissolvent au lieu d’être coupés net.                       */
-.bandeau-sources {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--pas-1);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-}
-.bandeau-sources-rail { display: flex; width: max-content; animation: bandeau-defile 62s linear infinite; }
 .bandeau-sources-piste {
   display: flex; align-items: center;
   gap: clamp(2.5rem, 5vw, 4.5rem);
@@ -2403,10 +2371,8 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 /* Une bande qui ne s arrete pas est un bandeau publicitaire. Elle s arrete au
    survol ET au focus clavier — sans quoi un logo atteint au clavier fuirait
    sous le doigt du lecteur. */
-.bandeau-sources:hover .bandeau-sources-rail,
-.bandeau-sources:focus-within .bandeau-sources-rail { animation-play-state: paused; }
 @keyframes bandeau-defile { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .bandeau-sources-rail { animation: none; } }
+@media (prefers-reduced-motion: reduce) { }
 
 /* ---------- LE PIED : L’AUTRE BORD DE LA PLANCHE ---------------------------
    Encadrée par deux bandes d’encre, la fiche se lit comme une planche : le
@@ -2551,8 +2517,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 
 /* Un sous-bloc : un filet fin le detache de ce qui precede, sans le boiter. */
 .fiche-sous { margin-top: var(--pas-3); padding-top: var(--pas-3); border-top: 1px solid var(--rule); }
-
-.fiche-texte { font-size: calc(15px * var(--corps, 1)); line-height: 1.6; color: var(--ink-soft); margin: var(--pas-1) 0 0; max-width: 68ch; }
 .fiche-texte--fort { color: var(--ink); font-weight: 500; margin-top: var(--pas-2); }
 .fiche-note { font-size: calc(13px * var(--corps, 1)); line-height: 1.55; color: var(--ink-mute); margin: var(--pas-2) 0 0; max-width: 68ch; }
 .fiche-mesure-sur { font-size: calc(15px * var(--corps, 1)); font-weight: 600; color: var(--ink-mute); }
@@ -2572,9 +2536,7 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 /* La chaine de causes : trois temps, numerotes par le filet plutot que par un
    chiffre. Elle vivait dans un pave d encre range sous l economie, ou elle ne
    parlait pourtant que du mouvement. */
-.fiche-chaine { list-style: none; margin: var(--pas-2) 0 0; padding: 0; display: grid; gap: var(--pas-2); }
-@media (min-width: 860px) { .fiche-chaine { grid-template-columns: repeat(3, 1fr); gap: var(--pas-3); } }
-.fiche-chaine > li { padding-top: .625rem; border-top: 2px solid var(--rule-strong); }
+@media (min-width: 860px) { }
 .fiche-chaine-quoi {
   display: block; margin-bottom: .375rem;
   font-size: calc(13px * var(--corps, 1)); font-weight: 600;
@@ -2584,10 +2546,6 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
    de tiers de fiche — trente-cinq caracteres — elle ouvre des rivieres a chaque
    ligne : « Asymetries    de    developpement   et ». Ces trois colonnes se
    lisent au fer a gauche, comme tout ce qui est etroit sur ce site. */
-.fiche-chaine > li > p {
-  font-size: calc(14px * var(--corps, 1)); line-height: 1.55;
-  color: var(--ink-soft); margin: 0; text-align: start;
-}
 
 /* Le lien de source : il portait un bleu d hyperlien par defaut, seul bleu de
    la fiche depuis que le reste a pris le graphite. */
@@ -4509,13 +4467,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
 }
 
 /* La provenance des corridors, en pied de bandeau : discrete, jamais absente. */
-.scene-flux-source {
-  margin-top: 1rem;
-  font-size: calc(13px * var(--corps));
-  line-height: 1.45;
-  /* dernier gris bleuté du bandeau ; il tient 7,4:1 sur le noir, comme avant */
-  color: #A8A39D;
-}
 
 /* Les corridors intra-africains portent le trait plein ; les routes qui
    sortent du continent, un trait fin. Sans cette hierarchie, la carte donnerait
@@ -4845,8 +4796,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
 /* Reserve a un emploi explicite : le site n'a pas de liste a puce native
    — ses listes sont des piles `space-y-*` sans marqueur. La classe
    `liste-point` est disponible pour celles qui en voudront une.  */
-:is(main, .reader) .prose-liste,
-:is(main, .reader) ul.liste-point {
+:is(main, .reader) .prose-liste {
   list-style: none;
   padding-inline-start: 1rem;
 }
@@ -4979,8 +4929,6 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
   .assise { gap: 8px 1rem; }
   .assise li { flex: 0 0 calc(50% - .55rem); }
   .assise-n { font-size: calc(17px * var(--corps)); }
-
-  .scene-flux-source { margin-top: 1rem; }
   .scene-flux-coupure { margin: 1rem 0 1rem; }
 }
 

@@ -25,7 +25,7 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
   const warm=id=>{
     cancel();
     const connection=navigator.connection;
-    if(!preload||id===page||warmed.current.has(id)||connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType))return;
+    if(!preload||id===page||warmed.current.has(id)||connection?.saveData||['slow-2g','2g','3g'].includes(connection?.effectiveType)||document.visibilityState==='hidden')return;
     timer.current=setTimeout(()=>{
       timer.current=null;warmed.current.add(id);
       Promise.resolve().then(()=>preload(id)).catch(()=>warmed.current.delete(id));
@@ -40,7 +40,7 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
             aria-current={active === id ? (page===id?'page':'location') : undefined}
             aria-label={tr(label,lang)}
             onPointerEnter={e=>{if(e.pointerType==='mouse')warm(id)}} onPointerLeave={cancel}
-            onFocus={()=>warm(id)} onBlur={cancel}
+            onFocus={()=>{if(!navigator.connection?.saveData&&navigator.connection?.effectiveType==='4g')warm(id)}} onBlur={cancel}
             onClick={e => {
               if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
               e.preventDefault();cancel();

@@ -409,16 +409,18 @@ const AnchoringMatrix = ({ lang }) => {
                         className="text-start font-semibold px-3 py-2 text-slate-700 whitespace-nowrap">
                       <button type="button" className="tri-col" onClick={() => setSortBy('name')}>{L('Pays', 'Country')}</button>
                     </th>
-                    {ANCHOR_INSTRUMENTS.map(i => (
-                      <th scope="col" key={i.key} aria-sort={ordreDe(i.key)}
+                    {ANCHOR_INSTRUMENTS.map(i => {
+                      const count=totals.find(t=>t.key===i.key)?.n||0,short=tr(i.short,lang);
+                      const compact=({constitutive:L('Acte','Act'),refugees_1969:'1969',kampala:'Kamp.',free_movement:L('Libre','Free')})[i.key]||short;
+                      return <th scope="col" key={i.key} aria-sort={ordreDe(i.key)}
                           className="px-2 py-2 font-semibold text-slate-700 text-center whitespace-nowrap">
                         <button type="button" className="tri-col" onClick={() => setSortBy(i.key)}
-                                title={`${tr(i.full, lang)} — ${totals.find(t => t.key === i.key)?.n || 0}/${total}`} aria-label={`${tr(i.full,lang)} · ${totals.find(t=>t.key===i.key)?.n||0}/${total}`}>
-                          <span className="matrix-full-label">{tr(i.short,lang)}</span><span className="matrix-compact-label" aria-hidden="true">{({constitutive:L('Acte','Act'),refugees_1969:'1969',kampala:'Kamp.',free_movement:L('Libre','Free')})[i.key]||tr(i.short,lang)}</span>
-                          <em className="tri-compte">{totals.find(t => t.key === i.key)?.n || 0}</em>
+                                title={`${tr(i.full, lang)} — ${count}/${total}`}>
+                          <span className="matrix-full-label">{short}</span><span className="matrix-compact-label">{compact}</span>
+                          <em className="tri-compte">{count}</em>
                         </button>
-                      </th>
-                    ))}
+                      </th>;
+                    })}
                     <th scope="col" aria-sort={ordreDe('score')}
                         className="px-3 py-2 font-semibold text-slate-700 text-end whitespace-nowrap">
                       <button type="button" className="tri-col" onClick={() => setSortBy('score')}>{L('Dépôts /6', 'Deposits /6')}</button>

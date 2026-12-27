@@ -2,12 +2,6 @@
 @media screen {
   #contenu .opening-view {position:relative; display:grid; min-width:0; justify-items:center; gap:.85rem}
   #contenu .opening-art {width:100%; height:clamp(17rem,24vw,22rem); pointer-events:none; overflow:visible; display:block}
-  #contenu .opening-switch {
-    display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:.55rem 1.1rem;
-    min-height:2.65rem; border-radius:2rem; color:#e5fff3!important;
-    background:#071d2966; border:1px solid #affcd15e; font-size:var(--compact-size); font-weight:600;
-  }
-  #contenu .opening-switch:hover,#contenu .opening-switch:focus-visible {border-color:var(--hub-mint);background:#071d29aa}
   #contenu #home-comparison {width:100%; min-width:0}
   #contenu #home-comparison[hidden] {display:none}
   #contenu .essay-kicker {display:flex;gap:.65rem;align-items:center;color:var(--accent-deep);font-weight:600;font-size:var(--compact-size)}
@@ -139,7 +133,6 @@
   #contenu .opening-data-number>span:first-child {font-size:clamp(2.4rem,13.3cqi,4.9rem);letter-spacing:-.07em;line-height:.96;color:#edfff5;white-space:nowrap;text-shadow:0 2px 19px #c6ffdc26}
   #contenu .opening-data-trend {color:#efc58b;font-weight:650;font-size:.78rem;line-height:1.35}
   html body main#contenu[data-section=home] .opening-data .opening-data-metric p {font-size:calc(.92rem * var(--corps,1))!important;line-height:1.44!important;margin:0!important;overflow-wrap:anywhere}
-  #contenu .opening-silhouette {display:block;width:100%;height:auto;max-height:15rem;min-width:0;overflow:visible;pointer-events:none;transform:none;}
   #contenu .opening-proportion {height:12px;box-shadow:0 1px 6px #0008 inset;border:1px solid #819b8966;gap:2px}
   #contenu .opening-proportion i:first-child {background:linear-gradient(180deg,#a9f3cb,#78c9ac)}
   #contenu .opening-proportion i:last-child {background:#6a8584}
@@ -159,7 +152,6 @@
   html[data-theme=nuit] #contenu :is(.proof-track i:first-child,.proof-ticks i[data-filled=true]) {background:linear-gradient(180deg,#9ce4bd,#5caa8e);}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  #contenu .opening-silhouette {animation:atlas-silhouette-arrive .45s ease-out both;transform:none;}
   @keyframes atlas-silhouette-arrive {from{opacity:0}to{opacity:1}}
   /* The proof and its full-scale figures are visible from first paint. */
   #contenu .opening-data {animation:none;opacity:1;translate:none;}
@@ -167,11 +159,9 @@
 @container (max-width:240px) {
   #contenu .opening-data-focus {grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:.15rem;}
   #contenu .opening-data-number>span:first-child {font-size:clamp(1.9rem,13.3cqi,2.4rem);}
-  #contenu .opening-silhouette {max-height:9rem;}
 }
 @container (max-width:185px) {
   #contenu .opening-data-focus {grid-template-columns:1fr;}
-  #contenu .opening-silhouette {max-height:7rem;justify-self:center;width:70%;}
 }
 
 /* A project essay first, a guide second. No dashboard controls or hidden
@@ -189,7 +179,6 @@
   html body #contenu .project-analysis .project-lead {font-size:1.12rem!important;line-height:1.55!important;color:var(--ink)!important;max-width:72ch!important}
   #contenu .project-context,#contenu .project-chapter-copy {display:grid;align-content:start;gap:.65rem}
   #contenu .project-analysis p {margin:0!important;line-height:1.65!important;color:var(--ink-soft);max-width:74ch}
-  #contenu .project-chapter {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem 1.8rem;align-items:start;border-block-start:1px solid var(--rule);padding-block-start:1.35rem;scroll-margin-block-start:var(--hub-chrome-offset)}
   #contenu .project-chapter-copy h2 {margin:0!important}
   #contenu .project-chapter-copy .chapter-no {margin:0;color:var(--journey-bronze-ink)}
   #contenu .project-chapter-source {grid-column:1/-1}
@@ -197,24 +186,21 @@
 }
 @media screen and (max-width:720px) {
   html body #contenu[data-section=home] .project-intro {grid-template-columns:minmax(0,1fr);gap:.75rem;padding:1rem .5rem}
-  #contenu .project-chapter {grid-template-columns:minmax(0,1fr);gap:.8rem}
 }
 @media print {
-  .project-intro,.project-analysis,.project-chapter {display:block!important}
+  .project-intro,.project-analysis {display:block!important}
   .project-back,.project-analysis-link {display:none!important}
 }
 
 /* The hero introduces the project; it no longer acts as a miniature dashboard.
    Keep the geographic silhouette, but leave the opening note visible promptly. */
 @media screen {
-  #contenu .opening-silhouette {max-height:10.8rem}
   #contenu .opening-data-focus {margin:.35rem 0 .5rem}
   #contenu .opening-data-number {margin-block:0 .35rem}
   #contenu .opening-data-legend {margin:.45rem 0 .55rem}
   html body main#contenu[data-section=home] .opening-data {padding:clamp(.8rem,1.3vw,1.15rem)}
 }
 @media screen and (max-width:640px){
-  #contenu .opening-silhouette {max-height:8rem}
   #contenu .opening-data .opening-data-number>span:first-child {font-size:clamp(2.25rem,11.7cqi,3.25rem)}
   #contenu .opening-data-legend b {font-size:1.13rem}
 }

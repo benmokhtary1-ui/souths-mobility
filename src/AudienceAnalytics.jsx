@@ -1,11 +1,15 @@
-import {useEffect,useState} from 'react';
-import {Analytics,track} from '@vercel/analytics/react';
+import {lazy,Suspense,useEffect,useState} from 'react';
+// The default, free GoatCounter path does not need the Vercel SDK. Load it
+// only for an explicitly selected provider and after consent.
+const loadVercelAnalytics=()=>import('@vercel/analytics/react');
+const VercelAnalytics=lazy(()=>loadVercelAnalytics().then(m=>({default:m.Analytics})));
 import {observeNativeDownloads} from './analyticsEvents.js';
 import {
  analyticsAvailable,analyticsConfig,beforeVercelSend,browserDeclinesAnalytics,
  clearGoatQueue,downloadsEnabled,getAnalyticsConsent,goatPageView,sendGoatCounter,setAnalyticsConsent
 } from './analyticsRuntime.js';
 import {faireL} from './i18n/tr.js';
+import OptionalSectionBoundary from './OptionalSectionBoundary.jsx';
 import './audience.css';
 
 function useConsent(){
@@ -30,7 +34,7 @@ export default function AudienceAnalytics({lang='fr'}){
    const d=e.detail;
    if(!d||getAnalyticsConsent()!=='accepted')return;
    if(analyticsConfig.provider==='vercel'){
-    track('download_initiated',{format:d.format,scope:d.scope,section:d.section,topic:d.topic,language:d.lang});
+    void loadVercelAnalytics().then(({track})=>{if(getAnalyticsConsent()==='accepted')track('download_initiated',{format:d.format,scope:d.scope,section:d.section,topic:d.topic,language:d.lang});}).catch(()=>{});
    }else{
     sendGoatCounter({path:['download',d.format,d.scope,d.section,d.topic,d.lang].join('-'),title:'Download '+d.format.toUpperCase()+' · '+d.section,referrer:'',event:true,no_session:true});
    }
@@ -45,7 +49,7 @@ export default function AudienceAnalytics({lang='fr'}){
  },[allowed]);
  if(!available)return null;
  return <>
-  {allowed&&analyticsConfig.provider==='vercel'&&<Analytics mode="production" beforeSend={beforeVercelSend}/>}
+  {allowed&&analyticsConfig.provider==='vercel'&&<OptionalSectionBoundary><Suspense fallback={null}><VercelAnalytics mode="production" beforeSend={beforeVercelSend}/></Suspense></OptionalSectionBoundary>}
   {choice===null&&<aside className="audience-choice print:hidden" aria-labelledby="audience-choice-title">
     <div className="audience-choice-copy">
      <h2 id="audience-choice-title">{L('Autoriser les statistiques de fréquentation ?','Allow audience statistics?')}</h2>

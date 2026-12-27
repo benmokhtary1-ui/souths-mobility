@@ -117,7 +117,7 @@ function EvidenceCarousel({items,selected,choose,lang}) {
     const label=isNext?L('Affirmation suivante','Next claim'):L('Affirmation précédente','Previous claim');
     const Arrow=isNext?ChevronRight:ChevronLeft;
     return <button type="button" className="claim-neighbor" data-side={isNext?'next':'previous'}
-      disabled={!fiche} aria-label={fiche?label+' : '+tr(fiche.narrative,lang):label} onClick={()=>move(index+direction)}>
+      disabled={!fiche} title={fiche?label+' : '+tr(fiche.narrative,lang):label} onClick={()=>move(index+direction)}>
       <span className="claim-neighbor-direction"><Arrow size={19} aria-hidden="true"/><span>{isNext?L('Suivante','Next'):L('Précédente','Previous')}</span>{fiche&&<small className="claim-neighbor-number" aria-hidden="true">{String(index+direction+1).padStart(2,'0')}</small>}</span>
       {fiche&&<span className="claim-neighbor-title">{tr(fiche.narrative,lang)}</span>}
     </button>;

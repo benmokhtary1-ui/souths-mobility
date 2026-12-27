@@ -26,15 +26,42 @@ export function trimCountryCache(cache){
 }
 export const compressedAvailable=()=>import.meta.env?.PROD&&typeof DecompressionStream==='function';
 
+// Read just enough to recognise gzip, including a header split over network
+// chunks. Preserve every byte and let the downstream consumer exert backpressure.
+// This also supports a CDN that has already decoded Content-Encoding.
+export async function decodeNationalResponse(response){
+ if(!response.body)throw Error('Empty national response');
+ const reader=response.body.getReader(),prefix=[];
+ let length=0,done=false;
+ try{
+  while(length<2&&!done){
+   const chunk=await reader.read();done=chunk.done;
+   if(!done&&chunk.value.length){prefix.push(chunk.value);length+=chunk.value.length;}
+  }
+  if(length<2)throw Error('Truncated national response');
+ }catch(error){await reader.cancel().catch(()=>{});reader.releaseLock();throw error;}
+ const first=prefix[0],second=first.length>1?first[1]:prefix[1][0];
+ const gzip=first[0]===0x1f&&second===0x8b;
+ let offset=0,released=false;
+ const release=()=>{if(!released){released=true;reader.releaseLock();}};
+ const stream=new ReadableStream({
+  async pull(controller){
+   try{
+    if(offset<prefix.length){controller.enqueue(prefix[offset++]);return;}
+    if(done){release();controller.close();return;}
+    const chunk=await reader.read();done=chunk.done;
+    if(done){release();controller.close();}
+    else controller.enqueue(chunk.value);
+   }catch(error){release();controller.error(error);}
+  },
+  async cancel(reason){try{if(!released)await reader.cancel(reason);}finally{release();}}
+ });
+ return new Response(gzip?stream.pipeThrough(new DecompressionStream('gzip')):stream);
+}
 async function readCompressed(file,reader,validate){
  const response=await fetch(root+file+'.gz');
  if(!response.ok)throw Error('Compressed national file unavailable');
- const bytes=new Uint8Array(await response.arrayBuffer());
- const blob=new Blob([bytes]);
- // CDNs can transparently decode content encoding: inspect the actual bytes.
- const decoded=bytes[0]===0x1f&&bytes[1]===0x8b
-   ?new Response(blob.stream().pipeThrough(new DecompressionStream('gzip')))
-   :new Response(blob);
+ const decoded=await decodeNationalResponse(response);
  const data=await reader(decoded);
  if(!await validate(data))throw Error('Invalid compressed national file');
  return data;

@@ -66,12 +66,12 @@
   .recherche-panneau .recherche-champ { font-size:1rem; color:var(--ink) }
   .recherche-panneau .recherche-liste { max-height:none }
   .hub-index { position:fixed; inset-inline-end:1.15rem; bottom:calc(1.1rem + env(safe-area-inset-bottom)); z-index:35; color:var(--ink) }
-  .hub-index > button, #contenu .claims-jump button {
+  .hub-index > button {
     display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:.72rem 1.1rem;
     border-radius:2rem; background:#142b40; border:1px solid #ffffff35; color:white; box-shadow:0 6px 16px #05152f21;
     font:600 .94rem/1.3 var(--sans);
   }
-  .hub-index > button:hover, #contenu .claims-jump button:hover { background:#22506a }
+  .hub-index > button:hover { background:#22506a }
 
   /* Opening spreads and the Atlas */
   #contenu :is(.page-bandeau,.scene-flux) { border-radius:1.25rem !important; isolation:isolate }
@@ -98,7 +98,6 @@
   }
   #contenu :is(.bascule,.couche-btn):focus-visible { outline-offset:2px }
   #contenu :is(.barre-section-csv,.barre-section-pdf) { min-height:2.75rem; padding-inline:1.15rem; font-size:.9rem }
-  #contenu .claims-jump { text-align:center; margin-block:1.25rem }
   #contenu .filter-clear { display:inline-flex; gap:.35rem; align-items:center; font-size:.9rem; color:var(--accent-deep); min-height:2.65rem }
   #contenu input[type=search] { font-size:1rem; min-width:0; max-width:100% }
   #contenu :is(input,select):focus-visible { outline:2px solid var(--accent); outline-offset:2px }

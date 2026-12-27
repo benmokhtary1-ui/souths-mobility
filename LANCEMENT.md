@@ -129,15 +129,15 @@ Diffusion recommandée : d'abord quelques lecteurs testeurs, puis publication bi
 
 ## Préparation finale · 27 décembre 2026
 
-Le lot publié sur Vercel le 27 décembre est la base stable validée. Le [contrôle de prélancement](AUDIT-PRELANCEMENT-2026-12-27.md) distingue les vérifications effectivement effectuées, les correctifs à regrouper, les limites des contrôles et les décisions restant à prendre au jour J. Les corpus statistiques restent inchangés. Aucun nouveau déploiement, achat de domaine ni diffusion externe avant décision explicite.
+Le lot publié sur Vercel le 27 décembre est la base stable validée. Le [contrôle de prélancement](audits/2026-12-27/AUDIT-PRELANCEMENT-2026-12-27.md) distingue les vérifications effectivement effectuées, les correctifs à regrouper, les limites des contrôles et les décisions restant à prendre au jour J. Les corpus statistiques restent inchangés. Aucun nouveau déploiement, achat de domaine ni diffusion externe avant décision explicite.
 
 ### Contre-expertise réseau
 
-Le [contrôle de résilience](AUDIT-RESILIENCE-2026-12-27.md) documente les défauts reproduits en connexion dégradée et les corrections ; ce lot doit rester groupé avec les corrections de prélancement déjà vérifiées, sans prévisualisation Vercel ni déploiement intermédiaire.
+Le [contrôle de résilience](audits/2026-12-27/AUDIT-RESILIENCE-2026-12-27.md) documente les défauts reproduits en connexion dégradée et les corrections ; ce lot doit rester groupé avec les corrections de prélancement déjà vérifiées, sans prévisualisation Vercel ni déploiement intermédiaire.
 
 ### Contre-expertise documentaire et diffusion
 
-Le [contrôle recherche, citations et exports](AUDIT-DIFFUSION-2026-12-27.md) décrit les références synchronisées, les recherches croisées et les sélections statistiques exportables. Conserver ce lot avec les deux passes précédentes ; le déploiement reste groupé après décision.
+Le [contrôle recherche, citations et exports](audits/2026-12-27/AUDIT-DIFFUSION-2026-12-27.md) décrit les références synchronisées, les recherches croisées et les sélections statistiques exportables. Conserver ce lot avec les deux passes précédentes ; le déploiement reste groupé après décision.
 
 ### Contrôle des adresses partageables (27 décembre)
 Le partage de page restitue les paramètres publics reconnus qui décrivent la sélection affichée (couple bilatéral et année, région, mesure de comparaison, pays, vue de protection et vue documentaire). Les recherches libres, paramètres de campagne et ancres arbitraires sont exclus. Les liens précis des observations et documents restent disponibles à leur emplacement. Les comparaisons conservent désormais le pays demandé même si les valeurs sont incomplètes ; le PDF explicite le remplacement par un exemple, le cas échéant.

@@ -71,6 +71,7 @@ une donnée européenne lue par Genève.
 | `src/theme.css` | le système visuel : échelle, teintes de section, mises en page |
 | `src/data/` | les bases — pays, glossaire, bibliothèque, conventions |
 | `scripts/` | les relevés et vérifications |
+| [`audits/`](audits/README.md) | les rapports historiques datés et contrôles |
 | `donnees-sources/` | les fichiers primaires des institutions |
 | `outils/` | les générateurs Python |
 | `CHANTIER.md` | la file de travail, cochée à mesure |
@@ -87,9 +88,11 @@ ces conditions fichier par fichier.
 Les pages lourdes (mobilités, gouvernance et données) sont chargées à la demande
 depuis `src/PageMobility.jsx`, `src/PageGovernance.jsx` et `src/PageData.jsx`.
 Les utilitaires communs, liens permanents et exports restent partagés. Le build
-vérifie un plafond de 1,15 Mo de JavaScript initial (380 ko gzip), sans déplacer
+vérifie un plafond de 700 ko de JavaScript initial (250 ko gzip, 22 ressources au plus), sans déplacer
 ni tronquer les dossiers nationaux. Les sources documentaires et les archives
 téléchargeables restent produites à partir du corpus canonique des 54 pays.
 
 Les fichiers pays comprimés pour le transport sont vérifiés octet pour octet
 contre les JSON originaux. Les liens JSON, CSV et archives existants restent disponibles.
+
+Les agrégats bruts dépassant le plafond de publication ne sont plus copiés dans le répertoire de déploiement ; leurs archives compressées exactes restent accessibles. Les dossiers individuels sont décodés en flux sans supprimer les formats bruts compatibles. Les modules communs sont regroupés sans rendre les corpus lourds précoces.

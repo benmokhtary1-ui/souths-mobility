@@ -21,7 +21,6 @@ html body main#contenu[data-section=home] .project-intro-heading h2{font-size:ca
 html body main#contenu[data-section=home] .project-intro-text{column-count:1!important;column-rule:0}
 html body main#contenu[data-section=home] .home-proof .opening-data{padding:clamp(.8rem,1.8vw,1.3rem)!important;background:#153b31!important;border:1px solid #57806c!important;border-radius:var(--editorial-radius)!important}
 html body main#contenu[data-section=home] .home-proof .opening-data-focus{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)!important;gap:.6rem!important;min-height:0}
-#contenu[data-section=home] .home-proof .opening-silhouette{max-height:clamp(8rem,15vw,14rem);width:100%;height:auto;filter:none;transform:none;animation:none;justify-self:center}
 #contenu[data-section=home] .home-proof .opening-data-number>span:first-child{font-size:clamp(3rem,5.1vw,4.5rem);letter-spacing:-.045em}
 #contenu[data-section=home] .home-proof .opening-proportion i:last-child{background:#ba9868}
 #contenu[data-section=home] .home-proof .opening-proportion{height:11px;gap:2px}
@@ -103,7 +102,6 @@ html body main#contenu[data-section] .mobility-subnav>.couche-btn{min-height:44p
 html body main#contenu[data-section]:not([data-section=home]):not([data-section=about]) header.page-bandeau:not(.hub-front){padding:.5rem 0!important}
 html body main#contenu[data-section] header.page-bandeau:not(.hub-front) h1{font-size:calc(clamp(1.45rem,6.4vw,1.85rem)*var(--corps,1))!important}
 #contenu[data-section=home] .home-proof .opening-data-number>span:first-child{font-size:clamp(2.35rem,10vw,3.25rem)!important}
-#contenu[data-section=home] .home-proof .opening-silhouette{max-height:8rem}
 html body main#contenu[data-section=atlas] div.atlas-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.4rem!important}
 html body main#contenu[data-section=atlas] .atlas-tools>.browse-atlas{grid-column:1/-1!important}
 html body main#contenu[data-section=atlas] .atlas-tools>:is(.atlas-scope,.atlas-search){grid-column:auto!important;min-width:0}
@@ -239,9 +237,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
  #contenu[data-section=home] .home-proof .opening-data-metric>p{
    grid-area:2/1/3/-1;max-width:none!important;margin:0!important;
- }
- #contenu[data-section=home] .home-proof .opening-silhouette{
-   grid-area:1/2;max-height:7rem;width:100%;
  }
  html body main#contenu[data-section] nav.section-switch:is(.mobility-subnav,.governance-subnav){
    margin-block-end:.85rem!important;
@@ -748,14 +743,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 /* Homepage: one editorial spread, not two competing dark mastheads. */
 @media screen {
   html body #contenu[data-section=home] .home-landing{display:grid;gap:clamp(1.25rem,3vw,2.25rem)}
-  html body #contenu[data-section=home] .home-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.6rem,4vw,3.4rem);align-items:center;border-block-start:2px solid var(--editorial-bronze);padding:clamp(1.2rem,2.8vw,2.2rem) 0 0;margin:0!important}
   #contenu[data-section=home] .home-hero-copy{min-width:0}
-  #contenu[data-section=home] .home-eyebrow{color:var(--accent-deep);font-size:var(--reference-size);font-weight:650;letter-spacing:.04em;margin:0 0 .75rem}
-  html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(2.55rem,5.1vw,4.7rem) * var(--corps,1))!important;line-height:1.03!important;letter-spacing:-.04em;margin:0 0 1rem!important;color:var(--ink)!important;font-weight:720;text-wrap:balance}
-  #contenu[data-section=home] .home-hero h1>span{display:block;color:var(--accent-deep)}
-  html body #contenu[data-section=home] .home-hero .project-intro-teaser{font-size:calc(clamp(1.03rem,1.4vw,1.23rem)*var(--corps,1))!important;line-height:1.55!important;color:var(--ink-soft)!important;max-width:56ch;margin:0!important}
-  #contenu[data-section=home] .home-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.05rem;margin-top:1.2rem}
-  #contenu[data-section=home] .home-hero-actions>a{min-height:44px;display:inline-flex;align-items:center;gap:.5rem}
   #contenu[data-section=home] .home-primary{background:var(--accent-deep);color:var(--paper-raised)!important;padding:.6rem 1rem;border:1px solid var(--accent-deep);border-radius:.42rem;font-weight:650;text-decoration:none}
   #contenu[data-section=home] .home-primary:hover{filter:brightness(1.06)}
   html[data-lecture-theme=nuit] body #contenu[data-section=home] .home-primary{background:#b4ebcd;color:#153b31!important;border-color:#b4ebcd}
@@ -766,7 +754,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
   #contenu[data-section=home] .home-proof .opening-data-number>span:first-child{font-size:clamp(2.4rem,5.3vw,4.8rem)!important;letter-spacing:-.055em;line-height:1}
   #contenu[data-section=home] .home-proof .opening-data-metric{display:block}
   #contenu[data-section=home] .home-proof .opening-data-metric>p{font-size:var(--compact-size)!important;line-height:1.5!important;margin:0!important;text-wrap:pretty}
-  #contenu[data-section=home] .home-proof .opening-silhouette{width:100%;height:auto;max-height:clamp(7rem,16vw,14rem);justify-self:center;transform:none;filter:none;animation:none}
   #contenu[data-section=home] .home-proof .opening-data-trend{font-size:var(--reference-size);line-height:1.35}
   #contenu[data-section=home] .home-proof .opening-data-legend{margin:.6rem 0 .8rem}
   #contenu[data-section=home] .opening-data-caption .opening-proof-link{font-weight:650}
@@ -787,16 +774,11 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
   #contenu[data-section=home] .home-project-note .project-reading-guide>p:last-child{font-size:var(--compact-size);color:var(--ink-mute);margin:0}
 }
 @media screen and (max-width:850px){
-  html body #contenu[data-section=home] .home-hero,html body #contenu[data-section=home] .home-project-note{grid-template-columns:minmax(0,1fr);gap:1.15rem}
-  html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(2rem,8.3vw,3.35rem)*var(--corps,1))!important;margin-bottom:.7rem!important;line-height:1.07!important}
-  #contenu[data-section=home] .home-eyebrow{margin-bottom:.5rem}
-  #contenu[data-section=home] .home-hero-actions{margin-top:.75rem;gap:.1rem .65rem}
-  #contenu[data-section=home] .home-proof .opening-silhouette{max-height:8.5rem}
+  html body #contenu[data-section=home] .home-project-note{grid-template-columns:minmax(0,1fr);gap:1.15rem}
   #contenu[data-section=home] .home-proof .opening-data-number>span:first-child{font-size:clamp(2.35rem,10.5vw,3.4rem)!important}
   #contenu[data-section=home] .home-project-note .project-reading-guide{border-block-start:1px solid var(--rule);padding-top:1rem}
 }
 @media screen and (max-width:370px){
-  #contenu[data-section=home] .home-hero-actions>a{width:100%;justify-content:center}
   #contenu[data-section=home] .home-proof .opening-data-focus{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)!important}
 }
 
@@ -910,7 +892,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
   html body main#contenu[data-section=about] .framing-essay>header .reading-index{justify-content:center}
 }
 @media screen and (min-width:851px){
-  html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(2.5rem,4.45vw,4rem)*var(--corps,1))!important}
 }
 
 /* Match the enlargement of the corridor map without changing choropleth
@@ -972,11 +953,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    guide and download. The evidence panel is a readable first result. */
 @media screen{
  html body main#contenu[data-section=home] :is(.home-landing,.page-downloads){width:100%;max-width:64rem!important;margin-inline:auto!important}
- html body #contenu[data-section=home] .home-hero{align-items:center;gap:clamp(1.2rem,3.4vw,2.6rem)}
- html body #contenu[data-section=home] .home-hero h1>span{
-   font-size:.83em;line-height:1.08;letter-spacing:-.025em;margin-block-start:.12em
- }
- html body #contenu[data-section=home] .home-hero .project-intro-teaser{line-height:1.5!important}
  html body #contenu[data-section=home] .home-project-note{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.4rem,3.4vw,2.6rem)}
  html body #contenu[data-section=home] .opening-data-legend>div:last-child{text-align:end;align-items:flex-end}
  html body #contenu[data-section=home] .home-proof .opening-data-caption{line-height:1.4}
@@ -988,7 +964,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 }
 @media screen and (max-width:850px){
  html body #contenu[data-section=home] :is(.home-hero,.home-project-note){grid-template-columns:minmax(0,1fr);gap:1rem}
- html body #contenu[data-section=home] .home-hero h1>span{font-size:.91em}
 }
 
 /* Four distinct file types, one aligned download rail on the country profile. */
@@ -1013,10 +988,8 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu[data-section=home] .home-proof .opening-data-legend>div:last-child{justify-items:end}
 }
 @media screen and (min-width:851px){
- html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(2.5rem,4.1vw,3.65rem)*var(--corps,1))!important}
 }
 @media screen and (max-width:420px){
- html body #contenu[data-section=home] .home-hero{gap:.85rem;padding-top:.95rem}
  #contenu[data-section=home] .home-proof .opening-data-focus{margin:.55rem 0 .65rem}
 }
 
@@ -1075,16 +1048,12 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 /* The landing is the reference: generous title, equal vertical rhythm
    with the evidence panel; body copy remains at the approved reading size. */
 @media screen and (min-width:851px){
- html body #contenu[data-section=home] .home-hero{align-items:stretch}
  html body #contenu[data-section=home] .home-hero-copy{display:flex;flex-direction:column;justify-content:center}
- html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(3rem,5.15vw,4.25rem)*var(--corps,1))!important;line-height:1.01!important;margin-bottom:1.25rem!important}
- html body #contenu[data-section=home] .home-hero h1>span{font-size:.89em;line-height:1.06}
  html body #contenu[data-section=home] .home-proof{display:flex;min-width:0}
  html body #contenu[data-section=home] .home-proof .opening-data{display:flex;flex-direction:column;justify-content:space-between;height:100%}
  html body #contenu[data-section=home] .home-proof .opening-data-focus{flex:1;align-content:center}
 }
 @media screen and (max-width:850px){
- html body #contenu[data-section=home] .home-hero h1{font-size:calc(clamp(2rem,8.3vw,3.35rem)*var(--corps,1))!important;margin-bottom:1rem!important}
 }
 
 /* 01 | Wayfinding and action rails: consistent light, compact rectangles.

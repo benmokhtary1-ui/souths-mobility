@@ -235,7 +235,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
               <small>{L('Toutes origines confondues','All origins')} · {fmt(share.denominator)} · 2024.{String(selected[1])==='504'&&' '+L('Codes 504 et 732 regroupés.','Codes 504 and 732 combined.')}</small>
             </div>}
             {focal&&year!==2024&&<small className="bilateral-share-note">{L('La part du stock du pays de résidence est disponible pour 2024.','The share of the destination country’s migrant stock is available for 2024.')}</small>}
-            {reverse&&<button type="button" className="bilateral-reverse" onClick={reverseDirection} aria-label={L('Voir le sens inverse : ','View the reverse direction: ')+label(reverse)+' · '+(valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable'))}>
+            {reverse&&<button type="button" className="bilateral-reverse" onClick={reverseDirection}>
               <span><small>{L('Sens inverse · même année','Reverse direction · same year')}</small><b>{label(reverse)}</b></span>
               <bdi>{valid(reverse[at])?fmt(reverse[at]):L('Non renseigné','Unavailable')}</bdi>
             </button>}

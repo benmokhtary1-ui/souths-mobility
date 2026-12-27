@@ -141,8 +141,7 @@
   html body main#contenu[data-section] :is(.institution-register,.institution-agencies,.programme-register)>h3 {
     margin:0!important;padding:0!important;border:0!important;
   }
-  html body main#contenu[data-section] :is(.institution-register,.institution-agencies,.programme-register)>h3 svg,
-  html body main#contenu[data-section] .programme-register h3 svg {
+  html body main#contenu[data-section] :is(.institution-register,.institution-agencies,.programme-register)>h3 svg {
     color:var(--journey-bronze-ink)!important;
   }
   #contenu .institution-groups {display:grid;gap:var(--amh-section-gap)}
@@ -173,13 +172,6 @@
   html body main#contenu[data-section] .institution-focus {color:var(--accent-deep)!important;font-size:var(--compact-size)!important;line-height:var(--amh-label-line)!important;font-weight:650!important}
   html body main#contenu[data-section] .programme-detail {
     padding:.55rem .7rem!important;border:0;border-inline-start:2px solid var(--accent-filet);background:var(--accent-lavis);
-  }
-  #contenu .programme-partnerships {border-block-start:1px solid var(--rule);padding-block-start:.75rem;margin-block-start:.25rem}
-  html body main#contenu[data-section] .programme-register :is(.flex.items-start,.programme-partnerships>.flex) {gap:.65rem!important;margin-block-end:.55rem!important}
-  html body main#contenu[data-section] .programme-register :is(.flex.items-start,.programme-partnerships>.flex)>svg {color:var(--journey-bronze-ink)!important}
-  html body main#contenu[data-section] .institution-agencies .agency-directory {
-    border:0!important;border-block-start:1px solid var(--rule-strong)!important;
-    border-radius:0!important;background:none!important;
   }
 
   /* Comparable triads use an open ledger: one jade plate for figures,
@@ -516,7 +508,6 @@
   html body main#contenu[data-section=home] .home-proof .opening-data .opening-data-metric p {
     max-width:65ch!important;color:#e5f7ed!important;font-size:var(--body-size)!important;line-height:1.45!important;margin:0!important;
   }
-  #contenu[data-section=home] .home-proof .opening-silhouette {display:block;max-height:8.4rem;width:100%;height:auto}
   #contenu[data-section=home] .home-proof .opening-data-legend {margin:.4rem 0 .55rem;gap:.55rem}
   #contenu[data-section=home] .home-proof .opening-data-legend b {font-size:1.22rem;line-height:1.2;color:#effff7}
   #contenu[data-section=home] .home-proof .opening-data-legend span {font-size:.83rem;color:#cce9dc}
@@ -554,7 +545,6 @@
 @media screen and (max-width:540px) {
   html body main#contenu[data-section=home] .home-proof .opening-data-focus {grid-template-columns:minmax(0,1fr) minmax(0,.48fr)!important;gap:.4rem}
   #contenu[data-section=home] .home-proof .opening-data-number>span:first-child {font-size:clamp(2rem,8.6vw,3rem)!important}
-  #contenu[data-section=home] .home-proof .opening-silhouette {max-height:6.5rem}
   #contenu[data-section=home] .home-proof .opening-data-legend {gap:.4rem}
 }
 @media screen and (max-width:420px) {

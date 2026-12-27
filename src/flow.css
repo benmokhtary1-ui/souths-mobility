@@ -190,15 +190,12 @@
     width:3rem;height:3rem;object-fit:contain;flex:none;
     padding:.18rem;background:#fff;border-radius:.45rem;
   }
-  html body #contenu[data-section] .institutional-intro,
-  html body #contenu[data-section] .sdg-target-card {
+  html body #contenu[data-section] .institutional-intro {
     background:var(--hub-map)!important;border:1px solid var(--accent-filet)!important;
     border-radius:var(--hub-radius)!important;box-shadow:none!important;
   }
   #contenu .institutional-copy {display:flex;align-items:center;gap:.8rem;min-width:0}
-  html body #contenu[data-section] .institutional-copy :is(p,.suite-alineas),
-  html body #contenu[data-section] .sdg-target-card p {max-width:none!important;text-align:start!important;margin-inline:0!important}
-  #contenu .sdg-target-card img {width:3.65rem;height:3.65rem;object-fit:contain;align-self:flex-start}
+  html body #contenu[data-section] .institutional-copy :is(p,.suite-alineas) {max-width:none!important;text-align:start!important;margin-inline:0!important}
   /* The older grid made each non-SVG row stretch from the left edge. The
      fixed max-width then clipped its right half. Use the same plate width
      and center axis for map, legend, lookup, and source line. */
@@ -591,12 +588,6 @@
   }
   html body main#contenu[data-section=governance] .stay-reading h2 {margin:0 0 .35rem!important}
   html body main#contenu[data-section=governance] .stay-reading>p {margin:.25rem 0 .55rem!important;max-width:none!important}
-  #contenu .stay-caution {
-    background:var(--accent-lavis);border-inline-start:3px solid var(--journey-bronze,#b2773c);
-    padding:.6rem .7rem;display:flex;align-items:flex-start;gap:.5rem;border-radius:.3rem;min-width:0
-  }
-  #contenu .stay-caution svg {flex:none;color:var(--accent-deep);margin-top:.15rem}
-  html body main#contenu[data-section=governance] .stay-caution p {margin:0!important;font-size:var(--compact-size)!important;line-height:1.48!important;max-width:none!important;text-align:start!important}
   #contenu .stay-tools {
     display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .7rem;align-items:end;width:100%;max-width:68rem;margin-inline:auto;min-width:0;
   }
@@ -684,9 +675,6 @@
     font-size:clamp(2.8rem,14.2cqi,5.4rem)!important;
     line-height:.98;letter-spacing:-.074em;
   }
-  #contenu[data-section=home] .opening-silhouette{
-    max-height:clamp(8rem,14vw,12rem);width:100%;filter:none;
-  }
   #contenu[data-section=home] .opening-proportion{height:13px;border:0;gap:0;overflow:hidden;background:#58756c;box-shadow:none}
   #contenu[data-section=home] .opening-proportion i:first-child{background:linear-gradient(90deg,#78c9ac,#c4f4cd)}
   #contenu[data-section=home] .opening-proportion i:last-child{background:#66817c}
@@ -758,7 +746,6 @@
 @media screen and (max-width:850px) {
   html body main#contenu[data-section=home] .opening-data{border-inline-start:0!important;border-block-start:1px solid #b4d6ba65!important;padding:.8rem 0 .15rem!important;}
   html body #contenu[data-section=home] .opening-data-focus{margin:.65rem 0 .6rem;}
-  html body #contenu[data-section=home] .opening-silhouette{max-height:10rem}
   html body #contenu[data-section=evidence] .claim-carousel-current{grid-template-columns:minmax(0,1fr)!important}
   html body #contenu[data-section=evidence] .claim-carousel-current .claim-result--plate{border-inline-start:0;border-block-start:1px solid var(--proof-rule);}
   html body #contenu[data-section=evidence] .claim-carousel-current .citation-examinee{font-size:calc(clamp(1.4rem,5vw,1.85rem)*var(--corps,1))!important;}
@@ -768,7 +755,6 @@
 @media screen and (max-width:420px) {
   html body #contenu[data-section=home] .opening-data-focus{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
   html body #contenu[data-section=home] .opening-data-number>span:first-child{font-size:clamp(2.15rem,12.4cqi,3rem)!important;}
-  html body #contenu[data-section=home] .opening-silhouette{max-height:8rem;}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   /* The direction is the user's actual navigation, not a timed slideshow. */
@@ -804,7 +790,6 @@
   html body #contenu[data-section] .story-proof strong{font-weight:700!important}
   html body main#contenu[data-section=home] .opening-data{padding-block:.45rem!important}
   #contenu[data-section=home] .opening-data-focus{margin:.65rem 0 .7rem!important}
-  #contenu[data-section=home] .opening-silhouette{max-height:10.8rem}
 }
 @media screen and (max-width:640px) {
   #contenu[data-section=evidence] .claim-carousel-top .claim-neighbor-title{display:none}
@@ -813,7 +798,6 @@
   html body #contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav{gap:.15rem}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  html body #contenu[data-section=home] .opening-silhouette{animation:none!important}
 }
 
 /* Map and proof share a stable reading plate. The map keeps its centre
