@@ -596,3 +596,28 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
     min-height:44px;
   }
 }
+
+/* Compact jump links keep their target size when a translated title wraps. */
+@media screen and (max-width:760px){
+ html body main#contenu#contenu[data-section] .reading-index ul {
+   display:grid!important;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   align-items:stretch;gap:.38rem!important;list-style:none;padding:0!important;
+ }
+ html body main#contenu#contenu[data-section] .reading-index li {
+   display:flex;min-width:0;margin:0!important;
+ }
+ html body main#contenu#contenu[data-section] .reading-index li:last-child:nth-child(odd){grid-column:1/-1}
+ html body main#contenu#contenu[data-section] .reading-index li>a {
+   box-sizing:border-box;display:flex;flex:1;align-items:center;justify-content:center;
+   min-height:44px;min-width:0;white-space:normal!important;overflow-wrap:anywhere;
+   padding:.52rem .4rem!important;text-align:center!important;line-height:1.28!important;
+   background:var(--paper-sunk);color:var(--accent-deep);border-radius:.55rem;
+ }
+ html body main#contenu#contenu[data-section] .reading-index li>a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+}
+@media screen and (max-width:360px){
+ html body main#contenu#contenu[data-section] .reading-index ul,
+ html body main#contenu#contenu[data-section=about] .project-analysis>header .reading-index ul{
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+}

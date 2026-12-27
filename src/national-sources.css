@@ -276,3 +276,21 @@ dialog.observation-citation header{display:flex;align-items:center;justify-conte
  #contenu .observation-citation .citation-actions{justify-content:space-between;gap:0 .5rem}
  #contenu .observation-citation textarea{min-height:6rem;height:27dvh}
 }
+
+/* A permanent link should identify the actual observation, including in
+   tables that switch to a stacked layout on small screens. */
+@media screen {
+ html body main#contenu#contenu .national-observation-table tr[id]:target{
+   outline:2px solid var(--accent-deep);outline-offset:-2px;
+   scroll-margin-block-start:calc(var(--hub-chrome-offset,5rem) + .85rem);
+ }
+ html body main#contenu#contenu .national-observation-table tr[id]:target>:is(td,th){
+   background:color-mix(in srgb,var(--paper-raised) 87%,var(--accent-deep))!important;
+ }
+ #contenu dialog.observation-citation{overscroll-behavior:contain;scroll-padding-block:5rem 1rem}
+ #contenu dialog.observation-citation .citation-close{flex-shrink:0}
+}
+@media screen and (max-height:480px){
+ #contenu dialog.observation-citation header{position:static;padding:.35rem .8rem}
+ #contenu dialog.observation-citation{scroll-padding-block:.5rem}
+}
