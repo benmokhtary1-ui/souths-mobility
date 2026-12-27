@@ -1,3 +1,4 @@
+import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcmGuidingPrinciples} from './data/institutionSessions.js';
 import {MPFA} from './data/governanceTopics.js';
 import {sectionIntro} from './editorial.js';
@@ -1134,7 +1135,7 @@ const depositsFor = (key, effectiveDate) => {
                         <div className="treaty-provision"><h4>{tr(fw.article.ref,lang)}</h4>
                           <Prose nu className="text-sm font-serif text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: fw.article.textFr, en: fw.article.textEn }, lang)}</Prose>
                         </div>
-                        {fw.sourceKey?<React.Suspense fallback={null}><TreatyTextSources kind={fw.sourceKey} lang={lang}/></React.Suspense>:fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
+                        {fw.sourceKey?<OptionalSectionBoundary fallback={fw.source?<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>:<BlockUnavailable lang={lang}/>}><React.Suspense fallback={null}><TreatyTextSources kind={fw.sourceKey} lang={lang}/></React.Suspense></OptionalSectionBoundary>:fw.source&&<Sources lang={lang} items={[{label:L('Document institutionnel','Institutional document'),url:fw.source}]}/>}
                       </div>
                     </article>
                   ))}

@@ -1,3 +1,4 @@
+import OptionalSectionBoundary from './OptionalSectionBoundary.jsx';
 import {rememberReadingPosition} from './navigationHistory.js';
 import {lazy,Suspense,useEffect,useState,useRef} from 'react';
 import {ChevronDown,Languages} from 'lucide-react';
@@ -64,5 +65,5 @@ export function ReadingIndex(props){
    check();window.addEventListener('scroll',check,{passive:true});
    return()=>window.removeEventListener('scroll',check);
  },[]);
- return ready?<Suspense fallback={null}><LongPageIndex {...props}/></Suspense>:null;
+ return ready?<OptionalSectionBoundary><Suspense fallback={null}><LongPageIndex {...props}/></Suspense></OptionalSectionBoundary>:null;
 }

@@ -294,3 +294,22 @@ dialog.observation-citation header{display:flex;align-items:center;justify-conte
  #contenu dialog.observation-citation header{position:static;padding:.35rem .8rem}
  #contenu dialog.observation-citation{scroll-padding-block:.5rem}
 }
+
+/* Temporary connection states appear only when needed and keep the reader's
+   filters, citation link and location intact. */
+@media screen{
+ #contenu .national-load-status{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;max-width:100%;margin:.45rem 0}
+ #contenu .national-load-status p{margin:0!important}
+ #contenu .national-load-status button,#contenu .national-pair-headlines .registry-reset,#contenu .national-compare>.registry-reset{border:1px solid var(--rule-strong);border-radius:.35rem;padding:.42rem .65rem;background:var(--paper-raised);color:var(--accent-deep);font-size:.84rem;min-height:44px}
+ #contenu .national-load-status button:focus-visible,#contenu .national-pair-headlines .registry-reset:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+ #contenu .profile-load-status{margin:.7rem 0}
+ .country-csv-error{display:inline-block;max-width:12rem;white-space:normal;overflow-wrap:anywhere;font-size:.78rem;color:var(--ink)}
+}
+
+/* Native print must retain the selected reading if the dedicated print
+   component cannot be loaded (offline or an expired deployment chunk). */
+.profile-print-fallback{display:none}
+@media print{
+ html body:not(:has(.pdf-doc)) .profile-print-fallback{display:block!important;margin:0 0 6mm;padding:0 0 3mm;border-bottom:1px solid #777;color:#111}
+ html body:not(:has(.pdf-doc)) main#contenu.profile-page{display:block!important;visibility:visible!important}
+}

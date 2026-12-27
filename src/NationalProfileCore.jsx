@@ -33,8 +33,8 @@ function PortalLink({source,lang='fr'}){
 function SourceLink({source,lang='fr'}){
  return <><a href={source.url} rel="noopener noreferrer">{sourceName(source)} <ExternalLink size={13} aria-hidden="true"/></a><PortalLink source={source} lang={lang}/></>;
 }
-function ErrorOrLoading({error,lang}){
- const L=faireL(lang);return <p role="status" className="note-source">{error?L('Registre national indisponible pour le moment.','National register temporarily unavailable.'):L('Chargement des sources nationales…','Loading national sources…')}</p>;
+function ErrorOrLoading({error,lang,retry}){
+ const L=faireL(lang);return <div className="national-load-status"><p role="status" className="note-source">{error?L('Registre national indisponible pour le moment.','National register temporarily unavailable.'):L('Chargement des sources nationales…','Loading national sources…')}</p>{error&&retry&&<button type="button" className="registry-reset" onClick={retry}>{L('Réessayer le chargement','Retry loading')}</button>}</div>;
 }
 
 const categoryLabel=(key,lang)=>{const c=categories.find(x=>x[0]===key);return c?c[lang==='fr'?1:2]:key};
@@ -61,7 +61,7 @@ function conciseIndicator(source,lang){
 export function ProfileObservationRow({source,lang='fr',metric}){
  return <div className="fiche-releve-ligne profile-observation" data-national-metric={metric}><dt title={pick(source.indicator,lang)}>{conciseIndicator(source,lang)}<CompactSource source={source} lang={lang}/></dt><dd><span>{nationalValue({...source,unit:''},lang)}</span><small>{nationalValue(source,lang).slice(nationalValue({...source,unit:''},lang).length).trim()}</small></dd></div>;
 }
-export function NationalProfileSummary({record,iso2,lang='fr',error=false,populationFallback,children}){
+export function NationalProfileSummary({record,iso2,lang='fr',populationFallback,children}){
  const L=faireL(lang),entry=nationalIndex[iso2],primary=record?nationalPrimary(record):entry?.primary;
  const population=nationalMetricMeasure(record,'population_total')||nationalMetricMeasure(record,'population_census_total');
  const stocks=['birth','citizenship'].map(basis=>record?nationalStockMeasure(record,basis):entry?.[basis]);
@@ -73,7 +73,7 @@ export function NationalProfileSummary({record,iso2,lang='fr',error=false,popula
  {!stocks.some(Boolean)&&<div className="fiche-releve-ligne"><dt>{L("Effectif selon le lieu de naissance ou la nationalité","Count by birthplace or citizenship")}</dt><dd><small>{L("Mesure non localisée dans les sources consultées","Measure not located in the sources reviewed")}</small></dd></div>}
  <div className="fiche-releve-ligne profile-observation"><dt>{L('Stock de migrants internationaux estimé','Estimated international migrant stock')}<small><a href={intl.url}>UN DESA</a> · <ReferenceDate value={intl.referenceDate}/> · {codeLabel(intl.sourceType,lang)}</small></dt><dd>{Number.isFinite(intl.value)?fmt(intl.value,lang):missing(lang)} <small>{L('personnes','people')}</small></dd></div>
  {children}
- {error&&!record&&<div className="fiche-releve-ligne"><dt>{L('Dossier statistique','Statistical dossier')}</dt><dd>{L('Indisponible pour le moment','Temporarily unavailable')}</dd></div>}
+
  </>;
 }
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 import {FileText} from 'lucide-react';
 import SectionSeal from './SectionSeal.jsx';
 import {faireL} from './i18n/tr.js';
@@ -60,7 +61,7 @@ export default function ProjectAnalysis({lang,exportsBar}){
       <ReadingGuide lang={lang} long/>
       {note.chapters.map(({id,title,paragraphs,figureAfter,subheadings})=><section key={id} id={'story-'+id} className="framing-passage" aria-labelledby={'story-title-'+id}>
         <h2 id={'story-title-'+id} className="framing-anchor framing-passage-title">{title}</h2>
-        {paragraphs.map((p,i)=><React.Fragment key={i}>{subheadings?.[i]&&<h3 className="framing-anchor" id={subheadings[i].id}>{subheadings[i].title}</h3>}<p id={id+'-'+i}>{p}{cite(note.paragraphRefs[id][i])}</p>{i===figureAfter&&<div id={id==='geography'?'framing-evidence-title':undefined} className="framing-evidence-item" tabIndex={id==='geography'?-1:undefined}><React.Suspense fallback={<p role="status" className="note-source">{L('Chargement du graphique…','Loading chart…')}</p>}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></React.Suspense></div>}</React.Fragment>)}
+        {paragraphs.map((p,i)=><React.Fragment key={i}>{subheadings?.[i]&&<h3 className="framing-anchor" id={subheadings[i].id}>{subheadings[i].title}</h3>}<p id={id+'-'+i}>{p}{cite(note.paragraphRefs[id][i])}</p>{i===figureAfter&&<div id={id==='geography'?'framing-evidence-title':undefined} className="framing-evidence-item" tabIndex={id==='geography'?-1:undefined}><OptionalSectionBoundary fallback={<><BlockUnavailable lang={lang}/><div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div></>}><React.Suspense fallback={<p role="status" className="note-source">{L('Chargement du graphique…','Loading chart…')}</p>}><EvidenceFigure id={id} lang={lang} sources={<div className="framing-figure-ref">{cite(note.figureRefs[id],true)}</div>}/></React.Suspense></OptionalSectionBoundary></div>}</React.Fragment>)}
       </section>)}
       <section className="framing-passage framing-conclusion" id="story-conclusion" aria-labelledby="story-title-conclusion">
         <h2 id="story-title-conclusion" className="framing-anchor framing-passage-title">{note.conclusion.title}</h2>

@@ -1,7 +1,7 @@
 import {ChevronLeft,Check,AlertTriangle,Star,ExternalLink,Info,Printer,ArrowRight,Globe,Users,Briefcase,Landmark,Database,Calendar} from "lucide-react";
 import {tr,faireL} from "./i18n/tr";
 import {africaCountryPaths} from "./africaMapPaths";
-import {NationalProfileSummary} from "./NationalProfileCore.jsx";
+import {NationalProfileSummary,ErrorOrLoading} from "./NationalProfileCore.jsx";
 import {POP_SOURCE,USD_SOURCE} from "./data/pairedIndicators.js";
 import {SOURCE_MONDE} from "./data/mondeData";
 import Sources from "./Sources.jsx";
@@ -272,7 +272,7 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
   );
 };
 
-export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowModal,display,text,mouvementLu,allerAuMouvement,corpsFiche,nationalRecord,nationalRecordError,exportCountryProfileCSV,profileExportError,paysSlug}){
+export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowModal,display,text,mouvementLu,allerAuMouvement,corpsFiche,nationalRecord,nationalRecordError,retryNationalRecord,exportCountryProfileCSV,profileExportError,paysSlug}){
   useLayoutEffect(()=>{if(!location.hash)document.getElementById("country-name")?.focus({preventScroll:true});},[display.id]);
   const historyNote=!display.isRegion&&mouvementLu==='m1'?countryReading(display,lang,true):null;
   return <>
@@ -344,12 +344,13 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
 
               {/* The country views retain one register and independent exports. */}
               {!display.isRegion&&<ProfileSummary lang={lang} go={allerAuMouvement} iso2={display.iso2}/>}
+              {!display.isRegion&&!nationalRecord&&<div className="profile-load-status"><ErrorOrLoading error={nationalRecordError} lang={lang} retry={retryNationalRecord}/></div>}
               {display.isRegion&&<p className="note-source px-4"><a href="#fiche-m5">{tr({fr:'Sources et limites',en:'Sources and limitations'},lang)} ↓</a> · <a href="#profile-downloads">{tr({fr:'Téléchargements',en:'Downloads'},lang)} ↓</a></p>}
               {(display.isRegion||mouvementLu==='m2')&&<section id="fiche-m2" data-mvt="m2" className="fiche-mvt">
                 <ProfileHeading index={1} lang={lang}/>
                 {!display.isRegion&&<p className="fiche-note profile-reading-note">{tr({"fr":"Le recensement distingue-t-il le lieu de naissance de la nationalité ? Une personne née à l’étranger peut avoir la nationalité du pays où elle réside.","en":"Does the census distinguish birthplace from citizenship? Someone born abroad may hold citizenship of the country where they live."},lang)} <a href="#national-profile-sources--theme-demography">{tr({fr:'Toutes les observations démographiques, définitions et limites',en:'All demographic observations, definitions and limitations'},lang)} →</a></p>}
                 <dl className="fiche-releve profile-measures">
-                  {!display.isRegion&&<><NationalProfileSummary record={nationalRecord} iso2={display.iso2} error={nationalRecordError} lang={lang} populationFallback={display.population_2025==null?null:{indicator:{fr:"Population à mi-année",en:"Mid-year population"},value:display.population_2025,unit:{fr:"personnes",en:"people"},referenceDate:"2025",institution:"Banque mondiale / World Bank · SP.POP.TOTL",url:POP_SOURCE.url}}><NationalThemeEvidence record={nationalRecord} lang={lang} theme="demography" rest/></NationalProfileSummary></>}
+                  {!display.isRegion&&<><NationalProfileSummary record={nationalRecord} iso2={display.iso2} lang={lang} populationFallback={display.population_2025==null?null:{indicator:{fr:"Population à mi-année",en:"Mid-year population"},value:display.population_2025,unit:{fr:"personnes",en:"people"},referenceDate:"2025",institution:"Banque mondiale / World Bank · SP.POP.TOTL",url:POP_SOURCE.url}}><NationalThemeEvidence record={nationalRecord} lang={lang} theme="demography" rest/></NationalProfileSummary></>}
                   {!display.isRegion&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Migrants internationaux, part de la population résidente',en:'International migrants, share of resident population'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.evolution==null?'—':pourCent(display.evolution,lang)}</dd></div>}
                   <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Part des femmes dans le stock migratoire',en:'Women as a share of migrant stock'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.female==null?'—':pourCent(display.female,lang)}</dd></div>
                   {display.female_count!=null&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Femmes migrantes internationales',en:'International migrant women'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{formatNumber(display.female_count,lang)}</dd></div>}

@@ -1,7 +1,15 @@
 // Shared on-demand transport for the interface, PDF and filtered CSV exports.
 // Raw public URLs remain available. The archive is an exact, lossless copy.
 const root='/data/national-sources/';
-const sourceStore=new Map(),pendingRecords=new Map();
+const sourceStore=new Map(),pendingRecords=new Map(),recordListeners=new Map();
+// Different views can subscribe to the same document. A successful retry in
+// the register must also update the summary and any comparison using it.
+export function subscribeNationalFile(file,listener){
+ if(!file)return ()=>{};
+ const listeners=recordListeners.get(file)||new Set();listeners.add(listener);recordListeners.set(file,listeners);
+ return ()=>{listeners.delete(listener);if(!listeners.size)recordListeners.delete(file);};
+}
+function publishNationalFile(file,data){for(const listener of recordListeners.get(file)||[])listener(data);}
 const countryJSON=/^[a-z]{2}\.json$/;
 const countryCSV=/^[a-z]{2}\.csv$/;
 const CACHE_COUNTRY_LIMIT=3, CACHE_OBSERVATION_LIMIT=16000;
@@ -32,7 +40,14 @@ async function readCompressed(file,reader,validate){
  return data;
 }
 function validRecord(file,data){
- return data?.iso2===file.slice(0,2)&&!!data.census&&!!data.migration_survey_report&&!!data.administrative;
+ return data?.iso2===file.slice(0,2)&&['census','migration_survey_report','administrative'].every(key=>Array.isArray(data[key]?.sources));
+}
+function validNationalFile(file,data){
+ if(countryJSON.test(file))return validRecord(file,data);
+ if(file==='summary.json')return data?.summaryVersion===1&&Array.isArray(data.records)&&data.records.length===data.totals?.countries&&data.records.every(r=>/^[a-z]{2}$/.test(r?.iso2||'')&&r.unDesa2024);
+ if(file==='metric-index.json')return data?.schemaVersion===1&&data.counts&&typeof data.counts==='object'&&!Array.isArray(data.counts);
+ if(file==='divergences.json')return Array.isArray(data)&&data.every(r=>r?.iso2&&Array.isArray(r.sources)&&r.unDesa2024);
+ return false;
 }
 async function fetchNationalFile(file){
  if(countryJSON.test(file)&&compressedAvailable()){
@@ -42,7 +57,7 @@ async function fetchNationalFile(file){
  const response=await fetch(root+file);
  if(!response.ok)throw Error('National file unavailable');
  const data=await response.json();
- if(countryJSON.test(file)&&!validRecord(file,data))throw Error('Invalid national dossier');
+ if(!validNationalFile(file,data))throw Error('Invalid national document');
  return data;
 }
 export const peekNationalFile=file=>sourceStore.get(file);
@@ -54,6 +69,7 @@ export function loadNationalFile(file){
   const task=fetchNationalFile(file).then(d=>{
    sourceStore.set(file,d);
    trimCountryCache(sourceStore);
+   publishNationalFile(file,d);
    return d;
   }).finally(()=>pendingRecords.delete(file));
   pendingRecords.set(file,task);
@@ -89,4 +105,16 @@ export async function compressedCountryCSV(iso){
  if(!countryCSV.test(file)||!compressedAvailable())throw Error('Compressed CSV unavailable');
  const blob=await readCompressed(file,r=>r.blob(),async b=>(await b.slice(0,8192).text()).includes('"observation_id"'));
  return new Blob([blob],{type:'text/csv;charset=utf-8'});
+}
+
+// A raw fallback is a native download, so the browser need not hold a large
+// CSV in JS memory. Check the response before handing it over: a 404 HTML page
+// must never be saved to the reader's disk with a .csv extension.
+export async function rawCountryCSVAvailable(iso){
+ if(!/^[a-z]{2}$/.test(iso))return false;
+ try{
+  const response=await fetch(root+iso+'.csv',{method:'HEAD',cache:'no-store'});
+  const type=response.headers.get('content-type')||'';
+  return response.ok&&/^(?:text\/csv|application\/(?:csv|octet-stream|vnd.ms-excel))(?:;|$)/i.test(type);
+ }catch{return false;}
 }

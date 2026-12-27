@@ -65,11 +65,12 @@ import './system.css';
 import './flow.css';
 import './national-sources.css';
 import {useNationalProfile,loadNationalRecord} from './useNationalProfile.js';
+import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 // Preserve immediate, citation-backed country headlines. The registry,
 // thematic detail, comparison and long source tables are route-level chunks.
 const deferredNational=(name,rows=false)=>{
  const View=React.lazy(()=>import('./NationalSources.jsx').then(m=>({default:m[name]})));
- return function DeferredNational(props){return <React.Suspense fallback={rows?null:<p role="status" className="note-source">{props.lang==='en'?'Loading national sources…':'Chargement des sources nationales…'}</p>}><View {...props}/></React.Suspense>};
+ return function DeferredNational(props){return <OptionalSectionBoundary fallback={<BlockUnavailable lang={props.lang} rows={rows&&!props.standalone}/>}><React.Suspense fallback={rows?null:<p role="status" className="note-source">{props.lang==='en'?'Loading national sources…':'Chargement des sources nationales…'}</p>}><View {...props}/></React.Suspense></OptionalSectionBoundary>};
 };
 const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),NationalProfileSources=deferredNational('NationalProfileSources'),NationalThemeEvidence=deferredNational('NationalThemeEvidence',true),NationalComparisonExplorer=deferredNational('NationalComparisonExplorer');
 import { nationalMapIndex } from './data/nationalMapIndex.js';
@@ -2908,7 +2909,7 @@ function useReadingChoice(key,enabled=true){
 }
 
 const RouteContents=React.lazy(()=>import('./RouteContents.jsx'));
-const QuickContents=props=><React.Suspense fallback={null}><RouteContents {...props}/></React.Suspense>;
+const QuickContents=props=><OptionalSectionBoundary><React.Suspense fallback={null}><RouteContents {...props}/></React.Suspense></OptionalSectionBoundary>;
 
 // ---------------------------------------------------------------------------
 // Migration de travail. Le releve et la comparaison des ratifications OIT sont
@@ -3665,7 +3666,7 @@ export default function App() {
 
     return overview;
   },[showModal,activeSubTab,overview,lang]);
-  const {data:nationalRecord,error:nationalRecordError}=useNationalProfile(showModal&&!display.isRegion?display.iso2:null);
+  const {data:nationalRecord,error:nationalRecordError,retry:retryNationalRecord}=useNationalProfile(showModal&&!display.isRegion?display.iso2:null);
   const [profileExportError,setProfileExportError]=useState(null);
 
   // Titre et description suivent l’adresse : c’est ce qui apparait dans un
@@ -4122,12 +4123,16 @@ export default function App() {
       </main>
 
       {/* Dossier PDF dédié : seul élément imprimé quand la fiche pays est ouverte. */}
-      {showModal && <React.Suspense fallback={null}><DeferredPdfCountryDossier citation={PRINT_CITATION} siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} /></React.Suspense>}
+      {showModal && <OptionalSectionBoundary><React.Suspense fallback={null}><DeferredPdfCountryDossier citation={PRINT_CITATION} siteUrl={citationURL} display={display} lang={lang} text={text} continentalAvoiAvg={continentalAvoiAvg} /></React.Suspense></OptionalSectionBoundary>}
 
+      {showModal && <div className="profile-print-fallback">
+        <h2>{display.name} · African Mobility Hub</h2>
+        <p>{tr({fr:'Impression de la vue consultée : le dossier d’impression dédié n’a pas pu être chargé. Cette vue ne constitue pas un dossier intégral.',en:'Printout of the current view: the dedicated print dossier could not be loaded. This view is not a complete dossier.'},lang)} {citationURL}</p>
+      </div>}
       {showModal && (
         <main id="contenu" tabIndex={-1} aria-labelledby="country-name" data-section="atlas"
           className="reader profile-page print:hidden">
-          <DeferredPage lang={lang} id="profile" label={display.name}><PageProfile lang={lang} coucheAtlas={coucheAtlas} activeSubRegion={activeSubRegion} setShowModal={setShowModal} display={display} text={text} mouvementLu={mouvementLu} allerAuMouvement={allerAuMouvement} corpsFiche={corpsFiche} nationalRecord={nationalRecord} nationalRecordError={nationalRecordError} exportCountryProfileCSV={exportCountryProfileCSV} profileExportError={profileExportError} paysSlug={paysSlug}/></DeferredPage>
+          <DeferredPage lang={lang} id="profile" label={display.name}><PageProfile lang={lang} coucheAtlas={coucheAtlas} activeSubRegion={activeSubRegion} setShowModal={setShowModal} display={display} text={text} mouvementLu={mouvementLu} allerAuMouvement={allerAuMouvement} corpsFiche={corpsFiche} nationalRecord={nationalRecord} nationalRecordError={nationalRecordError} retryNationalRecord={retryNationalRecord} exportCountryProfileCSV={exportCountryProfileCSV} profileExportError={profileExportError} paysSlug={paysSlug}/></DeferredPage>
         </main>
       )}
 

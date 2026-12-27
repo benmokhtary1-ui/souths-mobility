@@ -55,7 +55,7 @@ function registerPreferences(){
  return {query:typeof v?.query==='string'?v.query:'',filter:['stock','missing'].includes(v?.filter)?v.filter:'all',expanded:v?.expanded===true};
 }
 export function NationalSourceRegistry({lang='fr',initialData}){
- const L=faireL(lang),summary=useMemo(()=>nationalRegistrySummary(initialData),[initialData]),{data,error}=useRecord('summary.json',summary),[prefs,setPrefs]=useState(registerPreferences),{query,filter,expanded}=prefs;
+ const L=faireL(lang),summary=useMemo(()=>nationalRegistrySummary(initialData),[initialData]),{data,error,retry}=useRecord('summary.json',summary),[prefs,setPrefs]=useState(registerPreferences),{query,filter,expanded}=prefs;
  useEffect(()=>{const sync=()=>setPrefs(registerPreferences());sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
  const update=patch=>{const next={...prefs,...patch};setPrefs(next);history.replaceState({...history.state,nationalRegister:next},'',location.href)};
  const matches=useMemo(()=>searchCountryRegister(data?.records||[],query,filter,lang),[data,query,filter,lang]);
@@ -63,7 +63,7 @@ export function NationalSourceRegistry({lang='fr',initialData}){
  const rows=expanded||query.trim()?matches:matches.slice(0,12);
  return <section className="national-registry" id="national-sources" aria-labelledby="national-sources-title">
  <header><h2 id="national-sources-title">{L('Registre par pays','Country register')}</h2><p data-chart-reading="register">{L('Le nom du pays ouvre sa fiche. Le nombre d’entrées mène aux tableaux et aux sources.','Select a country for its profile or the entry count for tables and sources.')}</p></header>
- {!data?<ErrorOrLoading error={error} lang={lang}/>:<>
+ {!data?<ErrorOrLoading error={error} lang={lang} retry={retry}/>:<>
  <div className="registry-discovery-summary"><b>{data.totals.countries} {L('pays africains','African countries')} · {fmt(data.totals.observations,lang)} {L('observations et références','observations and references')}</b><span>{data.records.filter(c=>c.hasStock).length}/{data.totals.countries} {L('pays avec un effectif selon la naissance ou la nationalité.','countries with a count by birthplace or citizenship.')}</span></div>
  <p className="note-source national-coverage-precision">{L(`Le registre réunit ${fmt(nationalObservationCounts.numeric,lang)} valeurs et ${fmt(nationalObservationCounts.documentary,lang)} notices sans chiffre. La collecte est terminée pour ${data.totals.complete} dossiers et partielle pour ${data.totals.partial}. La disponibilité varie selon l’indicateur.`,`The register contains ${fmt(nationalObservationCounts.numeric,lang)} values and ${fmt(nationalObservationCounts.documentary,lang)} records without figures. Collection is complete for ${data.totals.complete} profiles and partial for ${data.totals.partial}. Coverage varies by indicator.`)}</p>
  {audit&&<p className="note-source">{L(`Parmi les valeurs chiffrées, ${fmt(audit.national,lang)} sont de production nationale et ${fmt(audit.joint,lang)} de production conjointe. Toutes origines confondues, ${fmt(audit.partial,lang)} restent partiellement vérifiées.`,`Of the numerical values, ${fmt(audit.national,lang)} were produced nationally and ${fmt(audit.joint,lang)} jointly. Across all origins, ${fmt(audit.partial,lang)} are only partially checked.`)}</p>}
@@ -121,7 +121,7 @@ function NationalPagination({page,setPage,total,lang,bottom=false}){
  </nav>;
 }
 export function NationalProfileSources({iso2,lang='fr',initialData}){
- const L=faireL(lang), {data,error}=useRecord(iso2+'.json',initialData);
+ const L=faireL(lang), {data,error,retry}=useRecord(iso2+'.json',initialData);
  const [query,setQuery]=useState(()=>nationalSearchQuery(location.search)),[theme,setTheme]=useState('all'),[category,setCategory]=useState('all'),[report,setReport]=useState('all'),[referenceOnly,setReferenceOnly]=useState(false),[page,setPage]=useState(0);
  const [origin,setOrigin]=useState('all'),[quality,setQuality]=useState('all');
  const qualities={all:L('Toutes les entrées','All entries'),verified:L('Valeurs classées vérifiées','Values marked verified'),partial:L('Valeurs partiellement vérifiées','Partially checked values'),notice:L('Notices sans chiffre','Records without a value')};
@@ -213,7 +213,7 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
  const coverage=coverageLines(data?.deepening?.coverage,lang);
  return <section className="national-profile-sources national-documentary-register" id="national-profile-sources" aria-labelledby="national-profile-sources-title">
    <h3 id="national-profile-sources-title">{L('Observations et sources du pays','Country observations and sources')}</h3>
-   {!data?<ErrorOrLoading error={error} lang={lang}/>:<>
+   {!data?<ErrorOrLoading error={error} lang={lang} retry={retry}/>:<>
      <p>{L('Les valeurs sont regroupées par rapport et tableau. Chaque ligne indique sa source, sa définition et son périmètre. Le producteur d’origine est distingué d’une coproduction ou d’une republication ; si l’origine n’a pas été établie, elle reste non qualifiée.','Values are grouped by report and table. Each row gives its source, definition and coverage. Original production is distinguished from joint production or republication; where origin could not be established, it is left unqualified.')}</p>
      {data.deepening&&<p className="note-source">{L('La couverture varie selon les publications disponibles et les tableaux exploités.','Coverage depends on available publications and the tables included in the register.')} <a href="#national-coverage-detail">{L('Consulter la couverture documentaire','See documentary coverage')}</a>.</p>}
      <div className="national-register-controls national-profile-filter">
@@ -270,8 +270,9 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
 }
 
 function NationalDivergences({lang}){
- const L=faireL(lang),{data}=useRecord('divergences.json');
- return <section id="national-divergences" className="national-divergences"><h3>{L('Lire les divergences','Reading divergences')}</h3><p>{L('Les différences renseignent sur la production des données ; elles ne prouvent pas une erreur. Vérifiez la définition, l’univers, la date de référence, la couverture et le traitement des réfugiés. Les cas suivants ne sont pas classés et aucun écart en pourcentage n’est calculé.','Differences inform us about data production; they do not prove error. Check definition, universe, reference date, coverage and treatment of refugees. These cases are not ranked and no percentage gaps are calculated.')}</p>{data?.map(c=><article key={c.iso2}><h4>{lang==='fr'?c.countryFr:c.countryEn}</h4><ul>{c.sources.map(s=><li key={s.observationId}><strong>{nationalValue(s,lang)}</strong> · {pick(s.indicator,lang)} · <ReferenceDate value={s.referenceDate}/> · {nationalMethodLabel(s,lang)} · <a href={s.url}>{s.institution} ({s.observationId})</a></li>)}<li><strong>{fmt(c.unDesa2024.value,lang)}</strong> · <a href={c.unDesa2024.url}>UN DESA</a> · <ReferenceDate value={c.unDesa2024.referenceDate}/> · {codeLabel(c.unDesa2024.sourceType,lang)}</li></ul><p className="note-source">{pick(c.interpretation,lang)}</p></article>)}</section>;
+ const L=faireL(lang),{data,error,retry}=useRecord('divergences.json');
+ return <section id="national-divergences" className="national-divergences"><h3>{L('Lire les divergences','Reading divergences')}</h3><p>{L('Les différences renseignent sur la production des données ; elles ne prouvent pas une erreur. Vérifiez la définition, l’univers, la date de référence, la couverture et le traitement des réfugiés. Les cas suivants ne sont pas classés et aucun écart en pourcentage n’est calculé.','Differences inform us about data production; they do not prove error. Check definition, universe, reference date, coverage and treatment of refugees. These cases are not ranked and no percentage gaps are calculated.')}</p>{!data&&<ErrorOrLoading error={error} lang={lang} retry={retry}/>}
+{data?.map(c=><article key={c.iso2}><h4>{lang==='fr'?c.countryFr:c.countryEn}</h4><ul>{c.sources.map(s=><li key={s.observationId}><strong>{nationalValue(s,lang)}</strong> · {pick(s.indicator,lang)} · <ReferenceDate value={s.referenceDate}/> · {nationalMethodLabel(s,lang)} · <a href={s.url}>{s.institution} ({s.observationId})</a></li>)}<li><strong>{fmt(c.unDesa2024.value,lang)}</strong> · <a href={c.unDesa2024.url}>UN DESA</a> · <ReferenceDate value={c.unDesa2024.referenceDate}/> · {codeLabel(c.unDesa2024.sourceType,lang)}</li></ul><p className="note-source">{pick(c.interpretation,lang)}</p></article>)}</section>;
 }
 
 function nationalCompareParams(initialBasis){
@@ -291,8 +292,8 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
  const metricMode=basis!=='birth'&&basis!=='citizenship';
  const initialRecords=initialData?.records&&!initialData.summaryVersion?initialData.records:null;
  const initialMetricIndex=useMemo(()=>initialRecords?nationalMetricIndex(initialRecords):null,[initialRecords]);
- const {data:metricIndex}=useRecord(metricMode?'metric-index.json':null,metricMode?initialMetricIndex:null);
- const {data:stockSummary}=useRecord(metricMode?'': 'summary.json',metricMode?null:nationalRegistrySummary(initialData));
+ const {data:metricIndex,error:metricIndexError,retry:retryMetricIndex}=useRecord(metricMode?'metric-index.json':null,metricMode?initialMetricIndex:null);
+ const {data:stockSummary,error:stockSummaryError,retry:retryStockSummary}=useRecord(metricMode?'': 'summary.json',metricMode?null:nationalRegistrySummary(initialData));
  const aData=useNationalProfile(metricMode?a:null,metricMode?initialRecords?.find(c=>c.iso2===a):null);
  const bData=useNationalProfile(metricMode?b:null,metricMode?initialRecords?.find(c=>c.iso2===b):null);
  const available=metricMode?metricIndex?.counts[basis]:countries.filter(c=>c.stockMeasures[basis]).length;
@@ -301,7 +302,7 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
  const share='/'+lang+'/'+L('donnees','data')+'?'+new URLSearchParams({nmetric:basis,na:a,nb:b}).toString()+'#national-comparison';
  const [exportStatus,setExportStatus]=useState('ready');
  const exportPair=async()=>{
-  if(exportStatus==='busy'||!exportRows||values.length!==2)return;
+  if(exportStatus==='busy'||!exportRows||values.length!==2||a===b)return;
   setExportStatus('busy');
   try{
    // Load exact records only in response to the export request. The compact
@@ -323,18 +324,20 @@ export function NationalComparisonExplorer({lang='fr',initialData,initialBasis='
     <MenuSheet lang={lang} kind="browse-national-metric" title={L('Choisir une mesure','Choose a measure')} label={L('Mesure : ','Measure: ')+(options.find(o=>o.key===basis)?.label||basis)} current={basis} items={options} onChoose={setBasis}/>
     {[[a,setA,L('Premier pays','First country')],[b,setB,L('Second pays','Second country')]].map(([v,set,label])=><label key={label}>{label}<select value={v} onChange={e=>set(e.target.value)}>{[...countries].sort((x,y)=>(lang==='fr'?x.countryFr:x.countryEn).localeCompare(lang==='fr'?y.countryFr:y.countryEn,lang)).map(c=><option key={c.iso2} value={c.iso2}>{lang==='fr'?c.countryFr:c.countryEn}</option>)}</select></label>)}
    </div>
-   <p className="note-source">{available==null?L('Chargement de la couverture…','Loading coverage…'):available+' / '+countries.length+' '+L('pays avec une valeur nationale documentée pour cette définition.','countries with a documented national value under this definition.')}</p>
+   <p className="note-source" role="status">{metricMode&&metricIndexError?L('Couverture temporairement indisponible.','Coverage temporarily unavailable.'):available==null?L('Chargement de la couverture…','Loading coverage…'):available+' / '+countries.length+' '+L('pays avec une valeur nationale documentée pour cette définition.','countries with a documented national value under this definition.')}</p>{metricMode&&metricIndexError&&<button className="registry-reset" type="button" onClick={retryMetricIndex}>{L('Recharger la couverture','Reload coverage')}</button>}
    <div className="national-pair-headlines">{values.map(({c,state,n,path,name},i)=><article key={c.iso2+i}>
      <h3><a href={path}>{name}</a></h3>
      <strong>{n?nationalValue({...n.source,unit:''},lang):metricMode&&state.error?L('Source indisponible','Source unavailable'):metricMode&&!state.data?L('Chargement…','Loading…'):L('Non localisée','Not located')}</strong>
+     {metricMode&&state.error&&<button className="registry-reset" type="button" onClick={state.retry}>{L('Réessayer','Retry')}</button>}
      {n&&<><span>{nationalValue(n.source,lang).slice(nationalValue({...n.source,unit:''},lang).length).trim()}</span><small>{pick(n.source.indicator,lang)} · <span className={/^(?:\d{4})(?:-\d{2}(?:-\d{2})?)?$/.test(n.source.referenceDate||'')?'observation-date observation-date--iso':'observation-date'}>{n.source.referenceDate}</span></small><small>{nationalMethodLabel(n.source,lang)}</small><small><a href={n.source.url}>{n.source.institution}</a></small><a href={path+observationHref(n.source)}>{L('Observation exacte','Exact observation')}</a></>}
    </article>)}</div>
    <p className="note-source national-pair-caution" role="status">{metricMode&&values.some(v=>v.state.error)?L('Chargement impossible pour une observation.','Unable to load an observation.'):metricMode&&values.some(v=>!v.state.data)?L('Chargement des observations…','Loading observations…'):a===b?L('Sélectionnez deux pays différents pour établir une comparaison.','Select two different countries to compare.'):nationalComparisonAdvice(values[0]?.n?.source,values[1]?.n?.source,lang)}</p>
    <PermanentLink lang={lang} path={share} label={L('Lien de cette comparaison','Link to this comparison')}/>
-   {exportRows&&<PageExport><button type="button" className="barre-section-csv" aria-busy={exportStatus==='busy'} disabled={exportStatus==='busy'||values.length!==2} onClick={exportPair}><Download size={14} aria-hidden="true"/>{exportStatus==='busy'?L('Préparation du CSV…','Preparing CSV…'):L('Deux pays · mesure nationale choisie (CSV)','Two countries · selected national measure (CSV)')}</button>{exportStatus==='error'&&<span role="alert">{L('Dossiers indisponibles : comparaison non exportée. Réessayez.','Dossiers unavailable: comparison not exported. Try again.')}</span>}</PageExport>}
+   {exportRows&&<PageExport><button type="button" className="barre-section-csv" aria-busy={exportStatus==='busy'} disabled={exportStatus==='busy'||values.length!==2||a===b} onClick={exportPair}><Download size={14} aria-hidden="true"/>{exportStatus==='busy'?L('Préparation du CSV…','Preparing CSV…'):L('Deux pays · mesure nationale choisie (CSV)','Two countries · selected national measure (CSV)')}</button>{exportStatus==='error'&&<span role="alert">{L('Dossiers indisponibles : comparaison non exportée. Réessayez.','Dossiers unavailable: comparison not exported. Try again.')}</span>}</PageExport>}
 
    <section className="national-pair-details"><h3>{L('Définitions, périmètres et références complémentaires','Definitions, coverage and supplementary references')}</h3>
-     <div className="national-comparison-grid">{values.map(({c,n,detail,intl,name},i)=><article key={c.iso2+i}><h4>{name}</h4>{n?<><p className="note-source">{nationalOriginLabel(n.source,lang)}</p><SourceLink source={detail?{...n.source,...detail}:n.source} lang={lang}/><p>{pick(detail?detail.definition:n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>:<p>{L('Valeur non documentée pour cette définition.','No documented value for this definition.')}</p>}
+     {!metricMode&&!stockSummary&&<ErrorOrLoading error={stockSummaryError} lang={lang} retry={retryStockSummary}/>}
+     <div className="national-comparison-grid">{values.map(({c,n,detail,intl,name,state},i)=><article key={c.iso2+i}><h4>{name}</h4>{n?<><p className="note-source">{nationalOriginLabel(n.source,lang)}</p><SourceLink source={detail?{...n.source,...detail}:n.source} lang={lang}/><p>{pick(detail?detail.definition:n.source.definition,lang)} {pick(n.source.territorialScope,lang)} {pick(n.source.limitation,lang)}</p></>:<p>{metricMode&&state.error?L('Le dossier n’a pas pu être chargé ; la disponibilité de cette valeur ne peut pas être déterminée.','The dossier could not be loaded; availability of this value cannot be determined.'):metricMode&&!state.data?L('Vérification de la disponibilité dans le dossier…','Checking availability in the dossier…'):L('Valeur non documentée pour cette définition.','No documented value for this definition.')}</p>}
      {(!metricMode||values.some(v=>v.intl))&&<div className="national-pair-reference"><h5>{L('Référence complémentaire','Supplementary reference')}</h5>{metricMode?intl?<div className="national-comparison-figure national-comparison-figure--international"><span><ReferenceDate value={intl.date}/></span><strong>{nationalValue({value:intl.value,unit:intl.unit},lang)}</strong><p>{pick(intl.definition,lang)}</p><a href={intl.source.url}>{intl.source.label}</a>{basis.startsWith('foreign_')&&<p>{L('Source de stock','Stock source')}: {codeLabel(c.unDesa2024.sourceType,lang)}</p>}</div>:<p>{L('Aucune référence complémentaire identifiée.','No supplementary reference identified.')}</p>:<><div className="national-comparison-figure national-comparison-figure--international"><span><a href={IMS_SOURCE.url}>UN DESA</a> · <ReferenceDate value={c.unDesa2024.referenceDate}/></span><strong>{fmt(c.unDesa2024.value,lang)} <small>{L('personnes','people')}</small></strong><p>{codeLabel(c.unDesa2024.sourceType,lang)} · {comparisonName(n?.source.comparability||'uncertain',lang)}</p></div>{nationalComparisonGap(basis,n?.source,c.unDesa2024)!==null&&<p><strong>{L('Écart brut national – ONU','Raw national – UN difference')}: {new Intl.NumberFormat(lang,{signDisplay:'always'}).format(nationalComparisonGap(basis,n?.source,c.unDesa2024))} {L('personnes','people')}</strong></p>}</>}
      </div>}
      </article>)}</div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 import {ArrowRight, ExternalLink, Database, Map as MapIcon, GitMerge, Landmark, BookOpen} from 'lucide-react';
 import MenuSheet from './MenuSheet.jsx';
 import {countryChoices} from './data/countryChoices.js';
@@ -115,7 +116,7 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
         <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage','Read the framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
       </div>
     </div>
-    <React.Suspense fallback={<p className="home-key-figures note-source home-figures-pending" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense>
+    <OptionalSectionBoundary fallback={<BlockUnavailable lang={lang}/>}><React.Suspense fallback={<p className="home-key-figures note-source home-figures-pending" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense></OptionalSectionBoundary>
     <ReadingGuide lang={lang}/>
     {exportsBar}
   </div>;
