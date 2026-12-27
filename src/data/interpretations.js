@@ -83,8 +83,8 @@ export function readingFor(key,lang,scope=all){
     case 'climat': {
       const n=all.filter(c=>c.idp_conflict>0 && c.idp_disaster>0).length;
       return read(L('Chevauchement des déplacements liés aux conflits et aux catastrophes','Overlap of conflict and disaster displacement'),
-        L('Fin 2025, dans '+n+' des 54 pays étudiés, l’IDMC indique à la fois des personnes encore déplacées par des conflits et d’autres par des catastrophes. Ce constat national ne permet pas de savoir si les mêmes ménages ont subi les deux événements.',
-          'At the end of 2025, IDMC recorded people still displaced by conflict and people still displaced by disasters in '+n+' of the 54 countries. These national figures cannot establish whether the same households experienced both events.'),
+        L('Fin 2025, dans '+n+' des 54 pays africains étudiés, l’IDMC indique à la fois des personnes encore déplacées par des conflits et d’autres par des catastrophes. Ce constat national ne permet pas de savoir si les mêmes ménages ont subi les deux événements.',
+          'At the end of 2025, IDMC recorded people still displaced by conflict and people still displaced by disasters in '+n+' of the 54 African countries. These national figures cannot establish whether the same households experienced both events.'),
         L('Pour comprendre le rôle du climat, il faut identifier l’aléa, dater les départs et documenter aussi les familles qui n’avaient aucun moyen de partir. Les séismes font partie des catastrophes recensées.','To study the role of climate, identify the hazard, date the moves and include households that lacked the means to leave. Disaster counts include earthquakes.'),grid);
     }
     case 'corridors':
@@ -94,14 +94,14 @@ export function readingFor(key,lang,scope=all){
         L('Une liaison commerciale dense peut donc apparaître discrète dans un tableau de résidents. Pour comprendre ce que la frontière coûte aux commerçants, il faut encore mesurer le temps d’attente et les frais de chaque trajet.','A busy trading route may barely register in residence statistics. To understand the cost of the border for traders, we also need to know how much time and money each trip takes.'),uganda,stock);
     case 'au':
       return read(L('Application nationale des engagements juridiques','National implementation of legal commitments'),
-        L('Sur les 54 pays du Hub, '+deposits('free_movement')+' dépôts figurent dans la liste du protocole de libre circulation du 8 août 2023, contre '+deposits('kampala')+' dans celle de Kampala du 8 juillet 2024. Les textes et les dates diffèrent. Ces décomptes décrivent deux étapes documentées de la construction du droit africain.',
-          'Among the 54 countries, the free movement list dated 8 August 2023 records '+deposits('free_movement')+' deposits. The Kampala list dated 8 July 2024 records '+deposits('kampala')+'. The two instruments and dates differ. Each count documents a stage in the making of African law.'),
+        L('Sur les 54 pays africains du Hub, '+deposits('free_movement')+' dépôts figurent dans la liste du protocole de libre circulation du 8 août 2023, contre '+deposits('kampala')+' dans celle de Kampala du 8 juillet 2024. Les textes et les dates diffèrent. Ces décomptes décrivent deux étapes documentées de la construction du droit africain.',
+          'Among the 54 African countries, the free movement list dated 8 August 2023 records '+deposits('free_movement')+' deposits. The Kampala list dated 8 July 2024 records '+deposits('kampala')+'. The two instruments and dates differ. Each count documents a stage in the making of African law.'),
         L('Pour suivre l’« entre-deux national », on peut partir du principe de protection, identifier la norme qui oblige l’État, puis la règle qui désigne le service compétent. La procédure précise enfin les preuves à fournir et les recours en cas de refus. Cette démarche permet d’étudier les conditions d’accès effectif au droit.','To trace the “national in-between”, start with the principle of protection, identify the norm binding the state, then find the rule designating the agency in charge. Procedures specify the evidence needed and the avenues of appeal. This approach helps examine the conditions of effective access to rights.'),
         [L('UA · Libre circulation · 2023','AU · Free movement · 2023'),treatyLists.free_movement.url],[L('UA · Kampala · 2024','AU · Kampala · 2024'),treatyLists.kampala.url]);
     case 'recs':
       return read(L('Appartenances régionales multiples','Multiple regional memberships'),
-        L('Dans le découpage utilisé pour les comparaisons de visas de 2026, '+memberships.filter(n=>n>1).length+' des 54 pays figurent dans plusieurs communautés. Additionner les effectifs des huit groupes donnerait '+sum(memberships)+' appartenances. Le même pays pèserait plusieurs fois.',
-          'In the groupings used for the 2026 visa comparison, '+memberships.filter(n=>n>1).length+' of the 54 countries belong to several communities. Adding up all eight groups yields '+sum(memberships)+' memberships. Some countries would count more than once.'),
+        L('Dans le découpage utilisé pour les comparaisons de visas de 2026, '+memberships.filter(n=>n>1).length+' des 54 pays africains figurent dans plusieurs communautés. Additionner les effectifs des huit groupes donnerait '+sum(memberships)+' appartenances. Le même pays pèserait plusieurs fois.',
+          'In the groupings used for the 2026 visa comparison, '+memberships.filter(n=>n>1).length+' of the 54 African countries belong to several communities. Adding up all eight groups yields '+sum(memberships)+' memberships. Some countries would count more than once.'),
         L('Pour une personne qui voyage, l’enjeu est de savoir quel accord couvre sa nationalité, sa destination et le motif de son séjour.','For a traveller, the practical question is which agreement covers their nationality, destination and purpose of stay.'),
         ['AfDB / AUC · AVOI 2026 · '+L('regroupement du Hub','Hub grouping'),'https://www.visaopenness.org/']);
     case 'matrix':
@@ -149,8 +149,8 @@ export function readingFor(key,lang,scope=all){
         L('Le pays de naissance renseigne une trajectoire géographique. La reconnaissance du statut de réfugié ouvre des droits.','Country of birth describes a geographical trajectory. Recognition of refugee status carries legal rights.'),stock,hcr);
     case 'methodology':
       return read(L('Choix du dénominateur statistique','Choice of statistical denominator'),
-        L('Sur les '+base2010+' recensements rattachés au cycle de 2010, '+depth('arrival')+' renseignent l’arrivée, soit '+f(pct(depth('arrival'),base2010))+' %. Rapportés aux 54 pays, ces mêmes cas représentent '+f(pct(depth('arrival'),54))+' %.',
-          'Of '+base2010+' censuses assigned to the 2010 round, '+depth('arrival')+' cover time of arrival, or '+f(pct(depth('arrival'),base2010))+'%. The same cases represent '+f(pct(depth('arrival'),54))+'% of all 54 countries.'),
+        L('Sur les '+base2010+' recensements rattachés au cycle de 2010, '+depth('arrival')+' renseignent l’arrivée, soit '+f(pct(depth('arrival'),base2010))+' %. Rapportés aux 54 pays africains, ces mêmes cas représentent '+f(pct(depth('arrival'),54))+' %.',
+          'Of '+base2010+' censuses assigned to the 2010 round, '+depth('arrival')+' cover time of arrival, or '+f(pct(depth('arrival'),base2010))+'%. The same cases represent '+f(pct(depth('arrival'),54))+'% of all 54 African countries.'),
         L('La première part décrit les questionnaires étudiés. La seconde mesure la couverture géographique documentée par le Hub.','The first share describes the questionnaires studied. The second measures geographical coverage documented by the Hub.'),censusRef(lang));
     case 'about':
       return read(L('Recherche de terrain et coopération scientifique','Field research and scientific cooperation'),

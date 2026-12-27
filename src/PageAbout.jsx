@@ -72,7 +72,7 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => {
 
 const MARQUE_SENS = [
   ['afrique', ['Le continent','The continent'],
-    ['Les contours des 54 pays dessinent une seule silhouette.','The outlines of 54 countries form one silhouette.']],
+    ['Les contours des 54 pays africains dessinent une seule silhouette.','The outlines of 54 African countries form one silhouette.']],
   ['anneau', ['L’anneau ouvert','The open ring'],
     ['Le tracé délimite un espace tout en laissant un passage.','The ring marks a boundary and leaves a passage open.']],
   ['pointes', ['Les deux flèches','The two arrows'],
@@ -100,7 +100,7 @@ function MarqueExpliquee({lang = 'fr'}) {
         {[[null,['Ensemble','All']], ...MARQUE_SENS].map(([key,labels]) =>
           <button type="button" key={key || 'all'} aria-pressed={part === key} onClick={() => select(key)}>{labels[col]}</button>)}
       </div>
-      <p aria-live="polite">{entry ? entry[2][col] : L('L’emblème réunit les 54 pays en une seule Afrique.', 'The emblem brings 54 countries together in one Africa.')}</p>
+      <p aria-live="polite">{entry ? entry[2][col] : L('L’emblème réunit les 54 pays africains en une seule Afrique.', 'The emblem brings 54 African countries together in one Africa.')}</p>
     </div>
   </section>;
 }

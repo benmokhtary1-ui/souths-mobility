@@ -185,8 +185,8 @@ const GovernanceCross = ({ lang }) => {
               <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 mt-2" label={faireL(lang)('Gouvernance, visas et dépôts par pays','Governance, visas and deposits by country')} sticky long>
         <table className="w-full text-[12px]">
                   <caption className="table-titre">
-                    {L("Les 54 pays selon le rang IIAG 2025 (édition 2026), l’AVOI 2026 et le nombre de dépôts enregistrés.",
-                       "The 54 countries by 2025 IIAG rank (2026 edition), 2026 AVOI and recorded treaty deposits.")}
+                    {L("Les 54 pays africains selon le rang IIAG 2025 (édition 2026), l’AVOI 2026 et le nombre de dépôts enregistrés.",
+                       "The 54 African countries by 2025 IIAG rank (2026 edition), 2026 AVOI and recorded treaty deposits.")}
                   </caption>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--paper-sunk)' }}>
@@ -323,8 +323,8 @@ const AnchoringMatrix = ({ lang }) => {
   
         <div className="px-6 md:px-8 py-5 space-y-5 text-sm text-slate-700 leading-relaxed">
           <Prose className="text-start" lang={lang}>{L(
-              `Deux textes adoptés en 2018 illustrent les différences de participation. Parmi les 54 pays étudiés, les listes de l’Union africaine recensent ${nInstr('zlecaf')} dépôts pour l’accord sur la ZLECAf et ${nInstr('free_movement')} pour le protocole sur la libre circulation des personnes. Les dates des listes diffèrent. Ces chiffres ne permettent pas à eux seuls de connaître les conditions de passage aux frontières.`,
-              `Two instruments adopted in 2018 illustrate differences in participation. Among the 54 countries covered, African Union lists record ${nInstr('zlecaf')} deposits for the AfCFTA Agreement and ${nInstr('free_movement')} for the Free Movement Protocol. The lists have different dates. These counts alone cannot establish how border crossings work in practice.`
+              `Deux textes adoptés en 2018 illustrent les différences de participation. Parmi les 54 pays africains étudiés, les listes de l’Union africaine recensent ${nInstr('zlecaf')} dépôts pour l’accord sur la ZLECAf et ${nInstr('free_movement')} pour le protocole sur la libre circulation des personnes. Les dates des listes diffèrent. Ces chiffres ne permettent pas à eux seuls de connaître les conditions de passage aux frontières.`,
+              `Two instruments adopted in 2018 illustrate differences in participation. Among the 54 African countries covered, African Union lists record ${nInstr('zlecaf')} deposits for the AfCFTA Agreement and ${nInstr('free_movement')} for the Free Movement Protocol. The lists have different dates. These counts alone cannot establish how border crossings work in practice.`
             )}</Prose>
   
           {/* ------- La frise des ratifications -------
@@ -360,7 +360,7 @@ const AnchoringMatrix = ({ lang }) => {
                 );
               })}
             </div>
-            <p className="treaty-caption">{L('La partie remplie dénombre les dépôts recensés sur 54 pays ; la partie restante correspond aux pays sans dépôt considéré dans cette édition de la liste (signature seule ou absence d’inscription). Cela ne mesure ni la portée juridique du texte ni son application.', 'The filled portion counts deposits recorded across 54 countries; the remainder represents countries without a recorded deposit in that edition of the list (signature alone or no listing). This does not establish the legal scope of an instrument or its implementation.')}</p>
+            <p className="treaty-caption">{L('La partie remplie dénombre les dépôts recensés sur 54 pays africains ; la partie restante correspond aux pays sans dépôt considéré dans cette édition de la liste (signature seule ou absence d’inscription). Cela ne mesure ni la portée juridique du texte ni son application.', 'The filled portion counts deposits recorded across 54 African countries; the remainder represents countries without a recorded deposit in that edition of the list (signature alone or no listing). This does not establish the legal scope of an instrument or its implementation.')}</p>
           </div>
 
           {/* L’asymetrie de protection */}
@@ -385,7 +385,7 @@ const AnchoringMatrix = ({ lang }) => {
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
               <h4 className="surtitre amh-subheading">
-                {L('Matrice des dépôts — 54 pays × 6 instruments', 'Deposit matrix — 54 countries × 6 instruments')}
+                {L('Matrice des dépôts — 54 pays africains × 6 instruments', 'Deposit matrix — 54 African countries × 6 instruments')}
               </h4>
               <div className="flex items-center gap-2">
                 <span className="surtitre matrix-count" role="status">{filtered.length}/{total} {L('pays','countries')}</span>
@@ -395,7 +395,7 @@ const AnchoringMatrix = ({ lang }) => {
   
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
-            <p className="note-source matrix-scroll-hint">{L('Le vert indique un dépôt enregistré ; le gris, l’absence de dépôt mentionné dans la liste consultée. Le tri par colonne compare des engagements enregistrés pour chaque instrument, sans mesurer l’application du texte.','Green indicates a recorded deposit; grey indicates no deposit listed in the source consulted. Sorting by column compares recorded commitments for each instrument without measuring implementation.')}</p>
+            <p className="note-source matrix-scroll-hint">{L('Vert : dépôt enregistré ; gris : signature seule ou absence de dépôt dans la liste datée. Un dépôt ultérieur peut manquer. Le tri compare les engagements, pas leur application.','Green: recorded deposit; grey: signature alone or no deposit in the dated list. Later deposits may be missing. Sorting compares commitments, not implementation.')}</p>
             <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')} sticky>
         <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
@@ -451,12 +451,8 @@ const AnchoringMatrix = ({ lang }) => {
   
         <div className="px-6 md:px-8 py-4" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
           <h4 className="surtitre amh-subheading">
-            {L('Lecture des dépôts', 'Reading the deposit counts')}
+            {L('Listes officielles des dépôts', 'Official deposit lists')}
           </h4>
-          <Prose className="note-source text-start" lang={lang}>{L(
-              "Chaque point coloré correspond à un dépôt enregistré par l’Union africaine pour l’un des 54 pays étudiés. Un point gris peut correspondre à une signature seule ou à une absence de mention dans la liste. Un dépôt ultérieur à la date de la liste peut manquer.",
-              "A coloured dot marks a deposit recorded by the African Union for one of the 54 countries covered. Grey indicates a signature alone or no entry in that edition. Later deposits may be missing."
-            )}</Prose>
             <Sources lang={lang} items={ANCHOR_INSTRUMENTS.map(i => ({label:tr(i.full,lang)+' · '+treatyLists[i.key].asOf,url:treatyLists[i.key].url}))} />
         </div>
       </section>
@@ -1209,8 +1205,8 @@ const depositsFor = (key, effectiveDate) => {
               </button>)}
             </div>
             <small className="rec-identity-note">{L('Les couleurs distinguent les institutions, pas les scores. Les logos affichés servent uniquement à leur identification ; le Hub n’est affilié à aucune d’elles. Les autres sont représentées par leur sigle.','Colours distinguish institutions, not scores. Logos are shown solely for identification; the Hub is not affiliated with any of them. The others are represented by their acronyms.')}</small>
-            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids ; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' des 54 pays appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
-              'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' of the 54 countries belong to multiple groups. Each country counts once in the second.')}</p>
+            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays africains est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids ; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' des 54 pays africains appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
+              'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 African countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' of the 54 African countries belong to multiple groups. Each country counts once in the second.')}</p>
             <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource}]}/>
           </section>
           <DossierCER key={currentRec.id} lang={lang} rec={currentRec} list={recsClasses} onSelect={selectRec}/>

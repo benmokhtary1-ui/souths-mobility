@@ -77,7 +77,7 @@ export function MobilityStory({lang,view,compact=false,heading=true}){
     corridors:{
       title:L('Pays de résidence des migrants','Migrants’ countries of residence'),
       lead:mobilityAnalysis('corridors',lang).lead,
-      proofs:[{value:fmt(BILATERAL_META.coverage[2024].positive,lang,0),label:L('Paires de pays d’origine et de résidence avec un effectif estimé supérieur à zéro','Pairs of countries of origin and residence with an estimated count above zero'),detail:L('Matrice 2024 · 54 pays','2024 matrix · 54 countries'),ref:source(BILATERAL_META.source,BILATERAL_META.url)}],
+      proofs:[{value:fmt(BILATERAL_META.coverage[2024].positive,lang,0),label:L('Paires de pays d’origine et de résidence avec un effectif estimé supérieur à zéro','Pairs of countries of origin and residence with an estimated count above zero'),detail:L('Matrice 2024 · 54 pays africains','2024 matrix · 54 African countries'),ref:source(BILATERAL_META.source,BILATERAL_META.url)}],
       limit:L('La matrice compte séparément A vers B et B vers A. Sur '+fmt(BILATERAL_META.pairs,lang,0)+' paires possibles, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' ont une valeur ; les autres restent non renseignées, sans être assimilées à zéro.','The matrix counts A to B separately from B to A. Of '+fmt(BILATERAL_META.pairs,lang,0)+' possible pairs, '+fmt(BILATERAL_META.coverage[2024].observed,lang,0)+' have a reported value; the others remain unreported and are not treated as zero.'),
       refs:mobilityAnalysis('corridors',lang).refs,
       jump:{id:'corridor-maps',label:L('Explorer les cartes','Explore maps')}
@@ -129,7 +129,7 @@ export function DataStory({lang,mode}){
       proofs:[{value:fmt(nationalTotals.observations,lang,0),label:L('Observations et références documentaires','Observations and documentary references'),detail:L('54 dossiers','54 dossiers'),ref:source(L('Registre AMH','AMH register'),L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'))},{value:'60/233',label:L('Pays et territoires dont les estimations ont été entièrement réexaminées par l’ONU','Countries and areas whose estimates were fully reassessed by the UN'),detail:L('Périmètre mondial','Worldwide scope'),ref:source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')}],
       limit:L('Les autres estimations prolongent celles de l’édition 2020. Cela ne signifie pas que les pays concernés ne produisent aucune donnée.','Remaining estimates are extrapolated from the 2020 edition. This does not mean those countries produce no data.'),
       refs:[source('UN DESA · International Migrant Stock 2024','https://www.un.org/development/desa/pd/content/international-migrant-stock')],
-      next:{href:L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'),label:L('Consulter le registre national des 54 pays','View the 54-country national register')}
+      next:{href:L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'),label:L('Consulter le registre national des 54 pays africains','View the 54-country national register')}
     },
     evidence:{
       title:L('La preuve derrière une affirmation','The evidence behind a claim'),

@@ -36,8 +36,8 @@ export function regionSummary(countries,continental){
     // Shares by origin cannot be weighted by the number of residents.
     retention:continental?INTRA_AFRICAIN_UA.part:null,
     distribution:continental?[
-      {label:{fr:'Dans un autre des 54 pays',en:'In another of the 54 countries'},value:INTRA_AFRICAIN_UA.part},
-      {label:{fr:'Hors des 54 pays',en:'Outside the 54 countries'},value:INTRA_AFRICAIN_UA.partHorsContinent}
+      {label:{fr:'Dans un autre des 54 pays africains',en:'In another of the 54 African countries'},value:INTRA_AFRICAIN_UA.part},
+      {label:{fr:'Hors des 54 pays africains',en:'Outside the 54 African countries'},value:INTRA_AFRICAIN_UA.partHorsContinent}
     ]:null
   };
 }

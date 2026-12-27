@@ -376,7 +376,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                   {display.retention != null && <div className="fiche-bloc">
                   <h3 className="surtitre amh-subheading">{tr({fr:'Mobilité intra-africaine',en:'Intra-African mobility'},lang)}</h3>
                     <p className="fiche-mesure"><span className="fiche-mesure-n">{pourCent(display.retention,lang)}</span></p>
-                    <p className="fiche-note">{tr({fr:'Part des migrants internationaux originaires des 54 pays étudiés qui résident dans un autre de ces pays.',en:'Share of international migrants from the 54 countries studied who reside in another of these countries.'},lang)}</p>
+                    <p className="fiche-note">{tr({fr:'Part des migrants internationaux originaires des 54 pays africains étudiés qui résident dans un autre de ces pays.',en:'Share of international migrants from the 54 African countries studied who reside in another of these countries.'},lang)}</p>
                     <Sources lang={lang} items={['African Mobility Hub · UN DESA (2024)']} />
 
                   </div>}

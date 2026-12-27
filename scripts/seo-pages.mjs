@@ -40,8 +40,8 @@ const defs=[
  'Affirmations sur les mobilités africaines examinées à partir de données et de références documentées, avec leurs limites.',
  'Claims about African mobility assessed against documented evidence, references and limitations.','CollectionPage'),
  base('sources','donnees/sources','data/sources','Base de données des mobilités africaines','African mobility database',
- 'Registre des 54 pays : recensements, enquêtes, données administratives, définitions et références, avec téléchargements.',
- 'Register of 54 countries: censuses, surveys, administrative data, definitions and references, with downloads.','Dataset'),
+ 'Registre des 54 pays africains : recensements, enquêtes, données administratives, définitions et références, avec téléchargements.',
+ 'Register of 54 African countries: censuses, surveys, administrative data, definitions and references, with downloads.','Dataset'),
  base('data','donnees','data','Comparer les indicateurs de mobilité','Compare mobility indicators',
  'Comparaisons nationales et régionales des indicateurs de mobilité, mesures, définitions et couverture statistique.',
  'Country and regional comparisons of mobility indicators, measures, definitions and statistical coverage.'),
@@ -130,7 +130,7 @@ function content(page,lang){
  if(key==='evidence'){
   return opening()+claimSummary(evidenceCheckData[0],lang)+h(2,L('Autres affirmations examinées','Other claims assessed'))+ul(claimDefs.map(d=>link(d.claim.narrative[lang],d.paths[lang])));
  }
- if(key==='atlas'||key==='sources')return opening()+reading(key,lang)+h(2,L('Les 54 pays','The 54 countries'))+countryList(lang)+subList(['atlas','sources','data','methodology'].filter(k=>k!==key),lang);
+ if(key==='atlas'||key==='sources')return opening()+reading(key,lang)+h(2,L('Les 54 pays africains','The 54 African countries'))+countryList(lang)+subList(['atlas','sources','data','methodology'].filter(k=>k!==key),lang);
  if(key==='au'){
   const docs=[['au-mpfa',MPFA],['au-pafom',PAFOM]].map(([id,item])=>'<section id="'+id+'">'+h(2,item.title[lang])+p(item.desc[lang])+p(item.detail[lang])+'<p>'+link(L('Source officielle de l’Union africaine','Official African Union source'),item.source[lang])+'</p></section>').join('');
   const refs=xs=>'<p>'+xs.map(r=>link(r.label[lang],typeof r.url==='string'?r.url:r.url[lang])).join(' · ')+'</p>';

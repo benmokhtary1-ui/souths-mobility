@@ -73,7 +73,7 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
   }, [indicator, categoriel]);
 
   // Les pays du cadre. Le cadrage par sous-region ne faisait que recadrer le
-  // viewBox : les 54 pays restaient dessines et colories, de sorte que les
+  // viewBox : les 54 pays africains restaient dessines et colories, de sorte que les
   // voisins tombant dans le rectangle s’affichaient avec la meme intensite que
   // ceux de la region choisie. La carte disait donc autre chose que la
   // question posee.
@@ -433,7 +433,7 @@ function AtlasContinentalShare({scope,lang}){
   <figcaption id="atlas-world-share-title">{L('Comparaison avec le monde · 2024','Comparison with the world · 2024')}</figcaption>
   {rows.map(([label,value])=><div className="atlas-world-share-row" key={label}><span>{label}</span><strong>{new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)}{lang==='fr'?' %':'%'}</strong><div className="atlas-world-share-track" aria-hidden="true"><i style={{width:(100*value/maximum)+'%'}}/></div></div>)}
   <div className="atlas-world-share-scale" aria-hidden="true"><span>0</span><span>{maximum}{lang==='fr'?' %':'%'}</span></div>
-  <p>{L('Part des migrants internationaux dans la population résidente à mi-2024, et non proportion d’émigrants. Agrégation des 54 pays à partir des tables 1 et 2 ; valeur mondiale publiée.','International migrants as a share of the mid-2024 resident population, not the proportion who have emigrated. Aggregation of the 54 countries from Tables 1 and 2; published world figure.')} <a href={SOURCE_MONDE.url}>UN DESA · IMS 2024</a>.</p>
+  <p>{L('Part des migrants internationaux dans la population résidente à mi-2024, et non proportion d’émigrants. Agrégation des 54 pays africains à partir des tables 1 et 2 ; valeur mondiale publiée.','International migrants as a share of the mid-2024 resident population, not the proportion who have emigrated. Aggregation of the 54 African countries from Tables 1 and 2; published world figure.')} <a href={SOURCE_MONDE.url}>UN DESA · IMS 2024</a>.</p>
  </figure>;
 }
 function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
@@ -798,7 +798,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   const regions = Object.keys(regionLabels);
   const cadre = activeSubRegion === 'all' ? null : activeSubRegion;
 
-  // Country search always covers all 54 countries; selecting outside the
+  // Country search always covers all 54 African countries; selecting outside the
   // current region returns the map to the continental scope.
   const suggestions = useMemo(()=> searchTerm.trim().length<2 ? [] :
     countryMatches(scopeCountries('all'),searchTerm,lang).slice(0,6),[searchTerm,lang]);
@@ -961,7 +961,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
           </div>
           <span className="text-[11px] tabular-nums" style={{ color: 'var(--label)' }}>
             {display.countryCount}{' '}
-            {L('pays','countries')} · 2024
+            {L('pays africains','African countries')} · 2024
           </span>
         </div>
 
@@ -982,7 +982,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         {Number.isFinite(display.stock)&&display.stock>0&&Number.isFinite(display.female_count)&&<p className="note-source px-6 md:px-8 pt-2">{L('Dans ce stock de résidents internationaux, les hommes représentent','In this international migrant resident stock, men account for')} {pourCent(Number((100*(display.stock-display.female_count)/display.stock).toFixed(1)),lang)} · {formatNumber(display.stock-display.female_count,lang)} {L('personnes (classification par sexe de la série UN DESA).','people (sex classification in the UN DESA series).')}</p>}
         {display.distribution && (
           <div className="px-6 md:px-8 py-4 border-t border-slate-100">
-            <p className="mb-2">{L('Répartition géographique des migrants originaires des 54 pays', 'Geographical distribution of migrants from the 54 countries')}</p>
+            <p className="mb-2">{L('Répartition géographique des migrants originaires des 54 pays africains', 'Geographical distribution of migrants from the 54 African countries')}</p>
             <div className="flex flex-wrap justify-between gap-2 text-[11px] font-bold mb-2">
               <span style={{ color: 'var(--accent-deep)' }}>
                 {tr(display.distribution[0].label, lang)} ({pourCent(display.distribution[0].value,lang)})
@@ -1022,7 +1022,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         }}
         notions={[
           {mot:{fr:"Stock de migrants internationaux",en:"International migrant stock"},sens:{fr:"Nombre de résidents à une date donnée. Une variation du stock ne mesure pas les entrées de l’année.",en:"Residents at a given date. A change in stock does not measure annual arrivals."}},
-          {mot:{fr:"Part intra-africaine",en:"Intra-African share"},sens:{fr:"Le calcul porte sur les migrants originaires des 54 pays. La proportion continentale ne permet pas de déduire celle d’un pays.",en:"The calculation covers migrants from the 54 countries. The continental share cannot be used to infer a national share."}},
+          {mot:{fr:"Part intra-africaine",en:"Intra-African share"},sens:{fr:"Le calcul porte sur les migrants originaires des 54 pays africains. La proportion continentale ne permet pas de déduire celle d’un pays.",en:"The calculation covers migrants from the 54 African countries. The continental share cannot be used to infer a national share."}},
           {mot:{fr:"Ouverture des visas",en:"Visa openness"},sens:{fr:"Le score national AVOI est multiplié par 100. Il décrit les conditions de visa pour les autres nationalités africaines.",en:"National AVOI scores are multiplied by 100. They describe visa requirements for other African nationalities."}},
 
         ]}

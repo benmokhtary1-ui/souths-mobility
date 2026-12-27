@@ -10,8 +10,8 @@ const W=1200,H=630;
 const C={forest:'#102a24',deep:'#0c241d',jade:'#173c31',mint:'#b9e4ce',bright:'#fffdf9',gold:'#d6ab76',soft:'#d2dfd7'};
 const union=Object.values(africaCountryPaths).join(' ');
 const text={
- fr:{file:'public/apercu-partage.png',kicker:'RECHERCHE INDÉPENDANTE · DONNÉES OUVERTES',lines:['Les mobilités africaines','des réalités aux politiques'],footer:'54 pays  ·  Données  ·  Atlas  ·  Gouvernance'},
- en:{file:'public/apercu-partage-en.png',kicker:'INDEPENDENT RESEARCH · OPEN DATA',lines:['African mobility','from realities to policy'],footer:'54 countries  ·  Data  ·  Atlas  ·  Governance'}
+ fr:{file:'public/apercu-partage.png',kicker:'RECHERCHE INDÉPENDANTE · DONNÉES OUVERTES',lines:['Les mobilités africaines','des réalités aux politiques'],footer:'54 pays africains  ·  Données  ·  Atlas  ·  Gouvernance'},
+ en:{file:'public/apercu-partage-en.png',kicker:'INDEPENDENT RESEARCH · OPEN DATA',lines:['African mobility','from realities to policy'],footer:'54 African countries  ·  Data  ·  Atlas  ·  Governance'}
 };
 const render=(lang,d)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
  <defs>

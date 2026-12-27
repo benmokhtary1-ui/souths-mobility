@@ -19,19 +19,19 @@ const million=(value,lang)=>format(value/1e6,lang)+(lang==='fr'?' M':'m');
 
 export function OpeningArt({lang='fr'}) {
   const L=faireL(lang);
-  return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays étudiés','Residence of international migrants from the 54 countries studied')}>
-    <figcaption><span className="opening-data-label">{L('Où résident les migrants internationaux originaires des 54 pays ?','Where do international migrants from the 54 countries live?')}</span><span>{L('Mi-','Mid-')}{intra.annee}</span></figcaption>
-    <p className="opening-scope-context">{L(`Parmi les ${format(WORLD_CONTEXT.migration.world/1e6,lang)} millions de migrants internationaux dans le monde, ${format(WORLD_CONTEXT.migration.origin/1e6,lang)} millions sont originaires des 54 pays étudiés (${percent(share(WORLD_CONTEXT.migration.origin,WORLD_CONTEXT.migration.world),lang)}).`,`Of ${format(WORLD_CONTEXT.migration.world/1e6,lang)} million international migrants worldwide, ${format(WORLD_CONTEXT.migration.origin/1e6,lang)} million originate in the 54 countries studied (${percent(share(WORLD_CONTEXT.migration.origin,WORLD_CONTEXT.migration.world),lang)}).`)}</p>
+  return <figure className="opening-data" aria-label={L('Résidence des migrants internationaux originaires des 54 pays africains étudiés','Residence of international migrants from the 54 African countries studied')}>
+    <figcaption><span className="opening-data-label">{L('Où résident les migrants internationaux originaires des 54 pays africains ?','Where do international migrants from the 54 African countries live?')}</span><span>{L('Mi-','Mid-')}{intra.annee}</span></figcaption>
+    <p className="opening-scope-context">{L(`Parmi les ${format(WORLD_CONTEXT.migration.world/1e6,lang)} millions de migrants internationaux dans le monde, ${format(WORLD_CONTEXT.migration.origin/1e6,lang)} millions sont originaires des 54 pays africains étudiés (${percent(share(WORLD_CONTEXT.migration.origin,WORLD_CONTEXT.migration.world),lang)}).`,`Of ${format(WORLD_CONTEXT.migration.world/1e6,lang)} million international migrants worldwide, ${format(WORLD_CONTEXT.migration.origin/1e6,lang)} million originate in the 54 African countries studied (${percent(share(WORLD_CONTEXT.migration.origin,WORLD_CONTEXT.migration.world),lang)}).`)}</p>
     <div className="opening-data-focus">
       <div className="opening-data-metric">
         <div className="opening-data-number"><span>{percent(intra.part,lang)}</span></div>
-        <p>{L('de ces personnes résident dans un autre des 54 pays.','of this group live in another of the 54 countries.')}</p>
+        <p>{L('de ces personnes résident dans un autre pays africain du périmètre.','of this group live in another African country within the scope.')}</p>
       </div>
     </div>
     <div className="opening-proportion" aria-hidden="true"><i style={{width:intra.part+'%'}}/><i style={{width:intra.partHorsContinent+'%'}}/></div>
-    <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans un autre des 54 pays','in another of the 54 countries')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors des 54 pays','outside the 54 countries')}</span></div></div>
-    <DestinationDistribution lang={lang} compact omitIntra light/>
-    <div className="opening-history" aria-label={L('Part résidant dans un autre des 54 pays, par millésime','Share living in another of the 54 countries, by reference year')}>
+    <div className="opening-data-legend"><div><b>{million(intra.dansUnAutreEtatUA,lang)}</b><span>{L('dans un autre de ces pays','in another of these countries')}</span></div><div><b>{million(intra.horsDuContinent,lang)}</b><span>{L('hors de ces pays','outside these countries')}</span></div></div>
+    <DestinationDistribution lang={lang} compact omitIntra light showBase={false}/>
+    <div className="opening-history" aria-label={L('Part résidant dans un autre des 54 pays africains, par millésime','Share living in another of the 54 African countries, by reference year')}>
       <div className="opening-history-heading"><span>{L('Part intra-africaine','Intra-African share')}</span><span className="opening-data-trend">+{format(intra.part-intra.serie[0].part,lang)} {L('points depuis 2015','percentage points since 2015')}</span></div>
       <div className="opening-history-points">{intra.serie.map((d,i)=><div key={d.annee} data-latest={i===intra.serie.length-1}><span>{d.annee}</span><strong>{percent(d.part,lang)}</strong><div className="opening-history-mini" aria-hidden="true"><i style={{width:d.part+'%'}}/></div></div>)}</div>
     </div>
@@ -75,7 +75,7 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
           <a href={L('/fr/atlas','/en/atlas')} className="home-primary">{L('Explorer l’Atlas','Explore the Atlas')} <ArrowRight size={18} aria-hidden="true"/></a>
           <MenuSheet kind="home-country" lang={lang} items={countries} onChoose={onCountry}
             title={L('Choisir une fiche pays','Choose a country profile')}
-            subtitle={L('Atlas · 54 pays','Atlas · 54 countries')}
+            subtitle={L('Atlas · 54 pays africains','Atlas · 54 African countries')}
             label={L('Fiches pays','Country profiles')}
             searchLabel={L('Nom du pays ou code ISO','Country name or ISO code')}/>
         </div>

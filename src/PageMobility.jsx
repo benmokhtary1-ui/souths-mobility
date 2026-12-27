@@ -159,7 +159,7 @@ const TabForced = ({ text, lang, children }) => {
         <MobilityBars lang={lang} items={[
           {label:L('Conflits','Conflict'),variable:'conflict',value:data.totalConflict,text:fmt(data.totalConflict)},
           {label:L('Catastrophes','Disasters'),variable:'disaster',value:data.totalDisaster,text:fmt(data.totalDisaster)}
-        ]} caption={L(`Sommes observées de personnes encore déplacées fin 2025 · IDMC · conflits ${data.coverageConflict}/54 ; catastrophes ${data.coverageDisaster}/54 pays renseignés`,`Sums of observed people still displaced at end-2025 · IDMC · conflict ${data.coverageConflict}/54; disaster ${data.coverageDisaster}/54 countries reported`)} sources={[idmcFigureSource]}/>
+        ]} caption={L(`Sommes observées de personnes encore déplacées fin 2025 · IDMC · conflits ${data.coverageConflict}/54 ; catastrophes ${data.coverageDisaster}/54 pays africains renseignés`,`Sums of observed people still displaced at end-2025 · IDMC · conflict ${data.coverageConflict}/54; disaster ${data.coverageDisaster}/54 African countries reported`)} sources={[idmcFigureSource]}/>
         <p>{L('Les périmètres de couverture diffèrent ; ces sommes ne sont pas des totaux exhaustifs du continent. Les pays non renseignés ne sont pas considérés comme n’ayant aucun déplacement. Ces stocks ne sont pas des franchissements de frontière, ni des personnes à additionner sans contrôle des doubles comptes. Il serait donc trompeur d’en calculer une répartition par cause comme s’il s’agissait d’un total unique.','Coverage differs; these sums are not exhaustive continental totals. Countries without observations are not assumed to have no displacement. These stocks are not border crossings, nor counts to add without checking overlap. Calculating shares by cause as if they formed a single total would therefore be misleading.')}</p>
       </section>
       <section className="space-y-2">
@@ -199,8 +199,8 @@ const TabForced = ({ text, lang, children }) => {
         <CompareBars lang={lang} format={fmt} rows={data.refugees.slice(0, 10).map(r=>({name:r.n,value:r.v,color:'var(--ok)',href:chartProfile(lang,r.n,'m1')}))}
           unitTotal={data.totalRefugees}
           note={L(
-          `Le champ statistique « refugees » du HCR comprend aussi des protections complémentaires ou temporaires selon ses catégories, non les demandes d’asile pendantes. Sur 54 pays, 52 sont renseignés en 2024, dont ${data.refugees.length} avec un effectif positif. Le total des observations disponibles est de ${fmt(data.totalRefugees)} personnes. Les Seychelles et São Tomé-et-Príncipe sont absents de cet extrait.`,
-          `UNHCR’s statistical refugees category also includes complementary or temporary protection under its categories, not pending asylum claims. Of 54 countries, 52 reported in 2024, including ${data.refugees.length} positive counts. Available observations sum to ${fmt(data.totalRefugees)} people. Seychelles and São Tomé and Príncipe are missing from this extract.`
+          `Le champ statistique « refugees » du HCR comprend aussi des protections complémentaires ou temporaires selon ses catégories, non les demandes d’asile pendantes. Sur 54 pays africains, 52 sont renseignés en 2024, dont ${data.refugees.length} avec un effectif positif. Le total des observations disponibles est de ${fmt(data.totalRefugees)} personnes. Les Seychelles et São Tomé-et-Príncipe sont absents de cet extrait.`,
+          `UNHCR’s statistical refugees category also includes complementary or temporary protection under its categories, not pending asylum claims. Of 54 African countries, 52 reported in 2024, including ${data.refugees.length} positive counts. Available observations sum to ${fmt(data.totalRefugees)} people. Seychelles and São Tomé and Príncipe are missing from this extract.`
           )}
         />
 
@@ -600,7 +600,7 @@ const TabLabour = ({ text, lang, children }) => {
       <div id="labour-remittances" tabIndex={-1} className="mobility-remittance-analysis max-w-4xl mx-auto text-sm leading-relaxed">
         <h2 className="font-serif text-xl font-bold mb-2">{L('Transferts reçus : montant et poids dans l’économie','Remittances: amount and economic weight')}</h2>
         <p>{L('Pour la comparaison à millésime commun de 2024, les WDI (Banque mondiale) additionnent les transferts personnels et la rémunération des salariés selon la balance des paiements. Ces séries harmonisées ne se limitent pas aux envois de fonds effectués par des migrants résidents.','For the common-year 2024 comparison, World Bank WDI include personal transfers and compensation of employees under balance-of-payments definitions. These harmonised series are not limited to remittances sent by resident migrants.')}</p>
-        <p className="note-source">{L('Exemples parmi les '+remittanceContext(lang).coverage[0].both+' pays renseignés dans les deux séries en 2024. Les deux graphiques conservent le même ordre de pays : le premier compare les montants, le second leur poids dans le PIB. Chaque graphique possède sa propre échelle.','Examples from the '+remittanceContext(lang).coverage[0].both+' countries covered by both series in 2024. Both charts keep the same country order: the first compares amounts, the second their share of GDP. Each chart uses its own scale.')}</p>
+        <p className="note-source">{L('Exemples parmi les '+remittanceContext(lang).coverage[0].both+' pays africains renseignés dans les deux séries en 2024. Même ordre des pays, échelles distinctes.','Examples from the '+remittanceContext(lang).coverage[0].both+' African countries covered by both series in 2024. Same country order, separate scales.')}</p>
         <div className="mobility-compare">
           <MobilityBars lang={lang} unit="usd-bn" items={['eg','ng','ma','gm'].map(iso=>{const name=nm(Object.values(countryData).flat().find(c=>c.iso2===iso)),v=usdAt(iso,2024);return {label:name,href:chartProfile(lang,name),value:v,text:Number.isFinite(v)?(v/1e9).toLocaleString(lang,{maximumFractionDigits:2})+' '+L('Md USD','bn USD'):'—'}})} caption={L('Montants reçus · USD courants · 2024','Amounts received · current USD · 2024')} sources={[USD_SOURCE]}/>
           <MobilityBars lang={lang} unit="percent" items={['eg','ng','ma','gm'].map(iso=>{const c=Object.values(countryData).flat().find(c=>c.iso2===iso),v=remittanceAt(c,2024),name=nm(c);return {label:name,href:chartProfile(lang,name),value:v,text:Number.isFinite(v)?pourCent(Number(v.toFixed(1)),lang):'—'}})} caption={L('Part du PIB · 2024','Share of GDP · 2024')} sources={[remittanceReferences[0]]}/>
@@ -626,7 +626,7 @@ const TabLabour = ({ text, lang, children }) => {
                 "The fourth JLMP edition suggests facilitated mobility may contribute to growth in the migrant labour force. In the East African Community, the cited figures rise from 1.14 million in 2008 to 2.69 million in 2019. West, East and Southern Africa account for 77.3% of the continent’s international migrants. These observations do not isolate the effect of regional protocols."
               )}</Prose>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start mt-3" lang={lang}>{L(
-                "Sur le périmètre des 54 pays documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent également des cadres régionaux et nationaux.",
+                "Sur le périmètre des 54 pays africains documentés par le Hub, les listes officielles recensent 48 dépôts pour l’accord ZLECAf (22 mai 2026), contre quatre pour le protocole sur la libre circulation des personnes (8 août 2023). À l’échelle institutionnelle de l’Union africaine, la ZLECAf compte 49 dépôts sur 55. Le contraste indique un écart d’engagement conventionnel. Les droits et les pratiques de mobilité des travailleurs relèvent également des cadres régionaux et nationaux.",
                 "Within the Hub’s 54-country scope, the official lists record 48 deposits for the AfCFTA agreement (22 May 2026), compared with four for the Protocol on Free Movement of Persons (8 August 2023). Across the African Union’s institutional membership, the AfCFTA has 49 deposits out of 55. The contrast reflects a gap in formal treaty commitments. Migrant workers’ rights and mobility practices also depend on regional and national frameworks."
               )}</Prose>
             <Sources lang={lang} items={[
@@ -689,7 +689,7 @@ const TabLabour = ({ text, lang, children }) => {
                   )}</Prose>
               </div>
   
-              <EditorialDepth title={L('Tableau complet · 54 pays','Full table · 54 countries')}>
+              <EditorialDepth title={L('Tableau complet · 54 pays africains','Full table · 54 African countries')}>
               <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200" label={faireL(lang)('Ratifications OIT par pays','ILO ratifications by country')} sticky long>
         <table className="w-full text-[12px]">
                   <caption className="table-titre">
@@ -827,7 +827,7 @@ const TabClimat = ({ text, lang, children }) => {
           <span className="note-source" role="status">{L('Effectifs positifs','Positive counts')} · {classement.length} / {pays.filter(actif.test).length}</span>
         </div>
         {classement.length===0&&<p role="status">{L('Aucun effectif positif dans cette sélection.','No positive count in this selection.')}</p>}
-        <p className="note-source">{L('Les barres classent les pays dont le stock lié aux catastrophes est positif. Sous chaque nom figure le stock lié aux conflits, lorsqu’il est renseigné : cette valeur est un repère distinct et ne s’ajoute pas à la barre.','The bars rank countries with a positive disaster-related stock. Below each country name is the conflict-related stock, where reported: it is a separate reference value and is not added to the bar.')}</p>
+        <p className="note-source">{L('Le classement porte sur les stocks positifs liés aux catastrophes. L’effectif lié aux conflits est indiqué séparément et ne s’ajoute pas à la barre.','The ranking covers positive disaster-related stocks. Conflict-related counts are shown separately and are not added to the bars.')}</p>
         <Sources lang={lang} items={[idmcFigureSource]}/>
         {[classement.slice(0,10),classement.slice(10)].map((rows,i)=>{
           const list=<ol className="space-y-1.5 climate-ranking-list" start={i?11:1}>
@@ -879,14 +879,14 @@ const TabCorridors = ({ lang, children }) => {
         <h2>{L('Les mobilités africaines dans le contexte mondial','African mobility in the global context')}</h2>
         <p>{globalContext(lang).originFull} {L('Pour situer cette majorité, il importe également de distinguer les destinations du reste du stock.','Understanding this majority also requires distinguishing the destinations of the remaining stock.')}</p>
         <figure className="corridor-panorama-figure">
-          <figcaption>{L('Où résident les migrants internationaux originaires des 54 pays ?','Where do international migrants from the 54 countries live?')}</figcaption>
+          <figcaption>{L('Où résident les migrants internationaux originaires des 54 pays africains ?','Where do international migrants from the 54 African countries live?')}</figcaption>
           <div className="corridor-panorama-total"><strong>{formatNumber(Math.round(INTRA_AFRICAIN_UA.partants/1e5)/10,lang)} {L('millions','million')}</strong><span>{L('de migrants internationaux à mi-2024, toutes destinations confondues','international migrants at mid-2024, across all destinations')}</span></div>
-          <div className="corridor-panorama-share" role="img" aria-label={L(`${formatNumber(INTRA_AFRICAIN_UA.part,lang)} % dans un autre des 54 pays ; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} % hors des 54 pays.`,`${formatNumber(INTRA_AFRICAIN_UA.part,lang)}% in another of the 54 countries; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)}% outside the 54 countries.`)}>
+          <div className="corridor-panorama-share" role="img" aria-label={L(`${formatNumber(INTRA_AFRICAIN_UA.part,lang)} % dans un autre des 54 pays africains ; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} % hors des 54 pays africains.`,`${formatNumber(INTRA_AFRICAIN_UA.part,lang)}% in another of the 54 African countries; ${formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)}% outside the 54 African countries.`)}>
             <i style={{width:INTRA_AFRICAIN_UA.part+'%'}}/><i style={{width:INTRA_AFRICAIN_UA.partHorsContinent+'%'}}/>
           </div>
           <dl className="corridor-panorama-breakdown">
-            <div><dt>{L('Dans un autre des 54 pays','In another of the 54 countries')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.dansUnAutreEtatUA/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
-            <div><dt>{L('Hors des 54 pays','Outside the 54 countries')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.horsDuContinent/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
+            <div><dt>{L('Dans un autre des 54 pays africains','In another of the 54 African countries')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.part,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.dansUnAutreEtatUA/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
+            <div><dt>{L('Hors des 54 pays africains','Outside the 54 African countries')}</dt><dd><strong>{formatNumber(INTRA_AFRICAIN_UA.partHorsContinent,lang)} %</strong><span>{formatNumber(Math.round(INTRA_AFRICAIN_UA.horsDuContinent/1e5)/10,lang)} {L('millions de personnes','million people')}</span></dd></div>
           </dl>
           <DestinationDistribution lang={lang} omitIntra/>
           <div className="corridor-panorama-history">
@@ -896,7 +896,7 @@ const TabCorridors = ({ lang, children }) => {
           <Sources lang={lang} items={[{label:L("Calculs du Hub à partir de UN DESA · International Migrant Stock 2024, tableau 1","Hub calculations from UN DESA · International Migrant Stock 2024, Table 1"),url:SOURCE_MONDE.url}]}/>
         </figure>
         <p>{L(`Le stock intra-africain a augmenté de ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)} % depuis 2020. Cette progression indique une hausse de la population migrante résidente, sans permettre de déduire le nombre de départs ou de passages frontaliers sur la période.`,`The intra-African stock increased by ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)}% since 2020. This growth indicates an increase in the resident migrant population; it does not establish the number of departures or border crossings over the period.`)}</p>
-        <p className="corridor-measure-note">{L('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays étudiés, et non la population totale du continent. La part de 64 % publiée par UN DESA pour l’Afrique subsaharienne correspond à un périmètre plus restreint.','The denominator is the entire international migrant population originating in the 54 countries studied, not the continent’s total population. The 64% share published by UN DESA for sub-Saharan Africa refers to a narrower geographical scope.')}</p>
+        <p className="corridor-measure-note">{L('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays africains étudiés, et non la population totale du continent. La part de 64 % publiée par UN DESA pour l’Afrique subsaharienne correspond à un périmètre plus restreint.','The denominator is the entire international migrant population originating in the 54 African countries studied, not the continent’s total population. The 64% share published by UN DESA for sub-Saharan Africa refers to a narrower geographical scope.')}</p>
       <EditorialDepth continuous headingLevel={3} title={L('Comparaisons internationales : régions du monde et séries européennes','International comparisons: world regions and European series')}>
       <section className="mobility-reading">
         <h4 data-chapter="" id={L("rester-dans-sa-region-lafrique-parmi-les-autres","staying-within-ones-region-africa-among-the-others")} className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
@@ -918,8 +918,8 @@ const TabCorridors = ({ lang, children }) => {
         />
 
         <Prose className="text-sm text-slate-600 mt-5" lang={lang}>{L(
-          "En 2024, 64 % des migrants internationaux originaires d’Afrique subsaharienne résidaient dans cette même région. En incluant l’Afrique du Nord parmi les pays d’origine et de destination, la part obtenue pour les 54 pays est de 54,4 %.",
-          "In 2024, 64% of international migrants from sub-Saharan Africa lived within that region. Including North Africa among both origins and destinations gives a share of 54.4% across the 54 countries."
+          "En 2024, 64 % des migrants internationaux originaires d’Afrique subsaharienne résidaient dans cette même région. En incluant l’Afrique du Nord parmi les pays d’origine et de destination, la part obtenue pour les 54 pays africains est de 54,4 %.",
+          "In 2024, 64% of international migrants from sub-Saharan Africa lived within that region. Including North Africa among both origins and destinations gives a share of 54.4% across the 54 African countries."
         )}</Prose>
 
         {/* LA PHRASE LA PLUS LONGUE DU SITE — soixante-douze mots — était une
@@ -931,8 +931,8 @@ const TabCorridors = ({ lang, children }) => {
             donnée, et la prose les redisait — deux endroits à tenir d'accord,
             pour un texte qu'on ne pouvait pas lire d'un trait. */}
         <Prose className="text-sm text-slate-600 mt-4" lang={lang}>{L(
-          "Les cinq plus grands stocks entre régions proviennent du même jeu de données. Ils sont classés selon le nombre de personnes résidant dans une région autre que leur région d’origine.",
-          "The five largest stocks between regions come from the same dataset. They are ranked by the number of people living in a region other than their origin region."
+          "Les cinq principaux stocks interrégionaux sont classés par effectif de migrants résidant hors de leur région d’origine.",
+          "The five leading interregional stocks are ranked by the number of migrants living outside their region of origin."
         )}</Prose>
         <ol className="corridors-monde">
           {CORRIDORS_INTERREGIONAUX.map(({ de, vers, personnes }) => (
@@ -947,13 +947,12 @@ const TabCorridors = ({ lang, children }) => {
           ))}
         </ol>
         <Prose className="text-sm text-slate-600 mt-4" lang={lang}>{L(
-          `Pour tous les autres corridors interrégionaux, y compris celui qui relie l’Afrique subsaharienne à l’Europe, le stock de 2024 reste sous les ${formatNumber(SEUIL_AUTRES_CORRIDORS / 1_000_000, lang)} millions.`,
-          `For every other inter-regional corridor — including the one linking Sub-Saharan Africa to Europe — the 2024 stock remains below ${formatNumber(SEUIL_AUTRES_CORRIDORS / 1_000_000, lang)} million.`
+          `UN DESA situe les autres corridors interrégionaux sous le seuil de ${formatNumber(SEUIL_AUTRES_CORRIDORS / 1_000_000, lang)} millions en 2024. Ce seuil ne constitue pas un effectif précis pour l’Afrique subsaharienne–Europe.`,
+          `UN DESA places the other interregional corridors below ${formatNumber(SEUIL_AUTRES_CORRIDORS / 1_000_000, lang)} million in 2024. This threshold is not a specific estimate for Sub-Saharan Africa–Europe.`
         )}</Prose>
 
         <Sources lang={lang} items={[{ label: tr(SOURCE_MONDE.label, lang), url: SOURCE_MONDE.url }]}
-                 note={L("Le seuil de 7 millions est celui que la publication indique pour l’ensemble des corridors qu’elle ne détaille pas ; elle ne donne pas la valeur du corridor Afrique subsaharienne – Europe.",
-                         "The 7-million threshold is the one the publication gives for all corridors it does not itemise; it does not report a value for the Sub-Saharan Africa – Europe corridor.")} />
+                 />
       </section>
 <EuropeanAdministrativeEvidence lang={lang}/>
 <section className="space-y-2">

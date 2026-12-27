@@ -111,7 +111,7 @@ for(const lang of ['fr','en']){
  assert.deepEqual(keys(guide.short),['evidence','atlas','corridors','governance','about']);
  for(const k of required){assert.ok(keys(guide.long).includes(k));assert.ok(guide.paths[k].startsWith('/'+lang+'/'));}
  for(const k of ['matrix','stay'])assert.ok(keys(guide.long).includes(k));
- assert.match(guide.plainShort.join(' '),lang==='fr'?/54 pays.*zéro/:/54 countries.*zero/);
+ assert.match(guide.plainShort.join(' '),lang==='fr'?/54 pays africains.*zéro/:/54 African countries.*zero/);
 
  assert.ok(note.chapters.find(c=>c.id==='knowledge').paragraphs.includes(estimationNote[lang]));
  assert.ok(estimateReferences.slice(1).every(r=>note.referenceList.some(x=>x.url===r.url)));

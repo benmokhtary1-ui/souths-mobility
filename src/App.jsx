@@ -1467,7 +1467,7 @@ const t = {
       },
       global_stats: {
         world: "Total Mondial (2024)", europe: "Europe (2024)", asia: "Asie (2024)", na: "Amérique du Nord (2024)", africa: "Afrique (2024)", latam: "Amérique Latine (2024)", share: "Part mondiale :",
-        note: "En 2024, les 54 pays de l’Atlas accueillaient ensemble 28,9 millions de migrants internationaux selon les estimations d’UN DESA."
+        note: "En 2024, les 54 pays africains de l’Atlas accueillaient ensemble 28,9 millions de migrants internationaux selon les estimations d’UN DESA."
       },
       sdg_section: {
         title: "Ancrage International : ODD (2030), GCM (2018) & GCR (2018)",
@@ -1578,10 +1578,10 @@ const t = {
         evolution_p1: "Le projet évolue, enrichi au fil de la recherche. Plutôt que d’annoncer une feuille de route indistincte, la plateforme distingue ici ce qui est effectivement disponible de ce qui reste à construire.",
         evolution_done: [
           "Un observatoire des narratifs, confrontant les affirmations courantes aux données",
-          "Des profils détaillés pour les 54 pays et les 5 sous-régions de l’UA",
+          "Des profils détaillés pour les 54 pays africains et les 5 sous-régions de l’UA",
           "Des fiches pour les 8 communautés économiques régionales, cartes à l’appui",
           "Un référentiel des instruments juridiques africains et de leurs ratifications",
-          "Une matrice comparée des régimes d’entrée et de séjour des 54 pays",
+          "Une matrice comparée des régimes d’entrée et de séjour des 54 pays africains",
           "Une bibliothèque documentaire et un glossaire bilingue référencés",
           "Des exports CSV pour chaque jeu de données affiché",
           "Des dossiers PDF citables, source et référence intégrées"
@@ -1611,7 +1611,7 @@ const t = {
       method: { 
         summary: "Le Hub rassemble des séries publiques, calcule des indicateurs dérivés et documente ses propres compilations.",
         m1: "Chaque série doit être lue avec la définition et la couverture de son producteur. Les calculs du Hub sont distincts des résultats publiés.",
-        m2: "Les fiches couvrent 54 pays. Les comparaisons mondiales conservent les regroupements de la source, notamment la distinction entre Afrique subsaharienne et Afrique du Nord.",
+        m2: "Les fiches couvrent 54 pays africains. Les comparaisons mondiales conservent les regroupements de la source, notamment la distinction entre Afrique subsaharienne et Afrique du Nord.",
         m3: "L’année de référence indique quand la situation a été observée. Le rapport peut paraître plus tard. Un même tableau peut réunir plusieurs millésimes.",
         m4: "Les cartes quantitatives classent les pays selon les valeurs disponibles pour chaque indicateur. Les seuils restent identiques lors d’un zoom régional. Les valeurs égales restent dans la même classe.",
         m5: "Signature, ratification, dépôt et entrée en vigueur ont des effets distincts. Pour vérifier une situation juridique, consultez les clauses finales du texte et la liste de statut du dépositaire.",
@@ -1711,7 +1711,7 @@ const t = {
       },
       global_stats: {
         world: "Global Total (2024)", europe: "Europe (2024)", asia: "Asia (2024)", na: "North America (2024)", africa: "Africa (2024)", latam: "Latin America (2024)", share: "Global share:",
-        note: "In 2024, the 54 countries in the Atlas hosted a combined 28.9 million international migrants according to UN DESA estimates."
+        note: "In 2024, the 54 African countries in the Atlas hosted a combined 28.9 million international migrants according to UN DESA estimates."
       },
       sdg_section: {
         title: "International Frameworks: SDGs (2030), GCM (2018) & GCR (2018)",
@@ -1822,10 +1822,10 @@ const t = {
         evolution_p1: "The project evolves, enriched as the research advances. Rather than announcing an undifferentiated roadmap, the platform distinguishes here between what is actually available and what remains to be built.",
         evolution_done: [
           "A narratives observatory testing common claims against the data",
-          "Detailed profiles for all 54 countries and the AU’s 5 sub-regions",
+          "Detailed profiles for all 54 African countries and the AU’s 5 sub-regions",
           "Factsheets for the 8 Regional Economic Communities, with maps",
           "A repository of African legal instruments and their ratification status",
-          "A comparative matrix of entry and residence regimes across 54 countries",
+          "A comparative matrix of entry and residence regimes across 54 African countries",
           "A referenced documentary library and a bilingual glossary",
           "CSV exports for every displayed dataset",
           "Citable PDF dossiers with embedded source and reference"
@@ -1855,7 +1855,7 @@ const t = {
       method: { 
         summary: "The Hub brings together public series, calculates derived indicators and documents its own compilations.",
         m1: "Use the producer’s definition and coverage for each series. Hub calculations are distinct from published results.",
-        m2: "Profiles cover 54 countries. Global comparisons retain the source’s geographic groupings, including the distinction between sub-Saharan and Northern Africa.",
+        m2: "Profiles cover 54 African countries. Global comparisons retain the source’s geographic groupings, including the distinction between sub-Saharan and Northern Africa.",
         m3: "The reference year describes when the situation was observed. Reports may appear later. One table can contain several reference years.",
         m4: "Quantitative maps group countries by the available values of each indicator. Thresholds are fixed across regional views and ties stay in the same class.",
         m5: "Signature, ratification, deposit and entry into force have distinct effects. Check the final clauses and the depositary’s status list for each instrument.",
@@ -1906,7 +1906,7 @@ const visaOpenTiers = {
 
 };
 
-// Carte d’appartenance : identifiant numérique (M49) -> { iso2, nom } pour les 54 pays.
+// Carte d’appartenance : identifiant numérique (M49) -> { iso2, nom } pour les 54 pays africains.
 // ----------------------------------------------------------------------------
 // Carte choroplèthe de l’Explorateur : la carte devient la porte d’entrée, l’utilisateur
 // choisit l’indicateur affiché. Rampe séquentielle mono-teinte (magnitude), gris = sans donnée.
@@ -2487,7 +2487,7 @@ const NATIONAL_ATLAS_LAYERS=[
     {key:'citizenship',color:'#c7a16c',label:nationalCoverageLabels.citizenship},
     {key:'other',color:'#9e9c81',label:nationalCoverageLabels.other},
     {key:'missing',color:'#b2b6b6',label:nationalCoverageLabels.missing}],
-  hint:{fr:'Registre national AMH, 54 pays ; dernière source documentée par définition.',en:'AMH national register, 54 countries; latest documented source by definition.'},
+  hint:{fr:'Registre national AMH, 54 pays africains ; dernière source documentée par définition.',en:'AMH national register, 54 African countries; latest documented source by definition.'},
   plain:{fr:'Les couleurs indiquent les types de mesure documentés, pas la qualité statistique ni un dénombrement harmonisé. Chaque fiche donne la date et le champ.',en:'Colours indicate documented measurement types, not statistical quality or a harmonised count. Profiles give dates and scope.'}
  })},
  ...['birth','citizenship'].map(basis=>({

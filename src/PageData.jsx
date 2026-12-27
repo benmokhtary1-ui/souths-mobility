@@ -474,8 +474,8 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
             angle: { fr: "Les passages non enregistrés, et le même voyageur compté à chaque aller-retour.", en: 'Unrecorded crossings, and the same traveller counted at every round trip.' } },
         ]}
         pied={{
-          fr: "Vérifiez l’année de référence, la population et le territoire. La part des 47 questionnaires contenant une question diffère de la couverture rapportée aux 54 pays de la plateforme.",
-          en: "Check year, population and territory. The share among 47 questionnaires differs from coverage relative to all 54 countries on the platform."
+          fr: "Vérifiez l’année de référence, la population et le territoire. La part des 47 questionnaires contenant une question diffère de la couverture rapportée aux 54 pays africains de la plateforme.",
+          en: "Check year, population and territory. The share among 47 questionnaires differs from coverage relative to all 54 African countries on the platform."
         }}
       >
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Rapport 2026 de l’OIM : périmètre et données","en":"Scope and data of the World Migration Report 2026"},lang)}</h2>
@@ -496,7 +496,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed max-w-4xl text-start">
           <Prose lang={lang}>{L(
             "La participation à un recensement et le contenu de son questionnaire sont deux mesures distinctes. La série du Hub rattache 47 pays au cycle 2010. Elle inclut la Guinée équatoriale et la Sierra Leone, recensées en 2015. La fenêtre stricte de 2005 à 2014 conserve 45 pays sur 54. Les fréquences par question utilisent les 47 dossiers de la compilation.",
-            "Census participation and questionnaire content are distinct measures. The Hub assigns 47 countries to the 2010 round, including Equatorial Guinea and Sierra Leone in 2015. A strict 2005–2014 window retains 45 of 54 countries. Question frequencies use all 47 records in the compilation."
+            "Census participation and questionnaire content are distinct measures. The Hub assigns 47 countries to the 2010 round, including Equatorial Guinea and Sierra Leone in 2015. A strict 2005–2014 window retains 45 of 54 African countries. Question frequencies use all 47 records in the compilation."
           )}</Prose>
           <Prose lang={lang}>{L(
             "Un recensement décrit les résidents à une date donnée. Un ménage parti au complet peut échapper aux questions sur les anciens membres. Les retours survenus entre deux recensements peuvent aussi rester invisibles.",

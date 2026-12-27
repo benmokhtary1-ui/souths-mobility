@@ -13,14 +13,14 @@ const deposits=key=>countryScope.filter(c=>c.au_treaties[key]).length;
 export default function EvidenceFigure({id,lang,sources}) {
   const L=faireL(lang);
   if(id==='geography') return <figure className="chapter-figure">
-    <figcaption>{L('Part des migrants des 54 pays résidant dans un autre de ces pays','Share of migrants from the 54 countries living in another of them')} <span>2015–2024</span></figcaption>
+    <figcaption>{L('Part des migrants des 54 pays africains résidant dans un autre de ces pays','Share of migrants from the 54 African countries living in another of them')} <span>2015–2024</span></figcaption>
     <div className="proof-rows">{intra.serie.map(r=><div className="proof-row" key={r.annee}>
       <div className="proof-row-label"><b>{r.annee}</b><strong>{percent(r.part,lang)}</strong></div>
       <div className="proof-track proof-track--split" aria-hidden="true"><i style={{width:r.part+'%'}}/><i style={{width:(100-r.part)+'%'}}/></div>
       <small>{million(r.intra,lang)} / {million(r.partants,lang)} {L('de personnes','people')}</small>
     </div>)}</div>
-    <div className="proof-key"><span>{L('Dans les 54 pays étudiés','Within the 54-country scope')}</span><span>{L('Hors de ce périmètre','Outside this scope')}</span></div>
-    <p className="proof-limit">{L('Chaque barre représente la répartition des migrants originaires des 54 pays entre deux destinations : au sein de ce périmètre ou en dehors. Ces stocks à trois dates ne mesurent ni les passages répétés ni les mobilités de courte durée.','Each bar shows the distribution of migrants originating in the 54 countries between two destinations: within this scope or outside it. These stocks at three dates measure neither repeated crossings nor short-term mobility.')}</p>
+    <div className="proof-key"><span>{L('Dans les 54 pays africains étudiés','Within the 54-country scope')}</span><span>{L('Hors de ce périmètre','Outside this scope')}</span></div>
+    <p className="proof-limit">{L('Chaque barre représente la répartition des migrants originaires des 54 pays africains entre deux destinations : au sein de ce périmètre ou en dehors. Ces stocks à trois dates ne mesurent ni les passages répétés ni les mobilités de courte durée.','Each bar shows the distribution of migrants originating in the 54 African countries between two destinations: within this scope or outside it. These stocks at three dates measure neither repeated crossings nor short-term mobility.')}</p>
     <DestinationDistribution lang={lang} omitIntra showScope={false}/>
   {sources}</figure>;
   if(id==='rights') return <figure className="chapter-figure">
