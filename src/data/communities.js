@@ -183,8 +183,8 @@ export function regionalCommunities(lang) {
       founded: 1998,
       hq: { fr: 'Tripoli, Libye', en: 'Tripoli, Libya' },
       desc: {
-        fr: "Les 24 pays retenus dans l’édition 2026 de l’AVOI appartiennent souvent à plusieurs communautés. Une dispense de visa entre deux de ces pays peut relever d’un autre accord régional ou bilatéral.",
-        en: "Many of the 24 countries covered by AVOI 2026 belong to several communities. A visa exemption between two of them may derive from a different regional or bilateral agreement."
+        fr: "Le portail de la CEN-SAD recense 25 États membres, tandis que l’AVOI 2026 retient un périmètre statistique de 24 pays. Ces pays appartiennent souvent à plusieurs communautés. Une dispense de visa entre deux de ces pays peut relever d’un autre accord régional ou bilatéral.",
+        en: "The CEN-SAD portal lists 25 member states, while AVOI 2026 uses a statistical perimeter of 24 countries. Many of these countries belong to several communities. A visa exemption between two of them may derive from a different regional or bilateral agreement."
       },
       instruments: {
         fr: "Traité instituant la CEN-SAD (1998)",
@@ -193,7 +193,7 @@ export function regionalCommunities(lang) {
       sources: [
         {label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource},
         {label:tr({"fr":"Traité instituant la CEN-SAD (1998)","en":"Treaty establishing CEN-SAD (1998)"},lang),url:"https://aucapps.au.int/en/recs/censad?qt-qt_documents_sp=0"},
-        { label: "CEN-SAD — États membres et Secrétariat exécutif", url: "https://censad.int/en/who-are-we/member-states/" },
+        { label: "CEN-SAD — États membres et Secrétariat exécutif", url: "https://www.censad.int/" },
         { label: "Union africaine — Fiche CER : CEN-SAD", url: "https://au.int/en/recs/censad" },
         { label: "Xinhua — Réouverture du siège de la CEN-SAD à Tripoli (2026)", url: "https://english.news.cn/20260412/160868c2d62b40ff917e3c2b511748a0/c.html" },
       ]

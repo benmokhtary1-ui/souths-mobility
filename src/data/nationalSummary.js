@@ -70,11 +70,29 @@ export function nationalMethodKind(s){
  if(register.test(method)||register.test(title))return 'administrative';
  return derived?'derived':null;
 }
-// HTTP access status is not the same as verification of a statistical source.
-// Use only an explicitly documented HTTPS fallback, distinct from direct URL.
+// Access is separate from statistical verification. These exact institutional
+// catalogue/document alternatives were located in the 27 Dec 2026 link audit.
+// The original instrument URL, page/table, value and observation ID stay intact.
+const alternateDocuments=new Map([
+ ['https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf','https://census2021.statsghana.gov.gh/newspage.php?readmorenews=MjQ1NDQwMjA5NS4wMTQ1'],
+ ['https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/2025%20Q1-3%20QLFS%20Report.pdf','https://microdata.statsghana.gov.gh/index.php/catalog/132/related-materials'],
+ ['https://www.zimstat.co.zw/wp-content/uploads/Demography/Census/2022_PHC_Report_27012023_Final.pdf','https://zimstat.co.zw/population-census/'],
+ ['https://ins-cameroun.cm/wp-content/uploads/2023/11/EESI3_Rapport-principal_Emploi_VF_28_09_2023_1.pdf','https://ins-cameroun.cm/wp-content/uploads/2025/07/EESI3_Rapport-principal_Emploi_VF.pdf'],
+ ['https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf','https://www.nada.inseed-comores.org/index.php/catalog/8/related-materials'],
+ ['https://moped.gov.sl/wp-content/uploads/2024/10/Sierra-Leone-National-Population-Policy-2018-2-3.pdf','https://moped.gov.sl/sierra-leone-national-population-policy-2018/'],
+ ['https://www.atct.tn/sites/default/files/26808resultadec2024.pdf','https://www.atct.tn/statistiques-de-latct/'],
+ ['https://www.economie.gov.mr/sites/default/files/2025-05/RAMO%20SCAPP%202024_0.pdf','https://www.economie.gov.mr/fr/node/836'],
+
+]);
 export function nationalDocumentPortal(source){
- if(source?.documentAccess!=='direct_unconfirmed')return null;
- let url,direct;try{url=new URL(source.portal);direct=new URL(source.url);}catch{return null;}
+ let url,direct;try{
+  direct=new URL(source.url);
+  const key=new URL(direct);key.hash='';
+  const alternative=alternateDocuments.get(key.href);
+  if(alternative)url=new URL(alternative);
+  else if(source.documentAccess==='direct_unconfirmed')url=new URL(source.portal);
+  else return null;
+ }catch{return null;}
  const same=url.origin===direct.origin&&url.pathname.replace(/\/$/,'')===direct.pathname.replace(/\/$/,'')&&url.search===direct.search;
  return url.protocol==='https:'&&!url.username&&!url.password&&!same?url.href:null;
 }

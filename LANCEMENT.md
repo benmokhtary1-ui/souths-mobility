@@ -126,3 +126,7 @@ Diffusion recommandée : d'abord quelques lecteurs testeurs, puis publication bi
 - Le contrôle de la bibliothèque ne signale plus de fiche incomplète : le papier de travail Go Green pointe vers la page institutionnelle du projet, pas vers un texte intégral inexistant ou privé; le rapport statistique sud-africain est accessible directement.
 - Contrôle complémentaire accessibilité automatisée axe-core (WCAG 2 A/AA et 2.1 A/AA) sur 26 vues éditoriales et fiches représentatives : aucune violation détectée dans ce périmètre. Ce contrôle n'est pas une certification d'accessibilité, et le rapport externe Insites d'origine n'était pas accessible pour comparaison détaillée.
 - Le domaine personnalisé et la diffusion externe restent des décisions distinctes du déploiement technique. Aucun achat, courriel, publication sociale ou démarchage n'est lancé automatiquement.
+
+## Préparation finale · 27 décembre 2026
+
+Le lot publié sur Vercel le 27 décembre est la base stable validée. Le [contrôle de prélancement](AUDIT-PRELANCEMENT-2026-12-27.md) distingue les vérifications effectivement effectuées, les correctifs à regrouper, les limites des contrôles et les décisions restant à prendre au jour J. Les corpus statistiques restent inchangés. Aucun nouveau déploiement, achat de domaine ni diffusion externe avant décision explicite.

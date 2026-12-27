@@ -435,7 +435,7 @@ export function renderReport(doc, tightFlow=false) {
         rect(X,y,width,headerHeight,soft);
         rect(X,y+headerHeight-.6,width,.6,line);
         let x=X;
-        for(const [j,[label,w]] of cols.entries()){
+        for(const [j,[,w]] of cols.entries()){
           headerRows[j].forEach((r,k)=>{
             const labelWidth=Math.min(w-10,measure(r,8.6,2));
             text(r,numericColumns[j]?x+w-5-labelWidth:x+5,y+14+k*11,8.6,2,teal,w-10);

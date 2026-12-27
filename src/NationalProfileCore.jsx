@@ -28,7 +28,7 @@ const formatValue=nationalValue;
 function sourceName(s){return [s?.institution,s?.title].filter(Boolean).join(' · ');}
 function PortalLink({source,lang='fr'}){
  const url=nationalDocumentPortal(source);if(!url)return null;
- return <> · <a href={url} rel="noopener noreferrer">{lang==='fr'?'Portail de publication':'Publication portal'}</a></>;
+ return <> · <a href={url} rel="noopener noreferrer">{lang==='fr'?'Autre accès institutionnel':'Alternative institutional access'}</a></>;
 }
 function SourceLink({source,lang='fr'}){
  return <><a href={source.url} rel="noopener noreferrer">{sourceName(source)} <ExternalLink size={13} aria-hidden="true"/></a><PortalLink source={source} lang={lang}/></>;
@@ -49,7 +49,7 @@ export function ReferenceDate({value}){
 
 export function CompactSource({source,lang='fr'}){
  const L=faireL(lang);if(!source)return null;const fullMethod=nationalMethodLabel(source,lang),method=fullMethod===L('Données de recensement','Census data')?L('Recensement','Census'):fullMethod;
- return <small className="national-compact-source"><a href={source.url} rel="noopener noreferrer" title={[source.institution,source.title,source.pageTable].filter(Boolean).join(' · ')}>{source.institution==='Haut-Commissariat au Plan (HCP)'?'HCP':source.institution||L('Source','Source')} <ExternalLink size={12} aria-hidden="true"/></a><span title={fullMethod}>{method&&method+' · '}<ReferenceDate value={source.referenceDate||missing(lang)}/>{/\b(?:preliminary|provisional|préliminaire|provisoire|preliminar)\b/i.test(pick(source.title,lang))&&L(' · Résultats préliminaires',' · Preliminary results')}</span>{source.observationId&&source.sourceOrigin!=='national'&&<span className="national-source-origin">{nationalOriginLabel(source,lang)}</span>}{source.observationId&&<a className="national-detail-link" href={observationHref(source)}>{L('Définition','Definition')}</a>}</small>;
+ return <small className="national-compact-source"><a href={source.url} rel="noopener noreferrer" title={[source.institution,source.title,source.pageTable].filter(Boolean).join(' · ')}>{source.institution==='Haut-Commissariat au Plan (HCP)'?'HCP':source.institution||L('Source','Source')} <ExternalLink size={12} aria-hidden="true"/></a><span title={fullMethod}>{method&&method+' · '}<ReferenceDate value={source.referenceDate||missing(lang)}/>{/\b(?:preliminary|provisional|préliminaire|provisoire|preliminar)\b/i.test(pick(source.title,lang))&&L(' · Résultats préliminaires',' · Preliminary results')}</span><PortalLink source={source} lang={lang}/>{source.observationId&&source.sourceOrigin!=='national'&&<span className="national-source-origin">{nationalOriginLabel(source,lang)}</span>}{source.observationId&&<a className="national-detail-link" href={observationHref(source)}>{L('Définition','Definition')}</a>}</small>;
 }
 function conciseIndicator(source,lang){
  const exact=pick(source.indicator,lang);

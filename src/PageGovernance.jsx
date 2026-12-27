@@ -395,7 +395,7 @@ const AnchoringMatrix = ({ lang }) => {
   
             <label className="matrix-country-search"><span>{L('Rechercher un pays','Find a country')}</span><input type="search" value={countryQuery} onChange={e=>setCountryQuery(e.target.value)} placeholder={L('Pays ou code','Country or code')}/></label>
             {!filtered.length&&<p role="status">{L("Aucun pays correspondant.","No matching country.")} <button type="button" onClick={()=>setCountryQuery("")}>{L("Effacer","Clear")}</button></p>}
-            <p className="note-source matrix-scroll-hint">{L('Vert : dépôt enregistré ; gris : signature seule ou absence de dépôt dans la liste datée. Un dépôt ultérieur peut manquer. Le tri compare les engagements, pas leur application.','Green: recorded deposit; grey: signature alone or no deposit in the dated list. Later deposits may be missing. Sorting compares commitments, not implementation.')}</p>
+            <p className="note-source matrix-scroll-hint">{L('Vert : dépôt enregistré ; gris : signature seule ou absence de dépôt dans la liste datée. Un dépôt ultérieur peut manquer. Le tri compare les engagements, pas leur application.','Green: recorded deposit; grey: signature alone or no deposit in the dated list. Later deposits may be missing. Sorting compares commitments, not implementation.')}</p>
             <DataTableViewport lang={lang} className="overflow-x-auto border border-slate-200 deposit-scroll" label={faireL(lang)('Dépôts pour les six instruments','Deposits for the six instruments')} sticky>
         <table className="w-full text-[12px] deposit-matrix">
                 <caption className="table-titre">
@@ -1081,7 +1081,7 @@ const depositsFor = (key, effectiveDate) => {
         {activeSdgzTab === 'au' && (
           <div className="au-register-flow">
             <section id="au-instruments" className="au-chapter treaty-register dossier-anchor" aria-labelledby={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")}>
-              <AuChapterHeading step="02" id={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")} title={L("Traités et cadres : dispositions et portée","Treaties and frameworks: provisions and scope")}/>
+              <AuChapterHeading step="02" id={L("traites-et-politiques-de-lunion-africaine","african-union-treaties-and-policies")} title={L("Traités et cadres : dispositions et portée","Treaties and frameworks: provisions and scope")}/>
               <Prose lang={lang} className="text-sm">{tr({"fr": "L’Union africaine a succédé à l’Organisation de l’unité africaine en 2002. Les textes juridiques et les programmes de coopération sont présentés selon leur portée.", "en": "The African Union succeeded the Organization of African Unity in 2002. Legal instruments and cooperation programmes are presented according to their scope."},lang)}</Prose>
 
                 <div className="treaty-register-list">
@@ -1205,7 +1205,7 @@ const depositsFor = (key, effectiveDate) => {
               </button>)}
             </div>
             <small className="rec-identity-note">{L('Les couleurs distinguent les institutions, pas les scores. Les logos affichés servent uniquement à leur identification ; le Hub n’est affilié à aucune d’elles. Les autres sont représentées par leur sigle.','Colours distinguish institutions, not scores. Logos are shown solely for identification; the Hub is not affiliated with any of them. The others are represented by their acronyms.')}</small>
-            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays africains est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids ; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' des 54 pays africains appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
+            <p>{L('Le trait marque la moyenne des huit communautés ('+scoreText(recMean,lang)+'). Celle des 54 pays africains est de '+scoreText(countryMean,lang)+'. Dans le premier calcul, chaque communauté a le même poids ; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' des 54 pays africains appartiennent à plusieurs groupes. Dans le second, chaque pays compte une fois.',
               'The line shows the mean across the eight communities ('+scoreText(recMean,lang)+'). The mean across the 54 African countries is '+scoreText(countryMean,lang)+'. Each community has equal weight in the first calculation; '+Object.values(countryRecAffiliations).filter(ids=>ids.length>1).length+' of the 54 African countries belong to multiple groups. Each country counts once in the second.')}</p>
             <Sources lang={lang} items={[{label:'AfDB / AUC · Africa Visa Openness Report 2026',url:visaSource}]}/>
           </section>

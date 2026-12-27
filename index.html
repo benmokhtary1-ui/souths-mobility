@@ -5,18 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Les polices, decouvertes des la premiere ligne du HTML. Elles
-         etaient importees depuis theme.css, ce qui imposait trois
-         allers-retours en serie avant que le titre puisse etre peint.
-         `preconnect` ouvre les deux connexions pendant que le reste se
-         telecharge ; `display=swap`, deja dans l URL, fait peindre le
-         texte en Georgia sans attendre Fraunces. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Variable fonts preserve the typefaces/weights while consolidating files.
-         The stylesheet is non-blocking; no extra Vercel-hosted font transfer. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=IBM+Plex+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=IBM+Plex+Sans:wght@400..700&display=swap" /></noscript>
+    <!-- Exact open-licensed typefaces served from the Hub, without third-party font requests.
+         The browser fetches only the subsets required by the reader's page. -->
+    <link rel="stylesheet" href="/fonts/amh-typefaces-v1.css" />
 
     <style>
       /* Visible only until the interactive app renders; also for non-JS readers. */

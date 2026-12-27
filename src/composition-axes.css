@@ -518,7 +518,7 @@
     border-color:var(--amh-action-border)!important;font-weight:700!important;
     box-shadow:none!important;text-decoration:none!important;
   }
-  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-observation-mode,.resource-index,.study-controls,.download-actions) :is(a,button)>:is(span,svg):not(.sr-only){
+  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-observation-mode,.resource-index,.study-controls,.download-actions) :is(a,button)>:is(span,svg,b,strong):not(.sr-only){
     color:inherit!important;
   }
   html body main#contenu#contenu[data-section] .reading-index li>a {

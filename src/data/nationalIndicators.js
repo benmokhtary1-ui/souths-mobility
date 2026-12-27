@@ -1,4 +1,4 @@
-import {readBi,nationalValue} from './nationalFormat.js';
+import {readBi} from './nationalFormat.js';
 export {readBi,nationalValue} from './nationalFormat.js';
 import {nationalMetricThemes,nationalMetricMeasure,NATIONAL_METRIC_DEFINITIONS,eligibleNationalSource} from './nationalMetrics.js';
 // Census first, then a documented national survey/register where no census

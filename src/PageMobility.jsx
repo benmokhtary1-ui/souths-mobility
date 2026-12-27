@@ -332,7 +332,7 @@ const TabMobilites = ({ text, lang, volet, setVolet }) => {
       {volet === 'climat' ? (
         <Reperes
           lang={lang}
-          titre={{ fr: "Mobilités environnementales : distinctions conceptuelles",
+          titre={{ fr: "Mobilités environnementales : distinctions conceptuelles",
                    en: 'Environmental mobility: conceptual distinctions' }}
           chapeau={{
             fr: "L’analyse distingue les facteurs climatiques des facteurs environnementaux plus larges, ainsi que les formes volontaires et contraintes d’immobilité. Les réponses publiques peuvent relever de l’aménagement local ou de la coopération internationale.",
@@ -542,7 +542,7 @@ const TabLabour = ({ text, lang, children }) => {
                 "AU Commission, ILO, IOM & ECA — \"Report on Labour Migration Statistics in Africa\", 3rd edition (2019 data), published 18 November 2021"
               ), url: "https://au.int/sites/default/files/documents/41182-doc-254_261-EN06.pdf" },
             { label: L(
-                "Commission de l’Union africaine, OIT et OIM (programme JLMP, appui technique de Statistics Sweden) — « Report on Labour Migration Statistics in Africa », 4e édition (données 2022), lancée le 31 juillet 2026 au Comité technique spécialisé développement social, travail et emploi, à Windhoek.",
+                "Commission de l’Union africaine, OIT et OIM (programme JLMP, appui technique de Statistics Sweden) — « Report on Labour Migration Statistics in Africa », 4e édition (données 2022), lancée le 31 juillet 2026 au Comité technique spécialisé développement social, travail et emploi, à Windhoek.",
                 "African Union Commission, ILO and IOM (JLMP programme, technical support from Statistics Sweden) — Report on Labour Migration Statistics in Africa, 4th edition (2022 data), launched on 31 July 2026 at the Specialised Technical Committee on Social Development, Labour and Employment, in Windhoek."
               ), url: "https://www.au.int/sites/default/files/documents/4th_Edi_LMSRA_EN_WEB_20260626.pdf" },
           ]}/>
@@ -897,7 +897,7 @@ const TabCorridors = ({ lang, children }) => {
         </figure>
         <p>{L(`Le stock intra-africain a augmenté de ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)} % depuis 2020. Cette progression indique une hausse de la population migrante résidente, sans permettre de déduire le nombre de départs ou de passages frontaliers sur la période.`,`The intra-African stock increased by ${formatNumber(INTRA_AFRICAIN_UA.croissanceIntra.de2020,lang)}% since 2020. This growth indicates an increase in the resident migrant population; it does not establish the number of departures or border crossings over the period.`)}</p>
         <p className="corridor-measure-note">{L('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays africains étudiés, et non la population totale du continent. La part de 64 % publiée par UN DESA pour l’Afrique subsaharienne correspond à un périmètre plus restreint.','The denominator is the entire international migrant population originating in the 54 African countries studied, not the continent’s total population. The 64% share published by UN DESA for sub-Saharan Africa refers to a narrower geographical scope.')}</p>
-      <EditorialDepth continuous headingLevel={3} title={L('Comparaisons internationales : régions du monde et séries européennes','International comparisons: world regions and European series')}>
+      <EditorialDepth continuous headingLevel={3} title={L('Comparaisons internationales : régions du monde et séries européennes','International comparisons: world regions and European series')}>
       <section className="mobility-reading">
         <h4 data-chapter="" id={L("rester-dans-sa-region-lafrique-parmi-les-autres","staying-within-ones-region-africa-among-the-others")} className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-2">
           {L("Part des migrants internationaux résidant dans leur région d’origine",

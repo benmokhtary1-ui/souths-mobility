@@ -120,7 +120,7 @@ export function readingFor(key,lang,scope=all){
         L('L’objectif 1 du Pacte appelle à produire des données détaillées. Dans le cycle de recensements de 2010 compilé par le Hub, '+depth('birth')+' pays sur '+base2010+' ont demandé le pays de naissance et '+depth('reason')+' le motif de la migration.',
           'Objective 1 calls for disaggregated data. In the Hub’s compilation of the 2010 census round, '+depth('birth')+' of '+base2010+' countries asked about country of birth and '+depth('reason')+' about reasons for moving.'),
         L('Ces recensements précèdent le Pacte de 2018. Ils montrent pourquoi une comparaison des motifs exige souvent une enquête complémentaire.','These censuses predate the 2018 Compact. They illustrate why comparing reasons for moving often requires a separate survey.'),
-        ['IOM · GCM · 1','https://americas.iom.int/en/objective-1-collect-and-utilize-accurate-and-disaggregated-data'],censusRef(lang));
+        ['ONU / UN · A/RES/73/195 · 1','https://migrationnetwork.un.org/sites/g/files/tmzbdl416/files/docs/gcm-n1845199.pdf#page=7'],censusRef(lang));
     case 'gcr':
       return read(L('Partage des responsabilités en matière de protection','Responsibility sharing in refugee protection'),
         L('Parmi les quatre objectifs du Pacte figurent l’allègement des pressions sur les pays d’accueil et l’autonomie des réfugiés. Le nombre de réfugiés accueillis, disponible pour '+refugees.length+' pays en 2024, donne un ordre de grandeur des populations concernées.',

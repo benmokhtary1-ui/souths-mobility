@@ -11,7 +11,7 @@ import {estimationNote,estimateReferences} from './estimationNote.js';
 import {framingEnrichment} from './framingEnrichment.js';
 import {refugeeOrigins2025,remittanceODA2023} from './comparativeProofs.js';
 import {homeEditorial,homeEvidenceURL} from './homeEditorial.js';
-import {destinationDetail,destinationScopeNote,EURO_ADMIN_2024} from './destinationDistribution.js';
+import {destinationDetail,EURO_ADMIN_2024} from './destinationDistribution.js';
 export {readingGuide} from './projectGuide.js';
 
 const references = {
@@ -111,9 +111,7 @@ export function openingNote(language='fr') {
     return {id,label:Array.isArray(label)?label[index]:label,url:lang==='fr' && fr?fr:url};
   });
   const format=new Intl.NumberFormat(lang,{maximumFractionDigits:1});
-  const total=format.format(intra.partants/1e6);
   const within=format.format(intra.dansUnAutreEtatUA/1e6);
-  const pct=format.format(intra.dansUnAutreEtatUA/intra.partants*100);
   const year=intra.annee;
   const n=Object.keys(voices).length;
   // Published multi-country results, not reconstructed from rounded national percentages.

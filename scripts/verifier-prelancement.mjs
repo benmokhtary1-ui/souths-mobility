@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {nationalDocumentPortal} from '../src/data/nationalSummary.js';
+import {libraryData} from '../src/data/library.js';
+import {canonical} from './routage-public.mjs';
+const read=p=>readFileSync(p,'utf8');
+const config=JSON.parse(read('vercel.json'));
+const headers=config.headers.find(h=>h.source==='/(.*)').headers;
+const csp=headers.find(h=>h.key==='Content-Security-Policy')?.value;
+for(const needle of ["script-src 'self'","font-src 'self'","object-src 'none'","frame-ancestors 'self'","https://africanmobilityhub.goatcounter.com"])assert.ok(csp.includes(needle),needle);
+assert.ok(!csp.includes("'unsafe-eval'"));
+const html=read('index.html');
+assert.ok(!html.includes('fonts.googleapis.com')&&!html.includes('fonts.gstatic.com'));
+const fonts=read('public/fonts/amh-typefaces-v1.css');
+const assets=[...fonts.matchAll(/url\(\/fonts\/([^)]*)\)/g)].map(m=>m[1]);
+assert.equal(assets.length,12);
+for(const file of assets){assert.ok(readFileSync('public/fonts/'+file).subarray(0,4).equals(Buffer.from('wOF2')),file);}
+for(const f of ['Fraunces-OFL.txt','IBM-Plex-Sans-OFL.txt'])assert.ok(read('public/fonts/'+f).includes('SIL OPEN FONT LICENSE'));
+assert.ok(config.headers.some(h=>h.source==='/fonts/:path*'&&h.headers.some(x=>x.key==='Cache-Control'&&x.value.includes('immutable'))));
+const cen=libraryData.flatMap(x=>x.items).find(x=>x.title==='CEN-SAD — Portail officiel');
+assert.equal(cen.url,'https://www.censad.int/');
+for(const lang of ['fr','en']){assert.ok(cen.desc[lang].includes('25')&&cen.desc[lang].includes('24'));}
+const gh='https://statsghana.gov.gh/gssmain/fileUpload/pressrelease/Thematic%20Report%20on%20Migration_09032022.pdf';
+assert.match(nationalDocumentPortal({url:gh+'#page=5'}),/^https:\/\/census2021\.statsghana\.gov\.gh\//);
+assert.equal(nationalDocumentPortal({url:'https://ins-cameroun.cm/wp-content/uploads/2023/11/EESI3_Rapport-principal_Emploi_VF_28_09_2023_1.pdf#page=5'}),'https://ins-cameroun.cm/wp-content/uploads/2025/07/EESI3_Rapport-principal_Emploi_VF.pdf');
+assert.match(nationalDocumentPortal({url:'https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf'}),/related-materials$/);
+assert.equal(nationalDocumentPortal({url:'https://other.example/file.pdf'}),null);
+assert.ok(read('src/ObservationCitation.jsx').includes('nationalDocumentPortal(source)'));
+assert.ok(read('src/NationalProfileCore.jsx').includes('<PortalLink source={source} lang={lang}/>'));
+assert.match(read('src/composition-axes.css'),/:is\(a,button\)>:is\(span,svg,b,strong\):not\(\.sr-only\)/);
+assert.equal(canonical.size,304);
+const expected=JSON.parse(read('public/data/national-sources/summary.json'));
+assert.equal(expected.records.length,54);
+assert.equal(expected.records.reduce((s,r)=>s+r.provenance.numeric+r.provenance.documentary,0),106813);
+console.log('Prélancement : sources de secours, périmètre institutionnel, 304 routes, confidentialité, polices locales et 106 813 observations vérifiées.');

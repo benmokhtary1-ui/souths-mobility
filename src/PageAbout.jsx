@@ -212,7 +212,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
         <Prose className="identity-citation-text" lang={lang}>{text.about.citation_text}</Prose>
       </div>
       <details className="hub-identity-works author-works-annex" onToggle={e=>setVoletAuteur(e.currentTarget.open?'all':null)}>
-        <summary>{L('Travaux de l’auteur : publications et interventions médiatiques','Author’s work: publications and media appearances')}</summary>
+        <summary>{L('Travaux de l’auteur : publications et interventions médiatiques','Author’s work: publications and media appearances')}</summary>
         {voletAuteur&&!authorWorks&&<p className="note-source" role={authorWorksFailed?'alert':'status'}>{authorWorksFailed?L('Chargement impossible. Fermez et rouvrez ce volet pour réessayer.','Unable to load. Close and reopen this section to retry.'):L('Chargement des références…','Loading references…')}</p>}
         {voletAuteur && authorWorks && (
           <div className="identity-works-body animate-in fade-in duration-300">
