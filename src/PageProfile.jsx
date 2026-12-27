@@ -26,9 +26,14 @@ import {RouteChoice,viewPath,cadreDuPays,CountryFlag,Prose,NationalThemeEvidence
 
 const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) => {
   if (!data || data.length === 0) return null;
-  const valeurs = data.map(d => parseFloat(d.value));
-  const maxVal = Math.max(1,...valeurs) * 1.08;
+  const valeurs = data.map(({value}) => {
+    if(typeof value!=='number' && (typeof value!=='string'||!value.trim()))return null;
+    const n=Number(value);
+    return Number.isFinite(n)&&n>=0?n:null;
+  });
+  const maxVal = Math.max(1,...valeurs.filter(Number.isFinite)) * 1.08;
   const enBref = (v) => {
+    if (v===null) return '—';
     if (unit === 'count') return formatNumber(v,lang);
     if (unit === 'millions') return formatNumber(v,lang) + ' M';
     return pourCent(v,lang);
@@ -37,7 +42,7 @@ const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) =>
   if (data.length === 2) {
     const [a, b] = valeurs;
     // L ecart n a de sens que si le point de depart n est pas nul.
-    const ecart = a > 0 ? Math.round(((b - a) / a) * 100) : null;
+    const ecart = a > 0 && b!==null ? ((b - a) / a) * 100 : null;
     return (
       <div className="evolution-deux">
         <span className="evolution-borne">
@@ -51,7 +56,7 @@ const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) =>
         </span>
         {ecart !== null && (
           <span className="evolution-ecart">
-            {ecart > 0 ? '+' : ''}{formatNumber(ecart, lang)} % <small>{tr({fr:'variation relative',en:'relative change'},lang)}</small>
+            {ecart.toLocaleString(lang,{signDisplay:'exceptZero',maximumSignificantDigits:3})}{lang==='fr'?' %':'%'} <small>{tr({fr:'variation relative',en:'relative change'},lang)}</small>
           </span>
         )}
       </div>
@@ -61,8 +66,8 @@ const HistoricalChart = ({ data, colorClass, lang = 'fr', unit = 'percent' }) =>
   return (
     <div className="flex items-end justify-between h-28 w-full gap-2 mt-5 pt-6 border-b-2 border-slate-100 pb-2">
       {data.map((point, i) => {
-        const v = parseFloat(point.value);
-        const heightPct = (v / maxVal) * 100;
+        const v = valeurs[i];
+        const heightPct = v===null ? 0 : (v / maxVal) * 100;
         const dernier = i === data.length - 1;
         return (
           <div key={i} className="flex flex-col items-center flex-1 relative h-full justify-end">
@@ -92,7 +97,9 @@ const RangContinental = ({ valeur, serie, libelle, lang }) => {
   const rang = trouve === -1 ? n : trouve + 1;
   const mediane = sampleMedian(valeurs);
   const pos = (i) => (n === 1 ? 50 : (i / (n - 1)) * 100);
-  const posRang = pos((rang - 1 + Math.max(rang - 1, valeurs.lastIndexOf(v))) / 2);
+  const last = Math.max(rang - 1, valeurs.lastIndexOf(v));
+  const tied = last > rang - 1;
+  const posRang = pos((rang - 1 + last) / 2);
   const posMed = 50;
   // Au-dessus comme au-dessous, le rang se dit par rapport a la mediane : c est
   // la seule comparaison que le lecteur peut faire sans connaitre les 54 valeurs.
@@ -103,8 +110,8 @@ const RangContinental = ({ valeur, serie, libelle, lang }) => {
       : tr({ fr: 'à la médiane', en: 'at the median' }, lang);
 
   const lecture = tr({
-    fr: `${libelle} : ${ordinal(rang, 'fr')} rang sur ${n} pays africains, ${cote}.`,
-    en: `${libelle}: ranked ${ordinal(rang, 'en')} of ${n} African countries, ${cote}.`,
+    fr: `${libelle} : ${ordinal(rang, 'fr')} rang${tied?' ex æquo':''} sur ${n} pays africains, ${cote}.`,
+    en: `${libelle}: ranked ${tied?'joint ':''}${ordinal(rang, 'en')} of ${n} African countries, ${cote}.`,
   }, lang);
 
   return (
@@ -112,7 +119,7 @@ const RangContinental = ({ valeur, serie, libelle, lang }) => {
       <div className="rang-heading flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
         <span className="surtitre">{libelle} · {tr({ fr: 'rang parmi les pays renseignés', en: 'rank among reporting countries' }, lang)}</span>
         <span className="rang-value text-sm font-serif font-bold tabular-nums text-slate-900">
-          {ordinal(rang, lang)} <span className="text-slate-400 text-xs font-sans font-semibold">/ {n}</span>
+          {ordinal(rang, lang)}{tied&&tr({fr:' ex æquo',en:' (tie)'},lang)} <span className="text-slate-400 text-xs font-sans font-semibold">/ {n}</span>
           {' '}<span className="ms-1 text-[11px] font-sans font-semibold text-slate-500">{cote}</span>
         </span>
       </div>
@@ -188,8 +195,8 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
           <h3 className="font-serif font-bold text-slate-900 mb-1.5 flex items-center text-lg">
             <Calendar className="w-5 h-5 me-2.5 text-slate-400" /> {L("Recensements de la population", "Population censuses")}
           </h3>
-          <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L("Dates des recensements nationaux par cycle décennal. Le recensement reste la source la plus complète sur les migrants présents sur un territoire.",
-               "National census dates by decennial round. The census remains the most comprehensive source on migrants present in a territory.")}</Prose>
+          <Prose className="text-sm text-slate-600 mb-5" lang={lang}>{L("Un cycle regroupe des recensements réalisés sur plusieurs années. Pour dater une observation, retenez la date du dénombrement dans le pays.",
+               "A census round spans several years. Use the country’s enumeration date to identify when people were counted.")}</Prose>
         </>
       )}
       {/* Sept cases fixes : dans la colonne étroite du rapport pays, chacune
@@ -258,8 +265,8 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
       <Sources
         lang={lang}
         items={[{label:'UNSD · Population and housing censuses',url:'https://unstats.un.org/unsd/demographic-social/census/censusdates/'},{label:'UN DESA · International Migrant Stock 2024',url:SOURCE_MONDE.url}]}
-        note={L("Compilation de l’auteur (Ben Mokhtar, 2024) ; statuts du cycle 2020 vérifiés en août 2026 auprès des instituts nationaux.",
-                "Author’s own compilation (Ben Mokhtar, 2024); 2020-round statuses verified in August 2026 against national statistical institutes.")}
+        note={L("Compilation de Yassine Ben Mokhtar (2024), actualisée en 2026 à partir des publications des instituts nationaux.",
+                "Compiled by Yassine Ben Mokhtar (2024) and updated in 2026 using national statistical publications.")}
       />
     </div>
   );
@@ -267,6 +274,7 @@ const CensusTimeline = ({ iso2, lang, compact = false }) => {
 
 export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowModal,display,text,mouvementLu,allerAuMouvement,corpsFiche,nationalRecord,nationalRecordError,exportCountryProfileCSV,profileExportError,paysSlug}){
   useLayoutEffect(()=>{if(!location.hash)document.getElementById("country-name")?.focus({preventScroll:true});},[display.id]);
+  const historyNote=!display.isRegion&&mouvementLu==='m1'?countryReading(display,lang,true):null;
   return <>
           <RouteChoice href={viewPath({lang,tab:'atlas',couche:coucheAtlas,region:activeSubRegion})} className="profile-return" onChoose={()=>setShowModal(false)}>
             <ChevronLeft size={19} aria-hidden="true"/>{tr({fr:'Revenir à l’Atlas',en:'Back to the Atlas'},lang)}
@@ -339,7 +347,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
               {display.isRegion&&<p className="note-source px-4"><a href="#fiche-m5">{tr({fr:'Sources et limites',en:'Sources and limitations'},lang)} ↓</a> · <a href="#profile-downloads">{tr({fr:'Téléchargements',en:'Downloads'},lang)} ↓</a></p>}
               {(display.isRegion||mouvementLu==='m2')&&<section id="fiche-m2" data-mvt="m2" className="fiche-mvt">
                 <ProfileHeading index={1} lang={lang}/>
-                {!display.isRegion&&<p className="fiche-note profile-reading-note">{tr({fr:'La situation démographique constitue le premier contexte de lecture de la fiche. Les données de recensement et les estimations peuvent retenir des définitions distinctes de la population migrante, notamment la nationalité ou le lieu de naissance. Les mesures sont présentées avec leur producteur, leur date et leur périmètre, afin de pouvoir les rapprocher sans les confondre.',en:'Demography provides the first context for reading the profile. Census data and estimates may use distinct definitions of migrant populations, notably citizenship or birthplace. Each measure retains its producer, reference date and scope so that observations can be compared without conflating them.'},lang)} <a href="#national-profile-sources--theme-demography">{tr({fr:'Toutes les observations démographiques, définitions et limites',en:'All demographic observations, definitions and limitations'},lang)} →</a></p>}
+                {!display.isRegion&&<p className="fiche-note profile-reading-note">{tr({"fr":"Le recensement distingue-t-il le lieu de naissance de la nationalité ? Une personne née à l’étranger peut avoir la nationalité du pays où elle réside.","en":"Does the census distinguish birthplace from citizenship? Someone born abroad may hold citizenship of the country where they live."},lang)} <a href="#national-profile-sources--theme-demography">{tr({fr:'Toutes les observations démographiques, définitions et limites',en:'All demographic observations, definitions and limitations'},lang)} →</a></p>}
                 <dl className="fiche-releve profile-measures">
                   {!display.isRegion&&<><NationalProfileSummary record={nationalRecord} iso2={display.iso2} error={nationalRecordError} lang={lang} populationFallback={display.population_2025==null?null:{indicator:{fr:"Population à mi-année",en:"Mid-year population"},value:display.population_2025,unit:{fr:"personnes",en:"people"},referenceDate:"2025",institution:"Banque mondiale / World Bank · SP.POP.TOTL",url:POP_SOURCE.url}}><NationalThemeEvidence record={nationalRecord} lang={lang} theme="demography" rest/></NationalProfileSummary></>}
                   {!display.isRegion&&<div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Migrants internationaux, part de la population résidente',en:'International migrants, share of resident population'},lang)}<small><a href={SOURCE_MONDE.url}>UN DESA</a> · 2024</small></dt><dd>{display.evolution==null?'—':pourCent(display.evolution,lang)}</dd></div>}
@@ -352,7 +360,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
               </section>}
               {(display.isRegion||mouvementLu==='m1')&&<section id="fiche-m1" data-mvt="m1" className="fiche-mvt">
                 <ProfileHeading index={0} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="0">{tr({"fr": "Pour situer les mobilités du pays dans le temps et dans l’espace, les séries de résidence décrivent des populations à une date donnée ; les relevés aux frontières, lorsqu’ils sont disponibles, documentent des passages. Les sources sur le déplacement forcé éclairent encore d’autres situations. Les comparer exige de tenir compte de leurs périodes, de leurs unités et de leurs périmètres respectifs.", "en": "To situate the country’s mobility in time and space, residence series describe populations at a reference date, while border records, where available, document crossings. Forced-displacement sources cover further situations. Comparing them requires attention to their reference periods, units and scope."},lang)}</p>
+                <p className="fiche-note profile-reading-note" data-profile-intro="0">{tr({"fr":"Une personne qui traverse chaque jour la frontière pour travailler peut être comptée à chaque passage et rester résidente de son pays de départ.","en":"A daily commuter can appear in border records at every crossing while remaining a resident of the country they leave each morning."},lang)}</p>
                 {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="mobility" standalone/>}
                 {!display.isRegion&&<p className="note-source"><a href="#national-profile-sources--theme-mobility">{tr({fr:"Toutes les observations sur la mobilité",en:"All mobility observations"},lang)} →</a></p>}
                 <div className="fiche-paire">
@@ -360,7 +368,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                     <span className="surtitre">
                     {tr({fr:'Série historique estimée · UN DESA',en:'Estimated historical series · UN DESA'},lang)}
                     </span>
-                  <p className="fiche-note" data-chart-reading="profile-history">{tr({fr:'La série retrace les stocks estimés de migrants internationaux résidant dans ce territoire aux dates indiquées. L’écart entre deux dates ne mesure pas directement les entrées et les sorties de la période.',en:'The series tracks estimated stocks of international migrants residing in this territory at the stated dates. The difference between two dates does not directly measure arrivals and departures during the period.'},lang)}</p>
+                  <p className="fiche-note" data-chart-reading="profile-history">{tr({"fr":"Chaque valeur estime le nombre de migrants internationaux qui vivent sur le territoire à la date indiquée.","en":"Each figure estimates how many international migrants lived in the territory on that date."},lang)}</p>
                   <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
                     <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
                   </div>
@@ -373,7 +381,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
 
                   </div>}
                 </div>
-{!display.isRegion&&<p className="fiche-note">{countryReading(display,lang,true)}</p>}
+          {historyNote&&<p className="fiche-note">{historyNote}</p>}
 
                 {!display.isRegion && <div className="fiche-sous">
                   <span className="surtitre">{text.modal.idp_title}</span>
@@ -397,13 +405,13 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
               {/* 03 — CE QUE ÇA PÈSE --------------------------------------- */}
               {(display.isRegion||['m3','m4'].includes(mouvementLu))&&<section id="fiche-m3" data-mvt="m3" className="fiche-mvt">
                 <ProfileHeading index={2} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="2">{tr({"fr": "Les documents sur l’emploi, la participation économique et les transferts financiers éclairent plusieurs liens entre mobilités et économie nationale. Les effectifs, les montants monétaires et leurs poids relatifs dans la population ou dans le produit intérieur brut apportent des informations distinctes. Les mesures doivent être lues à définition et date explicites.", "en": "Evidence on employment, economic participation and financial transfers illuminates several connections between mobility and the national economy. Counts, monetary amounts and their relative weights within the population or GDP provide distinct information. Each measure retains its definition and reference date."},lang)}</p>
+                <p className="fiche-note profile-reading-note" data-profile-intro="2">{tr({"fr":"Le montant en dollars indique combien le pays reçoit. La part du PIB permet de situer cette somme par rapport à la taille de son économie. Elle peut augmenter si le PIB baisse, même lorsque les transferts restent stables.","en":"The dollar amount shows how much a country receives. The share of GDP puts that amount in the context of its economy. If GDP falls, the share can rise even when remittances stay flat."},lang)}</p>
                 <dl className="fiche-releve profile-measures">
                   {!display.isRegion&&<NationalThemeEvidence record={nationalRecord} lang={lang} theme="economy"/>}
                   <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Transferts reçus, part du PIB',en:'Remittances received, share of GDP'},lang)}<small><a href={REMITTANCE_SOURCE.url}>{tr({fr:'Banque mondiale',en:'World Bank'},lang)}</a> · {display.remittances_year||(display.isRegion?2024:'—')}</small></dt><dd>{display.remittances==null?'—':pourCent(display.remittances,lang)}</dd></div>
                   <div className="fiche-releve-ligne profile-observation"><dt>{tr({fr:'Transferts reçus, montant',en:'Remittances received, amount'},lang)}<small><a href={USD_SOURCE.url}>{tr({fr:'Banque mondiale',en:'World Bank'},lang)}</a> · {display.isRegion?2024:display.remittances_usd_year||'—'}</small></dt><dd>{display.remittances_usd==null?'—':formatNumber(display.remittances_usd/1e6,lang)} <small>{tr({fr:'M USD courants',en:'million current USD'},lang)}{display.isRegion?' · '+display.remittanceUSDCoverage+'/'+display.countryCount+' '+tr({fr:'pays (somme)',en:'countries (sum)'},lang):''}</small></dd></div>
                 </dl>
-                {!display.isRegion&&display.remittances_year!=null&&display.remittances_usd_year!=null&&display.remittances_year!==display.remittances_usd_year&&<p className="fiche-note">{tr({fr:'Dernières observations disponibles à des dates différentes ; elles ne constituent pas un couple comparable.',en:'Latest available observations have different reference years; they cannot be compared as a matched pair.'},lang)}</p>}
+                {!display.isRegion&&display.remittances_year!=null&&display.remittances_usd_year!=null&&display.remittances_year!==display.remittances_usd_year&&<p className="fiche-note">{tr({"fr":"Le montant et la part du PIB portent sur deux années différentes. Les combiner pour calculer le PIB donnerait un résultat trompeur.","en":"The amount and the share of GDP refer to different years. Using them together to calculate GDP would give a misleading result."},lang)}</p>}
                 {display.isRegion && <p className="fiche-note">{tr({fr:'Médiane des pays renseignés',en:'Median of reporting countries'},lang)} · {display.remittanceCoverage}/{display.countryCount}</p>}
 
                 {!display.isRegion && display.remittances_year!=null && display.remittances_year<2020 && <p className="fiche-note">{tr({fr:'Cette observation ancienne est la dernière disponible dans la série. Elle ne décrit pas la situation actuelle.',en:'This earlier observation is the latest available in the series. It does not describe the current situation.'},lang)}</p>}
@@ -423,7 +431,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
               {/* 04 — CE QUE L’ÉTAT A SIGNÉ -------------------------------- */}
               {(display.isRegion||['m3','m4'].includes(mouvementLu))&&<section id="fiche-m4" data-mvt="m4" className="fiche-mvt">
                 <ProfileHeading index={3} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="3">{tr({"fr": "Les dispositions juridiques et administratives déterminent en partie les conditions de circulation, de séjour et de travail. Les engagements internationaux, régionaux et nationaux précisent les droits et procédures applicables. La fiche documente leur existence ; les conditions d’exercice effectif de ces droits exigent d’autres observations.", "en": "Legal and administrative provisions partly determine the conditions of movement, residence and work. International, regional and national commitments define relevant rights and procedures. The profile documents their existence; actual access to those rights requires further observations."},lang)}</p>
+                <p className="fiche-note profile-reading-note" data-profile-intro="3">{tr({"fr":"Pour savoir si une personne peut s’installer et travailler, vérifiez les accords qui la concernent, puis les pièces demandées par les services de séjour et d’emploi. Une dispense de visa ne suffit pas à trancher ces deux questions.","en":"To find out whether someone can settle and work, check which agreements apply and what documents the residence and employment authorities require. Visa-free entry alone cannot answer either question."},lang)}</p>
                 {!display.isRegion&&<dl className="fiche-releve profile-measures"><NationalThemeEvidence record={nationalRecord} lang={lang} theme="administration"/></dl>}
 
                 {display.au_treaties && (() => {
@@ -569,14 +577,14 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
               {/* 05 — CE QU’ON SAIT EN SAVOIR ------------------------------ */}
               {(display.isRegion||mouvementLu==='m5')&&<section id="fiche-m5" data-mvt="m5" className="fiche-mvt">
                 <ProfileHeading index={4} lang={lang} />
-                <p className="fiche-note profile-reading-note" data-profile-intro="4">{tr({"fr": "Les sources de cette fiche permettent de revenir aux données et à leurs conditions de production. Le registre donne accès aux références originales, à la définition, à la période et au champ de chaque observation. Lorsqu’une mesure n’a pas été localisée dans les documents consultés, elle est signalée comme telle : l’absence d’une valeur ne signifie pas que l’effectif est nul.", "en": "The sources in this profile trace the evidence and how it was produced. The register gives access to original references, definitions, periods and scope. When a measure was not located in the documents reviewed, it remains identified as such: a missing value does not establish a zero count."},lang)}</p>
+                <p className="fiche-note profile-reading-note" data-profile-intro="4">{tr({"fr":"Pour citer une valeur, reprenez la définition et la période indiquées dans le registre. Un tiret signale une donnée manquante. Un zéro indique une valeur mesurée ou estimée à zéro.","en":"When citing a figure, use the definition and period in the register. A dash marks a missing value. A zero indicates a reported or estimated value of zero."},lang)}</p>
 
                 {display.iso2 && censusByCountry[display.iso2] ? (
                   <section className="profile-reading-appendix"><h3>{tr({fr:"Chronologie des recensements",en:"Census chronology"},lang)}</h3><CensusTimeline iso2={display.iso2} lang={lang} compact/></section>
                 ) : (
                   <Prose className="fiche-note" lang={lang}>{tr({
-                    fr: 'Aucune série de recensements n’est enregistrée pour cette entité.',
-                    en: 'No census series is recorded for this entity.',
+                    fr: 'Le Hub ne dispose pas de série de recensements pour ce territoire.',
+                    en: 'The Hub has no census series for this territory.',
                   }, lang)}</Prose>
                 )}
 
