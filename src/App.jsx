@@ -3726,7 +3726,7 @@ export default function App() {
     const seoPath=viewPath({lang,tab:activeTab,detail:segmentDetail});
     const search=searchMetadata({path:seoPath,lang,title,description:poserLesChiffres(desc),country:country?display.name:null,claim:activeTab==='evidence'&&segmentDetail?seoClaims?.find(c=>c.id===segmentDetail):null});
     applyPageMetadata({...search,lang,path:seoPath,
-      alternatePath:viewPath({lang:other,tab:activeTab,detail:translatedDetail})});
+      alternatePath:viewPath({lang:other,tab:activeTab,detail:translatedDetail}),preserveExisting:activeTab==='evidence'&&Boolean(segmentDetail)&&!seoClaims?.find(c=>c.id===segmentDetail)});
   }, [display, lang, activeTab, activeSubTab, activeResourceTab, activeSdgzTab, voletMobilites, showModal, text, segmentDetail, paysSlug, seoClaims]);
 
   const exportIndicatorsCSV = () => {

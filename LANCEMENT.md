@@ -141,3 +141,6 @@ Le [contrôle recherche, citations et exports](AUDIT-DIFFUSION-2026-12-27.md) d�
 
 ### Contrôle des adresses partageables (27 décembre)
 Le partage de page restitue les paramètres publics reconnus qui décrivent la sélection affichée (couple bilatéral et année, région, mesure de comparaison, pays, vue de protection et vue documentaire). Les recherches libres, paramètres de campagne et ancres arbitraires sont exclus. Les liens précis des observations et documents restent disponibles à leur emplacement. Les comparaisons conservent désormais le pays demandé même si les valeurs sont incomplètes ; le PDF explicite le remplacement par un exemple, le cas échéant.
+
+### Découvrabilité (27 décembre)
+Les 304 pages bilingues disposent de métadonnées cohérentes en navigation et en ouverture directe. Les 78 titres de fiches de vérification sont descriptifs et neutres (le texte intégral de chaque affirmation reste visible). L'accueil HTML expose les principaux chiffres et leur contexte mondial/africain ; les références des affirmations et les accès alternatifs des fiches nationales sont conservés. L'ensemble du lot doit faire l'objet d'un déploiement groupé, puis du suivi Search Console.

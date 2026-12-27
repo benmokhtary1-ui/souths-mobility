@@ -1,3 +1,4 @@
+import {claimSearchLabel} from './claimSearchLabels.js';
 // Search-facing labels are editorial descriptions, not keyword lists.
 // Use the same labels when generating static HTML and navigating the SPA.
 const bi=(fr,en)=>({fr,en});
@@ -27,7 +28,7 @@ export const SEARCH_TOPICS=[
 export function topicForPath(path,lang){return SEARCH_TOPICS.find(item=>item.paths[lang]===path);}
 export function countrySearchTitle(name,lang){return lang==='fr'?`${name} : migrations et statistiques nationales`:`${name}: migration and national statistics`;}
 export function countrySearchDescription(name,lang){return lang==='fr'?`Fiche ${name} : recensements, immigration, émigration et indicateurs de mobilité disponibles, sources nationales et comparaisons internationales.`:`${name} country profile: censuses, immigration, emigration and available mobility indicators, national sources and international comparisons.`;}
-export function claimSearchTitle(claim,lang){return (lang==='fr'?'Vérification : ':'Fact check: ')+claim.narrative[lang].replace(/\.$/,'');}
+export function claimSearchTitle(claim,lang){return (lang==='fr'?'Vérification : ':'Fact check: ')+claimSearchLabel(claim,lang);}
 export function searchMetadata({path,lang,title,description,country,claim}){
  const topic=topicForPath(path,lang);
  let label=topic?.title[lang],desc=topic?.description[lang];

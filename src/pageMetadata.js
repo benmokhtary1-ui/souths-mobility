@@ -1,3 +1,4 @@
+import {resourceMetadata,pageResourceType} from './data/structuredMetadata.js';
 // One source of truth for the document title, descriptions and language
 // alternatives. The user-facing route may retain filters or fragments;
 // the canonical research resource is its stable path.
@@ -7,7 +8,7 @@ export function publicPageURL(path){
  if(url.origin!==origin)throw Error('Invalid AMH page path');
  return origin+url.pathname.replace(/\/$/,'');
 }
-export function applyPageMetadata({title,description,lang,path,alternatePath}){
+export function applyPageMetadata({title,description,lang,path,alternatePath,preserveExisting=false}){
  const canonical=publicPageURL(path),alternate=publicPageURL(alternatePath);
  const language=lang==='en'?'en':'fr',other=language==='fr'?'en':'fr';
  // The built document already carries accurate, route-specific metadata and
@@ -15,10 +16,12 @@ export function applyPageMetadata({title,description,lang,path,alternatePath}){
  // route transition, never leave the previous article or country metadata.
  const structured=document.head.querySelector('#amh-structured-data');
  const announceRoute=()=>{if(typeof window!=='undefined'&&typeof window.dispatchEvent==='function'&&typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('amh:route-view',{detail:{path:new URL(canonical).pathname}}));};
- if(structured?.dataset?.canonical===canonical){announceRoute();return;}
+ // A deep claim may still be waiting for its deferred corpus. Retain the
+ // correct static metadata in that case, but update when the data arrives.
+ if(preserveExisting&&structured?.dataset?.canonical===canonical){announceRoute();return;}
  if(structured?.dataset){
-  delete structured.dataset.canonical;
-  structured.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebPage',url:canonical,name:title,description:String(description||'').trim(),inLanguage:language,isPartOf:{'@type':'WebSite',name:'African Mobility Hub',url:origin+'/'},creator:{'@type':'Person',name:'Yassine Ben Mokhtar'}});
+  structured.dataset.canonical=canonical;
+  structured.textContent=JSON.stringify(resourceMetadata({path:new URL(canonical).pathname,lang:language,title,description:String(description||'').trim()}));
  }
  function meta(attr,key,value){
   let node=document.head.querySelector('meta['+attr+'="'+key+'"]');
@@ -36,7 +39,7 @@ export function applyPageMetadata({title,description,lang,path,alternatePath}){
  meta('name','description',desc);
  meta('name','twitter:title',title);
  meta('name','twitter:description',desc);
- meta('property','og:type',canonical.endsWith('/note-de-projet')||canonical.endsWith('/project-note')?'article':'website');
+ meta('property','og:type',pageResourceType(new URL(canonical).pathname)==='ScholarlyArticle'?'article':'website');
  meta('property','og:image:alt',language==='fr'?'African Mobility Hub — carte du continent africain':'African Mobility Hub — map of the African continent');
  const shareImage=origin+(language==='en'?'/apercu-partage-en.png':'/apercu-partage.png');
  meta('property','og:image',shareImage);meta('name','twitter:image',shareImage);

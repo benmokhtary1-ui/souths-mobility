@@ -18,7 +18,7 @@ assert.deepEqual(intra.serie.map(d=>[d.annee,d.part]),[[2015,51.9],[2020,53],[20
 assert.match(home,/intra\.serie\.map/);assert.match(home,/style=\{\{width:d\.part\+'%'\}\}/);
 assert.match(home,/aria-label=\{L\('Part résidant dans un autre des 54 pays africains, par millésime'/);
 assert.match(figures,/homeKeyFigures\(lang\)\.map/);
-for(const key of ['resident','national','work','transfers','refugees','conflict','disasters','kampala'])assert.ok(figures.includes(`id:'${key}'`),key);
+for(const key of ['resident','national','work','transfers','refugees','conflict','disasters','kampala'])assert.ok(read('src/data/homeKeyFigures.js').includes(`id:'${key}'`),key);
 assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(css,/prefers-reduced-motion:reduce/);

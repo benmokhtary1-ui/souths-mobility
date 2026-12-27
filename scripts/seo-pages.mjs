@@ -1,4 +1,6 @@
-import {evidenceGlobalContext,evidenceGlobalSources} from '../src/data/globalContext.js';
+import {evidenceGlobalContext,globalContext,WORLD_CONTEXT} from '../src/data/globalContext.js';
+import {claimLinkedReferences,claimSourceItems} from '../src/data/claimReferences.js';
+import {resourceMetadata} from '../src/data/structuredMetadata.js';
 // Build-time only. Existing editorial material and national observation
 // pointers are the source of readable, indexable HTML. No data/JS copies.
 import { countrySearchTitle,countrySearchDescription,claimSearchTitle,topicForPath } from '../src/data/searchTopics.js';
@@ -8,10 +10,14 @@ import {PROJECT_CONTACT_EMAIL} from '../src/data/projectIdentity.js';
 import { countryData } from '../src/data/countries.js';
 import { nationalIndex } from '../src/data/nationalIndex.js';
 import { nationalValue,readBi } from '../src/data/nationalIndicators.js';
+import {nationalDocumentPortal} from '../src/data/nationalSummary.js';
 import {coverImage} from '../src/data/homeCover.js';
 import { sectionIntro } from '../src/editorial.js';
 import { openingNote } from '../src/data/openingNote.js';
 import { homeEditorial } from '../src/data/homeEditorial.js';
+import { homeKeyFigures } from '../src/data/homeKeyFigures.js';
+import { destinationDetail,destinationScopeNote,destinationSource } from '../src/data/destinationDistribution.js';
+import { nationalTotals } from '../src/data/nationalMapIndex.js';
 import { evidenceCheckData } from '../src/narrativesData.js';
 import { libraryData } from '../src/data/library.js';
 import { glossaryData } from '../src/data/glossary.js';
@@ -95,7 +101,10 @@ const reading=(key,lang)=>{
  return value?h(2,value.title)+p(value.body)+p(value.question)+ul(value.refs.map(r=>link(r.label,r.url))):'';
 };
 const countryList=lang=>ul(countryDefs.map(c=>link(c.country.name[lang],c.paths[lang])));
-const claimSummary=(c,lang)=>h(2,tr(lang,'Affirmation examinée','Claim assessed'))+p(c.narrative[lang])+h(2,c.verdict[lang])+p(c.reality[lang])+evidenceGlobalContext(c.id,lang).map(p).join('')+h(2,tr(lang,'Limites','Limitations'))+p(c.limits[lang])+h(2,tr(lang,'Sources','Sources'))+ul([...(c.source_links||[]),...evidenceGlobalSources(c.id).filter(r=>!(c.source_links||[]).some(s=>s.url===r.url))].map(s=>link(s.label,s.url)));
+const claimSummary=(c,lang)=>{
+ const refs=claimLinkedReferences(c,lang),plain=claimSourceItems(c,lang).filter(s=>typeof s==='string'&&!/^(.*?)\s*[·—–]\s*(https?:\/\/\S+)$/.test(s));
+ return h(2,tr(lang,'Affirmation examinée','Claim assessed'))+p(c.narrative[lang])+h(2,c.verdict[lang])+p(c.reality[lang])+evidenceGlobalContext(c.id,lang).map(p).join('')+h(2,tr(lang,'Limites','Limitations'))+p(c.limits[lang])+h(2,tr(lang,'Sources','Sources'))+ul([...refs.map(s=>link(s.label,s.url)),...plain.map(esc)]);
+};
 function citationList(note,ids){
  return ids?.length?' '+ids.map(id=>{const i=note.referenceList.findIndex(r=>r.id===id);return i<0?'':link('['+(i+1)+']','#reference-'+(i+1));}).join(' '):'';
 }
@@ -105,7 +114,11 @@ function content(page,lang){
  const opening=()=>p((sectionIntro(key,lang).desc||page.descs[lang]).replace('{enonces}',String(evidenceCheckData.length)));
  if(key==='home'){
   const note=homeEditorial(lang);
-  return h(2,note.title)+p(note.home[0])+p(note.proof.text)+'<p>'+link(note.proof.label,note.proof.url)+'</p>'+p(note.home[1])+h(2,L('À qui s’adresse le Hub ?','Who is the Hub for?'))+p(note.home[2])+h(2,L('Explorer le Hub','Explore the Hub'))+readingGuide(lang).plainShort.map(p).join('')+subList(['evidence','sources','data','atlas','corridors','forced','labour','climat','au','note','methodology','library','glossary'],lang);
+  const context=globalContext(lang);
+  const count=new Intl.NumberFormat(lang).format(nationalTotals.observations);
+  const proof='<section id="home-statistical-reading">'+h(2,L('Où résident les migrants internationaux originaires d’Afrique ?','Where do African-origin international migrants live?'))+p(context.origin)+p(destinationDetail(lang,true))+p(destinationScopeNote[lang])+'<p>'+link('UN DESA · 2024',WORLD_CONTEXT.migration.source)+' · '+link(L('Télécharger la répartition (CSV)','Download the distribution (CSV)'),destinationSource.csv)+'</p></section>';
+  const figures='<section id="home-key-figures-title">'+h(2,L('Les mobilités africaines en chiffres','African mobility at a glance'))+ul(homeKeyFigures(lang).map(r=>'<strong>'+esc(r.value)+'</strong> · '+link(r.label,r.href.split(/[?#]/)[0])+' · '+esc(r.source)+(context.tiles[r.id]?' — '+esc(context.tiles[r.id]):'')))+p(L('Les effectifs présentés ne s’additionnent pas, car ils peuvent se recouper.','Counts may overlap and must not be added.'))+'</section>';
+  return '<p>'+link(count+' '+L('observations et références dans les dossiers nationaux','observations and references in national dossiers'),find('sources').paths[lang])+'</p>'+proof+h(2,note.title)+p(note.home[0])+p(note.proof.text)+'<p>'+link(note.proof.label,note.proof.url)+'</p>'+p(note.home[1])+h(2,L('À qui s’adresse le Hub ?','Who is the Hub for?'))+p(note.home[2])+figures+h(2,L('Explorer le Hub','Explore the Hub'))+readingGuide(lang).plainShort.map(p).join('')+subList(['evidence','sources','data','atlas','corridors','forced','labour','climat','au','note','methodology','library','glossary'],lang);
  }
  if(key==='note'){
   const note=noteFor(lang);
@@ -122,7 +135,10 @@ function content(page,lang){
   const country=page.country,row=nationalIndex[country.iso2],observations=[row?.primary,row?.birth,row?.citizenship].filter(Boolean).map(x=>x.source);
   const unique=[...new Map(observations.map(s=>[s.observationId,s])).values()];
   let out=p(page.descs[lang])+p(L('La fiche situe d’abord la population du pays, puis distingue la géographie des mobilités, les réalités économiques et les droits. Pour interpréter les observations, il convient de tenir compte de leurs dates, définitions et sources respectives.','The profile first situates the country’s population, then distinguishes mobility geography, economic realities and rights. Interpreting observations requires accounting for their respective dates, definitions and sources.'))+h(2,L('Observations nationales documentées','Documented national observations'));
-  if(unique.length)out+=unique.map(s=>'<section>'+h(3,byLang(lang,s.indicator))+'<p><strong>'+esc(nationalValue(s,lang))+'</strong> · '+esc(s.referenceDate)+' · '+link(s.institution,s.url)+'</p>'+p(byLang(lang,s.territorialScope))+p(byLang(lang,s.limitation))+'</section>').join('');
+  if(unique.length)out+=unique.map(s=>{
+   const alternate=nationalDocumentPortal(s);
+   return '<section id="national-observation-'+esc(s.observationId)+'">'+h(3,byLang(lang,s.indicator))+'<p><strong>'+esc(nationalValue(s,lang))+'</strong> · '+esc(s.referenceDate)+' · '+link(s.institution,s.url)+(alternate?' · '+link(L('Autre accès institutionnel','Alternative institutional access'),alternate):'')+'</p>'+p(byLang(lang,s.territorialScope))+p(byLang(lang,s.limitation))+'</section>';
+  }).join('');
   else out+=p(L('Le registre rassemble les documents nationaux disponibles. Aucun effectif national de stock directement exploitable n’est indiqué dans cette synthèse.','The register assembles available national documentation. No directly usable national stock figure is shown in this summary.'));
   return out+'<p>'+link(L('Télécharger le registre national (CSV compressé)','Download the national register (compressed CSV)'),'/data/national-sources/'+country.iso2+'.csv.gz')+' · '+link(L('CSV brut','Raw CSV'),'/data/national-sources/'+country.iso2+'.csv')+'</p>'+subList(['atlas','sources','data','methodology'],lang);
  }
@@ -150,12 +166,7 @@ export function metadata(page,lang){
  const alternate=page.paths[lang==='fr'?'en':'fr'];
  const url=ORIGIN+path, fr=ORIGIN+page.paths.fr,en=ORIGIN+page.paths.en;
  const desc=description.length>250?description.slice(0,247).replace(/\s+\S*$/,'')+'…':description;
- const author={'@type':'Person',name:'Yassine Ben Mokhtar'};
- const web={'@type':'WebSite','@id':ORIGIN+'/#website',name:SITE,url:ORIGIN+'/',inLanguage:langs,creator:author};
- const item={'@type':page.type,'@id':url+'#resource',url,name:page.titles[lang],description,inLanguage:lang,isAccessibleForFree:true,creator:author,isPartOf:{'@id':web['@id']}};
- if(page.type==='ScholarlyArticle')item.author=author;
- if(page.type==='Dataset'){item.spatialCoverage={'@type':'Place',name:'Africa'};item.distribution=countryDefs.map(c=>({'@type':'DataDownload',name:c.country.name[lang],encodingFormat:'text/csv',contentUrl:ORIGIN+'/data/national-sources/'+c.country.iso2+'.csv'}));}
- return {title,desc,url,alternate,fr,en,json:{'@context':'https://schema.org','@graph':[web,item]},ogType:page.type==='ScholarlyArticle'?'article':'website'};
+ return {title,desc,url,alternate,fr,en,json:resourceMetadata({path,lang,title,description:desc}),ogType:page.type==='ScholarlyArticle'?'article':'website'};
 }
 const attr=(name,v)=>name+'="'+esc(v)+'"';
 const shareImage=lang=>ORIGIN+(lang==='en'?'/apercu-partage-en.png':'/apercu-partage.png');
