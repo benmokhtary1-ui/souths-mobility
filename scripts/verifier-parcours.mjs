@@ -155,7 +155,8 @@ assert.ok(app.includes('{!withoutResult&&<ClaimResult') && app.includes('{!witho
 const flow=readFileSync(new URL('../src/flow.css',import.meta.url),'utf8');
 for(const selector of ['.story-evidence','.chapter-figure','.claim-result--plate'])assert.ok(flow.includes(selector));
 assert.ok(flow.includes('@media screen and (prefers-reduced-motion:no-preference)'));
-assert.ok(panels.includes('Chaque pays pèse autant'));
+assert.match(panels,/Chaque pays (?:pèse autant|a le même poids)/);
+assert.match(panels,/Each country (?:has equal weight|carries the same weight)/);
 console.log('Planche de preuves : énoncé, résultat, sources, défilement et impression sans doublon.');
 
 const atlas=app.split('const AfricaChoropleth =')[1].split('const')[0];
