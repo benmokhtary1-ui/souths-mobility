@@ -27,7 +27,7 @@ for(const c of all){
   }
  }
 }
-assert.deepEqual(counts,{birth:8,missing:7,citizenship:18,both:19,other:2});
+assert.deepEqual(counts,{birth:8,missing:7,citizenship:18,both:20,other:1});
 for(const lang of ['fr','en']){
  for(const layer of ['national-coverage','national-birth','national-citizenship']){
   const doc=buildReport({id:'national-map',layer,items:all},lang);
@@ -37,7 +37,7 @@ for(const lang of ['fr','en']){
   assert.doesNotMatch(await pdf.text(),/\b(?:undefined|NaN|Infinity)\b/);
   if(layer==='national-coverage'){
    const details=all.flatMap(c=>nationalCoverageMeasures(nationalIndex[c.iso2]).map(([k,m])=>m.source));
-   assert.equal(doc.blocks[1].rows.length,66);
+   assert.equal(doc.blocks[1].rows.length,67);
    for(const s of details){assert.ok(doc.blocks[1].rowLinks.includes(s.url));assert.ok(doc.blocks[1].observationLinks.some(u=>u.endsWith(s.observationId)));assert.ok(doc.blocks[1].rows.some(row=>row[0].includes(s.observationId)&&row[2]===nationalValue(s,lang,20)&&row[3]===s.referenceDate&&row[4]===s.institution))}
   }else{
    for(const c of all){const m=nationalIndex[c.iso2][layer.slice(9)];if(m)assert.ok(doc.blocks[0].rowLinks.includes(m.source.url))}
@@ -45,4 +45,4 @@ for(const lang of ['fr','en']){
   console.log(lang,layer,doc.blocks.map(b=>b.rows.length),pdf.size);
  }
 }
-console.log('54 countries; 19 both; 66 distinct measures with exact source and observation links; six bilingual PDFs; legacy CSV fields retained');
+console.log('54 countries; 20 both; 67 distinct measures with exact source and observation links; six bilingual PDFs; legacy CSV fields retained');
