@@ -412,40 +412,40 @@ const LECTURE_REGLAGES = [
   // question : comment vous lisez le mieux. Une bascule séparée dans la barre
   // aurait fait deux endroits pour un seul sujet.
   { cle: 'theme', defaut: 'jour',
-    titre: { fr: 'Tirage', en: 'Edition' },
-    aide: { fr: "Le jour sur papier, la nuit sur encre.",
-            en: 'Day on paper, night on ink.' },
+    titre: { fr: 'Thème', en: 'Theme' },
+    aide: { fr: "Choisissez un fond clair ou sombre.",
+            en: 'Choose a light or dark background.' },
     options: [
       { val: 'jour', lib: { fr: 'Jour', en: 'Day' } },
       { val: 'nuit', lib: { fr: 'Nuit', en: 'Night' } },
     ] },
   { cle: 'align', defaut: 'justifie',
     titre: { fr: 'Alignement du texte', en: 'Text alignment' },
-    aide: { fr: "Le fer à gauche supprime les blancs irréguliers entre les mots.",
-            en: 'Ragged-right removes the uneven gaps between words.' },
+    aide: { fr: "Sur un écran étroit, l’alignement à gauche évite les grands espaces entre les mots.",
+            en: 'Left alignment helps avoid wide gaps between words on narrow screens.' },
     options: [
       { val: 'justifie', lib: { fr: 'Justifié', en: 'Justified' } },
-      { val: 'fil',      lib: { fr: 'Au fil du texte', en: 'Ragged right' } },
+      { val: 'fil',      lib: { fr: 'À gauche', en: 'Left aligned' } },
     ] },
   { cle: 'air', defaut: 'normal',
     titre: { fr: 'Espacement', en: 'Spacing' },
-    aide: { fr: "Plus d’air entre les lignes et les lettres.",
-            en: 'More air between lines and letters.' },
+    aide: { fr: "Le mode aéré espace les lignes et les lettres des paragraphes.",
+            en: 'Relaxed spacing adds room between lines and letters in paragraphs.' },
     options: [
       { val: 'normal', lib: { fr: 'Normal', en: 'Normal' } },
-      { val: 'ample',  lib: { fr: 'Aéré', en: 'Airy' } },
+      { val: 'ample',  lib: { fr: 'Aéré', en: 'Relaxed' } },
     ] },
   { cle: 'corps', defaut: 'normal',
     titre: { fr: 'Taille du texte', en: 'Text size' },
-    aide: { fr: "Agrandit tout le texte de la page.", en: 'Enlarges all text on the page.' },
+    aide: { fr: "Ajustez la taille des caractères pour la lecture.", en: 'Adjust the text size for reading.' },
     options: [
       { val: 'normal', lib: { fr: 'Normale', en: 'Normal' } },
       { val: 'grand',  lib: { fr: 'Grande', en: 'Large' } },
     ] },
   { cle: 'mesure', defaut: 'normale',
     titre: { fr: 'Largeur des lignes', en: 'Line width' },
-    aide: { fr: "Des lignes plus courtes demandent moins d’allers-retours à l’œil.",
-            en: 'Shorter lines mean fewer eye movements per line.' },
+    aide: { fr: "Sur grand écran, réduisez la largeur des paragraphes pour lire des lignes plus courtes.",
+            en: 'On wide screens, narrow the text column for shorter lines.' },
     options: [
       { val: 'normale', lib: { fr: 'Normale', en: 'Normal' } },
       { val: 'courte',  lib: { fr: 'Étroite', en: 'Narrow' } },
@@ -517,8 +517,8 @@ const PrefsLecture = ({ lang }) => {
             <button type="button" className="prefs-close" aria-label={L('Fermer','Close')} onClick={dismiss}><X size={20} aria-hidden="true"/></button>
           </header>
           <div className="prefs-body">
-          <Prose className="prefs-intro" lang={lang}>{L("Réglez la page comme vous la lisez le mieux. Le choix est retenu.",
-               'Set the page the way you read best. Your choice is remembered.')}</Prose>
+          <Prose className="prefs-intro" lang={lang}>{L("Ce navigateur mémorise vos préférences de lecture.",
+               'This browser remembers your reading preferences.')}</Prose>
           {LECTURE_REGLAGES.map(r => (
             <fieldset key={r.cle} className="prefs-champ">
               <legend className="prefs-titre">{tr(r.titre, lang)}</legend>
@@ -2299,15 +2299,15 @@ const RechercheGlobale = ({ lang }) => {
           />
           </div>
           </div>
-          {q.trim().length<2&&<p className="search-start-hint">{L('Saisissez au moins deux caractères. Vous pouvez associer un pays et un thème, par exemple Ghana recensement, pour trouver des pages, des sources ou les observations nationales.','Enter at least two characters. Combine a country and a topic, for example Ghana census, to find pages, sources or national observations.')}</p>}
+          {q.trim().length<2&&<p className="search-start-hint">{L('Saisissez au moins deux caractères. Pour cibler une recherche, associez un pays et un thème, par exemple « Ghana recensement ».','Enter at least two characters. To narrow your search, combine a country and a topic, such as “Ghana census”.')}</p>}
 
           {(!searchCorpus||!searchMeta) && <div className="corpus-search-status">
             {searchFailed?<><p role="status">{searchMeta?L('Recherche limitée aux pays et aux pages : les autres données sont indisponibles.','Search limited to countries and pages: other data unavailable.'):L('Recherche temporairement indisponible.','Search temporarily unavailable.')}</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>{L('Réessayer','Try again')}</button></>:<p role="status">{L('Chargement des dossiers et des références…','Loading claims and references…')}</p>}
           </div>}
           {q.trim().length >= 2 && (
             <>
-              <span className="sr-only" role="status">{L(`${vus.length} résultat${vus.length===1?'':'s'}`,`${vus.length} result${vus.length===1?'':'s'}`)}</span>
-              <div className="recherche-filtres">
+              <span className="sr-only" role="status">{vus.length>0 && L(`${vus.length} résultat${vus.length===1?'':'s'}`,`${vus.length} result${vus.length===1?'':'s'}`)}</span>
+              {(filtre || Object.keys(parType).filter(k=>parType[k]).length>1) && <div className="recherche-filtres">
                 <button type="button" aria-pressed={!filtre} onClick={()=>changeFilter(null)}>
                   {L('Tout','All')} <span className="num">{resultats.length}</span>
                 </button>
@@ -2316,11 +2316,11 @@ const RechercheGlobale = ({ lang }) => {
                     {tr(lib, lang)} <span className="num">{parType[k]}</span>
                   </button>
                 ))}
-              </div>
+              </div>}
 
               {vus.length === 0 ? (
                 <div className="search-empty-state">
-                  <Prose className="recherche-vide" lang={lang}>{(!searchMeta||!searchCorpus)&&!searchFailed?L('Recherche en cours…','Searching…'):L('Rien ne correspond dans les résultats disponibles.','No matches in the available results.')}</Prose>
+                  {searchMeta&&(searchCorpus||searchFailed)&&<p className="recherche-vide" role="status">{searchFailed?L('Aucun pays ni aucune page ne correspond à votre recherche.','No matching country or page.'):L('Aucun résultat. Essayez le nom du pays seul ou un terme plus général.','No results. Try the country name on its own or a broader term.')}</p>}
                   <button type="button" className="search-clear-query" onClick={clearQuery}>{L('Effacer la recherche','Clear search')}</button>
                 </div>
               ) : (
