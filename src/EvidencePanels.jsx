@@ -105,8 +105,8 @@ export function LabourTrend({lang,exportRows}){
   </section>;
 }
 
-export function EvidenceLab({lang,text,exportRows}){
-  const L=faireL(lang);
+export function EvidenceLab({lang,text,exportRows,Exports}){
+  const L=faireL(lang),ExportRail=Exports;
   const read=()=>{
     const q=new URLSearchParams(location.search);
     return {pair:Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===q.get('comparaison'))),
@@ -231,12 +231,12 @@ export function EvidenceLab({lang,text,exportRows}){
     <div className="evidence-links">
     <a href={share.href} target="_blank" rel="noopener noreferrer">{L('Lien vers cette comparaison','Link to this comparison')} <ArrowUpRight size={15} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}/></a>
     </div>
-    <Exports lang={lang} report={{id:'comparison',pair,region,spot:hit?.iso}}>
+    <ExportRail lang={lang} report={{id:'comparison',pair,region,spot:unavailable?.iso??hit?.iso}}>
     <button type="button" className="barre-section-csv" onClick={()=>exportRows('Hub_'+x+'_'+y+'_'+region+'.csv',rows.map(r=>({
       iso2:r.iso,country:r.name,x:label(x),x_value:r.x,x_source:(comparisonSources[x]||[{url:measures[x][3]}]).map(m=>m.url).join(' | '),y:label(y),y_value:r.y,y_source:(comparisonSources[y]||[{url:measures[y][3]}]).map(m=>m.url).join(' | '),
       comparison_url:share.href,included:valid.includes(r),rank_x:ranks[r.iso]?.x??null,rank_y:ranks[r.iso]?.y??null,n:valid.length,rho:valid.length>=8?rho:null,rho_excluding_this_country:valid.length>=9?tests.find(t=>t.iso===r.iso)?.value:null
     })))}>{L('Données et calculs · CSV','Data and calculations · CSV')}</button>
-    </Exports>
+    </ExportRail>
   </section>;
 }
 

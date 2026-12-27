@@ -303,6 +303,7 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
     grid-area:art;align-self:center;justify-self:center;display:block;pointer-events:none;
     width:100%;height:100%;max-height:clamp(19rem,33vw,26rem);object-fit:contain;
     filter:drop-shadow(0 10px 14px #021e2340);
+    transform:scale(1.25);transform-origin:center;
   }
   .amh-cover .cover-copy{grid-area:copy;min-width:0;align-self:start}
   html body :is(main#contenu[data-section=home],main#secours) .amh-cover .cover-copy p.project-intro-teaser{
@@ -366,7 +367,7 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
   .amh-cover .cover-brand{font-size:clamp(.59rem,2.5vw,.74rem);letter-spacing:.08em;gap:.38rem;margin-bottom:.75rem}
   .amh-cover .cover-brand:before{width:.38rem;height:.38rem}
   html body :is(#contenu,#secours) .amh-cover h1#home-title{font-size:calc(clamp(1.55rem,7.8vw,3.25rem)*var(--corps,1))!important}
-  .amh-cover .cover-continent{height:auto;max-height:10rem}
+  .amh-cover .cover-continent{height:auto;max-height:10rem;transform:scale(1.23)}
   .amh-cover .cover-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:1.2rem}
   html body :is(main#contenu[data-section=home],main#secours) .amh-cover .cover-actions :is(.home-primary,.home-country){
     padding:.68rem .4rem!important;gap:.28rem;font-size:calc(.91rem*var(--corps,1))!important;overflow-wrap:anywhere;
@@ -376,10 +377,28 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
 }
 @media screen and (max-width:370px){
   .amh-cover .cover-actions{grid-template-columns:1fr}
+  .amh-cover .cover-continent{transform:scale(1.20)}
   #contenu[data-section=home] .cover-rail a svg{display:none}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (hover:hover){
   .amh-cover .cover-continent{transition:transform .65s ease}
-  .amh-cover:has(.home-primary:hover) .cover-continent{transform:translateY(-4px) scale(1.035)}
+  .amh-cover:has(.home-primary:hover) .cover-continent{transform:translateY(-4px) scale(1.28)}
 }
 @media print{.amh-cover .cover-continent,.cover-actions,.cover-rail{display:none!important}}
+
+
+/* The editorial watermark belongs only to the foyer and all About readings.
+   No stacking context or decoration in maps, tables, charts or printed PDFs. */
+@media screen {
+  html body :is(main#contenu,main#secours):is([data-section=home],[data-section=about]){
+    background-image:url('/filigrane-afrique.svg');
+    background-position:center top;
+    background-repeat:repeat-y;
+    background-size:max(48rem,100%) auto;
+  }
+}
+@media (forced-colors:active){
+  html body :is(main#contenu,main#secours):is([data-section=home],[data-section=about]){
+    background-image:none;
+  }
+}

@@ -130,14 +130,18 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
     <section className="space-y-8 animate-in fade-in duration-500">
       {children}
       {!methodOpen&&!noteOpen&&<section className="framing-essay about-project-overview" aria-labelledby="about-project-title">
-        <header className="project-intro-heading">
+        <header className="project-intro-heading about-overview-cover">
+          <span className="essay-kicker about-overview-kicker">{L('Démarche scientifique et ressources','Research approach and resources')}</span>
           <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet African Mobility Hub','The African Mobility Hub project')}</span></h1>
           <p className="project-lead">{sectionIntro('about',lang).desc}</p>
-          <a className="about-note-direct project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage intégrale','Read the full framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
+          <div className="about-overview-actions">
+            <a className="about-note-direct project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage intégrale','Read the full framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
+            <a className="project-analysis-link about-method-direct" href={L('/fr/a-propos/methode','/en/about/method')}>{L('Comment lire et citer les chiffres','How to interpret and cite the figures')} <ArrowRight size={17} aria-hidden="true"/></a>
+          </div>
         </header>
-        <div className="framing-copy">
+        <div className="framing-copy about-overview-reading">
+          <h2>{L('Un parcours de lecture','A way to explore the Hub')}</h2>
           <p>{L('Un usage possible consiste à suivre une question d’un bout à l’autre du Hub. Pour étudier le travail dans un pays voisin, la fiche pays renseigne sur les personnes recensées, les textes régionaux précisent les droits reconnus et les enquêtes éclairent les obstacles rencontrés. Chaque source répond à une partie de la question.','One way to use the Hub is to follow a question across its sections. To study work in a neighbouring country, a country profile shows who was counted, regional instruments set out the rights recognised and surveys shed light on the obstacles people face. Each source answers part of the question.')}</p>
-          <p><a className="project-analysis-link" href={L('/fr/a-propos/methode','/en/about/method')}>{L('Comment lire et citer les chiffres','How to interpret and cite the figures')} <ArrowRight size={17} aria-hidden="true"/></a></p>
         </div>
       </section>}
       {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}

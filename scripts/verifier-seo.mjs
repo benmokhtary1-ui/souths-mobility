@@ -54,7 +54,7 @@ for(const page of pages)for(const lang of langs){
  if(scripts){assert.deepEqual(scriptTags,scripts);assert.deepEqual(cssTags,css);}
  else {scripts=scriptTags;css=cssTags;}
  for(const asset of [...scriptTags,...cssTags])assert.ok(existsSync('dist'+asset));
- assert.ok(html.includes('<main id="secours">'));
+ assert.match(html,/<main id="secours"(?: data-section="(?:home|about)")?>/);
  for(const match of html.matchAll(/href="(\/(?:fr|en)\/[^"#?]+)"/g))assert.ok(known.has(match[1]),'Unknown internal anchor: '+match[1]);
  if(page.country){
   const entry=nationalIndex[page.country.iso2];

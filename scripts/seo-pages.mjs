@@ -191,7 +191,8 @@ export function htmlFor(template,page,lang){
    <div class="cover-actions"><a class="home-primary" href="/${lang}/atlas">${tr(lang,'Explorer l’Atlas','Explore the Atlas')} →</a>
    <a class="home-country" href="${tr(lang,'/fr/donnees/sources','/en/data/sources')}">${tr(lang,'Sources nationales','National sources')}</a></div></div>
    </header>${nav}` : nav+h(1,page.titles[lang]);
- const body='<main id="secours">'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.'))+'<p>'+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
+ const editorialSection=page.key==='home'?'home':['about','library','glossary','methodology','note'].includes(page.key)?'about':null;
+ const body='<main id="secours"'+(editorialSection?' data-section="'+editorialSection+'"':'')+'>'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.'))+'<p>'+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
  // Explicit template markers retain Vite’s built asset URLs and shared CSS.
  return template.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'">').replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,()=>"<!-- SEO_HEAD_START -->\n"+head+"\n<!-- SEO_HEAD_END -->").replace(/<!-- SEO_BODY_START -->[\s\S]*?<!-- SEO_BODY_END -->/,()=>"<!-- SEO_BODY_START -->\n"+body+"\n<!-- SEO_BODY_END -->");
 }

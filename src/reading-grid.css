@@ -639,3 +639,84 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
    grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+/* À propos shares the 64-rem outer reading rail of Home and Governance.
+   The reader's optional short measure still takes precedence for prose. */
+@media screen {
+  html:not([data-lecture-mesure=courte]) body main#contenu[data-section=about]{
+    --amh-composition-prose:64rem;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.framing-conventions,.framing-essay .provenance,.framing-meta){
+    width:100%!important;
+    max-width:min(100%,var(--amh-composition-prose))!important;
+    margin-inline:auto!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-project-overview>.about-overview-cover{
+    box-sizing:border-box;
+    padding:clamp(1.15rem,3vw,2.15rem)!important;
+    border:1px solid var(--rule)!important;
+    border-block-start:2px solid var(--editorial-bronze)!important;
+    border-radius:.75rem!important;
+    background:color-mix(in srgb,var(--pastel-jade) 72%,var(--paper-raised))!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-cover .about-overview-kicker{
+    display:flex;justify-content:center;align-items:center;
+    margin:0 0 .8rem!important;text-align:center;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-cover h1{
+    font-size:calc(clamp(1.9rem,3.7vw,3.1rem)*var(--corps,1))!important;
+    letter-spacing:-.035em;line-height:1.12!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-cover p.project-lead{
+    margin-block:clamp(.85rem,1.7vw,1.35rem) 0!important;
+    line-height:1.65!important;color:var(--ink)!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-actions{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
+    gap:.55rem .75rem;margin-top:1.2rem;min-width:0;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-actions :is(.about-note-direct,.about-method-direct){
+    display:inline-flex;justify-content:center;align-items:center;gap:.45rem;
+    min-height:44px;margin:0!important;
+    padding:.65rem .9rem!important;border:1px solid var(--editorial-jade);
+    border-radius:.42rem;font-weight:650;text-decoration:none!important;
+    text-align:center;line-height:1.35;overflow-wrap:anywhere;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-actions .about-note-direct{
+    color:#fffdf4!important;background:#145443!important;border-color:#145443;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-actions .about-method-direct{
+    background:var(--paper-raised);color:var(--accent-deep)!important;
+  }
+  html[data-theme=nuit] body main#contenu#contenu[data-section=about] .about-overview-actions .about-note-direct{
+    color:#11382b!important;background:#b4ebcd!important;border-color:#b4ebcd;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-actions a:is(:focus-visible,:hover){
+    outline:2px solid var(--editorial-bronze);outline-offset:2px;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-reading h2{
+    margin:0 0 .65rem!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-reading p{
+    max-width:none!important;margin-bottom:0!important;
+  }
+}
+@media screen and (max-width:640px){
+  html body main#contenu#contenu[data-section=about] .about-overview-actions{
+    flex-direction:column;gap:.45rem;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-actions>a{width:100%!important}
+}
+
+@media screen and (max-width:400px){
+  html body main#contenu#contenu[data-section=about] .about-project-overview>.about-overview-cover{
+    padding:.9rem!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-cover h1{
+    font-size:calc(clamp(1.55rem,7vw,1.9rem)*var(--corps,1))!important;
+    flex-direction:column;gap:.35rem!important;
+  }
+  html body main#contenu#contenu[data-section=about] .about-overview-cover p.project-lead{
+    hyphens:auto;
+  }
+}
