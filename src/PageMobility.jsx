@@ -1,4 +1,6 @@
+import {protectionLawUpdate,protectionLegalRefs} from './data/protectionLawUpdate.js';
 import AtlasRoutes from './AtlasRoutes.jsx';
+import {latestProtection,protectionCountry,protectionRecentContext,protectionCaveat,protectionSources,protectionLatestExport} from './data/protectionRecent.js';
 import {globalContext,WORLD_CONTEXT} from './data/globalContext.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import DestinationDistribution from './DestinationDistribution.jsx';
@@ -16,7 +18,7 @@ import Sources from "./Sources.jsx";
 import {CompareBars} from "./SceneMotion.jsx";
 import {mobilityAnalysis} from "./data/mobilityAnalysis.js";
 import {Ghana,LabourTrend,FieldNotes} from "./EvidencePanels.jsx";
-import {remittanceContext,remittanceReferences} from "./data/remittanceContext.js";
+import {remittanceContext,remittanceReferences,remittanceRecentContext} from "./data/remittanceContext.js";
 import {usdAt,USD_SOURCE} from "./data/pairedIndicators.js";
 import {remittanceAt} from "./data/remittances.js";
 import {useCorpusRecord} from "./LazyCorpus.jsx";
@@ -72,7 +74,6 @@ const chartProfile=(lang,name,chapter='m3')=>viewPath({lang,tab:'atlas',detail:s
 
 const idmcFigureSource={label:'IDMC · GRID 2026',url:'https://www.internal-displacement.org/global-report/grid2026/'};
 
-const unhcrFigureSource={label:'UNHCR · Refugee Data Finder · 2024',url:UNHCR_SOURCE.url};
 
 const TabForced = ({ text, lang, children }) => {
   const L = faireL(lang);
@@ -87,12 +88,11 @@ const TabForced = ({ text, lang, children }) => {
       .map(c => ({ n: nm(c), v: Number(c.idp_disaster) })).sort((a, b) => b.v - a.v);
     // Base HCR : couverture complete, la ou le champ interne n’etait renseigne
     // que pour une poignee de pays d’accueil.
-    const un = (iso2, year, key) => unhcrByCountry[iso2]?.[year]?.[key] ?? null;
-    const refugees = all.map(c => ({ n: nm(c), v: un(c.iso2, '2024', 'refugees') }))
+    const refugees = all.map(c => ({ n: nm(c), v: protectionCountry(c.iso2)?.refugees }))
       .filter(x => x.v > 0).sort((a, b) => b.v - a.v);
-    const stateless = all.map(c => ({ n: nm(c), v: un(c.iso2, '2024', 'stateless') }))
+    const stateless = all.map(c => ({ n: nm(c), v: protectionCountry(c.iso2)?.stateless }))
       .filter(x => x.v > 0).sort((a, b) => b.v - a.v);
-    const asylum = all.map(c => ({ n: nm(c), v: un(c.iso2, '2024', 'asylum') }))
+    const asylum = all.map(c => ({ n: nm(c), v: protectionCountry(c.iso2)?.asylum }))
       .filter(x => x.v > 0).sort((a, b) => b.v - a.v);
     const t = arr => arr.reduce((n, x) => n + x.v, 0);
     // L’asymetrie de protection, recalculee ici pour rester autonome.
@@ -128,6 +128,7 @@ const TabForced = ({ text, lang, children }) => {
       hcr_apatrides_2014:unhcrByCountry[c.iso2]?.[2014]?.stateless??'',
       hcr_deplaces_internes_2014:unhcrByCountry[c.iso2]?.[2014]?.idps??'',
       hcr_comparison_year:2014,
+      ...protectionLatestExport(c.iso2),
       convention_oua_1969:treatyStatus('refugees_1969',c.iso2), oua_as_of:treatyLists.refugees_1969.asOf,
       convention_kampala_2009:treatyStatus('kampala',c.iso2), kampala_as_of:treatyLists.kampala.asOf,
       oua_source_url:treatyLists.refugees_1969.url,kampala_source_url:treatyLists.kampala.url,
@@ -153,8 +154,8 @@ const TabForced = ({ text, lang, children }) => {
       <p className="orientation-lead">{L("Une personne déplacée à l’intérieur de son pays a dû quitter son lieu de vie sans franchir de frontière internationale. Une personne en demande d’asile attend une décision sur sa demande de protection à l’étranger. L’apatridie concerne la nationalité et peut aussi toucher des personnes qui n’ont jamais quitté leur lieu de naissance.","Internally displaced people have had to leave their homes while remaining within their country’s borders. Asylum seekers await a decision on a claim for protection abroad. Statelessness concerns nationality and can also affect people who have never left their birthplace.")}</p>
       <section id="forced-stock" className="mobility-proof dossier-anchor">
         <h2>{L('De l’échelle mondiale aux situations africaines','From global scale to African realities')}</h2>
-        <p>{globalContext(lang).refugees}</p><p>{globalContext(lang).displacement}</p>
-        <Sources lang={lang} items={[unhcrFigureSource,idmcFigureSource]}/>
+        <p>{protectionRecentContext(lang)}</p><p>{globalContext(lang).displacement}</p>
+        <Sources lang={lang} items={[...protectionSources,idmcFigureSource]}/>
         <h3>{L('Les personnes encore déplacées dans leur propre pays','People still displaced within their own country')}</h3>
         <MobilityBars lang={lang} items={[
           {label:L('Conflits','Conflict'),variable:'conflict',value:data.totalConflict,text:fmt(data.totalConflict)},
@@ -164,7 +165,7 @@ const TabForced = ({ text, lang, children }) => {
       </section>
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-bold">{tr({"fr":"Déplacement forcé dans le monde","en":"Forced displacement worldwide"},lang)}</h2>
-        <Prose lang={lang}>{tr({"fr":"Selon le rapport de novembre 2026 du HCR, 118,2 millions de personnes dans le monde demeuraient déplacées de force fin juin, du fait de persécutions, conflits, violences, violations des droits humains ou événements troublant gravement l’ordre public. Cette estimation provisoire n’inclut pas l’ensemble des déplacements dus aux catastrophes. L’apatridie est une catégorie juridique distincte, sans déplacement nécessaire. Les tableaux africains présentés ici mobilisent les millésimes 2014, 2024 et fin 2025, non ce total mondial.","en":"According to UNHCR’s November 2026 report, 118.2 million people worldwide remained forcibly displaced at the end of June due to persecution, conflict, violence, human rights violations or events seriously disturbing public order. This provisional estimate does not encompass all disaster displacement. Statelessness is a separate legal category and does not necessarily imply displacement. The African tables presented here use 2014, 2024 and end-2025 reference years, not this global total."},lang)}</Prose>
+        <Prose lang={lang}>{tr({"fr":"Selon le rapport de novembre 2026 du HCR, 118,2 millions de personnes dans le monde demeuraient déplacées de force fin juin, du fait de persécutions, conflits, violences, violations des droits humains ou événements troublant gravement l’ordre public. Cette estimation provisoire n’inclut pas l’ensemble des déplacements dus aux catastrophes. L’apatridie est une catégorie juridique distincte, sans déplacement nécessaire. Les tableaux africains distinguent les effectifs par catégorie en 2014, 2024, fin 2025 et à mi-2026 ; ils ne reconstituent pas ce total mondial.","en":"According to UNHCR’s November 2026 report, 118.2 million people worldwide remained forcibly displaced at the end of June due to persecution, conflict, violence, human rights violations or events seriously disturbing public order. This provisional estimate does not encompass all disaster displacement. Statelessness is a separate legal category and does not necessarily imply displacement. The African tables distinguish category-specific counts in 2014, 2024, end-2025 and mid-2026; they do not reconstruct this world total."},lang)}</Prose>
         <Sources lang={lang} items={[{"label":"UNHCR — Mid-Year Trends 2026","url":"https://www.unhcr.org/media/mid-year-trends-2026"},{"label":"UNHCR — Global Trends 2025","url":"https://www.unhcr.org/media/global-trends-report-2025"}]} />
       </section>
       <p className="orientation-lead" data-reading-bridge="forced">{L("Un même pays peut accueillir des réfugiés venus d’un pays voisin et compter des habitants déplacés à l’intérieur de ses frontières. Les deux colonnes répondent à des questions différentes. Vérifiez aussi la date de chaque décompte avant de comparer les pays.","A country may host refugees from a neighbouring state while some of its own residents are displaced internally. The two figures describe different situations. Check the date of each count before comparing countries.")}</p>
@@ -174,15 +175,15 @@ const TabForced = ({ text, lang, children }) => {
                  {tr({"fr": "Pays d’accueil et de déplacement", "en": "Countries of asylum and displacement"},lang)}
         </h2>
         <Prose className="text-sm text-slate-500 leading-relaxed max-w-4xl mb-6" lang={lang}>{L(
-            "Le classement change selon la population choisie : réfugiés accueillis, personnes déplacées à l’intérieur de leur pays ou personnes apatrides. Les barres comparent les effectifs de la série sélectionnée à sa propre échelle. Les données non renseignées ne signifient pas zéro.",
-            'The ranking changes with the selected population: refugees hosted, people displaced within their own country or stateless people. Bars compare counts on the selected series’ own scale. Missing data do not mean zero.'
+            "Le classement change selon la population choisie : réfugiés accueillis, demandeurs d’asile, personnes déplacées à l’intérieur de leur pays ou personnes apatrides. Les barres comparent les effectifs de la série sélectionnée à sa propre échelle. Les données non renseignées ne signifient pas zéro.",
+            'The ranking changes with the selected population: refugees hosted, asylum-seekers, people displaced within their own country or stateless people. Bars compare counts on the selected series’ own scale. Missing data do not mean zero.'
           )}</Prose>
 
         <label className="control-select population-selector"><span>{L('Population à comparer','Population to compare')}</span><select value={series} onChange={e=>setSeries(e.target.value)}>
-          {[[ 'refugees',L('Réfugiés accueillis','Refugees hosted')],['conflict',L('Déplacés internes · conflits','Internally displaced · conflict')],['disaster',L('Déplacés internes · catastrophes','Internally displaced · disasters')],['stateless',L('Apatridie','Statelessness')]].map(([key,label])=><option key={key} value={key}>{label}</option>)}
+          {[[ 'refugees',L('Réfugiés accueillis','Refugees hosted')],['conflict',L('Déplacés internes · conflits','Internally displaced · conflict')],['disaster',L('Déplacés internes · catastrophes','Internally displaced · disasters')],['asylum',L('Demandeurs d’asile','Asylum-seekers')],['stateless',L('Apatridie','Statelessness')]].map(([key,label])=><option key={key} value={key}>{label}</option>)}
         </select></label>
-        {series!=='stateless'&&<AtlasJump lang={lang} layer={series==='conflict'?'deplace':series==='disaster'?'climat':'refugies'}/>}
-        <Sources lang={lang} items={[['conflict','disaster'].includes(series)?idmcFigureSource:unhcrFigureSource]}/>
+        {!['stateless','asylum'].includes(series)&&<AtlasJump lang={lang} layer={series==='conflict'?'deplace':series==='disaster'?'climat':'refugies'} label={series==='refugees'?L('Atlas · réfugiés fin 2024 (base comparative)','Atlas · refugees end-2024 (comparative baseline)'):undefined}/>}
+        <Sources lang={lang} items={['conflict','disaster'].includes(series)?[idmcFigureSource]:protectionSources}/>
 <div className="metric-view" data-inactive={series!=='conflict'}>        <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
           {L('Personnes déplacées par un conflit · IDMC · fin 2025', 'People displaced by conflict · IDMC · end-2025')}
         </p>
@@ -194,20 +195,24 @@ const TabForced = ({ text, lang, children }) => {
         <CompareBars lang={lang} format={fmt} rows={data.disaster.slice(0, 8).map(r=>({name:r.n,value:r.v,color:'var(--accent-2)',href:chartProfile(lang,r.n,'m1')}))} unitTotal={data.totalDisaster} />
 
 </div><div className="metric-view" data-inactive={series!=='refugees'}>        <p className="surtitre mt-8" style={{ color: 'var(--ok)' }}>
-          {L('Réfugiés accueillis (HCR, 2024)', 'Refugees hosted (UNHCR, 2024)')}
+          {L('Réfugiés accueillis (HCR, 30 juin 2026)', 'Refugees hosted (UNHCR, 30 June 2026)')}
         </p>
         <CompareBars lang={lang} format={fmt} rows={data.refugees.slice(0, 10).map(r=>({name:r.n,value:r.v,color:'var(--ok)',href:chartProfile(lang,r.n,'m1')}))}
           unitTotal={data.totalRefugees}
           note={L(
-          `Le champ statistique « refugees » du HCR comprend aussi des protections complémentaires ou temporaires selon ses catégories, non les demandes d’asile pendantes. Sur 54 pays africains, 52 sont renseignés en 2024, dont ${data.refugees.length} avec un effectif positif. Le total des observations disponibles est de ${fmt(data.totalRefugees)} personnes. Les Seychelles et São Tomé-et-Príncipe sont absents de cet extrait.`,
-          `UNHCR’s statistical refugees category also includes complementary or temporary protection under its categories, not pending asylum claims. Of 54 African countries, 52 reported in 2024, including ${data.refugees.length} positive counts. Available observations sum to ${fmt(data.totalRefugees)} people. Seychelles and São Tomé and Príncipe are missing from this extract.`
+          `Le champ « réfugiés » du HCR inclut les situations assimilables, mais non les demandes d’asile pendantes. Sur 54 pays africains, ${latestProtection.coverage.refugees} sont renseignés à mi-2026, dont ${data.refugees.length} avec un effectif positif. Le total des observations disponibles est de ${fmt(data.totalRefugees)} personnes.`,
+          `UNHCR’s refugees field includes refugee-like situations but excludes pending asylum claims. Of 54 African countries, ${latestProtection.coverage.refugees} are covered at mid-2026, including ${data.refugees.length} positive counts. Available observations sum to ${fmt(data.totalRefugees)} people.`
           )}
         />
 
         <p>{mobilityAnalysis('contraintes',lang).nationalExample}</p>
         <Sources lang={lang} items={mobilityAnalysis('contraintes',lang).nationalRefs}/>
-</div><div className="metric-view" data-inactive={series!=='stateless'}>        <p className="surtitre mt-8" style={{ color: 'var(--bad)' }}>
-          {L('Apatrides recensés (HCR, 2024)', 'Recorded stateless persons (UNHCR, 2024)')}
+</div><div className="metric-view" data-inactive={series!=='asylum'}>
+        <p className="surtitre mt-8" style={{color:'var(--accent-deep)'}}>{L('Demandeurs d’asile (HCR, 30 juin 2026)','Asylum-seekers (UNHCR, 30 June 2026)')}</p>
+        <CompareBars lang={lang} format={fmt} rows={data.asylum.slice(0,10).map(r=>({name:r.n,value:r.v,color:'var(--accent-deep)',href:chartProfile(lang,r.n,'m1')}))} unitTotal={data.totalAsylum}/>
+        <p>{L('Les demandes pendantes décrivent des personnes dont la demande de protection attend une décision, et non le nombre de nouvelles demandes introduites durant le semestre.','Pending claims count people awaiting a decision on protection, not the number of new applications submitted during the semester.')}</p>
+      </div><div className="metric-view" data-inactive={series!=='stateless'}>        <p className="surtitre mt-8" style={{ color: 'var(--bad)' }}>
+          {L('Apatrides recensés (HCR, 30 juin 2026)', 'Recorded stateless persons (UNHCR, 30 June 2026)')}
         </p>
         <CompareBars lang={lang} format={fmt} rows={data.stateless.map(r=>({name:r.n,value:r.v,color:'var(--bad)',href:chartProfile(lang,r.n,'m1')}))}
           unitTotal={data.totalStateless}
@@ -219,6 +224,7 @@ const TabForced = ({ text, lang, children }) => {
         <Prose lang={lang}>{L('Le protocole africain relatif au droit à la nationalité et à l’éradication de l’apatridie a été adopté le 18 février 2024. Son entrée en vigueur requiert quinze dépôts ; le registre officiel ne l’indique pas en vigueur.', 'The African protocol on the right to nationality and eradication of statelessness was adopted on 18 February 2024. Entry into force requires fifteen deposits; the official register does not indicate it is in force.')}</Prose>
         <Sources lang={lang} items={[{label:L('UA · Protocole sur la nationalité et l’apatridie','AU · Nationality and statelessness protocol'),url:'https://www.au.int/index.php/en/treaties/protocol-african-charter-human-and-peoples-rights-relating-specific-aspects-right'}]}/>
 </div>
+        {!["conflict","disaster"].includes(series)&&<p>{protectionCaveat(lang)}</p>}
         {/* Ce qu’un etat instantane masquait : la pente sur dix ans. */}
         <EditorialDepth continuous title={L('Évolution des populations suivies par le HCR · 2014–2024','Change in populations monitored by UNHCR · 2014–2024')}>
         <div className="comparison-register">
@@ -269,6 +275,8 @@ const TabForced = ({ text, lang, children }) => {
             quoi: {fr:'pays avec dépôt pour la Convention de 1969 seulement, parmi ces deux textes',en:'countries with a deposit for the 1969 Convention alone among the two treaties'},
             source:L('Listes de l’UA · 2019 et 2024','AU status lists · 2019 and 2024') }
         ]} />
+        <p>{protectionLawUpdate(lang)}</p>
+        <Sources lang={lang} items={protectionLegalRefs.slice(0,1)}/>
         <p className="note-source">{L('Les dépôts concernent deux listes officielles à des dates distinctes ; ils ne renseignent pas la mise en œuvre des droits.','Deposits refer to two official lists at different dates; they do not establish implementation of rights.')}</p>
         <Sources lang={lang} items={[{label:'OUA · 1969 · art. I',url:'https://achpr.au.int/en/node/890'},...['refugees_1969','kampala'].map(k=>({label:'UA · '+treatyLists[k].asOf,url:treatyLists[k].url}))]}/>
       </section>
@@ -612,6 +620,8 @@ const TabLabour = ({ text, lang, children }) => {
         <Sources lang={lang} items={mobilityAnalysis('remittances',lang).nationalRefs}/>
         <h3 className="reading-subheading">{L('Coût des envois et accès aux services','Transfer costs and access to services')}</h3>
         <p>{globalContext(lang).remittances} <a href={WORLD_CONTEXT.remittances.source}>WDI · 2024</a>.</p>
+        <p>{remittanceRecentContext(lang)}</p>
+        <Sources lang={lang} items={remittanceReferences.slice(1)}/>
         {mobilityAnalysis('remittances',lang).lead.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
         <Sources lang={lang} items={mobilityAnalysis('remittances',lang).refs.filter(r=>!mobilityAnalysis('remittances',lang).nationalRefs.some(n=>n.url===r.url))}/>
       </div>

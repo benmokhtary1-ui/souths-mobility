@@ -65,8 +65,10 @@ for(const lang of ['fr','en']){
  assert.match(note.home[0],lang==='fr'?/projet indépendant.*gouvernance/:/independent research.*governance/);
  assert.match(note.home[1],lang==='fr'?/recensements.*estimations internationales.*normes africaines/:/national censuses.*international estimates.*African norms/);
  const historyIds=['humanOrigins','humanDispersals','caravanHistory','landMobility','colonialStatus','pastoralBorders','cairoBorders'];
- const adminIds=['euPermits2024','euPermitMethod','frontex2024','frontexMethod'];
- assert.equal(note.referenceList.length,45+historyIds.length+adminIds.length);
+ const adminIds=['euPermits2024','euPermitMethod','frontex2024','frontexMethod','euPermits2025'];
+ const updateIds=['refugeeBilateral2026','cashIFAD','shasa2026','shasaEvaluation'];
+ assert.ok(updateIds.every(id=>note.referenceList.some(r=>r.id===id)&&Object.values(note.paragraphRefs).flat(2).includes(id)));
+ assert.equal(note.referenceList.length,45+historyIds.length+adminIds.length+updateIds.length);
  assert.ok(adminIds.every(id=>note.referenceList.some(r=>r.id===id)&&note.paragraphRefs.geography.flat().includes(id)));
  assert.equal(note.historyParagraphCount,4);
  assert.deepEqual(note.orientationParagraphRefs.slice(0,note.historyParagraphCount).flat(),historyIds);

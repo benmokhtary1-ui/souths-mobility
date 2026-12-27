@@ -1,3 +1,4 @@
+import {protectionCountry,protectionRows,protectionSources} from './data/protectionRecent.js';
 import {ChevronLeft,Check,AlertTriangle,Star,ExternalLink,Info,Printer,ArrowRight,Globe,Users,Briefcase,Landmark,Database,Calendar} from "lucide-react";
 import {tr,faireL} from "./i18n/tr";
 import {africaCountryPaths} from "./africaMapPaths";
@@ -388,6 +389,10 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                   <h3 className="surtitre amh-subheading">{text.modal.idp_title}</h3>
                   <dl className="fiche-releve profile-measures">
                     <NationalThemeEvidence record={nationalRecord} lang={lang} theme="protection"/>
+                    {!display.isRegion&&protectionRows.map(([key,fr,en])=><div className="fiche-releve-ligne" key={'hcr-recent-'+key}>
+                      <dt>{lang==='en'?en:fr}<small><a href={protectionSources[0].url}>{tr({fr:'HCR · 30 juin 2026',en:'UNHCR · 30 June 2026'},lang)}</a></small></dt>
+                      <dd>{protectionCountry(display.iso2)?.[key]==null?tr({fr:'Non renseigné',en:'Not reported'},lang):<Num value={protectionCountry(display.iso2)[key]} lang={lang}/>}</dd>
+                    </div>)}
                     {[[text.modal.hcr_hosted,display.refugees_hosted,tr({fr:'HCR (2024)',en:'UNHCR (2024)'},lang),display.refugees_per100k],
                       [text.modal.idp_conflict,display.idp_conflict,'IDMC · 2025 (GRID 2026)',display.idp_conflict_per100k],
                       [text.modal.idp_disaster,display.idp_disaster,'IDMC · 2025 (GRID 2026)',display.idp_disaster_per100k]].map(([label,value,source,rate]) =>
@@ -398,7 +403,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                   </dl>
                 </div>}
 
-{!display.isRegion && <p className="fiche-note">{tr({fr:"Le HCR dénombre les réfugiés accueillis en 2024. L’IDMC recense les personnes encore déplacées dans leur propre pays fin 2025. Ces effectifs ne s’additionnent pas. Les ratios utilisent la population à mi-année (UN DESA 2024 et Banque mondiale 2025) et décrivent une présence relative.",en:"UNHCR counts refugees hosted in 2024. IDMC counts people still displaced within their own country at the end of 2025. These figures cannot be added together. Ratios use mid-year population (UN DESA 2024 and World Bank 2025) and describe relative presence."},lang)}</p>}
+{!display.isRegion && <p className="fiche-note">{tr({fr:"Le HCR publie les effectifs actualisés à mi-2026 ; la base comparative de fin 2024 reste affichée avec son taux. L’IDMC recense les personnes encore déplacées dans leur propre pays fin 2025. Ces effectifs ne s’additionnent pas. Les ratios utilisent la population à mi-année (UN DESA 2024 et Banque mondiale 2025) et décrivent une présence relative.",en:"UNHCR publishes updated mid-2026 counts; the end-2024 comparable baseline is retained with its rate. IDMC counts people still displaced within their own country at the end of 2025. These figures cannot be added together. Ratios use mid-year population (UN DESA 2024 and World Bank 2025) and describe relative presence."},lang)}</p>}
 
                 {!display.isRegion && <SurveyPanel lang={lang} iso={display.iso2} />}
               </section>}

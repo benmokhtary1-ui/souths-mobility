@@ -1,6 +1,7 @@
+import {protectionLawUpdate,protectionLawClimate,protectionLegalRefs} from './data/protectionLawUpdate.js';
 import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcmGuidingPrinciples} from './data/institutionSessions.js';
-import {MPFA} from './data/governanceTopics.js';
+import {MPFA,MPFA_2026_SOURCE} from './data/governanceTopics.js';
 import {sectionIntro} from './editorial.js';
 import DataTableViewport from './DataTableViewport.jsx';
 import {tr,faireL} from "./i18n/tr";
@@ -1096,7 +1097,7 @@ const depositsFor = (key, effectiveDate) => {
                     </div>
                     <div className="treaty-art">
                       <Prose className="text-sm leading-relaxed" lang={lang}>{tr(MPFA.detail,lang)}</Prose>
-                      <Sources lang={lang} items={[{label:L('Cadre officiel et plan d’action','Official framework and action plan'),url:tr(MPFA.source,lang)}]}/>
+                      <Sources lang={lang} items={[{label:L('Cadre officiel et plan d’action','Official framework and action plan'),url:tr(MPFA.source,lang)},{label:'UA · MPFA@20 · 21/12/2026',url:MPFA_2026_SOURCE}]}/>
                     </div>
                   </article>
                   {auFrameworks.map((fw, idx) => (
@@ -1148,6 +1149,9 @@ const depositsFor = (key, effectiveDate) => {
             <section id="au-deposit-matrix" className="au-chapter dossier-anchor">
               <AuChapterHeading step="04" title={L("Des dépôts aux droits effectifs","From deposits to effective rights")}/>
               <AnchoringMatrix lang={lang}/>
+              <p>{protectionLawUpdate(lang)}</p>
+              <p>{protectionLawClimate(lang)}</p>
+              <Sources lang={lang} items={protectionLegalRefs}/>
               <AtlasJump lang={lang} layer="ratifie"/>
               <div id="au-cross-comparison" className="dossier-anchor"><GovernanceCross lang={lang}/></div>
             </section>

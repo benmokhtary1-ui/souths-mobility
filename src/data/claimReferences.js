@@ -1,3 +1,4 @@
+import {censusStandardRefs} from './statisticsGovernanceUpdate.js';
 // One reference inventory for the claim screen, its CSV and its PDF.
 // Keep original citation labels, explicit page URLs and unnamed references.
 // Only link a named document/dataset that can be identified in the corpus.
@@ -41,12 +42,12 @@ const contextualReadings={
  '007':[['UA / AU · Global African Diaspora Summit Declaration (2012)','https://au.int/sites/default/files/documents/30970-doc-global_diaspora_summit_declaration-e.pdf'],['World Bank · WDI · Remittances','https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT']],
  '014':[['de Haas (2021) · Aspirations–capabilities framework','https://doi.org/10.1186/s40878-020-00210-4'],['IOM · WMR 2024 · ch. 4','https://publications.iom.int/books/world-migration-report-2024-chapter-4']],
  '017':[['de Haas (2010) · Migration and Development','https://doi.org/10.1111/j.1747-7379.2009.00804.x'],['IOM · WMR 2024 · ch. 4','https://publications.iom.int/books/world-migration-report-2024-chapter-4']],
- '024':[['UNSD · Principles and Recommendations for Population and Housing Censuses, Rev. 3','https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Principles_and_Recommendations/Population-and-Housing-Censuses/Series_M67rev3-E.pdf']],
+ '024':[[censusStandardRefs[0].label,censusStandardRefs[0].url],['UNSD · Principles and Recommendations for Population and Housing Censuses, Rev. 3','https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Principles_and_Recommendations/Population-and-Housing-Censuses/Series_M67rev3-E.pdf']],
  '029':[['UN DESA · Drivers of Migration and Urbanization in Africa','https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/unpd_egm_201709_s3_paper-awunbila-final.pdf'],['HCP · RGPH 2024 · Migration interne','https://www.hcp.ma/Migration-interne-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024-Octobre-2025_a4202.html']],
  '030':[['IOM · WMR 2024 · ch. 4','https://publications.iom.int/books/world-migration-report-2024-chapter-4'],['de Haas (2021) · Aspirations–capabilities framework','https://doi.org/10.1186/s40878-020-00210-4']],
  '032':[['UA / AU · MPFA 2018–2030','https://au.int/sites/default/files/documents/35956-doc-2018_mpfa_english_version.pdf']],
  '033':[['UN DESA · Drivers of Migration and Urbanization in Africa','https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/unpd_egm_201709_s3_paper-awunbila-final.pdf'],['Ghana Statistical Service · 2021 PHC Migration','https://census2021.statsghana.gov.gh/newspage.php?readmorenews=MjQ1NDQwMjA5NS4wMTQ1']],
- '034':[['UNSD · Principles and Recommendations for Population and Housing Censuses, Rev. 3','https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Principles_and_Recommendations/Population-and-Housing-Censuses/Series_M67rev3-E.pdf']],
+ '034':[[censusStandardRefs[0].label,censusStandardRefs[0].url],['UNSD · Principles and Recommendations for Population and Housing Censuses, Rev. 3','https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Principles_and_Recommendations/Population-and-Housing-Censuses/Series_M67rev3-E.pdf']],
  '035':[['UA / AU · Free Movement Protocol (2018)','https://au.int/en/treaties/protocol-treaty-establishing-african-economic-community-relating-free-movement-persons'],['de Haas et al. (2019) · International Migration: Trends, Determinants, and Policy Effects','https://doi.org/10.1111/padr.12291']],
  '036':[['de Haas (2010) · Migration and Development','https://doi.org/10.1111/j.1747-7379.2009.00804.x']],
  '039':[['de Haas et al. (2019) · International Migration: Trends, Determinants, and Policy Effects','https://doi.org/10.1111/padr.12291']],

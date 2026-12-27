@@ -1,3 +1,4 @@
+import {shasaLatest,shasaLatestRefs,censusStandardUpdate,censusStandardRefs} from './data/statisticsGovernanceUpdate.js';
 import {median as medianOf} from "./data/africanEvidence.js";
 import DossierIndex from "./DossierIndex.jsx";
 import {tr,faireL} from "./i18n/tr";
@@ -576,12 +577,14 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
                 "Nations unies, Département des affaires économiques et sociales, Division de statistique — « Principles and Recommendations for Population and Housing Censuses », Revision 3, New York, 2017 (ST/ESA/STAT/SER.M/67/Rev.3)",
                 "United Nations, Department of Economic and Social Affairs, Statistics Division — \"Principles and Recommendations for Population and Housing Censuses\", Revision 3, New York, 2017 (ST/ESA/STAT/SER.M/67/Rev.3)"
               ), url: "https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Principles_and_Recommendations/Population-and-Housing-Censuses/Series_M67rev3-E.pdf" },
+            ...censusStandardRefs,
           ]}
         >
           <Prose className="text-start" lang={lang}>{L(
-              "Un recensement obéit à une définition codifiée. Depuis 1958, les Nations unies en codifient la définition et en promeuvent des programmes décennaux mondiaux. La troisième révision de la norme, publiée en 2017, énumère cinq caractéristiques sans lesquelles une opération ne peut être qualifiée de recensement.",
-              "A census follows a codified definition. Since 1958 the United Nations has codified its definition and promoted decennial worldwide census programmes. The standard’s third revision, published in 2017, lists five features without which an operation cannot be called a census."
+              "Un recensement obéit à une définition codifiée. Depuis 1958, les Nations unies en codifient la définition et en promeuvent des programmes décennaux mondiaux. La troisième révision de la norme, publiée en 2017, énumère cinq caractéristiques essentielles du recensement.",
+              "A census follows a codified definition. Since 1958 the United Nations has codified its definition and promoted decennial worldwide census programmes. The standard’s third revision, published in 2017, lists five fundamental census features."
             )}</Prose>
+          <Prose lang={lang}>{censusStandardUpdate(lang)}</Prose>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
             {(tr({ fr: [
@@ -611,7 +614,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
 
           <div className="aparte">
             <h4 className="surtitre amh-subheading">
-              {L("Périodicité recommandée (§ 1.12 et 1.13)", "Recommended periodicity (§§ 1.12 and 1.13)")}
+              {L("Périodicité recommandée (rév. 3, § 1.12 et 1.13)", "Recommended periodicity (Rev. 3, §§ 1.12 and 1.13)")}
             </h4>
             <Prose className="text-[13px] text-slate-600 leading-relaxed" lang={lang}>{L(
                 "« Il est recommandé qu’un recensement national soit conduit au moins tous les dix ans. » La norme ajoute que les pays devraient s’efforcer de recenser lors des années se terminant par « 0 », ou au plus près, afin que les résultats restent comparables d’un pays à l’autre.",
@@ -775,12 +778,14 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
                 "STATAFRIC — Institut de statistique de l’Union africaine (Tunis), sur la mise en œuvre de SHaSA 2 (2017-2026)",
                 "STATAFRIC — African Union Institute for Statistics (Tunis), on implementing SHaSA 2 (2017-2026)"
               ), url: "https://statafric.au.int/en/about-statafric" },
+            ...shasaLatestRefs,
           ]}
         >
           <Prose className="text-start" lang={lang}>{L(
-              "La Conférence des chefs d’État et de gouvernement de l’Union africaine adopte à Kampala, en juillet 2010, la Stratégie pour l’harmonisation des statistiques en Afrique. Elle porte sur ce qui précède le chiffre : les concepts et les définitions, l’adaptation des bonnes pratiques internationales, et l’usage de méthodologies communes de production et de diffusion. Elle est aujourd’hui dans sa deuxième phase, SHaSA 2, qui court de 2017 à 2026.",
-              "The African Union Assembly of Heads of State and Government adopted the Strategy for the Harmonization of Statistics in Africa in Kampala, in July 2010. It addresses what comes before the figure: concepts and definitions, the adaptation of international good practice, and the use of common methodologies for producing and disseminating statistics. It is now in its second phase, SHaSA 2, running from 2017 to 2026."
+              "La Conférence des chefs d’État et de gouvernement de l’Union africaine adopte à Kampala, en juillet 2010, la Stratégie pour l’harmonisation des statistiques en Afrique. Elle porte sur ce qui précède le chiffre : les concepts et les définitions, l’adaptation des bonnes pratiques internationales, et l’usage de méthodologies communes de production et de diffusion. Sa deuxième phase, SHaSA 2, a été conçue pour la période 2017–2026.",
+              "The African Union Assembly of Heads of State and Government adopted the Strategy for the Harmonization of Statistics in Africa in Kampala, in July 2010. It addresses what comes before the figure: concepts and definitions, the adaptation of international good practice, and the use of common methodologies for producing and disseminating statistics. Its second phase, SHaSA 2, was designed for the period 2017–2026."
             )}</Prose>
+          <Prose lang={lang}>{shasaLatest(lang)}</Prose>
 
           <div>
             <h3 className="surtitre amh-subheading">

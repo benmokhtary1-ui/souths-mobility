@@ -5,7 +5,14 @@ import {remittanceAt} from './remittances.js';
 import {USD_SOURCE,SHARE_SOURCE,usdAt} from './pairedIndicators.js';
 const all=scopeCountries('all');
 const years=[2024,2025];
-export const remittanceReferences=[SHARE_SOURCE,USD_SOURCE];
+export const IFAD_REMITTANCE={label:'IFAD · Sending Money Home 2026 · p. 14',url:'https://www.ifad.org/documents/48415603/51629918/SendingMoneyHome-2026_e.pdf/1573723c-230f-5d4f-3942-2fe8953f6790#page=14'};
+export const remittanceReferences=[SHARE_SOURCE,USD_SOURCE,IFAD_REMITTANCE];
+export function remittanceRecentContext(lang='fr'){
+ const n=new Intl.NumberFormat(lang,{maximumFractionDigits:1}),v=all.map(c=>usdAt(c.iso2,2025)).filter(Number.isFinite),total=v.reduce((a,b)=>a+b,0),world=954007196014.193;
+ return lang==='en'?
+ `For 2025, WDI reports USD ${n.format(world/1e9)} billion received worldwide; the ${v.length} reporting African countries sum to USD ${n.format(total/1e9)} billion (${n.format(100*total/world)}% of the published world aggregate). This subset cannot be compared as a trend against the larger 2024 coverage. IFAD’s Sending Money Home 2026 separately estimates USD 124.2 billion for Africa out of USD 728.6 billion for the low- and middle-income economies covered, using the latest country data, including 2024 or 2023 where 2025 is unavailable. Its composite reference is not a complete same-year 2025 sum.`:
+ `Pour 2025, les WDI publient ${n.format(world/1e9)} milliards USD de transferts reçus dans le monde ; les ${v.length} pays africains renseignés totalisent ${n.format(total/1e9)} milliards USD (${n.format(100*total/world)} % de l’agrégat mondial publié). Ce sous-ensemble ne se compare pas comme une évolution à la couverture plus large de 2024. Le FIDA estime séparément dans Sending Money Home 2026 les transferts vers l’Afrique à 124,2 milliards USD sur 728,6 milliards pour les économies à revenu faible ou intermédiaire couvertes, à partir des dernières données nationales disponibles, y compris 2024 ou 2023 lorsque 2025 manque. Ce total composite ne constitue pas une somme exhaustive de la seule année 2025.`;
+}
 export function remittanceContext(lang='fr'){
   const fr=lang!=='en';
   const fmt=(n,d=1)=>n.toLocaleString(lang,{maximumFractionDigits:d});

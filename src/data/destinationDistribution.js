@@ -1,3 +1,4 @@
+import {EURO_ADMIN_2025} from './europeAdministration2025.js';
 // 2024 mid-year resident stock, computed from the official UN DESA workbook.
 // Reproduce with scripts/calculer-destinations-2024.py (it also creates CSVs).
 // Source origins: 54 AMH profiles, 55 UN DESA statistical codes incl. 732.
@@ -71,6 +72,10 @@ export const europeanAdministrativeDetail=lang=>{
   `In 2024, the 27 EU Member States granted ${f(a.firstPermits)} first residence permits to citizens of the 54 African countries studied, out of ${f(a.allFirstPermits)} permits across all citizenships (Eurostat). In the same year, Frontex recorded ${f(a.detections)} detections of irregular border crossings on entry for these nationalities, out of ${f(a.allDetections)} total detections at the external borders of the EU and Schengen-associated countries (data revised as of 2 December 2026).`
  );
 };
+export function europeanAdministrativeRecent(lang){
+ const L=(fr,en)=>lang==='en'?en:fr,f=n=>new Intl.NumberFormat(lang).format(n),a=EURO_ADMIN_2025;
+ return L(`Pour l’année complète 2025, Eurostat recense ${f(a.firstPermits)} premiers titres de séjour délivrés dans l’UE à 27 aux ressortissants des 54 pays africains sur ${f(a.allFirstPermits)} au total. Frontex recense séparément ${f(a.detections)} détections à l’entrée pour ces nationalités sur ${f(a.allDetections)} au total, d’après le fichier révisé du 2 décembre 2026. Ces mesures administratives complètent le stock de résidence de 2024 sans changer son millésime.`,`For the full year 2025, Eurostat reports ${f(a.firstPermits)} first residence permits granted in the EU-27 to citizens of the 54 African countries out of ${f(a.allFirstPermits)} in total. Separately, Frontex reports ${f(a.detections)} entry detections for these nationalities out of ${f(a.allDetections)} in total, in its 2 December 2026 revision. These administrative measures complement the 2024 residence stock without changing its reference year.`);
+}
 export const europeanAdministrativeLimit={
  fr:'Ces registres ne décrivent pas des groupes disjoints d’une même population : les titres de séjour ne sont pas tous des entrées de l’année, les détections peuvent concerner plusieurs franchissements par une même personne, et leurs périmètres géographiques diffèrent. Le stock UN DESA ne mesure pas la régularité du séjour ou de l’entrée. Aucun pourcentage de migrants réguliers ou irréguliers ne peut donc être calculé à partir de ces trois mesures.',
  en:'These registers do not describe disjoint groups of the same population: residence permits are not all entries during the year, detections may count multiple crossings by the same person, and geographic coverage differs. UN DESA stocks do not measure regularity of residence or entry. A percentage of regular or irregular migrants cannot therefore be calculated from these three measures.'

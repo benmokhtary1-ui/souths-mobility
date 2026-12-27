@@ -108,7 +108,7 @@ for(const lang of ['fr','en']){
       assert.equal(proposals.length,12);
       assert.ok(proposals.every(c=>c.paragraphs[1].includes(lang==='fr'?'Méthodologie':'Methodology')&&c.paragraphs[2].includes(lang==='fr'?'Apport':'Contribution')));
     }
-    if(input.id==='library')assert.ok(pageCount<=8,'compact bibliography including the eleven documented African positions '+lang);
+    if(input.id==='library'){assert.ok(pageCount<=9,'compact bibliography including recent scientific sources '+lang);assert.equal(report.blocks.flatMap(b=>b.cards||[]).length,input.items.reduce((n,x)=>n+x.items.length,0),'all bibliography entries retained');}
     if(input.id==='glossary'){
       // Seven substantive implications are now printed rather than omitted.
       assert.ok(pageCount<=9,'complete glossary '+lang);

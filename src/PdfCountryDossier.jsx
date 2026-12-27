@@ -1,3 +1,4 @@
+import {protectionRows,protectionCountry,protectionSources} from './data/protectionRecent.js';
 import React from 'react';
 import {faireL,tr} from './i18n/tr.js';
 import {countryRecAffiliations} from './data/recMembers.js';
@@ -92,6 +93,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
         <div className="pdf-block">
           <h2>{L('Déplacement & protection', 'Displacement & protection')}</h2>
           <table><tbody>
+            {!display.isRegion&&protectionRows.map(([k,fr,en])=><tr key={k}><th scope="row" className="k">{L(fr,en)} · <a href={protectionSources[0].url}>{L('HCR · 30/06/2026','UNHCR · 30/06/2026')}</a></th><td className="v">{protectionCountry(iso)?.[k]==null?'—':<Num value={protectionCountry(iso)[k]} lang={lang}/>}</td></tr>)}
             <tr><th scope="row" className="k">{L('Réfugiés accueillis (HCR 2024)', 'Refugees hosted (UNHCR 2024)')}</th><td className="v">{display.refugees_hosted === null || display.refugees_hosted === undefined ? '—' : <Num value={display.refugees_hosted} lang={lang} />}</td></tr>
             <tr><th scope="row" className="k">{L('Déplacés internes, conflits (IDMC, fin 2025)', 'IDPs, conflict (IDMC, end of 2025)')}</th><td className="v"><Num value={display.idp_conflict} lang={lang} /></td></tr>
             <tr><th scope="row" className="k">{L('Déplacés internes, catastrophes (IDMC, fin 2025)', 'IDPs, disasters (IDMC, end of 2025)')}</th><td className="v"><Num value={display.idp_disaster} lang={lang} /></td></tr>

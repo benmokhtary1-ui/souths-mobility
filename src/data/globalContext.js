@@ -1,4 +1,5 @@
 // Same-year, same-source world comparisons. These do not replace national data.
+import {latestProtection,protectionRecentContext} from './protectionRecent.js';
 // All derived from source snapshots; see scripts/calculer-contexte-mondial.py.
 export const WORLD_CONTEXT={
   migration:{year:2024,world:304021813,worldWomen:146012018,residentWomen:13598724,population:8161972572,origin:45740765,resident:28895258,africanPopulation:1513340011,intra:24895606,source:'https://www.un.org/development/desa/pd/content/international-migrant-stock'},
@@ -25,12 +26,12 @@ export function globalContext(lang='fr'){
   national:null,
   work:L(`OIT, série distincte : ${m(l.africa)} en Afrique sur ${m(l.world)} dans le monde (${p(l.africa,l.world)}).`,`ILO, separate series: ${m(l.africa)} in Africa out of ${m(l.world)} worldwide (${p(l.africa,l.world)}).`),
   transfers:L(`${p(t.africa,t.world)} du montant mondial publié (${b(t.world)})`,`${p(t.africa,t.world)} of the published world amount (${b(t.world)})`),
-  refugees:L(`${p(r.africa,r.world)} de l’effectif mondial HCR (${m(r.world)})`,`${p(r.africa,r.world)} of the global UNHCR count (${m(r.world)})`),
+  refugees:L(`${p(latestProtection.africa.refugees,latestProtection.world.refugees)} de l’effectif mondial HCR (${m(latestProtection.world.refugees)})`,`${p(latestProtection.africa.refugees,latestProtection.world.refugees)} of the global UNHCR count (${m(latestProtection.world.refugees)})`),
   conflict:L(`${p(c.africa,c.world)} du total mondial observé (${m(c.world)})`,`${p(c.africa,c.world)} of the observed world total (${m(c.world)})`),
   disasters:L(`${p(d.africa,d.world)} du total mondial observé (${m(d.world)})`,`${p(d.africa,d.world)} of the observed world total (${m(d.world)})`),
   kampala:null,
  };
- return {origin,originFull,resident,sex,labour,remittances,refugees,displacement,tiles};
+ return {origin,originFull,resident,sex,labour,remittances,refugees,protectionRecent:protectionRecentContext(lang),displacement,tiles};
 }
 
 // Context is selected for claims for which a matching year and indicator exist.

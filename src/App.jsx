@@ -1,3 +1,4 @@
+import {protectionLatestExport} from './data/protectionRecent.js';
 
 
 import DataTableViewport from './DataTableViewport.jsx';
@@ -3723,6 +3724,7 @@ export default function App() {
       rate_denominator_basis:'mid-year resident population; end-year humanitarian stocks', 
       ...surveyCSV(c.iso2), ab10_source:voicesURL, remittances_map_2024_pct:remittance2024(c),
       idp_reference_year:2025, refugees_reference_year:2024,
+      ...protectionLatestExport(c.iso2),
       idp_conflict: c.idp_conflict, idp_disaster: c.idp_disaster, refugees_hosted: c.refugees_hosted,
       avoi_0_100:c.avoi, avoi_year:2026, avoi_2024_rounded:c.avoi_2024, visa_free:visa2026[c.iso2].free, visa_on_arrival:visa2026[c.iso2].arrival, visa_prior:visa2026[c.iso2].before,
       recs: (countryRecAffiliations[c.iso2] || []).join(' | '),

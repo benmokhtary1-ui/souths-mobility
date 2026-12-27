@@ -1,3 +1,5 @@
+import {EURO_ADMIN_2025} from './europeAdministration2025.js';
+import {latestProtection} from './protectionRecent.js';
 import {globalContext} from './globalContext.js';
 // Shared by the home page and its PDF. The ratio is the Hub's calculation
 // on the bilateral UN DESA matrix for the 54 African countries covered here.
@@ -15,6 +17,7 @@ import {destinationDetail,EURO_ADMIN_2024} from './destinationDistribution.js';
 export {readingGuide} from './projectGuide.js';
 
 const references = {
+  euPermits2025:[['Eurostat · premiers titres de séjour (migr_resfirst) · UE à 27, 2025','Eurostat · first residence permits (migr_resfirst) · EU-27, 2025'],EURO_ADMIN_2025.eurostatURL],
   euPermits2024:[['Eurostat · premiers titres de séjour (migr_resfirst) · UE à 27, 2024','Eurostat · first residence permits (migr_resfirst) · EU-27, 2024'],EURO_ADMIN_2024.eurostatURL],
   euPermitMethod:[['Eurostat · Statistiques administratives sur la migration et l’asile · définitions','Eurostat · Managed migration statistics · definitions'],EURO_ADMIN_2024.eurostatMetadata],
   frontex2024:[['Frontex · EUROSUR · détections mensuelles 2024, révision du 2 décembre 2026','Frontex · EUROSUR · monthly detections 2024, revision of 2 December 2026'],EURO_ADMIN_2024.frontexURL],
@@ -28,7 +31,10 @@ const references = {
   pastoralBorders: [['Union africaine · Cadre pour le pastoralisme en Afrique, 2010 · § 3.1, p. 12','African Union · Policy Framework for Pastoralism in Africa, 2010 · § 3.1, p. 12'],'https://au.int/sites/default/files/documents/30259-doc-pastoral_policy_framework_-_low_res.pdf#page=21'],
   cairoBorders: [['OUA · Résolution AHG/Res. 16(I) sur les différends frontaliers, Le Caire, 1964','OAU · Resolution AHG/Res. 16(I) on border disputes, Cairo, 1964'],'https://archives.au.int/handle/123456789/1092'],
 
+  shasa2026:[['STATAFRIC · CoDGs · 16 décembre 2026','STATAFRIC · CoDGs · 16 December 2026'],'https://statafric.au.int/en/news/press-releases/2026-12-18/20th-session-codgs'],
+  shasaEvaluation:[['STATAFRIC · Évaluation SHaSA 2 · 21 décembre 2026','STATAFRIC · SHaSA 2 Evaluation · 21 December 2026'],'https://statafric.au.int/index.php/en/documents/2026-12-21/shasa-2-mid-term-evaluation-2017-2026'],
   cashShare:[['Banque mondiale · WDI · Transferts reçus (% PIB), 2024','World Bank · WDI · Remittances received (% GDP), 2024'],remittanceReferences[0].url],
+  cashIFAD:[['FIDA · Sending Money Home 2026, p. 14','IFAD · Sending Money Home 2026, p. 14'],remittanceReferences[2].url],
   cashAmount:[['Banque mondiale · WDI · Transferts reçus (USD courants), 2024','World Bank · WDI · Remittances received (current USD), 2024'],remittanceReferences[1].url],
   coverage:[coverageReference.label,coverageReference.url],
   stockMethod: ['UN DESA · International Migrant Stock 2024 · methodology','https://www.un.org/development/desa/pd/content/international-migrant-stock'],
@@ -50,6 +56,7 @@ const references = {
   mudungwe:['P. Mudungwe (2025) · Migration Governance in Africa: Challenges and Opportunities · African Human Mobility Review 11(1)','https://doi.org/10.14426/ahmr.v11i1.2654'],
   eacjMohochi:[['Cour de justice de la CAE · Affaire Samuel Mukira Mohochi c. procureur général d’Ouganda · référence 5/2011 · arrêt du 17 mai 2013','EACJ · Samuel Mukira Mohochi v Uganda · Reference 5/2011 · judgment, 17 May 2013'],'https://www.eacj.org/?cases=samuel-mukira-mohochi-vs-the-attorney-general-of-the-republic-of-uganda'],
   achprAngola:[['CADHP · IHRDA c. Angola · communication 292/04 · décision du 22 mai 2008','ACHPR · IHRDA v Angola · Communication 292/04 · decision, 22 May 2008'],'https://achpr.au.int/en/decisions-communications/institute-human-rights-and-development-africa-angola-29204/'],
+  refugeeBilateral2026:[['HCR · Données bilatérales au 30 juin 2026 (API, calcul AMH)','UNHCR · Bilateral data at 30 June 2026 (API, AMH calculation)'],latestProtection.source],
   refugeeBilateral2025:[['HCR · Données bilatérales fin 2025 (API, calcul AMH)','UNHCR · End-2025 bilateral data (API, AMH calculation)'],refugeeOrigins2025.source],
   refugeeDefinition:[['HCR · Catégories de population et méthode de l’API','UNHCR · Population categories and API methodology'],refugeeOrigins2025.definition],
   refugeeM49:[['UNSD · Classification géographique M49','UNSD · M49 geographical classification'],refugeeOrigins2025.geography],

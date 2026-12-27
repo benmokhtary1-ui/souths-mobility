@@ -1,7 +1,7 @@
 // These choices control presentation of existing series only. They do not
 // compute or substitute statistical observations.
 export const READING_CHOICES={
- population:['conflict','disaster','refugees','stateless'],
+ population:['conflict','disaster','refugees','stateless','asylum'],
  displacement:['tous','domine','nonRenseigne','sansConflit'],
  stayview:['table','details']
 };

@@ -1,3 +1,5 @@
+import {protectionCountry,protectionRows} from './protectionRecent.js';
+import {protectionRecentData} from './protectionRecentData.js';
 // Complement the existing profile CSV with the measurements and documentary
 // chronology actually shown in the other chapters. No new observations,
 // interpolations or source attributions are inferred.
@@ -29,5 +31,6 @@ export function profileExtraRecords(display,lang='fr'){
  const chronologyStatus=rec?[['Population census · 2020 round status',rec.status2020,'2015-2024','AMH compilation · national sources and UNSD','documented status',rec.source2026||censusURL,rec.verifiedAt||'',{series:'documentary',origin:'unknown',definition:pick(census2020Status[rec.status2020],lang),limitation:pick(rec.updated2026,lang)}]]:[];
  const communities=countryRecAffiliations[iso]?[['Regional economic communities · AVOI comparison scope',countryRecAffiliations[iso].join(' | '),2026,'AMH · AU regional economic communities','community identifiers',exportSources.recs,undefined,{series:'documentary',origin:'unknown',definition:'Membership scope used by the 2026 AVOI comparison; not an inference of mobility rights'}]]:[];
  const legal=stay?[['Entry and stay · documented case',pick(stay.threshold,lang),null,pick(stay.instrument,lang),'documented threshold / procedure',stay.url,undefined,{series:'documentary',origin:'unknown',scope:stay.scope,definition:pick(stay.tableNotes,lang),limitation:'Documented case: not a uniform visa or residence rule for all nationalities.'}]]:[];
- return [...history,...visa,...labour,...chronology,...chronologyStatus,...communities,...legal];
+ const recent=[2025,2026].flatMap(year=>protectionRows.map(([key,fr,en])=>[lang==='en'?en:fr,protectionCountry(iso,year)?.[key]??null,protectionRecentData[year].date,'UNHCR Refugee Data Finder','persons',protectionRecentData[year].source,'2026-12-27',{definition:'Population by country of asylum or location; '+key,limitation:'Reported count for reference date; null if absent, not zero. UNHCR IDPs differ from IDMC.'}]));
+ return [...history,...visa,...labour,...chronology,...chronologyStatus,...communities,...legal,...recent];
 }

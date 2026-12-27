@@ -1,6 +1,11 @@
+import {shasaLatest,shasaLatestRefs,censusStandardUpdate,censusStandardRefs} from '../data/statisticsGovernanceUpdate.js';
+import {EURO_ADMIN_2025} from '../data/europeAdministration2025.js';
+import {protectionLawUpdate,protectionLawClimate,protectionLegalRefs} from '../data/protectionLawUpdate.js';
+import {latestProtection,protectionCountry,protectionRows,protectionSources,protectionRecentContext,protectionCaveat} from '../data/protectionRecent.js';
+import {protectionRecentData} from '../data/protectionRecentData.js';
 import {validAtlasLayer} from '../data/shareResource.js';
 import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcmGuidingPrinciples} from '../data/institutionSessions.js';
-import {MPFA} from '../data/governanceTopics.js';
+import {MPFA,MPFA_2026_SOURCE} from '../data/governanceTopics.js';
 import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample,auProgrammeRows,auAgencyRows} from '../data/auGovernanceRegister.js';
 import {regionalCorridors} from '../data/corridorViews.js';
 import {globalContext,WORLD_CONTEXT,evidenceGlobalContext} from '../data/globalContext.js';
@@ -17,7 +22,7 @@ import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nation
 import {nationalMethodLabel,nationalDocumentPortal} from '../data/nationalSummary.js';
 import {nationalIndex,nationalTotals} from '../data/nationalIndex.js';
 import {nationalCoverage,nationalCoverageLabels,nationalCoverageMeasures} from '../data/nationalExportFields.js';
-import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
+import {remittanceContext,remittanceReferences,remittanceRecentContext} from '../data/remittanceContext.js';
 import {mobilityAnalysis} from '../data/mobilityAnalysis.js';
 import {strategicMobility} from '../data/strategicMobility.js';
 import {estimationCompact,estimateReferences} from '../data/estimationNote.js';
@@ -41,7 +46,7 @@ import { stayNotes } from '../data/stayNotes.js';
 import {cartographyContext,cartographyReferences} from '../data/cartographyContext.js';
 import { methodConventions, methodNarrative } from '../data/methodConventions.js';
 import {openingNote,readingGuide} from '../data/openingNote.js';
-import {destinationDistribution2024,destinationTotal2024,destinationScopeNote,europeanAdministrativeDetail,europeanAdministrativeLimit,EURO_ADMIN_2024} from '../data/destinationDistribution.js';
+import {destinationDistribution2024,destinationTotal2024,destinationScopeNote,europeanAdministrativeDetail,europeanAdministrativeRecent,europeanAdministrativeLimit,EURO_ADMIN_2024} from '../data/destinationDistribution.js';
 import {claimPath} from '../data/deepLinks.js';
 import {coverageCaveat,corridorCaveat,corridorReferences,coverageReference} from '../data/knowledgeLimits.js';
 import {BILATERAL_META} from '../data/bilateralMeta.js';
@@ -124,14 +129,14 @@ export function buildReport(input,language) {
     const rank=(rows,key)=>rows.filter(c=>valid(c[key])).sort((a,b)=>b[key]-a[key]||name(a).localeCompare(name(b),lang));
     const top=rows=>rows.slice(0,5);
     if(id==='forced'){
-      const hosts=rank(all,'refugees_hosted');
-      return sheet(l('Accueil des réfugiés','Refugee hosting'),'UNHCR   /   2024',
-        num(total(hosts,'refugees_hosted')),l('réfugiés accueillis dans les '+hosts.length+' pays renseignés sur '+all.length+' pays africains','refugees hosted in the '+hosts.length+' reporting countries out of '+all.length+' African countries'),
+      const hosts=all.filter(c=>Number.isFinite(protectionCountry(c.iso2)?.refugees)).map(c=>({...c,refugeesRecent:protectionCountry(c.iso2).refugees})).sort((a,b)=>b.refugeesRecent-a.refugeesRecent);
+      return sheet(l('Accueil des réfugiés','Refugee hosting'),'UNHCR   /   30.06.2026',
+        num(latestProtection.africa.refugees),l('réfugiés accueillis dans les '+hosts.length+' pays renseignés sur '+all.length+' pays africains','refugees hosted in the '+hosts.length+' reporting countries out of '+all.length+' African countries'),
         l('Où vivent les réfugiés accueillis en Afrique ?','Where do refugees live in Africa?'),
         l('Principaux pays d’accueil · personnes','Leading host countries · people'),
-        top(hosts).map(c=>[name(c),c.refugees_hosted]),
+        top(hosts).map(c=>[name(c),c.refugeesRecent]),
         l('Le HCR classe ici les personnes selon le pays qui les accueille. Le nombre de réfugiés renseigne sur les besoins à l’échelle nationale. Rapporté à la population résidente, il donne une autre lecture de l’accueil.','UNHCR groups people by the country hosting them. The count helps put national needs in perspective. Comparing refugees per 100,000 residents gives a different picture of hosting.'),
-        l('Les pays sans valeur restent hors du total. Pour apprécier les conditions d’accueil, il faut aussi connaître les délais d’enregistrement et l’accès aux écoles et aux soins dans les communes concernées.','Countries without data are excluded. To assess local conditions, consider registration delays and access to schools and health care in the communities where refugees live.'),[sources.hcr]);
+        l('Les pays sans valeur restent hors du total. Pour apprécier les conditions d’accueil, il faut aussi connaître les délais d’enregistrement et l’accès aux écoles et aux soins dans les communes concernées.','Countries without data are excluded. To assess local conditions, consider registration delays and access to schools and health care in the communities where refugees live.'),protectionSources.map(r=>[r.label,r.url]));
     }
     if(id==='climate'){
       const selected=!input.filter||input.filter==='tous'?all:all.filter(c=>items.some(p=>p.id===c.id));
@@ -342,19 +347,21 @@ export function buildReport(input,language) {
   } else if(id==='forced'||id==='climate'){
     const forced=id==='forced';
     const rows=forced || !input.filter || input.filter==='tous' ? all : all.filter(c=>items.some(p=>p.id===c.id));
-    header(forced?l('Refuge et asile','Refuge and asylum'):l('Déplacements internes','Internal displacement'),size(rows.length,'pays','countries')+'   /   '+(forced?'HCR · UNHCR   /   2014 – 2024':'IDMC   /   GRID 2026'),
+    header(forced?l('Refuge et asile','Refuge and asylum'):l('Déplacements internes','Internal displacement'),size(rows.length,'pays','countries')+'   /   '+(forced?'HCR · UNHCR   /   2014 – 30.06.2026':'IDMC   /   GRID 2026'),
       forced?l('Effectifs par pays d’accueil ; catégories HCR distinctes, qui ne s’additionnent pas. L’apatridie n’implique pas nécessairement un déplacement. Les séries IDMC de fin 2025 ont un autre périmètre. Les effectifs ne renseignent pas les délais d’enregistrement ni l’accès aux services. Le tiret indique une observation manquante.','Counts by host country; distinct UNHCR categories that cannot be added. Statelessness does not necessarily imply displacement. End-2025 IDMC series have a different scope. Counts do not measure registration delays or access to services. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements de l’année ; les deux causes recensées dans un pays ne désignent pas nécessairement les mêmes ménages. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. The counts do not measure movements during the year; recording both causes in a country does not establish that the same households were affected. A dash indicates an unreported source value, not zero.'));
     const analysis=mobilityAnalysis(forced?'contraintes':'climat',lang);
-    cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Stocks et périmètres comparables','Comparable stocks and coverage'),paragraphs:[...(forced?[globalContext(lang).refugees]:[]),globalContext(lang).displacement],refs:[{label:'UNHCR · 2024',url:WORLD_CONTEXT.refugees.source},{label:'IDMC · GRID 2026',url:WORLD_CONTEXT.conflict.source}]}]);
+    cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Stocks et périmètres comparables','Comparable stocks and coverage'),paragraphs:[...(forced?[protectionRecentContext(lang),globalContext(lang).refugees,protectionCaveat(lang)]:[]),globalContext(lang).displacement],refs:[...protectionSources,{label:'UNHCR · 2024',url:WORLD_CONTEXT.refugees.source},{label:'IDMC · GRID 2026',url:WORLD_CONTEXT.conflict.source}]}]);
     doc.lead+=' '+analysis.brief;
     doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     if(forced){
-      for(const year of [2024,2014]){
-        table(l('Protection internationale','International protection')+' · '+year,[[country,165],[l('Réfugiés','Refugees'),88],[l('Asile','Asylum'),88],[l('Apatrides','Stateless'),88],[l('PDI HCR','UNHCR IDP'),88]],ordered(all).map(c=>{
-          const r=unhcrByCountry[c.iso2]?.[year];return [name(c),num(r?.refugees),num(r?.asylum),num(r?.stateless),num(r?.idps)];
+      for(const year of [2026,2025,2024,2014]){
+        table(l('Protection internationale','International protection')+' · '+(year>=2025?protectionRecentData[year].date:year),[[country,165],[l('Réfugiés','Refugees'),88],[l('Asile','Asylum'),88],[l('Apatrides','Stateless'),88],[l('PDI HCR','UNHCR IDP'),88]],ordered(all).map(c=>{
+          const r=year>=2025?protectionCountry(c.iso2,year):unhcrByCountry[c.iso2]?.[year];return [name(c),num(r?.refugees),num(r?.asylum),num(r?.stateless),num(r?.idps)];
         }));
       }
+      cards(l('État récent de la protection juridique','Recent status of legal protection'),[{title:l('Kampala, nationalité et interprétation du droit','Kampala, nationality and interpretation of law'),paragraphs:[protectionLawUpdate(lang),protectionLawClimate(lang)],refs:protectionLegalRefs}]);
       cite('hcr');
+      doc.sources.push(...[2025,2026].map(y=>['UNHCR · '+protectionRecentData[y].date,protectionRecentData[y].source]));
       doc.lead+=' '+l('Les tableaux couvrent 54 pays africains. Dans chacune des quatre catégories du HCR, 49 pays disposent de chiffres en 2014 et en 2024 et permettent une comparaison sur dix ans.','The tables cover 54 African countries. For each of the four UNHCR categories, 49 countries have figures in both 2014 and 2024 and can be compared over the decade.');
       table(l('Déplacements internes · fin 2025','Internal displacement · end of 2025'),[[country,237],[l('Conflits','Conflict'),140],[l('Catastrophes','Disasters'),140]],ordered(all).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster)]));cite('idp');
     }else{
@@ -375,7 +382,7 @@ export function buildReport(input,language) {
     cards(l('Population active et complément','Labour force and complement'),[{title:l('Migrants en âge de travailler · 2022','Working-age migrants · 2022'),body:l('13,1 millions d’actifs sur 20,4 millions, soit 64 % selon le taux d’activité publié ; le complément est de 36 %, environ 7,3 millions d’après les effectifs arrondis.','13.1 million in the labour force out of 20.4 million, or 64% using the published participation rate; the complement is 36%, around 7.3 million from rounded totals.')}]);
     table(l('Migrants internationaux actifs en Afrique · millions','International migrants in the African labour force · millions'),[[l('Année','Year'),100],[l('Femmes','Women'),135],[l('Hommes','Men'),135],['Total',147]],labourSeries.map(r=>[String(r.year),num(r.female),num(r.male),num(r.total)]));cite('jlmp');
     strategicCard('travail',l('fr/mobilites/travail','en/mobilities/labour'));
-    cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact+' '+mobilityAnalysis('remittances',lang).brief,refs:[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}]);
+    cards(l('Transferts reçus','Remittances received'),[{title:l('Montants et part du PIB','Amounts and GDP share'),body:remittanceContext(lang).compact+' '+remittanceRecentContext(lang)+' '+mobilityAnalysis('remittances',lang).brief,refs:[...remittanceReferences,...mobilityAnalysis('remittances',lang).refs]}]);
     cards(l('Droits sociaux et engagements conventionnels','Social rights and treaty commitments'),[{title:'OIT / ILO · NORMLEX',body:l('Les onze instruments fondamentaux comprennent dix conventions et un protocole. Le décompte des ratifications ne mesure pas l’accès effectif aux droits. La portabilité d’une pension suppose notamment de documenter les cotisations et leur prise en compte dans le pays de retour.','The eleven fundamental instruments include ten conventions and one protocol. Ratification counts do not measure access to rights. Assessing pension portability requires evidence on contributions and their recognition in the country of return.'),note:NORMLEX_SOURCE.note[lang],url:NORMLEX_SOURCE.url}]);
     table(l('Instruments de l’OIT ratifiés','Ratified ILO instruments'),[[country,160],[l('Fondamentaux','Fundamental'),106],[l('Gouvernance','Governance'),91],[l('Techniques','Technical'),90],['Total',70]],ordered(all).map(c=>[name(c),c.normlex.fundamental+' / 11',c.normlex.governance+' / 4',c.normlex.technical,c.normlex.total]));cite('ilo');
   } else if(id==='corridors'){
@@ -388,7 +395,7 @@ export function buildReport(input,language) {
     table(l('Résidence des migrants internationaux originaires des 54 pays africains','Residence of international migrants originating in the 54 African countries'),[[l('Année','Year'),70],[l('Toutes destinations','All destinations'),150],[l('Autre pays africain','Another African country'),150],[l('Part intra-africaine','Intra-African share'),147]],intra.serie.map(r=>[String(r.annee),num(r.partants),num(r.intra),num(r.part,1)+' %']));
     cards(l('Lecture du panorama continental','Reading the continental overview'),[{title:num(intra.horsDuContinent)+' · '+l('personnes résidant hors des 54 pays africains en 2024','people living outside the 54 African countries in 2024'),body:l('Le dénominateur est l’ensemble des migrants internationaux originaires des 54 pays africains, non la population totale du continent. Les stocks sont des estimations de populations résidentes à une date ; ils ne dénombrent pas les passages frontaliers.','The denominator is all international migrants originating in the 54 African countries, not the continent’s total population. Stocks estimate resident populations at a reference date; they do not count border crossings.'),refs:[{label:'UN DESA · International Migrant Stock 2024 · Table 1',url:SOURCE_MONDE.url}]}]);
     table(l('Répartition mondiale des destinations · 2024','Global distribution of destinations · 2024'),[[l('Résidence','Residence'),250],[l('Effectif','Persons'),150],[l('% du total','% of total'),117]], [...destinationDistribution2024.map(r=>[t(r.label),num(r.count,0),num(r.share,1)+' %']),[l('Total','Total'),num(destinationTotal2024,0),'100 %']]);
-    cards(l('Dénominateur et statut de séjour','Denominator and residence status'),[{title:l('Le périmètre mondial et les registres administratifs','Global coverage and administrative registers'),paragraphs:[t(destinationScopeNote),europeanAdministrativeDetail(lang),t(europeanAdministrativeLimit)],refs:[{label:'Eurostat · migr_resfirst · 2024',url:EURO_ADMIN_2024.eurostatURL},{label:'Frontex · EUROSUR · 2024',url:EURO_ADMIN_2024.frontexURL}]}]);
+    cards(l('Dénominateur et statut de séjour','Denominator and residence status'),[{title:l('Le périmètre mondial et les registres administratifs','Global coverage and administrative registers'),paragraphs:[t(destinationScopeNote),europeanAdministrativeDetail(lang),europeanAdministrativeRecent(lang),t(europeanAdministrativeLimit)],refs:[{label:'Eurostat · migr_resfirst · 2024',url:EURO_ADMIN_2024.eurostatURL},{label:'Eurostat · migr_resfirst · 2025',url:EURO_ADMIN_2025.eurostatURL},{label:'Frontex · EUROSUR · 2024 / 2025',url:EURO_ADMIN_2024.frontexURL}]}]);
     cards(l('Périmètre de la connaissance','Scope of the evidence'),[{title:l('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data'),body:t(corridorCaveat),refs:corridorReferences}]);
     cards(l('Couverture de la matrice','Matrix coverage'),[{title:num(coverage.total)+'   /   '+l('personnes résidentes estimées','estimated resident people'),
       body:l('54 pays africains, '+coverage.observed+' couples renseignés parmi '+BILATERAL_META.pairs+' possibles, dont '+coverage.positive+' positifs et '+coverage.zero+' zéros. Les '+coverage.missing+' couples sans valeur ne sont pas assimilés à zéro. Le code 732 est regroupé au code 504 selon la convention cartographique du Hub. L’origine correspond généralement au pays de naissance, parfois à la citoyenneté.','54 African countries, '+coverage.observed+' reported pairs among '+BILATERAL_META.pairs+' possible, including '+coverage.positive+' positive stocks and '+coverage.zero+' zeros. The '+coverage.missing+' pairs without values are not treated as zero. Code 732 is grouped with 504 under the Hub’s mapping convention. Origin generally refers to birthplace, sometimes citizenship.')}]);
@@ -460,13 +467,14 @@ export function buildReport(input,language) {
     header(l('Engagements continentaux','Continental commitments'),count+'   /   '+l('Six instruments','Six instruments'),l('La matrice compte les dépôts enregistrés dans les listes datées de l’Union africaine. L’absence de dépôt dans une liste renseigne seulement sur la situation à sa date de publication. L’application nationale suppose d’identifier les services compétents, les preuves exigées et les recours.','The matrix counts deposits in dated African Union lists. An unlisted deposit concerns only the situation documented at the list’s publication date. National implementation requires identifying the responsible authorities, evidence requirements and avenues of appeal.'));
     const keys=Object.keys(treatyNames);
     chart(l('Instrument','Instrument'),keys.map(k=>[treatyNames[k],all.filter(c=>c.au_treaties[k]).length]),l('Dépôts','Deposits'),l('Participation par instrument','Participation by instrument'),54);
-    cards(l('Textes et cadres','Instruments and frameworks'),[{title:t(MPFA.title),paragraphs:[t(MPFA.desc),t(MPFA.detail)],url:t(MPFA.source)},...items.map(f=>({title:t(f.title),paragraphs:[t(f.desc),t(f.article.ref)+' : '+t({fr:f.article.textFr,en:f.article.textEn})],note:treatyDateNote(f.sourceKey,lang),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)}))]);
+    cards(l('Textes et cadres','Instruments and frameworks'),[{title:t(MPFA.title),paragraphs:[t(MPFA.desc),t(MPFA.detail)],url:t(MPFA.source),refs:[{label:"AU · MPFA@20 · 21/12/2026",url:MPFA_2026_SOURCE}]},...items.map(f=>({title:t(f.title),paragraphs:[t(f.desc),t(f.article.ref)+' : '+t({fr:f.article.textFr,en:f.article.textEn})],note:treatyDateNote(f.sourceKey,lang),url:f.source||f.stats?.[0]?.source,refs:treatyTextReferences(f.sourceKey,lang)}))]);
     const auRefs=refs=>refs.map(r=>({label:t(r.label),url:t(r.url)}));
     cards(l('Positions africaines : textes, statut et portée','African positions: texts, status and scope'),auCommonPositions.map(d=>({title:d.year+' · '+t(d.title),paragraphs:[t(d.reference)+' · '+t(d.nature),t(d.reading),t(d.limit)],refs:auRefs(d.refs)})));
     table(l('Dépôts par pays · 1 enregistré, 0 non recensé','Deposits by country · 1 recorded, 0 not listed'),
       [[country,151],...[l('Acte','Act'),'Abuja','1969','Kampala',l('Circul.','Move.'),l('ZLECAf','AfCFTA')].map(k=>[k,61])],
       ordered(all).map(c=>[name(c),...keys.map(k=>c.au_treaties[k]?'1':'0')]));
     for(const k of keys)doc.sources.push([treatyNames[k]+'   ·   '+treatyLists[k].asOf,treatyLists[k].url]);
+    cards(l('État récent de la protection juridique','Recent status of legal protection'),[{title:l('Kampala, nationalité et interprétation du droit','Kampala, nationality and interpretation of law'),paragraphs:[protectionLawUpdate(lang),protectionLawClimate(lang)],refs:protectionLegalRefs}]);
     for(const group of auMechanismGroups)cards(t(group.title),group.ids.map(id=>auInstitutionMechanisms.find(m=>m.id===id)).map(m=>({title:t(m.title),paragraphs:[t(m.role),t(m.reading),t(m.limit)],refs:auRefs(m.refs)})));
     cards(l('Dialogues et coopérations ciblées','Targeted dialogues and cooperation'),auExternalDialogues.map(d=>({title:t(d.title),paragraphs:[t(d.reading)],refs:auRefs(d.refs)})));
     cards(t(auProcessExample.title),[{title:l('Lecture du processus','Reading the process'),paragraphs:[t(auProcessExample.intro),t(auProcessExample.limit)]},...auProcessExample.steps.map(s=>({title:s.date+' · '+t(s.title),paragraphs:[t(s.reading)],refs:auRefs([s.ref])}))]);
@@ -532,6 +540,7 @@ export function buildReport(input,language) {
     table(l('Questions migratoires · cycle 2010','Migration questions · 2010 round'),[[l('Thème','Topic'),309],[l('Pays','Countries'),108],['%',100]],censusQuestionDepth.map(q=>[t(q.label),q.states+'/'+base2010,num(q.pctRound,1)]));
     cards(l('Périmètre','Scope'),[{title:'2005–2014 · '+strict2010+'/54',body:l('La compilation de Y. Ben Mokhtar (2024) inclut aussi deux opérations de 2015 (Guinée équatoriale et Sierra Leone). La présence des questions est calculée sur les 47 dossiers. Les indicateurs qui suivent sont des propositions de recherche.','The Y. Ben Mokhtar compilation (2024) also includes two 2015 censuses (Equatorial Guinea and Sierra Leone). Questions use all 47 records. The following indicators are research proposals.')}]);
     for(const theme of items)cards(theme['theme_'+lang],theme.items.map(i=>({title:i.id+'   /   '+i[lang],paragraphs:[i['desc_'+lang],l('Méthodologie et collecte : ','Methodology and collection: ')+i['method_'+lang],l('Apport de l’indicateur : ','Contribution of the indicator: ')+i['contrast_'+lang]]})));
+    cards(l('Actualité statistique continentale','Continental statistical developments'),[{title:'SHaSA 2 / SHaSA 3',paragraphs:[shasaLatest(lang),censusStandardUpdate(lang)],refs:[...shasaLatestRefs,...censusStandardRefs]}]);
     cite('census');doc.sources.push([l('Indicateurs proposés par African Mobility Hub','Indicators proposed by African Mobility Hub'),site],
       [l('Registre des sources nationales (54 pays africains)','National sources register (54 African countries)'),site+l('fr/donnees/sources','en/data/sources')+'#national-sources'],
       [l('Observations nationales : ZIP (CSV + couverture)','National observations: ZIP (CSV + coverage)'),site+'data/national-sources/observations.zip']);
@@ -561,7 +570,7 @@ export function buildReport(input,language) {
     if(!about)cards(l('Projection cartographique','Cartographic projection'),[{title:'Equal Earth',body:cartographyContext[lang],refs:cartographyReferences(lang)}]);
     cite('stock','visa','idp','hcr','au');
     doc.sources.push(...cartographyReferences(lang).map(r=>[r.label,r.url]));
-    doc.sources.push(...remittanceReferences.map(r=>[r.label,r.url]));
+    doc.sources.push(...remittanceReferences.slice(0,2).map(r=>[r.label,r.url]));
   } else if(id==='country'){
     const c=all.find(c=>c.iso2===input.iso);
     const v=visa2026[c.iso2];
@@ -617,6 +626,7 @@ export function buildReport(input,language) {
     const comparable=[
       ['mobility',sources.stock[1],[l('Femmes migrantes : % / personnes','Migrant women: % / people'),2024,num(c.female)+' % / '+num(c.female_count),'UN DESA']],
       ...(c.stock>0&&c.female_count!=null&&c.female_count<=c.stock?[['mobility',sources.stock[1],[l('Complément masculin : % / personnes','Male complement: % / people'),2024,num(100*(c.stock-c.female_count)/c.stock,1)+' % / '+num(c.stock-c.female_count),'UN DESA · '+l('calcul AMH','AMH calculation')]]]:[]),
+      ...protectionRows.filter(([key])=>fullNational||['refugees','asylum'].includes(key)).map(([key,fr,en])=>['protection',latestProtection.source,[l(fr,en),latestProtection.date,num(protectionCountry(c.iso2)?.[key]),'UNHCR · Refugee Data Finder']]),
       ['protection',sources.hcr[1],[l('Réfugiés accueillis : effectif / taux pour 100 000 hab.','Refugees hosted: count / rate per 100,000 residents'),2024,num(c.refugees_hosted)+' / '+num(c.refugees_per100k),l('HCR · pop. UN DESA 2024','UNHCR · UN DESA population 2024')]],
       ['protection',sources.idp[1],[l('Déplacés internes, conflits : effectif / taux pour 100 000 hab.','IDPs, conflict: count / rate per 100,000 residents'),2025,num(c.idp_conflict)+' / '+num(c.idp_conflict_per100k),l('IDMC · pop. Banque mondiale 2025','IDMC · World Bank population 2025')]],
       ['protection',sources.idp[1],[l('Déplacés internes, catastrophes : effectif / taux pour 100 000 hab.','IDPs, disasters: count / rate per 100,000 residents'),2025,num(c.idp_disaster)+' / '+num(c.idp_disaster_per100k),l('IDMC · pop. Banque mondiale 2025','IDMC · World Bank population 2025')]],

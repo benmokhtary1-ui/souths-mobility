@@ -24,7 +24,7 @@ export function exportEvent({format,scope='section',path}={}){
 }
 export function classifyNativeExport(url){
  const u=safeURL(url); if(!u)return null;
- if(['/data/amh-destinations-2024.csv','/data/amh-europe-administration-2024.csv'].includes(u.pathname))return {format:'csv',scope:'section'};
+ if(['/data/amh-destinations-2024.csv','/data/amh-europe-administration-2024.csv','/data/amh-europe-administration-2025.csv'].includes(u.pathname))return {format:'csv',scope:'section'};
  if(!u.pathname.startsWith('/data/national-sources/'))return null;
  const file=u.pathname.split('/').at(-1);
  if(/^[a-z]{2}\.csv(?:\.gz)?$/i.test(file))return {format:'csv',scope:'country'};
