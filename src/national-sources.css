@@ -235,3 +235,44 @@ dialog.observation-citation header{display:flex;align-items:center;justify-conte
   text-align:end!important;justify-self:end;max-width:100%;overflow-wrap:anywhere
  }
 }
+
+/* Page access and citation actions for touch and keyboard. */
+@media screen {
+ html body main#contenu[data-section] .national-pagination{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:.6rem;margin-block:var(--amh-composition-gap);
+ }
+ #contenu .national-page-jump,#contenu .national-page-jump label{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;
+  min-width:0;font-variant-numeric:tabular-nums;
+ }
+ #contenu .national-page-jump input{
+  width:4.4rem;min-height:44px;font-size:1rem;text-align:center;color:var(--ink);
+  border:1px solid var(--rule-strong);border-radius:.4rem;background:var(--paper);
+ }
+ #contenu .national-pagination button,#contenu .observation-cite,
+ #contenu .observation-citation .citation-actions a{min-height:44px}
+ #contenu .national-pagination button:not(:disabled):hover{background:var(--paper-sunk)}
+ #contenu .national-results-line>[role=status]{scroll-margin-block-start:calc(var(--hub-chrome-offset,5rem) + .7rem)}
+ #contenu .national-document .observation-cite{padding-inline:.45rem;text-underline-offset:.2em}
+ #contenu dialog.observation-citation header{position:sticky;inset-block-start:0;z-index:1}
+ #contenu .observation-citation .citation-body{grid-template-columns:minmax(0,1fr)}
+ #contenu .observation-citation .citation-permalink,#contenu .observation-citation input{
+  min-height:44px;max-width:100%;padding:.4rem .65rem;border-radius:.45rem;
+  color:var(--accent-deep);border:1px solid var(--rule-strong);background:var(--paper);font-weight:600;
+ }
+ #contenu .national-pagination :is(input,button):focus-visible,
+ #contenu .observation-citation :is(button,input,textarea):focus-visible{
+  outline:2px solid currentColor;outline-offset:2px;
+ }
+}
+@media screen and (max-width:760px) {
+ html body main#contenu[data-section] .national-pagination{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contenu .national-page-jump{grid-column:1/-1;grid-row:1}
+ #contenu .national-page-jump>span{flex-basis:100%;text-align:center}
+ #contenu .national-pagination>button{width:100%;min-width:0;white-space:normal}
+ #contenu .national-profile-filter input[type=search],
+ #contenu .observation-citation :is(input,textarea){font-size:1rem}
+ #contenu .observation-citation .citation-actions{justify-content:space-between;gap:0 .5rem}
+ #contenu .observation-citation textarea{min-height:6rem;height:27dvh}
+}
