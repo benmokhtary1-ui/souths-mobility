@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {pages,langs,htmlFor} from './seo-pages.mjs';
 const css=readFileSync('src/home-editorial-spread.css','utf8');
-const watermark=readFileSync('public/filigrane-afrique.svg','utf8');
+const watermark=readFileSync('public/filigrane-editorial.svg','utf8');
 assert.match(css,/transform:scale\(1\.25\)/);
 assert.match(css,/transform:scale\(1\.23\)/);
 assert.match(css,/transform:scale\(1\.20\)/);
 assert.ok(css.includes(':is(main#contenu,main#secours):is([data-section=home],[data-section=about])'));
-assert.match(css,/@media screen\s*\{\s*html body :is\(main#contenu,main#secours\):is\(\[data-section=home\],\[data-section=about\]\)\{\s*background-image:url\('\/filigrane-afrique.svg'\)/);
-assert.ok(watermark.length<16000&&watermark.includes('stroke-opacity=".11"')&&!watermark.includes('https:'));
+assert.match(css,/@media screen\s*\{\s*html body :is\(main#contenu,main#secours\):is\(\[data-section=home\],\[data-section=about\]\)\{\s*background-image:url\('\/filigrane-editorial.svg'\)/);
+assert.ok(watermark.length<2500&&watermark.includes('Tracé abstrait décoratif')&&watermark.includes('stop-opacity=".14"')&&!watermark.includes('https:')&&!watermark.includes('<use')&&!watermark.includes('landform'));
 let targeted=0;
 for(const p of pages)for(const lang of langs){
  const h=htmlFor('<!-- SEO_BODY_START --><!-- SEO_BODY_END -->',p,lang);

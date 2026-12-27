@@ -5,10 +5,10 @@
 // Run: node scripts/composer-l-apercu.mjs
 import {statSync} from 'node:fs';
 import sharp from 'sharp';
-import {africaCountryPaths} from '../src/africaMapPaths.js';
+import {AFRICA_DECORATIVE_PATH,AFRICA_BRAND_FIT} from '../src/africaPreview.js';
 const W=1200,H=630;
 const C={forest:'#102a24',deep:'#0c241d',jade:'#173c31',mint:'#b9e4ce',bright:'#fffdf9',gold:'#d6ab76',soft:'#d2dfd7'};
-const union=Object.values(africaCountryPaths).join(' ');
+const union=AFRICA_DECORATIVE_PATH;
 const text={
  fr:{file:'public/apercu-partage.png',kicker:'RECHERCHE INDÉPENDANTE · DONNÉES OUVERTES',lines:['Les mobilités africaines','des réalités aux politiques'],footer:'54 pays africains  ·  Données  ·  Atlas  ·  Gouvernance'},
  en:{file:'public/apercu-partage-en.png',kicker:'INDEPENDENT RESEARCH · OPEN DATA',lines:['African mobility','from realities to policy'],footer:'54 African countries  ·  Data  ·  Atlas  ·  Governance'}
@@ -35,7 +35,7 @@ const render=(lang,d)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" hei
   <path d="M89.84 73 A46 46 0 1 1 89.84 27" fill="none" stroke="url(#ring)" stroke-width="3"/>
   <path d="M95.09 63.91 L94.34 75.6 L90.84 71.27 L85.33 70.4 Z M95.09 36.09 L85.33 29.6 L90.84 28.73 L94.34 24.4 Z" fill="${C.mint}"/>
   <circle cx="96" cy="50" r="6.3" fill="${C.gold}"/>
-  <g transform="translate(25.87444 21.12067) scale(0.04796)"><path d="${union}" fill="${C.bright}" stroke="${C.bright}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g transform="translate(${AFRICA_BRAND_FIT[1]} ${AFRICA_BRAND_FIT[2]}) scale(${AFRICA_BRAND_FIT[0]})"><path d="${union}" fill="${C.bright}" stroke="${C.bright}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
  </svg>
  </svg>`;
 for(const [lang,d] of Object.entries(text)){

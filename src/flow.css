@@ -217,7 +217,7 @@
   }
   html body main#contenu[data-section=atlas] .atlas-source-row .map-reading {width:auto!important;max-width:100%;flex:none}
   html body main#contenu[data-section=atlas] .atlas-scene .carte-continent>svg[data-cadre] {
-    aspect-ratio:1022/1394;align-self:center!important;
+    aspect-ratio:auto;align-self:center!important;
     padding-block:clamp(.45rem,1vw,.9rem)!important;
   }
 }

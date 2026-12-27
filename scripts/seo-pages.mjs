@@ -11,7 +11,7 @@ import { countryData } from '../src/data/countries.js';
 import { nationalIndex } from '../src/data/nationalIndex.js';
 import { nationalValue,readBi } from '../src/data/nationalIndicators.js';
 import {nationalDocumentPortal} from '../src/data/nationalSummary.js';
-import {coverImage} from '../src/data/homeCover.js';
+import {coverImage,coverWidth,coverHeight} from '../src/data/homeCover.js';
 import { sectionIntro } from '../src/editorial.js';
 import { openingNote } from '../src/data/openingNote.js';
 import { homeEditorial } from '../src/data/homeEditorial.js';
@@ -23,6 +23,7 @@ import { libraryData } from '../src/data/library.js';
 import { glossaryData } from '../src/data/glossary.js';
 import { readingFor } from '../src/data/interpretations.js';
 import { methodConventions } from '../src/data/methodConventions.js';
+import {cartographyContext,cartographyReferences} from '../src/data/cartographyContext.js';
 import { readingGuide } from '../src/data/projectGuide.js';
 
 export const ORIGIN='https://souths-mobility.vercel.app',SITE='African Mobility Hub';
@@ -159,7 +160,7 @@ function content(page,lang){
  let keys=key==='about'||key==='methodology'?['note','methodology','library','glossary','sources']:['atlas','sources','data','methodology','note'];
  if(['forced','labour','corridors','climat'].includes(key))keys=['forced','labour','corridors','climat',...keys];
  if(['au','recs','matrix','sdgs','gcm','gcr'].includes(key))keys=['au','recs','matrix','sdgs','gcm','gcr',...keys];
- return opening()+reading(key,lang)+(key==='methodology'?methodConventions.map(c=>h(2,c.label[lang])+p(c.value[lang])+p(c.detail[lang])).join(''):'')+h(2,L('Pour poursuivre la lecture','Continue reading'))+subList(keys.filter(k=>k!==key),lang);
+ return opening()+reading(key,lang)+(key==='methodology'?methodConventions.map(c=>h(2,c.label[lang])+p(c.value[lang])+p(c.detail[lang])).join('')+'<section id="method-cartography">'+h(2,L('Choix de projection cartographique','Cartographic projection'))+p(cartographyContext[lang])+ul(cartographyReferences(lang).map(r=>link(r.label,r.url)))+'</section>':'')+h(2,L('Pour poursuivre la lecture','Continue reading'))+subList(keys.filter(k=>k!==key),lang);
 }
 export function metadata(page,lang){
  const path=page.paths[lang],title=page.titles[lang]+' | '+SITE,description=page.descs[lang];
@@ -186,7 +187,7 @@ export function htmlFor(template,page,lang){
  const first=page.key==='home' ? `<header class="amh-cover" aria-labelledby="home-title">
    <div class="home-masthead"><div class="cover-brand">${esc(intro.badge)}</div>
    <h1 id="home-title">${esc(intro.title)} <span>${esc(intro.highlight)}</span></h1></div>
-   <img class="cover-continent" src="${coverImage}" width="1302" height="1488" alt="" fetchpriority="high">
+   <img class="cover-continent" src="${coverImage}" width="${coverWidth}" height="${coverHeight}" alt="" fetchpriority="high">
    <div class="cover-copy"><p class="project-intro-teaser">${esc(intro.desc)}</p>
    <div class="cover-actions"><a class="home-primary" href="/${lang}/atlas">${tr(lang,'Explorer l’Atlas','Explore the Atlas')} →</a>
    <a class="home-country" href="${tr(lang,'/fr/donnees/sources','/en/data/sources')}">${tr(lang,'Sources nationales','National sources')}</a></div></div>

@@ -111,10 +111,12 @@ console.log('Intitulés descriptifs FR/EN et compatibilité des anciens repères
 // is contextualised beside the respective methods and figures.
 assert.ok(!app.includes('<SectionReading')&&!app.includes('function SectionReading('));
 assert.ok(app.includes('metricLabel={tr(couche.question,lang)}'));
-const logo='translate(25.87444 21.12067) scale(0.04796)';
-assert.ok(app.includes(logo));
-assert.ok(readFileSync(new URL('../public/favicon.svg',import.meta.url),'utf8').includes(logo));
-assert.ok(readFileSync(new URL('../src/pdf/renderReport.js',import.meta.url),'utf8').includes('.04796 0 0 .04796 25.87444 21.12067 cm'));
+const {AFRICA_BRAND_FIT,AFRICA_DECORATIVE_PATH}=await import('../src/africaPreview.js');
+const logo=`translate(${AFRICA_BRAND_FIT[1]} ${AFRICA_BRAND_FIT[2]}) scale(${AFRICA_BRAND_FIT[0]})`;
+assert.ok(app.includes('AFRICA_BRAND_FIT'));
+const favicon=readFileSync(new URL('../public/favicon.svg',import.meta.url),'utf8');
+assert.ok(favicon.includes(logo)&&favicon.includes(AFRICA_DECORATIVE_PATH));
+assert.ok(readFileSync(new URL('../src/pdf/renderReport.js',import.meta.url),'utf8').includes('[brandScale,0,0,brandScale,brandX,brandY]'));
 assert.ok(!readFileSync(new URL('../src/pdf/reports.js',import.meta.url),'utf8').includes("cards(l('Interprétation','Interpretation')"));
 console.log('Alignement optique du logo web/favicon/PDF et analyses intégrées au développement.');
 

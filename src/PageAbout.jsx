@@ -1,3 +1,4 @@
+import {cartographyContext,cartographyReferences} from './data/cartographyContext.js';
 import {faireL,tr} from "./i18n/tr";
 import {remittanceContext,remittanceReferences} from "./data/remittanceContext.js";
 import Sources from "./Sources.jsx";
@@ -64,6 +65,11 @@ const TabMethodology = ({ text, lang, children, embedded=false }) => {
         {title:{fr:'Unités, dates et valeurs manquantes',en:'Units, reference years and missing values'},items:[2,4,5],wdi:true},
         {title:{fr:'Vérification et indicateurs de recherche',en:'Evidence check and research indicators'},items:[8,9]}
       ].map(group=><div key={group.title.fr}><dt>{tr(group.title,lang)}</dt><dd>{group.items.map(i=><p key={i} className="mb-1.5">{tr(methodConventions[i]?.detail,lang)}</p>)}{group.wdi&&<DispersionMillesimes lang={lang}/>}</dd></div>)}</dl>
+    </section>
+    <section id="method-cartography" className="framing-conventions dossier-anchor">
+      <h2>{tr({fr:'Choix de projection cartographique',en:'Cartographic projection'},lang)}</h2>
+      <Prose lang={lang}>{tr(cartographyContext,lang)}</Prose>
+      <Sources lang={lang} items={cartographyReferences(lang)}/>
     </section>
     
   </div>
@@ -153,6 +159,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
         <DossierIndex lang={lang} items={[
           ['method-reading','Lire un chiffre','Interpreting a figure'],
           ['method-conventions','Conventions de lecture','Reading conventions'],
+          ['method-cartography','Projection cartographique','Cartographic projection'],
           ['method-data-sources','Sources des données','Data sources'],
           ['method-contribution','Collecte locale','Local data collection'],
           ['method-privacy','Confidentialité','Privacy'],

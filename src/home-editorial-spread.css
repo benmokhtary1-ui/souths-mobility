@@ -391,7 +391,7 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
    No stacking context or decoration in maps, tables, charts or printed PDFs. */
 @media screen {
   html body :is(main#contenu,main#secours):is([data-section=home],[data-section=about]){
-    background-image:url('/filigrane-afrique.svg');
+    background-image:url('/filigrane-editorial.svg');
     background-position:center top;
     background-repeat:repeat-y;
     background-size:max(48rem,100%) auto;

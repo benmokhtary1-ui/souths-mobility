@@ -144,3 +144,11 @@ Le partage de page restitue les paramètres publics reconnus qui décrivent la s
 
 ### Découvrabilité (27 décembre)
 Les 304 pages bilingues disposent de métadonnées cohérentes en navigation et en ouverture directe. Les 78 titres de fiches de vérification sont descriptifs et neutres (le texte intégral de chaque affirmation reste visible). L'accueil HTML expose les principaux chiffres et leur contexte mondial/africain ; les références des affirmations et les accès alternatifs des fiches nationales sont conservés. L'ensemble du lot doit faire l'objet d'un déploiement groupé, puis du suivi Search Console.
+
+### État de contrôle actualisé — 27 décembre, après les dernières demandes
+La production de référence est `ade1569d7e033e69d33264ea9fe4388792027bae`. Le prochain lot contient le filigrane abstrait (non cartographique), la projection Equal Earth réellement régénérée et ses références. La projection précédente était Eckert IV, également équivalente. Les cartes et leurs repères, l'identité graphique, les exports PDF et les aperçus suivent désormais le même fond ; la convention statistique et les 54 dossiers ne changent pas.
+
+- **Technique et contenu** : vérifier à la livraison le test de rendu de chaque route, les téléchargements, les fichiers publics, les métadonnées et l'accessibilité clavier. Le correctif du comparateur déjà publié est protégé par le test de rendu du composant réel.
+- **Référencement** : propriété Search Console et sitemap déjà acceptés ; 304 URL découvertes et trois URL effectivement inspectées comme indexées au 27 décembre. La couverture globale reste en traitement ; suivi programmé, pas de nouvelle soumission à répétition.
+- **Audience** : GoatCounter configuré ; consentement et retraits testés. La mesure ne couvre pas les visiteurs ayant refusé ou bloqué les statistiques.
+- **À vérifier avec le propriétaire avant diffusion** : téléphone physique (Safari iOS / Chrome Android), choix du domaine définitif et limites Vercel, validation du texte et du visuel de lancement. Le flyer générable utilise Equal Earth ; l'ancien visuel partagé avant cette correction ne doit pas être considéré comme la version cartographique définitive. Aucun achat ni communication externe sans accord.

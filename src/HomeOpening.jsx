@@ -8,7 +8,7 @@ import {faireL} from './i18n/tr.js';
 import {homeEditorial} from './data/homeEditorial.js';
 import {readingGuide} from './data/projectGuide.js';
 import {INTRA_AFRICAIN_UA as intra, SOURCE_MONDE} from './data/mondeData.js';
-import {coverImage} from './data/homeCover.js';
+import {coverImage,coverWidth,coverHeight} from './data/homeCover.js';
 import {nationalTotals} from './data/nationalMapIndex.js';
 import './opening.css';
 import {WORLD_CONTEXT,share} from './data/globalContext.js';
@@ -69,7 +69,7 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
         <div className="cover-brand">{intro.badge}</div>
         <h1 id="home-title">{intro.title} <span>{intro.highlight}</span></h1>
       </div>
-      <img className="cover-continent" src={coverImage} width="1302" height="1488" alt="" fetchPriority="high"/>
+      <img className="cover-continent" src={coverImage} width={coverWidth} height={coverHeight} alt="" fetchPriority="high"/>
       <div className="cover-copy">
         <p className="project-intro-teaser">{intro.desc}</p>
         <div className="cover-actions">

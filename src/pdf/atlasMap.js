@@ -41,7 +41,7 @@ export function atlasMap(all,items,key,lang,unit) {
   };
 }
 
-// The generated Eckert IV paths contain only absolute M, L and Z commands.
+// The generated Equal Earth paths contain only absolute M, L and Z commands.
 export function paintAtlas(ops,colors,x,y,w,h,rgb) {
   const [left,top,vw,vh]=AFRICA_VIEWBOX.split(' ').map(Number);
   const k=Math.min(w/vw,h/vh);

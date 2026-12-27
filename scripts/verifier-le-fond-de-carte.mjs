@@ -1,12 +1,12 @@
 // LE FOND DE CARTE, VÉRIFIÉ SUR SES TRACÉS
 // ===========================================================================
 // Trois choses ne se négocient pas, et une quatrième s'est ajoutée le
-// 5 septembre 2026 :
+// 27 décembre 2026 :
 //
 //   — CINQUANTE-QUATRE États, ceux de l'Union africaine ;
 //   — le MAROC d'un seul tenant, le Sahara intégré, jamais un État à part ;
 //   — les repères tombent dans le pays qui les porte ;
-//   — la projection est Eckert IV, et la page de méthode le dit.
+//   — la projection est Equal Earth, et la page de méthode le dit.
 //
 // La troisième épreuve est la seule qui puisse détecter un décalage entre le
 // fond et ce qu'on pose dessus : une carte reprojetée dont les points seraient
@@ -72,12 +72,12 @@ const EPREUVES = [
      return n === 1 && Math.max(...ys) > 240;
    }],
 
-  ['la projection est Eckert IV',
-   () => fond.includes('Projection Eckert IV') && !fond.includes('Projection Mercator')],
+  ['la projection est Equal Earth',
+   () => fond.includes('Projection Equal Earth') && !fond.includes('Projection Mercator')],
 
   ['la page de méthode annonce la projection qu’elle emploie',
-   () => methode.includes('projetés en Eckert IV, méridien central 16° E')
-      && methode.includes('projected in Eckert IV, central meridian 16° E')
+   () => methode.includes('projetés en Equal Earth, méridien central 16° E')
+      && methode.includes('projected in Equal Earth, central meridian 16° E')
       && !app.includes('en projection Mercator,')
       && !app.includes('in Mercator projection,')],
 

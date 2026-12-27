@@ -325,8 +325,8 @@ const AfricaChoropleth = ({ indicator, lang, selectedId, onSelect, compact = fal
         })}
 
         {/* Les États trop petits pour être vus.
-            Les Seychelles occupent 1,9 × 3,9 unités sur une planche de
-            1006 × 1378 : à l’écran, une poussière. Treize pays sont dans ce cas,
+            Les Seychelles occupent environ 2 × 4 unités sur le
+            fond du continent : à l’écran, une poussière. Treize pays sont dans ce cas,
             dont Cabo Verde, Maurice, les Comores et São Tomé — l’essentiel des
             États insulaires du continent. Une carte qui les rend invisibles les
             efface de la comparaison.
@@ -901,6 +901,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
             {community ? <Sources lang={lang} items={community.sources}/> :
               PAIRED_LAYERS[couche.cle] ? <Sources lang={lang} items={PAIRED_LAYERS[couche.cle].source}/> : hint && <Sources lang={lang} items={[{label:atlasReference(couche.cle,lang) || tr(hint,lang), url:nationalLayer?L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources'):layerSource(couche.cle)}]}/>}
 
+            <p className="note-source"><a href={L('/fr/a-propos/methode#method-cartography','/en/about/method#method-cartography')}>{L('Projection Equal Earth · Natural Earth','Equal Earth projection · Natural Earth')}</a></p>
           </div>
         {/* Une couche sans destination repond ici meme : le bouton ne s’affiche
             que s’il mene reellement quelque part. */}

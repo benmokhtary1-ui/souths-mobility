@@ -103,7 +103,7 @@ import SectionSeal from './SectionSeal.jsx';
 import {PROJECT_CONTACT_EMAIL} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
-import {AFRICA_DECORATIVE_PATH,AFRICA_COUNTRY_FRAMES} from './africaPreview.js';
+import {AFRICA_DECORATIVE_PATH,AFRICA_COUNTRY_FRAMES,AFRICA_BRAND_FIT} from './africaPreview.js';
 import {censusByCountry} from './censusData';
 import { UNHCR_SOURCE } from './unhcrData';
 
@@ -991,7 +991,7 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
       <circle className="emblem-dot" cx="96" cy="50" r="6.3" fill={teinte('point', t.point)} />
       {/* Compensation optique verticale de +4,14425 unités : la masse du nord
           s'équilibre mieux avec l'Afrique australe, sans modifier l'échelle. */}
-      <g transform="translate(25.87444 21.12067) scale(0.04796)"
+      <g transform={`translate(${AFRICA_BRAND_FIT[1]} ${AFRICA_BRAND_FIT[2]}) scale(${AFRICA_BRAND_FIT[0]})`}
          fill={teinte('afrique', t.afrique)} stroke={teinte('afrique', t.afrique)}
          strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
         <path d={brandLandPath} />
@@ -2007,7 +2007,7 @@ const mapIndicators = [
 // la nature de la donnee.
 // Les États dont le tracé tombe sous le seuil de visibilité, avec le centre
 // de leur emprise. Mesuré sur les tracés plutôt que choisi : est petit ce qui
-// couvre moins de 600 unités carrées sur une planche de 1006 × 1378 — les
+// couvre moins de 600 unités carrées sur le fond normalisé — les
 // Seychelles en occupent trois. Ils sont treize, et la liste se recalcule avec
 // le fond (scripts/composer-le-fond-de-carte.mjs).
 
@@ -2054,7 +2054,7 @@ const mapIndicators = [
 // deborder la colonne (660 px), la plus haute doit rester sous 470 px pour que
 // la carte tienne dans un ecran avec son classement a cote.
 //
-// Sous Eckert IV les cadres sont plus hauts, et 135 000 en envoyait trois sur
+// Les cadres projetés sont hauts, et 135 000 en envoyait trois sur
 // cinq buter contre le plafond — l’egalite des surfaces, qui est tout l’objet
 // du reglage, s’y serait perdue en silence. 101 000 est la plus grande aire
 // sous laquelle les cinq tiennent : la plus haute (Afrique centrale, 346 x 756)
@@ -3269,7 +3269,7 @@ const lireURL = () => {
   if(legacyProject)return {lang,tab:'about',detail:lang==='en'?'project-note':'note-de-projet',rec:null,couche:null,region:null};
   const identityHash=/^#(?:identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project)$/.test(location.hash);
   if(tab==='about'&&identityHash&&(['methode','method','note-de-projet','project-note'].includes(bouts[2])||['methodologie','methodology'].includes(seg)))return {lang,tab:'about',detail:null,rec:null,couche:null,region:null};
-  const methodHash=/^#(?:methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions)$/.test(location.hash);
+  const methodHash=/^#(?:methode|method-(?:conventions|cartography|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions)$/.test(location.hash);
   if(tab==='about'&&methodHash&&!['bibliotheque','library','glossaire','glossary'].includes(bouts[2]))return {lang,tab:'about',detail:lang==='en'?'method':'methode',rec:null,couche:null,region:null};
   return {
     lang, tab:tab==='data' && ((bouts[2]==='sources'&&!['#national-comparison','#national-divergences'].includes(location.hash))||(!bouts[2] && location.hash==='#data'))?'sources':tab,
@@ -3345,7 +3345,7 @@ const ecrireURL = ({ lang, tab, detail, couche, region, rec }, remplacer = false
   const keepHash=sameTopic&&(Boolean(hash&&(document.getElementById(decodeRoute(hash.slice(1)))||Object.hasOwn(editorialAnchors,decodeRoute(hash.slice(1)))))||localAnchor||(tab==='home'&&(/^#(?:note|parcours|reading-guide(?:-title)?|story-(?:title-)?(?:history|context|geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)))||
     (tab==='about'&&(['bibliotheque','library'].includes(detail)&&/^#source-[a-z0-9-]+$/.test(hash)||['glossaire','glossary'].includes(detail)&&/^#term-[a-z0-9-]+$/.test(hash)))||
     (tab==='sources'&&(['#data','#national-sources','#source-methods','#national-lot-history','#census-coverage'].includes(hash)||/\/(donnees|data)\/sources$/.test(location.pathname)&&hash))||(tab==='atlas'&&!!detail&&((['#national-profile-sources','#national-coverage-detail','#profile-downloads'].includes(hash)||/^#national-profile-sources--(?:references|theme|category)-[a-z_]+$/.test(hash))||/^#fiche-m[1-5]$/.test(hash)||/^#national-observation-[a-z]{2}-(?:census|migration_survey_report|administrative)-\d+$/.test(hash)))||(tab==='data'&&['#comparateur','#national-comparison','#national-divergences'].includes(hash))||(corridorView&&hash==='#corridor-maps')||(['mobilites','governance'].includes(tab)&&hash==='#national-thematic-evidence')||
-    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|full-note-title|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:history|context|geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
+    (tab==='about'&&(!detail||['presentation','overview','note-de-projet','project-note','methode','method'].includes(detail))&&/^#(?:note|note-exports|telechargements|reading-contents|methode|method-(?:conventions|cartography|data-sources|contribution|privacy|exports)|producteurs-de-donnees|data-producers|qui-produit-les-donnees|who-produces-the-data|conventions-de-lecture|reading-conventions|reading-guide(?:-title)?|full-note-title|framing-evidence-title|framing-references-title|identity-panel-title|marque-sens-titre|auteur-du-projet|project-author|author-of-the-project|collaboration-et-contact|collaboration-and-contact|qui-porte-ce-projet|who-carries-this-project|story-(?:title-)?(?:history|context|geography|rights|integration|knowledge|conclusion)(?:-[a-zA-Z0-9]+)?)$/.test(hash)));
   const cible = url.pathname + url.search + (keepHash?hash:'');
   if (url.pathname===location.pathname && url.search===location.search) return;
   window.history[remplacer||(tab==='evidence'&&!detail&&current.detail===corpusManifest.claimIds[0])?'replaceState':'pushState']({lang,tab,detail,couche,region,...(sameTopic&&topic==='matrix'&&typeof history.state?.staySearch==='string'?{staySearch:history.state.staySearch}:{}),...(sameTopic&&tab==='sources'&&history.state?.nationalRegister?{nationalRegister:history.state.nationalRegister}:{})},'',cible);

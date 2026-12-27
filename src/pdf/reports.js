@@ -38,6 +38,7 @@ import { visa2026, visaSource } from '../data/visa2026.js';
 import { countryRecAffiliations } from '../data/recMembers.js';
 import { treatyLists } from '../data/treatyLists.js';
 import { stayNotes } from '../data/stayNotes.js';
+import {cartographyContext,cartographyReferences} from '../data/cartographyContext.js';
 import { methodConventions, methodNarrative } from '../data/methodConventions.js';
 import {openingNote,readingGuide} from '../data/openingNote.js';
 import {destinationDistribution2024,destinationTotal2024,destinationScopeNote,europeanAdministrativeDetail,europeanAdministrativeLimit,EURO_ADMIN_2024} from '../data/destinationDistribution.js';
@@ -333,6 +334,7 @@ export function buildReport(input,language) {
       chart(country,sorted,unit,l('Comparaison par pays','Country comparison'),key==='avoi'?100:key==='treaties'?6:null);
     }
     if(!pairInfo)cite(src);
+    doc.sources.push([l('Projection Equal Earth et méthode','Equal Earth projection and method'),site+l('fr/a-propos/methode','en/about/method')+'#method-cartography']);
     if(items.length===54){
       const ctx=globalContext(lang);const selectedContext=({stock:ctx.resident,evolution:ctx.resident,female:ctx.sex,remittances:ctx.remittances,remittances_usd_2024:ctx.remittances,refugees_hosted:ctx.refugees,idp_conflict:ctx.displacement,idp_disaster:ctx.displacement})[key];
       if(selectedContext)cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Périmètres et dénominateurs','Scope and denominators'),body:selectedContext}]);
@@ -551,12 +553,14 @@ export function buildReport(input,language) {
     // The online method contains the full conventions. Its printable edition
     // regroups them rather than repeating the same instructions ten times.
     const compactConventions=about?methodConventions.slice(0,2):[
-      {label:l('Périmètre et définitions','Perimeter and definitions'),detail:l('54 pays africains documentés dans cinq régions, contre 55 membres de l’UA. Projection Eckert IV ; les libellés issus des sources sont réconciliés par alias. Le sens juridique, statistique ou de recherche dépend de la définition du producteur. Une appartenance à plusieurs CER reste visible.','54 African countries in five regions versus 55 AU members. Eckert IV projection; source names are reconciled by aliases. Legal, statistical and research meanings depend on the producer’s definition. Overlapping REC membership remains visible.')},
+      {label:l('Périmètre et définitions','Perimeter and definitions'),detail:l('54 pays africains documentés dans cinq régions, contre 55 membres de l’UA. Projection Equal Earth ; les libellés issus des sources sont réconciliés par alias. Le sens juridique, statistique ou de recherche dépend de la définition du producteur. Une appartenance à plusieurs CER reste visible.','54 African countries in five regions versus 55 AU members. Equal Earth projection; source names are reconciled by aliases. Legal, statistical and research meanings depend on the producer’s definition. Overlapping REC membership remains visible.')},
       {label:l('Mesures et millésimes','Measures and reference years'),detail:l('AVOI sur 100 pour les pays, sur 1 pour les CER. Stocks, flux, parts et taux ne sont pas interchangeables. Une valeur manquante reste manquante. Une corrélation ne démontre pas une causalité.','AVOI out of 100 for countries and out of 1 for RECs. Stocks, flows, shares and rates are not interchangeable. Missing data stay missing. Correlation does not establish causation.')},
       {label:l('Droit, vérification et construction des indicateurs','Law, verification and indicator design'),detail:l('Signature, dépôt, entrée en vigueur et application sont distincts. Le protocole de 2018 exige quinze dépôts. Les affirmations sont formulées par l’auteur sans mesurer leur fréquence ; les douze pistes d’indicateurs sont des propositions de recherche.','Signature, deposit, entry into force and implementation are distinct. The 2018 protocol requires fifteen deposits. Claims are authored without measuring their frequency; the twelve indicator proposals are research proposals.')}
     ];
     cards(l('Conventions de lecture','Reading guide'),compactConventions.map(m=>({title:t(m.label),body:t(m.detail),note:m.value?t(m.value):undefined})));
+    if(!about)cards(l('Projection cartographique','Cartographic projection'),[{title:'Equal Earth',body:cartographyContext[lang],refs:cartographyReferences(lang)}]);
     cite('stock','visa','idp','hcr','au');
+    doc.sources.push(...cartographyReferences(lang).map(r=>[r.label,r.url]));
     doc.sources.push(...remittanceReferences.map(r=>[r.label,r.url]));
   } else if(id==='country'){
     const c=all.find(c=>c.iso2===input.iso);

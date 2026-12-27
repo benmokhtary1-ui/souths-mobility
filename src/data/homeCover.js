@@ -1,8 +1,10 @@
 // One decorative, borderless silhouette for the HTML and interactive covers.
 // The engraved lines carry no geography, data or routes.
-import {AFRICA_DECORATIVE_PATH} from '../africaPreview.js';
+import {AFRICA_DECORATIVE_PATH,AFRICA_PREVIEW_VIEWBOX} from '../africaPreview.js';
 
-const engraving = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -64 1302 1488">'+
+const [, , mapWidth,mapHeight]=AFRICA_PREVIEW_VIEWBOX.split(' ').map(Number);
+export const coverWidth=mapWidth+280,coverHeight=mapHeight+94;
+const engraving = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -64 '+coverWidth+' '+coverHeight+'">'+
   '<defs>'+
   '<linearGradient id="land" x1="0" y1=".05" x2=".88" y2=".9">'+
   '<stop stop-color="#f8dfac"/><stop offset=".34" stop-color="#acdcb6"/><stop offset=".72" stop-color="#56b890"/><stop offset="1" stop-color="#31876e"/></linearGradient>'+

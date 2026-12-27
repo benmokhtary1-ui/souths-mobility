@@ -12,23 +12,17 @@
 //     intérieur au lieu de le masquer. Aucune ligne ne subsiste à l'intérieur
 //     du pays, et le Sahara n'apparaît jamais comme un État.
 //
-// La projection est un paramètre, et c'est le seul. Le fond était en Mercator,
-// qui gonfle les latitudes hautes : sur une carte de l'Afrique, cela donne au
-// Maghreb plus de place que sa superficie ne lui en vaut. Il est en Eckert IV
-// depuis le 5 septembre 2026 — équivalente, les aires y sont conservées.
+// Projection de production : Equal Earth (Šavrič, Patterson et Jenny),
+// une projection équivalente. La géométrie des 54 pays, les cadrages,
+// les repères et les silhouettes décoratives partagent le même calcul.
+// Les anciennes projections ne sont conservées qu'en option de comparaison.
 //
-// Le prix de ce choix est mesuré plus bas, là où les projections sont définies :
-// Eckert IV est faite pour des planisphères, et sur l'équateur elle étire le
-// nord-sud d'un quart. Albers, équivalente elle aussi mais calée sur l'Afrique,
-// tient les aires ET la forme ; elle est à une option de distance.
-//
-//   node scripts/composer-le-fond-de-carte.mjs            (Eckert IV, en place)
-//   node scripts/composer-le-fond-de-carte.mjs --albers   (équivalente ET fidèle)
-//   node scripts/composer-le-fond-de-carte.mjs --mercator (l'ancienne, pour comparer)
+//   node scripts/composer-le-fond-de-carte.mjs      (Equal Earth)
+//   node scripts/composer-le-fond-de-carte.mjs --compare
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { geoPath } from 'd3-geo';
-import { geoMercator, geoAlbers } from 'd3-geo';
+import { geoMercator, geoAlbers, geoEqualEarth } from 'd3-geo';
 import { geoEckert4 } from 'd3-geo-projection';
 import { feature, merge } from 'topojson-client';
 import { countryData } from '../src/data/countries.js';
@@ -79,34 +73,20 @@ const collection = { type: 'FeatureCollection', features: traits.map((t) => ({ t
 const LARGEUR = 1006;
 const MARGE = 8;
 
-// LE MÉRIDIEN CENTRAL. Eckert IV est pseudocylindrique : un seul méridien est
-// droit, et les autres se courbent d'autant plus qu'ils s'en éloignent. Laissé
-// à Greenwich, il aurait couché toute la façade orientale, qui va jusqu'à
-// 58° E. On le pose à 16° E, la médiane de l'étendue cartographiée
-// (-25,34° à 57,79°), ce qui répartit la courbure entre les deux façades.
+// Le méridien central est placé à 16° E, la médiane de l'étendue, pour
+// répartir la courbure des méridiens entre les deux façades du continent.
 const MERIDIEN = 16;
-
-// TROIS PROJECTIONS, ET CE QUI LES SEPARE.
-//
-// Eckert IV est equivalente : elle conserve les aires, ce que Mercator ne fait
-// pas. Elle est faite pour des planisphères, et sur l'equateur elle etire le
-// nord-sud : mesuree sur la masse continentale africaine, elle rend 1345 de
-// haut pour 1000 de large, quand le terrain donne 1070 pour 1000. C'est un
-// quart de trop.
-//
-// Albers, equivalente elle aussi mais conique et calee sur deux paralleles
-// choisis pour l'Afrique (-18 et 24), donne 1077 pour 1000 : les aires ET la
-// forme. C'est le choix classique d'une carte continentale, et il est ici a
-// une option de distance.
 const PROJECTIONS = {
+  equalEarth: () => geoEqualEarth().rotate([-MERIDIEN, 0]),
   eckert4: () => geoEckert4().rotate([-MERIDIEN, 0]),
   mercator: () => geoMercator(),
   albers: () => geoAlbers().rotate([-MERIDIEN, 0]).center([0, 1]).parallels([-18, 24]),
 };
 const choix = process.argv.includes('--mercator') ? 'mercator'
             : process.argv.includes('--albers') ? 'albers'
-            : 'eckert4';
-const NOMS_PROJECTION = { eckert4: 'Eckert IV', mercator: 'Mercator', albers: 'Albers' };
+            : process.argv.includes('--eckert4') ? 'eckert4'
+            : 'equalEarth';
+const NOMS_PROJECTION = { equalEarth:'Equal Earth', eckert4: 'Eckert IV', mercator: 'Mercator', albers: 'Albers' };
 const mercator = choix === 'mercator';
 const projection = PROJECTIONS[choix]();
 
@@ -257,7 +237,7 @@ const FENETRES_PLANCHES = {
 };
 
 // Une fenêtre géographique n'est pas un rectangle une fois projetée : sous
-// Eckert IV les méridiens se courbent. On échantillonne donc son pourtour et
+// Equal Earth les méridiens se courbent. On échantillonne donc son pourtour et
 // l'on prend la boîte qui l'englobe — le cadrage montre ce qu'il montrait.
 const cadrer = ([lo0, la0, lo1, la1]) => {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -379,6 +359,7 @@ const lignesPlanches = Object.entries(cadresPlanches)
 
 const corps = `${entete}
 export const AFRICA_VIEWBOX = ${JSON.stringify(viewBox)};
+export const AFRICA_PROJECTION = ${JSON.stringify(NOMS_PROJECTION[choix])};
 
 export const africaCountryPaths = ${JSON.stringify(paths)};
 
@@ -419,7 +400,17 @@ const frames=Object.fromEntries(Object.entries(paths).map(([id,d])=>{
  const margin=Math.max(x1-x0,y1-y0)*.05;
  return [id,[x0-margin,y0-margin,x1-x0+margin*2,y1-y0+margin*2].map(n=>n.toFixed(1)).join(' ')];
 }));
-writeFileSync('src/africaPreview.js','// Generated from the same source and projection as africaMapPaths.js. Decorative only.\nexport const AFRICA_PREVIEW_VIEWBOX='+JSON.stringify(viewBox)+';\nexport const AFRICA_DECORATIVE_PATH='+JSON.stringify(decorative)+';\nexport const AFRICA_COUNTRY_FRAMES='+JSON.stringify(frames)+';\n');
+// Fit the new silhouette into the emblem without stretching or changing its
+// optical centre. The same affine transform is used by SVG, favicon and PDF.
+const [dx0,dy0,dx1,dy1]=emprise(decorative);
+const k=Math.min(56/(dx1-dx0),66/(dy1-dy0));
+const brand=[k,50-k*(dx0+dx1)/2,54.2-k*(dy0+dy1)/2].map(v=>+v.toFixed(6));
+writeFileSync('src/africaPreview.js','// Generated from the same source and projection as africaMapPaths.js. Decorative only.\nexport const AFRICA_PREVIEW_VIEWBOX='+JSON.stringify(viewBox)+';\nexport const AFRICA_DECORATIVE_PATH='+JSON.stringify(decorative)+';\nexport const AFRICA_BRAND_FIT='+JSON.stringify(brand)+';\nexport const AFRICA_COUNTRY_FRAMES='+JSON.stringify(frames)+';\n');
+const [scale,tx,ty]=brand;
+const favicon=readFileSync('public/favicon.svg','utf8');
+const group=/<g class="afrique" transform="[^"]+"([^>]+)>[\s\S]*?<\/g>/;
+if(!group.test(favicon))throw new Error('Favicon emblem group missing');
+writeFileSync('public/favicon.svg',favicon.replace(group,(_,attrs)=>`<g class="afrique" transform="translate(${tx} ${ty}) scale(${scale})"${attrs}><path d="${decorative}"/></g>`));
 
 console.log(`${Object.keys(paths).length} tracés écrits, ${sommets} sommets, ${Object.keys(points).length} repères, cadre ${viewBox} (${NOMS_PROJECTION[choix]}).`);
 console.log(`${petits.length} États sous le seuil de visibilité ; les Seychelles occupent ${(seychelles[2] - seychelles[0]).toFixed(1)} × ${(seychelles[3] - seychelles[1]).toFixed(1)} unités.`);

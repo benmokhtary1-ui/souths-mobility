@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <title>Tracé abstrait décoratif</title>
+  <defs>
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#719985" stop-opacity=".025"/>
+      <stop offset=".5" stop-color="#719985" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#719985" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ad956b" stop-opacity=".02"/>
+      <stop offset=".55" stop-color="#ad956b" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ad956b" stop-opacity=".025"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#jade)" stroke-width="1.25">
+    <path d="M1240 40 C1100 22 921 78 928 218 S1117 409 1240 354"/>
+    <path d="M1240 76 C1118 59 958 104 965 225 S1133 378 1240 321"/>
+    <path d="M1240 114 C1136 96 995 132 1003 234 S1149 346 1240 288"/>
+    <path d="M-35 676 C139 634 285 731 260 864 S92 1090 -35 1055"/>
+    <path d="M-35 718 C127 681 246 760 223 870 S87 1046 -35 1019"/>
+    <path d="M-35 760 C115 728 207 790 185 876 S83 1002 -35 983"/>
+  </g>
+  <g fill="none" stroke="url(#or)" stroke-width="1">
+    <path d="M1250 203 C1117 124 1060 215 1090 307 S1230 431 1250 476"/>
+    <path d="M-40 862 C137 849 90 986 197 1089 S342 1161 410 1208"/>
+  </g>
+</svg>

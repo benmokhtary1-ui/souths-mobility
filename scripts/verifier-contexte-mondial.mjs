@@ -17,6 +17,7 @@ for(const [key,field] of [['refugees','refugees_hosted'],['conflict','idp_confli
 }
 for(const lang of ['fr','en']){
  const ctx=globalContext(lang);assert.equal(Object.keys(ctx.tiles).length,8);
+ if(lang==='en')assert.ok(ctx.resident.includes('people. The profile resident total'));
  assert.ok(ctx.labour.includes('167'));assert.ok(ctx.labour.includes(lang==='fr'?'14,3':'14.3'));assert.ok(ctx.labour.includes(lang==='fr'?'13,1':'13.1'));
  assert.ok(ctx.resident.includes(lang==='fr'?'9,5':'9.5'));
  assert.ok(ctx.refugees.includes(lang==='fr'?'29,7':'29.7'));

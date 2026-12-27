@@ -1,5 +1,5 @@
 import {paintAtlas} from './atlasMap.js';
-import {africaCountryPaths} from '../africaMapPaths.js';
+import {AFRICA_DECORATIVE_PATH,AFRICA_BRAND_FIT} from '../africaPreview.js';
 // A4 vector pages. The built-in Helvetica family and HTTPS links are used;
 // the palette and horizontal table rules follow the web visual standard.
 // Object offsets and stream lengths are byte counts: all PDF syntax stays ASCII.
@@ -54,8 +54,9 @@ function brandForm() {
   ops.push('0 J '+rgb(ringColor(70))+' rg 95.09 63.91 m 94.34 75.6 l 90.84 71.27 l 85.33 70.4 l h f');
   ops.push(rgb(ringColor(30))+' rg 95.09 36.09 m 85.33 29.6 l 90.84 28.73 l 94.34 24.4 l h f');
   ops.push(rgb('B7F5D6')+' rg '+circleArc(96,50,6.3,0,360)+' h f');
-  ops.push('q .04796 0 0 .04796 25.87444 21.12067 cm '+rgb('FFFDF9')+' rg '+rgb('FFFDF9')+' RG 4 w 1 J 1 j');
-  for(const path of Object.values(africaCountryPaths)){
+  const [brandScale,brandX,brandY]=AFRICA_BRAND_FIT;
+  ops.push('q '+[brandScale,0,0,brandScale,brandX,brandY].join(' ')+' cm '+rgb('FFFDF9')+' rg '+rgb('FFFDF9')+' RG 4 w 1 J 1 j');
+  for(const path of [AFRICA_DECORATIVE_PATH]){
     const cmds=path.replace(/([ML])(-?[\d.]+),(-?[\d.]+)|Z/g,(_,op,a,b)=>op?a+' '+b+(op==='M'?' m ':' l '):'h ');
     if(/[^.0-9mlh -]/.test(cmds))throw new Error('Unexpected emblem path');
     ops.push(cmds+'B');
@@ -364,7 +365,7 @@ export function renderReport(doc, tightFlow=false) {
     text((doc.en?'Countries in selection':'Pays sélectionnés')+'   '+m.selected,x,y+283,10,2,ink,202);
     if(m.median)text((doc.en?'Median':'Médiane')+'   '+m.median,x,y+304,10,2,teal,202);
     if(m.selected<54)text(doc.en?'Light grey · outside selection':'Gris clair · hors sélection',x,y+331,9,1,muted,206);
-    text('Eckert IV   /   Natural Earth',x,y+357,8.5,1,muted);
+    text('Equal Earth   /   Natural Earth',x,y+357,8.5,1,muted);
     y+=400;
     lines(wrap(doc.mapNote,9.5,1,width),9.5,1,muted,13);
     y+=11;

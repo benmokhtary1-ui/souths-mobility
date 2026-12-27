@@ -29,6 +29,8 @@ export const SEARCH_PAGES = [
 // Exact, already existing documentary passages. Keep the 20 primary views
 // unchanged; these are precise destinations within the continental chapter.
 export const SEARCH_ANCHORS=[
+ {tab:'about',view:'methodology',anchor:'method-cartography',title:{fr:'Equal Earth · choix de projection cartographique',en:'Equal Earth · cartographic projection'},keywords:'equal earth projection cartographie correct the map corriger la carte togolaise togo 80/307 959 superficie equal area mapping area',aliases:['Equal Earth','Correct the Map','Corriger la carte']},
+
  {tab:'governance',view:'au',anchor:'au-common-positions',title:{fr:'Positions africaines communes sur la migration',en:'Common African positions on migration'},keywords:'position commune africaine cap capmd banjul la valette valletta marrakech pacte mondial humanitaire développement migration négociations african common position development',aliases:['capmd','position africaine commune','common african position','la valette','valletta','position africaine marrakech']},
  {tab:'governance',view:'au',anchor:'au-institutions',title:{fr:'Architecture institutionnelle des migrations à l’UA',en:'AU migration institutional architecture'},keywords:'stc cts mridp comité technique spécialisé conseil exécutif pap parlement panafricain pafom ccm alec mac lmac processus process tracing institutions au governance',aliases:['stc','cts','stc-mridp','ccm','alec','lmac','mac','parlement panafricain']},
 
