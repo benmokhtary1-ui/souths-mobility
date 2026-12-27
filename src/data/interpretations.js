@@ -44,10 +44,10 @@ export function countryReading(c,lang,compact=false){
   const english=lang==='en';
   const unit=english?(Math.abs(change)===1?'person':'people'):(Math.abs(change)===1?'personne':'personnes');
   const pctChange=start>0&&change!==0&&!compact
-    ? ' ('+pct(change,start).toLocaleString(lang,{maximumFractionDigits:1,signDisplay:'always'})+(english?'%)':' %)'):'';
+    ? ' ('+pct(change,start).toLocaleString(lang,{maximumSignificantDigits:3,signDisplay:'always'})+(english?'%)':' %)'):'';
   const line=english
-    ? 'Between 1990 and 2024, the estimated number of international migrants living in the country '+(change===0?'was the same at both dates':(change>0?'rose':'fell')+' by '+count+' '+unit+pctChange)+'.'
-    : 'Entre 1990 et 2024, le nombre estimé de migrants internationaux résidant dans le pays '+(change===0?'est identique aux deux dates':(change>0?'a augmenté':'a diminué')+' de '+count+' '+unit+pctChange)+'.';
+    ? change===0?'The estimates for 1990 and 2024 are identical.':'The estimated number of international migrants living in the country '+(change>0?'rose':'fell')+' by '+count+' '+unit+pctChange+' between 1990 and 2024.'
+    : change===0?'Les estimations de 1990 et de 2024 sont identiques.':'Entre 1990 et 2024, le nombre estimé de migrants internationaux résidant dans le pays '+(change>0?'a augmenté':'a diminué')+' de '+count+' '+unit+pctChange+'.';
   if(compact)return line+(english?' These two estimates alone cannot tell us how many people arrived.':' Ces deux estimations ne permettent pas de connaître le nombre d’arrivées.');
   return line+(english
     ? 'Arrivals, departures, deaths and changes in how people are counted can all affect these estimates. Isolating the effect of a border policy requires further evidence.'
@@ -69,8 +69,8 @@ export function readingFor(key,lang,scope=all){
     }
     case 'contraintes':
       return read(L('Accueil des réfugiés et accès aux services','Refugee reception and access to services'),
-        L('Pour 2024, les '+refugees.length+' pays pour lesquels le HCR publie une valeur totalisent '+f(sum(refugees))+' réfugiés. Les deux pays sans observation restent hors du calcul. Ce total situe les personnes accueillies. Il ne dit rien des moyens dont disposent les communes où elles vivent.',
-          'The '+refugees.length+' countries with UNHCR data for 2024 account for '+f(sum(refugees))+' refugees. Two countries lack an observation. The total locates those hosted but tells us little about the resources of the municipalities where they live.'),
+        L('En 2024, les données du HCR disponibles pour '+refugees.length+' des '+all.length+' pays étudiés font état de '+f(sum(refugees))+' réfugiés accueillis. Ce total ne permet pas de savoir de quels moyens disposent les communes d’accueil.',
+          'UNHCR figures for 2024 cover '+refugees.length+' of the '+all.length+' countries studied. Together they hosted '+f(sum(refugees))+' refugees. The total tells us little about the resources available to the municipalities where people settled.'),
         L('Pour évaluer la protection, il faut aussi documenter le délai d’enregistrement et l’accès à l’école ou aux soins dans les localités d’accueil.','Assessing protection also requires local evidence on registration delays and access to schools and health care.'),hcr);
     case 'travail': {
       const first=labourSeries[0],last=labourSeries.at(-1);
