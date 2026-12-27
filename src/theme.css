@@ -1564,12 +1564,7 @@ main[data-section] {
 @media (prefers-reduced-motion: reduce) { .choro-pays { transition: none; } }
 
 /* ---------- Mouvement : une seule regle, valable partout ------------------ */
-/* J'avais neutralise le mouvement composant par composant. Mesure faite :
-   26 regles animees y echappaient encore — les utilitaires Tailwind
-   (.transition-all, .transition-colors...) et les transitions posees en style
-   en ligne. Une regle globale les couvre toutes, y compris celles qu'on
-   ajoutera demain. Le !important est ici legitime : il doit battre le style
-   en ligne, qu'aucun selecteur ne peut surclasser autrement.                 */
+/* Respecter la préférence de mouvement réduit, transitions en ligne et utilitaires compris. */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2423,13 +2418,7 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
   background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 0) !important;
   background-size: 32px 32px !important;
 }
-/* PAS DE `scroll-behavior: smooth` ICI, ET C EST DELIBERE.
-   Mesure faite : avec le glissement, le sommaire ne conduit plus nulle part
-   dans le volet de rendu — l affectation de `scrollTop` reste sans effet, tout
-   comme `scrollTo({ behavior: 'smooth' })`. Sans lui, elle aboutit a chaque
-   fois. Un sommaire qui n emmene pas ou il dit vaut moins qu un saut sec, et je
-   n ai aucun moyen de verifier ici que le glissement se comporterait mieux
-   ailleurs. Un lien d ancre saute ; celui-ci saute aussi.                    */
+/* Navigation par ancres : conserver le défilement direct pour que les liens profonds restent fiables. */
 
 .fiche-mvt {
   padding: var(--pas-3) var(--pas-carte) var(--pas-4);
@@ -2474,18 +2463,7 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
 }
 .fiche-mvt:first-of-type { border-top: 0; }
 
-/* ---------- LE CHIFFRE REÇOIT UNE ASSISE ----------------------------------
-   J’ai d’abord essayé un grand folio fantôme derrière chaque ouverture — un
-   « 01 » de 132 px en teinte à quatre pour cent, à la manière d’un folio
-   d’imprimeur. Mesure faite : il tombe exactement sur le libellé du mouvement,
-   à 857 px du bord dans une colonne de 1 012, et le descendre le mettait
-   derrière la donnée. Un décor qui doit choisir entre couvrir le titre et
-   couvrir le chiffre ne vaut pas d’être posé.
-
-   La présence va donc là où elle sert : sous les chiffres. Chaque mesure
-   repose sur un lavis très pâle, bordé d’un filet d’accent à gauche — le
-   nombre cesse de flotter sur le papier, et l’œil trouve où atterrir sans
-   qu’aucune ligne de plus ait été ajoutée.                                  */
+/* Les indicateurs reposent sur un fond pâle et un filet d'accent, sans décor qui chevauche les chiffres. */
 /* Les TROIS chiffres de tête la partagent, et elle n’est écrite qu’une fois.
    Le compte des six textes l’avait déjà ; l’évolution en deux points ne
    l’avait pas, et c’est pourtant le chiffre qui OUVRE la fiche — le stock
@@ -2908,29 +2886,7 @@ main[data-section='atlas'] > div > * + * { margin-block-start: 1.75rem !importan
   hyphens: auto;
 }
 
-/* ---------- LA JUSTIFICATION S'ARRÊTE OÙ LA COLONNE DEVIENT ÉTROITE --------
-   Relevé sur les sept sections : 121 paragraphes justifiés sur des colonnes de
-   moins de 340 px — une quarantaine de signes par ligne. À cette largeur, la
-   justification n'aligne plus, elle creuse : une rivière par ligne, visible
-   d'un coup d'œil sur la bibliothèque et sur toutes les grilles de cartes.
-
-   Le critère est la LARGEUR, et rien d'autre. J'ai d'abord essayé « dans une
-   case de grille », qui se sélectionne en CSS ordinaire — mais la mesure a
-   montré que 41 paragraphes pleine mesure, jusqu'à 923 px, vivent eux aussi
-   dans une grille et auraient perdu leur justification sans raison. Seule une
-   requête de conteneur lit une largeur ; c'est donc elle, et elle seule.
-
-   `container-type: inline-size` sur une case de grille ne change pas sa
-   largeur — c'est la piste de la grille qui la fixe — mais rend cette largeur
-   interrogeable. 26 rem valent 416 px : au-dessus, la justification tient ;
-   en dessous, le fer à gauche. Le seuil est celui que la mesure a montré, pas
-   un chiffre rond choisi d'avance.
-
-   Le sélecteur ci-dessous est le MÊME que celui de la règle de justification,
-   au caractère près. Écrit plus court, il perdait : `@container` est une
-   condition, pas un poids, et la règle de justification pèse ses six `:not()`.
-   À égalité de spécificité, c'est l'ordre qui tranche — et celle-ci vient
-   après.                                                                    */
+/* La justification dépend de la largeur réelle du conteneur. Sous 26 rem, aligner la prose à gauche pour éviter les espaces excessifs ; conserver la spécificité du sélecteur principal. */
 /* PAS SUR CE QUI SE DIMENSIONNE PAR SON RAPPORT.
    Regression mesuree, et grave : la carte du continent passait de 616 px de
    haut a 150. Un SVG a viewBox tire sa hauteur de son rapport intrinseque
@@ -3841,19 +3797,7 @@ th[aria-sort]:last-child .tri-col { justify-content: flex-end; }
 th[aria-sort="descending"] .tri-col,
 th[aria-sort="descending"] .tri-compte { color: var(--accent-deep); }
 
-/* ---------- L'ANCRE DE CITATION -------------------------------------------
-
-   Un pied-de-mouche au bout du titre. Il reste VISIBLE, simplement discret — il
-   n'apparaît pas au survol.
-
-   C'était pourtant la première idée, et elle était mauvaise : sur un écran
-   tactile, il n'y a pas de survol. Une affordance qui ne se révèle qu'au passage
-   de la souris n'existe tout simplement pas pour une bonne part des lecteurs, et
-   sur un site qu'on cite, c'est la fonction même qui disparaît. Un signe posé à
-   38 % se lit quand on le cherche et se tait quand on lit.
-
-   Au clic, le lien passe dans le presse-papiers et le signe devient une coche —
-   une confirmation qui vit dans le geste, sans boîte de dialogue.           */
+/* Les titres conservent des identifiants stables pour la citation et les liens profonds. */
 :is(main, .reader) :is(h2, h3):has(> .ancre) { position: relative; }
 
 /* Le pied-de-mouche a été retiré des titres : son style n'a plus d'objet.
@@ -4198,23 +4142,7 @@ main[data-section] ::selection { background: var(--accent-soft); color: var(--ac
    active elle s'en remplit. Un cran plus grande qu'avant — 40 px au lieu de 37,
    corps 13 au lieu de 12 — parce qu'un contrôle se vise autant qu'il se lit. */
 
-/* Le cadre du groupe : un rectangle net autour de pastilles rondes.
-
-   C'est le contraste que Yassine a repéré dans Ressources et qu'il veut partout :
-   « les boutons étaient ronds… et autour il y avait une bordure rectangle ».
-   Il tenait à un accident — une règle qui attrapait au passage le conteneur par
-   ses utilitaires Tailwind — et il a disparu quand la classe a été renommée.
-   Il est donc posé ici de façon délibérée, et étendu à tous les groupes de
-   contrôles du site plutôt qu'à un seul.
-
-   Angles vifs sur le cadre, angles pleins sur les pastilles : la forme dit la
-   différence entre le contenant, qui délimite, et le contenu, qui se choisit.
-
-   Le cadre est COLLÉ aux boutons. J'avais d'abord posé 6,4 px de rembourrage
-   intérieur ; ce n'était pas ça — « c'était collé au bouton, juste ça ». Le
-   filet suit le contour des pastilles à un pixel près, et c'est de cette
-   tension-là que vient l'effet : le rectangle serre le rond. Une marge le
-   relâcherait et en ferait une boîte ordinaire. */
+/* Cadre rectangulaire ajusté au contour des boutons arrondis, commun aux groupes de contrôles. */
 :is(main, .reader) .bascule-groupe {
   background: transparent !important;
   gap: .5rem;
@@ -4268,14 +4196,7 @@ main[data-section] ::selection { background: var(--accent-soft); color: var(--ac
 :is(main, .reader) .bascule-groupe:not(.grid) { display: flex; align-items: center; }
 
 
-/* L'actif porte la teinte de la section.
-
-   Premier jet fautif : j'avais ajouté `.bg-white` à cette liste, en croyant que
-   Tailwind la posait sur l'onglet choisi. C'est l'inverse — dans les filtres de
-   Ressources, `bg-white` marque l'état au repos. La règle coloriait donc seize
-   boutons sur dix-neuf. Les contrôles qui n'annonçaient leur état que par une
-   couleur écrite dans leur classe, ou par un style en ligne, portent désormais
-   un attribut qui le dit ; c'est le seul signal que cette règle lit. */
+/* L'état actif suit les attributs sémantiques ; une classe de fond seule ne signale pas une sélection. */
 :is(main, .reader) :is(.bascule, .couche-btn):is(
   [data-actif='true'], [aria-pressed='true'], [aria-selected='true']
 ) {
@@ -4582,12 +4503,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
 
    L'ecart revient donc au pas de l'echelle, et une seule fois : la pile
    flexible porte le sien, les autres conteneurs gardent la marge.          */
-/* LA FICHE PAYS N EST PAS UNE PILE DE BLOCS. Cette regle ecarte les blocs
-   d une section de 40 px. Appliquee au dialogue du profil, elle ecartait son
-   EN-TETE de son corps, et son corps de son PIED : quatre-vingts pixels perdus
-   sur une fiche qui n en avait que 586 pour lire, et — depuis que le corps est
-   passe au papier quand la boite reste au gris — deux bandes grises visibles en
-   travers. Les trois parties d un dialogue se touchent, un filet les separe. */
+/* Les marges de section ne s'appliquent pas aux trois zones de la fenêtre de profil. */
 :is(main, .reader) > *:not([class*="space-y-8"]):not(.fiche-boite) > * + * { margin-block-start: var(--pas-4); }
 
 /* --- Les filets de separation : une seule epaisseur, une seule teinte ---- */
@@ -4674,33 +4590,9 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    cartes des deux panneaux deviennent les éléments d'UNE grille, celle du
    conteneur, et se rangent toutes ensemble. Le panneau ne sert plus qu'à dire
    quel volet les porte. */
-/* Les cartes d'un volet se suivent, et rien de plus.
+/* Les cartes d'un profil restent dans un flux continu, sans découpe multicolonne ni habillage imposé. */
 
-   Deux essais ont été faits à l'aveugle, panneau du navigateur en panne, et tous
-   deux ont empiré les choses :
-
-     — le flux multicolonne. Une carte que le sélecteur `break-inside: avoid`
-       ne couvrait pas se retrouvait COUPÉE EN DEUX entre deux colonnes. C'est
-       le pire défaut possible sur une fiche de données.
-     — l'unification des habillages en `!important` : filet d'accent imposé à
-       toutes les cartes, y compris les listes de registres et les blocs
-       narratifs, et titres forcés en flex. Beaucoup trop brutal.
-
-   On revient donc à ce qui ne peut pas casser : une pile. Chaque carte prend la
-   largeur du volet, dans l'ordre, avec l'air d'une carte entre elles. Ça défile
-   sur les volets fournis, et c'est assumé — la clarté passe avant l'économie de
-   hauteur, il l'a dit deux fois.
-
-   Rien ne sera retouché ici avant d'avoir pu le REGARDER.                    */
-
-/* Et les deux grilles intermédiaires disparaissent de la même façon. Tant qu'elles
-   existaient comme boîtes, chacune ne prenait qu'UNE colonne du volet et ses
-   cartes s'y empilaient dedans — la grille des rubriques repassait à 348 px de
-   large et le volet à 1 192 px de haut.
-
-   Effacées, toutes les cartes d'un volet — rubriques, encadrés, registres —
-   deviennent les éléments d'une seule grille. C'est ce qu'il demande depuis le
-   début : des fiches nettes, côte à côte, de même poids. */
+/* Les cartes de rubrique partagent la grille du volet sans conteneur intermédiaire restrictif. */
 
 /* La phrase d'entrée du volet. Un volet qui s'ouvre sur un tas de cartes
    n'apprend rien : il faut d'abord dire à quelle question on répond. Elle prend
@@ -4726,14 +4618,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    seuil : on baisse le seuil, on ne touche ni au corps, ni au rembourrage, ni à
    la matière des cartes. */
 
-/* Le CHROME de la fenêtre, pas son contenu.
-
-   L'entête prend 173 px et le pied 103 : 276 px de cadre pour 855 px de fenêtre,
-   soit un tiers avant qu'une donnée ne s'affiche. Ils portent un drapeau, un nom
-   de pays, sept boutons et deux exports — leur rembourrage vertical peut passer
-   d'un cran sans que rien ne se resserre dans les cartes, qui gardent leurs
-   24 px. C'est la seule chose que je m'autorise ici : l'encadrement, jamais la
-   matière. */
+/* Compacter les marges du cadre de la fenêtre de profil sans réduire la lisibilité des données. */
 .reader > div > div:first-child,
 .reader > div > div:last-child { padding-block: var(--pas-2) !important; }
 .reader > div > div:first-child { gap: var(--pas-2) !important; }
@@ -5226,16 +5111,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    elle qui gagnerait, et la légende sortait de l’écran de 177 px. */
 
 
-/* Un titre ne se justifie pas
-   -------------------------------------------------------------------------
-   « Évite de justifier les titres — dans Données tu as justifié les un, deux,
-   trois. » Trente et une étiquettes et titres héritaient du `text-justify` de
-   leur bloc. Sur trois mots, la justification écarte les mots jusqu'au bord :
-   « Les plus longues interruptions » devenait une ligne trouée.
-
-   La justification sert la prose suivie, où elle a des lignes pleines à
-   régler. Elle ne sert rien sur un libellé. Les alignements posés à dessein
-   — centré, à droite — ne sont pas touchés. */
+/* Justification réservée à la prose suivie ; préserver l'alignement explicite des titres et libellés. */
 :is(main, .reader) :is(h1, h2, h3, h4, h5, h6, .surtitre, dt, caption, figcaption):not(.text-center):not(.text-end):not(.text-right) { text-align: start; }
 
 /* Selecting a different claim changes its text immediately. The selected
@@ -5448,23 +5324,7 @@ main .barre-section { order: 99; margin-top: calc(-1 * var(--pas-2)); }
    qu on centre, libelle compris : le couple reste solidaire et se pose sur
    l axe de la page.  permet de designer un parent par ce qu il
    contient, ce qu aucun selecteur ne savait faire avant. */
-/* CETTE RÈGLE EST INOPÉRANTE SUR CERTAINES RANGÉES, ET C’EST TRÈS BIEN AINSI.
-   Mesuré sur Vérification : la rangée « Robustesse » fait 909 px dans une
-   colonne de 1 271, celle de « Classer par » 306. Ajustées à leur contenu,
-   elles n’ont aucune place à répartir : `justify-content` y est lu et sans
-   effet.
-
-   J’ai essayé d’y remédier par `width: 100%`, et c’était une faute. Ces deux
-   rangées ne sont pas seules dans la colonne : elles sont deux filtres parmi
-   d’autres dans une barre d’outils de 1 020 px, posés côte à côte. Leur donner
-   toute la largeur centrait bien chacune — en poussant ses voisines et en
-   cassant la barre. Le remède était pire que le défaut, et le défaut n’en est
-   pas un : un filtre qui suit son voisin est à sa place.
-
-   La règle reste donc telle quelle. Elle centre ce qui est seul dans sa
-   colonne — le carrousel, les onglets d’À propos — et ne fait rien sur ce qui
-   partage sa ligne. Les bandes à icônes, elles, sont centrées par
-   `.barre-section` juste au-dessus, et le sont sur les six sections.        */
+/* Centrer les groupes autonomes sans forcer les filtres voisins à occuper toute la largeur. */
 :is(main, .reader) :is(div, nav, header, p):has(> .bascule-groupe), :is(main, .reader) :is(div, nav, header, p):has(> .carrousel-commandes) {
   justify-content: center;
 }
@@ -5766,31 +5626,7 @@ nav .max-w-7xl.overflow-x-auto > * { justify-content: center; }
   color: var(--ink-mute);
 }
 
-/* ---------- LE TITRE DE SECTION PORTE LA COULEUR DE SA SECTION -----------
-   La teinte de section vivait dans le bandeau d ouverture, les marques des
-   graphiques, les termes du glossaire, le filet des apartes et les boutons
-   d export. Mesure sur les sept sections : de 4,4 pour cent des elements sur
-   Mobilites a 17,7 sur Verification, presque toujours en texte, rarement en
-   filet, quasi jamais en fond.
-
-   Ce qu elle ne marquait pas, c est le TITRE DE SECTION : l element le plus
-   repete de chaque page, et celui qui ouvre chaque moment de lecture. Il
-   prend donc le filet d accent, qui est l idiome du site partout ailleurs --
-   les chiffres de la fiche pays, le compte des ratifications, les rubriques
-   du glossaire, la reserve. Deux pixels, trente-six de long.
-
-   LE SELECTEUR VISE LE ROLE, PAS L ORTHOGRAPHE. Premier jet fautif : il citait
-   la liste de classes canonique, et le filet ne tombait que sur onze titres
-   sur vingt-neuf -- Accueil, Atlas et Gouvernance n en portaient aucun. Il
-   aurait introduit une incoherence au lieu d en lever une. La mesure a montre
-   pourquoi : quinze orthographes de <h2> coexistent dans la source, mais la
-   couche d interception les rend TOUTES a vingt-six pixels. Le role est donc
-   deja uniforme a l ecran, et c est lui qu on vise.
-
-   Trois exceptions, et elles se justifient. Le nom du pays, dans l en-tete de
-   sa fiche, est deja marque par son drapeau. Un titre centre ne peut pas
-   porter un filet cale a gauche. Et sur fond sombre, l accent tombe dans
-   l encre : c est son cran clair qui prend le relais. */
+/* Les titres de section portent un filet d'accent commun, ciblé par rôle plutôt que par variantes de classes. */
 :is(main, .reader) h2.font-serif:not(.text-center):not(.uppercase) {
   position: relative;
   padding-top: .8rem;

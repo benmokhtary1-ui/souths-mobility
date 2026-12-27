@@ -18,7 +18,7 @@
 //   · var(), calc(), clamp(), %, auto — déjà tenus par ailleurs.
 //
 // L'ARRONDI. Au pas le plus proche, et à égalité VERS LE BAS : 12 → 8, 20 → 16,
-// 32 → 24. C'est le sens qu'il demande — l'espace de haut en bas est ce qui
+// 32 → 24. Cette règle distingue les espacements verticaux et horizontaux — l'espace de haut en bas est ce qui
 // rallonge les pages pour rien.
 //
 //   node scripts/ranger-les-espaces.mjs            (relevé seul)

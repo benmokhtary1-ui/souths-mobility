@@ -8,7 +8,7 @@ export const cartographyContext={
 export function cartographyReferences(lang='fr'){
  return [
  {label:'Šavrič, Patterson & Jenny (2019) · The Equal Earth map projection',url:'https://doi.org/10.1080/13658816.2018.1504949'},
- {label:lang==='fr'?'UA · Assembly/AU/Dec.959(XXXIX) · février 2026, § 12':'AU · Assembly/AU/Dec.959(XXXIX) · February 2026, para. 12',url:lang==='fr'?'https://au.int/sites/default/files/decisions/46188-Assembly_Decisions_31_March_F.pdf#page=40':'https://au.int/sites/default/files/decisions/46188-Assembly_Decisions_31_March_E.pdf#page=38'},
+ {label:lang==='fr'?'UA · Assembly/AU/Dec.959(XXXIX) · février 2026, § 12':'AU · Assembly/AU/Dec.959(XXXIX) · February 2026, para. 12',url:lang==='fr'?'https://au.int/sites/default/files/decisions/46188-Assembly_Decisions_31_March_F.pdf#page=40':'https://au.int/sites/default/files/decisions/46188-Assembly_Decisions_31_March_E.pdf#page=39'},
  {label:lang==='fr'?'ONU · A/RES/80/307 · 4 septembre 2026, §§ 3 et 5':'UN · A/RES/80/307 · 4 September 2026, paras. 3 and 5',url:'https://digitallibrary.un.org/record/4127777/files/A_RES_80_307-'+(lang==='fr'?'FR':'EN')+'.pdf#page=4'},
  {label:lang==='fr'?'Commission de l’UA · initiative togolaise, 4 septembre 2026':'AU Commission · Togo-led initiative, 4 September 2026',url:lang==='fr'?'https://au.int/fr/pressreleases/20260904/communique-du-president-sur-ladoption-de-la-resolution-correct-map':'https://au.int/en/pressreleases/20260904/communique-auc-chairperson-adoption-correct-map-resolution'}
  ];

@@ -1,5 +1,5 @@
 // Maintained checks of currently published data and functionality.
-// Historical editorial snapshots remain available via verifier:historique.
+// Historical editorial snapshots remain available under audits/.
 import { spawnSync } from 'node:child_process';
 const scripts = [
   'verifier-le-fond-de-carte','verifier-les-regles','confronter-les-versions',

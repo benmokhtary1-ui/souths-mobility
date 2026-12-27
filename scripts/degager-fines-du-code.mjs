@@ -64,7 +64,7 @@ while (i < src.length) {
 
   // Un commentaire est de la prose, pas du code. Ceux de ce depot sont ecrits en
   // francais et soignes — leurs guillemets portent legitimement une fine. Le
-  // premier jet du script les nettoyait aussi : il abimait 45 lignes de prose
+  // un nettoyage non borné les modifiait aussi : il abimait 45 lignes de prose
   // pour rien.
   if (ou === 'ligne') {
     if (c === '\n') { pile.pop(); out.push(c); i++; continue; }

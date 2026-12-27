@@ -654,9 +654,7 @@ const useAncresDeCitation = (lang, tab) => {
             history.replaceState(history.state,'',location.pathname+location.search+'#'+id);
           }
         }
-        // Le signe visible a été retiré à la demande : le titre porte son
-        // identifiant, rien de plus. L'ancrage profond continue de fonctionner —
-        // c'est l'identifiant qui le porte, pas le bouton.
+        // Les liens profonds ciblent directement l'identifiant stable du titre.
       }
     };
 
@@ -2380,25 +2378,7 @@ const Chapitre = ({children}) => <div className="chapitre"><div className="chapi
 // de question une consequence visible, au-dela du repeignage de la carte.
 
 
-// La refonte de la fiche pays a été retirée, à sa demande.
-//
-// Elle avait remplacé les trois vues du rapport par sept volets, puis quatre,
-// avec des cartes de rubrique, une barre de bascule et des amorces. Chaque
-// passe a été rejetée, et la dernière série de corrections a été faite à
-// l’aveugle — le panneau du navigateur ne répondait plus — ce qui n’a fait
-// qu’aggraver les choses : « c’était beaucoup mieux avant qu’on ne touche quoi
-// que ce soit, et j’avais demandé un truc simple, rien de plus ».
-//
-// La fenêtre du rapport est donc revenue à son état d’avant, reprise dans le
-// dépôt (commit f6e28f3) : trois vues, Démographie — Géographie & Flux —
-// Économie & Droits, pilotées par `modalView`.
-//
-// Ce qui a été gardé de la passe, parce que ce sont des corrections et non des
-// partis pris : le plancher d’interligne des grands chiffres (ils débordaient
-// de trois pixels), la frise des recensements en grille adaptative (les dates
-// débordaient de vingt-quatre pixels sur leur voisine), et --degrade rendu
-// disponible à :root pour que ce qui vit hors de <main> puisse s’y appuyer.
-
+// Les liens de couche pointent vers la documentation de l'indicateur courant.
 const layerSource = key => {
   if(key.startsWith('national-'))return '/fr/donnees/sources#national-sources';
   if (opinionLayers.some(o=>o.cle===key)) return voicesURL+'#page=15';

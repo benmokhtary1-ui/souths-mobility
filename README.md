@@ -74,7 +74,7 @@ une donnée européenne lue par Genève.
 | [`audits/`](audits/README.md) | les rapports historiques datés et contrôles |
 | `donnees-sources/` | les fichiers primaires des institutions |
 | `outils/` | les générateurs Python |
-| `CHANTIER.md` | la file de travail, cochée à mesure |
+| `LANCEMENT.md` | la préparation de la diffusion et ses vérifications |
 
 ## Licence
 

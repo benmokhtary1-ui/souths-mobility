@@ -1,6 +1,6 @@
 // LES PHRASES QUI EN DISENT PLUS QU'ELLES NE SAVENT
 // ===========================================================================
-// La consigne du site est d'être neutre et réaliste plutôt qu'avantageux : les
+// La ligne éditoriale du site est d'être neutre et réaliste plutôt qu'avantageux : les
 // formulations trop assurées décrédibilisent, y compris — surtout — quand elles
 // défendent une cause juste. Une plateforme qui existe pour contrer des récits
 // réducteurs ne peut pas se permettre d'en produire.

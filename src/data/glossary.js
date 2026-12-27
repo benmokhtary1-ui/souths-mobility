@@ -3,6 +3,7 @@
 // pour les agregats statistiques.
 
 import { Globe, Users, ShieldAlert, MapPin, Briefcase, Brain, Landmark } from 'lucide-react';
+import { authorThesis } from './authorThesis.js';
 
 export const glossaryData = [
   {
@@ -493,7 +494,7 @@ export const glossaryData = [
         en_term: "National In-Between",
         fr: "Concept proposé par Yassine Ben Mokhtar pour analyser la manière dont les administrations nationales interprètent et mettent en œuvre des engagements continentaux ou régionaux.",
         en: "A concept proposed by Yassine Ben Mokhtar to study how national administrations interpret and implement continental or regional commitments.",
-        source: {"fr":"Ben Mokhtar, Y. (2026). E pluribus unum. Université internationale de Rabat.","en":"Ben Mokhtar, Y. (2026). E pluribus unum. Université internationale de Rabat."}
+        source: {fr:authorThesis.ref, en:authorThesis.refEn}
       },
       {
         term: "Capabilités de mouvement",

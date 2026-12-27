@@ -26,11 +26,11 @@ Base effectivement publiée : `b6db24f799699f4fcf7236fccc5f0fc1765d4237` (Vercel
 
 ## Jour J (séquence à respecter)
 
-1. Finaliser l'adresse publique : utiliser l'origine Vercel actuellement fonctionnelle ou raccorder un domaine choisi par Yassine ; ne pas changer de domaine sans décision, et vérifier limites Vercel, DNS/HTTPS, redirections, canonicals, sitemap, liens de citation et profil GoatCounter après changement.
-2. Vérifier la version candidate localement, puis publier une seule fois sur consentement de Yassine ; contrôler la production réelle (accueils, note de projet, gouvernance, pays, téléchargement compression, vrai 404). Maintenir l'ancien commit connu comme point de restauration.
+1. Finaliser l'adresse publique : utiliser l'origine Vercel actuellement fonctionnelle ou raccorder un domaine définitif validé ; ne pas changer de domaine sans décision, et vérifier limites Vercel, DNS/HTTPS, redirections, canonicals, sitemap, liens de citation et profil GoatCounter après changement.
+2. Vérifier la version candidate localement, puis publier une seule fois après validation de publication ; contrôler la production réelle (accueils, note de projet, gouvernance, pays, téléchargement compression, vrai 404). Maintenir l'ancien commit connu comme point de restauration.
 3. Faire un essai sur téléphone physique (iOS/Safari et Android si possible), réseau mobile et copie/partage vers une application ; les simulations Chromium ne remplacent pas cette vérification. Tester le QR et les aperçus sociaux avec l'adresse finale.
 4. Valider la conformité de la notice de confidentialité selon les obligations applicables ; suivre les limites Vercel et la mesure facultative, sans publicité ni achats automatiques.
-5. Après validation FR, produire la version EN du flyer/draft ; tester un lien de campagne identifié par canal. Ne pas diffuser sans décision de Yassine. Search Console : la propriété existante est confirmée, le sitemap accepté ; les 304 pages découvertes ne sont pas automatiquement 304 pages indexées. Contrôler indexation, erreurs et trafic au fil des jours.
+5. Après validation FR, produire la version EN du flyer/draft ; tester un lien de campagne identifié par canal. Ne pas diffuser sans validation de diffusion. Search Console : la propriété existante est confirmée, le sitemap accepté ; les 304 pages découvertes ne sont pas automatiquement 304 pages indexées. Contrôler indexation, erreurs et trafic au fil des jours.
 
 ## Maintenance et performance — seconde passe du 27 décembre
 
@@ -40,3 +40,10 @@ Base effectivement publiée : `b6db24f799699f4fcf7236fccc5f0fc1765d4237` (Vercel
 - **Accès et rendu** : tests de navigation sur les 304 routes FR/EN, sans débordement, erreur de rendu ou canonical incorrect. Comparaison du premier écran sur 32 configurations de lecture : géométrie et présentation identiques. Les libellés accessibles sont alignés avec les contrôles visibles (marque, matrice des traités, navigation mobilité, sens inverse des liaisons, téléchargements nationaux, citations, carrousel des affirmations). Les contrôles automatisés ne remplacent pas un essai sur téléphone physique.
 - **GitHub** : 91 branches à l'inventaire, dont main, quatre branches ancêtres intégralement présentes dans main, 86 branches divergentes. Ne pas supprimer les branches divergentes ou les archives historiques sans comparaison de leurs changements. Les anciennes propositions d'intégration automatique Vercel #74 et #75, distantes de 69 commits de main, ont été fermées sans fusion ; GoatCounter reste le dispositif retenu. Aucune réécriture d'historique ni suppression de branche. L'accès administrateur aux interfaces GitHub/Vercel reste nécessaire pour un nettoyage des branches et déploiements anciens. Conserver le déploiement actif et les points de restauration utiles.
 - **Publication** : lot regroupé avec la passe mobile précédente ; aucune prévisualisation Vercel ni publication intermédiaire.
+
+### Revue de maintenance documentaire et éditoriale
+
+- La configuration héritée d'un éditeur de développement est retirée ; `npm run dev` reste le point d'entrée documenté. Les commentaires conversationnels sont remplacés par des invariants techniques, ou supprimés lorsqu'ils portent sur des composants abandonnés.
+- La liste de travail de l'été est transformée en relevé historique et rangée avec son ancien script de contrôle dans les archives. La suite actuelle conserve ses 73 vérifications. Les références internes de la documentation sont mises à jour.
+- Deux corrections bibliographiques ciblées : le glossaire utilise désormais le titre définitif de la thèse, sans lien vers le manuscrit non public ; le renvoi anglais à la décision Assembly/AU/Dec.959(XXXIX) cible sa page PDF 39, où figure effectivement le paragraphe 12.
+- Aucun changement des observations, des séries statistiques, du périmètre des 54 pays, de la projection cartographique ni de la conception graphique. L'historique des versions reste intact.

@@ -35,7 +35,7 @@ const MOTIFS = [
 ];
 
 // `--toutes` : plus large que la structure contrastive — TOUTE phrase publiée
-// qui se définit par une négation. La demande porte sur la tournure « ce n'est
+// qui se définit par une négation. Le contrôle porte sur la tournure « ce n'est
 // pas X, c'est Y », mais une définition négative sans reprise pose le même
 // problème de lecture, en plus discret.
 const TOUTES = process.argv.includes('--toutes');

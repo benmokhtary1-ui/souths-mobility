@@ -12,5 +12,5 @@ La méthode présente la justification et les limites de la projection ; lien di
 
 Contrôles indépendants : 54 géométries comparées à un recalcul Equal Earth ; pour les 41 pays au-dessus du seuil cartographique de visibilité, l'écart de superficie après simplification reste inférieur à 0,33 %. Vérification des 35 repères, des cadrages et de l'union du Maroc prévue par la convention du Hub. Vérification navigateur à 390 et 1280 px : accueil, Atlas continental/régional, fiche Maroc, corridors, CER et lecture des références.
 
-## 3. Vérification finale des demandes antérieures
+## 3. Vérification finale des critères de qualité
 Les données canoniques (106 813 observations dans les 54 dossiers), le registre d'affirmations, les exports, les hiérarchies, les deux langues, les liens permanents, la mesure d'audience facultative et les 304 URL canoniques restent préservés. Les comparaisons ont à nouveau un test de rendu JSX effectif, et non seulement des contrôles de chaînes. Vérification générale à l'ouverture des routes et contrôle des textes visibles : correction d'une espace entre deux phrases contiguës en anglais dans le contexte mondial et africain. Les vérifications sur téléphone physique, l'achat éventuel du domaine et la validation des communications de lancement demeurent des étapes distinctes, non exécutées automatiquement. Voir LANCEMENT.md.

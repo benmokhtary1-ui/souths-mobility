@@ -1,16 +1,6 @@
-// CHAQUE DEMANDE, VÉRIFIÉE SUR LE CODE — PAS DE MÉMOIRE
-// ===========================================================================
-// Ce fichier existe à cause d'une faute précise : j'ai annoncé qu'Accueil
-// resterait la première section, j'ai écrit pourquoi, et je ne l'ai jamais
-// fait. La barre affichait Atlas en tête pendant trois échanges. J'avais
-// traité « j'ai tranché » comme « c'est fait ».
-//
-// Le remède n'est pas de faire plus attention : c'est de ne plus jamais
-// rapporter une demande comme traitée sans qu'une vérification l'ait dit. Ce
-// script porte donc chaque demande sous une forme que le code peut trancher,
-// et il sort en erreur si l'une d'elles a cessé d'être vraie.
-//
-//   node scripts/verifier-les-demandes.mjs
+// Repères de non-régression de la version historique du Hub.
+// Ces contrôles documentent les critères retenus à cette date ; la suite
+// maintenue pour la version actuelle est scripts/verifier-principal.mjs.
 import { readFileSync } from 'node:fs';
 
 const app = readFileSync('src/App.jsx', 'utf8');
@@ -21,8 +11,8 @@ const lire = (f) => { try { return readFileSync(f, 'utf8'); } catch { return '';
 const basePays = lire('src/data/countries.js');
 const hcr = lire('src/unhcrData.js');
 
-// Chaque demande : son libellé, et un test qui rend vrai quand elle est tenue.
-const DEMANDES = [
+// Critères historiques et conditions vérifiables.
+const CRITERES = [
   ['la phrase « rattaché à la source qui le publie » est retirée',
    () => !app.includes('rattaché à la source qui le publie')],
 
@@ -755,7 +745,7 @@ const DEMANDES = [
      // Verification. Elle ne marquait pas le titre de section, qui est pourtant
      // l element le plus repete de chaque page.
      //
-     // Le selecteur vise le ROLE. Premier jet fautif : il citait la liste de
+     // Le selecteur vise le ROLE. Le sélecteur initial : il citait la liste de
      // classes canonique, et le filet ne tombait que sur onze titres sur
      // vingt-neuf. Quinze orthographes de h2 coexistent dans la source, mais
      // la couche les rend toutes a vingt-six pixels : le role est deja uniforme
@@ -883,19 +873,19 @@ const DEMANDES = [
    }],
 ];
 
-console.log('CHAQUE DEMANDE, VÉRIFIÉE SUR LE CODE');
+console.log('CONTRÔLES DE LA VERSION HISTORIQUE');
 console.log('='.repeat(74));
 let tenues = 0;
 const perdues = [];
-for (const [libelle, test] of DEMANDES) {
+for (const [libelle, test] of CRITERES) {
   let ok = false;
   try { ok = !!test(); } catch (e) { ok = false; }
   if (ok) tenues += 1; else perdues.push(libelle);
   console.log(`  ${ok ? '·' : '✗'}  ${libelle}`);
 }
 console.log(`\n${'='.repeat(74)}`);
-console.log(`${tenues} sur ${DEMANDES.length} tenues.`);
+console.log(`${tenues} sur ${CRITERES.length} satisfaits.`);
 if (perdues.length) {
-  console.log(`\nNON TENUES :\n  ${perdues.join('\n  ')}`);
+  console.log(`\nCRITÈRES NON SATISFAITS :\n  ${perdues.join('\n  ')}`);
   process.exitCode = 1;
 }
