@@ -312,28 +312,46 @@ html body #contenu .rec-profile .browse-community {
     overflow-y:auto!important;background:var(--paper-raised)!important;color:var(--ink)!important;
   }
   html body .nav-chrome dialog.recherche-panneau::backdrop{background:#10271f44}
-  html[data-theme=nuit] body .nav-chrome .recherche-filtres button[aria-pressed=true]{
-    color:#102e27!important;background:#a6e8c7!important;border-color:#a6e8c7!important
+  html body .nav-chrome dialog:is(.recherche-panneau,.prefs-panneau) :is(.recherche-filtres,.prefs-choix) button{
+    background:var(--paper-raised)!important;color:var(--editorial-jade)!important;
+    border:1px solid var(--amh-field-line)!important;min-width:0;
+    white-space:normal;overflow-wrap:anywhere;box-shadow:none!important;
+  }
+  html body .nav-chrome dialog:is(.recherche-panneau,.prefs-panneau) :is(.recherche-filtres,.prefs-choix) button[aria-pressed=true]{
+    color:var(--amh-action-text)!important;background:var(--amh-action)!important;
+    border-color:var(--amh-action-border)!important;font-weight:700;
+  }
+  html body .nav-chrome dialog :is(.recherche-filtres,.prefs-choix) button :is(span,svg,.num){color:inherit!important}
+  html body .nav-chrome dialog :is(.prefs-choix,.recherche-filtres) button:focus-visible,
+  html body dialog.mobility-sheet .sheet-options button:focus-visible{
+    outline:2px solid var(--editorial-jade)!important;outline-offset:1px!important;
+  }
+  html body dialog.mobility-sheet .sheet-options button:focus-visible{outline-offset:-2px!important}
+  html body :is(.nav-chrome dialog,.mobility-sheet) :is(.search-bar,.sheet-search) input[type=search]{
+    font-size:max(16px,1rem)!important;
+  }
+}
+@media screen and (hover:hover){
+  html body .nav-chrome dialog:is(.recherche-panneau,.prefs-panneau) :is(.recherche-filtres,.prefs-choix) button:enabled:not([aria-pressed=true]):hover{
+    background:var(--pastel-jade)!important;border-color:var(--editorial-jade)!important;
+  }
+}
+@media (forced-colors:active){
+  dialog :is(.prefs-choix,.recherche-filtres) button[aria-pressed=true],
+  dialog.mobility-sheet .sheet-options button[aria-current],
+  main .section-switch :is([aria-current=page],[aria-pressed=true]){
+    outline:3px double Highlight!important;outline-offset:-5px!important;
+    text-decoration:underline!important;
   }
 }
 @media screen and (max-width:850px){
   html body .nav-chrome dialog.recherche-panneau{inset-inline:var(--amh-gutter,.7rem)!important;width:auto!important}
 }
-@media screen {
-  html body .nav-chrome .recherche-filtres button[aria-pressed=true] .num{color:inherit!important}
-}
 
 @media screen and (max-width:900px), screen and (pointer:coarse){
  dialog.mobility-sheet[open]{bottom:var(--sheet-bottom,0px)}
- dialog.mobility-sheet[open] .sheet-body{
-   max-height:min(88dvh,42rem,calc(var(--sheet-visible,100dvh) - .5rem));
-   overflow-y:auto;overscroll-behavior:contain;
- }
- dialog.mobility-sheet .sheet-search input[type=search]{font-size:max(16px,1rem)}
- dialog.mobility-sheet .sheet-options{min-height:3.5rem;scroll-padding-block:.3rem}
  dialog.mobility-sheet .sheet-head>div{min-width:0;overflow-wrap:anywhere}
  dialog.mobility-sheet .sheet-actions{flex-wrap:wrap}
  dialog.mobility-sheet .sheet-actions button{min-height:44px}
  dialog.mobility-sheet .sheet-body .sheet-search{margin-top:.4rem}
- dialog.mobility-sheet .sheet-options button:focus-visible{outline:2px solid var(--sheet-mark);outline-offset:-2px}
 }

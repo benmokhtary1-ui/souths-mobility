@@ -537,12 +537,30 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
     block-size:min(82dvh,42rem);
   }
   html body dialog.mobility-sheet[data-filterable=true] .sheet-options {
-    flex:1 1 auto;min-height:0;
+    flex:1 1 auto;
+  }
+  /* Keep at least one row accessible with the virtual keyboard open.
+     Very short viewports scroll the entire sheet, including its footer. */
+  html body dialog.mobility-sheet[open] .sheet-body {
+    max-height:min(88dvh,42rem,calc(var(--sheet-visible,100dvh) - 1rem));
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  html body dialog.mobility-sheet[open] .sheet-options {
+    min-height:3.5rem;scroll-padding-block:.35rem;
+  }
+  html body .nav-chrome dialog.recherche-panneau[open] {
+    scroll-padding-block-end:.5rem;
   }
 }
 @media screen and (max-height:500px) {
   html body dialog.mobility-sheet[data-filterable=true] .sheet-body {
     block-size:calc(100dvh - 1rem);
+  }
+  html body .nav-chrome dialog.recherche-panneau .search-sticky-head {
+    position:static;
+  }
+  html body .nav-chrome dialog.recherche-panneau[open] {
+    scroll-padding-block-start:.5rem;
   }
 }
 
