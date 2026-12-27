@@ -32,8 +32,10 @@ export default function ProjectAnalysis({lang,exportsBar}){
       <div className="framing-meta"><span className="essay-kicker">{L('African Mobility Hub · Note de cadrage','African Mobility Hub · Framing note')}</span>
         <span className="note-length">{L('Environ '+minutes+' min de lecture','About '+minutes+' min to read')} · <a href="#framing-references-title">{references.length} {L('références','references')}</a></span>
       </div>
-      <h1 id="full-note-title" className="amh-title-with-seal"><SectionSeal icon={FileText}/><span>{note.title}</span></h1>
-      <p className="project-lead">{note.lead}</p>
+      <div className="amh-intro-panel">
+        <h1 id="full-note-title" className="amh-title-with-seal"><SectionSeal icon={FileText}/><span>{note.title}</span></h1>
+        <p className="project-lead">{note.lead}</p>
+      </div>
       <DossierIndex lang={lang} items={[
         ['story-title-history','Histoire des mobilités','History of mobility'],
         ['story-title-context','Enjeux contemporains','Contemporary issues'],

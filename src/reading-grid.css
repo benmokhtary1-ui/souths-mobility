@@ -720,3 +720,62 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
     hyphens:auto;
   }
 }
+
+/* Opening bands: the same quiet turquoise wash as the About overview.
+   Colour only the title/lead, never the tools, contents, data or Home.
+   Keep the existing content, seal, and two horizontal rules. */
+@media screen {
+  html body main#contenu#contenu[data-section]:not([data-section=home]) :is(
+    header.page-bandeau:not(.hub-front),
+    .amh-intro-panel,
+    .framing-method>.project-intro-heading,
+    .fiche-boite>.fiche-tete
+  ){
+    box-sizing:border-box;
+    background:color-mix(in srgb,var(--pastel-jade) 72%,var(--paper-raised))!important;
+    border:0!important;
+    border-block-start:2px solid var(--editorial-bronze)!important;
+    border-block-end:1px solid var(--rule)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    padding-inline:var(--amh-composition-inset)!important;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) header.page-bandeau:not(.hub-front)::after{
+    content:none!important;display:none!important;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) header.page-bandeau:not(.hub-front)>.amh-section-heading>p{
+    color:var(--ink)!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.framing-essay,.library-editorial,.space-y-8)>header.project-intro-heading:has(>.amh-intro-panel){
+    border-block:0!important;
+    background:transparent!important;
+    padding:0!important;
+  }
+  html body main#contenu#contenu[data-section=about] .amh-intro-panel{
+    width:100%;max-width:100%;min-width:0;
+    padding-block:clamp(.75rem,1.2vw,1.05rem)!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.amh-intro-panel,.framing-method>.project-intro-heading) .project-lead{
+    color:var(--ink)!important;
+    line-height:1.6!important;
+  }
+  html body main#contenu#contenu[data-section=about] .amh-intro-panel+.library-access-note,
+  html body main#contenu#contenu[data-section=about] .amh-intro-panel+.glossary-intro{
+    margin-block-start:.8rem!important;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-boite>.fiche-tete #country-name{
+    color:var(--ink)!important;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-boite>.fiche-tete>.fiche-tete-silhouette path{
+    fill:var(--editorial-jade);stroke:none;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-boite>.fiche-tete :is(.text-slate-500,.text-slate-600){
+    color:var(--ink-soft)!important;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-boite>.fiche-tete :is(.border-slate-200){
+    border-color:var(--rule)!important;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-boite>.fiche-tete .bg-slate-50{
+    background:var(--paper-raised)!important;
+  }
+}
