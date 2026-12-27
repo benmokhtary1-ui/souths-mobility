@@ -15,6 +15,7 @@ import {editorialAnchors} from './data/editorialAnchors.js';
 import {NextReading} from './ReadingJourney.jsx';
 
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
+import {claimSearchFields,evidenceExportRows} from './data/claimReferences.js';
 import {PageExports,PageExport} from './PageExports.jsx';
 
 
@@ -1291,13 +1292,13 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
     return () => clearTimeout(timer);
   }, [done]);
   const empty = report.items?.length === 0;
-  const label = report.onePage?tr({fr:'Fiche PDF · 1 page',en:'One-page PDF'},lang):report.dossier?tr({fr:'Dossier complet (PDF)',en:'Full report (PDF)'},lang):report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
+  const label = report.onePage?tr(report.id==='corridors'?{fr:'Corridors 2024 · fiche PDF',en:'2024 corridors · one-page PDF'}:{fr:'Fiche PDF · 1 page',en:'One-page PDF'},lang):report.dossier?tr(report.id==='corridors'?{fr:'Corridors 2024 · dossier PDF',en:'2024 corridors · full PDF report'}:{fr:'Dossier complet (PDF)',en:'Full report (PDF)'},lang):report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Comparaison (PDF)',en:'Comparison (PDF)'},lang) :
     report.id==='national-map' ? tr({fr:'Carte nationale et sources (PDF)',en:'National map and sources (PDF)'},lang) :
     report.id==='home' ? tr(report.fullNote?{fr:'Note intégrale (PDF)',en:'Full note (PDF)'}:{fr:'Synthèse de la note (PDF)',en:'Note summary (PDF)'},lang) :
     report.id==='method' ? tr({fr:'Méthode (PDF)',en:'Method (PDF)'},lang) :
     report.id==='about' ? tr({fr:'Présentation (PDF)',en:'Overview (PDF)'},lang) :
-    report.id==='corridors' ? tr({fr:'Corridors · synthèse et données (PDF)',en:'Corridors · summary and data (PDF)'},lang) :
+    report.id==='corridors' ? tr({fr:'Corridors · synthèse 2024 (PDF)',en:'Corridors · 2024 summary (PDF)'},lang) :
     report.id==='evidence' ? report.items?.length>1?tr({fr:'Registre · '+report.items.length+' affirmations (PDF)',en:'Register · '+report.items.length+' claims (PDF)'},lang):tr({fr:'Fiche de l’affirmation (PDF)',en:'Claim brief (PDF)'},lang) :
     report.id==='library' ? tr(report.selection?{fr:'Références affichées (PDF)',en:'Shown references (PDF)'}:{fr:'Bibliothèque intégrale (PDF)',en:'Full library (PDF)'},lang) :
     report.id==='glossary' ? tr(report.selection?{fr:'Termes affichés (PDF)',en:'Shown terms (PDF)'}:{fr:'Glossaire intégral (PDF)',en:'Full glossary (PDF)'},lang) :
@@ -2132,7 +2133,7 @@ const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData
     titre: L(e.narrative),
     contexte: `${L(e.category)} · ${L(e.verdict)}`,
     aller: { tab: 'evidence', id: e.id },
-    mots: `${D(e.narrative)} ${D(e.reality)} ${D(e.category)} ${D(e.verdict)}`,
+    mots: claimSearchFields(e).join(' '),
   }));
 
   (glossaryData || []).forEach(g => (g.terms || []).forEach(t => fiches.push({
@@ -3819,16 +3820,7 @@ export default function App() {
   };
 
   const exportEvidenceCSV = selected => {
-    const rows = selected.map(e => ({
-      id: e.id, category_fr: e.category?.fr, category_en: e.category?.en,
-      confidence: null, verdict_group: e.confidence_level, evidence_confidence: 'not_assessed', verdict_fr: e.verdict?.fr, verdict_en: e.verdict?.en,
-      claim_fr: e.narrative?.fr, claim_en: e.narrative?.en,
-      reality_fr: e.reality?.fr, reality_en: e.reality?.en,
-      sources: (e.sources?.fr || []).join(' | '),
-      source_urls: (e.source_links||[]).map(r=>r.url).join(' | '),
-      limits_fr:e.limits?.fr,limits_en:e.limits?.en,sources_en:(e.sources?.en||[]).join(' | '),
-    }));
-    downloadCSV('african_mobility_evidence_check.csv', toCSV(rows));
+    downloadCSV('african_mobility_evidence_check.csv',toCSV(evidenceExportRows(selected)));
   };
 
   const exportCensusCSV = () => {

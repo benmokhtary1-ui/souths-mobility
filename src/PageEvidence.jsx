@@ -1,17 +1,17 @@
-import {evidenceGlobalContext,evidenceGlobalSources} from './data/globalContext.js';
+import {evidenceGlobalContext} from './data/globalContext.js';
+import {claimSourceItems,claimSearchFields} from './data/claimReferences.js';
+import {documentMatches} from './data/documentSearch.js';
 import DestinationDistribution from './DestinationDistribution.jsx';
 import {CheckCircle2,HelpCircle,AlertTriangle,XCircle,MinusCircle,Globe,Users,ShieldAlert,Scale,Briefcase,Leaf,Brain,Database,ChevronRight,ChevronLeft,Search,X,ChevronDown,ArrowRight} from "lucide-react";
 import {faireL,tr} from "./i18n/tr";
 import PermanentLink from "./PermanentLink.jsx";
 import {claimPath} from "./data/deepLinks.js";
 import {INTRA_AFRICAIN_UA} from "./data/mondeData";
-import {IMS_SOURCE,PAIRED_LAYERS} from "./data/pairedIndicators.js";
-import {visaSource} from "./data/visa2026.js";
 import Sources from "./Sources.jsx";
 import {useRef,useState,useEffect,useMemo} from "react";
 import {flushSync} from "react-dom";
 import {readingFor} from "./data/interpretations.js";
-import {Prose,formatNumber,sansAccents,prefersReducedMotion,PageHeader,DataSwitch,BarreSection,ReportButton,CsvButton,Reperes} from "./App.jsx";
+import {Prose,formatNumber,prefersReducedMotion,PageHeader,DataSwitch,BarreSection,ReportButton,CsvButton,Reperes} from "./App.jsx";
 
 const EVIDENCE_TIERS = {
   "🟢": { rank: 4, color: 'var(--tier-4)', Icon: CheckCircle2, label:{fr:'Étayé',en:'Supported'} },
@@ -65,16 +65,7 @@ const ClaimResult = ({fiche,lang,plate=false}) => {
   </section>;
 };
 
-const knownClaimSource=label=>label.includes('International Migrant Stock 2024')?IMS_SOURCE.url:
-  label.includes('Global Report on Internal Displacement 2026, country data, end of 2025')?PAIRED_LAYERS.deplace.source[0].url:
-  /\(2026\)\. Africa Visa Openness Report, annexe?x? 2\./i.test(label)?visaSource:
-  label.includes('Climate Change 2022: Impacts, Adaptation and Vulnerability, ch. 9, Africa')?'https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/':
-  /(?:CEDEAO|ECOWAS) \(1979\)\. (?:Protocole|Protocol) A\/P\.1\/5\/79\./.test(label)?'https://ecowas.int/wp-content/uploads/2024/08/PROTOCOL-RELATING-TO-FREE-MOVEMENT-OF-PERSONS.pdf':null;
-
-const ClaimSources = ({fiche,lang})=><Sources lang={lang} items={[...(fiche.source_links||[]),...evidenceGlobalSources(fiche.id).filter(r=>!(fiche.source_links||[]).some(s=>s.url===r.url)),...tr(fiche.sources,lang).map(label=>{
-  const url=!label.includes('https://')&&knownClaimSource(label);
-  return url?label+' · '+url:label;
-})]} qualifyUnlinked/>;
+const ClaimSources = ({fiche,lang})=><Sources lang={lang} items={claimSourceItems(fiche,lang)} qualifyUnlinked/>;
 
 const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, withoutHeading=false, withoutResult=false }) => {
   const L = faireL(lang);
@@ -199,10 +190,7 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
     return evidenceCheckData
       .filter(f => activeCategory === 'All' || f.category.fr === activeCategory)
       .filter(f => activeTier === 'All' || f.confidence_level === activeTier)
-      .filter(f => !q
-        || sansAccents(tr(f.narrative, lang)).includes(sansAccents(q))
-        || sansAccents(tr(f.reality, lang)).includes(sansAccents(q))
-        || sansAccents(tr(f.category, lang)).includes(sansAccents(q)))
+      .filter(f => !q||documentMatches(q,claimSearchFields(f)))
       .sort((a, b) => {
         if(sortMode==='sequence')return a.id.localeCompare(b.id);
         if (sortMode === 'theme') {

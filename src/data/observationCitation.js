@@ -1,4 +1,5 @@
 import {readBi,nationalOriginLabel,nationalValue} from './nationalIndicators.js';
+import {nationalDocumentPortal} from './nationalSummary.js';
 
 const base='https://souths-mobility.vercel.app/';
 export function observationURL(country,source,lang='fr'){
@@ -25,6 +26,7 @@ export function observationCitation(country,source,lang='fr'){
   nationalOriginLabel(source,lang),
   L('Statut documentaire : ','Documentary status: ')+(({verified:L('Référence documentée','Documented reference'),partial:L('Vérification partielle','Partial verification'),notLocated:L('Non localisée','Not located'),inaccessible:L('Document inaccessible','Document inaccessible')})[source.sourceStatus]||L('Non renseigné','Not reported')),
  ].filter(Boolean);
- return {reference:ref,detail,value:val,sourceURL:source.url,hubURL:observationURL(country,source,lang),
-  text:[ref,...detail,L('Source : ','Source: ')+source.url,L('Repère African Mobility Hub : ','African Mobility Hub record: ')+source.observationId+' · '+observationURL(country,source,lang)].join('\n')};
+ const alternateURL=nationalDocumentPortal(source);
+ return {reference:ref,detail,value:val,sourceURL:source.url,alternateURL,hubURL:observationURL(country,source,lang),
+  text:[ref,...detail,L('Source : ','Source: ')+source.url,...(alternateURL?[L('Autre accès institutionnel : ','Alternative institutional access: ')+alternateURL]:[]),L('Repère African Mobility Hub : ','African Mobility Hub record: ')+source.observationId+' · '+observationURL(country,source,lang)].join('\n')};
 }

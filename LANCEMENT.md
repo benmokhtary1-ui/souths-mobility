@@ -134,3 +134,7 @@ Le lot publié sur Vercel le 27 décembre est la base stable validée. Le [contr
 ### Contre-expertise réseau
 
 Le [contrôle de résilience](AUDIT-RESILIENCE-2026-12-27.md) documente les défauts reproduits en connexion dégradée et les corrections ; ce lot doit rester groupé avec les corrections de prélancement déjà vérifiées, sans prévisualisation Vercel ni déploiement intermédiaire.
+
+### Contre-expertise documentaire et diffusion
+
+Le [contrôle recherche, citations et exports](AUDIT-DIFFUSION-2026-12-27.md) décrit les références synchronisées, les recherches croisées et les sélections statistiques exportables. Conserver ce lot avec les deux passes précédentes ; le déploiement reste groupé après décision.

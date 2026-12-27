@@ -1,6 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Copy,Check,X} from 'lucide-react';
-import {nationalDocumentPortal} from './data/nationalSummary.js';
 import {observationCitation} from './data/observationCitation.js';
 import {faireL} from './i18n/tr.js';
 
@@ -8,7 +7,7 @@ import {faireL} from './i18n/tr.js';
 // text manually, even when clipboard permissions are unavailable.
 export default function ObservationCitation({country,source,lang,onClose}){
  const L=faireL(lang),dialog=useRef(null),field=useRef(null),[status,setStatus]=useState('');
- const value=observationCitation(country,source,lang),alternate=nationalDocumentPortal(source);
+ const value=observationCitation(country,source,lang),alternate=value.alternateURL;
  useEffect(()=>{const d=dialog.current;if(!d.open)d.showModal();return ()=>{if(d.open)d.close();};},[]);
  async function copyLink(){
   try{await navigator.clipboard.writeText(value.hubURL);setStatus('linked');}

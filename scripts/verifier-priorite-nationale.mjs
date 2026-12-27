@@ -78,7 +78,7 @@ for(const c of records){
   if(s){const f=nationalProfileExportFields(s);assert.equal(f.Portal,s.portal??'');assert.equal(f.Document_access,s.documentAccess??'');assert.equal(f.Method_kind,nationalMethodKind(s)??'');assert.equal(f.Duplicate_of,s.duplicateOf??'');}
  }
 }
-assert.deepEqual(Object.keys(nationalProfileExportFields(null)),['Portal','Document_access','Method_kind','Duplicate_of']);
+assert.deepEqual(Object.keys(nationalProfileExportFields(null)),['Portal','Document_access','Method_kind','Duplicate_of','Alternate_access_URL']);
 
 assert.equal(nationalProfileExportFields({duplicateOf:'ma-census-0'}).Duplicate_of,'ma-census-0');
 const retainedDuplicates=records.flatMap(c=>nationalObservations(c,{numericOnly:false}).filter(r=>r.source.duplicateOf));

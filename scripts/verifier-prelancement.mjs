@@ -25,7 +25,8 @@ assert.match(nationalDocumentPortal({url:gh+'#page=5'}),/^https:\/\/census2021\.
 assert.equal(nationalDocumentPortal({url:'https://ins-cameroun.cm/wp-content/uploads/2023/11/EESI3_Rapport-principal_Emploi_VF_28_09_2023_1.pdf#page=5'}),'https://ins-cameroun.cm/wp-content/uploads/2025/07/EESI3_Rapport-principal_Emploi_VF.pdf');
 assert.match(nationalDocumentPortal({url:'https://inseed-comores.org/wp-content/uploads/2024/02/Rapport-Analyse-Migrations-et-Urbanisme-RGPH-2017-aux-Comores.pdf'}),/related-materials$/);
 assert.equal(nationalDocumentPortal({url:'https://other.example/file.pdf'}),null);
-assert.ok(read('src/ObservationCitation.jsx').includes('nationalDocumentPortal(source)'));
+assert.ok(read('src/data/observationCitation.js').includes('nationalDocumentPortal(source)'));
+assert.ok(read('src/ObservationCitation.jsx').includes('value.alternateURL'));
 assert.ok(read('src/NationalProfileCore.jsx').includes('<PortalLink source={source} lang={lang}/>'));
 assert.match(read('src/composition-axes.css'),/:is\(a,button\)>:is\(span,svg,b,strong\):not\(\.sr-only\)/);
 assert.equal(canonical.size,304);

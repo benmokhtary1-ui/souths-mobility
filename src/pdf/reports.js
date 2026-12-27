@@ -2,7 +2,8 @@ import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcm
 import {MPFA} from '../data/governanceTopics.js';
 import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample,auProgrammeRows,auAgencyRows} from '../data/auGovernanceRegister.js';
 import {regionalCorridors} from '../data/corridorViews.js';
-import {globalContext,WORLD_CONTEXT,evidenceGlobalContext,evidenceGlobalSources} from '../data/globalContext.js';
+import {globalContext,WORLD_CONTEXT,evidenceGlobalContext} from '../data/globalContext.js';
+import {claimLinkedReferences} from '../data/claimReferences.js';
 import {recordDownload,markGeneratedDownload} from '../analyticsEvents.js';
 import {loadNationalRecord} from '../data/nationalTransport.js';
 import {observationURL} from '../data/observationCitation.js';
@@ -12,7 +13,7 @@ import {libraryData} from '../data/library.js';
 import {treatyTextReferences,treatyDateNote} from '../data/treatyTextSources.js';
 import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalSummaryMeasures,nationalOriginLabel,nationalOriginPriority,readBi} from '../data/nationalIndicators.js';
 import {nationalMetricMeasures,NATIONAL_METRIC_DEFINITIONS} from '../data/nationalMetrics.js';
-import {nationalMethodLabel} from '../data/nationalSummary.js';
+import {nationalMethodLabel,nationalDocumentPortal} from '../data/nationalSummary.js';
 import {nationalIndex,nationalTotals} from '../data/nationalIndex.js';
 import {nationalCoverage,nationalCoverageLabels,nationalCoverageMeasures} from '../data/nationalExportFields.js';
 import {remittanceContext,remittanceReferences} from '../data/remittanceContext.js';
@@ -407,6 +408,7 @@ export function buildReport(input,language) {
     doc.brief=!index;
     if(index){
       doc.directory=true;
+      doc.url=new URL(lang==='fr'?'/fr/verification':'/en/evidence',site).href;
       header(l('Registre des affirmations','Claim register'),size(items.length,'affirmations','claims'),l('Index de la sélection : énoncé, verdict et thème. Chaque titre ouvre le dossier complet en ligne, avec données, interprétation, limites et références. Les verdicts ne mesurent pas la fréquence des affirmations.','Selection index: claim, verdict and theme. Each heading links to the full online dossier with evidence, interpretation, limits and references. Verdicts do not measure claim frequency.'));
       cards(l('Affirmations et verdicts','Claims and verdicts'),items.map(f=>({
         title:f.id+'. '+t(f.narrative),body:t(f.verdict),note:t(f.category),url:new URL(claimPath(lang,f.id),site).href
@@ -422,7 +424,7 @@ export function buildReport(input,language) {
         l('Indicateurs mobilisés : ','Indicators considered: ')+(t(f.indicators)||[]).join(' · '),
         ...(t(f.why_persists)?.length?[l('Pistes d’interprétation (hypothèses) : ','Possible explanations (hypotheses): ')+t(f.why_persists).join(' ')]:[])
       ],note:[...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),
-      refs:[...(f.source_links||[]),...evidenceGlobalSources(f.id).filter(r=>!(f.source_links||[]).some(s=>s.url===r.url)),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
+      refs:[...claimLinkedReferences(f,lang),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
       })));
     }
   } else if(id==='library'||id==='glossary'){
@@ -659,6 +661,16 @@ export function buildReport(input,language) {
     doc.sources.push([USD_SOURCE.label,USD_SOURCE.url],[POP_SOURCE.label,POP_SOURCE.url],
       [l('Observations statistiques nationales et définitions','National statistical observations and definitions'),site+lang+'/atlas/'+nationalSlug+'#national-profile-sources'],
       [l('Dossier pays intégral (JSON compressé)','Full country dossier (compressed JSON)'),site+'data/national-sources/'+c.iso2+'.json.gz'],[l('Observations du pays (CSV compressé)','Country observations (compressed CSV)'),site+'data/national-sources/'+c.iso2+'.csv.gz'],[l('JSON brut','Raw JSON'),site+'data/national-sources/'+c.iso2+'.json'],[l('CSV brut','Raw CSV'),site+'data/national-sources/'+c.iso2+'.csv'],[l('Toutes les observations (ZIP)','All observations (ZIP)'),site+'data/national-sources/observations.zip']);
+    // Keep the exact original PDF row link; separately list institutionally
+    // verified alternative access for the national observations actually exported.
+    if(national){
+      const chosen=new Set(doc.nationalObservationIds||[]),alternates=new Map();
+      for(const {source} of observations)if(chosen.has(source.observationId)){
+        const url=nationalDocumentPortal(source);
+        if(url&&!alternates.has(url))alternates.set(url,source.institution);
+      }
+      for(const [url,institution] of alternates)if(!doc.sources.some(([,old])=>old===url))doc.sources.push([l('Autre accès institutionnel','Alternative institutional access')+' · '+institution,url]);
+    }
     doc.lead+=' '+l('Protection : personnes / taux pour 100 000 habitants (population à mi-année : UN DESA 2024, WDI 2025).','Protection: people / rate per 100,000 residents (mid-year population: UN DESA 2024, WDI 2025).');
   } else throw new Error('Unknown report');
   if(!doc.blocks.some(b=>b.cards?.length||b.rows?.length))throw new Error('Empty report');

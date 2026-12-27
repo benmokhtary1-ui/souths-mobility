@@ -32,7 +32,7 @@ export function rankSearchItems(index,query,normalize){
   const contains=(text,terms,t)=>t.length<=2?terms.includes(t):text.includes(t)||terms.includes(t);
   const direct=tokens.every(t=>contains(f.cle,indexedWords,t));
   const fallback=nameMatch&&(doc||demographic||economy||mobility||rights);
-  const metadataMatch=['source','terme'].includes(f.type)&&documentMatches(text,f.cle);
+  const metadataMatch=['source','terme','affirmation'].includes(f.type)&&documentMatches(text,f.cle);
   if(!direct&&!fallback&&!metadataMatch)return [];
   const profileAnchor=!nameMatch?'':doc?'#national-profile-sources':rights?'#fiche-m4':mobility?'#fiche-m1':economy?'#fiche-m3':demographic&&(!direct||/\b(?:foreign|born|etranger|etrangers|nes|nationalite|birthplace|citizenship)\b/.test(text))?'#fiche-m2':'';
   // A second destination is an actual documentary search, not a claim that

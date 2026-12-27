@@ -868,7 +868,7 @@ const TabCorridors = ({ lang, children }) => {
 
       {corridorContent&&<BarreSection lang={lang} report={{id:'corridors',items:rangs}}>
         <CsvButton onClick={exporterCorridors}
-                   label={L('Matrice bilatérale complète (CSV)', 'Full bilateral matrix (CSV)')} />
+                   label={L('Matrice bilatérale complète · 1990–2024 (CSV)', 'Full bilateral matrix · 1990–2024 (CSV)')} />
       </BarreSection>}
       {children}
       {/* Ce que valent 64 % : la meme mesure, pour toutes les regions. La

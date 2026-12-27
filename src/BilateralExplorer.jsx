@@ -9,7 +9,8 @@ import {selectCorridors,reversePair,pairKey,validStock as valid,allowedEndpoint,
 import { faireL, tr } from './i18n/tr';
 import Sources from './Sources';
 import {regionLabels} from './data/atlasScope.js';
-import {regionalCorridors,destinationShare2024} from './data/corridorViews.js';
+import {regionalCorridors,destinationShare2024,corridorPairCsvRows} from './data/corridorViews.js';
+import {CsvButton,exportRows} from './App.jsx';
 export {rankedCorridors,corridorCsvRows} from './data/corridorViews.js';
 import './bilateral-explorer.css';
 
@@ -271,6 +272,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
         </div>}
       </div>
     </details>
+    {selected&&<CsvButton atEnd onClick={()=>exportRows('AMH-corridor-'+pairKey(selected)+'-'+year+'.csv',corridorPairCsvRows(selected,year))} label={L('Couple affiché · '+year+' (CSV)','Displayed pair · '+year+' (CSV)')}/>}
     <div className="bilateral-method">
       <Sources lang={lang} items={[{url:source,label:'UN DESA · International Migrant Stock 2024 · Destination and origin (Table 1)'},{url:'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf',label:'UN DESA · Key facts and figures · methodology'}]} note={L('Les centres graphiques ne représentent pas des points de passage. L’origine repose généralement sur le pays de naissance, parfois sur la citoyenneté. Les séries utilisent le découpage de l’édition 2024 et le périmètre cartographique du Hub (code 732 regroupé). La couverture désigne les cellules numériques et non des observations directes.','Graphical centroids do not represent crossing points. Origin generally uses country of birth, sometimes citizenship. The series use the 2024 edition’s geography and the Hub’s cartographic scope (area code 732 grouped). Coverage means numeric cells, not direct observations.')}/>
     </div>

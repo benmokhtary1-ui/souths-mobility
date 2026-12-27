@@ -3,6 +3,11 @@ import {countryData} from './countries.js';
 const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae');
 const stop=new Set('de du des la le les un une et en au aux dans pour sur par d l the of a an and in for to by'.split(' '));
 const aliases=[
+  [/\b(?:world migration report|rapport mondial sur les migrations|wmr)\b/g,'wmr'],
+  [/\b(?:africa visa openness(?: report| index)?|avoi)\b/g,'avoi'],
+  [/\b(?:migration policy framework for africa|cadre de politique migratoire pour l afrique|mpfa)\b/g,'mpfa'],
+  [/\b(?:pan african forum on migration|forum panafricain sur la migration|pafom)\b/g,'pafom'],
+  [/\b(?:recensement general de la population et de l habitat|population and housing census|rgph)\b/g,'census'],
   [/\bubos\b/g,'ubos countryug'],
   [/\bhcp\b/g,'hcp countryma'],
   [/\bstatssa\b/g,'statssa countryza'],
