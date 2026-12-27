@@ -17,7 +17,11 @@ assert.match(atlas,/aria-live="polite"\>\{atlasReadingQuestion/);
 assert.match(atlas,/metricLabel=\{tr\(couche.question,lang\)\}/);
 assert.match(evidence,/claim-neighbor-number/);
 assert.match(evidence,/claim-neighbor-title/);
-assert.match(evidence,/aria-label=\{fiche\?label\+/);
+// The visible directional label provides the native button name. The title
+// retains the full neighbouring claim without overriding the visible words.
+assert.match(evidence,/title=\{fiche\?label\+/);
+assert.match(evidence,/className="claim-neighbor-direction"/);
+assert.doesNotMatch(evidence,/aria-label=\{fiche\?label\+/);
 assert.match(evidence,/ArrowLeft:index-1,ArrowRight:index\+1,Home:0,End:items.length-1/);
 assert.match(css,/prefers-reduced-motion|animation|box-shadow:none/i);
 assert.match(data,/data-measurement/);
