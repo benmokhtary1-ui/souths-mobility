@@ -43,12 +43,31 @@ export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind
     if(!open || !sheet)return;
     if(!sheet.open)sheet.showModal();
     const list=sheet.querySelector('.sheet-options');
+    // On mobile the keyboard can shrink the visual viewport without
+    // resizing the layout viewport or changing dvh.
+    const viewport=window.visualViewport;
+    const fit=()=>{
+      if(!viewport||viewport.scale!==1){
+        sheet.style.removeProperty('--sheet-visible');
+        sheet.style.removeProperty('--sheet-bottom');
+        return;
+      }
+      sheet.style.setProperty('--sheet-visible',viewport.height+'px');
+      sheet.style.setProperty('--sheet-bottom',Math.max(0,window.innerHeight-viewport.offsetTop-viewport.height)+'px');
+    };
+    fit();
+    viewport?.addEventListener('resize',fit);
+    viewport?.addEventListener('scroll',fit);
     const row=list.querySelector('[aria-current]');
     if(row)list.scrollTop=row.offsetTop-(list.clientHeight-row.offsetHeight)/2;
     // On a touch device, opening a list need not summon its keyboard.
     if(searchRef.current&&(keyboardOpen.current||window.matchMedia('(pointer: fine)').matches))searchRef.current.focus({preventScroll:true});
     else if(keyboardOpen.current)(row||list.querySelector('button[data-sheet-option]'))?.focus({preventScroll:true});
-    return ()=>{if(sheet.open)sheet.close()};
+    return ()=>{
+      viewport?.removeEventListener('resize',fit);
+      viewport?.removeEventListener('scroll',fit);
+      if(sheet.open)sheet.close();
+    };
   },[open]);
   return <>
     <button ref={triggerRef} type="button" className={'sheet-launch '+kind} onClick={e=>{keyboardOpen.current=e.detail===0;setOpen(true)}}
@@ -59,7 +78,7 @@ export default function MenuSheet({lang, title, subtitle, icon:Icon, label, kind
     </button>
     {open && createPortal(<dialog id={id} ref={ref} className="mobility-sheet" data-filterable={items.length>8} aria-labelledby={id+'-title'}
       onCancel={e=>{e.preventDefault();close()}}
-      onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing){e.preventDefault();e.stopPropagation();close()}}}
+      onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing){e.preventDefault();e.stopPropagation();if(q)resetFilter();else close()}}}
       onClick={e=>{e.stopPropagation();if(e.target===ref.current)close()}}>
       <div className="sheet-body">
         <div className="sheet-head">

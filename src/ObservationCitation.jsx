@@ -15,9 +15,9 @@ export default function ObservationCitation({country,source,lang,onClose}){
  }
  async function copy(){
   try{await navigator.clipboard.writeText(value.text);setStatus('copied');}
-  catch{field.current?.focus();field.current?.select();setStatus('select');}
+  catch{field.current?.focus();field.current?.select();field.current?.scrollIntoView({block:'nearest'});setStatus('select');}
  }
- return <dialog ref={dialog} className="observation-citation print:hidden" aria-labelledby="observation-citation-title" onClose={onClose}>
+ return <dialog ref={dialog} className="observation-citation print:hidden" aria-labelledby="observation-citation-title" onClose={e=>{if(!e.currentTarget.open)onClose()}}>
   <header><h2 id="observation-citation-title">{L('Citer cette observation','Cite this observation')}</h2><button type="button" className="citation-close" aria-label={L('Fermer','Close')} onClick={()=>dialog.current.close()}><X size={20}/></button></header>
   <div className="citation-body">
    <p>{L('La référence reprend la valeur enregistrée, sa définition, son périmètre et la source exacte.','The reference retains the recorded value, definition, coverage and exact source.')}</p>

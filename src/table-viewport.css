@@ -101,7 +101,7 @@
    vertical scroll that a touch browser may otherwise show only on contact.
    Subtle shadows appear only after scrolling past the first row/column. */
 @media screen {
-  html body main#contenu#contenu .data-table-shell>.data-table-hint {
+  html body main#contenu#contenu .data-table-shell>.table-navigation>.data-table-hint {
     display:flex;align-items:center;justify-content:flex-start;
     gap:.42rem!important;
     text-align:start!important;text-align-last:auto!important;
@@ -148,3 +148,19 @@
    background:color-mix(in srgb,var(--paper-raised) 70%,var(--accent-lavis))!important;
  }
 }
+@media screen {
+ html body main#contenu .table-navigation{
+   display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;
+ }
+ html body main#contenu .table-navigation .data-table-hint{min-width:0;overflow-wrap:anywhere}
+ html body main#contenu .table-shifts{display:flex;gap:.25rem;flex:none}
+ html body main#contenu .table-shifts button{
+   display:grid;place-items:center;inline-size:44px;block-size:44px;
+   background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:.6rem;
+   color:var(--accent-deep);font-size:1.25rem;line-height:1;touch-action:manipulation;
+ }
+ html body main#contenu .table-shifts button[aria-disabled=true]{opacity:.44;cursor:default}
+ html body main#contenu .table-shifts button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ html body main#contenu .table-shifts button[aria-disabled=false]:hover{background:var(--paper-sunk)}
+}
+@media print{.table-navigation{display:none!important}}

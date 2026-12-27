@@ -322,3 +322,18 @@ html body #contenu .rec-profile .browse-community {
 @media screen {
   html body .nav-chrome .recherche-filtres button[aria-pressed=true] .num{color:inherit!important}
 }
+
+@media screen and (max-width:900px), screen and (pointer:coarse){
+ dialog.mobility-sheet[open]{bottom:var(--sheet-bottom,0px)}
+ dialog.mobility-sheet[open] .sheet-body{
+   max-height:min(88dvh,42rem,calc(var(--sheet-visible,100dvh) - .5rem));
+   overflow-y:auto;overscroll-behavior:contain;
+ }
+ dialog.mobility-sheet .sheet-search input[type=search]{font-size:max(16px,1rem)}
+ dialog.mobility-sheet .sheet-options{min-height:3.5rem;scroll-padding-block:.3rem}
+ dialog.mobility-sheet .sheet-head>div{min-width:0;overflow-wrap:anywhere}
+ dialog.mobility-sheet .sheet-actions{flex-wrap:wrap}
+ dialog.mobility-sheet .sheet-actions button{min-height:44px}
+ dialog.mobility-sheet .sheet-body .sheet-search{margin-top:.4rem}
+ dialog.mobility-sheet .sheet-options button:focus-visible{outline:2px solid var(--sheet-mark);outline-offset:-2px}
+}
