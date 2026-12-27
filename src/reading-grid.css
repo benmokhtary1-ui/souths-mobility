@@ -779,3 +779,60 @@ html[data-lecture-align=fil]{--amh-narrative-align:start;--amh-narrative-hyphens
     background:var(--paper-raised)!important;
   }
 }
+
+/* Portrait phones: a long title should use the full central axis, rather
+   than losing a column to its seal. Preserve the visitor's text-size choice,
+   the two rules, and the untouched Home and country-identity layouts. */
+@media screen and (max-width:480px){
+  html body main#contenu#contenu[data-section]:not([data-section=home]) header.page-bandeau:not(.hub-front)>.amh-section-heading{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:center;
+    align-items:start;
+    gap:.28rem!important;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) header.page-bandeau:not(.hub-front)>.amh-section-heading>.amh-section-seal{
+    grid-column:1;grid-row:1;
+    width:1.8rem;height:1.8rem;
+    align-self:center;justify-self:center;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) header.page-bandeau:not(.hub-front)>.amh-section-heading>h1{
+    grid-column:1;grid-row:2;
+    width:100%;max-width:100%!important;
+    margin:0!important;text-align:center!important;
+    overflow-wrap:break-word;text-wrap:balance;
+  }
+  html body main#contenu#contenu[data-section]:not([data-section=home]) header.page-bandeau:not(.hub-front)>.amh-section-heading>p{
+    grid-column:1;grid-row:3;
+    margin:.25rem auto 0!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.amh-intro-panel,.framing-method>.project-intro-heading) .amh-title-with-seal{
+    flex-direction:column;
+    justify-content:center!important;
+    gap:.3rem!important;
+    width:100%;max-width:100%!important;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.amh-intro-panel,.framing-method>.project-intro-heading) .amh-title-with-seal>.amh-section-seal{
+    width:1.8rem;height:1.8rem;
+  }
+  html body main#contenu#contenu[data-section=about] :is(.amh-intro-panel,.framing-method>.project-intro-heading) .amh-title-with-seal>span{
+    width:100%;text-wrap:balance;overflow-wrap:break-word;
+  }
+}
+
+/* The narrow country identity line still keeps its flag and Equal Earth
+   outline. Give the name priority so that whole words fit in large text. */
+@media screen and (max-width:380px){
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-tete:has(>.fiche-tete-silhouette){
+    grid-template-columns:minmax(0,1fr) 2.65rem!important;
+    gap:.25rem!important;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-tete:has(>.fiche-tete-silhouette)>div.flex{
+    gap:.45rem!important;
+    min-width:0;
+  }
+  html body main#contenu#contenu.reader.profile-page[data-section=atlas] .fiche-tete:has(>.fiche-tete-silhouette)>div.flex>img{
+    width:2.25rem!important;height:1.65rem!important;
+    object-fit:contain!important;
+  }
+}
