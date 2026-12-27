@@ -32,5 +32,5 @@ assert.match(read('src/composition-axes.css'),/:is\(a,button\)>:is\(span,svg,b,s
 assert.equal(canonical.size,304);
 const expected=JSON.parse(read('public/data/national-sources/summary.json'));
 assert.equal(expected.records.length,54);
-assert.equal(expected.records.reduce((s,r)=>s+r.provenance.numeric+r.provenance.documentary,0),106947);
-console.log('Prélancement : sources de secours, périmètre institutionnel, 304 routes, confidentialité, polices locales et 106 947 observations vérifiées.');
+assert.equal(expected.records.reduce((s,r)=>s+r.provenance.numeric+r.provenance.documentary,0),107302);
+console.log('Prélancement : sources de secours, périmètre institutionnel, 304 routes, confidentialité, polices locales et 107 302 observations vérifiées.');

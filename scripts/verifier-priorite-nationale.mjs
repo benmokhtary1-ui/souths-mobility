@@ -21,6 +21,10 @@ assert.equal(Object.keys(nationalIndex).length,54);
 const expected={bi:[1.5,172114,68626],cv:[18562,18562,10875],cd:[637605,null,637605],cf:[69880,null,69880],sc:[18468,null,18468],st:[7865,null,2637],lr:[102074,null,102074],ug:[1022577,null,1022577],cg:[202147,202147,null],gw:[1933,null,1933],ma:[148152,253392,148152],mr:[125933,null,125933],ga:[287379,228979,287379],dj:[83279,83279,72123],ao:[586480,null,586480],tz:[283267,null,283267],ci:[2234800,2234800,6460062],rw:[366794,366794,117375],tn:[66349,null,66349]};
 for(const [iso,items] of Object.entries(expected)){const c=byIso[iso];assert.deepEqual([nationalPrimary(c)?.source.value??null,nationalStockMeasure(c,'birth')?.source.value??null,nationalStockMeasure(c,'citizenship')?.source.value??null],items,iso);}
 for(const iso of ['dz','er','et','eg','so','sd','ss'])assert.equal(nationalPrimary(byIso[iso]),null,'No national stock falsely supplied: '+iso);
+assert.deepEqual(byIso.ss.census.sources.slice(2,5).map(s=>s.value),[39118,28860,10258]); 
+assert.equal(byIso.ss.census.sources.slice(11,53).filter((s,i)=>i%3===0).reduce((n,s)=>n+s.value,0),39118);
+assert.equal(byIso.eg.migration_survey_report.sources.slice(257,268).reduce((n,s)=>n+s.value,0),9012582);
+assert.equal(byIso.eg.migration_survey_report.sources[274].sourceStatus,'partial');
 assert.equal(nationalGap(byIso.ma),37083);assert.equal(nationalGap(byIso.tn),3148);assert.equal(nationalGap(byIso.rw),null,'Different years cannot imply measurement difference');
 let count=0,largest=0,largestSummary=0;
 for(const c of records){

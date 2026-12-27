@@ -12,7 +12,10 @@ assert.deepEqual(summary,{...nationalRegistrySummary(full),exports:JSON.parse(re
 assert.deepEqual(summary.totals,full.totals);
 assert.deepEqual(nationalTotals,full.totals);
 assert.equal(summary.records.length,54);
-const cases=JSON.parse(readFileSync(base+'divergences.json'));assert.deepEqual(cases,buildNationalDivergences(full.records));assert.equal(cases.length,10);
+const cases=JSON.parse(readFileSync(base+'divergences.json'));assert.deepEqual(cases,buildNationalDivergences(full.records));assert.equal(cases.length,12);
+assert.deepEqual(cases.find(c=>c.iso2==='ss').sources.map(s=>s.value),[39118,3.6,20.3]);
+assert.deepEqual(cases.find(c=>c.iso2==='eg').sources.map(s=>s.value),[9000000,9012582,9022661]);
+assert.deepEqual(cases.find(c=>c.iso2==='sd').sources.map(s=>s.value),[215195,177042,379252,26235]);
 assert.deepEqual(cases.find(c=>c.iso2==='mr').sources.map(s=>s.value),[125933,141857,116288]);
 assert.deepEqual(cases.find(c=>c.iso2==='dj').sources.map(s=>s.value),[83279,72123,60482,162408]);
 assert.equal(cases.find(c=>c.iso2==='tz').sources[1].observationId,'tz-census-8');

@@ -5,7 +5,7 @@ import {INTRA_AFRICAIN_UA as intra} from '../src/data/mondeData.js';
 import {scopeCountries} from '../src/data/atlasScope.js';
 import {nationalTotals} from '../src/data/nationalIndex.js';
 const c=scopeCountries('all');
-assert.equal(c.length,54);assert.equal(nationalTotals.observations,106947);
+assert.equal(c.length,54);assert.equal(nationalTotals.observations,107302);
 assert.equal(w.migration.origin,intra.partants);
 assert.equal(w.migration.intra,intra.dansUnAutreEtatUA);
 assert.equal(share(w.migration.origin,w.migration.world).toFixed(1),'15.0');

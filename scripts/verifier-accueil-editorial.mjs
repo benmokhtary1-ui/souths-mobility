@@ -12,7 +12,7 @@ assert.ok(landing.indexOf('id="note"')<landing.indexOf('<HomeKeyFigures'));
 assert.ok(landing.indexOf('note.home[0]')<landing.indexOf('note.proof.text')&&landing.indexOf('note.proof.text')<landing.indexOf('note.home[1]')&&landing.indexOf('note.home[1]')<landing.indexOf('note.home[2]'));
 assert.equal((landing.match(/<OpeningArt /g)||[]).length,1);
 assert.match(landing,/nationalTotals\.observations/);
-assert.equal(nationalTotals.observations,106947);
+assert.equal(nationalTotals.observations,107302);
 assert.equal(intra.serie.length,3);
 assert.deepEqual(intra.serie.map(d=>[d.annee,d.part]),[[2015,51.9],[2020,53],[2024,54.4]]);
 assert.match(home,/intra\.serie\.map/);assert.match(home,/style=\{\{width:d\.part\+'%'\}\}/);
