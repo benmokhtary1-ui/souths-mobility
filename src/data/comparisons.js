@@ -169,7 +169,7 @@ export function prepareComparison(pair,region,lang){
     const selected=valid.find(r=>r.iso===spot);
     const hit=selected||fallback;
     const unavailable=spot&&!selected?rows.find(r=>r.iso===spot):null;
-    const params=new URLSearchParams({comparaison:x+'-'+y,zone:region,...(hit?{pays:hit.iso}:{})});
+    const params=new URLSearchParams({comparaison:x+'-'+y,zone:region,...((unavailable||hit)?{pays:(unavailable||hit).iso}:{})});
     const path='/'+lang+'/'+(lang==='en'?'data':'donnees')+'?'+params+'#comparateur';
     return {...reading(x,y,lang,hit,valid,rho,range),x,y,fr,en,label,rows,valid,hit,path,
       ranks,matched,extents,leaders,rho,tests,range,unavailable};

@@ -9,7 +9,7 @@ assert.ok(seal.includes('cx="96" cy="50" r="6.3"')&&seal.includes('aria-hidden="
 assert.ok(app.includes('amh-profile-heading')&&app.includes('amh-section-heading'));
 assert.ok(css.includes('--seal-point:var(--editorial-bronze')&&![...css.matchAll(/\banimation\s*:\s*([^;}]+)/g)].some(x=>!x[1].trim().startsWith('none')));
 assert.ok(app.includes('PROJECT_CONTACT_EMAIL')&&seo.includes('mailto:'+ "'" + '+PROJECT_CONTACT_EMAIL'));
-assert.ok(sharing.includes('shareResourceURL(path,location.origin)')&&sharing.includes('navigator.share')&&sharing.includes('navigator.clipboard'));
+assert.ok(sharing.includes('shareResourceURL(path,location.origin,location.href)')&&sharing.includes('navigator.share')&&sharing.includes('navigator.clipboard'));
 const {shareResourceURL}=await import('../src/data/shareResource.js');
 const {publicationYears}=await import('../src/pageMetadata.js');
 const {countryChoices}=await import('../src/data/countryChoices.js');

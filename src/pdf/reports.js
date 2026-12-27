@@ -1,3 +1,4 @@
+import {validAtlasLayer} from '../data/shareResource.js';
 import {stcSessions,stcExtraordinarySessions,stcSessionSources,pafomSessions,gcmGuidingPrinciples} from '../data/institutionSessions.js';
 import {MPFA} from '../data/governanceTopics.js';
 import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample,auProgrammeRows,auAgencyRows} from '../data/auGovernanceRegister.js';
@@ -511,7 +512,7 @@ export function buildReport(input,language) {
     ];
     const guide=l('Un point par pays. X augmente vers la droite, Y vers le haut. À +1 les rangs coïncident, à -1 ils sont inversés. Les ex æquo reçoivent le rang moyen ; le rang 1 correspond à la valeur la plus élevée. Le Hub exige huit pays et deux séries non constantes. Dès neuf pays, la plage indique les résultats après retrait de chaque pays à tour de rôle. Une association ne prouve pas de causalité.',
       'Each point is a country. X increases to the right, Y upwards. Ranks match at +1 and reverse at -1. Ties receive mean ranks; rank 1 is the highest value. The Hub requires eight countries and two non-constant series. From nine countries, the range shows results after removing each country in turn. Association does not establish causation.');
-    doc.plot={x:label(x),y:label(y),points:valid,hit,extents,note:[result.example,result.interpretation,guide].filter(Boolean).join(' ')};
+    doc.plot={x:label(x),y:label(y),points:valid,hit,extents,note:[result.unavailable?l('Données incomplètes pour '+result.unavailable.name+'. '+(hit?'Le graphique présente '+hit.name+' comme exemple.':''),'Incomplete data for '+result.unavailable.name+'. '+(hit?'The chart uses '+hit.name+' as an example.':'')):null,result.example,result.interpretation,guide].filter(Boolean).join(' ')};
     const producers={support:'survey',easy:'survey',lot:'survey',share:'stock',stock:'stock',women:'stock',visa:'visa',cash:'cash',refuge:'hcr'};
     for(const key of new Set([producers[x],producers[y]].filter(Boolean)))cite(key);
     for(const m of [x,y].map(k=>comparisonSources[k]).filter(Boolean).flat())if(!doc.sources.some(([,url])=>url===m.url))doc.sources.push([m.label,m.url]);
@@ -691,7 +692,7 @@ export function reportURL(page,input){
   if(/^\/(fr|en)\/atlas(?:\/|$)/.test(target.pathname)){
     const layer=page.searchParams.get('couche');
     const region=page.searchParams.get('region');
-    if(layer && /^[a-z0-9-]{1,32}$/.test(layer))target.searchParams.set('couche',layer);
+    if(validAtlasLayer(layer))target.searchParams.set('couche',layer);
     if(layer!=='corridors' && Object.hasOwn(countryData,region))target.searchParams.set('region',region);
   }
   if(/^\/(fr|en)\/(gouvernance\/cer|governance\/recs)\/?$/.test(target.pathname)){

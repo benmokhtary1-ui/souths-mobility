@@ -2,7 +2,7 @@ import DataTableViewport from './DataTableViewport.jsx';
 import {PageExport} from './PageExports.jsx';
 import {ghanaSeries,ghanaURL} from "./data/measurement.js";
 import {ArrowUpRight} from 'lucide-react';
-import React, {useState} from 'react';
+import React, {useEffect,useState} from 'react';
 import {faireL,tr} from './i18n/tr';
 import {countryData} from './data/countries.js';
 import {median,fieldSources,voices,voicesURL,ugandaURL,ugandaBorders,statsSA,igadURL,labourURL,labourSeries,surveyCSV} from './data/africanEvidence.js';
@@ -105,12 +105,32 @@ export function LabourTrend({lang,exportRows}){
   </section>;
 }
 
-export function EvidenceLab({lang,text,exportRows,Exports}){
+export function EvidenceLab({lang,text,exportRows}){
   const L=faireL(lang);
-  const params=new URLSearchParams(window.location.search);
-  const [pair,setPair]=useState(()=>Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===params.get('comparaison'))));
-  const [region,setRegion]=useState(()=>Object.keys(countryData).includes(params.get('zone'))?params.get('zone'):'all');
-  const [spot,setSpot]=useState(()=>params.get('pays'));
+  const read=()=>{
+    const q=new URLSearchParams(location.search);
+    return {pair:Math.max(0,pairs.findIndex(([a,b])=>a+'-'+b===q.get('comparaison'))),
+      region:Object.hasOwn(countryData,q.get('zone'))?q.get('zone'):'all',spot:q.get('pays')};
+  };
+  const [{pair,region,spot},setSelection]=useState(read);
+  const onPage=()=>/^\/(fr|en)\/(?:donnees|data)$/.test(location.pathname);
+  const choose=patch=>{
+    const next={pair,region,spot,...patch};
+    setSelection(next);
+    if(!onPage())return;
+    const url=new URL(location.href);
+    url.searchParams.set('comparaison',pairs[next.pair].slice(0,2).join('-'));
+    url.searchParams.set('zone',next.region);
+    if(next.spot)url.searchParams.set('pays',next.spot);else url.searchParams.delete('pays');
+    history.replaceState(history.state,'',url);
+  };
+  const setPair=pair=>choose({pair});
+  const setRegion=region=>choose({region,spot:null});
+  const setSpot=spot=>choose({spot});
+  useEffect(()=>{
+    const restore=()=>{if(onPage())setSelection(read())};
+    window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore);
+  },[]);
   const selectCountry=React.useMemo(()=>prepareComparison(pair,region,lang),[pair,region,lang]);
   const {x,y,fr,en,label,rows,valid,rho,tests,range,hit,path,question,example,interpretation,ranks,matched,extents,leaders,unavailable}=selectCountry(spot);
   const areas=[{key:'all',label:L('Tous les pays','All countries')},
@@ -137,7 +157,7 @@ export function EvidenceLab({lang,text,exportRows,Exports}){
     if(near&&near.iso!==hit?.iso) setSpot(near.iso);
   }
   const tick=n=>n.toLocaleString(lang,{notation:n>=100000?'compact':'standard',maximumFractionDigits:2});
-  const regionControl=<label className="control-select comparison-region"><span>{L('Limiter à une région','Limit to a region')}</span><select value={region} onChange={e=>{setRegion(e.target.value);setSpot(null);}}>{areas.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>;
+  const regionControl=<label className="control-select comparison-region"><span>{L('Limiter à une région','Limit to a region')}</span><select value={region} onChange={e=>{setRegion(e.target.value);}}>{areas.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>;
   return <section id="comparateur" className="evidence-panel" tabIndex={-1}>
     <h2>{L('Comparer deux indicateurs','Compare two indicators')}</h2>
     <a className="note-source" href="#national-comparison">{L('Comparer des mesures par pays','Compare measures by country')} ↑</a>

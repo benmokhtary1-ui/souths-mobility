@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Share2,Check} from 'lucide-react';
-import {shareResourceURL} from './data/shareResource.js';
+
 import {faireL} from './i18n/tr.js';
 
 export default function SharePage({path,lang='fr',profile=false}){
@@ -13,13 +13,23 @@ export default function SharePage({path,lang='fr',profile=false}){
   function closeManual(){setManual('');trigger.current?.focus();}
   async function share(){
     if(manual){closeManual();return;}
-    const url=shareResourceURL(path,location.origin);
+    let url;
+    try{
+      const {shareResourceURL}=await import('./data/shareResource.js');
+      url=shareResourceURL(path,location.origin,location.href);
+    }catch{
+      // Even when the optional selection module is unavailable, allow the
+      // canonical page address to be copied without personal parameters.
+      const fallback=new URL(path,location.origin);
+      if(fallback.origin!==location.origin)return;
+      fallback.hash='';fallback.search='';url=fallback.href;
+    }
     if(!url)return;
     if(typeof navigator.share==='function'){
       try{await navigator.share({title:document.title,url});return;}catch(e){if(e?.name==='AbortError')return;}
     }
     if(navigator.clipboard?.writeText){
-      try{await navigator.clipboard.writeText(url);setManual('');setStatus(L('Lien copié','Link copied'));clearTimeout(timer.current);timer.current=setTimeout(()=>setStatus(''),2200);return;}catch{}
+      try{await navigator.clipboard.writeText(url);setManual('');setStatus(L('Lien copié','Link copied'));clearTimeout(timer.current);timer.current=setTimeout(()=>setStatus(''),2200);return;}catch{/* Clipboard denied; show the address for manual copying. */}
     }
     setManual(url);
   }
