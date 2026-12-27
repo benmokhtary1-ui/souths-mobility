@@ -34,11 +34,11 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
   const kpis = [
     ...(display.iso2?[{lbl:L('Observation nationale','National observation'),val:n?.primary?nationalValue(n.primary.source,lang):'—'}]:[]),
     { lbl: L('Stock estimé UN DESA (2024)', 'UN DESA estimated stock (2024)'), val: formatNumber(display.stock, lang) },
-    { lbl: L('% pop. nationale', '% national pop.'), val: nn(display.evolution, '%') },
-    { lbl: L('Part des femmes', 'Female share'), val: nn(display.female, '%') },
+    { lbl: L('% de la population résidente', '% of residents'), val: nn(display.evolution, '%') },
+    { lbl: L('Femmes parmi les migrants', 'Women among migrants'), val: nn(display.female, '%') },
 
-    { lbl: L('Transferts (% PIB)', 'Remittances (% GDP)'), val: nn(display.remittances, '%') },
-    { lbl: L('Ouverture visa (AVOI)', 'Visa openness (AVOI)'), val: display.avoi === null || display.avoi === undefined ? '—' : `${display.avoi}/100` },
+    { lbl: L('Transferts (% PIB)', 'Remittances (% GDP)'), val: nn(display.remittances, '%')+(display.remittances_year?' ('+display.remittances_year+')':'') },
+    { lbl: L('Ouverture (AVOI 2026)', 'Visa openness (AVOI 2026)'), val: display.avoi === null || display.avoi === undefined ? '—' : nn(display.avoi, '/100') },
   ];
 
   return (
@@ -83,8 +83,8 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
           <h2>{L('Démographie & structure', 'Demography & structure')}</h2>
           <table><tbody>
             <tr><th scope="row" className="k">{L('Stock de migrants (2024)', 'Migrant stock (2024)')}</th><td className="v"><Num value={display.stock} lang={lang} /></td></tr>
-            <tr><th scope="row" className="k">{L('Part de la population', 'Share of population')}</th><td className="v">{nn(display.evolution, '%')}</td></tr>
-            <tr><th scope="row" className="k">{L('Part des femmes', 'Female share')}</th><td className="v">{nn(display.female, '%')}</td></tr>
+            <tr><th scope="row" className="k">{L('Migrants parmi les résidents', 'Migrants as a share of residents')}</th><td className="v">{nn(display.evolution, '%')}</td></tr>
+            <tr><th scope="row" className="k">{L('Femmes parmi les migrants', 'Women among migrants')}</th><td className="v">{nn(display.female, '%')}</td></tr>
 
           </tbody></table>
         </div>
@@ -93,16 +93,16 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
           <h2>{L('Déplacement & protection', 'Displacement & protection')}</h2>
           <table><tbody>
             <tr><th scope="row" className="k">{L('Réfugiés accueillis (HCR 2024)', 'Refugees hosted (UNHCR 2024)')}</th><td className="v">{display.refugees_hosted === null || display.refugees_hosted === undefined ? '—' : <Num value={display.refugees_hosted} lang={lang} />}</td></tr>
-            <tr><th scope="row" className="k">{L('Déplacés internes (conflit)', 'IDPs (conflict)')}</th><td className="v"><Num value={display.idp_conflict} lang={lang} /></td></tr>
-            <tr><th scope="row" className="k">{L('Déplacés internes (catastrophes)', 'IDPs (disasters)')}</th><td className="v"><Num value={display.idp_disaster} lang={lang} /></td></tr>
+            <tr><th scope="row" className="k">{L('Déplacés internes, conflits (IDMC, fin 2025)', 'IDPs, conflict (IDMC, end of 2025)')}</th><td className="v"><Num value={display.idp_conflict} lang={lang} /></td></tr>
+            <tr><th scope="row" className="k">{L('Déplacés internes, catastrophes (IDMC, fin 2025)', 'IDPs, disasters (IDMC, end of 2025)')}</th><td className="v"><Num value={display.idp_disaster} lang={lang} /></td></tr>
 
           </tbody></table>
         </div>
 
         <div className="pdf-block">
-          <h2>{L('Économie de la mobilité', 'Mobility economy')}</h2>
+          <h2>{L("Transferts de fonds","Remittances")}</h2>
           <table><tbody>
-            <tr><th scope="row" className="k">{L('Transferts de fonds (% PIB)', 'Remittances (% GDP)')}</th><td className="v">{nn(display.remittances, '%')}{display.remittances_year ? ` (${display.remittances_year})` : ''}</td></tr>
+            <tr><th scope="row" className="k">{L('Transferts reçus (% du PIB, Banque mondiale)', 'Remittances received (% of GDP, World Bank)')}</th><td className="v">{nn(display.remittances, '%')}{display.remittances_year ? ` (${display.remittances_year})` : ''}</td></tr>
 
           </tbody></table>
         </div>
@@ -192,7 +192,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
 
         {(display.trigger || display.response || display.impact) && (
           <div className="pdf-block">
-            <h2>{L('Chaîne causale', 'Causal chain')}</h2>
+            <h2>{L('Contexte et réponses', 'Context and responses')}</h2>
             {display.trigger && <p style={{ margin: '0 0 1mm', textAlign: 'justify' }}><strong>{text.modal.trigger} · </strong>{display.trigger}</p>}
             {display.response && <p style={{ margin: '0 0 1mm', textAlign: 'justify' }}><strong>{text.modal.response} · </strong>{display.response}</p>}
             {display.impact && <p style={{ margin: 0, textAlign: 'justify' }}><strong>{text.modal.impact} · </strong>{display.impact}</p>}
@@ -205,9 +205,9 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
           elle porte sur toutes. Un lecteur qui ne lirait qu une ligne de ce
           dossier doit tout de meme rencontrer la limite qui la gouverne. */}
       <div className="pdf-reserve">
-        <strong>{L('Réserve', 'Caveat')} · </strong>
-        {L('Les années d’observation ne sont pas alignées d’un champ à l’autre, et ne le seront pas\u202F: chaque mesure porte la sienne. Ce profil se lit ligne à ligne, non comme un instantané.',
-           'Observation years are not aligned across fields, and will not be: each measure carries its own. This profile reads line by line, not as a snapshot.')}
+        <strong>{L('Repères de lecture', 'Reading the figures')} · </strong>
+        {L('Les années varient selon les sources. Vérifiez la date de chaque mesure avant de comparer deux chiffres. Un tiret indique une valeur indisponible.',
+           'Reference years vary by source. Check the date of each measure before comparing figures. A dash indicates an unavailable value.')}
       </div>
 
       {/* Pied de page : provenance et citation */}
