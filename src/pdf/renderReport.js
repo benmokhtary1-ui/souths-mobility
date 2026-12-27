@@ -191,6 +191,62 @@ export function renderReport(doc, tightFlow=false) {
       y+=step;
     });
   };
+  function finish(){
+    const date=new Date().toISOString().slice(0,10);
+    pages.forEach((p,i)=>{
+      page=p;rect(X,787,width,.8,line);
+      text('Ben Mokhtar, Y. (2026). African Mobility Hub. '+doc.title+'.',X,802,9,2,ink,433);
+      text('souths-mobility.vercel.app   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
+      link(doc.url||base,X,805,143,16);
+      text(String(i+1).padStart(2,'0')+'   /   '+pages.length,506,812,10,2,ink,51);
+    });
+    return encode(pages,doc.title);
+  }
+  if(doc.sheet){
+    const s=doc.sheet;
+    const put=(value,x,top,w,sz,step,font=1,color=ink)=>{
+      const rows=wrap(value,sz,font,w);
+      rows.forEach((r,i)=>text(r,x,top+i*step,sz,font,color,w));
+      return top+rows.length*step;
+    };
+    text(s.question,X,154,18,2,ink,width);
+    rect(X,173,width,84,soft);
+    rect(X,173,4,84,gold);
+    text(s.headline,X+16,226,32,2,teal,196);
+    const legend=wrap(s.caption,12,2,272);
+    legend.forEach((r,i)=>text(r,X+228,219+(i-(legend.length-1)/2)*16,12,2,ink,272));
+    text(s.chartTitle,X,290,13,2,ink,width);
+    const peak=s.max||Math.max(...s.rows.map(r=>Number(r[1])),1);
+    const pitch=s.rows.length===6?32:38;
+    s.rows.forEach(([label,value,url],i)=>{
+      const top=304+i*pitch;
+      const rows=wrap(label,10,2,198);
+      const mid=top+pitch/2;
+      rows.slice(0,2).forEach((r,j)=>text(j===1?rows.slice(1).join(' '):r,X,mid+3+(j-(Math.min(2,rows.length)-1)/2)*11,10,2,url?teal:ink,198));
+      rect(X+206,mid-4,217,8,'E7EFEB');
+      if(value>0)rect(X+206,mid-4,217*value/peak,8,teal);
+      const amount=Number(value).toLocaleString(doc.en?'en':'fr',{maximumFractionDigits:1});
+      const w=Math.min(82,measure(amount,11,2));
+      text(amount,W-X-w,mid+4,11,2,ink,w/.98);
+      if(url)link(url,X,top,width,pitch);
+    });
+    if(!s.rows.length)text(doc.en?'No reported values for this selection.':'Aucune valeur renseignée dans cette sélection.',X,335,11,1,muted);
+    const rule=321+Math.max(1,s.rows.length)*pitch;
+    rect(X,rule,width,.8,line);
+    const noteTop=rule+27;
+    text(doc.en?'INTERPRETATION':'INTERPRÉTATION',X,noteTop,10,2,teal);
+    text(doc.en?'LIMITS':'LIMITES',X+270,noteTop,10,2,gold);
+    put(s.reading,X,noteTop+22,247,11.5,15.5);
+    put(s.limit,X+270,noteTop+22,247,11.5,15.5);
+    rect(X,706,width,.8,line);
+    text('SOURCE',X,730,9,2,gold,64);
+    const [label,url]=s.refs[0];
+    text(label,X+70,730,10,2,teal,width-70);
+    link(url,X+70,714,width-70,22);
+    text(doc.en?'Open the report and tables online  >':'Consulter le dossier et les tableaux en ligne  >',X,761,11,2,teal,width);
+    link(doc.url||base,X,743,width,24);
+    return finish();
+  }
   if(doc.lead){const sz=doc.brief?10.5:11;lines(wrap(doc.lead,sz,1,width),sz,1,ink,doc.brief?13:15,X,width,true);y+=doc.brief?8:13;}
   if(doc.essay?.length){
     const size=11,step=tightFlow?14:15.5,gap=tightFlow?6:8;
@@ -486,13 +542,5 @@ export function renderReport(doc, tightFlow=false) {
   if(!tightFlow&&!doc.brief&&!doc.compact&&pages.length>1&&pages.at(-1).ops.filter(op=>op.startsWith('BT ')).length<10){
     return renderReport(doc,true);
   }
-  const date=new Date().toISOString().slice(0,10);
-  pages.forEach((p,i)=>{
-    page=p;rect(X,787,width,.8,line);
-    text('Ben Mokhtar, Y. (2026). African Mobility Hub. '+doc.title+'.',X,802,9,2,ink,433);
-    text('souths-mobility.vercel.app   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
-    link(doc.url||base,X,805,143,16);
-    text(String(i+1).padStart(2,'0')+'   /   '+pages.length,506,812,10,2,ink,51);
-  });
-  return encode(pages,doc.title);
+  return finish();
 }
