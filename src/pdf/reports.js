@@ -110,6 +110,67 @@ export function buildReport(input,language) {
     table(heading,[[label,195],[unit,108],[l('Échelle','Scale')+'   0 – '+num(max,3),214]],
       values.map(([label,v])=>[label,id==='recs'?v.toLocaleString(lang,{minimumFractionDigits:3,maximumFractionDigits:3}):num(v,3),bar(v,max)]));
   };
+  // A self-contained editorial sheet, independent of the paginated annexes.
+  if(input.onePage){
+    const sheet=(title,subtitle,headline,caption,question,chartTitle,rows,reading,limit,refs,max=null)=>{
+      header(title,subtitle);
+      doc.series=l('Fiche de synthèse','Briefing note');
+      doc.sheet={headline,caption,question,chartTitle,rows,reading,limit,refs,max};
+      return doc;
+    };
+    const rank=(rows,key)=>rows.filter(c=>valid(c[key])).sort((a,b)=>b[key]-a[key]||name(a).localeCompare(name(b),lang));
+    const top=rows=>rows.slice(0,5);
+    if(id==='forced'){
+      const hosts=rank(all,'refugees_hosted');
+      return sheet(l('Accueil des réfugiés','Refugee hosting'),'UNHCR   /   2024',
+        num(total(hosts,'refugees_hosted')),l('réfugiés accueillis dans les '+hosts.length+' pays renseignés sur '+all.length,'refugees hosted in the '+hosts.length+' reporting countries out of '+all.length),
+        l('Où vivent les réfugiés accueillis en Afrique ?','Where do refugees live in Africa?'),
+        l('Principaux pays d’accueil · personnes','Leading host countries · people'),
+        top(hosts).map(c=>[name(c),c.refugees_hosted]),
+        l('Le HCR classe ici les personnes selon le pays qui les accueille. Le nombre de réfugiés renseigne sur les besoins à l’échelle nationale. Rapporté à la population résidente, il donne une autre lecture de l’accueil.','UNHCR groups people by the country hosting them. The count helps put national needs in perspective. Comparing refugees per 100,000 residents gives a different picture of hosting.'),
+        l('Les pays sans valeur restent hors du total. Pour apprécier les conditions d’accueil, il faut aussi connaître les délais d’enregistrement et l’accès aux écoles et aux soins dans les communes concernées.','Countries without data are excluded. To assess local conditions, consider registration delays and access to schools and health care in the communities where refugees live.'),[sources.hcr]);
+    }
+    if(id==='climate'){
+      const selected=!input.filter||input.filter==='tous'?all:all.filter(c=>items.some(p=>p.id===c.id));
+      const rows=rank(selected,'idp_disaster');
+      const filter=({domine:l('Catastrophes au-dessus des conflits','Disaster counts above conflict counts'),nonRenseigne:l('Conflits non renseignés','Conflict data unavailable'),sansConflit:l('Conflits : zéro enregistré','Conflict count reported as zero')})[input.filter]||count;
+      return sheet(l('Déplacements et catastrophes','Displacement and disasters'),'IDMC   /   GRID 2026   /   '+filter,
+        rows.length?num(total(rows,'idp_disaster')):missing,l('personnes encore déplacées fin 2025 · '+rows.length+' pays renseignés sur '+selected.length,'people still displaced at end 2025 · '+rows.length+' reporting countries out of '+selected.length),
+        l('Combien de personnes vivent encore loin de chez elles ?','How many people are still displaced?'),
+        l('Effectifs les plus élevés dans la sélection · personnes','Highest counts in the selection · people'),
+        top(rows).map(c=>[name(c),c.idp_disaster]),
+        l('Le décompte de fin d’année inclut les personnes toujours déplacées après une catastrophe antérieure. Une personne évacuée puis rentrée chez elle avant la fin de l’année peut figurer dans les mouvements annuels sans apparaître ici.','The year-end count includes people still displaced by earlier disasters. Someone who evacuated and returned home before year-end may appear in annual movements but be absent here.'),
+        l('Les catastrophes incluent les séismes. Attribuer tous les déplacements au changement climatique serait donc trompeur. Les valeurs manquantes sont exclues du calcul.','Disasters include earthquakes. Attributing every displacement to climate change would be misleading. Missing observations are excluded.'),[sources.idp]);
+    }
+    if(id==='labour'){
+      const end=labourSeries.find(r=>r.year===2022);
+      return sheet(l('Travail et migrations','Labour and migration'),l('Afrique   /   Union africaine   /   JLMP   /   2010–2022','Africa   /   African Union   /   JLMP   /   2010–2022'),
+        num(end.total,1)+l(' millions',' million'),l('de migrants internationaux dans la population active en 2022','international migrants in the labour force in 2022'),
+        l('Qui compte parmi les actifs ?','Who is counted in the labour force?'),
+        l('Population active migrante · millions de personnes','Migrant labour force · millions of people'),
+        labourSeries.filter(r=>[2010,2013,2016,2019,2022].includes(r.year)).map(r=>[String(r.year),r.total]),
+        l('La population active comprend les personnes en emploi et celles au chômage. En 2022, elle comptait '+num(end.female)+' millions de femmes et '+num(end.male)+' millions d’hommes parmi les migrants internationaux en Afrique.','The labour force includes both employed and unemployed people. In 2022 it included '+num(end.female)+' million women and '+num(end.male)+' million men among international migrants in Africa.'),
+        l('Les éditions successives du rapport ont révisé les estimations de 2019. Les cinq valeurs du graphique proviennent de la quatrième édition afin de suivre la même série.','Estimates for 2019 changed between editions. All five points come from the fourth edition so that changes over time can be read within the same series.'),[sources.jlmp]);
+    }
+    if(id==='corridors')return sheet(l('Corridors migratoires','Migration corridors'),'UN DESA   /   2024   /   '+count,
+      num(intra.part,1)+l(' %','%'),l('des migrants internationaux originaires des 54 pays résident dans un autre de ces pays','of international migrants from the 54 countries live in another of these countries'),
+      l('Où résident les personnes originaires du continent ?','Where do migrants from Africa live?'),
+      l('Principaux liens entre origine et résidence · personnes','Leading origin and residence pairs · people'),
+      top(items.filter(c=>valid(c.poids)).sort((a,b)=>b.poids-a.poids)).map(c=>[t(c.note),c.poids]),
+      l('Sur '+num(intra.partants)+' migrants internationaux originaires des 54 pays étudiés, '+num(intra.dansUnAutreEtatUA)+' résident dans un autre pays du groupe. L’origine correspond généralement au lieu de naissance, parfois à la nationalité.','Of '+num(intra.partants)+' international migrants from the 54 countries, '+num(intra.dansUnAutreEtatUA)+' live in another country in the group. Origin usually means birthplace, sometimes citizenship.'),
+      l('Un lien relie deux pays à une date donnée. Il ne renseigne ni sur les étapes du trajet ni sur le nombre de voyages. Les personnes qui traversent régulièrement la frontière pour travailler peuvent résider dans leur pays d’origine.','Each pair links two countries at one point in time. It reveals neither the route taken nor the number of trips. Cross-border workers may still live in their country of origin.'),[sources.stock]);
+    if(id==='au'){
+      const keys=Object.keys(treatyNames),n=k=>all.filter(c=>c.au_treaties[k]).length;
+      return sheet(l('La libre circulation en Afrique','Free movement in Africa'),l('Union africaine   /   Six instruments   /   ','African Union   /   Six instruments   /   ')+count,
+        n('free_movement')+' / 15',l('dépôts recensés sur les 15 requis pour le protocole de 2018 · liste du 8 août 2023','deposits recorded out of 15 required for the 2018 protocol · list of 8 August 2023'),
+        l('Que révèle le dépôt d’un instrument ?','What does a deposit tell us?'),
+        l('Dépôts parmi les 54 pays · année de la liste','Deposits among the 54 countries · year of list'),
+        keys.map(k=>[treatyNames[k]+'  ·  '+treatyLists[k].asOf.slice(0,4),n(k),treatyLists[k].url]),
+        l('Après la ratification ou l’adhésion, l’État remet un instrument au dépositaire. Pour le protocole sur la libre circulation, l’entrée en vigueur est prévue trente jours après le quinzième dépôt.','Following ratification or accession, a state delivers an instrument to the depositary. The free movement protocol provides for entry into force thirty days after the fifteenth deposit.'),
+        l('Chaque ligne ouvre la liste officielle à sa date de publication. Des dépôts ultérieurs peuvent manquer. Pour établir les droits d’une personne, vérifiez aussi les accords régionaux et les procédures nationales.','Each row links to the dated official list. Later deposits may be missing. To establish a person’s rights, also check regional agreements and national procedures.'),[[l('Union africaine · registre des traités','African Union · treaty register'),registry]],all.length);
+    }
+    throw new Error('Unsupported briefing');
+  }
   if(id==='home'){
     const note=openingNote(lang);
     doc.series=note.label;
@@ -290,7 +351,7 @@ export function buildReport(input,language) {
         }));
       }
       cite('hcr');
-      doc.lead+=' '+l('Les tableaux conservent les 54 pays à chaque date ; la comparaison sur dix ans du Hub se calcule sur les 49 pays renseignés aux deux dates, pour chaque catégorie.','Tables retain all 54 countries at each date; the Hub’s ten-year comparison uses the 49 countries with values at both dates, for each category.');
+      doc.lead+=' '+l('Les tableaux couvrent 54 pays. Dans chacune des quatre catégories du HCR, 49 pays disposent de chiffres en 2014 et en 2024 et permettent une comparaison sur dix ans.','The tables cover 54 countries. For each of the four UNHCR categories, 49 countries have figures in both 2014 and 2024 and can be compared over the decade.');
       table(l('Déplacements internes · fin 2025','Internal displacement · end of 2025'),[[country,237],[l('Conflits','Conflict'),140],[l('Catastrophes','Disasters'),140]],ordered(all).map(c=>[name(c),num(c.idp_conflict),num(c.idp_disaster)]));cite('idp');
     }else{
       const max=Math.max(0,...rows.filter(c=>valid(c.idp_disaster)).map(c=>Number(c.idp_disaster)));
@@ -507,9 +568,9 @@ export function buildReport(input,language) {
     const observations=national?nationalObservations(national,{numericOnly:false}):[];
     doc.lead=fullNational
       ?l('Registre intégral des observations et références du dossier national, y compris les valeurs non renseignées. Les identifiants, périodes, unités et sources exactes sont conservés. R désigne le rapport cité. L’identifiant ouvre l’observation dans le Hub ; la dernière colonne ouvre la page source. Les définitions, méthodes et limites complètes sont disponibles dans le dossier JSON et le CSV.','Full register of observations and references in the country dossier, including missing values. Observation identifiers, dates, units and exact sources are retained. R identifies the cited report. The identifier opens the Hub observation; the last column opens the exact source page. Complete definitions, methods and limitations are in the country JSON and CSV.')
-      :l('Synthèse non exhaustive : mesures nationales de référence sélectionnées, sans harmonisation. Le dossier intégral contient '+observations.length+' observations et références. Chaque mesure conserve son concept, son unité, sa date et son producteur. L’identifiant ouvre la définition complète ; la dernière colonne ouvre la source.','Non-exhaustive summary of selected national reference measures, without harmonisation. The full dossier contains '+observations.length+' observations and references. Each measure retains its concept, unit, date and producer. The identifier opens the full definition; the final column opens the source.');
+      :l('Cette fiche rapproche les mesures nationales et les estimations internationales. Vérifiez la définition et la date avant de les comparer. Le dossier intégral réunit '+observations.length+' observations et références. Dans les tableaux nationaux, l’identifiant ouvre la définition et la dernière colonne renvoie à la source.','This brief brings together national figures and international estimates. Check dates and definitions before comparing them. The full dossier includes '+observations.length+' observations and references. In the national tables, the identifier links to the definition and the final column to the source.');
     if(!national&&!fullNational)doc.lead=l('Résumé des références repérées. Le dossier pays contient les observations nationales complètes ; les estimations internationales conservent leur définition propre.','Summary of located reference measures. The country dossier contains the complete national observations; international estimates retain their own definition.');
-    doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock résident 2024','UN DESA · resident stock 2024')],[num(c.evolution)+' %',l('UN DESA · part des habitants','UN DESA · share of residents')]];
+    doc.metrics=[[p?nationalValue(p.source,lang):l('Non localisé','Not located'),l('Observation nationale','National observation')],[num(c.stock),l('UN DESA · stock résident 2024','UN DESA · resident stock 2024')],[valid(c.evolution)?num(c.evolution)+l(' %','%'):missing,l('UN DESA · part des habitants','UN DESA · share of residents')]];
     if(p)cards(l('Mesure de référence du pays','Country reference measure'),[{title:readBi(p.source.indicator,lang),body:(p.source.referenceDate||missing)+' · '+p.source.institution+' · '+nationalValue(p.source,lang),note:nationalOriginLabel(p.source,lang)+' · '+readBi(p.source.limitation,lang),url:p.source.url}]);
     if(!p){
       const alternatives=national?nationalSummaryMeasures(national):nationalIndex[c.iso2]?.supplementary||[];
@@ -613,6 +674,7 @@ export function buildReport(input,language) {
 // never a search string, tracking parameters or an arbitrary external host.
 export function reportURL(page,input){
   const target=new URL(site);
+  if(input?.id==='climate'&&['domine','nonRenseigne','sansConflit'].includes(input.filter))target.searchParams.set('displacement',input.filter);
   target.pathname=page.pathname.replace(/^\/ar(?=\/|$)/,'/fr');
   if(/^\/(fr|en)\/atlas(?:\/|$)/.test(target.pathname)){
     const layer=page.searchParams.get('couche');
@@ -639,7 +701,7 @@ export async function downloadReport(input,language,page=new URL(window.location
   const url=URL.createObjectURL(renderReport(doc));
   const a=document.createElement('a');
   a.href=url;
-  a.download=['African-Mobility-Hub',input.id,input.layer,input.iso,input.id==='home'&&input.fullNote?(doc.en?'full-note':'note-integrale'):null,input.id==='country'?(input.fullNational?(doc.en?'full-data':'donnees-integrales'):(doc.en?'summary':'synthese')):null,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,input.selection?'selection':null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
+  a.download=['African-Mobility-Hub',input.id,input.id==='climate'&&input.filter!=='tous'?input.filter:null,input.onePage?(doc.en?'brief':'fiche'):null,input.layer,input.iso,input.id==='home'&&input.fullNote?(doc.en?'full-note':'note-integrale'):null,input.id==='country'?(input.fullNational?(doc.en?'full-data':'donnees-integrales'):(doc.en?'summary':'synthese')):null,input.id==='evidence'&&input.items?.length===1?input.items[0].id:null,input.id==='comparison'?pairs[input.pair].slice(0,2).join('-')+'-'+input.region:null,input.selection?'selection':null,doc.en?'en':'fr'].filter(Boolean).join('-')+'.pdf';
   markGeneratedDownload(a);
   document.body.appendChild(a);
   try { a.click();recordDownload({format:"pdf",scope:input.fullNote||input.fullNational?"full":input.selection?"selection":input.id==="country"?"country":"section",path:page.pathname}); } finally { a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
