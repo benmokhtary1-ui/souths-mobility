@@ -1289,7 +1289,7 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
     return () => clearTimeout(timer);
   }, [done]);
   const empty = report.items?.length === 0;
-  const label = report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
+  const label = report.onePage?tr({fr:'Fiche PDF · 1 page',en:'One-page PDF'},lang):report.dossier?tr({fr:'Dossier complet (PDF)',en:'Full report (PDF)'},lang):report.id==='country'?tr(report.fullNational?{fr:'Données PDF intégrales',en:'Full data PDF'}:{fr:'Synthèse PDF',en:'Summary PDF'},lang):compact ? 'PDF' :
     report.id==='comparison' ? tr({fr:'Comparaison (PDF)',en:'Comparison (PDF)'},lang) :
     report.id==='national-map' ? tr({fr:'Carte nationale et sources (PDF)',en:'National map and sources (PDF)'},lang) :
     report.id==='home' ? tr(report.fullNote?{fr:'Note intégrale (PDF)',en:'Full note (PDF)'}:{fr:'Synthèse de la note (PDF)',en:'Note summary (PDF)'},lang) :
@@ -1337,7 +1337,10 @@ const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
 const BarreSection = ({ lang, report, children = null, sectionId='section-exports' }) => (
   <PageExport><div id={sectionId} role="group" aria-label={tr({fr:'Téléchargements',en:'Downloads'},lang)} className="barre-section flex flex-wrap items-center justify-end gap-2 print:hidden">
     {children}
-    <ReportButton lang={lang} report={report}/>
+    {['forced','climate','labour','corridors','au'].includes(report.id)?<>
+      <ReportButton lang={lang} report={{...report,onePage:true}}/>
+      <ReportButton lang={lang} report={{...report,dossier:true}} secondary/>
+    </>:<ReportButton lang={lang} report={report}/>}
   </div></PageExport>
 );
 
