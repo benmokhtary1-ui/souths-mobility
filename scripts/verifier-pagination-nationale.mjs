@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {nationalObservations} from '../src/data/nationalIndicators.js';
-import {groupNationalRows,flattenNationalGroups,nationalPage,nationalAnchorPage,NATIONAL_PAGE_SIZE} from '../src/data/nationalPagination.js';
+import {nationalFacets,groupNationalRows,flattenNationalGroups,nationalPage,nationalAnchorPage,NATIONAL_PAGE_SIZE} from '../src/data/nationalPagination.js';
 import {nationalInternationalReference} from '../src/data/nationalInternationalReferences.js';
 const records=JSON.parse(readFileSync('public/data/national-sources/registry.json','utf8')).records;
 function verify(rows){
@@ -23,3 +23,16 @@ assert.equal(nationalInternationalReference('ma','foreign_citizens_female','B R'
 assert.ok(nationalInternationalReference('ma','foreign_citizens_female','C R'));
 assert.equal(nationalInternationalReference('ma','population_total','C R').date,'2025-07-01');
 console.log('Pagination exacte et ancres contrôlées sur 54 dossiers et 5001 lignes synthétiques ; références internationales séparées, sans repli entre concepts.');
+for(const record of records){
+ const rows=nationalObservations(record,{numericOnly:false});
+ const filters={theme:'all',category:'all',report:'all',quality:'partial',origin:'national'};
+ const {counts,rows:selected}=nationalFacets(rows,filters);
+ const national=r=>r.source.sourceOrigin==='national';
+ const partial=r=>Number.isFinite(r.source.value)&&r.source.sourceStatus==='partial';
+ assert.deepEqual(selected,rows.filter(r=>national(r)&&partial(r)));
+ assert.equal(counts.quality.get('all')||0,rows.filter(national).length);
+ assert.equal(counts.origin.get('all')||0,rows.filter(partial).length);
+ assert.equal(counts.report.get('all')||0,selected.length);
+ assert.equal(nationalPage(rows,Number.MAX_SAFE_INTEGER).rows.at(-1),rows.at(-1));
+}
+console.log('Filtres croisés, compteurs et dernière page contrôlés pour les 54 dossiers.');

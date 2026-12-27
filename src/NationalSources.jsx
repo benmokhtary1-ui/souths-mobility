@@ -14,9 +14,9 @@ import {IMS_SOURCE} from './data/pairedIndicators.js';
 import {ExternalLink,Download,Search} from 'lucide-react';
 import {nationalIndex} from './data/nationalIndex.js';
 import {nationalInternationalReference} from './data/nationalInternationalReferences.js';
-import {NATIONAL_PAGE_SIZE,nationalReportKey,groupNationalRows,flattenNationalGroups,nationalPage,nationalAnchorPage} from './data/nationalPagination.js';
+import {nationalFacets,NATIONAL_PAGE_SIZE,nationalReportKey,groupNationalRows,flattenNationalGroups,nationalPage,nationalAnchorPage} from './data/nationalPagination.js';
 import {NATIONAL_METRIC_DEFINITIONS,nationalMetricMeasures,nationalMetricMeasure,nationalMetricIndex} from './data/nationalMetrics.js';
-import {matchesAudit,nationalRegistrySummary,nationalMethodLabel} from './data/nationalSummary.js';
+import {nationalRegistrySummary,nationalMethodLabel} from './data/nationalSummary.js';
 import {PageExport} from './PageExports.jsx';
 import {nationalPrimary,nationalStockMeasure,nationalValue,nationalObservations,nationalOriginLabel} from './data/nationalIndicators.js';
 import {faireL} from './i18n/tr.js';
@@ -103,12 +103,20 @@ function CoverageText({text}){
   return part;
  })}</>;
 }
-function NationalPagination({page,setPage,total,lang}){
+function NationalPagination({page,setPage,total,lang,bottom=false}){
  const L=faireL(lang);
  if(total<=NATIONAL_PAGE_SIZE)return null;
- return <nav className="national-pagination" aria-label={L('Pagination des observations','Observation pagination')}>
+ return <nav className="national-pagination" aria-label={bottom?L('Pagination en bas des résultats','Pagination below results'):L('Pagination des observations','Observation pagination')}>
   <button type="button" disabled={page.current===0} onClick={()=>setPage(page.current-1)}>{L('Précédentes','Previous')}</button>
-  <span>{fmt(page.start+1,lang)}–{fmt(Math.min(page.start+NATIONAL_PAGE_SIZE,total),lang)} / {fmt(total,lang)} · {L('Page','Page')} {fmt(page.current+1,lang)}/{fmt(page.pages,lang)}</span>
+  <form className="national-page-jump" key={page.current+'-'+total} onSubmit={e=>{
+    e.preventDefault();
+    const next=e.currentTarget.elements.namedItem('page').valueAsNumber;
+    if(Number.isInteger(next)&&next>=1&&next<=page.pages)setPage(next-1);
+  }}>
+   <span>{fmt(page.start+1,lang)}–{fmt(Math.min(page.start+NATIONAL_PAGE_SIZE,total),lang)} / {fmt(total,lang)}</span>
+   <label>Page <input name="page" type="number" inputMode="numeric" required min="1" max={page.pages} step="1" defaultValue={page.current+1} onFocus={e=>e.target.select()}/> / {fmt(page.pages,lang)}</label>
+   <button type="submit">{L('Aller','Go')}</button>
+  </form>
   <button type="button" disabled={page.current+1>=page.pages} onClick={()=>setPage(page.current+1)}>{L('Suivantes','Next')}</button>
  </nav>;
 }
@@ -148,17 +156,24 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
  // Cache normalized, bilingual text per observation; filtering does not repeatedly
  // normalize entire reports for every keystroke. Do not index until search is used.
  const searchCache=useMemo(()=>new WeakMap(),[ordered]);
- const rows=useMemo(()=>ordered.filter(r=>{
+ const candidates=useMemo(()=>ordered.filter(r=>{
   const x=r.source;
-  if(!matchesAudit(x,origin,quality))return false;
-  if((referenceOnly&&!references.has(x.observationId))||(theme!=='all'&&!r.themes.includes(theme))||(category!=='all'&&r.category!==category)||(report!=='all'&&nationalReportKey(x)!==report))return false;
+  if(referenceOnly&&!references.has(x.observationId))return false;
   if(!tokens.length)return true;
   let searchable=searchCache.get(x);
   if(searchable===undefined){searchable=norm([x.indicator,x.definition,x.method,x.territorialScope,x.limitation,x.title,x.institution,x.referenceDate,x.publicationDate,x.pageTable,x.url,x.unit,x.value,x.observationId].map(v=>v&&typeof v==='object'?[v.fr,v.en].filter(Boolean).join(' '):v).join(' '));searchCache.set(x,searchable);}
   return tokens.every(q=>searchable.includes(q));
- }),[ordered,origin,quality,category,theme,report,tokens,searchCache,referenceOnly,references]);
+  }),[ordered,tokens,searchCache,referenceOnly,references]);
+ const {rows,counts}=useMemo(()=>nationalFacets(candidates,{origin,quality,category,theme,report}),[candidates,origin,quality,category,theme,report]);
+ const option=(key,id,label)=>{
+  const count=counts[key].get(id)||0;
+  return <option key={id} value={id} disabled={!count&&id!=='all'}>{label} ({fmt(count,lang)})</option>;
+ };
  const visible=nationalPage(rows,page);
- function changePage(next){pageJump.current=true;setPage(next);}
+ function changePage(next){
+  if(next===visible.current){resultsStart.current?.focus();return;}
+  pageJump.current=true;setPage(next);
+ }
  useEffect(()=>{if(pageJump.current){pageJump.current=false;resultsStart.current?.focus({preventScroll:true});resultsStart.current?.scrollIntoView({block:'start'});}},[visible.current]);
  const activeFilters=Boolean(origin!=='all'||quality!=='all'||query.trim()||theme!=='all'||category!=='all'||report!=='all'||referenceOnly);
  function resetSearch(){resultsStart.current?.focus({preventScroll:true});updateQuery('');setTheme('all');setCategory('all');setOrigin('all');setQuality('all');setReport('all');setReferenceOnly(false);setPage(0);}
@@ -170,7 +185,10 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
    const ids=rows.map(r=>r.source.observationId),{selectNationalCSV}=await import('./data/filteredNationalCSV.js');
    const exact=selectNationalCSV(await loadNationalCSV(iso2),ids);
    const url=URL.createObjectURL(new Blob([exact],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
-   a.href=url;a.download='AMH-'+iso2+'-selection.csv';markGeneratedDownload(a);a.click();recordDownload({format:'csv',scope:'selection'});setTimeout(()=>URL.revokeObjectURL(url),2000);setExportState('ready');
+   a.href=url;a.download='AMH-'+iso2+'-selection.csv';markGeneratedDownload(a);
+   document.body.append(a);
+   try{a.click();recordDownload({format:'csv',scope:'selection'});}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+   setExportState('ready');
   }catch(err){console.error('Filtered CSV unavailable',err);setExportState('error');}
  }
 
@@ -197,31 +215,31 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
    <h3 id="national-profile-sources-title">{L('Observations et sources du pays','Country observations and sources')}</h3>
    {!data?<ErrorOrLoading error={error} lang={lang}/>:<>
      <p>{L('Les valeurs sont regroupées par rapport et tableau. Chaque ligne indique sa source, sa définition et son périmètre. Le producteur d’origine est distingué d’une coproduction ou d’une republication ; si l’origine n’a pas été établie, elle reste non qualifiée.','Values are grouped by report and table. Each row gives its source, definition and coverage. Original production is distinguished from joint production or republication; where origin could not be established, it is left unqualified.')}</p>
-     {data.deepening&&<p className="note-source">{L('Un lot examiné ne signifie pas que tous les tableaux nationaux ont été publiés ou extraits.','A reviewed batch does not mean every national table has been published or extracted.')} <a href="#national-coverage-detail">{L('Consulter la couverture documentaire','See documentary coverage')}</a>.</p>}
+     {data.deepening&&<p className="note-source">{L('La couverture varie selon les publications disponibles et les tableaux exploités.','Coverage depends on available publications and the tables included in the register.')} <a href="#national-coverage-detail">{L('Consulter la couverture documentaire','See documentary coverage')}</a>.</p>}
      <div className="national-register-controls national-profile-filter">
        <label><span>{L('Rechercher dans ce dossier','Search this dossier')}</span><div className="national-search"><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder={L('Indicateur, année, rapport, tableau…','Indicator, year, report, table…')} aria-describedby="national-search-hint"/></div></label>
        <small id="national-search-hint" className="note-source">{L('Recherche en français et en anglais, y compris les références de tableaux.','Search in French and English, including table references.')}</small>
      </div>
      <div className="national-observation-mode" role="group" aria-label={L('Observations à afficher','Observations to display')}>
        <button type="button" aria-pressed={!referenceOnly} onClick={()=>{setReferenceOnly(false);setPage(0)}}>{L('Toutes les observations','All observations')} · {fmt(all.length,lang)}</button>
-       <button type="button" aria-pressed={referenceOnly} onClick={()=>{setReferenceOnly(true);setPage(0)}}>{L('Repères de référence','Reference measures')} · {fmt(references.size,lang)}</button>
+       <button type="button" aria-pressed={referenceOnly} onClick={()=>{setReferenceOnly(true);setPage(0)}}>{L('Indicateurs clés','Key indicators')} · {fmt(references.size,lang)}</button>
      </div>
      <details className="control-disclosure national-advanced" open={filtersOpen} onToggle={e=>setFiltersOpen(e.currentTarget.open)}>
        <summary><span>{L('Affiner par thème, origine ou vérification','Filter by theme, origin or verification')}</span><small>{[(origin!=='all'&&nationalOriginLabel({sourceOrigin:origin},lang)),(quality!=='all'&&qualities[quality]),(theme!=='all'&&themeNames[theme]?.[lang==='fr'?0:1]),(category!=='all'&&categoryLabel(category,lang)),(report!=='all'&&L('Document sélectionné','Selected report'))].filter(Boolean).join(' · ')||L('Aucun filtre supplémentaire','No additional filter')}</small></summary>
        <div className="control-disclosure-body">
        <div className="national-register-controls national-profile-filter">
-       <label>{L('Thème','Theme')}<select value={theme} onChange={e=>{setTheme(e.target.value);setPage(0);}}><option value="all">{L('Tous les thèmes','All themes')}</option>{Object.entries(themeNames).map(([k,labels])=><option key={k} value={k}>{labels[lang==='fr'?0:1].split(' · ')[0]}</option>)}</select></label>
-       <label>{L('Type de source','Source type')}<select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}><option value="all">{L('Toutes les sources','All sources')}</option>{categories.map(([k,fr,en])=><option key={k} value={k}>{L(fr,en)}</option>)}</select></label>
-       <label>{L('Origine des données','Data origin')}<select value={origin} onChange={e=>{setOrigin(e.target.value);setPage(0);}}><option value="all">{L('Toutes les origines','All origins')}</option>{['national','joint','national_republication','research','international','unknown'].map(k=><option key={k} value={k}>{nationalOriginLabel({sourceOrigin:k},lang)}</option>)}</select></label>
-       <label>{L('Vérification','Verification')}<select value={quality} onChange={e=>{setQuality(e.target.value);setPage(0);}}>{Object.entries(qualities).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
-       <label>{L('Rapport','Report')}<select value={report} onChange={e=>{setReport(e.target.value);setPage(0);}}><option value="all">{L('Tous les documents','All documents')}</option>{groups.map(g=><option key={g.key} value={g.key}>{sourceName(g.source)} ({fmt(g.rows.length,lang)})</option>)}</select></label>
+       <label>{L('Thème','Theme')}<select value={theme} onChange={e=>{setTheme(e.target.value);setPage(0);}}>{option('theme','all',L('Tous les thèmes','All themes'))}{Object.entries(themeNames).map(([k,labels])=>option('theme',k,labels[lang==='fr'?0:1].split(' · ')[0]))}</select></label>
+       <label>{L('Type de source','Source type')}<select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}>{option('category','all',L('Toutes les sources','All sources'))}{categories.map(([k,fr,en])=>option('category',k,L(fr,en)))}</select></label>
+       <label>{L('Origine des données','Data origin')}<select value={origin} onChange={e=>{setOrigin(e.target.value);setPage(0);}}>{option('origin','all',L('Toutes les origines','All origins'))}{['national','joint','national_republication','research','international','unknown'].map(k=>option('origin',k,nationalOriginLabel({sourceOrigin:k},lang)))}</select></label>
+       <label>{L('Vérification','Verification')}<select value={quality} onChange={e=>{setQuality(e.target.value);setPage(0);}}>{Object.entries(qualities).map(([k,v])=>option('quality',k,v))}</select></label>
+       <label>{L('Rapport','Report')}<select value={report} onChange={e=>{setReport(e.target.value);setPage(0);}}>{option('report','all',L('Tous les documents','All documents'))}{groups.map(g=>option('report',g.key,sourceName(g.source)))}</select></label>
        </div>
        </div>
      </details>
      <div className="national-results-line"><p ref={resultsStart} role="status" tabIndex={-1} className="note-source">{fmt(rows.length,lang)} / {fmt(all.length,lang)} {L('observations','observations')} · {fmt(filteredDocuments,lang)} {filteredDocuments===1?'document':'documents'} · {fmt(numericRows,lang)} {numericRows===1?L('valeur chiffrée','numerical value'):L('valeurs chiffrées','numerical values')}</p>{activeFilters&&<button className="national-show-all" type="button" onClick={resetSearch}>{L('Tout effacer','Clear all')}</button>}</div>
      {activeFilters&&rows.length>0&&<div className="national-filter-export print:hidden"><button type="button" className="barre-section-csv" onClick={exportFiltered} disabled={exportState==='busy'} aria-busy={exportState==='busy'}><Download size={14} aria-hidden="true"/>{exportState==='busy'?L('Préparation du CSV…','Preparing CSV…'):rows.length===1?L('Observation filtrée (CSV)','Filtered observation (CSV)'):L('Observations filtrées (CSV)','Filtered observations (CSV)')} · {fmt(rows.length,lang)}</button>{exportState==='error'&&<small role="alert">{L('Le CSV n’a pas pu être extrait. Les données originales restent disponibles.','The CSV could not be extracted. The original data remain available.')}</small>}</div>}
      <NationalPagination page={visible} setPage={changePage} total={rows.length} lang={lang}/>
-     {!rows.length&&<p>{L('Aucune observation ne correspond aux filtres.','No observation matches these filters.')}</p>}
+     {!rows.length&&<p>{L('Aucun résultat. Retirez un filtre ou essayez un autre terme.','No results. Remove a filter or try another search term.')}</p>}
      {reports.map(({source,rows:reportRows,tables})=><section className="national-document" key={source.reportKey||source.url}>
        <header><h4><SourceLink source={source} lang={lang}/></h4><small>{L('Publication','Published')}: {source.publicationDate||missing(lang)} · {fmt(reportRows.length,lang)} {reportRows.length===1?L('observation','observation'):L('observations','observations')}</small></header>
        {[...tables.entries()].map(([table,tableRows])=><div className="national-document-table" key={table}>
@@ -230,14 +248,14 @@ export function NationalProfileSources({iso2,lang='fr',initialData}){
         <table className="national-source-table national-observation-table" role="table" aria-label={table}>
          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{L('Indicateur / période','Indicator / period')}</th><th role="columnheader" scope="col">{L('Valeur','Value')}</th><th role="columnheader" scope="col">{L('Définition, périmètre et limites','Definition, coverage and limitations')}</th></tr></thead>
          <tbody role="rowgroup">{tableRows.map(({source:s,category:k,index})=><tr role="row" key={s.observationId||k+index} id={'national-observation-'+s.observationId}>
-           <th role="rowheader" scope="row">{pick(s.indicator,lang)}<small><ReferenceDate value={s.referenceDate||missing(lang)}/> · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/> · <button type="button" className="observation-cite print:hidden" aria-label={L("Citer : ","Cite: ")+pick(s.indicator,lang)} onClick={()=>setCitation(s)}>{L("Citer","Cite")}</button></th>
+           <th role="rowheader" scope="row">{pick(s.indicator,lang)}<small><ReferenceDate value={s.referenceDate||missing(lang)}/> · {categoryLabel(k,lang)}</small><a href={s.url}>{L('Source exacte','Exact source')} <ExternalLink size={12} aria-hidden="true"/></a><PortalLink source={s} lang={lang}/> <button type="button" className="observation-cite print:hidden" aria-label={L("Citer : ","Cite: ")+pick(s.indicator,lang)+" · "+(s.referenceDate||s.observationId)} onClick={()=>setCitation(s)}>{L("Citer","Cite")}</button></th>
            <td role="cell"><strong>{formatValue(s,lang)}</strong></td>
            <td role="cell">{pick(s.definition,lang)} {pick(s.method,lang)} {pick(s.territorialScope,lang)}<small>{nationalOriginLabel(s,lang)} · {comparisonName(s.comparability,lang)}. {pick(s.limitation,lang)} · {referenceStatus(s.sourceStatus,lang)}</small></td>
          </tr>)}</tbody>
         </table></DataTableViewport>
        </div>)}
      </section>)}
-     <NationalPagination page={visible} setPage={changePage} total={rows.length} lang={lang}/>
+     <NationalPagination bottom page={visible} setPage={changePage} total={rows.length} lang={lang}/>
      {citation&&<ObservationCitation key={citation.observationId} country={data} source={citation} lang={lang} onClose={()=>setCitation(null)}/>}
      {data.deepening&&<section id="national-coverage-detail" className="national-coverage-note national-coverage-visible"><h4>{L('Couverture documentaire et limites','Documentary coverage and limitations')} · {data.deepening.lastCheckedAt}</h4>
        
