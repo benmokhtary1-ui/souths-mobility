@@ -720,7 +720,7 @@ const ClassementCouche = ({ lang, indicateur, metricLabel, region = null, onChoi
         {(showAll ? rangs : tete).map(r => <Ligne key={r.id} r={r} />)}
       </ol>
       {!showAll && <div className="px-6 md:px-8 pb-5">
-        <span className="surtitre">{L('En bas du classement', 'At the bottom')}</span>
+        <h4 className="surtitre amh-subheading">{L('En bas du classement', 'At the bottom')}</h4>
         <ol className="space-y-1">{queue.map(r => <Ligne key={r.id} r={r}/>)}</ol>
       </div>}
     </section>

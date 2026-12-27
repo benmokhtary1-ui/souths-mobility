@@ -16,4 +16,14 @@ assert.match(css,/var\(--corps,1\)/);
 assert.ok(rhythm.includes('--amh-section-gap:clamp(1.4rem')&&rhythm.includes('--amh-chapter-gap:clamp(2rem'));
 assert.ok(au.includes('<h4>{tr(m.title,lang)}</h4>'),'Institutional entries are subordinate to H3 group headings');
 assert.ok(pdf.includes('text(s.question,X,154,18,2,teal,width)')&&pdf.includes('15,3,teal,width-11'),'PDF hierarchy shares the jade/bronze identity');
+const semanticFiles={'PageEvidence':4,'PageProfile':8,'PageMobility':4,'PageGovernance':6,'PageData':13,'PageAtlas':1,'PageGlossary':1};
+for(const [file,count] of Object.entries(semanticFiles)){
+ assert.equal((read('src/'+file+'.jsx').match(/<h[345] className="surtitre amh-subheading/g)||[]).length,count,file+' genuine subheading inventory');
+}
+assert.match(read('src/PageEvidence.jsx'),/<blockquote[^>]+><h2 className="claim-assertion-title">/);
+assert.ok(read('src/PageLibrary.jsx').includes('<h3 className={`library-reference-title'));
+assert.ok(css.includes('details.editorial-depth,details.comparison-values-register,details.author-works-annex,details.bilateral-explore'));
+assert.ok(read('index.html').includes('#secours h4,#secours h5,#secours h6'));
+assert.ok(read('src/pdf/reports.js').includes('subheadings:Object.fromEntries')&&pdf.includes('lines(titleRows,12.5,2,teal'));
+console.log('37 repères documentaires promus au niveau sémantique adapté ; annexes, tables, secours statique et sous-titres PDF contrôlés.');
 console.log('Hiérarchie H2–H6, titres de groupe/entrée, couverture conservée, mobile/pays et PDF contrôlés.');

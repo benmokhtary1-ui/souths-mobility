@@ -212,9 +212,9 @@ const GovernanceCross = ({ lang }) => {
           </div>
   
           <div className="aparte">
-            <p className="surtitre">
+            <h5 className="surtitre amh-subheading">
               {L('Ce que les trois coefficients disent ensemble', 'What the three coefficients say together')}
-            </p>
+            </h5>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
           "Les coefficients décrivent les associations observées entre trois mesures de nature différente. Les exigences de visa, les ratifications et les indicateurs de gouvernance portent sur des domaines et parfois des années distincts. Une corrélation ne permet pas d’établir le sens d’une relation causale.",
           "The coefficients describe associations between three different measures. Visa requirements, ratifications and governance indicators cover different domains and sometimes different years. A correlation cannot establish the direction of causation."
@@ -365,9 +365,9 @@ const AnchoringMatrix = ({ lang }) => {
 
           {/* L’asymetrie de protection */}
           <div className="aparte aparte--contre">
-            <p className="surtitre" style={{ color: 'var(--bad)' }}>
+            <h4 className="surtitre amh-subheading" style={{ color: 'var(--bad)' }}>
               {L('Réfugiés et personnes déplacées internes', 'Refugees and internally displaced people')}
-            </p>
+            </h4>
             <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
           "Les deux conventions couvrent des situations distinctes. La Convention de l’OUA de 1969 concerne les réfugiés. La Convention de Kampala traite des personnes déplacées à l’intérieur de leur propre pays. Le tableau compare la participation aux deux instruments.",
           "The 1969 OAU Convention concerns refugees. The Kampala Convention addresses displacement within a country. The table compares participation in the two instruments."
@@ -384,9 +384,9 @@ const AnchoringMatrix = ({ lang }) => {
           {/* Matrice pays x instruments */}
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-              <span className="surtitre">
+              <h4 className="surtitre amh-subheading">
                 {L('Matrice des dépôts — 54 pays × 6 instruments', 'Deposit matrix — 54 countries × 6 instruments')}
-              </span>
+              </h4>
               <div className="flex items-center gap-2">
                 <span className="surtitre matrix-count" role="status">{filtered.length}/{total} {L('pays','countries')}</span>
                 <CsvButton atEnd onClick={exportMatrix} label={L('Matrice (CSV)', 'Matrix (CSV)')} />
@@ -450,9 +450,9 @@ const AnchoringMatrix = ({ lang }) => {
         </div>
   
         <div className="px-6 md:px-8 py-4" style={{ backgroundColor: 'var(--paper-sunk)', borderTop: '1px solid var(--rule)' }}>
-          <p className="surtitre">
+          <h4 className="surtitre amh-subheading">
             {L('Lecture des dépôts', 'Reading the deposit counts')}
-          </p>
+          </h4>
           <Prose className="note-source text-start" lang={lang}>{L(
               "Chaque point coloré correspond à un dépôt enregistré par l’Union africaine pour l’un des 54 pays étudiés. Un point gris peut correspondre à une signature seule ou à une absence de mention dans la liste. Un dépôt ultérieur à la date de la liste peut manquer.",
               "A coloured dot marks a deposit recorded by the African Union for one of the 54 countries covered. Grey indicates a signature alone or no entry in that edition. Later deposits may be missing."
@@ -921,9 +921,9 @@ const depositsFor = (key, effectiveDate) => {
               <Prose className="text-start" lang={lang}>{tr({ fr: "Le Pacte constitue un cadre de coopération juridiquement non contraignant : il ne crée pas, à lui seul, de nouvelles obligations juridiquement contraignantes ; les engagements internationaux existants des États demeurent applicables. Le texte le dit lui-même — « son autorité repose sur son caractère consensuel, sa crédibilité, l’appropriation collective, la mise en œuvre conjointe, le suivi et l’examen ».", en: "The Compact is a non-legally binding cooperative framework: it does not itself create new legally binding obligations; states’ existing international obligations continue to apply. The text states that \"its authority rests on its consensual nature, credibility, collective ownership, joint implementation, follow-up and review\"." }, lang)}</Prose>
 
               <div className="aparte">
-                <p className="surtitre">
+                <h3 className="surtitre amh-subheading">
                   {tr({ fr: "Principe de souveraineté nationale (par. 15)", en: "National sovereignty principle (para. 15)" }, lang)}
-                </p>
+                </h3>
                 <Prose className="text-[13px] text-slate-600 leading-relaxed" lang={lang}>{tr({ fr: "« Le Pacte mondial réaffirme le droit souverain des États de définir leur politique migratoire nationale et leur prérogative de gouverner les migrations relevant de leur juridiction, en conformité avec le droit international. »", en: "\"The Global Compact reaffirms the sovereign right of States to determine their national migration policy and their prerogative to govern migration within their jurisdiction, in conformity with international law.\"" }, lang)}</Prose>
                 <Prose className="text-xs text-slate-500 mt-3 leading-relaxed" lang={lang}>{tr({ fr: "Le principe de souveraineté laisse aux États une marge d’appréciation dans le respect du droit international. L’application de chaque mesure doit être appréciée au regard de l’ensemble des obligations pertinentes.", en: "The sovereignty principle leaves states a margin of discretion within international law. Each measure must be assessed against all relevant obligations." }, lang)}</Prose>
               </div>
@@ -986,9 +986,9 @@ const depositsFor = (key, effectiveDate) => {
               </div>
 
               <div>
-                <p className="surtitre">
+                <h3 className="surtitre amh-subheading">
                   {tr({ fr: "Les six domaines thématiques de la Position", en: "The six thematic areas of the Position" }, lang)}
-                </p>
+                </h3>
                 <ol className="space-y-2">
                   {(tr({ fr: [
                     "Agir sur les moteurs de la migration — effets du changement climatique, catastrophes naturelles, crises d’origine humaine, inégalités de genre et autres.",

@@ -618,9 +618,9 @@ const TabLabour = ({ text, lang, children }) => {
       <section id="labour-rights" tabIndex={-1} className="labour-policy-reading">
         <h2>{L("Intégration régionale et droits sociaux","Regional integration and social rights")}</h2>
           <div>
-            <p className="surtitre">
+            <h3 className="surtitre amh-subheading">
               {L("Libre circulation et ZLECAf", "Free movement and the AfCFTA")}
-            </p>
+            </h3>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
                 "La quatrième édition du rapport JLMP avance l’hypothèse que la facilitation des mobilités contribue à la progression de la population active migrante. Au sein de la Communauté d’Afrique de l’Est, les effectifs cités passent de 1,14 million en 2008 à 2,69 millions en 2019. Les régions Ouest, Est et Sud concentrent 77,3 % des migrants internationaux du continent. Ces observations ne suffisent pas à isoler l’effet des protocoles régionaux.",
                 "The fourth JLMP edition suggests facilitated mobility may contribute to growth in the migrant labour force. In the East African Community, the cited figures rise from 1.14 million in 2008 to 2.69 million in 2019. West, East and Southern Africa account for 77.3% of the continent’s international migrants. These observations do not isolate the effect of regional protocols."
@@ -637,9 +637,9 @@ const TabLabour = ({ text, lang, children }) => {
           </div>
 
           <div className="policy-reading-part">
-            <p className="surtitre">
+            <h3 className="surtitre amh-subheading">
               {L("Couverture et portabilité de la protection sociale", "Social protection coverage and portability")}
-            </p>
+            </h3>
             <MobilityBars lang={lang} unit="percent" items={[
               {label:L('Afrique','Africa'),value:19.1,text:L('19,1 %','19.1%')},
               {label:L('Monde','World'),value:52.4,text:L('52,4 %','52.4%')}
@@ -665,9 +665,9 @@ const TabLabour = ({ text, lang, children }) => {
                 )}</Prose>
   
               <div>
-                <p className="surtitre">
+                <h4 className="surtitre amh-subheading">
                   {L('Nombre d’instruments fondamentaux ratifiés', 'Number of fundamental instruments ratified')}
-                </p>
+                </h4>
           <CompareBars lang={lang} format={fmt} unit={L('pays','countries')}
             rows={ilo.buckets.map(b=>({name:b.k+'/11',value:b.v,
               color:b.k>=11?'var(--ok)':b.k>=9?'var(--warn-ink)':'var(--bad)'}))} />
@@ -680,9 +680,9 @@ const TabLabour = ({ text, lang, children }) => {
               </div>
   
               <div className="aparte aparte--reserve">
-                <p className="surtitre" style={{ color: 'var(--warn-ink)' }}>
+                <h4 className="surtitre amh-subheading" style={{ color: 'var(--warn-ink)' }}>
                   {L('Portée des ratifications', 'Scope of ratifications')}
-                </p>
+                </h4>
                 <Prose className="text-[13px] leading-relaxed text-start" style={{ color: 'var(--ink-soft)' }} lang={lang}>{L(
           "Le total des ratifications varie aussi selon l’ancienneté de l’adhésion à l’OIT et les conventions considérées. Pour étudier les droits des travailleurs migrants, vérifiez les instruments pertinents et les observations des organes de contrôle.",
           "Ratification totals also reflect length of ILO membership and the instruments counted. To assess migrant workers’ rights, consult the relevant instruments and supervisory observations."

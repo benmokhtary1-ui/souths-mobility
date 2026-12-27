@@ -96,9 +96,9 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
                       elle ouvre ou ferme des droits. */}
                   {t.stakes && (
                     <div className="aparte mt-3">
-                      <p className="surtitre" style={{ color: 'var(--accent-deep)' }}>
+                      <h4 className="surtitre amh-subheading" style={{ color: 'var(--accent-deep)' }}>
                         {tr({ fr: "Portée de la définition", en: "Implications of the definition" }, lang)}
-                      </p>
+                      </h4>
                       <Prose className="text-xs text-slate-600 leading-relaxed" lang={lang}>{tr(t.stakes, lang)}</Prose>
                     </div>
                   )}

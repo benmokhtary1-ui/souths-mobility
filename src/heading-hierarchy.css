@@ -168,3 +168,86 @@
     main#contenu[data-section] :is(h4,h5,h6)[id] {scroll-margin-block-start:.75rem!important;}
   }
 }
+
+@layer amh-reading-hierarchy {
+  @media screen {
+    /* Actual subsection headings that used to be visually styled as a
+       data-label (surtitre). Keep numerical labels and legends unchanged. */
+    :is(main#contenu[data-section],.reader) .amh-subheading {
+      color:var(--amh-heading-jade)!important;
+      font-weight:700!important;
+      line-height:1.35!important;
+      letter-spacing:normal!important;
+      text-transform:none!important;
+      margin-block:.2rem .58rem!important;
+      min-width:0;max-width:100%;overflow-wrap:break-word;
+      text-align:start!important;
+    }
+    :is(main#contenu[data-section],.reader) h3.amh-subheading {
+      font-size:var(--amh-reading-h3)!important;
+    }
+    :is(main#contenu[data-section],.reader) h4.amh-subheading {
+      font-size:var(--amh-reading-h4)!important;
+      color:var(--amh-heading-bronze)!important;
+    }
+    :is(main#contenu[data-section],.reader) h5.amh-subheading {
+      font-size:var(--amh-reading-h5)!important;
+    }
+    :is(main#contenu[data-section],.reader) .amh-subheading::before {
+      content:none!important;display:none!important;
+    }
+    :is(main#contenu[data-section],.reader) .amh-subheading svg {
+      flex:none;
+    }
+    /* The claim remains a quotation, with a real heading inside it. All
+       its result/limits/indicators/interpretation labels are now headings. */
+    main#contenu[data-section] .citation-examinee>.claim-assertion-title {
+      font:inherit!important;
+      font-weight:740!important;
+      line-height:inherit!important;
+      color:var(--amh-heading-jade)!important;
+      margin:0!important;
+      padding:0!important;
+      border:0!important;
+    }
+    /* Controls retain a compact hierarchy, while the titles of optional
+       documentary chapters use the same lower-level scale as the article. */
+    main#contenu[data-section] :is(details.editorial-depth,details.comparison-values-register,details.author-works-annex,details.bilateral-explore)>summary {
+      color:var(--amh-heading-jade)!important;
+      font-size:var(--amh-reading-h4)!important;
+      font-weight:690!important;
+      line-height:1.38!important;
+      min-height:44px;
+      padding-block:.7rem!important;
+      text-wrap:pretty;
+    }
+    main#contenu[data-section] details.editorial-depth[open]>.depth-content {
+      padding-block:.75rem 1rem!important;
+    }
+    main#contenu[data-section] table>caption:not(.sr-only) {
+      color:var(--amh-heading-jade)!important;
+      font-weight:680!important;
+      line-height:1.4!important;
+    }
+    /* Bibliographic records have real, compact titles, not oversized
+       chapter headings. Their whole-card links and reference badges remain. */
+    main#contenu[data-section] .library-reference-title {
+      font-size:var(--body-size)!important;
+      line-height:1.4!important;
+      font-weight:680!important;
+      text-align:start!important;
+      color:var(--amh-heading-jade)!important;
+      margin:0!important;
+      overflow-wrap:anywhere!important;
+    }
+    main#contenu[data-section] a[data-reference]:is(:hover,:focus-visible) .library-reference-title {
+      text-decoration:underline!important;
+      text-underline-offset:.2em;
+    }
+    /* Full titles need breathing room even in wrappers where the headings
+       are not direct children of a section (e.g. the strategic paragraphs). */
+    :is(main#contenu[data-section],.reader) h3:not(.sr-only,dialog *):has(+p) {
+      margin-block-end:var(--amh-subheading-after)!important;
+    }
+  }
+}

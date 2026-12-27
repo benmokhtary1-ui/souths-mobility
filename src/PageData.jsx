@@ -126,9 +126,9 @@ const CensusRhythm = ({ lang }) => {
           </div>
   
           <div>
-            <p className="surtitre">
+            <h4 className="surtitre amh-subheading">
               {L('Combien d’opérations datées par pays, depuis le cycle de 1970', 'How many dated operations per country, since the 1970 round')}
-            </p>
+            </h4>
             <div className="space-y-2">
               {Object.entries(data.byCount).sort((a, b) => Number(b[0]) - Number(a[0])).map(([k, v], i) => (
                 <div key={k} className="flex items-center gap-3 figure-row px-1 py-0.5">
@@ -149,9 +149,9 @@ const CensusRhythm = ({ lang }) => {
           </div>
   
           <div>
-            <p className="surtitre">
+            <h4 className="surtitre amh-subheading">
               {L('Les plus longues interruptions', 'The longest interruptions')}
-            </p>
+            </h4>
             <div className="space-y-2">
               {data.longest.map((r, i) => (
                 <div key={r.name} className="flex items-center gap-3 figure-row px-1 py-0.5">
@@ -170,9 +170,9 @@ const CensusRhythm = ({ lang }) => {
           </div>
   
           <div className="aparte">
-            <p className="surtitre">
+            <h4 className="surtitre amh-subheading">
               {L('Comment lire la médiane', 'Reading the median')}
-            </p>
+            </h4>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
           "La médiane décrit le délai central entre deux recensements dans la série. Quelques intervalles très longs peuvent relever la moyenne.",
           "The median gives the middle interval between censuses. A few long intervals can raise the mean."
@@ -231,9 +231,9 @@ const LateRound = ({ lang }) => {
             )}</Prose>
   
           <div>
-            <p className="surtitre">
+            <h5 className="surtitre amh-subheading">
               {L('Recensements achevés après la clôture du cycle 2020', 'Censuses completed after the 2020 round closed')}
-            </p>
+            </h5>
             <div className="space-y-2">
               {rows.map((r, i) => (
                 <div key={r.iso2} className="flex items-center gap-3 figure-row px-1 py-0.5">
@@ -254,9 +254,9 @@ const LateRound = ({ lang }) => {
           </div>
   
           <div className="aparte">
-            <p className="surtitre">
+            <h5 className="surtitre amh-subheading">
               {L('Ce que le décompte par cycle ne peut pas dire', 'What a round-by-round count cannot say')}
-            </p>
+            </h5>
             <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
           "Une opération annoncée peut être reportée. Les comparaisons de couverture distinguent la date prévue, le dénombrement et la publication des résultats.",
           "Planned operations may be delayed. Coverage comparisons distinguish scheduling, enumeration and publication."
@@ -336,11 +336,11 @@ const IndicatorsMatrix = ({ text, lang, exportIndicatorsCSV }) => (
                       <div className="indicator-proposal-method">
                         <div className="space-y-4">
                           <div>
-                            <span className="surtitre flex items-center gap-1"><Search className="w-3 h-3" />{tr({ fr: "Méthodologie et collecte", en: "Methodology and collection" }, lang)}</span>
+                            <h5 className="surtitre amh-subheading flex items-center gap-1"><Search className="w-3 h-3" />{tr({ fr: "Méthodologie et collecte", en: "Methodology and collection" }, lang)}</h5>
                             <Prose nu className="text-xs text-slate-700 leading-relaxed" lang={lang}>{tr({ fr: ind.method_fr, en: ind.method_en }, lang)}</Prose>
                           </div>
                           <div>
-                            <span className="surtitre flex items-center gap-1"><Lightbulb className="w-3 h-3 shrink-0" />{tr({ fr: "Le déplacement qu’il opère", en: "The shift it makes" }, lang)}</span>
+                            <h5 className="surtitre amh-subheading flex items-center gap-1"><Lightbulb className="w-3 h-3 shrink-0" />{tr({ fr: "Le déplacement qu’il opère", en: "The shift it makes" }, lang)}</h5>
                             <Prose nu className="text-xs text-slate-800 leading-relaxed" lang={lang}>{tr({ fr: ind.contrast_fr, en: ind.contrast_en }, lang)}</Prose>
                           </div>
                         </div>
@@ -610,9 +610,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
           </div>
 
           <div className="aparte">
-            <p className="surtitre">
+            <h4 className="surtitre amh-subheading">
               {L("Périodicité recommandée (§ 1.12 et 1.13)", "Recommended periodicity (§§ 1.12 and 1.13)")}
-            </p>
+            </h4>
             <Prose className="text-[13px] text-slate-600 leading-relaxed" lang={lang}>{L(
                 "« Il est recommandé qu’un recensement national soit conduit au moins tous les dix ans. » La norme ajoute que les pays devraient s’efforcer de recenser lors des années se terminant par « 0 », ou au plus près, afin que les résultats restent comparables d’un pays à l’autre.",
                 "\"It is recommended that a national census be taken at least every 10 years.\" The standard adds that countries should make all efforts to census in years ending in \"0\", or as close as possible, so that results remain comparable across countries."
@@ -624,12 +624,12 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
           </div>
 
           <div>
-            <p className="surtitre">
+            <h4 className="surtitre amh-subheading">
               {L(
                 "Les caractéristiques de migration internationale prévues par la norme",
                 "The international migration characteristics the standard provides for"
               )}
-            </p>
+            </h4>
             <ul className="space-y-1">
               {(tr({ fr: [
                 ["Pays de naissance", true],
@@ -673,9 +673,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
           )}</Prose>
 
         <div className="mb-8">
-          <p className="surtitre">
+          <h3 className="surtitre amh-subheading">
             {L("Couverture par cycle de recensement", "Coverage by census round")}
-          </p>
+          </h3>
           <div className="space-y-2.5">
             {censusRoundMeta.map((r) => {
               const pct = Math.round(1000*r.conducted/r.base)/10;
@@ -711,9 +711,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
         </div>
 
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-          <p className="surtitre">
+          <h3 className="surtitre amh-subheading">
             {L("Variables migratoires des recensements (cycle 2010)", "Census migration variables (2010 round)")}
-          </p>
+          </h3>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold" style={{ color: 'var(--accent-2)' }}>
             <span className="inline-block w-2 h-2" style={{ backgroundColor: 'var(--accent-2)' }} />
             {L("Thème central de la norme UN DESA", "Core topic under the UN DESA standard")}
@@ -740,9 +740,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
         </div>
 
         <div className="aparte mt-5">
-          <p className="surtitre">
+          <h4 className="surtitre amh-subheading">
             {L("Ce que le croisement avec la norme révèle", "What the overlay with the standard reveals")}
-          </p>
+          </h4>
           <Prose className="text-[13px] text-slate-600 leading-relaxed text-start" lang={lang}>{L(
             "Dans les 47 dossiers, 42 mentionnent la citoyenneté (5 sans cette question), 40 le pays de naissance (7 sans cette question) et 7 la date d’arrivée (40 sans cette question). Sans date, on distingue mal une installation récente d’une installation ancienne. La présence d’une question ne suffit pas à établir le taux de réponse, la qualité du codage ou les raisons de son omission ailleurs.",
             "Among 47 records, 42 cover citizenship (5 without this question), 40 country of birth (7 without it) and 7 the date of arrival (40 without it). Without a date, recent and long-standing residence are hard to distinguish. Question presence alone cannot establish response rates, coding quality or reasons for omission elsewhere."
@@ -783,9 +783,9 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
             )}</Prose>
 
           <div>
-            <p className="surtitre">
+            <h3 className="surtitre amh-subheading">
               {L("Les quatre thèmes stratégiques", "The four strategic themes")}
-            </p>
+            </h3>
             <ol className="space-y-2">
               {(tr({ fr: [
                 "Produire des statistiques de qualité pour l’Afrique.",

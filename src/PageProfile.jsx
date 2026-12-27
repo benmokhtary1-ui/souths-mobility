@@ -365,16 +365,16 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                 {!display.isRegion&&<p className="note-source"><a href="#national-profile-sources--theme-mobility">{tr({fr:"Toutes les observations sur la mobilité",en:"All mobility observations"},lang)} →</a></p>}
                 <div className="fiche-paire">
                   <div className="fiche-bloc">
-                    <span className="surtitre">
+                    <h3 className="surtitre amh-subheading">
                     {tr({fr:'Série historique estimée · UN DESA',en:'Estimated historical series · UN DESA'},lang)}
-                    </span>
+                    </h3>
                   <p className="fiche-note" data-chart-reading="profile-history">{tr({"fr":"Chaque valeur estime le nombre de migrants internationaux qui vivent sur le territoire à la date indiquée.","en":"Each figure estimates how many international migrants lived in the territory on that date."},lang)}</p>
                   <HistoricalChart unit="count" data={display.history} colorClass="bar-fill" lang={lang} />
                     <Sources lang={lang} items={[{label:'UN DESA · International Migrant Stock · 2024',url:SOURCE_MONDE.url}]} />
                   </div>
 
                   {display.retention != null && <div className="fiche-bloc">
-                  <span className="surtitre">{tr({fr:'Mobilité intra-africaine',en:'Intra-African mobility'},lang)}</span>
+                  <h3 className="surtitre amh-subheading">{tr({fr:'Mobilité intra-africaine',en:'Intra-African mobility'},lang)}</h3>
                     <p className="fiche-mesure"><span className="fiche-mesure-n">{pourCent(display.retention,lang)}</span></p>
                     <p className="fiche-note">{tr({fr:'Part des migrants internationaux originaires des 54 pays étudiés qui résident dans un autre de ces pays.',en:'Share of international migrants from the 54 countries studied who reside in another of these countries.'},lang)}</p>
                     <Sources lang={lang} items={['African Mobility Hub · UN DESA (2024)']} />
@@ -384,7 +384,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
           {historyNote&&<p className="fiche-note">{historyNote}</p>}
 
                 {!display.isRegion && <div className="fiche-sous">
-                  <span className="surtitre">{text.modal.idp_title}</span>
+                  <h3 className="surtitre amh-subheading">{text.modal.idp_title}</h3>
                   <dl className="fiche-releve profile-measures">
                     <NationalThemeEvidence record={nationalRecord} lang={lang} theme="protection"/>
                     {[[text.modal.hcr_hosted,display.refugees_hosted,tr({fr:'HCR (2024)',en:'UNHCR (2024)'},lang),display.refugees_per100k],
@@ -453,7 +453,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                   const n = INSTRUMENTS.filter(t => display.au_treaties[t.key]).length;
                   return (
                     <div className="fiche-bloc">
-                      <span className="surtitre">{text.modal.au_instruments}</span>
+                      <h3 className="surtitre amh-subheading">{text.modal.au_instruments}</h3>
                       <p className="ratif-compte">
                         <span className="ratif-n">{n}</span>
                         <span className="ratif-sur"> / {INSTRUMENTS.length}</span>
@@ -479,14 +479,14 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
                 })()}
                 {display.iso2 && stayNotes[display.iso2] && (
                   <div className="fiche-bloc">
-                    <span className="surtitre">{tr({fr:'Entrée et séjour · Cas documenté',en:'Entry and stay · Documented case'},lang)}</span>
+                    <h3 className="surtitre amh-subheading">{tr({fr:'Entrée et séjour · Cas documenté',en:'Entry and stay · Documented case'},lang)}</h3>
                     <p className="fiche-note">{tr(stayNotes[display.iso2].tableNotes,lang)}</p>
                     <Sources lang={lang} items={[{label:tr(stayNotes[display.iso2].instrument,lang),url:stayNotes[display.iso2].url}]} />
                   </div>
                 )}
                 {display.iso2 && countryRecAffiliations[display.iso2] && (
                   <div className="fiche-sous">
-                    <span className="surtitre">{tr({ fr: 'Communautés économiques régionales', en: 'Regional economic communities' }, lang)}</span>
+                    <h3 className="surtitre amh-subheading">{tr({ fr: 'Communautés économiques régionales', en: 'Regional economic communities' }, lang)}</h3>
                     {/* La pastille précédente répétait le sigle dans un
                         monogramme — « UMA UMA », « CS CEN-SAD » — et ne donnait
                         le nom complet nulle part. */}
@@ -518,7 +518,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
 
                 {!display.isRegion && display.avoi !== null && (
                   <div className="fiche-sous">
-                    <span className="surtitre">{text.modal.avoi_title}</span>
+                    <h3 className="surtitre amh-subheading">{text.modal.avoi_title}</h3>
                     <p className="fiche-mesure">
                       <span className="fiche-mesure-n">{formatNumber(display.avoi, lang)}<span className="fiche-mesure-sur"> / 100</span></span>
                       {continentalAvoiAvg !== null && (
@@ -539,7 +539,7 @@ export default function PageProfile({lang,coucheAtlas,activeSubRegion,setShowMod
 
                 {display.normlex && (
                   <div className="fiche-sous">
-                    <span className="surtitre">{tr({ fr: 'Instruments ratifiés (OIT, NORMLEX, consulté le 25/12/2026)', en: 'Ratified instruments (ILO NORMLEX, consulted 25 Dec 2026)' }, lang)}</span>
+                    <h3 className="surtitre amh-subheading">{tr({ fr: 'Instruments ratifiés (OIT, NORMLEX, consulté le 25/12/2026)', en: 'Ratified instruments (ILO NORMLEX, consulted 25 Dec 2026)' }, lang)}</h3>
                     {/* Quatre nombres tenaient dans quatre pavés bordés et
                         centrés. Ils prennent le relevé — la forme des déplacés,
                         plus haut — et le total se détache, parce qu’il

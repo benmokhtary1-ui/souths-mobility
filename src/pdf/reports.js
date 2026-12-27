@@ -186,8 +186,8 @@ export function buildReport(input,language) {
       doc.essay=[
         {title:note.historyTitle,paragraphs:note.orientation.slice(0,note.historyParagraphCount).map((p,i)=>citeText(p,note.orientationParagraphRefs[i]))},
         {title:note.orientationTitle,paragraphs:note.orientation.slice(note.historyParagraphCount).map((p,i)=>citeText(p,note.orientationParagraphRefs[i+note.historyParagraphCount]))},
-        {title:guide.title,paragraphs:guide.long.map((parts,i)=>guide.longHeadings[i]+' — '+parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
-        ...note.chapters.map(chapter=>({title:chapter.title,paragraphs:chapter.paragraphs.map((p,i)=>citeText(chapter.subheadings?.[i]?chapter.subheadings[i].title+' : '+p:p,note.paragraphRefs[chapter.id][i]))})),
+        {title:guide.title,subheadings:Object.fromEntries(guide.longHeadings.map((title,i)=>[i,{title,separator:' — '}])),paragraphs:guide.long.map((parts,i)=>guide.longHeadings[i]+' — '+parts.map(p=>Array.isArray(p)?p[1]:p).join(''))},
+        ...note.chapters.map(chapter=>({title:chapter.title,subheadings:Object.fromEntries(Object.entries(chapter.subheadings||{}).map(([i,sub])=>[i,{title:sub.title,separator:' : '}])),paragraphs:chapter.paragraphs.map((p,i)=>citeText(chapter.subheadings?.[i]?chapter.subheadings[i].title+' : '+p:p,note.paragraphRefs[chapter.id][i]))})),
         note.conclusion,
         {title:l('Ancrage du projet','Research background'),paragraphs:[note.researchBackground]},
       ];

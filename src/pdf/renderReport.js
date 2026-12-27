@@ -252,10 +252,20 @@ export function renderReport(doc, tightFlow=false) {
     const size=11,step=tightFlow?14:15.5,gap=tightFlow?6:8;
     for(const chapter of doc.essay){
       heading(chapter.title,step*3);
-      for(const paragraph of chapter.paragraphs){
-        // Retain paragraph boundaries, with at least three lines before a
-        // page break when possible; long paragraphs may flow onto the next.
-        const rows=wrap(paragraph,size,1,width,true);
+      for(const [index,paragraph] of chapter.paragraphs.entries()){
+        // Keep the chapter's complete original text in the report object.
+        // Render a real typographic subheading only for a known prefix.
+        let body=paragraph;
+        const sub=chapter.subheadings?.[index],prefix=sub?sub.title+sub.separator:'';
+        if(sub&&paragraph.startsWith(prefix)){
+          const titleRows=wrap(sub.title,12.5,2,width);
+          body=paragraph.slice(prefix.length);
+          const preview=wrap(body,size,1,width,true);
+          room(titleRows.length*16+gap+Math.min(3,preview.length)*step);
+          y+=gap;lines(titleRows,12.5,2,teal,16,X,width);y+=3;
+        }
+        // Retain paragraph boundaries and the complete text and citations.
+        const rows=wrap(body,size,1,width,true);
         room(Math.min(rows.length,3)*step);
         lines(rows,size,1,ink,step,X,width,true);y+=gap;
       }

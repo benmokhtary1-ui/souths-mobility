@@ -45,7 +45,7 @@ const ClaimHeading = ({fiche,lang,printComplete=false,plate=false}) => {
             <VerdictIcon size={16} aria-hidden="true"/> {tr(fiche.verdict,lang)}
           </span>
         </div>
-        <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900">{tr(fiche.narrative,lang)}</blockquote>
+        <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900"><h2 className="claim-assertion-title">{tr(fiche.narrative,lang)}</h2></blockquote>
         {!plate&&<p className="text-xs text-slate-500 mt-2">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p>}
         {!plate&&!printComplete&&<PermanentLink key={fiche.id+lang} lang={lang} path={claimPath(lang,fiche.id)} label={L('Lien de cette affirmation','Link to this claim')}/>}
   </header>;
@@ -55,7 +55,7 @@ const ClaimResult = ({fiche,lang,plate=false}) => {
   const L=faireL(lang);
   return <section className={'claim-result'+(plate?' claim-result--plate':' px-6 md:px-8 py-5')} aria-label={L('Ce que montrent les données','What the data show')}>
     <div className="claim-result-copy">
-    <p className="surtitre">{L('Ce que montrent les données','What the data show')}</p>
+    <h3 className="surtitre amh-subheading">{L('Ce que montrent les données','What the data show')}</h3>
     <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
     {evidenceGlobalContext(fiche.id,lang).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
     </div>
@@ -90,15 +90,15 @@ const EvidenceDossier = ({ fiche, lang, onBack, showBack, printComplete=false, w
       <div className="claim-evidence-body">
         {!withoutResult&&<ClaimSources fiche={fiche} lang={lang}/>}
         <section className="claim-limits" aria-label={L('Limites de la preuve','Limits of the evidence')}>
-          <p className="surtitre flex items-center gap-1.5"><ShieldAlert size={15} aria-hidden="true"/>{L('Limites de la preuve','Limits of the evidence')}</p>
+          <h3 className="surtitre amh-subheading flex items-center gap-1.5"><ShieldAlert size={15} aria-hidden="true"/>{L('Limites de la preuve','Limits of the evidence')}</h3>
           <Prose lang={lang}>{tr(fiche.limits,lang)}</Prose>
         </section>
         <section className="claim-notes">
           <div className="depth-content">
-            <section><p className="surtitre">{L('Indicateurs mobilisés','Indicators used')}</p>
+            <section><h3 className="surtitre amh-subheading">{L('Indicateurs mobilisés','Indicators used')}</h3>
               <ul className="claim-bullets">{tr(fiche.indicators,lang).map((ind,i)=><li key={i}>{ind}</li>)}</ul>
             </section>
-            {!!tr(fiche.why_persists,lang)?.length&&<section><p className="surtitre">{L('Pistes d’interprétation du Hub','The Hub’s possible explanations')}</p>
+            {!!tr(fiche.why_persists,lang)?.length&&<section><h3 className="surtitre amh-subheading">{L('Pistes d’interprétation du Hub','The Hub’s possible explanations')}</h3>
               <p className="claim-interpretation" data-editorial-hypothesis>{tr(fiche.why_persists,lang).join(' ')}</p>
               <p className="note-source">{L('Ces pistes proposent des hypothèses d’interprétation. En l’absence d’une enquête sur la diffusion des discours, elles ne permettent pas de mesurer la fréquence des affirmations ni d’établir les mécanismes de leur diffusion.','These are hypotheses for interpretation. Without a study of how discourse circulates, they neither measure claim frequency nor establish the mechanisms of dissemination.')}</p>
             </section>}
