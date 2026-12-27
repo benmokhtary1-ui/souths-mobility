@@ -11,6 +11,9 @@ export default function DataTableViewport({lang,className='',label,sticky=false,
   function shift(direction){
     const node=ref.current;
     if(!node)return;
+    // Keep the focused arrow reachable, but never dispatch a scroll at its boundary.
+    const edge=direction<0?node.scrollLeft:node.scrollWidth-node.clientWidth-node.scrollLeft;
+    if(edge<=2)return;
     const pinned=sticky?node.querySelector('tr > :first-child')?.getBoundingClientRect().width||0:0;
     const step=Math.max(1,Math.floor(Math.max(node.clientWidth*.25,node.clientWidth-pinned)*.86));
     node.scrollBy({left:direction*step,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
