@@ -1,0 +1,170 @@
+/* Editorial hierarchy, shared across the Hub. A title's level, not its page,
+   decides its scale and relief. Repeated data rows keep a compact variant.
+   The layer wins only the heading properties over older local !important
+   utility overrides; it does not restyle charts, buttons or table cells. */
+@layer amh-reading-hierarchy {
+  @media screen {
+    :is(main#contenu[data-section],.reader) {
+      --amh-reading-h2:calc(clamp(1.43rem,1.34rem + .55vw,1.83rem)*var(--corps,1));
+      --amh-reading-h3:calc(clamp(1.19rem,1.13rem + .23vw,1.38rem)*var(--corps,1));
+      --amh-reading-h4:calc(clamp(1.04rem,1rem + .13vw,1.15rem)*var(--corps,1));
+      --amh-reading-h5:calc(1rem*var(--corps,1));
+      --amh-heading-jade:var(--editorial-jade);
+      --amh-heading-bronze:var(--journey-bronze-ink);
+      --amh-heading-mark:var(--editorial-bronze);
+      --amh-heading-wash:color-mix(in srgb,var(--accent-lavis) 58%,transparent);
+      --amh-heading-after:clamp(.7rem,.52rem + .4vw,.95rem);
+      --amh-subheading-after:.55rem;
+    }
+    /* Titles retain their real semantic heading levels in both languages.
+       The cover, profile identity and dialog headers have their own layout. */
+    main#contenu[data-section]:not([data-section=home],.reader) :is(.page-bandeau:not(.hub-front),.project-intro-heading,.library-heading,.glossary-heading) h1 {
+      font-size:calc(clamp(1.76rem,1.5rem + 1.4vw,2.5rem)*var(--corps,1))!important;
+      line-height:1.15!important;
+      letter-spacing:-.025em!important;
+      text-wrap:balance;
+    }
+    :is(main#contenu[data-section],.reader) h2:not(.sr-only,.surtitre,#country-name,dialog h2,#opening-title,main[data-section=home] #reading-guide-title) {
+      font-size:var(--amh-reading-h2)!important;
+      line-height:1.24!important;
+      font-weight:740!important;
+      color:var(--amh-heading-jade)!important;
+      letter-spacing:-.024em!important;
+      text-wrap:balance;
+    }
+    :is(main#contenu[data-section],.reader) h3:not(.sr-only,.surtitre,dialog h3) {
+      font-size:var(--amh-reading-h3)!important;
+      line-height:1.3!important;
+      color:var(--amh-heading-jade)!important;
+      font-weight:700!important;
+      letter-spacing:-.014em!important;
+    }
+    :is(main#contenu[data-section],.reader) h4:not(.sr-only,dialog h4) {
+      font-size:var(--amh-reading-h4)!important;
+      line-height:1.36!important;
+      color:var(--amh-heading-bronze)!important;
+      font-weight:690!important;
+      letter-spacing:normal!important;
+    }
+    :is(main#contenu[data-section],.reader) :is(h5,h6):not(.sr-only,dialog *) {
+      font-size:var(--amh-reading-h5)!important;
+      line-height:1.4!important;
+      color:var(--amh-heading-jade)!important;
+      font-weight:670!important;
+      letter-spacing:normal!important;
+    }
+    /* One chapter mark, in place of old miscellaneous rules. It stays
+       attached to the title and does not introduce a new horizontal divider.
+       Existing numbered and sealed headings already have their own marker. */
+    :is(main#contenu[data-section],.reader) :is(section,.dossier-anchor,.mobility-remittance-analysis)>h2:not(.sr-only,.surtitre,.framing-passage-title,.framing-references h2,.profile-title,.gloss-category-title,.home-essay h2,.project-reading-guide h2,.home-audience h2,dialog *) {
+      border:0!important;
+      border-inline-start:3px solid var(--amh-heading-mark)!important;
+      padding-block:0!important;
+      padding-inline-start:.7rem!important;
+      margin-block-end:var(--amh-heading-after)!important;
+      background:transparent!important;
+      box-shadow:none!important;
+      text-align:start!important;
+    }
+    :is(main#contenu[data-section],.reader) :is(section,.dossier-anchor,.mobility-remittance-analysis)>h2:not(.sr-only,.surtitre,.framing-passage-title,.framing-references h2,.profile-title,.gloss-category-title,.home-essay h2,.project-reading-guide h2,.home-audience h2,dialog *)::before {
+      content:none!important;display:none!important;
+    }
+    /* The long opening essay uses centred chapter headings. Its bronze
+       accent is short and centred, preserving the original text measure. */
+    main#contenu[data-section] :is(.framing-passage-title,.framing-references>h2) {
+      text-align:center!important;
+      margin-block-end:var(--amh-heading-after)!important;
+      border:0!important;
+    }
+    main#contenu[data-section] :is(.framing-passage-title,.framing-references>h2)::after {
+      content:""!important;
+      display:block!important;
+      width:2.15rem!important;height:2px!important;
+      margin:.55rem auto 0!important;
+      background:var(--amh-heading-mark)!important;
+      position:static!important;
+      transform:none!important;
+    }
+    /* Subchapters have a quiet jade wash, not another enclosing card.
+       Individual chart labels, reference entries and list rows stay unboxed. */
+    main#contenu[data-section] :is(section,.method-narrative,.framing-passage)>h3:not(.sr-only,.surtitre,.gloss-term-title,.au-extraordinary-heading,.chapter-figure h3,.national-pair-reference h3,.objective-list h3,.treaty-provision h3,dialog *) {
+      padding:.43rem .65rem!important;
+      background:linear-gradient(110deg,var(--amh-heading-wash),transparent 93%)!important;
+      border:0!important;
+      box-shadow:none!important;
+      border-radius:.3rem!important;
+      margin-block-end:var(--amh-subheading-after)!important;
+      text-align:start!important;
+    }
+    main#contenu[data-section] :is(h2,h3,h4,h5):is(p + *,dl + *,figure + *,table + *):not(.sr-only,dialog *) {
+      margin-block-start:var(--amh-section-gap,1.5rem)!important;
+    }
+    main#contenu[data-section] :is(h4,h5,h6):not(.sr-only,dialog *) + :is(p,dl,ul,ol) {
+      margin-block-start:.4rem!important;
+    }
+    /* Repeated entries are a lower level even when their semantic heading
+       is H3 (e.g. a library category's glossary articles). */
+    main#contenu[data-section] :is(.treaty-overview,.au-position-body,.au-mechanism-identity,.objective-list li,.national-country-card, .glossary-collection article,.national-pair-headlines article) :is(h3,h4):not(.sr-only) {
+      font-size:calc(clamp(1.08rem,1.04rem + .16vw,1.22rem)*var(--corps,1))!important;
+      line-height:1.33!important;
+      text-align:start!important;
+      margin-block-end:.48rem!important;
+    }
+    main#contenu[data-section] :is(.au-mechanism-identity,.treaty-provision,.au-dialogue-row) h4 {
+      color:var(--amh-heading-bronze)!important;
+    }
+    main#contenu[data-section] :is(.orientation-terms .orientation-term, .framing-conventions dl>div) {
+      padding-block:clamp(.7rem,.53rem + .42vw,1rem)!important;
+    }
+    main#contenu[data-section] :is(.orientation-term dt,.framing-conventions dt) {
+      color:var(--amh-heading-jade)!important;
+      font-weight:710!important;
+      margin-block-end:.4rem!important;
+      font-size:var(--amh-reading-h4)!important;
+    }
+    /* The numbered continental dossier also follows the common scale and
+       spacing. The chapter number is its mark, so no second stripe. */
+    main#contenu[data-section] .au-chapter-heading {
+      padding-block:.95rem .65rem!important;
+      gap:.85rem!important;
+    }
+    main#contenu[data-section] .au-chapter-heading h2 {
+      font-size:var(--amh-reading-h2)!important;
+      line-height:1.24!important;
+      color:var(--amh-heading-jade)!important;
+    }
+    main#contenu[data-section] :is(.au-mechanism-group,.au-dialogue-register,.institution-chronology)+:is(.au-mechanism-group,.au-dialogue-register,.institution-chronology) {
+      margin-block-start:var(--amh-section-gap,1.5rem)!important;
+    }
+    main#contenu[data-section] :is(.au-position-row,.au-mechanism-row,.au-dialogue-row) {
+      padding-block:clamp(1rem,.8rem + .65vw,1.5rem)!important;
+    }
+    /* Download rails and map-side panels are controls, not essay chapters. */
+    main#contenu[data-section] :is(.amh-download-heading,.atlas-insight) h2 {
+      font-size:var(--amh-reading-h3)!important;
+      margin:0!important;
+    }
+    main#contenu[data-section] .profile-title.amh-profile-heading {
+      font-size:var(--amh-reading-h2)!important;
+    }
+    main#contenu[data-section] .hub-identity-heading h2 {
+      font-size:var(--amh-reading-h2)!important;
+    }
+    /* Respect fixed navigation and user-controlled text size. H4–H6
+       anchors used to lack the same offset as H2–H3. */
+    main#contenu[data-section] :is(h4,h5,h6)[id] {
+      scroll-margin-block-start:calc(var(--hub-chrome-offset,8rem) + .8rem)!important;
+    }
+  }
+  @media screen and (max-width:640px) {
+    main#contenu[data-section] :is(section,.dossier-anchor,.mobility-remittance-analysis)>h2:not(.sr-only,.surtitre,.framing-passage-title,.framing-references h2,.profile-title,.gloss-category-title,.home-essay h2,.project-reading-guide h2,.home-audience h2,dialog *) {
+      padding-inline-start:.6rem!important;
+    }
+    main#contenu[data-section] .au-chapter-heading {gap:.65rem!important;}
+    main#contenu[data-section] .au-chapter-number {padding-block-start:.22rem!important;}
+    main#contenu[data-section] .orientation-terms {row-gap:.15rem!important;}
+  }
+  @media screen and (max-height:500px) and (orientation:landscape) {
+    main#contenu[data-section] :is(h4,h5,h6)[id] {scroll-margin-block-start:.75rem!important;}
+  }
+}

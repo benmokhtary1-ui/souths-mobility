@@ -209,13 +209,13 @@ export function renderReport(doc, tightFlow=false) {
       rows.forEach((r,i)=>text(r,x,top+i*step,sz,font,color,w));
       return top+rows.length*step;
     };
-    text(s.question,X,154,18,2,ink,width);
+    text(s.question,X,154,18,2,teal,width);
     rect(X,173,width,84,soft);
     rect(X,173,4,84,gold);
     text(s.headline,X+16,226,32,2,teal,196);
     const legend=wrap(s.caption,12,2,272);
     legend.forEach((r,i)=>text(r,X+228,219+(i-(legend.length-1)/2)*16,12,2,ink,272));
-    text(s.chartTitle,X,290,13,2,ink,width);
+    text(s.chartTitle,X,290,13,2,teal,width);
     const peak=s.max||Math.max(...s.rows.map(r=>Number(r[1])),1);
     const pitch=s.rows.length===6?32:38;
     s.rows.forEach(([label,value,url],i)=>{
@@ -285,7 +285,7 @@ export function renderReport(doc, tightFlow=false) {
     const rows=measure(title,15,3)>(width-11)*.98/.85?wrap(title,15,3,width-11):[title];
     const headH=step+(rows.length-1)*17;
     room(headH+space);rect(X,y+4,3,14,gold);
-    rows.forEach((row,i)=>text(row,X+11,y+16+i*17,15,3,ink,width-11));y+=headH;
+    rows.forEach((row,i)=>text(row,X+11,y+16+i*17,15,3,teal,width-11));y+=headH;
   }
   if(doc.plot){
     const {x,y:yLabel,points,hit,note}=doc.plot;
@@ -397,7 +397,7 @@ export function renderReport(doc, tightFlow=false) {
         if(y+h+(needHeading?headH:0)>bottom){advance();needHeading=true;}
         if(needHeading){
           rect(x(),y+1,2,head.length*14,gold);
-          drawRows(head,11.8,2,ink,14,7);y+=7;needHeading=false;
+          drawRows(head,11.8,2,teal,14,7);y+=7;needHeading=false;
         }
         rect(x(),y,colWidth,.5,line);y+=3;
         const top=y;drawRows(title,10.5,2,teal,12.6);

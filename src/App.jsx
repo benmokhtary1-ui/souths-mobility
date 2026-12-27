@@ -94,6 +94,7 @@ import './home-editorial-spread.css';
 import './reading-grid.css';
 import './disclosure-audit.css';
 import './composition-axes.css';
+import './heading-hierarchy.css';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 

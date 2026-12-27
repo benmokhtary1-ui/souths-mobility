@@ -28,7 +28,7 @@ export function AuInstitutionProcesses({lang}){
   <p className="au-chapter-intro">{L('L’analyse des politiques migratoires distingue les lieux où se formulent des propositions, les organes habilités à se prononcer, les mécanismes consultatifs et les structures chargées de coordonner ou d’accompagner la mise en œuvre. Ces fonctions s’articulent parfois, mais ne constituent pas un circuit automatique ; les actes et les pratiques doivent être documentés à chaque étape.','Migration policy analysis distinguishes venues where proposals are formulated, bodies empowered to decide, consultative mechanisms and structures that coordinate or support implementation. These functions sometimes intersect, but do not form an automatic sequence; acts and practices must be documented at each stage.')}</p>
   {auMechanismGroups.map(group=><section key={group.ids[0]} className="au-mechanism-group"><h3 className="au-subchapter-title">{tr(group.title,lang)}</h3><div className="au-mechanism-register">
    {group.ids.map(id=>auInstitutionMechanisms.find(m=>m.id===id)).map(m=><article key={m.id} id={m.id==='pafom'?'au-pafom':'au-mechanism-'+m.id} className="au-mechanism-row dossier-anchor">
-     <div className="au-mechanism-identity"><span className="au-position-nature">{tr(m.role,lang)}</span><h3>{tr(m.title,lang)}</h3></div>
+     <div className="au-mechanism-identity"><span className="au-position-nature">{tr(m.role,lang)}</span><h4>{tr(m.title,lang)}</h4></div>
      <div><p>{tr(m.reading,lang)}</p><p className="au-position-limit">{tr(m.limit,lang)}</p><Sources lang={lang} items={m.refs.map(r=>({label:tr(r.label,lang),url:typeof r.url==='string'?r.url:tr(r.url,lang)}))}/></div>
    </article>)}
   </div></section>)}
