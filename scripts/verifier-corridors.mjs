@@ -70,8 +70,8 @@ for(const key of ['corridor-cases','etudes-de-cas','case-studies','etudes-de-cas
 for(const lang of ['fr','en']){
   const pdf=buildReport({id:'corridors',items:top},lang);
   assert.ok(pdf.blocks.some(b=>b.rows?.length===top.length));
-  assert.ok(pdf.blocks.some(b=>b.title.startsWith('Ghana')&&b.rows?.length));
-  assert.ok(pdf.blocks.some(b=>/Ouganda|Uganda/.test(b.title)&&b.rows?.length));
+  assert.ok(!pdf.blocks.some(b=>/Ghana|Ouganda|Uganda/.test(b.title)));
+  assert.ok(pdf.sources.some(([,url])=>url?.endsWith('#national-sources')));
   const reportContent=JSON.stringify(pdf.blocks);
   for(const c of corridorCases)assert.ok(!reportContent.includes(c.title[lang]),'archived case study must not be published in the corridor report');
   const blob=renderReport(pdf);
@@ -87,11 +87,20 @@ assert.deepEqual(metadata,BILATERAL_META);
 assert.deepEqual(years,BILATERAL_YEARS);
 const {selectCorridors,reversePair,pairKey,compatibleFilters,allowedEndpoint}=await import('../src/data/corridorSelection.js');
 const defaultView=selectCorridors({year:2024});
-assert.equal(defaultView.selected[9],1820882);
-assert.equal(pairKey(reversePair(defaultView.selected)),'384-854');
-assert.equal(reversePair(defaultView.selected)[9],574409);
-const pinned=selectCorridors({year:1990,selection:pairKey(defaultView.selected)});
-assert.equal(pairKey(pinned.selected),pairKey(defaultView.selected));
+assert.equal(defaultView.selected,null);
+assert.equal(defaultView.top.length,10);
+const largest=defaultView.top[0];
+assert.equal(pairKey(reversePair(largest)),'384-854');
+assert.equal(reversePair(largest)[9],574409);
+const pinned=selectCorridors({year:1990,selection:pairKey(largest)});
+assert.equal(pairKey(pinned.selected),pairKey(largest));
+for(const [i,year] of years.entries())for(const id of new Set(BILATERAL_ROWS.map(r=>r[0])))for(const [endpoint,col] of [['origin',0],['destination',1]]){
+  const v=selectCorridors({year,[endpoint]:String(id)});
+  const expected=BILATERAL_ROWS.filter(r=>r[col]===id&&Number.isFinite(r[i+2])&&r[i+2]>0).sort((a,b)=>b[i+2]-a[i+2]).slice(0,10);
+  assert.deepEqual(v.top,expected);
+  assert.equal(v.selected,null);
+  assert.equal(v.candidates.length,53);
+}
 const missing=BILATERAL_ROWS.find(r=>r[9]===null);
 const missingView=selectCorridors({year:2024,selection:pairKey(missing)});
 assert.equal(missingView.selected[9],null);assert.ok(missingView.listed.includes(missing));

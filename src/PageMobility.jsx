@@ -17,7 +17,7 @@ import {ShieldAlert,ArrowRight,Leaf,GitMerge,Briefcase} from "lucide-react";
 import Sources from "./Sources.jsx";
 import {CompareBars} from "./SceneMotion.jsx";
 import {mobilityAnalysis} from "./data/mobilityAnalysis.js";
-import {Ghana,LabourTrend,FieldNotes} from "./EvidencePanels.jsx";
+import {LabourTrend,FieldNotes} from "./EvidencePanels.jsx";
 import {remittanceContext,remittanceReferences,remittanceRecentContext} from "./data/remittanceContext.js";
 import {usdAt,USD_SOURCE} from "./data/pairedIndicators.js";
 import {remittanceAt} from "./data/remittances.js";
@@ -1004,7 +1004,7 @@ const TabCorridors = ({ lang, children }) => {
           en: 'A stock describes a resident population at a reference date; flow monitoring documents crossings over a period. These measures complement each other but cannot be added.'
         }}
       >
-        <p>{L('Une personne née au Mali et résidant en Côte d’Ivoire peut être comptabilisée dans le stock Mali–Côte d’Ivoire sans avoir franchi la frontière pendant l’année de référence. À l’inverse, un passage frontalier observé ne démontre pas une installation durable.','A person born in Mali and living in Côte d’Ivoire may be counted in the Mali–Côte d’Ivoire stock without having crossed the border during the reference year. Conversely, an observed border crossing does not establish long-term settlement.')}</p>
+        <p>{L('Une personne installée depuis vingt ans dans un autre pays peut figurer dans le stock de cette année. À l’inverse, un commerçant peut traverser la frontière chaque semaine tout en gardant sa résidence habituelle dans son pays d’origine.','Someone who settled abroad twenty years ago can still appear in this year’s stock. A trader may cross a border every week while continuing to live in their country of origin.')}</p>
         <Prose className="orientation-lead" lang={lang}>{L('Pour comparer les passages observés, vérifiez les postes de suivi, les périodes et les itinéraires couverts. Les temps d’attente et les coûts éclairent notamment les circulations commerciales.','Comparing observed crossings requires knowing the monitored posts, periods and routes covered. Waiting times and costs help explain trade mobility.')}</Prose>
       <Sources
         lang={lang}
@@ -1018,15 +1018,15 @@ const TabCorridors = ({ lang, children }) => {
           { label: L('OIM — Global Overview of Migration Routes, janvier-avril 2026',
                      'IOM — Global Overview of Migration Routes, January-April 2026'),
             url: 'https://dtm.iom.int/global-overview-of-migration-routes-portal' },
-          { label: L('MIDEQ — Corridor Burkina Faso – Côte d’Ivoire, programme de recherche',
-                     'MIDEQ — Burkina Faso – Côte d’Ivoire corridor, research programme'),
+          { label: L('MIDEQ — Étude d’un corridor ouest-africain',
+                     'MIDEQ — Research on a West African corridor'),
             url: 'https://www.mideq.org/en/migration-corridors/burkina-faso-cote-divoire/' },
         ]}
       />
       </Reperes>
 
 
-      <p className="orientation-lead" data-reading-bridge="corridors">{L("La première carte regroupe les pays en cinq régions. Avec les filtres par pays, regardez ensuite où résident les personnes d’une même origine et d’où viennent celles qui vivent dans un même pays.","The first map groups countries into five regions. Use the country filters to explore where people from one country live and where residents of a given country came from.")}</p>
+      <p className="orientation-lead" data-reading-bridge="corridors">{L("Où vivent les personnes originaires d’un même pays ? Et si l’on prend ce pays comme lieu de résidence, d’où viennent celles qui s’y sont installées ? La carte permet de poser ces deux questions pour chacun des 54 pays africains.","Where do people from a given country live? And where do people who have settled in that country come from? Explore both questions for each of the 54 countries in Africa.")}</p>
       <AtlasRoutes lang={lang} corridorContent={corridorContent} corridorFailed={corridorFailed} focal/>
       </section>
       <section id="corridor-field-observations" tabIndex={-1} className="corridor-field-chapter">
@@ -1035,11 +1035,7 @@ const TabCorridors = ({ lang, children }) => {
       <p>{L("Les recensements et les enquêtes nationales permettent d’aller plus loin. Certaines sources précisent le motif du départ, d’autres le lieu de résidence précédent, y compris à l’intérieur du pays.","National censuses and surveys can take the analysis further. Some record why people moved, others where they lived before, including moves within the country.")}</p>
       <MobilityStory lang={lang} view="corridors" compact heading={false}/>
       <p>{L("Avant de rapprocher deux chiffres, vérifiez si la source compte des personnes, des changements de résidence ou des passages à la frontière. Additionner ces trois mesures compterait parfois la même personne plusieurs fois.","Before comparing two figures, check whether the source counts people, changes of residence or border crossings. Adding these measures together can count the same person several times.")}</p>
-      <EditorialDepth continuous headingLevel={3} title={L('Mobilités observées sur le terrain · Afrique du Sud, Maroc, Ghana et Ouganda','Mobility observed on the ground · South Africa, Morocco, Ghana and Uganda')}>
-        <FieldNotes lang={lang} topic="internal" nested/>
-        <Ghana lang={lang} exportRows={exportRows} nested/>
-        <FieldNotes lang={lang} topic="borders" exportRows={exportRows} nested/>
-      </EditorialDepth>
+      <a className="corridor-next-reading" href={lang==='fr'?'/fr/donnees/sources#national-sources':'/en/data/sources#national-sources'}>{L('Consulter les sources des 54 pays africains','Browse sources for all 54 countries in Africa')}</a>
       </section>
 
       <AtlasJump lang={lang} layer="corridors"/>

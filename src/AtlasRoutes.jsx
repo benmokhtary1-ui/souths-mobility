@@ -142,13 +142,13 @@ function AtlasRoutes({lang,go,corridorContent,corridorFailed,focal=false}){
     {focal?<div className="corridor-view-picker print:hidden" role="group" aria-label={L('Objet cartographié','Mapped phenomenon')}>
       {[
         ['intra','Stocks de résidents','Resident stocks','Où les migrants résident-ils ?','Where do migrants live?'],
-        ['deplacement','Destinations de protection','Protection destinations','Où trouve-t-on refuge ?','Where do people seek refuge?'],
+
         ['routes','Routes observées','Monitored routes','Quels espaces de circulation sont suivis ?','Which areas of circulation are monitored?']
       ].map(([key,fr,en,frQ,enQ])=><button key={key} type="button" aria-pressed={filter===key} onClick={()=>{setFilter(key);play(false)}}><strong>{L(fr,en)}</strong><span>{L(frQ,enQ)}</span></button>)}
     </div>:<label className="control-select corridor-subject"><span>{L('Vue de la carte','Map view')}</span>
       <select value={filter} onChange={e=>{setFilter(e.target.value);play(false)}}>
         <option value="intra">{L('Stocks de résidents','Resident stocks')}</option>
-        <option value="deplacement">{L('Destinations de protection','Protection destinations')}</option>
+
         <option value="routes">{L('Routes observées','Monitored routes')}</option>
       </select>
     </label>}
@@ -156,20 +156,15 @@ function AtlasRoutes({lang,go,corridorContent,corridorFailed,focal=false}){
     {filter!=='intra'&&<div className="atlas-routes">
       <SceneFlux filter={filter} running={filter==='routes'&&running} lang={lang}/>
       <aside>
-        <h2>{filter==='deplacement'?L('Destinations de refuge depuis le Soudan','Refuge destinations from Sudan'):L('Des routes suivies et des dispositifs d’observation','Monitored routes and observation systems')}</h2>
-        {filter==='deplacement'?<>
-          <p>{L('Exemples de pays de destination documentés en 2023–2024. Les arcs sont schématiques et de largeur égale : ils ne décrivent ni les itinéraires ni les effectifs de personnes accueillies.','Examples of destination countries documented in 2023–2024. Curves are schematic and equal-width: they represent neither itineraries nor counts of people hosted.')}</p>
-          <ul>{CORRIDORS.filter(c=>c.deplacement&&c.note).map(c=><li key={c.de+c.vers}>{tr(c.note,lang)}</li>)}</ul>
-          <Sources lang={lang} items={[{label:'UNHCR · Sudan situation',url:'https://data.unhcr.org/en/situations/sudansituation'},{label:'UNHCR · P21 Chad · 2025',url:'https://data.unhcr.org/en/documents/details/121191'}]}/>
-        </>:<>
+        <h2>{L('Des routes suivies et des dispositifs d’observation','Monitored routes and observation systems')}</h2>
           <p>{L('Les tracés indiquent schématiquement des espaces de circulation étudiés par l’OIM. Les réseaux évoluent ; une ligne ne démontre ni un trajet individuel ni un volume de passage. La carte n’est pas un inventaire des itinéraires.','Lines schematically indicate spaces of mobility studied by IOM. Networks evolve; a line establishes neither an individual trip nor a volume of crossings. This map is not a route inventory.')}</p>
           <ul>{[L('Afrique de l’Ouest et Atlantique','West Africa and Atlantic'),L('Corne de l’Afrique','Horn of Africa'),L('Afrique orientale et australe','Eastern and Southern Africa')].map(v=><li key={v}>{v}</li>)}</ul>
           <p>{L('Les routes méditerranéennes centrale et occidentale, ainsi que les mobilités intra-régionales, sont analysées dans le portail DTM. Elles restent des objets distincts des stocks bilatéraux.','The Central and Western Mediterranean routes, along with intraregional mobility, are analysed in the DTM portal. They remain distinct from bilateral stocks.')}</p>
           {!prefersReducedMotion()&&<button type="button" className="couche-btn" onClick={()=>play(!running)}>{running?L('Suspendre l’animation','Pause animation'):L('Animer le schéma','Animate schematic')}</button>}
           <Sources lang={lang} items={[{label:'IOM DTM · Global Overview of Migration Routes · 2026',url:'https://dtm.iom.int/global-overview-of-migration-routes-portal'},{label:'IOM DTM · Understanding intraregional migration',url:'https://dtm.iom.int/reports/understanding-intraregional-migration-mapping-routes-and-mobility-within-regions'}]}/>
-        </>}
       </aside>
     </div>}
+    <a className="corridor-next-reading" href={'/'+lang+'/atlas?couche=refugies'}>{L('Voir les populations réfugiées accueillies dans les 54 pays','Explore refugee hosting across all 54 countries')}<ArrowRight size={16} aria-hidden="true"/></a>
     <aside className="coverage-disclaimer" aria-labelledby="corridor-coverage-title">
       <h2 id="corridor-coverage-title">{L('Périmètre et limites des données sur les corridors','Scope and limitations of corridor data')}</h2>
       <p>{tr(corridorCaveat,lang)}</p>

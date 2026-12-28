@@ -12,7 +12,7 @@ export function compatibleFilters(origin,destination,region){
   if(origin!=='all'&&destination!=='all'&&!allowedEndpoint(origin,destination,region))return [origin,'all'];
   return [origin,destination];
 }
-export function selectCorridors({year,origin='all',destination='all',region='all',selection=null,limit=12}){
+export function selectCorridors({year,origin='all',destination='all',region='all',selection=null,limit=10}){
   const at=BILATERAL_YEARS.indexOf(year)+2;
   if(at<2)return {candidates:[],positive:[],top:[],selected:null,listed:[],covered:0,zero:0};
   const candidates=BILATERAL_ROWS.filter(r=>
@@ -23,7 +23,7 @@ export function selectCorridors({year,origin='all',destination='all',region='all
   const top=positive.slice(0,limit);
   const covered=candidates.filter(r=>validStock(r[at])).length;
   const zero=candidates.filter(r=>r[at]===0).length;
-  const selected=candidates.find(r=>pairKey(r)===selection)||top[0]||candidates[0]||null;
+  const selected=candidates.find(r=>pairKey(r)===selection)||(candidates.length===1?candidates[0]:null);
   const listed=selected&&!top.includes(selected)?[selected,...top]:top;
   return {candidates,positive,top,selected,listed,covered,zero};
 }

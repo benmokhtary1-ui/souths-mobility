@@ -71,7 +71,7 @@ for(const lang of ['fr','en']){
     if(id==='data'){
       assert.equal(tables.at(-1).rows.length,6);
       assert.equal(tables.at(-1).rows.at(-1)[2],lang==='fr'?'12,8':'12.8');
-    }else assert.equal(tables.filter(b=>b.title.includes('Ghana')).length,2);
+    }else assert.ok(tables.every(b=>!/Ghana|Ouganda|Uganda/.test(b.title)));
     assert.doesNotMatch(await renderReport(report).text(),/\b(?:undefined|NaN)\b|\[object Object\]/);
   }
 }

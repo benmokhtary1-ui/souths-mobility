@@ -33,8 +33,8 @@ import {readingFor} from '../data/interpretations.js';
 import {recNames,recFullNames,recMean,countryMean,scoreText} from '../data/communities.js';
 import {comparison,pairs,comparisonSources} from '../data/comparisons.js';
 import {regionLabels} from '../data/atlasScope.js';
-import {ghanaURL,ghanaSeries,censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
-import {voices, surveyResults, voicesURL, labourSeries, labourURL, ugandaBorders, ugandaURL} from '../data/africanEvidence.js';
+import {censusQuestionDepth,base2010,strict2010} from '../data/measurement.js';
+import {voices, surveyResults, voicesURL, labourSeries, labourURL} from '../data/africanEvidence.js';
 import {atlasMap} from './atlasMap.js';
 import { renderReport } from './renderReport.js';
 import { countryData } from '../data/countries.js';
@@ -65,7 +65,7 @@ const linkName=url=>url?.split('/')[2]?.replace(/^www\./,'') || '';
 const sources={
   survey:['Afrobarometer · African Insights 2026 · fig. 7–9',voicesURL],
   jlmp:['AU · JLMP · 4th edition · fig. 3.6',labourURL],
-  uganda:['UBOS · PISCES · Table 6.3',ugandaURL],
+
   stock:['UN DESA · International Migrant Stock 2024',SOURCE_MONDE.url],
   visa:['AfDB / AUC · Africa Visa Openness Report 2026 · Annex 2, p. 53',visaSource],
   hcr:['UNHCR · Refugee Data Finder · 2014 / 2024',UNHCR_SOURCE.url],
@@ -410,11 +410,7 @@ export function buildReport(input,language) {
     table(l('Stocks estimés entre régions · personnes · 2024','Estimated regional stocks · people · 2024'),[[l('Origine / résidence','Origin / residence'),112],...shortRegions.map(label=>[label,81])],regionKeys.map((origin,i)=>[shortRegions[i],...regionKeys.map(destination=>num(regional.find(r=>r.origin===origin&&r.destination===destination)?.total,0))]));
     table(l('Couverture des couples par région · renseignés / possibles','Regional pair coverage · reported / possible'),[[l('Origine / résidence','Origin / residence'),112],...shortRegions.map(label=>[label,81])],regionKeys.map((origin,i)=>[shortRegions[i],...regionKeys.map(destination=>{const cell=regional.find(r=>r.origin===origin&&r.destination===destination);return cell?cell.reported+'/'+cell.pairs:missing;})]));
     cards(l('Interprétation de la matrice','Interpreting the matrix'),[{title:l('Stocks bilatéraux estimés','Estimated bilateral stocks'),body:l('Les cellules additionnent les valeurs disponibles. La diagonale concerne les liens entre pays différents d’une même région, non les déplacements internes à un pays. Les couples non renseignés restent distincts des zéros.','Cells sum the available values. The diagonal concerns links between different countries in the same region, not internal movements within a country. Missing pairs remain distinct from zeros.')}]);
-    for(const group of ghanaSeries)table('Ghana · 2021 · '+t(group),[[l('Émigrés recensés','Census-recorded emigrants'),380],['%',137]],group.rows.map(([fr,english,v])=>[l(fr,english),num(v,1)]));
-    cards(l('Limites du croisement','Limits to comparison'),[{title:'Ghana · 2021 PHC',body:l('Les motifs concernent les 15 ans ou plus, les destinations tous les âges. Impossible de déduire le motif par destination. Totaux arrondis.','Reasons cover ages 15+, destinations all ages. Reasons by destination cannot be inferred. Figures are rounded.')}]);
-    doc.sources.push(['Ghana Statistical Service · Ghana in Numbers',ghanaURL]);
-    table(l('Ouganda · passages enregistrés en 2024, milliers','Uganda · recorded crossings in 2024, thousands'),[[l('Point de passage','Crossing point'),217],[l('Entrées','Arrivals'),150],[l('Sorties','Departures'),150]],ugandaBorders.map(r=>[r.post==='Others'?l('Autres','Others'):r.post,num(r.arrivals),num(r.departures)]));
-    cards(l('Unité de compte','Counting unit'),[{title:'PISCES · 2024',body:l('Une personne peut traverser plusieurs fois. Les sommes peuvent différer par arrondi. Les temps d’attente et les coûts des trajets sont aussi nécessaires pour étudier la mobilité commerciale.','A person can cross multiple times. Published totals can differ due to rounding. Studying trade mobility also requires evidence on waiting times and journey costs.')}]);cite('uganda');
+    cards(l('Du stock aux passages','Stocks and crossings'),[{title:l('Que comptent les sources nationales ?','What do national sources count?'),body:l('Une personne peut traverser une frontière plusieurs fois sans changer de résidence. Pour comparer les sources, vérifiez la période, le territoire couvert et la définition de la résidence habituelle.','A person may cross a border several times without changing residence. Compare the dates, geographical coverage and definition of usual residence before comparing the figures.')}]);
   } else if(id==='evidence'){
     const index=items.length>1;
     doc.brief=!index;

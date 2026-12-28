@@ -22,7 +22,13 @@ for(const lang of ['fr','en']){
   for(const [view,id] of [['corridors','corridors'],['travail','labour'],['contraintes','forced'],['climat','climate']]){
     const a=mobilityAnalysis(view,lang),doc=buildReport({id,items:id==='corridors'?rankedCorridors(2024,30):[]},lang);
     assert.equal(a.lead.length,view==='corridors'?3:2);
-    if(view==='corridors')for(const iso of ['ci','ga']){const s=nationalIndex[iso].birth.source;assert.ok(a.lead.join(' ').includes(Number(s.value).toLocaleString(lang)));assert.ok(a.refs.some(r=>r.url===s.url));}
+    if(view==='corridors'){
+      for(const key of ['birth','citizenship']){
+        const count=Object.values(nationalIndex).filter(c=>c[key]?.source).length;
+        assert.ok(a.lead[0].includes(String(count)));
+      }
+      assert.ok(a.refs.some(r=>r.url.endsWith('#national-sources')));
+    }
     assert.ok(!/NaN|undefined/.test(a.lead.join(' ')+a.brief));
     assert.ok(doc.lead.includes(a.brief),id);
     assert.ok(a.refs.every(r=>doc.sources.some(([,u])=>u===r.url)),id);
