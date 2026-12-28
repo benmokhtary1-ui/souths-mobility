@@ -1,3 +1,4 @@
+import {homeKeyFigures} from '../src/data/homeKeyFigures.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {globalContext,WORLD_CONTEXT} from '../src/data/globalContext.js';
@@ -17,7 +18,21 @@ for(const lang of ['fr','en']){
 }
 assert.equal(destinationDistribution2024.reduce((s,r)=>s+r.count,0),destinationTotal2024);
 assert.equal(destinationTotal2024,WORLD_CONTEXT.migration.origin);
-assert.ok(read('src/HomeKeyFigures.jsx').includes('context.tiles[r.id]&&'));
+assert.ok(read('src/HomeKeyFigures.jsx').includes('description={context.tiles[r.id]}'));
+for(const lang of ['fr','en']){
+ const {tiles}=globalContext(lang);
+ for(const {id,comparison,value} of homeKeyFigures(lang)){
+   if(id==='work'){assert.equal(comparison,undefined);continue}
+   const [count,total]=comparison;
+   assert.ok(total>0&&count>=0&&count<=total,id);
+   if(['national','kampala'].includes(id)){
+     assert.equal(total,54);assert.equal(value,count+'/'+total);
+   }else{
+     const share=new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(count*100/total);
+     assert.ok(tiles[id].startsWith(share),id);
+   }
+ }
+}
 assert.ok(read('src/HomeOpening.jsx').includes('compact omitIntra light showBase={false}'));
 assert.ok(read('src/PageMobility.jsx').includes('SEUIL_AUTRES_CORRIDORS / 1_000_000'));
 assert.ok(read('src/PageMobility.jsx').includes('Ce seuil ne constitue pas un effectif précis'));

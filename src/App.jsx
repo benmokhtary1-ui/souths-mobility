@@ -97,6 +97,7 @@ import './home-editorial-spread.css';
 import './reading-grid.css';
 import './disclosure-audit.css';
 import './composition-axes.css';
+import './data-graphics.css';
 import './heading-hierarchy.css';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
@@ -2718,7 +2719,7 @@ const CompareRegions = ({ lignes, champ, lang, repere = null, unite = '%',
   return (
     <div>
       {titre && <p className="surtitre" style={{ color: 'var(--label)' }}>{titre}</p>}
-      <div role="list">
+      <div role="list" className="region-comparison" data-reference={repere!==null}>
         {triees.map((l) => {
           const v = l[champ];
           const estRelief = l.region === relief;
@@ -3819,7 +3820,7 @@ export default function App() {
           h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
 
           /* --- Dossier PDF dédié : mise en page propre, indépendante de l’écran --- */
-          .pdf-doc { display: block !important; font-size: 8.2pt; line-height: 1.34; color: #0f172a; }
+          .pdf-doc { display: block !important; font-size: 8.2pt; line-height: 1.34; color: #142d29; }
           .pdf-doc .pdf-cols { column-count: 2; column-gap: 6.5mm; }
           .pdf-doc .pdf-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 3.2mm; }
           /* LA COULEUR ENTRE PAR CE QU ELLE DISTINGUE.
@@ -3828,19 +3829,19 @@ export default function App() {
              porte une information, et aucune n est decorative. Les valeurs sont
              celles du site, reprises en dur : la feuille d impression vit hors
              de <main>, donc hors de la teinte de section. */
-          .pdf-doc h2 { font-size: 8.6pt; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 1.4mm; padding-bottom: .8mm; border-bottom: .5pt solid #3F4654; color: #272E3B; }
-          .pdf-doc .pdf-drapeau { width: 11mm; height: auto; border: .4pt solid #cbd5e1; border-radius: .8mm; }
+          .pdf-doc h2 { font-size: 8.6pt; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 1.4mm; padding-bottom: .8mm; border-bottom: .5pt solid #0d5b44; color: #0d5b44; }
+          .pdf-doc .pdf-drapeau { width: 11mm; height: auto; border: .4pt solid #d8ded4; border-radius: .8mm; }
           /* Ratifie, non ratifie : le mot le dit deja, la couleur le confirme.
              Un verdict qui ne tient qu a la couleur serait illisible en
              photocopie ; ici elle double le mot, elle ne le remplace pas. */
           .pdf-doc td.v[data-etat="oui"] { color: #0E6B45; }
           .pdf-doc td.v[data-etat="non"] { color: #8A5510; }
           .pdf-doc table { width: 100%; border-collapse: collapse; }
-          .pdf-doc :is(td, th) { padding: .7mm 0; vertical-align: top; border-bottom: .3pt dotted #e2e8f0; }
+          .pdf-doc :is(td, th) { padding: .7mm 0; vertical-align: top; border-bottom: .3pt dotted #d8ded4; }
           /* La cle est passee en <th scope="row"> pour qu'un lecteur d'ecran sache
              de quoi la valeur est la valeur. Un <th> etant gras et centre par
              defaut, on lui rend l'aspect qu'elle avait en <td>. */
-          .pdf-doc th.k { color: #64748b; padding-right: 2mm; text-align: left; font-weight: 400; }
+          .pdf-doc th.k { color: #52635e; padding-right: 2mm; text-align: left; font-weight: 400; }
           .pdf-doc td.v { text-align: right; font-weight: 700; white-space: nowrap; }
           /* Les six tuiles portent a l impression l assise qu ont les chiffres a
              l ecran : un lavis tres pale, borde d un filet d accent a gauche. Le
@@ -3852,14 +3853,14 @@ export default function App() {
              quatre autres. Sur une rangee de six chiffres, la ligne de base se
              voit. Le libelle occupe le haut, la valeur se cale en pied, et les
              six se lisent sur un meme fil quelle que soit la longueur du mot. */
-          .pdf-doc .kpi { border: 0; border-left: 1.6pt solid #3F4654; background: #F1F0F3; border-radius: 0; padding: 1.5mm 1.8mm 1.5mm 1.6mm; display: flex; flex-direction: column; justify-content: space-between; }
-          .pdf-doc .kpi .lbl { font-size: 5.9pt; letter-spacing: .09em; text-transform: uppercase; color: #615B55; display: block; }
-          .pdf-doc .kpi .val { font-size: 12pt; font-weight: 700; font-family: Merriweather, serif; line-height: 1.1; color: #272E3B; }
+          .pdf-doc .kpi { border: 0; border-left: 1.6pt solid #0d5b44; background: #edf5f0; border-radius: 0; padding: 1.5mm 1.8mm 1.5mm 1.6mm; display: flex; flex-direction: column; justify-content: space-between; }
+          .pdf-doc .kpi .lbl { font-size: 5.9pt; letter-spacing: .09em; text-transform: uppercase; color: #52635e; display: block; }
+          .pdf-doc .kpi .val { font-size: 12pt; font-weight: 700; font-family: "IBM Plex Sans", sans-serif; line-height: 1.1; color: #0d5b44; }
           /* La reserve ferme la planche : un lavis d alerte tres pale, borde
              a gauche comme les chiffres le sont a l accent. Elle n est pas une
              rubrique parmi les autres — elle porte sur toutes. */
-          .pdf-doc .pdf-reserve { margin: 1.5mm 0 0; padding: 1.6mm 2mm 1.6mm 1.8mm; border-left: 1.6pt solid #C8892B; background: #FBF6EE; font-size: 7.2pt; line-height: 1.35; color: #342F29; break-inside: avoid; }
-          .pdf-doc .chip { display: inline-block; border: .4pt solid #3F4654; background: #F1F0F3; border-radius: 6pt; padding: .35mm 1.4mm; margin: 0 1mm .8mm 0; font-size: 6.4pt; font-weight: 600; color: #272E3B; }
+          .pdf-doc .pdf-reserve { margin: 1.5mm 0 0; padding: 1.6mm 2mm 1.6mm 1.8mm; border-left: 1.6pt solid #a36832; background: #FBF6EE; font-size: 7.2pt; line-height: 1.35; color: #342F29; break-inside: avoid; }
+          .pdf-doc .chip { display: inline-block; border: .4pt solid #0d5b44; background: #edf5f0; border-radius: 6pt; padding: .35mm 1.4mm; margin: 0 1mm .8mm 0; font-size: 6.4pt; font-weight: 600; color: #0d5b44; }
         `}
       </style>
       <style>{`

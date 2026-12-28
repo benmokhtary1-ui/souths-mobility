@@ -45,12 +45,12 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
   return (
     <div className="hidden pdf-doc">
       {/* En-tête : identité de la plateforme + sujet */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', borderBottom: '1pt solid #0f172a', paddingBottom: '2mm', marginBottom: '3mm' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', borderBottom: '1pt solid #0d5b44', paddingBottom: '2mm', marginBottom: '3mm' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '2.5mm' }}>
           <BrandMark className="" tone="paper" style={{ width: '8mm', height: '8mm' }} />
           <div>
             <div style={{ fontFamily: 'Merriweather, serif', fontWeight: 700, fontSize: '10pt', letterSpacing: '.04em' }}>AFRICAN MOBILITY HUB</div>
-            <div style={{ fontSize: '6.4pt', letterSpacing: '.14em', textTransform: 'uppercase', color: '#64748b' }}>
+            <div style={{ fontSize: '6.4pt', letterSpacing: '.14em', textTransform: 'uppercase', color: '#52635e' }}>
               {L('Savoirs & Données sur les mobilités', 'Knowledge & Data on mobility')}
             </div>
           </div>
@@ -58,7 +58,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
         <div style={{ display: 'flex', alignItems: 'center', gap: '2.5mm', textAlign: 'right' }}>
           <div>
           <div style={{ fontFamily: 'Merriweather, serif', fontWeight: 700, fontSize: '13pt', lineHeight: 1.1 }}>{display.name}</div>
-          <div style={{ fontSize: '6.4pt', letterSpacing: '.1em', textTransform: 'uppercase', color: '#64748b' }}>
+          <div style={{ fontSize: '6.4pt', letterSpacing: '.1em', textTransform: 'uppercase', color: '#52635e' }}>
             {display.isRegion ? L('Profil régional', 'Regional profile') : L('Profil pays', 'Country profile')} · {date}
           </div>
           </div>
@@ -118,7 +118,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
             )}
           </tbody></table>
           {openness && (
-            <p style={{ margin: '1.2mm 0 0', fontSize: '7pt', color: '#334155' }}>
+            <p style={{ margin: '1.2mm 0 0', fontSize: '7pt', color: '#142d29' }}>
               <strong>{tr(visaOpenTiers[openness.tier].label, lang)} — </strong>{tr(openness.note, lang)}
             </p>
           )}
@@ -129,7 +129,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
             <h2>{L('Appartenance aux CER', 'REC membership')}</h2>
             <div>{recs.map(r => <span key={r} className="chip">{tr(recNames[r], lang)}</span>)}</div>
             {countryRecNotes[iso] && (
-              <Prose style={{ margin: '.8mm 0 0', fontSize: '6.8pt', color: '#92400e' }} lang={lang}>{tr(countryRecNotes[iso], lang)}</Prose>
+              <Prose style={{ margin: '.8mm 0 0', fontSize: '6.8pt', color: '#864f23' }} lang={lang}>{tr(countryRecNotes[iso], lang)}</Prose>
             )}
           </div>
         )}
@@ -213,7 +213,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
       </div>
 
       {/* Pied de page : provenance et citation */}
-      <div style={{ borderTop: '1pt solid #0f172a', marginTop: '3mm', paddingTop: '1.8mm', fontSize: '6.4pt', color: '#475569' }}>
+      <div style={{ borderTop: '1pt solid #0d5b44', marginTop: '3mm', paddingTop: '1.8mm', fontSize: '6.4pt', color: '#52635e' }}>
         <div style={{ marginBottom: '.8mm' }}><strong>{L('Sources', 'Sources')} · </strong>{text.modal.data_source}</div>
         <div style={{ marginBottom: '.8mm' }}><strong>{L('Citation', 'Citation')} · </strong><em>{tr(citation, lang)}</em></div>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>

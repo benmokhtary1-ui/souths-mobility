@@ -10,7 +10,9 @@ export default function DestinationDistribution({lang='fr',compact=false,omitInt
  return <div className={'destination-distribution'+(compact?' destination-compact':'')+(light?' destination-light':'')} aria-label={L('Répartition complète des destinations en 2024','Complete destination distribution in 2024')}>
   <div className="destination-kicker">{omitIntra?L(`Les ${f(100-destinationDistribution2024[0].share,1)} % restants · en part du total`,`Remaining ${f(100-destinationDistribution2024[0].share,1)}% · share of the total`):L('Toutes les destinations · 2024','All destinations · 2024')}</div>
   {!omitIntra&&<div className="destination-track" aria-hidden="true">{destinationDistribution2024.map(r=><i key={r.id} style={{width:r.share+'%',background:tones[r.id]}}/>)}</div>}
-  <dl className="destination-list">{rows.map(r=><div key={r.id}><dt><i aria-hidden="true" style={{background:tones[r.id]}}/>{r.label[lang]}</dt><dd><strong>{f(r.share,1)} %</strong>{!compact&&<small>{f(r.count)} {L('personnes','people')}</small>}</dd></div>)}</dl>
+  <dl className="destination-list">{rows.map(r=><div key={r.id}><dt><i aria-hidden="true" style={{background:tones[r.id]}}/>{r.label[lang]}</dt><dd><strong>{f(r.share,1)} %</strong>{!compact&&<small>{f(r.count)} {L('personnes','people')}</small>}</dd>
+    <span className="destination-scale" aria-hidden="true"><i style={{width:100*r.count/destinationTotal2024+'%',background:tones[r.id]}}/></span>
+  </div>)}</dl>
   <p className="destination-detail">{showBase?<>{L('Base :','Base:')} {f(destinationTotal2024)} {L('migrants internationaux originaires des 54 pays africains, à mi-2024. Parts arrondies.','international migrants from the 54 African countries, at mid-2024. Rounded shares.')}</>:L('Parts arrondies séparément sur le même total.','Shares rounded separately using the same total.')}{!compact&&showScope&&' '+destinationScopeNote[lang]}</p>
   {!compact&&<a className="destination-download" href={destinationSource.csv} download>{L('Télécharger cette répartition (CSV)','Download this distribution (CSV)')}</a>}
  </div>

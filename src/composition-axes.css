@@ -493,7 +493,7 @@
 
   /* Secondary actions, selectors, downloads and chapter navigation. */
   html body main#contenu#contenu[data-section] :is(
-    .section-switch,.profile-tabs,.source-reading-views,.national-observation-mode,
+    .section-switch,.profile-tabs,.source-reading-views,.corridor-direction,.corridor-view-picker,.national-observation-mode,
     .resource-index,.stay-toggle,.study-controls,.national-pagination,.table-shifts
   )>:is(button,a),
   html body main#contenu#contenu[data-section] :is(
@@ -510,7 +510,7 @@
     transition:background-color var(--amh-motion),border-color var(--amh-motion),color var(--amh-motion)!important;
   }
   html body main#contenu#contenu[data-section] :is(
-    .section-switch,.profile-tabs,.source-reading-views,.national-observation-mode,
+    .section-switch,.profile-tabs,.source-reading-views,.corridor-direction,.corridor-view-picker,.national-observation-mode,
     .resource-index,.stay-toggle,.study-controls
   )>:is(button,a):is([aria-current=page],[aria-current=true],[aria-pressed=true],[aria-selected=true],[data-actif=true]),
   html body main#contenu#contenu[data-section] :is(.page-downloads .download-actions,.national-filter-export,.citation-body,.fiche-pied) :is(.barre-section-pdf,.citation-copy,button.bg-slate-900){
@@ -518,7 +518,7 @@
     border-color:var(--amh-action-border)!important;font-weight:700!important;
     box-shadow:none!important;text-decoration:none!important;
   }
-  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-observation-mode,.resource-index,.study-controls,.download-actions) :is(a,button)>:is(span,svg,b,strong):not(.sr-only){
+  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-observation-mode,.resource-index,.study-controls,.download-actions,.corridor-view-picker,.fiche-pied) :is(a,button)>:is(span,svg,b,strong):not(.sr-only){
     color:inherit!important;
   }
   html body main#contenu#contenu[data-section] .reading-index li>a {
@@ -532,7 +532,7 @@
   html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.national-pagination,.download-actions,.table-shifts,.national-observation-mode) button:is(:disabled,[aria-disabled=true]){
     opacity:.55!important;cursor:default!important;
   }
-  html body main#contenu#contenu[data-section] :is(.control-select,.national-register-controls,.national-compare-controls,.atlas-tools,.national-page-jump,.control-disclosure) :is(select,input[type=number]){
+  html body main#contenu#contenu[data-section] :is(.control-select,.national-register-controls,.national-compare-controls,.atlas-tools,.bilateral-controls,.national-page-jump,.control-disclosure) :is(select,input[type=number]){
     background-color:var(--paper-raised)!important;color:var(--ink)!important;
     border:1px solid var(--amh-field-line)!important;border-radius:var(--amh-control-radius)!important;
     min-height:var(--amh-control-height)!important;box-shadow:none!important;
@@ -540,7 +540,7 @@
 
   /* Keep the text link distinct from a control, with one underline. */
   html body main#contenu#contenu[data-section] :is(
-    .provenance-item>a,.framing-references li a,.national-document a,.permanent-link,
+    .claim-debate a,.provenance-item>a,.framing-references li a,.national-document a,.permanent-link,
     .observation-cite,.citation-actions a,.home-editorial-cite,.identity-work-link,
     .framing-copy p a:not(.project-analysis-link),.national-coverage-note a,.national-country-card a:not([download])
   ){
@@ -594,14 +594,34 @@
   }
 }
 @media screen and (hover:hover){
-  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.source-reading-views,.national-observation-mode,.resource-index,.stay-toggle,.study-controls,.national-pagination,.table-shifts,.reading-index li,.download-actions)>:is(button,a):not(:disabled,[aria-disabled=true],[aria-current=page],[aria-current=true],[aria-pressed=true],[aria-selected=true],[data-actif=true],.barre-section-pdf):hover,
+  html body main#contenu#contenu[data-section] :is(.section-switch,.profile-tabs,.source-reading-views,.corridor-direction,.corridor-view-picker,.national-observation-mode,.resource-index,.stay-toggle,.study-controls,.national-pagination,.table-shifts,.reading-index li,.download-actions)>:is(button,a):not(:disabled,[aria-disabled=true],[aria-current=page],[aria-current=true],[aria-pressed=true],[aria-selected=true],[data-actif=true],.barre-section-pdf):hover,
   html body main#contenu#contenu[data-section] :is(.home-metric-tile,.reading-guide-lines>li,.national-country-card,.citation-permalink,.atlas-tools .browse-atlas,.national-compare-controls .sheet-launch):hover{
     border-color:var(--editorial-jade)!important;background:var(--pastel-jade)!important;
     color:var(--editorial-jade)!important;box-shadow:none!important;
   }
   html body main#contenu#contenu[data-section] :is(.page-downloads .download-actions,.citation-body) :is(.barre-section-pdf,.citation-copy):enabled:hover{background:var(--amh-action-hover)!important}
-  html body main#contenu#contenu[data-section] :is(.provenance-item>a,.framing-references li a,.national-document a,.permanent-link,.observation-cite,.citation-actions a,.home-editorial-cite,.identity-work-link):hover{text-decoration-color:currentColor!important}
+  html body main#contenu#contenu[data-section] :is(.claim-debate a,.provenance-item>a,.framing-references li a,.national-document a,.permanent-link,.observation-cite,.citation-actions a,.home-editorial-cite,.identity-work-link):hover{text-decoration-color:currentColor!important}
 }
 @media screen and (prefers-reduced-motion:reduce){
   html body main#contenu#contenu[data-section] :is(a,button,summary,select,input,.home-metric-tile,.reading-guide-lines>li){transition:none!important;animation:none!important}
+}
+
+/* The context of a claim is distinct from its verdict and evidence. */
+#contenu .claim-heading .claim-debate {
+  margin-block-start:.7rem;
+  padding-inline-start:.8rem;
+  border-inline-start:3px solid var(--editorial-bronze);
+  font:400 .9rem/1.5 var(--font-sans, sans-serif);
+  text-align:start;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+@media screen {
+  html body main#contenu[data-section] :is(a,button,select,summary,input,textarea):focus-visible {
+    outline:2px solid var(--editorial-jade)!important;
+    outline-offset:3px;
+  }
+  html body main#contenu[data-section] :is(.corridor-ranking li,tbody td,tbody th) {
+    border-block-end-color:var(--rule);
+  }
 }

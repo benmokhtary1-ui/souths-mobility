@@ -260,12 +260,12 @@ html body #contenu .corridor-overview, html body #contenu .corridor-inspect {
 html body #contenu .corridor-overview > .bilateral-map,
 html body #contenu .corridor-inspect > .bilateral-detail {grid-area:auto!important;min-width:0;margin:0}
 html body #contenu .corridor-overview .bilateral-land path {cursor:pointer;pointer-events:all}
-html body #contenu .corridor-overview .bilateral-land path:is(:hover,:focus-visible) {fill:#86cbb4;stroke:#9c692e;stroke-width:2}
+html body #contenu .corridor-overview .bilateral-land path:is(:hover,:focus-visible) {fill:#86cbb4;stroke:var(--editorial-bronze);stroke-width:2}
 html body #contenu .corridor-overview .bilateral-link * {pointer-events:none}
 html body #contenu .corridor-direction {display:flex;gap:.4rem;flex-wrap:wrap;grid-column:1/-1}
-html body #contenu .corridor-direction button {flex:1 1 8rem;border:1px solid var(--line,#8daea2);border-radius:.55rem;min-height:44px;font-weight:650;padding:.45rem;color:var(--ink)}
-html body #contenu .corridor-direction button[aria-pressed=true] {background:#145944;color:white;border-color:#145944}
-html body #contenu .corridor-ranking {min-width:0;padding:.9rem;border:1px solid var(--line,#8daea2);border-radius:.85rem;background:var(--paper-raised)}
+html body #contenu .corridor-direction button {flex:1 1 8rem;border:1px solid var(--amh-field-line);border-radius:.55rem;min-height:44px;font-weight:650;padding:.45rem;color:var(--ink)}
+html body #contenu .corridor-direction button[aria-pressed=true] {background:var(--amh-action);color:var(--amh-action-text);border-color:var(--amh-action-border)}
+html body #contenu .corridor-ranking {min-width:0;padding:.9rem;border:1px solid var(--amh-field-line);border-radius:var(--amh-panel-radius);background:var(--paper-raised)}
 html body #contenu .corridor-ranking h3 {font-size:1.06rem;margin:0;line-height:1.3;text-align:start}
 html body #contenu .corridor-ranking p {margin:.35rem 0 .6rem;font-size:.84rem;text-align:start}
 html body #contenu .corridor-ranking ol {margin:0;padding:0;list-style:none}

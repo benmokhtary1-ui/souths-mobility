@@ -1,4 +1,4 @@
-import {evidenceGlobalContext} from './data/globalContext.js';
+import {WORLD_CONTEXT,evidenceGlobalContext} from './data/globalContext.js';
 import {claimSourceItems,claimSearchFields} from './data/claimReferences.js';
 import {documentMatches} from './data/documentSearch.js';
 import DestinationDistribution from './DestinationDistribution.jsx';
@@ -6,7 +6,7 @@ import {CheckCircle2,HelpCircle,AlertTriangle,XCircle,MinusCircle,Globe,Users,Sh
 import {faireL,tr} from "./i18n/tr";
 import PermanentLink from "./PermanentLink.jsx";
 import {claimPath} from "./data/deepLinks.js";
-import {INTRA_AFRICAIN_UA} from "./data/mondeData";
+import {INTRA_AFRICAIN_UA,MONDE_2024} from "./data/mondeData";
 import Sources from "./Sources.jsx";
 import {useRef,useState,useEffect,useMemo} from "react";
 import {flushSync} from "react-dom";
@@ -45,11 +45,44 @@ const ClaimHeading = ({fiche,lang,printComplete=false,plate=false}) => {
             <VerdictIcon size={16} aria-hidden="true"/> {tr(fiche.verdict,lang)}
           </span>
         </div>
-        <blockquote className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900"><h2 className="claim-assertion-title">{tr(fiche.narrative,lang)}</h2></blockquote>
+        <div className="citation-examinee font-serif font-bold text-xl md:text-2xl leading-snug text-slate-900"><h2 className="claim-assertion-title">{tr(fiche.narrative,lang)}</h2></div>
+        {fiche.debate&&<aside className="claim-debate">
+          <strong>{L('Énoncé reformulé par le Hub.','Claim rephrased by the Hub.')}</strong>{' '}
+          {L('Pour situer le débat, voir','For context, see')}{' '}
+          <a href={fiche.debate.url} rel="noopener noreferrer" target="_blank">{fiche.debate.label}</a>.{' '}
+          {tr(fiche.debate,lang)}
+        </aside>}
         {!plate&&<p className="text-xs text-slate-500 mt-2">{L('Robustesse de la preuve : non évaluée séparément.','Evidence strength: not assessed separately.')}</p>}
         {!plate&&!printComplete&&<PermanentLink key={fiche.id+lang} lang={lang} path={claimPath(lang,fiche.id)} label={L('Lien de cette affirmation','Link to this claim')}/>}
   </header>;
 };
+
+function GlobalFigure({id,lang}){
+ const L=faireL(lang),m=WORLD_CONTEXT.migration;
+ const bySex=['013','065'].includes(id);
+ if(['020','031'].includes(id)){
+  const observations=[[1990,MONDE_2024.migrants1990],[2024,MONDE_2024.migrants]];
+  return <figure className="global-observations">
+    <figcaption>{L('Migrants internationaux dans le monde','International migrants worldwide')}</figcaption>
+    {observations.map(([year,count])=><div key={year}>
+      <span>{year}</span><strong>{formatNumber(count/1e6,lang)} {L('millions','million')}</strong>
+      <span className="stock-scale" aria-hidden="true"><i style={{width:100*count/MONDE_2024.migrants+'%'}}/></span>
+    </div>)}
+    <small>UN DESA · {L('Deux estimations à 34 ans d’intervalle','Two estimates 34 years apart')}</small>
+  </figure>;
+ }
+ if(!bySex&&id!=='026')return null;
+ const parts=bySex?[m.worldWomen,m.world-m.worldWomen]:[m.world,m.population-m.world];
+ const labels=bySex?[L('Femmes','Women'),L('Hommes','Men')]:[L('Migrants internationaux','International migrants'),L('Reste de la population','Rest of the population')];
+ const f=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:1});
+ const total=parts[0]+parts[1];
+ return <figure className="global-split">
+  <figcaption>{bySex?L('Migrants internationaux par sexe','International migrants by sex'):L('Population mondiale','World population')} · {m.year}</figcaption>
+  <div aria-hidden="true">{parts.map((v,i)=><i key={i} style={{width:100*v/total+'%'}}/>)}</div>
+  <dl>{labels.map((label,i)=><div key={label}><dt>{label}</dt><dd>{f.format(parts[i]/total)}</dd></div>)}</dl>
+  <small>UN DESA · {L('Estimations à mi-année','Mid-year estimates')}</small>
+ </figure>;
+}
 
 const ClaimResult = ({fiche,lang,plate=false}) => {
   const L=faireL(lang);
@@ -59,7 +92,8 @@ const ClaimResult = ({fiche,lang,plate=false}) => {
     <Prose className="text-[15px] leading-relaxed text-slate-800" lang={lang}>{tr(fiche.reality,lang)}</Prose>
     {evidenceGlobalContext(fiche.id,lang).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
     </div>
-    {String(fiche.id)==='001'&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays africains · 2024','Destinations of migrants from the 54 African countries · 2024')}</span></figcaption><DestinationDistribution lang={lang} compact={plate}/></figure>}
+    {['001','019','078'].includes(String(fiche.id))&&<figure className="claim-share claim-share--split"><figcaption><span>{L('Destinations des migrants originaires des 54 pays africains · 2024','Destinations of migrants from the 54 African countries · 2024')}</span></figcaption><DestinationDistribution lang={lang} compact={plate}/></figure>}
+    <GlobalFigure id={fiche.id} lang={lang}/>
     {String(fiche.id)==='002'&&<figure className="claim-populations"><figcaption>{L('Deux populations qui se recoupent · 2024','Two overlapping populations · 2024')}</figcaption><div><strong>{formatNumber((INTRA_AFRICAIN_UA.residentsPerimetreBilateral/1e6).toFixed(1),lang)} M</strong><span>{L('Résidents dans les 54 pays africains','Residents in the 54 African countries')}</span></div><div><strong>{formatNumber((INTRA_AFRICAIN_UA.partants/1e6).toFixed(1),lang)} M</strong><span>{L('Originaires des 54 pays africains','Originating from the 54 African countries')}</span></div><small>{L('Stocks de migrants internationaux · ne pas additionner','International migrant stocks · do not add')}</small></figure>}
     
   </section>;

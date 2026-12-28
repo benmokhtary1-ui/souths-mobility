@@ -104,7 +104,8 @@ const reading=(key,lang)=>{
 const countryList=lang=>ul(countryDefs.map(c=>link(c.country.name[lang],c.paths[lang])));
 const claimSummary=(c,lang)=>{
  const refs=claimLinkedReferences(c,lang),plain=claimSourceItems(c,lang).filter(s=>typeof s==='string'&&!/^(.*?)\s*[·—–]\s*(https?:\/\/\S+)$/.test(s));
- return h(2,tr(lang,'Affirmation examinée','Claim assessed'))+p(c.narrative[lang])+h(2,c.verdict[lang])+p(c.reality[lang])+evidenceGlobalContext(c.id,lang).map(p).join('')+h(2,tr(lang,'Limites','Limitations'))+p(c.limits[lang])+h(2,tr(lang,'Sources','Sources'))+ul([...refs.map(s=>link(s.label,s.url)),...plain.map(esc)]);
+ const debate=c.debate?'<p>'+esc(tr(lang,'Énoncé reformulé par le Hub. Pour situer le débat, voir ','Claim rephrased by the Hub. For context, see '))+link(c.debate.label,c.debate.url)+'. '+esc(c.debate[lang])+'</p>':'';
+ return h(2,tr(lang,'Affirmation examinée','Claim assessed'))+p(c.narrative[lang])+debate+h(2,c.verdict[lang])+p(c.reality[lang])+evidenceGlobalContext(c.id,lang).map(p).join('')+h(2,tr(lang,'Limites','Limitations'))+p(c.limits[lang])+h(2,tr(lang,'Sources','Sources'))+ul([...refs.map(s=>link(s.label,s.url)),...plain.map(esc)]);
 };
 function citationList(note,ids){
  return ids?.length?' '+ids.map(id=>{const i=note.referenceList.findIndex(r=>r.id===id);return i<0?'':link('['+(i+1)+']','#reference-'+(i+1));}).join(' '):'';

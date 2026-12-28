@@ -134,7 +134,7 @@ export function openingNote(language='fr') {
     fr:{
       label:'Note de cadrage',
       title:homeEditorial(lang).title,
-      lead:'Qui décide de ce qui compte comme une migration ? En Afrique, la réponse se construit entre les familles qui circulent, les administrations qui délivrent des documents et les institutions qui définissent des droits. Partir du continent, c’est aussi partir des questions que ces acteurs posent et des savoirs qu’ils produisent.',
+      lead:"Qui décide de ce qui compte comme une migration ? Une famille peut partager sa vie entre deux pays pendant des années. Au recensement, il lui faut pourtant souvent déclarer une résidence habituelle. C’est dans cet écart entre les parcours et les catégories administratives que prend forme une partie du débat africain sur les migrations.",
       home:homeEditorial(lang).home,
       homeProof:homeEditorial(lang).proof,
       orientation:[
@@ -143,21 +143,21 @@ export function openingNote(language='fr') {
       ],
       chapters:[
         {
-          id:'geography',title:'Une géographie des mobilités à restituer',
+          id:'geography',title:"Où vivent les migrants originaires d’Afrique ?",
           paragraphs:[
             `${globalContext('fr').origin} ${destinationDetail('fr',true)} L’effectif intra-africain dans ce périmètre était de ${within} millions en ${year}. En 2015, il s’établissait à ${before} millions (${priorPct} %). La matrice d’UN DESA rattache généralement l’origine au lieu de naissance ou, à défaut, à la citoyenneté. Ces stocks ne mesurent ni les déplacements internes ni les passages répétés.`,
             globalContext('fr').resident+' Cette géographie des résidences invite donc à prêter attention aux formes de circulation, d’installation et de protection. Le vocabulaire d’« invasion », employé dans les débats publics, confond souvent des situations que les données permettent de distinguer par leurs unités de mesure, leurs temporalités et leurs implications politiques. Les risques encourus au cours d’un parcours, les conditions de vie des personnes établies et les besoins de protection appellent des réponses distinctes.'
           ]
         },
         {
-          id:'rights',title:'Des réponses formulées depuis le continent',
+          id:'rights',title:"Les réponses africaines aux déplacements forcés",
           paragraphs:[
             'À cette diversité des mobilités correspond une histoire institutionnelle propre au continent. Dès 1969, l’Organisation de l’unité africaine a élargi la définition du réfugié, notamment aux personnes contraintes de chercher refuge à l’étranger par des événements troublant gravement l’ordre public. À l’échelle continentale, la Convention de Kampala de 2009 organise la protection des personnes déplacées à l’intérieur de leur pays. Le Cadre de politique migratoire pour l’Afrique, révisé pour 2018–2030, inscrit ces questions dans un ensemble plus large de huit piliers, parmi lesquels la migration interne, le travail et l’éducation, l’engagement des diasporas et les liens entre migration et commerce. Cette architecture éclaire la manière dont les institutions africaines ont formulé leurs propres priorités politiques.',
             `Selon la liste du 8 juillet 2024, ${deposits('kampala')} des 54 pays africains documentés avaient déposé un instrument de ratification ou d’adhésion au titre de la Convention de Kampala. La portée concrète d’un tel engagement dépend des ressources, des arbitrages et des démarches administratives qui en permettent l’application. L’existence d’un texte et l’accès effectif à un droit appellent chacun leur propre documentation.`
           ]
         },
         {
-          id:'integration',title:'Des normes aux pratiques',
+          id:'integration',title:"Du droit de circuler aux démarches de séjour",
           paragraphs:[
             `Au-delà des instruments de protection, l’Agenda 2063 inscrit la libre circulation au cœur de l’intégration continentale. Le protocole de 2018 porte sur l’entrée, la résidence et l’établissement. Dans la liste du 8 août 2023, ${deposits('free_movement')} dépôts étaient recensés pour les 54 pays africains, en deçà du seuil continental de quinze. Des instruments régionaux peuvent déjà ouvrir certains de ces droits. Or, la mise en œuvre des droits se joue aussi aux échelles régionale et nationale, auprès des huit communautés économiques régionales reconnues par l’Union africaine, des États et de leurs administrations.`,
             `À cet égard, les réponses recueillies par Afrobarometer en 2024–2025 éclairent le rapport des habitants à la libre circulation et aux conditions de passage : dans les ${n} pays étudiés, ${support} % des adultes en moyenne défendent la liberté de vivre et de travailler dans un pays de leur région, tandis que ${difficult} % jugent difficile le passage des frontières pour travailler ou commercer. Chacune des deux réponses est majoritaire dans ${both} pays, sans que l’on puisse identifier les individus qui partagent les deux opinions.`,
@@ -165,7 +165,7 @@ export function openingNote(language='fr') {
           ]
         },
         {
-          id:'knowledge',title:'La production des savoirs',
+          id:'knowledge',title:"Qui produit les chiffres sur les migrations ?",
           paragraphs:[
             'Pour comprendre les pratiques et les enjeux qui précèdent, il faut aussi examiner les conditions dans lesquelles les données sont produites, rapprochées et rendues publiques. Les instituts africains de statistique produisent et publient notamment des recensements, des enquêtes et leurs analyses. Le registre du Hub documente ces travaux pour les 54 pays africains étudiés, en précisant leurs dates, leur couverture et leurs limites. Ces publications constituent un patrimoine de connaissances à rendre accessible, à mettre en relation et à examiner au regard des méthodes propres à chaque mesure.',
             `L’Observatoire africain des migrations, les instituts nationaux et les communautés régionales contribuent à mettre en commun ces connaissances. Le programme conjoint sur la migration de travail estime que la population active migrante en Afrique est passée de ${labour(2010)} millions en 2010 à ${labour(2022)} millions en 2022. Cette mesure réunit les personnes en emploi et au chômage ; elle ne renseigne ni les conditions de travail ni la continuité des droits sociaux d’un pays à l’autre. Ces questions encore ouvertes doivent orienter les prochaines collectes.`,
@@ -177,7 +177,7 @@ export function openingNote(language='fr') {
     en:{
       label:'Framing note',
       title:homeEditorial(lang).title,
-      lead:'Who decides what counts as migration? Across Africa, the answer takes shape among families on the move, officials who issue documents and institutions that define rights. Taking Africa as a starting point also means asking whose questions guide the research and whose knowledge informs decisions.',
+      lead:"Who decides what counts as migration? A family may divide its time between two countries for years. A census will often ask its members to name one place of usual residence. The gap between lives lived across borders and the categories available to describe them shapes much of the debate on migration in Africa.",
       home:homeEditorial(lang).home,
       homeProof:homeEditorial(lang).proof,
       orientation:[
@@ -186,21 +186,21 @@ export function openingNote(language='fr') {
       ],
       chapters:[
         {
-          id:'geography',title:'Recovering the geography of mobility',
+          id:'geography',title:"Where do migrants from Africa live?",
           paragraphs:[
             `${globalContext('en').origin} ${destinationDetail('en',true)} The intra-African stock within this scope amounted to ${within} million in ${year}. In 2015 the stock was ${before} million (${priorPct}%). UN DESA’s matrix generally defines origin through birthplace or, where unavailable, citizenship. These stocks measure neither internal movement nor repeated border crossings.`,
             globalContext('en').resident+' This geography of residence therefore draws attention to forms of movement, settlement and protection. In public debate, the language of “invasion” often conflates situations with different units of measure, timeframes and political implications. Risks encountered along a journey, the living conditions of established residents and protection needs call for distinct responses.'
           ]
         },
         {
-          id:'rights',title:'Responses developed within Africa',
+          id:'rights',title:"African responses to forced displacement",
           paragraphs:[
             'This diversity of mobility has a corresponding institutional history within Africa. In 1969, the Organisation of African Unity broadened the refugee definition to cover, among others, persons compelled to seek refuge abroad by events seriously disturbing public order. At continental level, the 2009 Kampala Convention addresses the protection of people displaced within their own country. The Migration Policy Framework for Africa, revised for 2018–2030, places such questions within a broader architecture of eight pillars, including internal migration, labour and education, diaspora engagement and migration and trade. Its structure sheds light on the priorities articulated by African institutions.',
             `According to the list dated 8 July 2024, ${deposits('kampala')} of the 54 African countries covered had deposited an instrument of ratification or accession to the Kampala Convention. The practical reach of such commitments depends on the resources, decisions and administrative procedures that enable implementation. The existence of a legal instrument and effective access to a right each require their own evidence.`
           ]
         },
         {
-          id:'integration',title:'From norms to practice',
+          id:'integration',title:"From free movement to residence procedures",
           paragraphs:[
             `Beyond the instruments of protection, Agenda 2063 places free movement at the heart of continental integration. The 2018 protocol concerns entry, residence and establishment. The list dated 8 August 2023 recorded ${deposits('free_movement')} deposits among the 54 African countries, below the continental threshold of fifteen. Regional instruments may already confer some of these rights. The implementation of rights also plays out at regional and national levels, among the eight regional economic communities recognised by the African Union, states and their administrations.`,
             `In this regard, Afrobarometer’s 2024–2025 responses shed light on residents’ attitudes towards free movement and border crossing conditions: across ${n} countries, an average of ${support}% of adults support freedom to live and work elsewhere in their region, while ${difficult}% find crossing borders for work or trade difficult. Each view commanded a majority in ${both} countries, though the results cannot identify individuals who share both views.`,
@@ -208,7 +208,7 @@ export function openingNote(language='fr') {
           ]
         },
         {
-          id:'knowledge',title:'The production of knowledge',
+          id:'knowledge',title:"Who produces migration statistics?",
           paragraphs:[
             'Understanding these practices and the issues they raise also requires examining how data are produced, connected and made public. African statistical offices produce and publish censuses, surveys and related analyses. The Hub’s register documents these publications for the 54 African countries studied, recording their dates, coverage and limitations. These publications form a body of knowledge to be made accessible, connected and examined in light of the methods behind each measure.',
             `The African Migration Observatory, national statistical offices and regional communities contribute to sharing this knowledge. The Joint Labour Migration Programme estimates that Africa’s international migrant labour force grew from ${labour(2010)} million in 2010 to ${labour(2022)} million in 2022. This measure includes employed and unemployed people; it establishes neither working conditions nor continuity of social rights across countries. These open questions should guide future data collection.`,

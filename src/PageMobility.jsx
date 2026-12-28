@@ -949,11 +949,14 @@ const TabCorridors = ({ lang, children }) => {
           {CORRIDORS_INTERREGIONAUX.map(({ de, vers, personnes }) => (
             <li key={`${de}-${vers}`}>
               <span className="corridors-monde-route">
-                {tr(REGIONS_DESA[de], lang)} <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" /> {tr(REGIONS_DESA[vers], lang)}
+                <span>{tr(REGIONS_DESA[de], lang)}</span>
+                <ArrowRight size={16} aria-hidden="true" /><span className="sr-only">{L(' vers ',' to ')}</span>
+                <span>{tr(REGIONS_DESA[vers], lang)}</span>
               </span>
               <span className="corridors-monde-poids tabular-nums">
                 {formatNumber(personnes / 1_000_000, lang)} {L('millions', 'million')}
               </span>
+              <span className="stock-scale" aria-hidden="true"><i style={{width:100*personnes/Math.max(...CORRIDORS_INTERREGIONAUX.map(r=>r.personnes))+'%'}}/></span>
             </li>
           ))}
         </ol>

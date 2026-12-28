@@ -417,7 +417,7 @@ export function buildReport(input,language) {
     if(index){
       doc.directory=true;
       doc.url=new URL(lang==='fr'?'/fr/verification':'/en/evidence',site).href;
-      header(l('Registre des affirmations','Claim register'),size(items.length,'affirmations','claims'),l('Index de la sélection : énoncé, verdict et thème. Chaque titre ouvre le dossier complet en ligne, avec données, interprétation, limites et références. Les verdicts ne mesurent pas la fréquence des affirmations.','Selection index: claim, verdict and theme. Each heading links to the full online dossier with evidence, interpretation, limits and references. Verdicts do not measure claim frequency.'));
+      header(l('Registre des affirmations','Claim register'),size(items.length,'affirmations','claims'),l('Énoncés reformulés par le Hub. Index de la sélection : énoncé, verdict et thème. Chaque titre ouvre le dossier complet en ligne, avec données, interprétation, limites et références. Les verdicts ne mesurent pas la fréquence des affirmations.','Claims rephrased by the Hub. Selection index: claim, verdict and theme. Each heading links to the full online dossier with evidence, interpretation, limits and references. Verdicts do not measure claim frequency.'));
       cards(l('Affirmations et verdicts','Claims and verdicts'),items.map(f=>({
         title:f.id+'. '+t(f.narrative),body:t(f.verdict),note:t(f.category),url:new URL(claimPath(lang,f.id),site).href
       })));
@@ -427,12 +427,13 @@ export function buildReport(input,language) {
       cards(l('Résultat, limites et références','Result, limits and references'),items.map(f=>({
       title:f.id+'. '+t(f.narrative),paragraphs:[
         t(f.verdict)+'   /   '+t(f.reality),
+        ...(f.debate?[l('Énoncé reformulé par le Hub. Pour situer le débat, voir ','Claim rephrased by the Hub. For context, see ')+f.debate.label+'. '+t(f.debate)]:[]),
         ...evidenceGlobalContext(f.id,lang),
         l('Limites méthodologiques : ','Methodological limits: ')+t(f.limits),
         l('Indicateurs mobilisés : ','Indicators considered: ')+(t(f.indicators)||[]).join(' · '),
         ...(t(f.why_persists)?.length?[l('Pistes d’interprétation (hypothèses) : ','Possible explanations (hypotheses): ')+t(f.why_persists).join(' ')]:[])
       ],note:[...[t(f.sources)].flat()].filter(Boolean).join('   ·   '),
-      refs:[...claimLinkedReferences(f,lang),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
+      refs:[...claimLinkedReferences(f,lang),...(f.debate?[{label:l("Débat · ","Context · ")+f.debate.label,url:f.debate.url}]:[]),{label:l('Lien permanent de l’affirmation','Permanent claim link'),url:new URL(claimPath(lang,f.id),site).href}]
       })));
     }
   } else if(id==='library'||id==='glossary'){

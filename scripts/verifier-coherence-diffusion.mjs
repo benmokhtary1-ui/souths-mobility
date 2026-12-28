@@ -18,6 +18,10 @@ assert.equal(rows.length,79);
 for(const [i,f] of evidenceCheckData.entries()){
  const row=rows[i],urls=new Set(row.source_urls.split(' | '));
  assert.ok(urls.size&&[...urls].every(u=>/^https:\/\//.test(u)),f.id);
+ assert.equal(row.claim_wording,'hub_paraphrase');
+ assert.equal(new URL(f.debate.url).protocol,'https:');
+ assert.equal(row.debate_url,f.debate.url);
+ assert.ok(f.debate.label&&claimSearchFields(f).includes(f.debate.label));
  assert.equal(row.claim_fr,f.narrative.fr);assert.equal(row.claim_en,f.narrative.en);assert.equal(row.confidence,null);
  for(const r of [...(f.source_links||[]),...evidenceGlobalSources(f.id)])assert.ok(urls.has(r.url),f.id+' '+r.url);
  for(const r of claimContextReferences(f))assert.ok(row.contextual_source_urls.includes(r.url));
@@ -25,6 +29,9 @@ for(const [i,f] of evidenceCheckData.entries()){
   assert.equal(row['global_context_'+l],evidenceGlobalContext(f.id,l).join(' '));
   const doc=buildReport({id:'evidence',items:[f]},l);
   const pdf=await renderReport(doc).text();
+  assert.ok(f.debate[l]&&f.narrative[l]);
+  assert.equal(row['debate_context_'+l],f.debate[l]);
+  assert.ok(pdf.includes(f.debate.url),f.id+' missing debate link '+l);
   const refs=claimLinkedReferences(f,l);
   assert.ok(refs.length,f.id);
   for(const r of refs){

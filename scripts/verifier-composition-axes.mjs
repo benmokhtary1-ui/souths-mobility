@@ -15,7 +15,10 @@ assert.ok(deck.indexOf('claim-plate-sources')<deck.indexOf('claim-sheet-apparatu
 assert.ok(deck.includes('withoutHeading withoutResult/>'));
 assert.equal((claim.match(/id="evidence-dossier"/g)||[]).length,1);
 assert.ok(claim.includes('showBack={false} printComplete/>'));
-assert.ok(claim.indexOf('claim-result-copy')<claim.indexOf("String(fiche.id)==='001'"));
+const copy=claim.indexOf('claim-result-copy');
+assert.ok(copy>=0&&copy<claim.indexOf('<DestinationDistribution '));
+assert.ok(copy<claim.indexOf('<GlobalFigure '));
+assert.ok(claim.includes("['001','019','078'].includes(String(fiche.id))"));
 console.log('Grille : quatre volets analytiques, rail rédactionnel de la présentation, fiche de preuve unique et version imprimable préservée.');
 
 assert.ok(style.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important')&&style.includes('claim-neighbor[data-side=next] {grid-column:2!important;}'));

@@ -105,6 +105,8 @@ export function evidenceExportRows(selected){
   return {
    id:e.id,category_fr:e.category?.fr,category_en:e.category?.en,
    confidence:null,verdict_group:e.confidence_level,evidence_confidence:'not_assessed',verdict_fr:e.verdict?.fr,verdict_en:e.verdict?.en,
+   claim_wording:'hub_paraphrase',debate_label:e.debate?.label,debate_url:e.debate?.url,
+   debate_context_fr:e.debate?.fr,debate_context_en:e.debate?.en,
    claim_fr:e.narrative?.fr,claim_en:e.narrative?.en,reality_fr:e.reality?.fr,reality_en:e.reality?.en,
    sources:list(e.sources,'fr'),source_urls:urls.join(' | '),limits_fr:e.limits?.fr,limits_en:e.limits?.en,sources_en:list(e.sources,'en'),
    global_context_fr:evidenceGlobalContext(e.id,'fr').join(' '),global_context_en:evidenceGlobalContext(e.id,'en').join(' '),
@@ -121,6 +123,6 @@ export function evidenceExportRows(selected){
 // Do not use inferred facts, nor force the reader to know the display language.
 export function claimSearchFields(f){
  const bi=value=>[value?.fr,value?.en].flat().filter(Boolean);
- return [f.id,...[f.narrative,f.category,f.reality,f.verdict,f.limits,f.indicators,f.sources,f.why_persists].flatMap(bi),
+ return [f.id,f.debate?.label,f.debate?.url,...[f.debate,f.narrative,f.category,f.reality,f.verdict,f.limits,f.indicators,f.sources,f.why_persists].flatMap(bi),
   ...[...claimLinkedReferences(f,'fr'),...claimLinkedReferences(f,'en')].flatMap(r=>[r.label,r.url])];
 }

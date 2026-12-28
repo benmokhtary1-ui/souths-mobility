@@ -20,7 +20,9 @@ const semanticFiles={'PageEvidence':4,'PageProfile':8,'PageMobility':4,'PageGove
 for(const [file,count] of Object.entries(semanticFiles)){
  assert.equal((read('src/'+file+'.jsx').match(/<h[345] className="surtitre amh-subheading/g)||[]).length,count,file+' genuine subheading inventory');
 }
-assert.match(read('src/PageEvidence.jsx'),/<blockquote[^>]+><h2 className="claim-assertion-title">/);
+// A Hub formulation must retain the heading level without implying a verbatim quote.
+assert.doesNotMatch(read('src/PageEvidence.jsx'),/<blockquote[^>]*citation-examinee/);
+assert.match(read('src/PageEvidence.jsx'),/<div className="citation-examinee[^"]*"><h2 className="claim-assertion-title">/);
 assert.ok(read('src/PageLibrary.jsx').includes('<h3 className={`library-reference-title'));
 assert.ok(css.includes('details.editorial-depth,details.comparison-values-register,details.author-works-annex,details.bilateral-explore'));
 assert.ok(read('index.html').includes('#secours h4,#secours h5,#secours h6'));

@@ -5,6 +5,8 @@ import {labourSeries} from './africanEvidence.js';
 import {latestProtection} from './protectionRecent.js';
 import {usdAt} from './pairedIndicators.js';
 
+import {WORLD_CONTEXT as world} from './globalContext.js';
+
 const countries=scopeCountries('all');
 const scope=countries.length;
 const summary=regionSummary(countries,true);
@@ -20,13 +22,13 @@ export function homeKeyFigures(lang='fr'){
   const millions=x=>n(x/1e6)+(lang==='fr'?' M':'m');
   const coverage=x=>x+'/'+scope;
   return [
-    {id:'resident',value:millions(summary.stock),label:L('Migrants internationaux résidant dans les 54 pays africains','International migrants residing in the 54 African countries'),source:'UN DESA · 2024',href:L('/fr/atlas','/en/atlas')+'?couche=effectif'},
-    {id:'national',value:documented+'/'+scope,label:L('Pays africains publiant un effectif de résidents de nationalité étrangère','African countries reporting residents with foreign citizenship'),source:L('AMH · sources nationales · dates variables','AMH · national sources · varying dates'),href:L('/fr/donnees','/en/data')+'?nmetric=citizenship#national-comparison'},
+    {id:'resident',comparison:[world.migration.resident,world.migration.world],value:millions(summary.stock),label:L('Migrants internationaux résidant dans les 54 pays africains','International migrants residing in the 54 African countries'),source:'UN DESA · 2024',href:L('/fr/atlas','/en/atlas')+'?couche=effectif'},
+    {id:'national',comparison:[documented,scope],value:documented+'/'+scope,label:L('Pays africains publiant un effectif de résidents de nationalité étrangère','African countries reporting residents with foreign citizenship'),source:L('AMH · sources nationales · dates variables','AMH · national sources · varying dates'),href:L('/fr/donnees','/en/data')+'?nmetric=citizenship#national-comparison'},
     {id:'work',value:n(labourSeries.find(r=>r.year===2022).total)+L(' M','m'),label:L('Migrants internationaux dans la population active en Afrique','International migrants in the labour force in Africa'),source:L('UA · JLMP · réf. 2022','AU · JLMP · ref. 2022'),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-series'},
-    {id:'transfers',value:n(transfers.value/1e9)+L(' Md USD','bn USD'),label:L('Transferts personnels reçus','Personal remittances received'),source:L('Banque mondiale','World Bank')+' · 2024 · '+coverage(transfers.coverage),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-remittances'},
-    {id:'refugees',value:millions(refugees.value),label:L('Réfugiés accueillis','Refugees hosted'),source:L('HCR','UNHCR')+' · '+L('30 juin 2026','30 June 2026')+' · '+coverage(refugees.coverage),href:L('/fr/mobilites','/en/mobilities')+'?population=refugees#forced-country-ranking'},
-    {id:'conflict',value:millions(conflict.value),label:L('Personnes encore déplacées dans leur pays par des conflits','People still internally displaced by conflict'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(conflict.coverage),href:L('/fr/mobilites','/en/mobilities')+'#forced-stock'},
-    {id:'disasters',value:millions(disasters.value),label:L('Personnes encore déplacées dans leur pays après une catastrophe','People still internally displaced by disasters'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(disasters.coverage),href:L('/fr/mobilites/climat','/en/mobilities/climate')+'#climate-stock'},
-    {id:'kampala',value:kampala+'/'+scope,label:L('Dépôts pour la Convention de Kampala (déplacés internes)','Kampala Convention deposits (internal displacement)'),source:L('UA · 8 juillet 2024','AU · 8 July 2024'),href:L('/fr/gouvernance','/en/governance')+'#au-deposit-matrix'}
+    {id:'transfers',comparison:[world.remittances.africa,world.remittances.world],value:n(transfers.value/1e9)+L(' Md USD','bn USD'),label:L('Transferts personnels reçus','Personal remittances received'),source:L('Banque mondiale','World Bank')+' · 2024 · '+coverage(transfers.coverage),href:L('/fr/mobilites/travail','/en/mobilities/labour')+'#labour-remittances'},
+    {id:'refugees',comparison:[latestProtection.africa.refugees,latestProtection.world.refugees],value:millions(refugees.value),label:L('Réfugiés accueillis','Refugees hosted'),source:L('HCR','UNHCR')+' · '+L('30 juin 2026','30 June 2026')+' · '+coverage(refugees.coverage),href:L('/fr/mobilites','/en/mobilities')+'?population=refugees#forced-country-ranking'},
+    {id:'conflict',comparison:[world.conflict.africa,world.conflict.world],value:millions(conflict.value),label:L('Personnes encore déplacées dans leur pays par des conflits','People still internally displaced by conflict'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(conflict.coverage),href:L('/fr/mobilites','/en/mobilities')+'#forced-stock'},
+    {id:'disasters',comparison:[world.disasters.africa,world.disasters.world],value:millions(disasters.value),label:L('Personnes encore déplacées dans leur pays après une catastrophe','People still internally displaced by disasters'),source:'IDMC · '+L('fin 2025','end 2025')+' · '+coverage(disasters.coverage),href:L('/fr/mobilites/climat','/en/mobilities/climate')+'#climate-stock'},
+    {id:'kampala',comparison:[kampala,scope],value:kampala+'/'+scope,label:L('Dépôts pour la Convention de Kampala (déplacés internes)','Kampala Convention deposits (internal displacement)'),source:L('UA · 8 juillet 2024','AU · 8 July 2024'),href:L('/fr/gouvernance','/en/governance')+'#au-deposit-matrix'}
   ];
 }

@@ -268,6 +268,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
 
       </aside>;
   const heading=single?(origin==='all'?L('Origines des résidents','Origins of residents'):L('Pays de résidence','Countries of residence'))+' · '+name(single):L('Origine → résidence','Origin → residence');
+  const largestStock=Math.max(0,...top.map(r=>r[at]));
   const ranking=<section className="corridor-ranking" aria-live="polite">
     <h3>{heading}</h3>
     <p>{year} · {L('Personnes · estimations UN DESA','People · UN DESA estimates')}</p>
@@ -275,6 +276,7 @@ export default function BilateralExplorer({lang='fr',focal=false}) {
     <ol>{top.map((r,i)=><li key={pairKey(r)}>
       <button type="button" aria-label={label(r)+' · '+fmt(r[at])} aria-pressed={r===selected} onClick={()=>chooseFromList(pairKey(r))}>
         <span aria-hidden="true">{i+1}</span><span>{single?name(origin==='all'?r[0]:r[1]):label(r)}</span><bdi>{fmt(r[at])}</bdi>
+        {largestStock>0&&<span aria-hidden="true" className="stock-scale"><i style={{width:100*r[at]/largestStock+'%'}}/></span>}
       </button></li>)}</ol>
     {single&&top.length<10&&<p>{L('Seuls les stocks positifs renseignés sont classés.','Only reported positive stocks are ranked.')}</p>}
   </section>;
