@@ -803,7 +803,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
+      <PageHeader subject="atlas" {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
       <div className="atlas-tools">
         <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
         {!routes && <>

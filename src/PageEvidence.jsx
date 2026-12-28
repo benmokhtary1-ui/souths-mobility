@@ -260,7 +260,7 @@ const TabEvidenceCheck = ({ text, lang, corpus:evidenceCheckData, exportEvidence
   };
   return (
     <div className="verification-flow space-y-8 animate-in fade-in duration-500">
-      <PageHeader
+      <PageHeader subject="evidence"
         lang={lang}
         title={text.headers.evidence.title}
         highlight={text.headers.evidence.highlight}

@@ -1,3 +1,4 @@
+import ChapterArt from './ChapterArt.jsx';
 import React from 'react';
 import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 import {FileText} from 'lucide-react';
@@ -33,6 +34,7 @@ export default function ProjectAnalysis({lang,exportsBar}){
         <span className="note-length">{L('Environ '+minutes+' min de lecture','About '+minutes+' min to read')} · <a href="#framing-references-title">{references.length} {L('références','references')}</a></span>
       </div>
       <div className="amh-intro-panel">
+          <ChapterArt/>
         <h1 id="full-note-title" className="amh-title-with-seal"><SectionSeal icon={FileText}/><span>{note.title}</span></h1>
         <p className="project-lead">{note.lead}</p>
       </div>

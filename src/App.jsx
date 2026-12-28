@@ -99,6 +99,8 @@ import './disclosure-audit.css';
 import './composition-axes.css';
 import './data-graphics.css';
 import './heading-hierarchy.css';
+import './art-direction.css';
+import ChapterArt from './ChapterArt.jsx';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 
@@ -1261,12 +1263,13 @@ const poserLesChiffres = (t) => (typeof t === "string"
   ? t.replace(/\{(etats|references|notions|enonces)\}/g, (_, k) => CHIFFRES_DU_CORPUS()[k])
   : t);
 
-const PageHeader = ({ title, highlight, desc, icon: Icon = Globe }) => (
+const PageHeader = ({ subject = "movement", title, highlight, desc, icon: Icon = Globe }) => (
   <header className="page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16">
     <div
       className="absolute inset-0 pointer-events-none"
       style={{ background: 'linear-gradient(90deg, var(--plan-encre) 18%, color-mix(in oklab, var(--plan-encre) 72%, transparent) 45%, transparent 78%)' }}
     />
+    <ChapterArt subject={subject}/>
     <div className="relative z-10 max-w-4xl amh-section-heading">
       <SectionSeal icon={Icon}/>
       <h1 className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]" style={{ color: 'var(--reserve)' }}>

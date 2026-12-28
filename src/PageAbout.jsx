@@ -1,3 +1,4 @@
+import ChapterArt from './ChapterArt.jsx';
 import {cartographyContext,cartographyReferences} from './data/cartographyContext.js';
 import {faireL,tr} from "./i18n/tr";
 import {remittanceContext,remittanceReferences} from "./data/remittanceContext.js";
@@ -137,6 +138,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
       {children}
       {!methodOpen&&!noteOpen&&<section className="framing-essay about-project-overview" aria-labelledby="about-project-title">
         <header className="project-intro-heading about-overview-cover">
+          <ChapterArt/>
           <span className="essay-kicker about-overview-kicker">{L('Démarche scientifique et ressources','Research approach and resources')}</span>
           <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet African Mobility Hub','The African Mobility Hub project')}</span></h1>
           <p className="project-lead">{sectionIntro('about',lang).desc}</p>
@@ -153,6 +155,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
       {noteOpen&&<DeferredPage lang={lang} id="projectNote"><ProjectAnalysis lang={lang} exportsBar={<BarreSection lang={lang} report={{id:'home',fullNote:true}} sectionId='note-exports'><ReportButton lang={lang} report={{id:'home'}} secondary/></BarreSection>}/></DeferredPage>}
       {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
+          <ChapterArt subject="data"/>
           <h1 className="amh-title-with-seal"><SectionSeal icon={Database}/><span>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</span></h1>
           <p className="project-lead">{sectionIntro('methodology',lang).desc}</p>
         </header>

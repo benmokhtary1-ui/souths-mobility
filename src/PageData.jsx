@@ -405,7 +405,7 @@ const TabDataStats = ({ mode,go,text, lang, exportCensusCSV, exportIndicatorsCSV
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader
+      <PageHeader subject="data"
         lang={lang}
         title={sectionIntro(mode==='data'?'data':'sources',lang).title}
         highlight={sectionIntro(mode==='data'?'data':'sources',lang).highlight}

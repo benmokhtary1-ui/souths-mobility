@@ -760,7 +760,7 @@ const depositsFor = (key, effectiveDate) => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <PageHeader
+      <PageHeader subject="governance"
         lang={lang}
         title={sectionIntro(activeSdgzTab,lang).title || text.headers.governance.title}
         highlight={sectionIntro(activeSdgzTab,lang).highlight || text.headers.governance.highlight}

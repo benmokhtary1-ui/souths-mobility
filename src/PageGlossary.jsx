@@ -1,3 +1,4 @@
+import ChapterArt from './ChapterArt.jsx';
 import useDocumentView from "./useDocumentView.js";
 import {faireL,tr} from "./i18n/tr";
 import {glossaryDocumentMatches} from "./data/documentSearch.js";
@@ -33,6 +34,7 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
       {children}
       <header className="library-heading project-intro-heading glossary-heading">
         <div className="amh-intro-panel">
+          <ChapterArt/>
           <h1 className="amh-title-with-seal"><SectionSeal icon={Quote}/><span>{text.headers.glossary.title} {text.headers.glossary.highlight}</span></h1>
           <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
         </div>

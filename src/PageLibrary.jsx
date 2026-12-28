@@ -1,3 +1,4 @@
+import ChapterArt from './ChapterArt.jsx';
 import {resourceAnchor} from "./data/deepLinks.js";
 import {tr,faireL} from "./i18n/tr";
 import {Star,ExternalLink,BookOpen,Search,X} from "lucide-react";
@@ -90,6 +91,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
       {children}
       <header className="library-heading project-intro-heading">
         <div className="amh-intro-panel">
+          <ChapterArt/>
           <h1 className="amh-title-with-seal"><SectionSeal icon={BookOpen}/><span>{text.headers.library.title} {text.headers.library.highlight}</span></h1>
           <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
         </div>

@@ -107,7 +107,6 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
           </div>
         </div>
       </article>
-    </div>
     <div className="home-use">
       <section className="home-audience" aria-labelledby="audience-heading">
         <h2 id="audience-heading">{L('À qui s’adresse le Hub ?','Who is the Hub for?')}</h2>
@@ -116,6 +115,7 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
       <div className="home-note-actions">
         <a className="project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage','Read the framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
       </div>
+    </div>
     </div>
     <OptionalSectionBoundary fallback={<BlockUnavailable lang={lang}/>}><React.Suspense fallback={<p className="home-key-figures note-source home-figures-pending" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense></OptionalSectionBoundary>
     <SourceStrip lang={lang}/>
