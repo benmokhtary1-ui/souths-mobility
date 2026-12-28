@@ -1,6 +1,7 @@
 import React from 'react';
 import OptionalSectionBoundary,{BlockUnavailable} from './OptionalSectionBoundary.jsx';
 import {ArrowRight, ExternalLink, Database, Map as MapIcon, GitMerge, Landmark, BookOpen} from 'lucide-react';
+import SourceStrip from './SourceStrip.jsx';
 import MenuSheet from './MenuSheet.jsx';
 import {countryChoices} from './data/countryChoices.js';
 import SectionSeal from './SectionSeal.jsx';
@@ -117,6 +118,7 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
       </div>
     </div>
     <OptionalSectionBoundary fallback={<BlockUnavailable lang={lang}/>}><React.Suspense fallback={<p className="home-key-figures note-source home-figures-pending" role="status">{L('Chargement des repères…','Loading key figures…')}</p>}><HomeKeyFigures lang={lang}/></React.Suspense></OptionalSectionBoundary>
+    <SourceStrip lang={lang}/>
     <ReadingGuide lang={lang}/>
     {exportsBar}
   </div>;

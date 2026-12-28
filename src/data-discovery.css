@@ -14,11 +14,7 @@
  #contenu .national-pair-headlines a{color:var(--accent-deep);text-decoration:underline;font-size:var(--reference-size,.85rem);line-height:1.35}
  #contenu .national-pair-details{margin-block:1rem}
  #contenu .national-pair-details .national-comparison-grid h4{margin:.15rem 0;color:var(--accent-deep);font-weight:650}
- #contenu .atlas-example{border-top:1px solid var(--rule);padding:.5rem 0;display:grid;gap:.3rem}
- #contenu .atlas-example button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem;border:1px solid var(--rule);background:var(--paper-raised);color:var(--accent-deep);border-radius:.5rem;padding:.5rem;min-height:44px;text-align:start}
- #contenu .atlas-example button svg{width:14px!important;height:14px!important;flex:none}
  #contenu #national-comparison:focus{border-radius:0!important;outline:1px solid var(--accent-deep);outline-offset:2px}
- #contenu .atlas-example small{font-size:var(--reference-size,.85rem);line-height:1.35}
 }
 @media screen and (max-width:650px){
  #contenu .national-compare-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}

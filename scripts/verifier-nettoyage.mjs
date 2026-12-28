@@ -11,7 +11,11 @@ const jsx=files.filter(p=>/\.(?:jsx?)$/.test(p)).map(p=>readFileSync('src/'+p,'u
 // Unused logos and the template sprite must not be redeployed. Every
 // retained public logo has an active source reference.
 const logos=readdirSync('public/logos').sort();
-assert.equal(logos.length,12);
+assert.equal(logos.length,20);
+const strip=readFileSync('src/SourceStrip.jsx','utf8');
+assert.equal(new Set([...strip.matchAll(/\/logos\/([\w.-]+)/g)].map(m=>m[1])).size,12);
+assert.ok(strip.includes('aria-hidden={copy===1')&&strip.includes('setPaused('));
+assert.ok(readFileSync('src/source-strip.css','utf8').includes('prefers-reduced-motion:reduce'));
 for(const file of logos)assert.ok(jsx.includes('/logos/'+file),'retained logo is referenced: '+file);
 for(const [,file] of text.matchAll(/\/logos\/([\w.-]+\.(?:png|jpg|svg|webp))/g))assert.ok(existsSync('public/logos/'+file),'missing logo: '+file);
 assert.ok(!existsSync('src/AtlasTour.jsx')&&!existsSync('public/icons.svg'));
@@ -28,4 +32,4 @@ const summary=JSON.parse(readFileSync('public/data/national-sources/summary.json
 assert.equal(summary.records.length,54);
 assert.equal(summary.totals.observations,107302);
 assert.ok(summary.lots.length>0,'research-batch history remains in the documentary register');
-console.log('Nettoyage : 12 emblèmes utilisés, 54 drapeaux, 7 cas archivés, 54 dossiers et 107302 entrées préservés ; aucun visuel référencé ne manque.');
+console.log('Nettoyage : '+logos.length+' emblèmes utilisés, 54 drapeaux, 7 cas archivés, 54 dossiers et 107302 entrées préservés ; aucun visuel référencé ne manque.');

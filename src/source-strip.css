@@ -1,0 +1,59 @@
+/* Keep the originals intact and apply one photographic treatment on paper. */
+#contenu .source-strip {
+  margin-block:clamp(1.4rem,3vw,2.4rem);
+  border:1px solid var(--rule);
+  border-radius:var(--amh-panel-radius);
+  padding:.35rem .85rem .8rem;
+  background:var(--paper-raised);
+  min-width:0;
+}
+#contenu .source-strip header {
+  display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;
+  padding-block:.2rem;border-bottom:1px solid var(--rule);
+}
+html body main#contenu[data-section=home] .source-strip header span#source-strip-title {
+  font:inherit!important;font-size:var(--compact-size)!important;
+  font-weight:650!important;color:var(--ink)!important;line-height:1.3!important;
+  margin:0 auto 0 0!important;padding:0!important;flex:1 1 5rem;
+  text-align:start!important;letter-spacing:normal!important;
+}
+#contenu .source-strip header a{font-size:var(--compact-size);color:var(--editorial-jade);text-underline-offset:.2rem;text-decoration:underline}
+#contenu .source-strip button{
+  display:grid;place-items:center;width:44px;height:44px;
+  color:var(--editorial-jade);border-radius:50%;
+}
+#contenu .source-strip button:hover{background:var(--paper-sunk)}
+#contenu .source-window{overflow:hidden;padding-top:.85rem;mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent)}
+#contenu .source-belt,#contenu .source-set{display:flex;align-items:center;width:max-content}
+#contenu .source-set{flex:none;gap:2.9rem;padding-inline:1.45rem}
+#contenu .source-set img{
+  flex:none;max-width:none;height:44px;object-fit:contain;
+  filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply;
+  opacity:.73;transition:opacity .25s ease;
+}
+html[data-theme=nuit] #contenu .source-set img{filter:grayscale(1) invert(1) brightness(1.5);mix-blend-mode:screen;opacity:.74}
+#contenu .source-set img:hover{opacity:1}
+@keyframes source-drift{to{transform:translateX(-50%)}}
+#contenu .source-belt{background:var(--paper-raised);animation:source-drift 52s linear infinite paused}
+#contenu .source-strip[data-moving=true] .source-belt{animation-play-state:running}
+@media (hover:hover){
+  #contenu .source-strip[data-moving=true] .source-window:hover .source-belt{animation-play-state:paused}
+}
+#contenu .source-strip:has(a:focus-visible) .source-belt{animation-play-state:paused}
+@media(max-width:520px){
+  #contenu .source-strip{padding-inline:.6rem}
+  #contenu .source-strip header a{font-size:.82rem}
+  #contenu .source-strip header span#source-strip-title{min-width:0;overflow-wrap:anywhere}
+  #contenu .source-set{gap:2rem;padding-inline:1rem}
+  #contenu .source-strip header{column-gap:.3rem}
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+  #contenu .source-strip button,#contenu .source-set[aria-hidden=true]{display:none}
+  #contenu .source-window{mask-image:none}
+  #contenu .source-strip .source-belt{animation:none;width:100%}
+  #contenu .source-window .source-set:first-child{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;padding:0}
+  #contenu .source-set img{width:100%;height:38px;transition:none}
+  @media(max-width:850px){#contenu .source-window .source-set:first-child{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:560px){#contenu .source-window .source-set:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
+@media print{#contenu .source-strip{display:none}}

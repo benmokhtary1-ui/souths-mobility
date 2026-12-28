@@ -145,7 +145,7 @@
 
   /* Five entrances, five restrained emblem variants, one consistent rhythm.
      No modification to the full note's shared guide. */
-  html body #contenu[data-section=home] .home-editorial-spread .home-key-figures+.project-reading-guide{
+  html body #contenu[data-section=home] .home-editorial-spread .source-strip+.project-reading-guide{
     margin-block-start:0!important;border-block-start:1px solid var(--rule);padding-block-start:clamp(1rem,2.5vw,1.5rem)!important;
   }
   html body #contenu[data-section=home] .home-editorial-spread .project-reading-guide h2#reading-guide-title{
@@ -400,5 +400,24 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
 @media (forced-colors:active){
   html body :is(main#contenu,main#secours):is([data-section=home],[data-section=about]){
     background-image:none;
+  }
+}
+
+/* Let the guide arrow follow the reader's focus; the text stays fixed. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  #contenu .reading-guide-lines li>a>svg {transition:transform .24s ease}
+  #contenu .reading-guide-lines li>a:is(:hover,:focus-visible)>svg {transform:translateX(.24rem)}
+  #contenu .home-editorial-spread .opening-proportion {animation:opening-reveal .7s ease-out both}
+  @keyframes opening-reveal {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+/* Lay out the reading guide as an index, with a single rule per entry. */
+@media screen {
+  html body main#contenu[data-section=home] .home-editorial-spread .project-reading-guide .reading-guide-lines{gap:0!important}
+  html body main#contenu[data-section=home] .home-editorial-spread .project-reading-guide .reading-guide-lines li>a[href] {
+    border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;
+    box-shadow:none!important;background:transparent!important;
+  }
+  html body main#contenu[data-section=home] .home-editorial-spread .project-reading-guide .reading-guide-lines li>a[href]:is(:hover,:focus-visible){
+    background:var(--paper-raised)!important;
   }
 }

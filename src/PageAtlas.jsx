@@ -446,17 +446,14 @@ function AtlasInsight({lang,scope,region,indicateur,couche,onChoisir,onLayer}){
   if(couche.cle.startsWith('national-')){
    const coverage=couche.cle==='national-coverage',basis=couche.cle.slice(9);
    const n=scope.filter(c=>{const x=nationalIndex[c.iso2];return coverage?nationalCoverage(x)!=='missing':x?.[basis]}).length;
-   const example=coverage?null:scope.find(c=>c.iso2==='ma'&&nationalIndex[c.iso2]?.[basis])||scope.find(c=>nationalIndex[c.iso2]?.[basis]);
-   const source=example&&nationalIndex[example.iso2]?.[basis]?.source;
    return <aside className="atlas-insight" aria-label={L('Lecture de la carte','Read the map')}>
-    <h2>{coverage?L('Couverture documentaire','Documentary coverage'):L('Lire une observation','Read an observation')}</h2>{coverage&&<p className="atlas-insight-coverage"><b>{n} / {scope.length}</b> {L('pays avec une observation pertinente','countries with a relevant observation')}</p>}
-    {!coverage&&!source&&<p>{L('Aucun effectif national localisé pour cette mesure dans ce périmètre.','No national count located for this measure within this scope.')}</p>}
-    {source&&<div className="atlas-example">
-      <small>{L('Exemple de lecture, sans classement','Illustrative observation, not a ranking')}</small>
-      <button type="button" onClick={()=>onChoisir(example.id)}><span>{tr(example.name,lang)}</span> <b>{nationalValue(source,lang)}</b><ArrowRight size={14} aria-hidden="true"/></button>
-      <small>{readBi(source.indicator,lang)} · {source.referenceDate} · <a href={source.url}>{source.institution}</a></small>
-    </div>}
-    <p>{L('Sélectionner un pays sur la carte ou dans la recherche.','Select a country on the map or in search.')}</p>
+    <h2>{L('Couverture des sources nationales','National source coverage')}</h2>
+    <p className="atlas-insight-coverage"><b>{n} / {scope.length}</b> {L('pays documentés','countries covered')}</p>
+    <div className="metric-countries" aria-hidden="true">
+      {Array.from({length:scope.length},(_,i)=><i key={i} data-counted={i<n}/>)}
+    </div>
+    <p>{n===0?L('Aucun effectif national retrouvé pour cette sélection.','No national count was found for this selection.'):
+      L('Chaque point représente un pays. Sélectionnez un pays sur la carte pour retrouver la définition, la date et la source du chiffre lorsqu’il est disponible.','Each dot represents one country. Select a country on the map to see the definition, date and source of the figure where available.')}</p>
     <a className="atlas-insight-link" href={L('/fr/donnees/sources#national-sources','/en/data/sources#national-sources')}>{L('Dossiers complets','Full country dossiers')} <ArrowRight size={14}/></a>
    </aside>
   }
@@ -807,7 +804,6 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <PageHeader {...sectionIntro('atlas',lang)} lang={lang} icon={MapIcon}/>
-      <p className="orientation-lead atlas-global-context">{globalContext(lang).origin} {globalContext(lang).resident} <a href={SOURCE_MONDE.url}>UN DESA · 2024</a>.</p>
       <div className="atlas-tools">
         <AtlasControl lang={lang} value={couche.cle} onChange={chooseLayer}/>
         {!routes && <>
@@ -947,6 +943,7 @@ const TabAtlas = ({ lang, text, allerVers, ouvrirPays, coucheAtlas, setCoucheAtl
         selection={paysOuvert}
       />}
 
+      <p className="orientation-lead atlas-global-context">{globalContext(lang).origin} {globalContext(lang).resident} <a href={SOURCE_MONDE.url}>UN DESA · 2024</a>.</p>
       {/* L’ensemble, sous le detail. La carte repond pays par pays ; ce releve
           repond pour le cadrage choisi — le continent, ou la sous-region qu’on
           vient de selectionner. */}
