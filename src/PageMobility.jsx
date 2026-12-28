@@ -786,7 +786,7 @@ const TabClimat = ({ text, lang, children }) => {
 
   const exporter = () => {
     downloadCSV('african_mobility_deplacements_2025.csv', toCSV(pays.filter(actif.test).map(c => ({
-      pays:c.nom,iso2:c.iso2,filtre,
+      pays:c.nom,iso2:c.iso2,filtre:actif.cle,
       deplaces_catastrophe: c.cata,
       deplaces_conflit: c.conflit,
       catastrophe_devance_conflit:c.domine===null?'':c.domine?'oui':'non',
@@ -804,7 +804,7 @@ const TabClimat = ({ text, lang, children }) => {
         icon={Leaf}
       />
       {children}
-      <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:filtre}}>
+      <BarreSection lang={lang} report={{id:'climate',items:pays.filter(actif.test),filter:actif.cle}}>
         <CsvButton onClick={exporter} label={L('Pays du filtre · fin 2025 (CSV)', 'Filtered countries · end 2025 (CSV)')} />
       </BarreSection>
 
@@ -814,7 +814,7 @@ const TabClimat = ({ text, lang, children }) => {
       <section id="climate-stock" className="mobility-proof dossier-anchor">
         <h2>{L('Déplacements internes : catastrophes et conflits','Internal displacement: disasters and conflict')}</h2>
         <p>{globalContext(lang).displacement}</p>
-        <p>{L(`Dans ${nbDomine} des ${nbComparables} pays renseignés pour les deux causes, le stock lié aux catastrophes dépasse celui lié aux conflits ; dans les ${nbComparables-nbDomine} autres, il est inférieur ou égal. Les ${pays.length-nbComparables} pays sans les deux observations sont exclus de cette comparaison. Les catastrophes comprennent aussi les séismes.`,`In ${nbDomine} of ${nbComparables} countries reporting both causes, disaster-related displacement exceeds conflict-related displacement; in the other ${nbComparables-nbDomine}, it is lower or equal. The ${pays.length-nbComparables} countries lacking both observations are excluded from this comparison. Disasters also include earthquakes.`)}</p>
+        <p>{L(`Dans ${nbDomine} des ${nbComparables} pays renseignés pour les deux causes, le stock lié aux catastrophes dépasse celui lié aux conflits ; dans les ${nbComparables-nbDomine} autres, il est inférieur ou égal. Pour les ${pays.length-nbComparables} autres pays, il manque au moins une des deux valeurs. La comparaison les exclut donc. Les catastrophes comprennent aussi les séismes.`,`In ${nbDomine} of ${nbComparables} countries reporting both causes, disaster-related displacement exceeds conflict-related displacement; in the other ${nbComparables-nbDomine}, it is lower or equal. The comparison excludes the remaining ${pays.length-nbComparables} countries because at least one figure is missing. Disasters also include earthquakes.`)}</p>
         <MobilityBars lang={lang} items={[
           {label:L('Catastrophes','Disasters'),variable:'disaster',value:totalCata,text:formatNumber(totalCata,lang)},
           {label:L('Conflits','Conflict'),variable:'conflict',value:totalConflit,text:formatNumber(totalConflit,lang)}
@@ -833,7 +833,8 @@ const TabClimat = ({ text, lang, children }) => {
 
         <AtlasJump lang={lang} layer="climat"/>
         <div className="control-and-count">
-          <label className="control-select"><span>{L('Filtrer le classement','Filter the ranking')}</span><select value={filtre} onChange={e=>setFiltre(e.target.value)}>{filtres.map(f=><option key={f.cle} value={f.cle}>{f.lbl}</option>)}</select></label>
+          <label className="control-select"><span>{L('Filtrer le classement','Filter the ranking')}</span><select value={actif.cle} onChange={e=>setFiltre(e.target.value)}>{filtres.map(f=><option key={f.cle} value={f.cle}>{f.lbl}</option>)}</select></label>
+          {actif.cle!==filtre&&<p className="note-source" role="status">{L("Aucun pays ne signale un effectif nul pour les conflits. Le tableau et les exports couvrent donc tous les pays.","No country reports a zero count for conflict. The table and exports therefore cover all countries.")}</p>}
           <span className="note-source" role="status">{L('Effectifs positifs','Positive counts')} · {classement.length} / {pays.filter(actif.test).length}</span>
         </div>
         {classement.length===0&&<p role="status">{L('Aucun effectif positif dans cette sélection.','No positive count in this selection.')}</p>}
@@ -852,7 +853,7 @@ const TabClimat = ({ text, lang, children }) => {
             </li>
           ))}
         </ol>;
-          return i?(rows.length>0&&<EditorialDepth key={filtre} title={L('Autres pays renseignés','Other reported countries')+' ('+rows.length+')'}>{list}</EditorialDepth>):<React.Fragment key="first">{list}</React.Fragment>;
+          return i?(rows.length>0&&<EditorialDepth key={actif.cle} title={L('Autres pays renseignés','Other reported countries')+' ('+rows.length+')'}>{list}</EditorialDepth>):<React.Fragment key="first">{list}</React.Fragment>;
         })}
       </Reveal>
 

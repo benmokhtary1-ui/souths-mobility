@@ -1,0 +1,55 @@
+﻿Pays,Statut documentaire,Entrées,Sans chiffre,Zéros,Valeurs CSV et JSON concordantes,Relecture intégrale des publications originales,Recensement,Enquêtes et rapports,Administration,Sources distinctes par URL,Statut partiel,Statut inaccessible,Valeurs chiffrées sans unité,Date de référence absente
+Afrique du Sud,completed,1763,0,3,oui,non,1192,537,34,37,3,0,0,0
+Algérie,partial,118,7,0,oui,non,75,12,31,19,0,0,0,0
+Angola,partial,1872,1,13,oui,non,742,1124,6,17,0,0,0,0
+Bénin,partial,620,2,18,oui,non,488,128,4,15,0,0,0,1
+Botswana,completed,823,0,12,oui,non,319,43,461,15,1,0,0,0
+Burkina Faso,completed,323,0,1,oui,non,247,56,20,24,0,0,0,0
+Burundi,partial,2666,1,172,oui,non,1570,160,936,31,0,0,0,0
+Cabo Verde,completed,398,0,1,oui,non,246,120,32,26,0,0,0,0
+Cameroun,partial,615,1,8,oui,non,200,413,2,15,1,0,0,0
+Centrafrique,partial,163,2,2,oui,non,144,17,2,10,0,0,0,0
+Comores,partial,515,1,4,oui,non,497,11,7,20,0,0,0,0
+Congo,partial,226,1,0,oui,non,213,12,1,19,0,0,0,0
+Côte d’Ivoire,completed,184,0,0,oui,non,132,31,21,20,0,0,0,0
+Djibouti,partial,12246,2,250,oui,non,11994,236,16,134,0,0,0,0
+Égypte,partial,580,1,1,oui,non,248,276,56,46,3,0,0,0
+Érythrée,partial,49,3,0,oui,non,1,42,6,14,0,0,0,0
+Eswatini,completed,690,0,4,oui,non,509,109,72,26,0,0,0,0
+Éthiopie,completed,141,0,0,oui,non,10,129,2,18,0,0,0,0
+Gabon,partial,1470,1,7,oui,non,679,781,10,23,1,0,0,0
+Gambie,partial,438,2,3,oui,non,345,84,9,23,1,0,0,0
+Ghana,completed,3323,1,19,oui,non,2906,401,16,28,0,0,0,0
+Guinée,partial,345,0,0,oui,non,323,5,17,25,0,0,0,0
+Guinée Équatoriale,partial,2556,1,6,oui,non,249,1480,827,43,1,0,0,0
+Guinée-Bissau,partial,47,1,0,oui,non,38,3,6,8,2,0,0,0
+Kenya,completed,3761,0,0,oui,non,3113,436,212,71,0,0,0,0
+Lesotho,completed,1386,0,62,oui,non,385,718,283,24,0,0,0,0
+Libéria,partial,3709,0,19,oui,non,3390,266,53,45,0,0,0,0
+Libye,partial,1235,0,75,oui,non,725,2,508,20,0,0,0,0
+Madagascar,partial,218,1,0,oui,non,176,40,2,18,0,0,0,0
+Malawi,partial,3472,1,109,oui,non,2170,1281,21,62,18,0,0,0
+Mali,completed,806,0,1,oui,non,718,12,76,24,0,0,0,0
+Maroc,completed,4062,1,0,oui,non,3860,137,65,34,0,0,0,0
+Maurice,completed,3294,0,14,oui,non,3196,79,19,94,0,0,0,0
+Mauritanie,partial,5003,6,108,oui,non,4984,10,9,93,0,0,0,0
+Mozambique,completed,773,0,8,oui,non,84,685,4,21,1,0,0,0
+Namibie,completed,1026,0,16,oui,non,657,314,55,27,0,0,0,0
+Niger,completed,312,1,0,oui,non,291,17,4,24,0,0,0,0
+Nigéria,partial,7913,1,102,oui,non,5341,2049,523,121,0,0,0,0
+Ouganda,completed,2400,0,8,oui,non,1220,744,436,36,0,0,0,0
+R.D. Congo,partial,98,1,0,oui,non,31,60,7,6,0,0,0,0
+Rwanda,completed,576,0,3,oui,non,509,60,7,27,0,0,0,0
+Sao Tomé-et-Principe,partial,5914,0,2520,oui,non,5162,747,5,33,0,0,0,0
+Sénégal,completed,241,0,0,oui,non,180,57,4,22,0,0,0,0
+Seychelles,partial,1492,2,51,oui,non,912,125,455,42,1,1,0,0
+Sierra Leone,completed,679,2,1,oui,non,598,78,3,24,0,0,0,0
+Somalie,partial,470,1,0,oui,non,1,187,282,30,0,0,0,0
+Soudan,partial,170,1,0,oui,non,112,41,17,23,1,0,0,0
+Soudan du Sud,partial,460,1,1,oui,non,320,48,92,21,0,0,0,0
+Tanzanie,completed,3524,0,6,oui,non,2756,754,14,33,220,0,0,0
+Tchad,completed,168,0,0,oui,non,145,14,9,9,0,0,0,0
+Togo,partial,1572,1,0,oui,non,1536,30,6,23,0,0,0,0
+Tunisie,completed,13543,12,68,oui,non,13303,129,111,41,0,0,0,0
+Zambie,completed,6135,0,0,oui,non,6078,54,3,62,0,0,0,0
+Zimbabwe,completed,719,1,10,oui,non,678,22,19,23,7,0,0,0

@@ -53,6 +53,10 @@ export function CompactSource({source,lang='fr'}){
 }
 function conciseIndicator(source,lang){
  const exact=pick(source.indicator,lang);
+ // Keep the HCP denominator visible even before the definition is opened.
+ if(source.observationId==='ma-census-56')return lang==='fr'?'Part des femmes parmi les résidents de nationalité étrangère':'Women as a share of foreign nationals living in Morocco';
+ if(source.observationId==='ma-census-74')return lang==='fr'?'Résidents nés à l’étranger, toutes nationalités confondues':'Foreign-born residents of all nationalities';
+ if(source.observationId==='ma-census-77')return lang==='fr'?'Part des personnes nées à l’étranger parmi les 36 464 939 résidents étudiés':'Foreign-born share of the 36,464,939 residents covered by the study';
  // Remove only the exact national-total boilerplate. The source's full label
  // remains in the title and the observation linked directly from the row.
  const all=exact.match(/^(?:RGPH : |Census: )(.+?) – (?:Ensemble, Ensemble|All, All) – Ensemble du territoire national$/i);

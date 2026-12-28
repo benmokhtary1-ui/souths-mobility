@@ -193,3 +193,13 @@ try {
   assert.ok(full.includes('ma-census-0'));
 } finally { URL.createObjectURL=oldCreate;globalThis.setTimeout=oldTimeout;delete globalThis.document; }
 console.log('Téléchargements pays : synthèse et registre intégral distincts, nom et contenu vérifiés.');
+
+for(const lang of ['fr','en']){
+  const items=countries.filter(c=>Number.isFinite(c.idp_conflict)&&Number.isFinite(c.idp_disaster)&&c.idp_disaster>c.idp_conflict);
+  const input={id:'climate',filter:'domine',items};
+  const sheet=buildReport({...input,onePage:true},lang);
+  const report=buildReport(input,lang);
+  assert.ok(report.lead.includes(sheet.subtitle.split('/').at(-1).trim()));
+  assert.equal(items.length,2);
+  assert.equal(items.reduce((n,c)=>n+c.idp_disaster,0),102000);
+}

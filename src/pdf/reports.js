@@ -119,6 +119,7 @@ export function buildReport(input,language) {
       values.map(([label,v])=>[label,id==='recs'?v.toLocaleString(lang,{minimumFractionDigits:3,maximumFractionDigits:3}):num(v,3),bar(v,max)]));
   };
   // A self-contained editorial sheet, independent of the paginated annexes.
+  const climateFilter=id==='climate'&&({domine:l('Catastrophes au-dessus des conflits','Disaster counts above conflict counts'),nonRenseigne:l('Conflits non renseignés','Conflict data unavailable'),sansConflit:l('Conflits : zéro enregistré','Conflict count reported as zero')})[input.filter];
   if(input.onePage){
     const sheet=(title,subtitle,headline,caption,question,chartTitle,rows,reading,limit,refs,max=null)=>{
       header(title,subtitle);
@@ -141,7 +142,7 @@ export function buildReport(input,language) {
     if(id==='climate'){
       const selected=!input.filter||input.filter==='tous'?all:all.filter(c=>items.some(p=>p.id===c.id));
       const rows=rank(selected,'idp_disaster');
-      const filter=({domine:l('Catastrophes au-dessus des conflits','Disaster counts above conflict counts'),nonRenseigne:l('Conflits non renseignés','Conflict data unavailable'),sansConflit:l('Conflits : zéro enregistré','Conflict count reported as zero')})[input.filter]||count;
+      const filter=climateFilter||count;
       return sheet(l('Déplacements et catastrophes','Displacement and disasters'),'IDMC   /   GRID 2026   /   '+filter,
         rows.length?num(total(rows,'idp_disaster')):missing,l('personnes encore déplacées fin 2025 · '+rows.length+' pays renseignés sur '+selected.length,'people still displaced at end 2025 · '+rows.length+' reporting countries out of '+selected.length),
         l('Combien de personnes vivent encore loin de chez elles ?','How many people are still displaced?'),
@@ -351,6 +352,7 @@ export function buildReport(input,language) {
       forced?l('Effectifs par pays d’accueil ; catégories HCR distinctes, qui ne s’additionnent pas. L’apatridie n’implique pas nécessairement un déplacement. Les séries IDMC de fin 2025 ont un autre périmètre. Les effectifs ne renseignent pas les délais d’enregistrement ni l’accès aux services. Le tiret indique une observation manquante.','Counts by host country; distinct UNHCR categories that cannot be added. Statelessness does not necessarily imply displacement. End-2025 IDMC series have a different scope. Counts do not measure registration delays or access to services. A dash denotes missing data.'):l('Personnes encore déplacées dans leur pays fin 2025, par cause. Une catastrophe peut avoir une origine géophysique. Ces chiffres ne mesurent pas les mouvements de l’année ; les deux causes recensées dans un pays ne désignent pas nécessairement les mêmes ménages. Un tiret signale une valeur non renseignée par la source, pas un zéro.','People still displaced within their country at the end of 2025, by cause. Disasters may include geophysical hazards. The counts do not measure movements during the year; recording both causes in a country does not establish that the same households were affected. A dash indicates an unreported source value, not zero.'));
     const analysis=mobilityAnalysis(forced?'contraintes':'climat',lang);
     cards(l('Contexte mondial et africain','Global and African context'),[{title:l('Stocks et périmètres comparables','Comparable stocks and coverage'),paragraphs:[...(forced?[protectionRecentContext(lang),globalContext(lang).refugees,protectionCaveat(lang)]:[]),globalContext(lang).displacement],refs:[...protectionSources,{label:'UNHCR · 2024',url:WORLD_CONTEXT.refugees.source},{label:'IDMC · GRID 2026',url:WORLD_CONTEXT.conflict.source}]}]);
+    if(climateFilter)doc.lead=l('Sélection','Selection')+' · '+climateFilter+'. '+doc.lead;
     doc.lead+=' '+analysis.brief;
     doc.sources.push(...analysis.refs.map(r=>[r.label,r.url]));
     if(forced){

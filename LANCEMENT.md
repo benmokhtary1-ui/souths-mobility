@@ -2,7 +2,7 @@
 
 ## État et décision de publication
 
-Version de travail issue de la production vérifiée du 27 décembre 2026 (propriété Google Search Console validée ; 304 pages découvertes le 25 décembre 2026). Les 54 pays et 106 813 observations nationales doivent rester inchangés. Ne pas déployer de previews ou de versions intermédiaires : un seul déploiement après validation de publication, puis une vérification publique ciblée. Aucun achat, abonnement, envoi de campagne ou création de compte tiers automatique.
+Version de travail issue de la production vérifiée du 27 décembre 2026 (propriété Google Search Console validée ; 304 pages découvertes le 25 décembre 2026). Au 27 décembre 2026, les 54 dossiers nationaux réunissent 107 302 entrées. Parmi elles, 107 241 comportent une valeur numérique et 61 documentent une source ou une lacune sans valeur chiffrée. Le registre classe 25 dossiers comme complets et 29 comme partiels. Ces statuts décrivent la couverture documentaire. Les comparaisons entre pays exigent de vérifier la définition, la date et le champ de chaque indicateur. Ne pas déployer de previews ou de versions intermédiaires : un seul déploiement après validation de publication, puis une vérification publique ciblée. Aucun achat, abonnement, envoi de campagne ou création de compte tiers automatique.
 
 ## Mesure de l'audience et des téléchargements
 
@@ -83,7 +83,7 @@ L'intégration personnalisée utilise le [protocole /count documenté](https://w
 
 La marque de navigation et le sceau des sections reprennent le tracé original de l'anneau ouvert, des pointes et du point bronze. Le pictogramme identifie la rubrique sans redoubler son intitulé. Une taille supérieure du logotype dans le bandeau reste compatible avec les petits écrans et les accès clavier. Les aperçus sociaux 1200 × 630 existent en français et en anglais, avec la silhouette pleine de l'Afrique et la palette jade/bronze de l'accueil ; les deux sont générés par `node scripts/composer-l-apercu.mjs`. Chaque page publique offre une action de partage de son URL stable, sans transmettre les filtres ou fragments personnels. Les liens de comparaison et de sélection existants demeurent inchangés quand le lecteur souhaite explicitement les partager. Le contact public historique du projet a été rétabli indépendamment de la structure des métadonnées.
 
-**Publication groupée après validation.** Le compte GoatCounter confirmé, son intégration testée et le justificatif Google sont conservés ensemble avec les évolutions visuelles. Seuls les fichiers source et les aperçus de partage sont modifiés : les corpus et les 106 813 observations ne changent pas.
+**Publication groupée après validation.** Le compte GoatCounter confirmé, son intégration testée et le justificatif Google sont conservés ensemble avec les évolutions visuelles. Seuls les fichiers source et les aperçus de partage sont modifiés : ce lot de diffusion conserve le corpus de son édition. Le décompte courant figure en tête de ce guide.
 
 ## Préparation de la diffusion publique (brouillons, non publiés)
 
@@ -146,7 +146,7 @@ Le partage de page restitue les paramètres publics reconnus qui décrivent la s
 Les 304 pages bilingues disposent de métadonnées cohérentes en navigation et en ouverture directe. Les 78 titres de fiches de vérification sont descriptifs et neutres (le texte intégral de chaque affirmation reste visible). L'accueil HTML expose les principaux chiffres et leur contexte mondial/africain ; les références des affirmations et les accès alternatifs des fiches nationales sont conservés. L'ensemble du lot doit faire l'objet d'un déploiement groupé, puis du suivi Search Console.
 
 ### État de contrôle actualisé — 27 décembre, après la revue de clôture
-Les corrections de projection Equal Earth, le filigrane abstrait, l’accès direct à la note et les bandeaux harmonisés ont été publiés le 27 décembre. Le lot suivant regroupe la lecture mobile, l’optimisation technique et l’entretien documentaire ; les 54 dossiers nationaux et leurs 106 813 observations restent identiques. Les contrôles sont consignés dans le [journal d’audit](audits/README.md).
+Les corrections de projection Equal Earth, le filigrane abstrait, l’accès direct à la note et les bandeaux harmonisés ont été publiés le 27 décembre. Le lot suivant regroupe la lecture mobile, l’optimisation technique et l’entretien documentaire ; la mise à jour documentaire du Soudan, du Soudan du Sud et de l’Égypte porte le registre à 107 302 entrées pour 54 pays. Les contrôles sont consignés dans le [journal d’audit](audits/README.md).
 
 - **Technique et contenu** : vérifier à la livraison le test de rendu de chaque route, les téléchargements, les fichiers publics, les métadonnées et l'accessibilité clavier. Le correctif du comparateur déjà publié est protégé par le test de rendu du composant réel.
 - **Référencement** : propriété Search Console et sitemap déjà acceptés ; 304 URL découvertes et trois URL effectivement inspectées comme indexées au 27 décembre. La couverture globale reste en traitement ; suivi programmé, pas de nouvelle soumission à répétition.

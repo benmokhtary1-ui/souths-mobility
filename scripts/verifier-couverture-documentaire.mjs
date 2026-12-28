@@ -17,4 +17,4 @@ assert.ok(items.every(i=>i.url||i.accessNote),'Every unlinked document has an ex
 const lib=readFileSync('src/PageLibrary.jsx','utf8');
 assert.match(lib,/nu=\{Boolean\(item.url\)\}/);
 assert.match(lib,/\(item.accessNote\|\|!item.url\)/);
-console.log('54 dossiers : 106752 numeric values + 61 documentary notices; publication and access labels aligned; linked cards have no nested glossary controls.');
+console.log(`${records.length} dossiers · ${numeric} numeric values + ${documentary} documentary notices. Publication and access labels aligned. Linked cards have no nested glossary controls.`);
