@@ -1,6 +1,9 @@
 /* An editorial loading surface, without artificial metrics, animation or
    abrupt displacement of the navigation and export controls. */
 @media screen {
+  main#contenu:has(.amh-page-pending) {
+    min-height:calc(100svh - var(--hub-chrome-offset, 8rem));
+  }
   #contenu .amh-page-pending {
     display:grid;
     place-items:center;
@@ -29,5 +32,10 @@
 /* A short entrance preserves visual continuity without making each route
    appear to wait for the fade; accessibility preferences still win. */
 @media screen and (prefers-reduced-motion:no-preference) {
-  html body #contenu .animate-in.fade-in {animation-duration:120ms!important}
+  html body #contenu .animate-in.fade-in {animation-duration:100ms!important}
+  #contenu .amh-pending-inner {animation:pending-appear .1s .12s backwards}
+}
+@keyframes pending-appear {from{opacity:0}to{opacity:1}}
+@media screen and (prefers-reduced-motion:reduce) {
+  #contenu .animate-in.fade-in {animation:none!important}
 }

@@ -22,14 +22,16 @@ export function LanguagePicker({ lang, setLang }) {
 export function SectionNav({ items, active, page, go, hrefFor, lang, children, preload }) {
   const L=faireL(lang), timer=useRef(null), warmed=useRef(new Set());
   const cancel=()=>{if(timer.current!==null){clearTimeout(timer.current);timer.current=null;}};
-  const warm=id=>{
+  const warm=(id,immediate=false)=>{
     cancel();
     const connection=navigator.connection;
     if(!preload||id===page||warmed.current.has(id)||connection?.saveData||['slow-2g','2g','3g'].includes(connection?.effectiveType)||document.visibilityState==='hidden')return;
-    timer.current=setTimeout(()=>{
+    const start=()=>{
       timer.current=null;warmed.current.add(id);
       Promise.resolve().then(()=>preload(id)).catch(()=>warmed.current.delete(id));
-    },140);
+    };
+    if(immediate)start();
+    else timer.current=setTimeout(start,140);
   };
   useEffect(()=>()=>cancel(),[]);
   return (
@@ -40,7 +42,8 @@ export function SectionNav({ items, active, page, go, hrefFor, lang, children, p
             aria-current={active === id ? (page===id?'page':'location') : undefined}
             aria-label={tr(label,lang)}
             onPointerEnter={e=>{if(e.pointerType==='mouse')warm(id)}} onPointerLeave={cancel}
-            onFocus={()=>{if(!navigator.connection?.saveData&&navigator.connection?.effectiveType==='4g')warm(id)}} onBlur={cancel}
+            onPointerDown={e=>{if(e.isPrimary&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)warm(id,true)}}
+            onFocus={()=>warm(id)} onBlur={cancel}
             onClick={e => {
               if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
               e.preventDefault();cancel();

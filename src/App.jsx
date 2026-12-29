@@ -53,7 +53,7 @@ import {sectionIntro} from './editorial.js';
 import {Globe,ShieldAlert,TrendingUp,ArrowRight,Scale,Leaf,Search,HeartPulse,X,BarChart3,GitMerge,Download,Map as MapIcon,Info,BookOpen,Landmark,ExternalLink,Check,Mail,Compass,Type} from 'lucide-react';
 import CorpusView,{useCorpusRecord} from './LazyCorpus.jsx';
 import {corpusManifest} from './data/corpusManifest.js';
-import {cachedSearchCorpus,loadSearchCorpus} from './data/lazyCorpus.js';
+import {cachedSearchCorpus,loadSearchCorpus,loadCorpus} from './data/lazyCorpus.js';
 import { ACTIVES, LANGUE_DEFAUT, tagDe } from './i18n/langues';
 import { LanguagePicker, ReadingIndex, SectionNav } from './HubNavigation';
 import './hub.css';
@@ -2964,7 +2964,22 @@ const TabGlossary=React.lazy(loadGlossaryPage);
 
 const loadAboutPage=()=>import('./PageAbout.jsx');
 const TabAbout=React.lazy(loadAboutPage);
-const routePreloads={data:loadEvidencePage,atlas:loadAtlasPage,mobilites:loadMobility,governance:loadGovernance,about:loadAboutPage};
+const prepareEvidence=()=>Promise.all([loadEvidencePage(),loadCorpus('evidence')]);
+const prepareCorridors=()=>Promise.all([loadMobility(),loadCorpus('corridors')]);
+const routePreloads={data:prepareEvidence,atlas:loadAtlasPage,mobilites:prepareCorridors,governance:loadGovernance,about:loadAboutPage};
+
+function prepareReadingPage(page){
+  const view=voletDuSegment(page.tab,page.detail);
+  let task;
+  if(page.tab==='evidence')task=prepareEvidence();
+  else if(page.tab==='about'&&view==='library')task=Promise.all([loadLibraryPage(),loadCorpus('library')]);
+  else if(page.tab==='about'&&view==='glossary')task=Promise.all([loadGlossaryPage(),loadCorpus('glossary')]);
+  else if(page.tab==='mobilites'&&view==='corridors')task=prepareCorridors();
+  else if(page.tab==='atlas'&&page.couche==='corridors')task=Promise.all([loadAtlasPage(),loadCorpus('corridors')]);
+  // The mounted view owns retry and error reporting.
+  task?.catch(()=>{});
+}
+
 
 // ============================================================================
 // 4. COMPOSANT PRINCIPAL (App)
@@ -3193,6 +3208,7 @@ function DeferredPage({lang,id,label,children}){
 export default function App() {
   const [depart] = useState(()=>{
     const page=lireURL();
+    prepareReadingPage(page);
     const country=page.tab==='atlas'?paysParSlug(page.detail):null;
     const region=page.tab==='atlas' && page.couche!=='corridors' && (!country || countryRegionMap[country.id]===page.region)?page.region:null;
     return {...page,country,region,view:voletDuSegment(page.tab,page.detail)};
@@ -3375,6 +3391,7 @@ export default function App() {
       if(pendingReadingPosition.current!==null)setReadingRestore(n=>n+1);
 
       const e = lireURL();
+      prepareReadingPage(e);
       setLang(e.lang);
       setActiveTab(e.tab);
       if(e.tab==='evidence')setClaimId(corpusManifest.claimIds.includes(e.detail)?e.detail:corpusManifest.claimIds[0]);
@@ -3418,6 +3435,7 @@ export default function App() {
     let frame=0,stopped=false;
     const start=performance.now();
     const stop=()=>{stopped=true;cancelAnimationFrame(frame);};
+    const stopOnKey=e=>{if(['PageDown','PageUp','Home','End','ArrowUp','ArrowDown',' '].includes(e.key))stop();};
     const restore=now=>{
       if(stopped)return;
       const main=document.getElementById('contenu');
@@ -3430,9 +3448,10 @@ export default function App() {
       frame=requestAnimationFrame(restore);
     };
     frame=requestAnimationFrame(restore);
+    window.addEventListener('keydown',stopOnKey);
     window.addEventListener('wheel',stop,{passive:true,once:true});
     window.addEventListener('touchstart',stop,{passive:true,once:true});
-    return ()=>{stop();window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop);};
+    return ()=>{stop();window.removeEventListener('keydown',stopOnKey);window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop);};
   },[readingRestore,readingPage,showModal,activeSubTab]);
 
   // Un repli a chaque niveau : une langue partiellement traduite affiche du

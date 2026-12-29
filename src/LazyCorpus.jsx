@@ -15,12 +15,13 @@ export function useCorpusRecord(kind,enabled=true){
   const data=enabled?(peekCorpus(kind)||(record?.kind===kind?record.data:null)):null;
   const failed=enabled&&record?.kind===kind&&record.error;
   useEffect(()=>{
-    if(!enabled||peekCorpus(kind))return;
+    // Check the rendered value. A request may finish before this effect runs.
+    if(!enabled||data)return;
     let cancelled=false;
     loadCorpus(kind).then(data=>{if(!cancelled)setRecord({kind,data});},
       error=>{if(!cancelled)setRecord({kind,error});});
     return()=>{cancelled=true};
-  },[kind,enabled]);
+  },[kind,enabled,data]);
   return {data,failed};
 }
 
