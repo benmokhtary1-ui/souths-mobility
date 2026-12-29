@@ -1,4 +1,5 @@
 import {paintAtlas} from './atlasMap.js';
+import {EDITORIAL_INDEPENDENCE} from '../data/projectIdentity.js';
 import {AFRICA_DECORATIVE_PATH,AFRICA_BRAND_FIT} from '../africaPreview.js';
 // A4 vector pages. The built-in Helvetica family and HTTPS links are used;
 // the palette and horizontal table rules follow the web visual standard.
@@ -200,6 +201,7 @@ export function renderReport(doc, tightFlow=false) {
       text('afromobility.org   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
       link(doc.url||base,X,805,143,16);
       text(String(i+1).padStart(2,'0')+'   /   '+pages.length,506,812,10,2,ink,51);
+      text(EDITORIAL_INDEPENDENCE[doc.en?'en':'fr'].pdf,X,833,7.5,1,muted,width);
     });
     return encode(pages,doc.title);
   }

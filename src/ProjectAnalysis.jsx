@@ -8,6 +8,7 @@ import {openingNote} from './data/openingNote.js';
 import {ReadingGuide} from './HomeOpening.jsx';
 import DossierIndex from './DossierIndex.jsx';
 import ReferenceText from './ReferenceText.jsx';
+import {EDITORIAL_INDEPENDENCE} from './data/projectIdentity.js';
 
 // Only the long note loads these analytical figures.
 const EvidenceFigure=React.lazy(()=>import('./ProjectEvidenceFigure.jsx'));
@@ -73,6 +74,7 @@ export default function ProjectAnalysis({lang,exportsBar}){
       </section>
       <p className="framing-outlook">{note.researchBackground} <a href={L('/fr/a-propos/bibliotheque','/en/about/library')+'?q=dynamiques+multiniveaux'}>{L('Retrouver la référence dans la bibliothèque','Find the reference in the library')}</a></p>
     </div>
+    <p className="framing-outlook">{EDITORIAL_INDEPENDENCE[lang].short} <a href={L("/fr/a-propos#auteur-du-projet","/en/about#project-author")}>{EDITORIAL_INDEPENDENCE[lang].link}</a>.</p>
     <section className="framing-references" aria-labelledby="framing-references-title">
       <h2 id="framing-references-title">{L('Références de la note','References for the note')}</h2>
       <ol>{references.map(r=><li key={r.id}>

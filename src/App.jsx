@@ -96,7 +96,7 @@ import ChapterArt from './ChapterArt.jsx';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 
-import {PROJECT_CONTACT_EMAIL} from './data/projectIdentity.js';
+import {PROJECT_CONTACT_EMAIL,EDITORIAL_INDEPENDENCE} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
 import {AFRICA_DECORATIVE_PATH,AFRICA_COUNTRY_FRAMES,AFRICA_BRAND_FIT} from './africaPreview.js';
@@ -1537,7 +1537,7 @@ const t = {
         founder_p1: "Yassine Ben Mokhtar, docteur en science politique et chercheur en relations internationales, a fondé African Mobility Hub.",
         founder_p2: "Ses recherches portent sur la gouvernance des migrations en Afrique et les relations entre institutions continentales, régionales et nationales.",
         founder_p3: "Ses travaux sont présentés séparément des publications des organismes producteurs de données.",
-        founder_p4: "Les analyses, interprétations et éventuelles erreurs relèvent de la seule responsabilité de son auteur et n’engagent aucune institution avec laquelle il a collaboré.",
+        founder_p4: EDITORIAL_INDEPENDENCE.fr.full,
 
         collab_title: "Collaboration et contact",
         collab_p1: "Les collaborations académiques, institutionnelles et techniques sont bienvenues, notamment pour confronter les observations de terrain, documenter les désaccords et partager les résultats de recherche.",
@@ -1749,7 +1749,7 @@ const t = {
         founder_p1: "African Mobility Hub was founded by Yassine Ben Mokhtar, a researcher in international relations with a doctorate in political science.",
         founder_p2: "His research examines migration governance in Africa and relations between continental, regional and national institutions.",
         founder_p3: "His research is presented separately from publications by data providers.",
-        founder_p4: "Analyses, interpretations, and any potential errors are the sole responsibility of the author and do not commit any institution with which he has collaborated.",
+        founder_p4: EDITORIAL_INDEPENDENCE.en.full,
 
         collab_title: "Collaboration and contact",
         collab_p1: "Academic, institutional and technical collaborations are welcome, in particular to compare field observations, document disagreement and share research findings.",
@@ -4011,9 +4011,10 @@ export default function App() {
           </div>
 
           <div className="mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3" style={{ borderTop: '1px solid color-mix(in oklab, var(--reserve) 10%, transparent)' }}>
-            <p className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }}>
-              © {publicationYears()} Yassine Ben Mokhtar — {tr({ fr: 'recherche indépendante', en: 'independent research' }, lang)}
-            </p>
+            <div className="space-y-2 text-[13px]" style={{ color: 'var(--reserve-tenue)' }}>
+              <p>© {publicationYears()} Yassine Ben Mokhtar — {tr({ fr: 'recherche indépendante', en: 'independent research' }, lang)}</p>
+              <p>{EDITORIAL_INDEPENDENCE[lang].short} <a className="underline underline-offset-4" href={lang==='fr'?'/fr/a-propos#auteur-du-projet':'/en/about#project-author'}>{EDITORIAL_INDEPENDENCE[lang].link}</a>.</p>
+            </div>
             <Prose className="text-[13px]" style={{ color: 'var(--reserve-tenue)' }} lang={lang}>{tr({ fr: 'Pour citer un chiffre, précisez sa source, sa date et le périmètre retenu.', en: 'When citing a figure, give its source, reference period and scope.' }, lang)}</Prose>
           </div>
         </div>

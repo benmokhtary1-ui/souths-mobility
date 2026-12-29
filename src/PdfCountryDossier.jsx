@@ -1,4 +1,5 @@
 import {protectionRows,protectionCountry,protectionSources} from './data/protectionRecent.js';
+import {EDITORIAL_INDEPENDENCE} from './data/projectIdentity.js';
 import React from 'react';
 import {faireL,tr} from './i18n/tr.js';
 import {countryRecAffiliations} from './data/recMembers.js';
@@ -216,6 +217,7 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
       <div style={{ borderTop: '1pt solid #0d5b44', marginTop: '3mm', paddingTop: '1.8mm', fontSize: '6.4pt', color: '#52635e' }}>
         <div style={{ marginBottom: '.8mm' }}><strong>{L('Sources', 'Sources')} · </strong>{text.modal.data_source}</div>
         <div style={{ marginBottom: '.8mm' }}><strong>{L('Citation', 'Citation')} · </strong><em>{tr(citation, lang)}</em></div>
+        <div style={{ marginBottom: '.8mm' }}>{EDITORIAL_INDEPENDENCE[lang].pdf}</div>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
           <span>African Mobility Hub — {siteUrl}</span>
           <span>© {publicationYears()} Yassine Ben Mokhtar · {L('Généré le', 'Generated')} {date}</span>

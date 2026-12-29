@@ -191,6 +191,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
             <Prose lang={lang}>{text.about.founder_p1}</Prose>
             <Prose lang={lang}>{text.about.founder_p2}</Prose>
             <Prose lang={lang}>{text.about.founder_p3}</Prose>
+            <h4 className="mt-3">{L("Indépendance et responsabilité éditoriale","Editorial independence and responsibility")}</h4>
             <Prose className="identity-note" lang={lang}>{text.about.founder_p4}</Prose>
           </div>
           <div className="hub-identity-contact">

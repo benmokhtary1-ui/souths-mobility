@@ -6,7 +6,7 @@ import {resourceMetadata} from '../src/data/structuredMetadata.js';
 import { countrySearchTitle,countrySearchDescription,claimSearchTitle,topicForPath } from '../src/data/searchTopics.js';
 import { MPFA,PAFOM } from '../src/data/governanceTopics.js';
 import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample} from '../src/data/auGovernanceRegister.js';
-import {PROJECT_CONTACT_EMAIL} from '../src/data/projectIdentity.js';
+import {PROJECT_CONTACT_EMAIL,EDITORIAL_INDEPENDENCE} from '../src/data/projectIdentity.js';
 import { countryData } from '../src/data/countries.js';
 import { nationalIndex } from '../src/data/nationalIndex.js';
 import { nationalValue,readBi } from '../src/data/nationalIndicators.js';
@@ -130,7 +130,7 @@ function content(page,lang){
   for(const c of note.chapters){
    out+='<section id="story-'+esc(c.id)+'">'+h(2,c.title)+c.paragraphs.map((s,i)=>(c.subheadings?.[i]?'<h3 id="'+esc(c.subheadings[i].id)+'">'+esc(c.subheadings[i].title)+'</h3>':'')+'<p>'+esc(s)+citationList(note,note.paragraphRefs[c.id][i])+'</p>').join('')+'</section>';
   }
-  out+=h(2,note.conclusion.title)+note.conclusion.paragraphs.map(p).join('')+h(2,L('Références','References'))+'<ol>'+note.referenceList.map((r,i)=>'<li id="reference-'+(i+1)+'">'+link(r.label,r.url)+'</li>').join('')+'</ol>';
+  out+=h(2,note.conclusion.title)+note.conclusion.paragraphs.map(p).join('')+p(EDITORIAL_INDEPENDENCE[lang].short)+h(2,L('Références','References'))+'<ol>'+note.referenceList.map((r,i)=>'<li id="reference-'+(i+1)+'">'+link(r.label,r.url)+'</li>').join('')+'</ol>';
   return out;
  }
  if(page.country){
@@ -161,7 +161,7 @@ function content(page,lang){
  let keys=key==='about'||key==='methodology'?['note','methodology','library','glossary','sources']:['atlas','sources','data','methodology','note'];
  if(['forced','labour','corridors','climat'].includes(key))keys=['forced','labour','corridors','climat',...keys];
  if(['au','recs','matrix','sdgs','gcm','gcr'].includes(key))keys=['au','recs','matrix','sdgs','gcm','gcr',...keys];
- return opening()+reading(key,lang)+(key==='methodology'?methodConventions.map(c=>h(2,c.label[lang])+p(c.value[lang])+p(c.detail[lang])).join('')+'<section id="method-cartography">'+h(2,L('Choix de projection cartographique','Cartographic projection'))+p(cartographyContext[lang])+ul(cartographyReferences(lang).map(r=>link(r.label,r.url)))+'</section>':'')+h(2,L('Pour poursuivre la lecture','Continue reading'))+subList(keys.filter(k=>k!==key),lang);
+ return opening()+reading(key,lang)+(key==='about'?'<section id="auteur-du-projet">'+h(2,EDITORIAL_INDEPENDENCE[lang].link)+p(EDITORIAL_INDEPENDENCE[lang].full)+'</section>':'')+(key==='methodology'?methodConventions.map(c=>h(2,c.label[lang])+p(c.value[lang])+p(c.detail[lang])).join('')+'<section id="method-cartography">'+h(2,L('Choix de projection cartographique','Cartographic projection'))+p(cartographyContext[lang])+ul(cartographyReferences(lang).map(r=>link(r.label,r.url)))+'</section>':'')+h(2,L('Pour poursuivre la lecture','Continue reading'))+subList(keys.filter(k=>k!==key),lang);
 }
 export function metadata(page,lang){
  const path=page.paths[lang],title=page.titles[lang]+' | '+SITE,description=page.descs[lang];
@@ -194,7 +194,7 @@ export function htmlFor(template,page,lang){
    <a class="home-country" href="${tr(lang,'/fr/donnees/sources','/en/data/sources')}">${tr(lang,'Sources nationales','National sources')}</a></div></div>
    </header>${nav}` : nav+h(1,page.titles[lang]);
  const editorialSection=page.key==='home'?'home':['about','library','glossary','methodology','note'].includes(page.key)?'about':null;
- const body='<main id="secours"'+(editorialSection?' data-section="'+editorialSection+'"':'')+'>'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.'))+'<p>'+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
+ const body='<main id="secours"'+(editorialSection?' data-section="'+editorialSection+'"':'')+'>'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.')) +p(EDITORIAL_INDEPENDENCE[lang].short)+'<p>'+link(EDITORIAL_INDEPENDENCE[lang].link,tr(lang,'/fr/a-propos#auteur-du-projet','/en/about#auteur-du-projet'))+' · '+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
  // Explicit template markers retain Vite’s built asset URLs and shared CSS.
  return template.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'">').replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,()=>"<!-- SEO_HEAD_START -->\n"+head+"\n<!-- SEO_HEAD_END -->").replace(/<!-- SEO_BODY_START -->[\s\S]*?<!-- SEO_BODY_END -->/,()=>"<!-- SEO_BODY_START -->\n"+body+"\n<!-- SEO_BODY_END -->");
 }
