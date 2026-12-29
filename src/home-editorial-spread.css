@@ -256,15 +256,11 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
     align-items:center;gap:1.25rem 1rem;margin:0!important;
     padding:clamp(2rem,4vw,3.6rem) clamp(1.6rem,4.5vw,4rem)!important;
     border-radius:1rem;border:1px solid #386953;color:#fcfaf2;
-    background:#103d33;
-  }
-  .amh-cover:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
-  .amh-cover:after{
-    background:radial-gradient(ellipse 56% 70% at 87% 106%,transparent 77%,#e0b88299 77.1%,transparent 77.5%);
+    background:linear-gradient(108deg,#0b302a,#115344);
   }
   .amh-cover .home-masthead{grid-area:name;align-self:end;min-width:0}
   html body :is(#contenu,#secours) .amh-cover h1#home-title{
-    margin:0!important;padding:0!important;color:#fffdf4!important;font-family:var(--sans,system-ui)!important;
+    margin:0!important;padding:0!important;color:#fff1cd!important;font-family:var(--sans,system-ui)!important;
     font-size:calc(clamp(2.65rem,5.42vw,4.6rem)*var(--corps,1))!important;
     text-align:left!important;font-weight:700!important;line-height:1.04!important;
     letter-spacing:-.047em!important;text-wrap:balance;overflow-wrap:anywhere;

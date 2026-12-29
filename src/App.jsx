@@ -384,25 +384,7 @@ const Terme = ({ k, lang = 'fr', children }) => {
   );
 };
 
-// ---------------------------------------------------------------------------
-// Preferences de lecture
-// ---------------------------------------------------------------------------
-// « Rendre le site accessible a tout type de cerveau » ne se traite pas en
-// devinant : ce qui aide un lecteur en gene un autre — le fer a gauche soulage
-// la dyslexie mais l’auteur tient a la justification, l’interligne ample aide
-// certains et disperse d’autres. On rend donc la main au lecteur, et on retient
-// son choix. Chaque reglage n’est qu’un attribut sur <html> : le CSS fait le
-// reste, aucun composant du site n’a besoin de les connaitre.
-
 const LECTURE_REGLAGES = [
-  // Le tirage. Trois états et non deux : « Système » ne pose AUCUN attribut, et
-  // laisse `prefers-color-scheme` trancher — c'est le défaut, et c'est ce que la
-  // plupart des lecteurs auront. Les deux autres posent `data-theme` sur la
-  // racine, ce qui l'emporte sur le réglage du système dans les deux sens.
-  //
-  // Il vit ici, avec l'alignement et l'espacement, parce que c'est la même
-  // question : comment vous lisez le mieux. Une bascule séparée dans la barre
-  // aurait fait deux endroits pour un seul sujet.
   { cle: 'theme', defaut: 'jour',
     titre: { fr: 'Thème', en: 'Theme' },
     aide: { fr: "Choisissez un fond clair ou sombre.",
@@ -467,16 +449,17 @@ const PrefsLecture = ({ lang }) => {
   const titleId = useId();
   const dismiss = () => {dialogRef.current?.close();setOuvert(false);};
 
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const night = vals.theme === 'nuit';
+    if (night) root.setAttribute('data-theme', 'nuit');
+    else root.removeAttribute('data-theme');
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', night ? 'dark' : 'only light');
+  }, [vals.theme]);
+
   useEffect(() => {
     LECTURE_REGLAGES.forEach(r => {
-      // Le tirage ne porte pas le préfixe des autres : la feuille l'attend en
-      // `data-theme` sur la racine. Le jour étant l'état par défaut, il n'a rien à
-      // poser — seule la nuit s'écrit.
-      if (r.cle === 'theme') {
-        if (vals.theme === 'nuit') document.documentElement.setAttribute('data-theme', 'nuit');
-        else document.documentElement.removeAttribute('data-theme');
-        return;
-      }
+      if (r.cle === 'theme') return;
       document.documentElement.setAttribute(`data-lecture-${r.cle}`, vals[r.cle]);
     });
     try { localStorage.setItem('lecture', JSON.stringify({...vals,version:2})); } catch { /* mode prive */ }
