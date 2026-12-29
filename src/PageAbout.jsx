@@ -140,7 +140,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
         <header className="project-intro-heading about-overview-cover">
           <ChapterArt/>
           <span className="essay-kicker about-overview-kicker">{L('Démarche scientifique et ressources','Research approach and resources')}</span>
-          <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet African Mobility Hub','The African Mobility Hub project')}</span></h1>
+          <h1 id="about-project-title" className="amh-title-with-seal"><SectionSeal icon={Compass}/><span>{L('Le projet','The')} <span className="title-tail">{L('African Mobility Hub','African Mobility Hub project')}</span></span></h1>
           <p className="project-lead">{sectionIntro('about',lang).desc}</p>
           <div className="about-overview-actions">
             <a className="about-note-direct project-analysis-link" href={L('/fr/a-propos/note-de-projet','/en/about/project-note')}>{L('Lire la note de cadrage intégrale','Read the full framing essay')} <ArrowRight size={17} aria-hidden="true"/></a>
@@ -156,7 +156,7 @@ const TabAbout = ({ text, lang, children, methodOpen=false, noteOpen=false }) =>
       {methodOpen&&<section id="methode" className="framing-method method-section">
         <header className="project-intro-heading">
           <ChapterArt subject="data"/>
-          <h1 className="amh-title-with-seal"><SectionSeal icon={Database}/><span>{L('Méthode de collecte et d’analyse','Data collection and analysis methods')}</span></h1>
+          <h1 className="amh-title-with-seal"><SectionSeal icon={Database}/><span>{L('Méthode','Data collection')} <span className="title-tail">{L('de collecte et d’analyse','and analysis methods')}</span></span></h1>
           <p className="project-lead">{sectionIntro('methodology',lang).desc}</p>
         </header>
         <DossierIndex lang={lang} items={[

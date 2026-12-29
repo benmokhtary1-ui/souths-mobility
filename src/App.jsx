@@ -1222,7 +1222,7 @@ const PageHeader = ({ subject = "movement", title, highlight, desc, icon: Icon =
       <SectionSeal icon={Icon}/>
       <h1 className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]" style={{ color: 'var(--reserve)' }}>
         {poserLesChiffres(title)}{' '}
-        {poserLesChiffres(highlight)}
+        <span className="title-tail">{poserLesChiffres(highlight)}</span>
       </h1>
       <p className="mt-6 text-base md:text-[1.05rem] leading-[1.6] max-w-3xl" style={{ color: '#D3D5DC' }}>
         {poserLesChiffres(desc)}

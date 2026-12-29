@@ -15,7 +15,7 @@
   }
   #contenu .home-metric-value strong {font-variant-numeric:tabular-nums}
   #contenu .amh-cover, #contenu .opening-data, #secours .amh-cover {border-radius:0!important}
-  :is(#contenu,#secours) #home-title span {font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+  :is(#contenu,#secours) #home-title span {font:inherit!important;font-weight:400!important;color:#ffda98!important;letter-spacing:inherit!important}
 
   main#contenu {
     --etching:#103d33;
@@ -59,13 +59,14 @@
     margin:0!important;
     padding:0!important;
     line-height:1.09!important;
-    font:650 calc(clamp(2rem,3vw,3rem)*var(--corps,1))/1.09 var(--sans,system-ui)!important;
+    font:700 calc(clamp(2.1rem,3.35vw,3.4rem)*var(--corps,1))/1.09 'Fraunces',Georgia,serif!important;
     letter-spacing:-.035em!important;
     color:#fffaf0!important;
     text-align:left!important;
     text-wrap:balance;
   }
-  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) h1 span {color:inherit!important}
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) h1 span:not(.title-tail) {color:inherit!important;font:inherit!important}
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading) h1 span.title-tail {font:inherit!important;font-weight:400!important;color:#ffda98!important}
 
   main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) .amh-section-seal {display:none!important}
   main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) :is(p,p span,.essay-kicker) {
@@ -116,7 +117,7 @@
       width:26%!important;top:.35rem;height:4.4rem!important;
     }
     main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading,.fiche-tete) h1 {
-      font-size:calc(clamp(1.5rem,5.9vw,2rem)*var(--corps,1))!important;
+      font-size:calc(clamp(1.6rem,6.35vw,2.2rem)*var(--corps,1))!important;
       hyphens:auto;overflow-wrap:anywhere;
     }
     main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) h1 {padding-right:23%!important;min-height:3.6rem;align-content:center}

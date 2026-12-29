@@ -260,16 +260,16 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
   }
   .amh-cover .home-masthead{grid-area:name;align-self:end;min-width:0}
   html body :is(#contenu,#secours) .amh-cover h1#home-title{
-    margin:0!important;padding:0!important;color:#fff1cd!important;font-family:var(--sans,system-ui)!important;
-    font-size:calc(clamp(2.65rem,5.42vw,4.6rem)*var(--corps,1))!important;
-    text-align:left!important;font-weight:700!important;line-height:1.04!important;
+    margin:0!important;padding:0!important;color:#fff3d8!important;font-family:'Fraunces',Georgia,serif!important;
+    font-size:calc(clamp(2.8rem,5.85vw,4.95rem)*var(--corps,1))!important;
+    text-align:left!important;font-weight:700!important;line-height:1.08!important;
     letter-spacing:-.047em!important;text-wrap:balance;overflow-wrap:anywhere;
   }
   html body :is(#contenu,#secours) .amh-cover h1#home-title span{
     display:block;white-space:normal;
   }
   @media (min-width:769px){html[lang=en] body :is(#contenu,#secours) .amh-cover h1#home-title{
-    font-size:calc(clamp(2.3rem,4.5vw,3.8rem)*var(--corps,1))!important;}
+    font-size:calc(clamp(2.4rem,4.85vw,4.1rem)*var(--corps,1))!important;}
   }
   .amh-cover .cover-continent{
     grid-area:art;align-self:center;justify-self:center;display:block;pointer-events:none;
@@ -330,12 +330,12 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
 }
 @media screen and (max-width:700px){
   html body :is(#contenu[data-section=home],#secours) .amh-cover{
-    grid-template-columns:minmax(0,1fr) 27%;grid-template-rows:auto auto;
+    grid-template-columns:minmax(0,1fr) 24%;grid-template-rows:auto auto;
     grid-template-areas:"name art" "copy copy";gap:1.15rem .25rem;
     padding:clamp(1rem,5vw,1.75rem)!important;
   }
   .amh-cover .home-masthead{align-self:center}
-  html body :is(#contenu,#secours) .amh-cover h1#home-title{font-size:calc(clamp(1.55rem,7.8vw,3.25rem)*var(--corps,1))!important}
+  html body :is(#contenu,#secours) .amh-cover h1#home-title{font-size:calc(clamp(1.65rem,8.15vw,3.45rem)*var(--corps,1))!important}
   .amh-cover .cover-continent{height:auto;max-height:10rem;transform:scale(1.23)}
   .amh-cover .cover-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:1.2rem}
   html body :is(main#contenu[data-section=home],main#secours) .amh-cover .cover-actions :is(.home-primary,.home-country){

@@ -35,7 +35,7 @@ const TabGlossary = ({ lang, text, corpus:glossaryData, exportGlossaryCSV, child
       <header className="library-heading project-intro-heading glossary-heading">
         <div className="amh-intro-panel">
           <ChapterArt/>
-          <h1 className="amh-title-with-seal"><SectionSeal icon={Quote}/><span>{text.headers.glossary.title} {text.headers.glossary.highlight}</span></h1>
+          <h1 className="amh-title-with-seal"><SectionSeal icon={Quote}/><span>{text.headers.glossary.title} <span className="title-tail">{text.headers.glossary.highlight}</span></span></h1>
           <p className="project-lead">{poserLesChiffres(text.headers.glossary.desc)}</p>
         </div>
         <p className="glossary-intro">{L('Une même personne peut relever de plusieurs catégories, selon qu’elle est considérée par le droit ou par la statistique. Avant d’additionner des effectifs, il faut donc vérifier si les populations se recoupent.','The same person may fall into several legal or statistical categories. Before adding counts, it is necessary to establish whether the populations overlap.')}</p>
