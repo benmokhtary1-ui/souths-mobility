@@ -7,7 +7,7 @@ const equivalents=[
  ['residence','resider','resident','residents','residant','residants','vivre','vit','vivent','vivant','live','lives','living','reside','resides','residing'],
  ['africa','afrique','africain','africains','africaine','africaines','african','africans'],
  ['migrant','migrants','migrantes','migrante'],['migration','migrations'],
- ['majority','majorite']
+ ['majority','majorite','plupart','most']
 ];
 const aliases=new Map(equivalents.flatMap(group=>group.map(word=>[word,group[0]])));
 const canonical=t=>aliases.get(t)||t;
@@ -40,6 +40,20 @@ export function rankSearchItems(index,query,normalize){
   const names=nameMatch?new Set(f.aliases.flatMap(n=>words(normalize(n)))):null;
   const generic=new Set(['rgph','recensement','recensements','census','registre','register','source','sources','rapport','rapports','report','reports','donnees','data','fiche','profile','pays','country','statistiques','statistics']);
   const documentQuery=names&&(doc||demographic||economy||mobility||rights)?(String(query).match(/[\p{L}\p{N}]+/gu)||[]).filter(original=>{const t=normalize(original);return t.length>1&&!STOP.has(t)&&!generic.has(t)&&!names.has(t)&&t!==f.iso2;}).join(' ').slice(0,160):'';
-  return [{...f,rang:title===text||nameMatch||anchorExact?0:title.startsWith(text)?1:tokens.every(t=>contains(title,titleWords,t))?2:3,documentIntent:!!(nameMatch&&doc),profileAnchor,documentQuery,anchorExact:!!anchorExact}];
- }).sort((a,b)=>a.rang-b.rang||Number(b.anchorExact)-Number(a.anchorExact)||a.titre.length-b.titre.length);
+  // Rank a direct topic match above a passing mention in the source list.
+  let titleHits=0,phraseHits=0;
+  if(f.type==='affirmation'&&direct){
+   const titles=(f.claimTitles||[f.titre]).map(t=>words(normalize(t)));
+   const terms=new Set(titles.flat().map(canonical));
+   const hits=new Set(tokens.filter(t=>terms.has(t))).size;
+   if(hits>=2){
+    titleHits=hits;
+    // Compare adjacent wording within each language separately.
+    for(const parts of titles) for(let i=2;i<parts.length;i++){
+     if(text.includes(parts.slice(i-2,i+1).join(' ')))phraseHits++;
+    }
+   }
+  }
+  return [{...f,rang:title===text||nameMatch||anchorExact?0:title.startsWith(text)?1:tokens.every(t=>contains(title,titleWords,t))?2:3,titleHits,phraseHits,documentIntent:!!(nameMatch&&doc),profileAnchor,documentQuery,anchorExact:!!anchorExact}];
+ }).sort((a,b)=>a.rang-b.rang||Number(b.anchorExact)-Number(a.anchorExact)||b.titleHits-a.titleHits||b.phraseHits-a.phraseHits||a.titre.length-b.titre.length);
 }

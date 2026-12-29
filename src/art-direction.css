@@ -2,6 +2,21 @@
 .chapter-art { display:none }
 @layer chapter {
 @media screen {
+  #contenu :is(h1,h2,h3,h4,h5,h6), #secours h1 {font-style:normal!important}
+  :is(#contenu,#secours) :is(h1,h2,h3,h4,h5,h6) :is(em,i,.titre-reprise) {font:inherit!important;color:inherit!important}
+  #contenu .home-metric-grid {gap:0!important;border-bottom:1px solid var(--rule)}
+  #contenu .home-metric-grid .home-metric-tile {
+    border:0!important;border-top:1px solid var(--rule)!important;
+    border-radius:0!important;box-shadow:none!important;background:transparent!important;
+  }
+  #contenu .home-metric-grid .home-metric-tile:is(:hover,:focus-visible) {
+    background:color-mix(in srgb,var(--editorial-jade) 7%,var(--editorial-paper))!important;
+    box-shadow:inset 0 2px var(--editorial-bronze)!important;
+  }
+  #contenu .home-metric-value strong {font-variant-numeric:tabular-nums}
+  #contenu .amh-cover, #contenu .opening-data, #secours .amh-cover {border-radius:0!important}
+  :is(#contenu,#secours) #home-title span {font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+
   main#contenu {
     --etching:#103d33;
     --gilt:#f0cc93;
@@ -11,16 +26,16 @@
     position:relative!important;
     isolation:isolate;
     overflow:hidden!important;
-    background-color:#103d33!important;
-    background-image:linear-gradient(108deg,#102e27,var(--etching) 67%,#105542)!important;
+    background-color:var(--etching)!important;
+    background-image:none!important;
     border:0!important;
-    border-radius:.65rem!important;
+    border-radius:0!important;
     padding:clamp(1.3rem,2.35vw,2.25rem) 31% clamp(1.3rem,2.35vw,2.25rem) clamp(1.3rem,3vw,2.8rem)!important;
     text-align:left!important;
     color:#fffaf0!important;
     display:block!important;
   }
-  main#contenu :has(>.chapter-art) .amh-section-heading {
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) .amh-section-heading {
     display:block!important;
     max-width:none!important;
     margin:0!important;
@@ -39,31 +54,28 @@
     mask-image:linear-gradient(90deg,transparent,#000 14% 94%,transparent);
   }
   .chapter-art .pen { stroke-width:2; stroke-linecap:round }
-  main#contenu :is(:has(>.chapter-art),.fiche-tete) h1 {
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading,.fiche-tete) h1 {
     display:block!important;
     margin:0!important;
     padding:0!important;
     line-height:1.09!important;
-    font-size:clamp(2rem,3.1vw,3.2rem)!important;
+    font:650 calc(clamp(2rem,3vw,3rem)*var(--corps,1))/1.09 var(--sans,system-ui)!important;
+    letter-spacing:-.035em!important;
     color:#fffaf0!important;
     text-align:left!important;
     text-wrap:balance;
   }
-  main#contenu :has(>.chapter-art) h1 span {color:inherit!important}
-  main#contenu :has(>.chapter-art) h1 .titre-reprise {
-    color:var(--gilt)!important;
-    font:italic 500 1.06em/1.02 Georgia,serif!important;
-    letter-spacing:-.025em!important;
-  }
-  main#contenu :has(>.chapter-art) .amh-section-seal {display:none!important}
-  main#contenu :has(>.chapter-art) :is(p,p span,.essay-kicker) {
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) h1 span {color:inherit!important}
+
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) .amh-section-seal {display:none!important}
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) :is(p,p span,.essay-kicker) {
     color:#e3eee6!important;
     text-align:left!important;
     max-width:72ch!important;
     margin:.8rem 0 0!important;
     line-height:1.5!important;
   }
-  main#contenu :has(>.chapter-art) :is(a,mark,strong) {color:var(--gilt)!important;background:transparent!important}
+  main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) :is(a,mark,strong) {color:var(--gilt)!important;background:transparent!important}
   main#contenu .fiche-tete {min-height:8.5rem!important;align-content:center}
   main#contenu .fiche-tete::after {
     content:"";position:absolute;inset:0 0 0 55%;pointer-events:none;
@@ -87,7 +99,7 @@
   main#contenu .claim-heading .citation-examinee {margin-block:1.1rem!important}
   main#contenu .library-reference-list .fiche-nature span:last-child {
     color:var(--editorial-jade)!important;
-    font:italic 1.45rem Georgia,serif!important;
+    font:600 1.16rem var(--sans,system-ui)!important;
   }
   main#contenu :is(.glossary-definition,.library-reference-list>*,.profile-observation,.fiche-releve-ligne) {
     transition:background-color .2s,box-shadow .2s;
@@ -103,11 +115,11 @@
     main#contenu .chapter-art {
       width:26%!important;top:.35rem;height:4.4rem!important;
     }
-    main#contenu :is(:has(>.chapter-art),.fiche-tete) h1 {
-      font-size:clamp(1.5rem,5.9vw,2rem)!important;
+    main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading,.fiche-tete) h1 {
+      font-size:calc(clamp(1.5rem,5.9vw,2rem)*var(--corps,1))!important;
       hyphens:auto;overflow-wrap:anywhere;
     }
-    main#contenu :has(>.chapter-art) h1 {padding-right:23%!important;min-height:3.6rem;align-content:center}
+    main#contenu :is(.page-bandeau,.amh-intro-panel,.project-intro-heading):has(>.chapter-art) h1 {padding-right:23%!important;min-height:3.6rem;align-content:center}
     main#contenu .fiche-tete {min-height:6rem!important;padding:1rem 26% 1rem .85rem!important}
     main#contenu .fiche-tete>div {gap:.65rem!important}
     main#contenu .claim-result--plate:has(>figure) {display:flex!important;flex-direction:column!important}
@@ -123,11 +135,10 @@
 @keyframes engrave {from{stroke-dasharray:1100;stroke-dashoffset:1100}to{stroke-dasharray:1100;stroke-dashoffset:0}}
 @keyframes plate-rise {from{translate:0 8px}to{translate:0 0}}
 
-
 @media screen and (min-width:1024px) {
   main#contenu .home-story {grid-template-rows:auto 1fr!important;row-gap:1rem!important}
   main#contenu .home-story .home-proof {grid-row:1 / 3!important;grid-column:2!important}
-  main#contenu .home-story .home-use {grid-column:1!important;grid-row:2!important;display:block!important;align-self:end!important}
+  main#contenu .home-story .home-use {grid-column:1!important;grid-row:2!important;display:block!important;align-self:start!important}
   main#contenu .home-use .home-note-actions {margin-top:.85rem!important}
 }
 }

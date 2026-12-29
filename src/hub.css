@@ -51,27 +51,13 @@
   .hub-language option { color:#101e2c; background:white }
   .hub-language:focus-within, .hub-tabs .nav-tab:focus-visible { outline:2px solid #96f0dc; outline-offset:-3px }
   .hub-sections { display:flex; align-items:center; max-width:80rem; margin-inline:auto; padding-inline:1rem }
-  .hub-tabs { display:flex; overflow-x:auto; scrollbar-width:none; min-width:0; gap:.18rem; margin-inline:auto; padding-block:.35rem }
-  .hub-tabs::-webkit-scrollbar { display:none }
-  .hub-tabs .nav-tab { text-decoration:none; display:flex; flex:none; align-items:center; gap:.5rem; color:#c6d2db; font-size:.91rem; font-weight:550;
-    line-height:1.25; white-space:nowrap; min-height:2.6rem; padding:.65rem .93rem; border-radius:.72rem }
-  .hub-tabs .nav-tab svg { color:#95aeC0 }
-  .hub-tabs .nav-tab[aria-current="page"] { color:#abf7e7 !important; background:#76ead71b !important }
-  .hub-tabs .nav-tab[aria-current="page"] svg { color:inherit }
-  .hub-tabs .nav-tab[aria-current="page"]::after { display:none }
+
   .nav-chrome :is(.recherche-panneau,.prefs-panneau) {
     color:var(--ink); border:1px solid var(--rule); border-radius:1rem;
     box-shadow:0 18px 50px #06132638; max-height:calc(100dvh - 6rem); overflow:auto; overscroll-behavior:contain;
   }
   .recherche-panneau .recherche-champ { font-size:1rem; color:var(--ink) }
   .recherche-panneau .recherche-liste { max-height:none }
-  .hub-index { position:fixed; inset-inline-end:1.15rem; bottom:calc(1.1rem + env(safe-area-inset-bottom)); z-index:35; color:var(--ink) }
-  .hub-index > button {
-    display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:.72rem 1.1rem;
-    border-radius:2rem; background:#142b40; border:1px solid #ffffff35; color:white; box-shadow:0 6px 16px #05152f21;
-    font:600 .94rem/1.3 var(--sans);
-  }
-  .hub-index > button:hover { background:#22506a }
 
   /* Opening spreads and the Atlas */
   #contenu :is(.page-bandeau,.scene-flux) { border-radius:1.25rem !important; isolation:isolate }
@@ -105,11 +91,9 @@
   footer { padding-bottom:4.6rem !important }
 }
 @media screen and (max-width:72rem), screen and (max-width:80rem) and (orientation:portrait) {
-  .hub-tabs { margin:0; flex:1 }
+
   .hub-sections { padding-inline:clamp(.7rem,3vw,2rem) }
-  .hub-tabs .nav-tab:not([aria-current]) { display:none }
-  .hub-tabs .nav-tab[aria-current] { min-width:0; flex-shrink:1; white-space:normal; text-align:start; padding-inline:.77rem; font-size:.93rem }
-  .hub-tabs .nav-tab[aria-current] svg { flex:none }
+
 }
 @media screen and (max-width:53.125rem) {
   .nav-chrome :is(.prefs,.recherche,.barre-outils) { position:static }
@@ -129,11 +113,9 @@
   .nav-chrome .barre-outils :is(.prefs-btn,.recherche-btn) > :is(span,kbd), .hub-language > svg:first-child { display:none }
   .nav-chrome .barre-outils :is(.prefs-btn,.recherche-btn) svg { width:1.1rem; height:1.1rem }
   .hub-language { padding-inline:.55rem; gap:.18rem }
-  .hub-tabs .nav-tab { min-height:2.5rem; padding:.45rem .72rem }
-  .hub-tabs svg { display:none }
+
   #contenu .page-bandeau p { hyphens:none !important; font-size:calc(1rem * var(--corps)) !important; line-height:1.53 !important }
-  .hub-index > button { font-size:.87rem; padding:.65rem .85rem }
-  .hub-index { inset-inline-end:.75rem; bottom:calc(.75rem + env(safe-area-inset-bottom)) }
+
   #contenu .page-bandeau:not(.hub-front) { padding:1.3rem !important }
   #contenu .bascule-groupe:not(.grid) { justify-content:flex-start }
   #contenu .bascule-groupe > .flex-1 { flex:1 1 7rem }
@@ -142,7 +124,6 @@
   html:focus-within, html { scroll-behavior:auto !important }
   #contenu :is(.hub-card,.cta,.couche-btn,.bascule), .nav-chrome .nav-tab { transition:none !important; transform:none !important }
 }
-
 
 /* Shared editorial vocabulary. Status colours stay independent of section colours. */
 @media screen {
@@ -197,7 +178,6 @@
 @media print {
   .provenance-plus { display:none !important }
 }
-
 
 @media screen {
   .reader[role=dialog] { background:#081827b8 !important; padding:clamp(.5rem,2vh,1.4rem) }
@@ -373,9 +353,7 @@
   }
   #contenu .carte-continent > aside { border-radius:1rem; box-shadow:0 9px 25px -18px #042e48aa }
   #contenu .carte-continent > aside[data-compare=true] { border-top:3px solid var(--accent)!important }
-  .hub-index { display:flex; align-items:center; gap:.4rem }
-  .hub-index > .chapter-next { width:2.8rem; height:2.8rem; padding:0; color:#a7ffce }
-  .hub-index > button bdi { color:#abeacc; font-size:.8em; font-variant-numeric:tabular-nums }
+
   .compare-bars { margin:.65rem auto 1.5rem; font-variant-numeric:tabular-nums }
   .compare-header,.compare-header button,.filter-clear { display:flex; align-items:center; gap:.5rem; color:var(--accent-deep); font-size:.87rem }
   .compare-header { justify-content:space-between; background:var(--accent-soft); padding:.5rem .85rem; border-radius:.75rem; min-height:3rem; margin-bottom:.3rem }
@@ -418,12 +396,11 @@
   #contenu a[data-reference], #contenu .glossaire-rubrique, .hub-index .chapter-next svg, #contenu .compare-line, .reader .fiche-bloc {
     transition:translate .28s, border-color .26s, box-shadow .26s, background-color .25s }
   #contenu a[data-reference]:is(:hover,:focus-visible), #contenu .glossaire-rubrique:hover { translate:0 -4px }
-  .hub-index .chapter-next:hover svg { translate:0 3px }
+
   #contenu .compare-gap,#contenu .panneau-pays { animation:hub-focus .24s ease-out }
   #contenu .atlas-bins button { transition:translate .22s, background .22s }
   #contenu .atlas-bins button:is(:hover,[aria-pressed=true]) { translate:0 -3px }
-  /* Reading geometry is stable: data cards, bars and maps do not shift
-     or change apparent magnitude as they enter the viewport. */
+
   .reader .fiche-tete::before { pointer-events:none }
 
 }

@@ -1,15 +1,11 @@
-/* The opening essay and the Atlas preview share system.css tokens. */
 @media screen {
-  #contenu .opening-view {position:relative; display:grid; min-width:0; justify-items:center; gap:.85rem}
+
   #contenu .opening-art {width:100%; height:clamp(17rem,24vw,22rem); pointer-events:none; overflow:visible; display:block}
   #contenu #home-comparison {width:100%; min-width:0}
   #contenu #home-comparison[hidden] {display:none}
   #contenu .essay-kicker {display:flex;gap:.65rem;align-items:center;color:var(--accent-deep);font-weight:600;font-size:var(--compact-size)}
   #contenu .essay-kicker::before {content:"";width:1.9rem;height:2px;background:var(--accent)}
-  #contenu .essay-actions {display:flex;gap:.15rem;flex-wrap:wrap;flex-direction:column;align-items:start;margin-top:.75rem}
-  #contenu .essay-jump {display:inline-flex;align-items:center;gap:.55rem;color:var(--accent-deep);text-align:start;font-weight:600;font-size:var(--compact-size);line-height:1.4;padding:.4rem 0}
-  #contenu .essay-jump:hover {text-decoration:underline;text-underline-offset:.21em}
-  #contenu .essay-jump svg {flex-shrink:0}
+
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   #contenu .opening-art {transform:translate(var(--scene-x,0),var(--scene-y,0)); transition:transform .45s ease-out;animation:opening-enter 1s ease-out both}
@@ -21,13 +17,12 @@
 }
 @media screen and (max-width:850px) {
   #contenu .opening-art {height:clamp(11rem,46vw,15rem)}
-  #contenu .opening-view {gap:.6rem}
+
   #contenu .essay-margin {display:contents}
-  #contenu .essay-actions {order:1;margin:0;flex-direction:row;gap:.1rem 1.25rem}
-  #contenu .essay-jump {min-height:2.65rem}
+
 }
 @media print {
-  .opening-view,.essay-actions {display:none!important}
+
 }
 
 /* AMH narrative prototype: same content and routes, evidence given visual priority. */
@@ -93,9 +88,6 @@
   html[data-theme=nuit] .proof-timeline::before {background:var(--rule);}
 }
 
-/* Editorial mission first; let readers choose one evidence story rather than
-   facing four statistical blocks in succession. All chapter content remains
-   in the DOM and the print/PDF edition. */
 @media screen {
   #contenu .mission-intro {margin-block:0!important;padding-block:1.2rem!important}
 }
@@ -113,10 +105,6 @@
   .proof-threshold {margin-top:.7rem;padding-top:.65rem}
 }
 
-/* Obsidian and bronze: a physical-looking atlas plate, not a second chart.
-   The front face is the continuous existing geographic silhouette; all
-   lighting is material styling only. The metric and its denominator stay
-   together; both remain independent of the decorative object. */
 @media screen {
   html body main#contenu[data-section=home] .opening-data {
     container-type:inline-size;position:relative;isolation:isolate;
@@ -164,8 +152,6 @@
   #contenu .opening-data-focus {grid-template-columns:1fr;}
 }
 
-/* A project essay first, a guide second. No dashboard controls or hidden
-   chapters in the landing article, and the full edition reads continuously. */
 @media screen {
   html body #contenu[data-section=home] .project-intro {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.75fr);gap:clamp(1rem,4.4vw,3.6rem);padding:clamp(1.2rem,3.2vw,2.4rem) clamp(.8rem,2.5vw,1.8rem);border-block-start:2px solid var(--journey-bronze);background:linear-gradient(115deg,var(--paper-raised),color-mix(in srgb,var(--paper-sunk) 28%,var(--paper-raised)));border-block-end:1px solid var(--rule);scroll-margin-block-start:var(--hub-chrome-offset)}
   #contenu .project-intro-heading {display:grid;align-content:start;gap:.6rem;min-width:0}
@@ -179,8 +165,7 @@
   html body #contenu .project-analysis .project-lead {font-size:1.12rem!important;line-height:1.55!important;color:var(--ink)!important;max-width:72ch!important}
   #contenu .project-context,#contenu .project-chapter-copy {display:grid;align-content:start;gap:.65rem}
   #contenu .project-analysis p {margin:0!important;line-height:1.65!important;color:var(--ink-soft);max-width:74ch}
-  #contenu .project-chapter-copy h2 {margin:0!important}
-  #contenu .project-chapter-copy .chapter-no {margin:0;color:var(--journey-bronze-ink)}
+
   #contenu .project-chapter-source {grid-column:1/-1}
   #contenu .project-analysis .chapter-figure .proof-limit {font-size:var(--reference-size)!important;margin-top:.75rem!important}
 }
@@ -192,8 +177,6 @@
   .project-back,.project-analysis-link {display:none!important}
 }
 
-/* The hero introduces the project; it no longer acts as a miniature dashboard.
-   Keep the geographic silhouette, but leave the opening note visible promptly. */
 @media screen {
   #contenu .opening-data-focus {margin:.35rem 0 .5rem}
   #contenu .opening-data-number {margin-block:0 .35rem}
@@ -212,8 +195,6 @@
   html body #contenu[data-section] .claim-selects label:last-child {grid-column:1/-1}
 }
 
-/* The title is not a tall empty sidebar: a magazine-style text measure
-   uses the available desktop width, while the phone keeps a single column. */
 @media screen {
   html body #contenu[data-section=home] .project-intro {grid-template-columns:minmax(0,1fr);gap:.85rem}
   html body #contenu[data-section=home] .project-intro-heading h2 {font-size:calc(clamp(1.65rem,2.45vw,2.2rem)*var(--corps,1))!important}
@@ -225,8 +206,6 @@
   #contenu .project-intro-text p {break-inside:auto}
 }
 
-/* Framing is an editorial essay, never split into newspaper columns or
-   independent cards. Data figures are a consolidated evidence plate. */
 @media screen {
   html body #contenu[data-section=home] .project-intro {
     display:block;padding:clamp(1.25rem,4vw,2.8rem) clamp(1rem,5.5vw,4.2rem)!important;
@@ -263,8 +242,6 @@
   #contenu .framing-essay,#contenu .framing-method {gap:.9rem}
 }
 
-/* Final editorial finishing: one strong title, a reader's measure,
-   discreet inline references and a single jump to the method. */
 @media screen {
   html body #contenu .framing-essay .project-lead,
   html body #contenu .framing-method .project-lead {text-align:start!important;line-height:1.55!important;max-width:72ch!important}
@@ -276,9 +253,7 @@
   #contenu .framing-inline-source {color:var(--accent-deep);font-size:.86em;white-space:normal;text-decoration:underline;text-underline-offset:.16em}
   #contenu .framing-cites {display:inline-flex;gap:.13rem;vertical-align:super;margin-inline-start:.18rem;font-size:.73em;line-height:1;white-space:normal}
   #contenu .framing-cites a {display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;min-height:1.35em;color:var(--accent-deep);font-weight:700;text-decoration:underline;text-underline-offset:.14em}
-  #contenu .framing-evidence-block {display:grid;gap:.8rem}
-  #contenu .framing-evidence-block>header {padding-block:.7rem;border-block-start:1px solid var(--rule)}
-  #contenu .framing-evidence-block>header h2 {margin:.1rem 0 0!important}
+
   #contenu .framing-evidence-item {display:grid;grid-template-rows:1fr auto;gap:.4rem;min-width:0}
   #contenu .framing-figure-ref {color:var(--ink-mute);font-size:var(--compact-size);padding-inline:.35rem}
   #contenu .framing-references {width:100%;margin-inline:auto;padding-block:.7rem;border-block-start:1px solid var(--rule)}
@@ -293,8 +268,6 @@
   #contenu .framing-cites a {min-width:1.7em;min-height:1.7em}
 }
 
-/* A slightly wider reading measure, references aligned with the two evidence
-   columns, and the institutional signature in one light jade panel. */
 @media screen {
   #contenu .framing-essay>header,#contenu .framing-method>header,
   #contenu .framing-copy,#contenu .framing-conventions {max-width:94ch}
@@ -354,7 +327,6 @@
   #contenu .framing-references ol {column-gap:0}
 }
 
-
 @media screen {
   #contenu .identity-publication-year {color:var(--ink-soft)}
   #contenu .identity-publication-row[data-featured=true] {position:relative}
@@ -371,7 +343,6 @@
 @media screen and (max-width:480px) {
   #contenu .identity-publication-row {gap:.5rem}
 }
-
 
 /* The three resource views use the same editorial header and search measure. */
 @media screen {
@@ -402,8 +373,6 @@
   #contenu .framing-copy .framing-passage-title {font-size:1.2rem;line-height:1.35;font-weight:650;color:var(--accent-deep);margin:1rem 0 .35rem;padding:0}
 }
 
-/* Task 9: adjacent live citations need individual touch targets, while
-   remaining typographically attached to the paragraph they document. */
 @media screen {
   html body #contenu .framing-cites {
     display:inline-flex;flex-wrap:wrap;gap:.18rem;max-width:100%;
@@ -419,8 +388,6 @@
   }
 }
 
-/* Long reading: a steady editorial measure, with citations at the relevant
-   figure rather than cryptic detached numbers. Keep the complete bibliography. */
 @media screen {
   #contenu .framing-evidence-item{grid-template-rows:1fr}
   #contenu .framing-evidence-item .framing-figure-ref{padding:.45rem 0 0;border-top:1px solid var(--rule);margin-top:.45rem}
@@ -456,8 +423,6 @@
   #contenu .reading-guide-lines li+li {margin-top:.25rem}
 }
 
-/* One practical guide replaces the duplicated home journey. The old fragment
-   remains on its real, visible heading; supporting figures sit in the argument. */
 @media screen {
   html body #contenu[data-section=home] #reading-guide-title #parcours {display:inline-block;width:auto;padding:0!important;scroll-margin-block-start:calc(var(--hub-chrome-offset) + 1rem)}
   #contenu .framing-passage>.framing-evidence-item {margin:.8rem 0 1.1rem}

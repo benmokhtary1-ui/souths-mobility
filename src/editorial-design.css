@@ -17,7 +17,7 @@ html body main#contenu[data-section] header.page-bandeau:not(.hub-front) .relati
 html body main#contenu[data-section=home] .project-intro{background:var(--editorial-plate)!important;border-block-start:3px solid var(--editorial-bronze)!important;padding:clamp(.85rem,2.3vw,1.8rem)!important;border-block-end:1px solid var(--editorial-line)!important;box-shadow:none!important}
 html body main#contenu[data-section=home] .project-intro :is(.project-intro-heading,.project-intro-copy,.project-intro-text){margin-inline:0!important;max-width:none!important;width:100%}
 html body main#contenu[data-section=home] .project-intro-heading h2{font-size:calc(clamp(1.55rem,2.7vw,2.2rem)*var(--corps,1))!important;line-height:1.14!important;color:var(--ink)!important;margin:0!important}
-#contenu[data-section=home] .opening-first-proof{display:inline-flex;align-items:center;gap:.4rem;color:var(--editorial-jade);font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:.18em}
+
 html body main#contenu[data-section=home] .project-intro-text{column-count:1!important;column-rule:0}
 html body main#contenu[data-section=home] .home-proof .opening-data{padding:clamp(.8rem,1.8vw,1.3rem)!important;background:#153b31!important;border:1px solid #57806c!important;border-radius:var(--editorial-radius)!important}
 html body main#contenu[data-section=home] .home-proof .opening-data-focus{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)!important;gap:.6rem!important;min-height:0}
@@ -83,7 +83,7 @@ html body main#contenu[data-section] .coverage-disclaimer{background:var(--accen
 @media screen and (min-width:900px){
 #contenu[data-section=home] .project-intro-text{grid-area:1/1}
 html body main#contenu[data-section=home] .home-proof{grid-area:1/2;margin:0!important}
-#contenu[data-section=home] .opening-first-proof{position:absolute;inset-inline-end:0;inset-block-end:0}
+
 #contenu .profile-measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem}
 #contenu .profile-measures .fiche-releve-ligne{padding:.65rem .1rem!important}
 #contenu .profile-measures .fiche-releve-ligne:last-child{border-bottom:1px solid var(--editorial-line)!important}
@@ -94,8 +94,7 @@ html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .a
 }
 @media screen and (max-width:600px){
 html body .nav-chrome>.border-b>div{height:3.5rem!important}
-html body .nav-chrome .hub-tabs{padding-block:.15rem!important}
-html body .nav-chrome .hub-tabs .nav-tab{min-height:44px!important;padding:.3rem .2rem!important}
+
 #contenu .wide-theme-label{display:none}#contenu .narrow-theme-label{display:inline}
 html body main#contenu[data-section] .mobility-subnav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.25rem!important}
 html body main#contenu[data-section] .mobility-subnav>.couche-btn{min-height:44px!important;min-width:0;font-size:.78rem!important;line-height:1.2!important;padding:.3rem .1rem!important;white-space:normal}
@@ -137,8 +136,6 @@ html body main#contenu[data-section=evidence] .claim-filter-disclosure>summary{m
  html body .skip-link:focus-visible{outline:2px solid #d5a96b!important;outline-offset:2px!important}
 }
 
-/* Cycle II, pass 4 — short visible rail, true individual source targets and
-   adaptive reading controls. Full route names remain in accessible labels. */
 @media screen {
   .nav-mobile-abbrev{display:none}
   html body #contenu .profile-measures .national-compact-source {
@@ -174,10 +171,7 @@ html body main#contenu[data-section=evidence] .claim-filter-disclosure>summary{m
   html body nav.nav-chrome>.border-b>div{height:3.45rem!important;padding-inline:.65rem!important}
   html body .nav-chrome .marque-accueil{transform:scale(.76);transform-origin:left center}
   html body .nav-chrome .hub-sections{padding:.1rem .25rem .18rem!important}
-  html body .nav-chrome .hub-tabs{display:grid!important;grid-template-columns:minmax(0,.98fr) minmax(0,.73fr) minmax(0,1.01fr) minmax(0,1.25fr) minmax(0,.92fr)!important;gap:.12rem;padding-block:0!important}
-  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=home]{display:none!important}
-  html body .nav-chrome .hub-tabs .nav-tab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.08rem!important;min-height:44px!important;padding:.14rem .06rem!important}
-  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=about]>span:not(.nav-mobile-label),html body .nav-chrome .hub-tabs .nav-tab>svg{display:none!important}
+
   html body #contenu[data-section] .source-list .provenance-item {display:flex!important;margin:.12rem 0!important}
   html body #contenu[data-section=about] .resource-subnav {display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.24fr) minmax(0,.94fr)!important;gap:.22rem!important}
   html body #contenu[data-section=about] .resource-subnav .couche-btn {font-size:.8rem!important;hyphens:auto;overflow-wrap:normal!important;padding-inline:.12rem!important}
@@ -185,21 +179,18 @@ html body main#contenu[data-section=evidence] .claim-filter-disclosure>summary{m
   html body main#contenu.reader.profile-page .profile-tabs.profile-three>button{padding:.3rem .14rem!important;hyphens:auto;overflow-wrap:break-word!important;min-height:44px}
 }
 @media screen and (max-width:360px){
- html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=governance] .nav-mobile-abbrev{display:block!important;font-weight:650;font-size:.75rem;line-height:1.16}
+
  html body main#contenu.reader.profile-page .profile-tabs.profile-three{padding-inline:.35rem!important;gap:.18rem;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.05fr)!important}
  html body main#contenu.reader.profile-page .profile-tabs.profile-three>button{padding-inline:.10rem!important;font-size:.79rem!important}
 }
 html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-tabs.profile-three>button{font-size:var(--compact-size)!important;hyphens:auto;overflow-wrap:break-word!important}
-/* A number is one value: do not strand a final digit in the 320px grand-text
-   view. The label can wrap, but the numeric column fits the intact value. */
+
 @media screen and (max-width:430px){
  html body #contenu .profile-measures .fiche-releve-ligne{grid-template-columns:minmax(0,1fr) minmax(6.8rem,max-content)!important}
  html body #contenu .profile-measures .fiche-releve-ligne dd>span{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
  html body #contenu .profile-measures .fiche-releve-ligne dd>small{max-width:8.5rem;white-space:normal!important;overflow-wrap:anywhere}
 }
 
-/* Finishing pass: shared reading margin, clear hierarchy of controls, and
-   useful white space between the navigation and the evidence itself. */
 @media screen {
  :root{--amh-gutter:clamp(1.15rem,3.15vw,2.85rem)}
  html body main#contenu[data-section] header.page-bandeau:not(.hub-front){
@@ -252,8 +243,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* Opening sentence is the first row on every reading width. Both columns
-   that follow it are one composition, never a displaced antecedent. */
 /* A source next to a proof is part of its reading line, not a new panel. */
 @media screen {
  html body #contenu .story-proof-source{display:inline-flex;align-items:center;min-height:24px;line-height:1.3;text-decoration:underline;text-underline-offset:.14em;overflow-wrap:anywhere}
@@ -289,12 +278,9 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu .atlas-panel-actions .panneau-fiche{white-space:nowrap;min-width:max-content;gap:.45rem}
 }
 
-/* Reading finish: let dense documentary material breathe without enlarging
-   decorative panels. Each comparison keeps intact numbers and definitions. */
 @media screen {
  :root {--amh-gutter:clamp(1.2rem,3.3vw,3rem)}
- /* Programmatic anchors and keyboard focus may land on an entire section.
-    The general pill radius is inappropriate for a heading or reading pane. */
+
  html body #contenu :is(section,article,div,main,aside,figure,header,nav)[tabindex]:not([role=button]):focus-visible,
  html body #contenu :is(h1,h2,h3,h4,h5,h6)[tabindex]:focus-visible{
    border-radius:.25rem!important;
@@ -304,9 +290,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu .fiche-tete #country-name:focus-visible{
    outline-color:#b7eed2!important;outline-offset:3px!important;
  }
- /* Study chapters have a distinct opening line, not a large empty banner.
-    Keep the existing ruled cards and their analytical colour, and leave the
-    body, figures, and source rows at their natural reading width. */
+
  html body main#contenu[data-section] .chapitre-corps>section.bg-white>div:first-child:has(>h3).border-b{
    padding-block:.95rem .85rem!important;
  }
@@ -322,8 +306,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section] .chapitre-corps>section.bg-white>div.border-b:has(>h3)+div>p{
    max-width:105ch;
  }
- /* A long register is a reading surface, not a collection of title boxes.
-    Give country names, their observation counts and citations distinct rhythm. */
+
  #contenu .national-country-card>header{padding-block-end:.65rem}
  #contenu .national-country-card>header h3{margin:0!important;line-height:1.26!important}
  #contenu .country-register-measures small{line-height:1.42}
@@ -362,18 +345,12 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .national-country-card{padding:.75rem}
 }
 
-/* Deep comparison links focus the heading, not the full tall card.
-   Preserve a visible keyboard target without framing an entire panel. */
 @media screen {
   #contenu :is(#national-comparison,#comparateur) :is(h2,h3):focus-visible {
     outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:4px;
   }
 }
 
-/* Bibliographic reading should use the same measure as the glossary. The
-   outer Glossary wrapper is a flex stack because its inner view uses
-   display:contents; its former 40px gaps visually disconnected the scope,
-   search and results. This changes spacing only, not their interaction. */
 @media screen {
  html body main#contenu[data-section=about] .space-y-8:has(>div>.glossary-heading){
    --resource-reading-measure:64rem;
@@ -387,8 +364,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=about] .glossary-search{
    gap:.55rem!important;
  }
- /* One link affordance across the resources and its citations. The entire
-    existing library entry remains clickable; the title tells the reader so. */
+
  html body #contenu[data-section=about] .library-reference-list>a[data-reference]>div:not(.fiche-nature)>span{
    color:var(--editorial-jade)!important;text-decoration:underline;
    text-decoration-thickness:.06em;text-underline-offset:.16em;
@@ -399,8 +375,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu[data-section=about] .library-reference-list>[data-reference]>.fiche-nature>span:first-child{
    color:var(--journey-bronze-ink)!important;
  }
- /* Exports are adjacent to their heading, not a separated page block. The
-    PDF call to action keeps the same jade identity on every page. */
+
  html body #contenu .page-downloads .download-actions{
    margin-block-start:.35rem!important;
  }
@@ -447,8 +422,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    grid-template-columns:minmax(0,1fr)
  }
 }
-/* The emblem in the footer matches the very same dark jade brand in the
-   navigation and the PDF. Previously the unscoped footer inherited slate. */
+
 @media screen{
  html body footer{
    --mqs-voile:#305349;--mqs-filet:#5f937e;--mqs-bas:#79b69b;
@@ -456,10 +430,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* One grid, one reading axis. The earlier 54rem / 64rem / 69rem /
-   76ch wrappers made adjoining sections appear to belong to different sites.
-   The shell governs all page edges; a prose measure governs only the running
-   text inside it. Graphs, comparison grids and tables retain the full shell. */
 @media screen {
  :root {
    --amh-shell:80rem;
@@ -500,8 +470,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=about] .library-heading{
    padding:1rem 0 .8rem!important;
  }
- /* The same hierarchy for all informational headings. The opening of the
-    homepage is the lone editorial masthead; country names remain prominent. */
+
  html body main#contenu[data-section] header.page-bandeau:not(.hub-front) h1,
  html body main#contenu[data-section=about] :is(.framing-essay,.framing-method,.library-heading) h1{
    font-size:calc(clamp(1.7rem,2.75vw,2.5rem)*var(--corps,1))!important;
@@ -513,8 +482,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=about] .hub-identity-panel .brand-study h3{
    font-size:var(--amh-h3)!important;line-height:var(--amh-heading-line)!important;
  }
- /* Flat sections separate the subject from its evidence. A single pale
-    evidence surface is retained rather than nesting it in a second card. */
+
  html body main#contenu[data-section] .section-story{
    padding:.8rem 0!important;gap:1rem!important;
    border:0!important;border-block:1px solid var(--editorial-line)!important;
@@ -534,8 +502,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section] .chapitre-corps>section.bg-white:has(>div:first-child.border-b>h3)>div:first-child.border-b+div{
    padding-inline:0!important;
  }
- /* The glossary already groups each family. Do not draw a second frame
-    around its list of disclosure rows. The accordion controls stay intact. */
+
  html body main#contenu[data-section=about] .glossary-collection,
  html body main#contenu[data-section=about] .hub-identity-panel{
    padding:1rem 0!important;border:0!important;border-block-start:1px solid var(--editorial-line)!important;
@@ -596,8 +563,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=mobilites] section.evidence-panel:has(>h2)>h2{
    margin-block:0 .35rem!important;
  }
- /* All running explanation follows one text measure, even when a chart or
-    a documentary chapter takes the wider page grid. */
+
  html body main#contenu[data-section] :is(.section-reading,.reading-conclusion,.editorial-continuous,.mobility-remittance-analysis,.labour-policy-reading) p:not(.surtitre,.note-source,.sr-only){
    max-width:var(--prose-measure)!important;margin-inline-start:0!important;margin-inline-end:auto!important;
  }
@@ -610,9 +576,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* Extend the existing narrow-screen disclosure grammar to wide reading.
-   A disclosure still has its native summary, chevron, focus and content,
-   but its frame no longer introduces an arbitrary inner reading margin. */
 @media screen{
  html body main#contenu[data-section] :is(details.editorial-depth,details.hub-guide,details.hub-disclosure):not(.regional-corridor-matrix){
    border:0!important;border-block-end:1px solid var(--editorial-line)!important;
@@ -631,8 +594,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* Final visual polish: no decorative masthead texture, no double card
-   around the labour evidence, and an ordinary reading weight for the guide. */
 @media screen{
  html body #contenu[data-section=mobilites] #labour-series.evidence-panel{
    background:transparent!important;border:0!important;
@@ -643,17 +604,13 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    margin-block:0 .35rem!important;
  }
 }
-/* A guide item is a sentence with an inline destination label, not a
-   stand-alone full-width link followed by an orphaned colon. */
+
 @media screen{
  html body #contenu .project-reading-guide .reading-guide-lines li>a[href]{
    display:inline!important;
  }
 }
 
-/* Information has three distinct jobs: the observation, its reference,
-   and the explanation of its scope. Keep documentary references attached
-   to the observation, not styled like a new card or a new chapter. */
 @media screen{
  html body :is(main#contenu[data-section],main#contenu.reader) .provenance{
    border-radius:0!important;
@@ -677,8 +634,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
    display:block;flex:1 1 100%;margin:.15rem 0 0;
    line-height:1.45!important;color:var(--ink-mute)!important;
  }
- /* Readers should distinguish a path to a document from a plain note,
-    even when the original link is embedded in a caption or limitation. */
+
  html body :is(main#contenu[data-section],main#contenu.reader) :is(.story-proof-source,.note-source>a,.note-source>span>a){
    color:var(--accent-deep)!important;font-weight:600!important;
    text-decoration:underline!important;text-decoration-thickness:.06em;
@@ -691,9 +647,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body :is(main#contenu[data-section],main#contenu.reader) .note-source>a:focus-visible{
    outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:.15rem;
  }
- /* On wide pages, the table instruction line has the same edge as the
-    caption. On a phone it wraps within the reading column, even though the
-    cells deliberately extend into the horizontal scroll area. */
+
  html body #contenu .deposit-scroll .deposit-matrix>caption{
    text-align:start!important;
    max-inline-size:calc(100vw - var(--amh-gutter) - var(--amh-gutter));
@@ -711,10 +665,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* A Story has a title, documented observation and interpretation. Their DOM,
-   visual and keyboard sequence is identical: title, interpretation, proof/source.
-   The general explanation leads into the documentary evidence on both
-   desktop and mobile. */
 @media screen{
  html body main#contenu[data-section] .section-story:has(>.story-heading){
    grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;
@@ -743,7 +693,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 /* Homepage: one editorial spread, not two competing dark mastheads. */
 @media screen {
   html body #contenu[data-section=home] .home-landing{display:grid;gap:clamp(1.25rem,3vw,2.25rem)}
-  #contenu[data-section=home] .home-hero-copy{min-width:0}
+
   #contenu[data-section=home] .home-primary{background:var(--accent-deep);color:var(--paper-raised)!important;padding:.6rem 1rem;border:1px solid var(--accent-deep);border-radius:.42rem;font-weight:650;text-decoration:none}
   #contenu[data-section=home] .home-primary:hover{filter:brightness(1.06)}
   html[data-lecture-theme=nuit] body #contenu[data-section=home] .home-primary{background:#b4ebcd;color:#153b31!important;border-color:#b4ebcd}
@@ -825,8 +775,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .atlas-measure-list dd>small,#contenu .panneau-pays dd>.atlas-panel-source{display:block;font-weight:400;margin-top:.16rem}
 }
 
-/* Country identity: complete, flat silhouette within the header, never a
-   clipped background. Keep the three actual thematic views and direct tools. */
 @media screen {
  html body main#contenu.reader.profile-page .fiche-tete:has(.fiche-tete-silhouette){
    display:grid!important;grid-template-columns:minmax(0,1fr) clamp(3.7rem,10vw,7rem);gap:.65rem;
@@ -865,8 +813,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu.reader.profile-page .fiche-tete:has(.fiche-tete-silhouette){grid-template-columns:minmax(0,1fr) minmax(3.1rem,20%);gap:.25rem}
 }
 
-/* Center the essay as a reading column; short headings and lead centered,
-   continuous prose set to a readable line length rather than the full shell. */
 @media screen {
   html body main#contenu[data-section=about] .framing-essay>header,
   html body main#contenu[data-section=about] .framing-essay :is(.framing-copy,.framing-references){
@@ -894,8 +840,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen and (min-width:851px){
 }
 
-/* Match the enlargement of the corridor map without changing choropleth
-   colours, quantile boundaries, current selection or regional camera. */
 @media screen{
  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent>svg[data-cadre=continent]{
    height:clamp(26rem,64vh,36rem)!important;padding:.6rem 0!important
@@ -913,8 +857,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* Legal material: read the finding first, then expand the exact provision
-   or session chronology without losing source links or print coverage. */
 @media screen{
   html body main#contenu[data-section=governance] .treaty-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(.6rem,1.9vw,1.2rem);padding:.6rem 0}
   html body main#contenu[data-section=governance] .treaty-art .editorial-depth{border-block-start:0!important;margin:0!important}
@@ -949,8 +891,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
   html body main#contenu[data-section=governance] .deposit-matrix th:nth-child(5) .matrix-compact-label{font-size:.61rem!important;letter-spacing:-.02em}
 }
 
-/* Final landing composition: one editorial axis shared by the hero, note,
-   guide and download. The evidence panel is a readable first result. */
 @media screen{
  html body main#contenu[data-section=home] :is(.home-landing,.page-downloads){width:100%;max-width:64rem!important;margin-inline:auto!important}
  html body #contenu[data-section=home] .home-project-note{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.4rem,3.4vw,2.6rem)}
@@ -993,8 +933,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu[data-section=home] .home-proof .opening-data-focus{margin:.55rem 0 .65rem}
 }
 
-/* A novice can read the project, inspect the figures, then choose a section.
-   The guide is a single continuous directory, not five competing cards. */
 @media screen{
  html body #contenu[data-section=home] .home-project-note{grid-template-areas:"project example" "audience example" "guide guide";align-items:start;gap:1.15rem clamp(1.4rem,3.4vw,2.6rem)}
  #contenu[data-section=home] .home-project-note>.project-intro-text{grid-area:project}
@@ -1045,10 +983,8 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu[data-section=home] .home-metric-tile strong{padding:0}
 }
 
-/* The landing is the reference: generous title, equal vertical rhythm
-   with the evidence panel; body copy remains at the approved reading size. */
 @media screen and (min-width:851px){
- html body #contenu[data-section=home] .home-hero-copy{display:flex;flex-direction:column;justify-content:center}
+
  html body #contenu[data-section=home] .home-proof{display:flex;min-width:0}
  html body #contenu[data-section=home] .home-proof .opening-data{display:flex;flex-direction:column;justify-content:space-between;height:100%}
  html body #contenu[data-section=home] .home-proof .opening-data-focus{flex:1;align-content:center}
@@ -1056,16 +992,12 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen and (max-width:850px){
 }
 
-/* 01 | Wayfinding and action rails: consistent light, compact rectangles.
-   Active choices retain the established dark jade signal. */
 @media screen{
  html body #contenu .reading-index{gap:.35rem .65rem;align-items:center;padding:.34rem 0 .55rem}
  html body #contenu .reading-index ul{gap:.28rem .38rem;align-items:stretch}
  html body #contenu:not([data-section=home]) .page-downloads{background:var(--pastel-neutral)!important;border:1px solid var(--rule)!important;border-radius:.35rem!important;padding:.7rem .75rem!important}
 }
 
-/* 02 | Evidence, data and comparison: separate proof, caveat and lookup,
-   without classifying observations by their producer or institutional origin. */
 @media screen{
  html body main#contenu#contenu[data-section=evidence] .claim-carousel-current .claim-result--plate{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
  #contenu#contenu .claim-evidence-body .claim-limits{background:var(--pastel-sand)!important;border-inline-start:2px solid var(--editorial-bronze)!important;padding:.6rem .7rem!important;border-radius:.2rem}
@@ -1080,8 +1012,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu #comparateur .lab-stats>div{background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.3rem;padding:.55rem .65rem}
 }
 
-/* 03 | Atlas and country reading: keep cartography flat; give the legend,
-   observation panel and three chapters a quiet visual identity. */
 @media screen{
  html body main#contenu#contenu[data-section=atlas] .atlas-insight{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
  #contenu[data-section=atlas] .map-reading{background:var(--pastel-neutral)!important;border-color:var(--rule)!important}
@@ -1090,8 +1020,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .national-documentary-register .national-document>header{background:var(--pastel-neutral);border-block-end:1px solid var(--rule);padding:.5rem .6rem}
 }
 
-/* 04 | Mobility: one tint per topic, kept at its explanatory graphic or
-   controls. Maps, legends, charts and the measurement units stay intact. */
 @media screen{
  #contenu .bilateral-focal .bilateral-map-selected{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
  #contenu .bilateral-focal .bilateral-map-reverse{background:var(--pastel-neutral)!important}
@@ -1107,8 +1035,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .strategic-reading .strategic-figure{background:var(--pastel-jade)!important;border-color:var(--rule)!important}
 }
 
-/* 05 | Governance: a quiet register of legal texts, commitments and
-   institutional objectives; keep actual status and deposit marks unchanged. */
 @media screen{
  #contenu .treaty-register-list .treaty-overview>h3{background:var(--pastel-jade);padding:.36rem .5rem;border-radius:.25rem}
  #contenu #rec-comparison{background:var(--paper-raised)!important}
@@ -1128,8 +1054,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 }
 @media screen and (max-width:640px){html body main#contenu[data-section=governance] .objective-list--refugees{grid-template-columns:minmax(0,1fr)}}
 
-/* 06 | Project, methods, library and glossary: distinguish the invitation
-   to learn from the continuous text and exact references. */
 @media screen{
  #contenu[data-section=about] .framing-copy>.project-reading-guide{background:var(--pastel-jade);border:1px solid var(--rule)!important;border-radius:.4rem;padding:clamp(.8rem,2vw,1.15rem)!important}
  #contenu #story-geography .chapter-figure{background:var(--pastel-jade)!important}
@@ -1142,9 +1066,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  #contenu .glossary-collection>.gloss-category-title{background:var(--pastel-jade);border-block-end:1px solid var(--rule)!important;border-radius:.3rem;padding:.5rem .65rem!important}
 }
 
-/* Shared editorial composition. The approved landing defines the reading
-   axis; analytic pages keep their native full-width figures within that same
-   axis. Navigation retains its wider utility grid. */
 @media screen {
  :root{--amh-content-axis:64rem;--amh-essay-axis:48rem}
  html body main#contenu[data-section],html body main#contenu.reader.profile-page,
@@ -1171,16 +1092,14 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu:not([data-section=home]) .reading-index{
    border:0;gap:.15rem .75rem;padding:.3rem 0 .4rem!important;
  }
- /* The map and its observation pane read as a single surface rather than
-    a mint card floating above a large white gap. */
+
  html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .atlas-reading-panel{
    background:var(--pastel-jade)!important;
  }
  html body main#contenu#contenu[data-section=atlas] .atlas-reading-panel>.atlas-insight{
    background:transparent!important;box-shadow:none!important;
  }
- /* Common note and method reading length, centered as a column while
-    paragraphs remain left-aligned. Preserve the short-reading preference. */
+
  html body main#contenu[data-section=about] .framing-essay>header,
  html body main#contenu[data-section=about] .framing-essay :is(.framing-copy,.framing-references),
  html body main#contenu[data-section=about] .framing-method .method-narrative{
@@ -1197,8 +1116,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html[data-lecture-mesure=courte] body main#contenu[data-section=about] .framing-method .method-narrative{
    max-width:58ch!important;
  }
- /* Lists and definition registers use the same modest rule and heading band
-    (no extra decorative mini-rule over a tinted heading). */
+
  html body #contenu :is(.library-collection-heading,.gloss-category-title){
    border-radius:var(--amh-control-radius)!important;padding:.45rem .65rem!important;
  }
@@ -1208,8 +1126,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu .library-collection-heading h2{
    padding-top:0!important;margin:0!important
  }
- /* Large graphic surfaces have the same corner treatment as the landing
-    proof and data tiles. Do not recolour legend/status or category values. */
+
  html body #contenu :is(.bilateral-focal,.labour-composition,.lab-scene,#forced-stock,#climate-stock,#rec-comparison){
    border-radius:var(--editorial-radius)!important;
  }
@@ -1219,8 +1136,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu[data-section] nav.section-switch>.couche-btn{padding:.35rem .25rem!important;min-height:44px}
 }
 @media screen and (min-width:700px){
- /* Wider cards let the indicator and its source breathe in the shared shell.
-    Two reading columns are enough; a third formerly squeezed citations. */
+
  html body #contenu .national-country-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
  html body #contenu .country-register-measures>div{grid-template-columns:minmax(0,1fr) minmax(0,35%);gap:.6rem}
  html body #contenu .country-register-counts{gap:.15rem .65rem}
@@ -1228,8 +1144,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
 @media screen{
  html body #contenu .country-register-measures dd>small{font-weight:500!important;color:var(--ink-soft)!important;margin-top:.1rem}
  html body #contenu .country-register-measures dd>span{display:block}
- /* Reuse the landing's jade visual proof surface for interactive plots.
-    Keep series colours, axes and graph coordinates exactly as published. */
+
  html body #contenu :is(.trend-stage,.lab-scene){
    background:#153b31!important;border:1px solid #57806c!important;
    border-radius:var(--editorial-radius)!important;box-shadow:none!important;
@@ -1250,9 +1165,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* Map legend: show the lower and upper boundary of each disjoint class
-   and a shared unit. The precise thresholds remain on the accessible labels.
-   Keep the five colour swatches and count of included countries unchanged. */
 @media screen{
  html body #contenu .atlas-legend>.surtitre{
    display:flex!important;align-items:baseline;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap
@@ -1269,8 +1181,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu .atlas-break>span{display:block;white-space:normal;overflow-wrap:anywhere}
 }
 
-/* Editorial finishing: one reading axis, calm references and a clear
-   transition between observation, interpretation and documentary apparatus. */
 @media screen{
  html body main#contenu[data-section] .bande-chiffres{
    width:100%!important;max-width:100%!important;margin-inline:0!important;
@@ -1280,8 +1190,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section] .bande-chiffres>div{
    min-width:0;padding:clamp(.8rem,1.8vw,1.15rem)!important;
  }
- /* Long reference labels remain natural inline text. The arrow follows
-    the words it describes rather than becoming a distant third column. */
+
  html body :is(main#contenu[data-section]:not([data-section=home]),main#contenu.reader) .provenance{
    gap:.22rem .65rem!important;align-items:start;
  }
@@ -1314,8 +1223,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=about] .framing-references li{
    break-inside:avoid;padding:.24rem 0!important;
  }
- /* These narrative subchapters use the same essay measure as the note
-    above them; wide tables keep their own scrolling surface. */
+
  html body main#contenu[data-section=about] .framing-method :is(#method-conventions,#method-data-sources,#method-contribution){
    width:100%!important;max-width:var(--amh-essay-axis)!important;margin-inline:auto!important;
  }
@@ -1341,8 +1249,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html[data-lecture-mesure=courte] body main#contenu[data-section=about] .framing-method :is(#method-conventions,#method-data-sources,#method-contribution){
    max-width:58ch!important;
  }
- /* Tinted titles already express hierarchy: no second small accent line
-    inside the colour field. Align the logos with their actual title. */
+
  html body main#contenu[data-section=governance] .african-counterpoint:is(#gcm-legal,#gcm-african-position,#gcr-african-context,#sdg-african-context) .counterpoint-heading{
    padding:.5rem .65rem!important;border-radius:var(--editorial-radius)!important;
  }
@@ -1352,8 +1259,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=governance] .african-counterpoint .counterpoint-heading h2::before{
    display:none!important
  }
- /* The same unobtrusive outer radius and dense link tiles as the rest
-    of the analytical register, including long community membership lists. */
+
  html body main#contenu[data-section=governance] .rec-analysis :is(.rec-chart,.rec-profile){
    gap:.65rem!important;padding:clamp(.85rem,2vw,1.3rem)!important;
    border-radius:var(--editorial-radius)!important;box-shadow:none!important;
@@ -1391,8 +1297,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body #contenu .reference-tail{white-space:normal}
 }
 
-/* A shared, quiet reading surface for transient tools. The interface uses
-   the same paper/jade/bronze vocabulary as the analytical chapters. */
 @media screen {
  html:has(dialog.prefs-panneau[open]),html:has(dialog.recherche-panneau[open]){overflow:hidden}
  html body :is(dialog.mobility-sheet,dialog.observation-citation,.nav-chrome dialog.recherche-panneau,.nav-chrome dialog.prefs-panneau){
@@ -1435,8 +1339,7 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
  html body .mobility-sheet .sheet-group{padding:.65rem .65rem .35rem;font-size:.83em}
  html body .mobility-sheet .sheet-search{margin:.65rem .7rem .25rem}
- /* Reading preferences retain every setting and explanatory note, with a
-    visible close control, native focus containment and a scrollable body. */
+
  html body .nav-chrome dialog.prefs-panneau{
    inset:0!important;margin:auto!important;padding:0!important;position:fixed!important;
    width:min(34rem,calc(100vw - 2rem))!important;max-width:none!important;
@@ -1506,8 +1409,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body .mobility-sheet .sheet-body{max-height:calc(100dvh - 1rem)}
 }
 
-/* The long note reads as an essay. Each argument has its own quiet opening,
-   with evidence in place and the rest of the reading surface left unframed. */
 @media screen {
  html body main#contenu[data-section=home] .home-project-note .project-intro-text>p,
  html body main#contenu[data-section=home] .home-audience>p{line-height:1.64!important;margin-bottom:.72rem!important}
@@ -1553,8 +1454,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  html body main#contenu[data-section=about] .framing-essay>header .reading-index ul a{min-height:44px}
 }
 
-/* Keep the practical reading guide a single calm surface. The four
-   subheadings let a first-time reader identify a task without another menu. */
 @media screen{
  html body main#contenu[data-section=about] .framing-essay .guide-long-rows{
    display:grid;gap:.64rem
@@ -1585,8 +1484,6 @@ html[data-lecture-corps=grand] body main#contenu.reader.profile-page .profile-ta
  }
 }
 
-/* Long-form essay subheadings are a reading aid, not a second menu:
-   a quiet typographic step between chapter titles and continuous prose. */
 @media screen{
  html body main#contenu[data-section=about] .framing-essay .framing-passage>h3.framing-anchor{
    font-size:calc(1.055rem * var(--corps,1))!important;line-height:1.35!important;

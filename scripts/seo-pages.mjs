@@ -186,7 +186,7 @@ export function htmlFor(template,page,lang){
  const nav='<nav aria-label="'+tr(lang,'Navigation principale','Main navigation')+'">'+['home','atlas','evidence','sources','note'].map(k=>pageLink(k,lang)).join(' · ')+' · '+link(lang==='fr'?'English':'Français',m.alternate)+'</nav>';
  const intro=sectionIntro('home',lang);
  const first=page.key==='home' ? `<header class="amh-cover" aria-labelledby="home-title">
-   <div class="home-masthead"><div class="cover-brand">${esc(intro.badge)}</div>
+   <div class="home-masthead">
    <h1 id="home-title">${esc(intro.title)} <span>${esc(intro.highlight)}</span></h1></div>
    <img class="cover-continent" src="${coverImage}" width="${coverWidth}" height="${coverHeight}" alt="" fetchpriority="high">
    <div class="cover-copy"><p class="project-intro-teaser">${esc(intro.desc)}</p>

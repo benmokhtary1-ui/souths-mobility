@@ -1,20 +1,6 @@
-/* One journey, four visible stages. The site navigation is a map of the
-   actual editorial hierarchy, rather than a separate set of hidden menus. */
 @media screen {
   html body .nav-chrome .hub-sections {display:flex;justify-content:center;min-width:0}
-  html body .nav-chrome .hub-tabs {
-    display:flex;align-items:stretch;justify-content:center;gap:.15rem;
-    width:100%;min-width:0;overflow:visible;padding-block:.18rem;
-  }
-  html body .nav-chrome .hub-tabs .nav-tab {
-    display:flex;align-items:center;justify-content:center;gap:.32rem;
-    flex:0 1 auto;min-width:0;min-height:44px;padding:.38rem .55rem!important;
-    white-space:normal;text-align:start;line-height:1.1;color:#d3e1e4;
-  }
-  .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {border-inline-start:1px solid #cedcd016}
-  .nav-chrome .hub-tabs .nav-tab[data-nav-id=home],.nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {font-size:.83rem}
-  .nav-chrome .hub-tabs .nav-tab svg {width:14px;height:14px;flex:none}
-  .nav-chrome .hub-tabs .nav-tab[aria-current=page] {box-shadow:inset 0 -2px #9cebc2}
+
   #contenu .journey-subject {font-size:.82em;color:var(--ink-soft);font-weight:600}
   html body #contenu .next-reading {display:flex;justify-content:flex-end;margin:1rem 0 .15rem;padding:.2rem 0;border-block:0;border-block-start:1px solid var(--rule)}
   #contenu .next-reading .journey-next {min-height:44px;padding:.5rem .25rem;gap:.55rem;text-align:end}
@@ -30,8 +16,7 @@
   }
   html body #contenu[data-section] .atlas-jump:hover {translate:none!important;background:none!important;box-shadow:none!important}
   html body #contenu[data-section] .atlas-jump svg {flex:none;margin:0!important}
-  /* Orientations and core demonstrations are chapters in the reading, not
-     drawers concealing the conceptual substance. */
+
   #contenu .reading-orientation,#contenu .editorial-continuous {
     min-width:0;padding:clamp(.9rem,2vw,1.5rem) 0;border-block-start:1px solid var(--rule);
   }
@@ -51,35 +36,19 @@
   #contenu .editorial-continuous .depth-content {gap:clamp(.7rem,1.6vw,1.15rem)}
   html body #contenu[data-section] .flow-subnav {display:flex;flex-wrap:wrap;gap:.1rem 0!important;justify-content:flex-start!important}
   #contenu .flow-subnav>button {flex:1 1 0;min-width:0}
-  .hub-index {gap:0}
-  .hub-index>.sheet-launch {min-height:40px;padding:.42rem .65rem;font-size:.82rem}
+
 }
 @media screen and (max-width:82rem) {
   html body .nav-chrome .hub-sections {padding:.25rem .7rem .35rem}
-  html body .nav-chrome .hub-tabs .nav-tab {flex:1 1 auto}
+
 }
 @media screen and (max-width:72rem), screen and (max-width:80rem) and (orientation:portrait) {
-  html body .nav-chrome .hub-tabs {display:flex!important}
-  html body .nav-chrome .hub-tabs .nav-tab:not([aria-current]) {display:flex!important}
-  html body .hub-index {display:flex}
+
 }
 @media screen and (max-width:40rem) {
   :root {--hub-chrome-offset:7.2rem}
   html body .nav-chrome .hub-sections {padding:.15rem .28rem .25rem;max-width:100%}
-  html body .nav-chrome .hub-tabs {
-    display:grid!important;grid-template-columns:.92fr .8fr 1.24fr 1.03fr .95fr;
-    gap:0;align-items:stretch;width:100%;
-  }
-  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=home] {display:none!important}
-  html body .nav-chrome .hub-tabs .nav-tab {
-    display:flex!important;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;gap:.14rem;padding:.18rem .1rem!important;min-height:44px;border-radius:.25rem;
-    min-width:0;white-space:normal;
-  }
-  .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {font-size:clamp(.68rem,2.85vw,.8rem);line-height:1.05}
-  .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] svg {display:none}
-  .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {border-inline-start:0}
-  .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {border-inline-start:1px solid #ffffff29}
+
   html body #contenu #parcours ol {grid-template-columns:minmax(0,1fr);gap:0}
   html body #contenu #parcours li+li {border-inline-start:0;border-top:1px solid var(--rule)}
   html body #contenu #parcours a {min-height:47px;align-items:center;padding:.35rem .2rem}
@@ -89,17 +58,13 @@
   #contenu .orientation-terms {grid-template-columns:minmax(0,1fr)}
   #contenu .flow-subnav {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));}
   #contenu .flow-subnav button {min-width:0!important}
-  html body .hub-index {inset-inline-end:.5rem;bottom:calc(.45rem + env(safe-area-inset-bottom));}
-  .hub-index>.sheet-launch {min-height:38px;font-size:.75rem;padding:.3rem .5rem;opacity:.9}
-  .hub-index>.sheet-launch svg {width:14px;height:14px}
+
 }
 @media print {
   .reading-orientation,.editorial-continuous {display:block}
   .next-reading {display:none!important}
 }
 
-/* Match the closed-atlas layout's full selector so the older two-column
-   legend rule cannot leave the map aligned to the left on desktop. */
 @media screen {
   html body main#contenu[data-section=atlas] .atlas-scene[data-panneau=ferme] .carte-continent {
     grid-template-columns:minmax(0,1fr)!important;
@@ -115,8 +80,6 @@
   #contenu .identity-media-row .identity-access-note {display:block;margin-top:.2rem}
 }
 
-/* The document profile has a sticky chapter index in addition to the global
-   bar. Keep the targeted chapter heading beneath both after an anchor jump. */
 @media screen {
   html body main#contenu.reader.profile-page .fiche-mvt {
     scroll-margin-top:calc(var(--hub-chrome-offset) + 4.4rem)!important;
@@ -130,9 +93,6 @@
   }
 }
 
-/* One reading column; wide diagrams remain wide. The box is centered, not
-   the running text. Reuse the atlas's pale jade surface for evidence and
-   institutional text rather than leaving unrelated, orphaned white cards. */
 @media screen {
   #contenu {--reading-column:54rem;--reading-pad:clamp(.85rem,2vw,1.45rem);}
   html body #contenu[data-section] .claim-evidence-body {
@@ -196,9 +156,7 @@
   }
   #contenu .institutional-copy {display:flex;align-items:center;gap:.8rem;min-width:0}
   html body #contenu[data-section] .institutional-copy :is(p,.suite-alineas) {max-width:none!important;text-align:start!important;margin-inline:0!important}
-  /* The older grid made each non-SVG row stretch from the left edge. The
-     fixed max-width then clipped its right half. Use the same plate width
-     and center axis for map, legend, lookup, and source line. */
+
   html body main#contenu[data-section=atlas] .atlas-scene .carte-continent > :is(.atlas-legend,aside) {
     justify-self:center!important;width:100%!important;max-width:52rem!important;margin-inline:auto!important;
   }
@@ -225,9 +183,6 @@
   html body #contenu[data-section] .institutional-logo {width:2.5rem;height:2.5rem}
 }
 
-/* Reading introductions use the same visual axis as their terms/tables.
-   Explicit grid children stay wide; short explanatory cards do not leave an
-   unexplained third of the page unused. */
 @media screen {
   html body #contenu[data-section] :is(.reading-orientation,.editorial-continuous) {
     width:100%;max-width:68rem;margin-inline:auto!important;
@@ -242,8 +197,7 @@
     width:100%;max-width:var(--reading-column)!important;margin-inline:auto!important;text-align:start!important;
   }
 }
-/* The live cascade gives generic white cards and section wrappers higher
-   specificity. These named components deliberately win that cascade. */
+
 @media screen {
   html body main#contenu[data-section=governance] .gov-content :is(.institutional-intro,.sdg-target-card).bg-white.border {
     background:var(--hub-map)!important;border-color:var(--accent-filet)!important;
@@ -269,8 +223,6 @@
   }
 }
 
-/* The closing apparatus belongs to the same plate as the analysis. Keep
-   the source/citation text narrow and centred; wide result tables stay wide. */
 @media screen {
   html body main#contenu[data-section] :is(.page-downloads,.next-reading) {
     width:100%;max-width:var(--reading-column,54rem)!important;
@@ -284,8 +236,6 @@
   html body main#contenu[data-section] .aparte.aparte--reserve.flex > p {flex:1 1 0;min-width:0;max-width:none!important}
 }
 
-/* Flat geography and an uninterrupted, homogeneous resource navigation.
-   Scientific map hues and line encodings are retained. */
 @media screen {
   html body main#contenu[data-section] :is(.resource-subnav,.flow-subnav,.mobility-subnav) {
     width:100%!important;max-width:68rem!important;margin-inline:auto!important;
@@ -297,7 +247,7 @@
   html body main#contenu[data-section=about] .glossary-heading {width:100%;max-width:94ch!important;margin-inline:auto!important}
   html body main#contenu[data-section=about] .glossary-intro {font-size:var(--compact-size)!important}
   html body main#contenu[data-section] .mobility-selector {width:100%;max-width:68rem;margin-inline:auto!important}
-  
+
   html body main#contenu[data-section] .case-controls {justify-content:center!important;max-width:100%}
   html body main#contenu[data-section] .coverage-disclaimer {
     width:100%;max-width:68rem;margin:.2rem auto .85rem!important;padding:clamp(1rem,2.5vw,1.6rem)!important;
@@ -334,10 +284,6 @@
   html body main#contenu[data-section] .case-controls {justify-content:safe center!important}
 }
 
-/* The sources page has several chapters much taller than the historic
-   620px intrinsic estimate. In production a jump to Downloads initially
-   landed 835px early as those chapters expanded. Give this long data page
-   its true layout from first paint; its in-page links now land once. */
 @media screen {
   html body main#contenu[data-section=sources] .chapitre {
     content-visibility:visible;contain-intrinsic-size:none;
@@ -347,13 +293,11 @@
 
 /* A compact reading rail, common resource controls and restrained jade emphasis. */
 @media screen {
-  html body .nav-chrome .hub-tabs {gap:.26rem;align-items:stretch}
-  html body .nav-chrome .hub-tabs .nav-tab {border:0!important;box-shadow:none!important;border-radius:.45rem!important;min-height:44px;padding:.34rem .52rem!important}
-  html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {display:grid!important;grid-template-columns:auto minmax(0,auto);grid-template-rows:auto auto;justify-content:center;align-content:center;align-items:baseline;gap:.13rem .32rem;text-align:center}
+
   html body .nav-chrome .hub-tabs .nav-tab:is([data-nav-id=home],[data-nav-id=about]) svg {display:block!important;width:16px;height:16px;color:#cfae81!important}
-  html body .nav-chrome .hub-tabs .nav-tab[aria-current=page] {background:#def3e8!important;color:#173d30!important;box-shadow:none!important}
+
   html body .nav-chrome .hub-tabs .nav-tab[aria-current=page] :is(.nav-stage-number,svg) {color:#835321!important}
-  html body .nav-chrome .hub-tabs .nav-tab:focus-visible {outline:2px solid #e0b279;outline-offset:2px}
+
   html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;max-width:54rem!important;margin-inline:auto!important;justify-content:center!important;gap:.4rem!important;border:0!important;padding:0!important}
   html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch>button {min-width:0;width:100%;min-height:44px;grid-column:auto!important;border:1px solid var(--rule)!important;background:var(--paper-raised)!important;border-radius:.6rem!important;box-shadow:none!important;padding:.45rem .35rem!important}
   html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch>button:last-child:nth-child(odd) {grid-column:auto!important}
@@ -362,10 +306,7 @@
 }
 @media screen and (max-width:40rem) {
   :root {--hub-chrome-offset:8.25rem}
-  html body .nav-chrome .hub-tabs {grid-template-columns:1.05fr .76fr 1.20fr 1.06fr .75fr;gap:.08rem}
-  html body .nav-chrome .hub-tabs .nav-tab {min-height:58px;padding:.27rem .1rem!important}
-  html body .nav-chrome .hub-tabs .nav-tab:not([data-nav-id=home]):not([data-nav-id=about]) {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;gap:.10rem;justify-items:center}
-  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=about] {gap:.15rem;font-size:.69rem}
+
   html body main#contenu:is([data-section=evidence],[data-section=sources],[data-section=data]) .section-switch {gap:.22rem!important}
 }
 /* All thematic selectors share an axis and a useful touch target. */
@@ -378,13 +319,10 @@
   }
 }
 @media screen and (min-width:440px) and (max-width:40rem) {
-  html body .nav-chrome .hub-tabs {grid-template-columns:44px 1.05fr .76fr 1.2fr 1.06fr 44px}
-  html body .nav-chrome .hub-tabs .nav-tab[data-nav-id=home] {display:flex!important}
+
   html body .nav-chrome .hub-tabs .nav-tab:is([data-nav-id=home],[data-nav-id=about])>span {display:none}
 }
 
-/* Editorial density: avoid a card around a card, keep real charts and
-   maps spacious, and use row rhythm for institutional registers. */
 @media screen {
   html body main#contenu[data-section]:not([data-section=home]):not([data-section=about]) .space-y-8.animate-in:has(>header.page-bandeau) {
     gap:clamp(.72rem,1.35vw,1.1rem)!important;
@@ -421,8 +359,6 @@
   #contenu .orientation-body > h2 {margin-block:.85rem .3rem!important}
   html body main#contenu[data-section] .orientation-body .orientation-lead {margin-block:0 .4rem!important}
 
-  /* Five SDG rows, six separately linkable targets. The emblem groups the
-     two targets of Goal 10; no duplicate logo or repeated label. */
   html body main#contenu[data-section=governance] .sdg-register {
     display:grid;gap:0;width:100%;max-width:68rem;margin-inline:auto!important;
     border:1px solid var(--accent-filet);border-radius:var(--hub-radius);background:var(--hub-map);
@@ -534,8 +470,6 @@
   .objective-number {font-weight:bold;margin-inline-end:6px}
 }
 
-/* Full-route harmonisation: the pointer label is an actual label, not a
-   stretched grid row; navigation to evidence remains an inline reference. */
 @media screen {
   html body main#contenu[data-section=atlas] .carte-continent>.carte-sonde {
     position:absolute;justify-self:start;align-self:start;display:inline-flex!important;grid-column:auto!important;
@@ -555,8 +489,6 @@
     padding:.2rem .1rem!important;border-radius:0!important;min-height:44px;
   }
 
-  /* Treaties: a continuous row-based register instead of three nested
-     outlined surfaces. Statistics and official documents stay on each row. */
   html body main#contenu[data-section=governance] .treaty-register {
     width:100%;max-width:68rem;margin-inline:auto!important;min-width:0;
   }
@@ -581,8 +513,6 @@
     background:transparent!important;border:0!important;border-inline-start:2px solid var(--accent-filet)!important;border-radius:0!important;padding:.15rem .7rem!important;
   }
 
-  /* Stay matrix: one scope note, then search and view switch on the same
-     baseline. No generic confirmation or extra card before the table. */
   html body main#contenu[data-section=governance] .stay-reading {
     width:100%;max-width:68rem;margin-inline:auto!important;min-width:0;padding-block:.3rem;
   }
@@ -637,9 +567,6 @@
   html body #contenu .bilateral-reset button {min-height:44px!important}
 }
 
-/* Editorial proof system. One visual hierarchy across the Hub:
-   ink and jade for the evidence, bronze for reference and progression.
-   Colour is never a substitute for the data legend or verdict wording. */
 @media screen {
   html body :is(#contenu[data-section],.reader){
     --proof-wash:color-mix(in srgb,var(--paper-raised) 66%,var(--accent-lavis));
@@ -679,8 +606,7 @@
   #contenu[data-section=home] .opening-proportion i:first-child{background:linear-gradient(90deg,#78c9ac,#c4f4cd)}
   #contenu[data-section=home] .opening-proportion i:last-child{background:#66817c}
   #contenu[data-section=home] .opening-data-legend b{font-variant-numeric:tabular-nums}
-  /* Bifolio: the claim and its actual answer share the same sheet, while
-     the critical apparatus follows in normal reading order. */
+
   html body #contenu[data-section=evidence] .claim-carousel {
     --claim-plate:#123c32;
     padding:clamp(.65rem,1.3vw,1rem)!important;
@@ -766,8 +692,6 @@
 
 }
 
-/* Final pass: the text remains legible from the first animation frame. The
-   two navigation arrows are visible before the reader encounters the proof. */
 @media screen {
   html body #contenu[data-section=evidence] .claim-carousel-top.claim-carousel-nav {
     display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6rem;
@@ -800,8 +724,6 @@
 @media screen and (prefers-reduced-motion:no-preference) {
 }
 
-/* Map and proof share a stable reading plate. The map keeps its centre
-   and width when a country is opened; all classes expose their boundaries. */
 @media screen {
   html body main#contenu[data-section=atlas] .atlas-reading-scene{
     display:block!important;max-width:none!important;width:100%;transition:none!important;
@@ -896,8 +818,6 @@
   #contenu .bilateral-share-track i{transition:width .25s ease}
 }
 
-/* The class key must precede the drawing. Definitions and sources follow it.
-   Highlight both comparison countries without changing quantitative fills. */
 @media screen {
   html body main#contenu[data-section=atlas] .atlas-reading-scene[data-panneau] .carte-continent{
     grid-template-rows:auto auto auto!important;

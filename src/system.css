@@ -237,9 +237,7 @@
   html[data-theme=nuit] {--hub-map:#d2ded8;}
   nav.nav-chrome > .border-b > div {height:3.65rem!important;}
   .nav-chrome .marque-accueil {transform:scale(.86);transform-origin:left center;}
-  .nav-chrome .hub-tabs {padding-block:.2rem;gap:.15rem;}
-  .nav-chrome .hub-tabs .nav-tab {min-height:2.5rem;padding:.55rem .75rem;border-radius:.58rem;}
-  .nav-chrome .hub-tabs .nav-tab[aria-current=page] {box-shadow:inset 0 -2px var(--hub-mint);}
+
   .nav-chrome .barre-outils :is(.prefs-btn,.recherche-btn,.hub-language) {min-height:44px;}
   html body main#contenu[data-section] {padding-top:clamp(1rem,2.25vw,1.75rem)!important;}
   html body main#contenu[data-section] :is(h2,h3,.note-cadrage,#claim-query,section[id]) {scroll-margin-block-start:var(--hub-chrome-offset);}
@@ -257,7 +255,7 @@
   .reader .profile-tabs button {border-radius:.64rem!important;}
   .reader .profile-tabs button[aria-current] {background:var(--hub-green)!important;}
   .reader .fiche-pied button {border-radius:.64rem!important;}
-  .hub-index > button {border-radius:.7rem;}
+
 }
 @media screen and (min-width:82rem) {
   :root {--hub-chrome-offset:5.3rem;}
@@ -276,13 +274,11 @@
   .nav-chrome .marque-accueil {transform:scale(.78);}
   .nav-chrome .barre-outils :is(.prefs-btn,.recherche-btn) {width:44px;height:44px;}
   .nav-chrome :is(.prefs-panneau,.recherche-panneau) {top:3.8rem;}
-  .nav-chrome .hub-tabs .nav-tab {min-height:44px;}
+
   .reader .fiche-boite {border-radius:0!important;}
   .reader .fiche-pied button {min-height:44px;}
 }
 
-/* A single evidence-led opening for each thematic view, with the existing
-   controls above and the full analytical material below. */
 @media screen {
   html body main#contenu[data-section] .section-story {
     display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
@@ -341,8 +337,6 @@
   .story-kicker,.story-limit {font-size:.85rem}
 }
 
-/* Editorial hierarchy: one reading rhythm, tighter adjacency for controls,
-   and optional detail rather than several equivalent wall-of-data sections. */
 @media screen {
   html body main#contenu[data-section] .space-y-8.animate-in:has(>header.page-bandeau) {
     display:flex;flex-direction:column;gap:clamp(.95rem,1.8vw,1.5rem)!important;
@@ -433,13 +427,8 @@
   html[data-lecture-mesure="courte"] body :is(#contenu[data-section],.reader) :is(p.text-sm,p.text-base,.text-sm>p,.lede,.note-cadrage-corps p,.guide-body p,.reading-addendum p,.chapter-reading p,.story-copy p):not(.surtitre,.note-source,.sr-only) {max-width:58ch!important}
 }
 
-/* Dense data, not dense prose. A matrix row is a reading unit in its own
-   right; keep the column headings and source paragraphs legible, without
-   repeating the spacing of editorial paragraphs on every observation. */
 @media screen {
-  /* Étalon de la matrice des dépôts : une réglure horizontale, un en-tête
-     jade discret et un interligne commun. Les couleurs de statut et les
-     valeurs de la matrice thermique restent des informations, pas un décor. */
+
   html body :is(#contenu[data-section],.reader) {
     --table-row-pad:1.5px;
     --table-cell-pad:clamp(5px,.65vw,9px);
@@ -501,8 +490,7 @@
   html body :is(#contenu[data-section],.reader) table:not(.pdf-doc table) tbody tr:is(:hover,:focus-within) > :is(th,td) {
     box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--accent) 5%,transparent);
   }
-  /* Scroll local aux tableaux larges : pas de double cadre ni de gouttière
-     ajoutée. Les colonnes numériques gardent leur alignement propre. */
+
   html body :is(#contenu[data-section],.reader) :is(.overflow-x-auto,.regional-corridor-scroll):has(>table) {
     max-width:100%;
     overflow-x:auto;
@@ -527,13 +515,10 @@
   }
   html body #contenu[data-section] table.deposit-matrix th:first-child .tri-col {justify-content:flex-start}
   html body #contenu[data-section] table.deposit-matrix th:last-child .tri-col {justify-content:flex-end}
-  /* Les teintes de la matrice régionale codent les stocks. On conserve
-     cette exception graphique tout en reprenant la réglure et l'interligne. */
+
   html body #contenu[data-section] .regional-corridor-matrix table {border-collapse:separate;border-spacing:2px}
   html body #contenu[data-section] .regional-corridor-matrix table td {border:1px solid var(--table-rule)!important}
 
-  /* Horizontal bar groups only: match their repeated row shape, never a
-     generic space-y utility used by an essay, story, or source list. */
   html body :is(#contenu[data-section],.reader) :is(.figure-row,.vintage-row,.flex.items-center:has(> :is(div,span) > .bar-fill)) {
     gap:clamp(4px,.8vw,10px)!important;
   }
@@ -547,8 +532,7 @@
   html body :is(#contenu[data-section],.reader) .duo-ligne + .duo-ligne {margin-top:4px;padding-top:4px}
   html body :is(#contenu[data-section],.reader) .evidence-panel dl.voice-bars>div {gap:4px;padding-block:6px}
   html body :is(#contenu[data-section],.reader) .bilateral-trend dl>div {padding-block:3px}
-  /* These rankings are controls: eliminate the empty gap between controls,
-     but don't make any hit target smaller than 44px. */
+
   html body #contenu[data-section] ol:has(>li>.classement-ligne)>li+li {margin-block:1px 0!important}
   html body #contenu[data-section] .classement-ligne {min-height:44px;padding-block:4px}
   html body #contenu[data-section] .rec-bars {gap:1px}
@@ -557,16 +541,12 @@
   html body #contenu[data-section] .regional-corridor-matrix table {border-spacing:2px}
 }
 
-/* The compact desktop column headings retain full-cell click areas; touch
-   screens keep the existing large control targets. */
 @media screen and (pointer:coarse), screen and (max-width:640px) {
   html body :is(#contenu[data-section],.reader) table :is(button,select,input,summary,[role=button]) {min-height:44px}
   html body #contenu[data-section] .regional-corridor-matrix table :is(th,td) {padding-inline:2px!important}
   html body #contenu[data-section] table.deposit-matrix {min-width:32rem}
 }
 
-/* Reading first. Every page has one export destination, after secondary material;
-   secondary editorial material uses a single quiet disclosure, not nested cards. */
 @media screen {
   #contenu .page-downloads {margin:1.5rem 0 0;padding:1rem 0;border-top:1px solid var(--rule);scroll-margin-block-start:var(--hub-chrome-offset);min-width:0}
   #contenu .page-downloads:has(.download-actions:empty) {display:none}
@@ -588,8 +568,7 @@
   html body #contenu[data-section] .method-source-section>h2 {margin:.55rem 0!important}
 }
 @media screen and (max-width:640px) {
-  /* Phone layout: fewer outlined panels, more continuous reading, no cramped
-     nested borders or repeated intermediate download prompts. */
+
   html body main#contenu[data-section] .space-y-8.animate-in:has(>header.page-bandeau) {gap:.8rem!important}
   html body #contenu[data-section] :is(.editorial-depth,.hub-guide,.hub-disclosure):not(.regional-corridor-matrix) {
     border:0!important;border-block-end:1px solid var(--rule)!important;border-radius:0!important;
@@ -616,11 +595,9 @@
   html body #contenu[data-section] .source-list .provenance-item {display:inline!important;margin:0!important}
   html body #contenu[data-section] .source-list .provenance-item+.provenance-item::before {content:' · ';color:var(--ink-mute)}
   html body #contenu[data-section] .source-list .provenance-note {display:block;margin-top:.25rem}
-  #contenu .essay-actions:empty {display:none}
+
 }
 
-/* A suggested reading route, using the established mint/green and the warm
-   bronze of the brand's point. No extra emblem, gradients or decorative ring. */
 @media screen {
   :root {--journey-bronze:#b2773c;--journey-bronze-ink:#765025}
   :root[data-theme="nuit"] {--journey-bronze:#ffbc76;--journey-bronze-ink:#ffcf92}
@@ -662,9 +639,6 @@
   #contenu .journey-next strong {font-size:.84rem}
 }
 
-/* A coherent atlas material: deep green/black, bronze edges, dimensional
-   paper and light. Visual emphasis goes to proofs and interactive cards;
-   tables and narrative spacing keep their carefully calibrated density. */
 @media screen {
   :root {--hub-stage:radial-gradient(ellipse at 83% 25%,#2b634b,transparent 68%),linear-gradient(120deg,#07120f,#102f25);--hub-proof-glow:0 15px 30px -25px #193e3270}
   html body #contenu[data-section] .page-bandeau:not(.hub-front) {border:1px solid #698d705e;box-shadow:0 12px 30px -22px #061c158f;isolation:isolate;}
@@ -724,9 +698,6 @@
   html body #contenu[data-section] .library-reference-list>[data-reference]>:not(.fiche-nature) {grid-column:1}
 }
 
-/* Atlas: the geographical outline belongs in the middle of its own plate,
-   not beside a permanent right column. Keep the 54-country projected frame,
-   centered with equal margins, and give the map room rather than padding. */
 @media screen {
   html body main#contenu[data-section=atlas] .atlas-scene[data-panneau=ferme] {
     grid-template-columns:minmax(0,1fr)!important;
@@ -769,8 +740,6 @@
   }
 }
 
-/* Verification only: a single editorial deck leads directly into the selected
-   dossier. Adjacent cards are its controls, not a second selection interface. */
 @media screen {
   #contenu[data-section=evidence] .verification-flow {
     --claim-jade:#155e52; --claim-bronze:#b5844a; --claim-bronze-text:#98642e;
@@ -881,8 +850,6 @@
   #contenu[data-section=evidence] :is(.claim-carousel-current,.claim-carousel-meter>span,.claim-neighbor,.claim-filter-disclosure>summary svg) {animation:none!important;transition:none!important}
 }
 
-/* A country dossier is a proper reading page. Preserve the profile's existing
-   visual language, but let the document and its global navigation do the work. */
 @media screen {
   #atlas-context[hidden] {display:none!important}
   html body main#contenu.reader.profile-page {
@@ -916,9 +883,6 @@
   html body .profile-page .fiche-boite #country-name {font-size:calc(clamp(1.6rem,6vw,2.2rem)*var(--corps,1))!important;}
 }
 
-/* CER — institutional colour is an editorial identifier, not a data scale.
-   Keep the AVOI bars and their reference line unchanged. Logos sit on a
-   neutral white field, preserving their proportions and original colours. */
 @media screen {
   #contenu .rec-analysis [data-rec=cedeao] {--rec-hue:#147a4d}
   #contenu .rec-analysis [data-rec=cae] {--rec-hue:#1689c3}
@@ -960,9 +924,6 @@
   #contenu .rec-identity-mark.is-large:not(.has-logo)>span {font-size:.74rem;padding:.7rem .35rem;}
 }
 
-/* Rang parmi les pays renseignés : un seul repère bronze, la médiane
-   reste distincte. Même traitement pour les trois indicateurs des fiches,
-   sans modifier les séries, les rangs ou le positionnement du repère. */
 @media screen {
   html body #contenu[data-section] .rang-figure {
     background:var(--accent-lavis)!important;

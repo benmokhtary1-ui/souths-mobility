@@ -1,6 +1,3 @@
-/* AMH — composition éditoriale de l'accueil.
-   One keynote, one empirical plate, a measurable index, and the written note.
-   Scoped to the landing page; the long analytical essay keeps its layout. */
 @media screen {
   html body main#contenu[data-section=home] :is(.home-editorial-spread,.page-downloads){
     max-width:68rem!important;width:100%;margin-inline:auto!important;
@@ -9,8 +6,6 @@
     display:grid;gap:clamp(1.55rem,3.2vw,2.8rem);
   }
 
-  /* A single bounded, factual visual. The data area follows its contents
-     rather than stretching to the length of unrelated text. */
   html body main#contenu[data-section=home] .home-story>.home-proof{display:block;min-width:0;grid-area:1/2}
   html body #contenu[data-section=home] .home-editorial-spread .home-proof .opening-data{
     display:grid;align-content:start;justify-content:stretch;gap:0;min-width:0;height:auto!important;
@@ -66,8 +61,6 @@
   html body #contenu[data-section=home] .home-editorial-spread .opening-data-caption>a.opening-data-source{color:#d1e9dd!important;font-size:calc(.74rem*var(--corps,1))!important;min-height:24px}
   html body #contenu[data-section=home] .home-editorial-spread .opening-data-caption>a.opening-proof-link{margin-inline-start:auto;color:#effff7!important;min-height:24px;order:2}
 
-  /* A plate of eight navigable observations. Larger metrics but no competing
-     badges; the full scope, date and producer remain part of every tile. */
   html body #contenu[data-section=home] .home-editorial-spread>.home-key-figures{
     padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-width:0;
   }
@@ -75,9 +68,6 @@
   html body #contenu[data-section=home] .home-figures-heading h2{
     font-size:calc(clamp(1.55rem,2.75vw,2.22rem)*var(--corps,1))!important;line-height:1.15!important;letter-spacing:-.025em!important;
     color:var(--ink)!important;margin:0!important;font-weight:700;
-  }
-  html body #contenu[data-section=home] .home-figures-heading p{
-    margin:0!important;font-size:var(--compact-size)!important;color:var(--ink-soft)!important;line-height:1.45;text-align:start;
   }
   html body #contenu[data-section=home] .home-editorial-spread .home-metric-grid{
     display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem!important;
@@ -112,8 +102,6 @@
   }
   #contenu[data-section=home] .home-figures-pending{min-height:16rem}
 
-  /* A typeset essay with two coherent columns instead of a short sidebar
-     leaving a blank half-page. All approved paragraphs remain in reading order. */
   html body #contenu[data-section=home] .home-editorial-spread .home-project-note{
     display:block!important;grid-template-areas:none!important;grid-template-columns:none!important;
     border:0;padding:0!important;
@@ -143,8 +131,6 @@
     font-weight:650;font-size:var(--compact-size);background:var(--pastel-jade);border:1px solid var(--rule);border-radius:.45rem;padding:.65rem .9rem;min-height:46px;text-decoration:none;
   }
 
-  /* Five entrances, five restrained emblem variants, one consistent rhythm.
-     No modification to the full note's shared guide. */
   html body #contenu[data-section=home] .home-editorial-spread .source-strip+.project-reading-guide{
     margin-block-start:0!important;border-block-start:1px solid var(--rule);padding-block-start:clamp(1rem,2.5vw,1.5rem)!important;
   }
@@ -241,8 +227,7 @@
     transform:translateX(3px);
   }
 }
-/* Three miniature proportion bars use the same 0–100% denominator; the
-   history therefore communicates the modest trend without a truncated axis. */
+
 @media screen{
   #contenu[data-section=home] .opening-history-points>div{
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.2rem .3rem;
@@ -271,23 +256,13 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
     align-items:center;gap:1.25rem 1rem;margin:0!important;
     padding:clamp(2rem,4vw,3.6rem) clamp(1.6rem,4.5vw,4rem)!important;
     border-radius:1rem;border:1px solid #386953;color:#fcfaf2;
-    background:radial-gradient(ellipse 52% 100% at 83% 42%,#1d7058 0%,#125040 46%,transparent 100%),
-      linear-gradient(113deg,#0c2b25,#123e32);
+    background:#103d33;
   }
-  .amh-cover:before,.amh-cover:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
-  .amh-cover:before{
-    background:repeating-radial-gradient(ellipse 69% 135% at 109% -33%,transparent 0 14px,#abd7b730 14.4px 15px,transparent 15.6px 22px);
-    mask-image:linear-gradient(104deg,transparent 29%,#000 95%);
-  }
+  .amh-cover:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
   .amh-cover:after{
     background:radial-gradient(ellipse 56% 70% at 87% 106%,transparent 77%,#e0b88299 77.1%,transparent 77.5%);
   }
   .amh-cover .home-masthead{grid-area:name;align-self:end;min-width:0}
-  .amh-cover .cover-brand{
-    display:flex;align-items:center;gap:.7rem;color:#f4d19c;font:650 .86rem/1.3 var(--sans,system-ui);
-    letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.55rem;
-  }
-  .amh-cover .cover-brand:before{content:"";background:#eec182;width:.55rem;height:.55rem;flex:none;border-radius:50%}
   html body :is(#contenu,#secours) .amh-cover h1#home-title{
     margin:0!important;padding:0!important;color:#fffdf4!important;font-family:var(--sans,system-ui)!important;
     font-size:calc(clamp(2.65rem,5.42vw,4.6rem)*var(--corps,1))!important;
@@ -295,14 +270,15 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
     letter-spacing:-.047em!important;text-wrap:balance;overflow-wrap:anywhere;
   }
   html body :is(#contenu,#secours) .amh-cover h1#home-title span{
-    display:block;color:#f2cd97!important;font:italic 400 1em/1.13 var(--serif,Georgia)!important;
-    letter-spacing:-.05em!important;white-space:normal;
+    display:block;white-space:normal;
   }
-  html[lang=en] body :is(#contenu,#secours) .amh-cover h1#home-title span{font-size:.86em!important}
+  @media (min-width:769px){html[lang=en] body :is(#contenu,#secours) .amh-cover h1#home-title{
+    font-size:calc(clamp(2.3rem,4.5vw,3.8rem)*var(--corps,1))!important;}
+  }
   .amh-cover .cover-continent{
     grid-area:art;align-self:center;justify-self:center;display:block;pointer-events:none;
     width:100%;height:100%;max-height:clamp(19rem,33vw,26rem);object-fit:contain;
-    filter:drop-shadow(0 10px 14px #021e2340);
+
     transform:scale(1.25);transform-origin:center;
   }
   .amh-cover .cover-copy{grid-area:copy;min-width:0;align-self:start}
@@ -354,7 +330,6 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
   html body main#contenu[data-section=home] .home-story>.home-project-note{grid-area:auto!important;width:100%;min-width:0}
   .home-use{flex-direction:column;gap:1rem;align-items:stretch}
   .home-story,.home-use{--amh-narrative-align:start;--amh-narrative-hyphens:manual}
-  .amh-cover .cover-brand{font-size:.74rem;margin-bottom:1rem}
   .cover-rail span{display:none}
 }
 @media screen and (max-width:700px){
@@ -364,8 +339,6 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
     padding:clamp(1rem,5vw,1.75rem)!important;
   }
   .amh-cover .home-masthead{align-self:center}
-  .amh-cover .cover-brand{font-size:clamp(.59rem,2.5vw,.74rem);letter-spacing:.08em;gap:.38rem;margin-bottom:.75rem}
-  .amh-cover .cover-brand:before{width:.38rem;height:.38rem}
   html body :is(#contenu,#secours) .amh-cover h1#home-title{font-size:calc(clamp(1.55rem,7.8vw,3.25rem)*var(--corps,1))!important}
   .amh-cover .cover-continent{height:auto;max-height:10rem;transform:scale(1.23)}
   .amh-cover .cover-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:1.2rem}
@@ -386,9 +359,6 @@ html body #contenu[data-section=home] .home-editorial-spread .home-metric-tile .
 }
 @media print{.amh-cover .cover-continent,.cover-actions,.cover-rail{display:none!important}}
 
-
-/* The editorial watermark belongs only to the foyer and all About readings.
-   No stacking context or decoration in maps, tables, charts or printed PDFs. */
 @media screen {
   html body :is(main#contenu,main#secours):is([data-section=home],[data-section=about]){
     background-image:url('/filigrane-editorial.svg');

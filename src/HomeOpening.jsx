@@ -49,7 +49,7 @@ export function ReadingGuide({lang,long=false}){
   return <section id="reading-guide" className="project-reading-guide" aria-labelledby="reading-guide-title">
     <Tag id="reading-guide-title">{long?guide.title:<span id="parcours">{guide.title}</span>}</Tag>
     {long?<div className="guide-long-rows">{guide.long.map((parts,i)=><div className="guide-long-row" key={i}><h3>{guide.longHeadings[i]}</h3><p>{inline(parts)}</p></div>)}</div>:<>
-      <p>{inline(guide.short[0])}</p>
+      
       <ul className="reading-guide-lines">{guide.short.slice(1,-1).map(([[key,label],detail])=><li key={key}><a href={guide.paths[key]}><span className="home-guide-mark"><SectionSeal icon={guideIcons[key]} className="amh-section-seal--small"/></span><strong>{label}</strong><span className="home-guide-description">{detail.replace(/^\s*:\s*/,'')}</span><ArrowRight size={16} aria-hidden="true"/></a></li>)}</ul>
       <p>{inline(guide.short.at(-1))}</p>
     </>}
@@ -58,16 +58,12 @@ export function ReadingGuide({lang,long=false}){
 
 const HomeKeyFigures=React.lazy(()=>import('./HomeKeyFigures.jsx'));
 
-// The landing page is deliberately an editorial introduction, not a dashboard.
-// A single continuous project note opens the site. Its full analytical edition
-// has a dedicated reading page rather than four nested controls on the landing.
 export function HomeNote({lang,intro,exportsBar,onCountry}){
   const L=faireL(lang),note=homeEditorial(lang);
   const countries=React.useMemo(()=>countryChoices(lang),[lang]);
   return <div className="home-landing home-editorial-spread">
     <header className="amh-cover" aria-labelledby="home-title">
       <div className="home-masthead">
-        <div className="cover-brand">{intro.badge}</div>
         <h1 id="home-title">{intro.title} <span>{intro.highlight}</span></h1>
       </div>
       <img className="cover-continent" src={coverImage} width={coverWidth} height={coverHeight} alt="" fetchPriority="high"/>
@@ -93,7 +89,6 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
       <article id="note" className="home-project-note" aria-labelledby="opening-title" tabIndex={-1}>
         <div className="project-intro-text">
           <div className="home-note-heading">
-            <span className="essay-kicker">{L('Recherche indépendante · Données ouvertes','Independent research · Open data')}</span>
             <h2 id="opening-title">{note.title}</h2>
           </div>
           <div className="home-note-columns">
@@ -109,7 +104,7 @@ export function HomeNote({lang,intro,exportsBar,onCountry}){
       </article>
     <div className="home-use">
       <section className="home-audience" aria-labelledby="audience-heading">
-        <h2 id="audience-heading">{L('À qui s’adresse le Hub ?','Who is the Hub for?')}</h2>
+        <h2 id="audience-heading">{L('Retrouver la source d’un chiffre','Tracing a figure to its source')}</h2>
         <p>{note.home[2]}</p>
       </section>
       <div className="home-note-actions">

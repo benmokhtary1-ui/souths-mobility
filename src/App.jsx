@@ -1,12 +1,7 @@
 import {protectionLatestExport} from './data/protectionRecent.js';
 
-
 import DataTableViewport from './DataTableViewport.jsx';
 import {rememberReadingPosition,readerNavigationTarget,followReadingLink} from './navigationHistory.js';
-
-
-
-
 
 import {PAIRED_LAYERS,pairedValue,pairByKey,pairedCountryFields,USD_SOURCE,POP_SOURCE,IMS_SOURCE} from './data/pairedIndicators.js';
 import {remittance2024,REMITTANCE_SOURCE} from './data/remittanceOverview.js';
@@ -18,7 +13,6 @@ import {NextReading} from './ReadingJourney.jsx';
 import {claimPath,readCorridor,resourceAnchor} from './data/deepLinks.js';
 import {claimSearchFields,evidenceExportRows} from './data/claimReferences.js';
 import {PageExports,PageExport} from './PageExports.jsx';
-
 
 import {HomeNote} from './HomeOpening.jsx';
 
@@ -78,10 +72,8 @@ const NationalSourceRegistry=deferredNational('NationalSourceRegistry'),National
 import { nationalMapIndex } from './data/nationalMapIndex.js';
 import {nationalCoverage,nationalCoverageLabels} from './data/nationalCoverage.js';
 
-
-
 import {readBi} from './data/nationalFormat.js';
-import './harmony.css'; // shared final visual grammar
+import './harmony.css';
 import './editorial-design.css';
 import './controls.css';
 import './carousel-deck.css';
@@ -115,12 +107,6 @@ import { countryData } from './data/countries';
 import { visa2026, visaSource } from './data/visa2026.js';
 import {scopeCountries,regionSummary,regionLabels} from './data/atlasScope.js';
 import {SOURCE_MONDE,REGIONS_DESA} from './data/mondeData';
-
-// ============================================================================
-// 1. FONCTIONS ET COMPOSANTS UTILITAIRES
-// ============================================================================
-
-// Construit un CSV RFC-4180 à partir d’un tableau d’objets (échappe guillemets et séparateurs).
 
 // ============================================================================
 // 1. FONCTIONS ET COMPOSANTS UTILITAIRES
@@ -163,7 +149,6 @@ const exportRows=(name,rows)=>downloadCSV(name,toCSV(rows));
 
 // Separateur decimal localise : la virgule en francais, le point en anglais.
 // Les valeurs brutes sont des nombres JS, elles arrivent donc avec un point.
-
 
 // --- Nombres -----------------------------------------------------------------
 // Un grand nombre ne se lit pas chiffre a chiffre : il se lit par tranches de
@@ -555,7 +540,6 @@ const PrefsLecture = ({ lang }) => {
 // Le bloc annonce ce qu’il montre avant de le demontrer. Une phrase, lisible
 // seule : qui s’arrete la doit avoir compris l’essentiel.
 
-
 // Respecte le réglage système « réduire les animations ».
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -583,7 +567,6 @@ const ASSISE = {
 // ralentit a la fin : on doit lire le chiffre, pas regarder l’animation. Le
 // reglage systeme « reduire les animations » la supprime entierement — et le
 // nombre final est ecrit des le premier rendu, jamais un zero.
-
 
 // Révèle un bloc à l’entrée dans le champ de vision (effet éditorial, pas de dépendance externe).
 // ---------------------------------------------------------------------------
@@ -819,7 +802,6 @@ const Reveal = ({children,className='',anchor}) => <div id={anchor} className={c
 
 // Compteur animé : le chiffre monte lorsqu’il devient visible.
 
-
 const flagSizes = {
   sm: "w-5 h-[0.9375rem]",
   md: "w-8 h-6",
@@ -865,8 +847,6 @@ const LinkedInIcon = ({ className = "w-3.5 h-3.5" }) => (
 //
 // La forme suit donc la donnée. À partir de trois points on trace ; à deux, on
 // écrit l'avant, l'après et l'écart, sur une seule ligne.
-
-
 
 // ---------- LE RANG CONTINENTAL -------------------------------------------
 //
@@ -919,7 +899,6 @@ const ordinal = (n, lang) => {
 // Reste donc ce que le lecteur cherche : où se place ce pays, et de quel côté
 // de la médiane. Le rang s'écrit en toutes lettres, la médiane est nommée là
 // où elle tombe, et les deux bouts portent leur rang plutôt qu'un superlatif.
-
 
 // ---------------------------------------------------------------------------
 // La marque.
@@ -1012,7 +991,6 @@ const BrandMark = ({ className = "w-8 h-8", tone = "paper", style, isoler = null
 //
 // Le tracé vient de BrandMark à l’identique : même vue, mêmes coordonnées. Ce
 // n’est pas un dessin ressemblant, c’est le même dessin.
-
 
 // ---------------------------------------------------------------------------
 // Le logotype : la marque et le nom en trois mots.
@@ -1142,7 +1120,6 @@ const BrandLockup = ({ corps = 22, tone = "paper", ecart = 0.34, className = "",
 // etaient auparavant poses a la main sur la planche, et s en ecartaient de
 // quarante-quatre unites en moyenne — cent neuf pour Le Cap.
 
-
 // ---------------------------------------------------------------------------
 // Ouverture de mouvement : la section Donnees est une demonstration en trois
 // temps, pas une succession de blocs. Le numero et la these le disent.
@@ -1173,7 +1150,6 @@ const censusMark = (v) => {
 // La compilation porte des libelles anglais ("Gambia, The", "Sao Tome and Principe").
 // On les rend au nom bilingue de la plateforme des qu’un code ISO le permet.
 
-
 const markLegend = (mark, lang) => {
   const L = faireL(lang);
   if (mark === '*') return L("Territoire non encore indépendant à cette date : opération indiquée, non comptabilisée.",
@@ -1187,7 +1163,6 @@ const markLegend = (mark, lang) => {
 
 // Les intervalles entre recensements, calcules depuis la compilation de l’auteur.
 // Seules les operations comptabilisables (cf. censusMark) fournissent une borne.
-
 
 // Ce que l’audit d’aout 2026 a fait apparaitre : les Etats donnes pour
 // « defaillants » au cycle 2020 avaient pour la plupart un recensement en cours.
@@ -1231,17 +1206,12 @@ const EditorialDepth = ({title,children,continuous=false,anchor,headingLevel=2})
   return <details id={anchor} ref={ref} className={"editorial-depth"+(anchor?" dossier-anchor":"")}><summary data-chapter>{title}</summary><div className="depth-content">{children}</div></details>;
 };
 
-
 // `plain` : la meme section, dite en une phrase, pour qui n’est pas du metier.
 // LES CINQ TEMPS D UNE FICHE PAYS.
 // La table vit ici, a cote du composant qui ouvre un mouvement, et non dans le
 // gabarit : le sommaire de l en-tete et les sections du document la lisent tous
 // les deux, si bien qu un libelle reecrit une fois se propage aux deux endroits
 // — la meme discipline que pour les trois entrees de l accueil.
-
-
-
-
 
 // Keep the already public contact independent of Search Console/JSON-LD metadata.
 function ProjectContact({className,style,compact=false}){
@@ -1251,7 +1221,6 @@ function ProjectContact({className,style,compact=false}){
     <span className={compact?'':'text-sm font-bold'}>{address}</span>
   </a>;
 }
-
 
 // Elle ne remplace pas `desc` — le registre institutionnel garde son role — elle
 // se pose en dessous, sur le papier, ou elle se lit sans effort.
@@ -1265,16 +1234,12 @@ const poserLesChiffres = (t) => (typeof t === "string"
 
 const PageHeader = ({ subject = "movement", title, highlight, desc, icon: Icon = Globe }) => (
   <header className="page-bandeau relative overflow-hidden rounded-xl px-6 lg:px-12 py-14 md:py-16">
-    <div
-      className="absolute inset-0 pointer-events-none"
-      style={{ background: 'linear-gradient(90deg, var(--plan-encre) 18%, color-mix(in oklab, var(--plan-encre) 72%, transparent) 45%, transparent 78%)' }}
-    />
     <ChapterArt subject={subject}/>
     <div className="relative z-10 max-w-4xl amh-section-heading">
       <SectionSeal icon={Icon}/>
       <h1 className="font-serif font-black text-[2.4rem] md:text-[3.6rem] leading-[1.02] tracking-[-0.025em]" style={{ color: 'var(--reserve)' }}>
         {poserLesChiffres(title)}{' '}
-        <span className="titre-reprise" style={{ color: 'var(--accent-light)' }}>{poserLesChiffres(highlight)}</span>
+        {poserLesChiffres(highlight)}
       </h1>
       <p className="mt-6 text-base md:text-[1.05rem] leading-[1.6] max-w-3xl" style={{ color: '#D3D5DC' }}>
         {poserLesChiffres(desc)}
@@ -1282,7 +1247,6 @@ const PageHeader = ({ subject = "movement", title, highlight, desc, icon: Icon =
     </div>
   </header>
 );
-
 
 // Generate the report on demand. Browser printing remains a separate action.
 const ReportButton = ({ lang, report, compact = false, secondary = false }) => {
@@ -1872,10 +1836,6 @@ Object.values(countryData).flat().forEach(c => { countryById[c.id] = c; });
 // perceptivement reguliers ; en sRGB, les melanges vers le papier s’ecrasent
 // dans les clairs et la marche du milieu disparait.
 
-
-
-
-
 const mapIndicators = [
   {
     key: 'evolution', label: { fr: "Part des migrants internationaux dans la population", en: "International migrants as a share of population" },
@@ -1894,7 +1854,6 @@ const mapIndicators = [
     hint:{fr:'Effectif estimé à mi-année, UN DESA (2024).',en:'Estimated mid-year stock, UN DESA (2024).'},
     plain:{fr:'Nombre de migrants internationaux résidant dans le pays à la mi-2024. Une personne installée de longue date compte autant qu’une personne arrivée récemment.',en:'International migrants residing in the country in mid-2024, including both recent and long-term residents.'}
   },
-
 
   {
     key: 'avoi', label: { fr: "Ouverture des visas (AVOI)", en: "Visa openness (AVOI)" },
@@ -1949,7 +1908,6 @@ const mapIndicators = [
 // Seychelles en occupent trois. Ils sont treize, et la liste se recalcule avec
 // le fond (scripts/composer-le-fond-de-carte.mjs).
 
-
 // LE RAYON DE LA CIBLE TACTILE SE DÉDUIT DU VOISINAGE
 // ---------------------------------------------------------------------------
 // Un rayon uniforme ne marche pas : le Rwanda et le Burundi sont distants de
@@ -1965,8 +1923,6 @@ const mapIndicators = [
 // Calculé sur les coordonnées, pas écrit à la main : une correction de position
 // ne peut donc pas périmer les rayons en silence.
 
-
-
 // Le cadrage d’une sous-région, calculé sur l’emprise réunie de ses pays plutôt
 // que choisi à la main : ajouter un pays à une région recalcule son cadre.
 // Marge de 4 % pour que les côtes ne collent pas au bord.
@@ -1974,7 +1930,6 @@ const mapIndicators = [
 // Regarder l’Afrique de l’Ouest en affichant tout le continent oblige à
 // chercher la région dans l’image à chaque fois. Une carte régionale doit
 // cadrer sa région.
-
 
 // Les cinq cadres n’ont pas le meme format — la bande mediterraneenne est large
 // et basse (709 x 423), l’Afrique centrale haute et etroite (346 x 756). Leur
@@ -1997,10 +1952,6 @@ const mapIndicators = [
 // du reglage, s’y serait perdue en silence. 101 000 est la plus grande aire
 // sous laquelle les cinq tiennent : la plus haute (Afrique centrale, 346 x 756)
 // arrive a 470 px tout juste, la plus large (mediterraneenne, 709 x 423) a 246.
-
-
-
-
 
 const CARTE_ANCRAGE = {
   label: { fr: "Dépôts enregistrés auprès de l’Union africaine (sur 6)", en: 'Deposits recorded by the African Union (out of 6)' },
@@ -2069,6 +2020,7 @@ const construireIndex = (lang, {evidenceCheckData=[],libraryData=[],glossaryData
   (evidenceCheckData || []).forEach(e => fiches.push({
     type: 'affirmation',
     titre: L(e.narrative),
+    claimTitles: [e.narrative.fr,e.narrative.en],
     contexte: `${L(e.category)} · ${L(e.verdict)}`,
     aller: { tab: 'evidence', id: e.id },
     mots: claimSearchFields(e).join(' '),
@@ -2361,17 +2313,12 @@ const COUCHES_ATLAS = [
 // Obock et Bosasso sur la route orientale, Moyale a la frontiere
 // ethio-kenyane, Beitbridge a la frontiere zimbabweo-sud-africaine.
 
-
 const Chapitre = ({children}) => <div className="chapitre"><div className="chapitre-corps">{children}</div></div>;
 
 // Le panneau de lecture. Cliquer un pays ne doit plus faire quitter la carte :
 // on perdait le continent des yeux, donc le contexte, et il fallait revenir en
 // arriere pour comparer. Le panneau s’ouvre a cote, la carte se resserre, le
 // pays reste eclaire. La fiche complete demeure a un clic, pour qui la veut.
-
-
-
-
 
 // Le palmares de la couche affichee : les cinq premiers, les trois derniers.
 //
@@ -2381,7 +2328,6 @@ const Chapitre = ({children}) => <div className="chapitre"><div className="chapi
 //
 // Il se recompose a chaque changement de couche : c’est ce qui donne au bouton
 // de question une consequence visible, au-dela du repeignage de la carte.
-
 
 // Les liens de couche pointent vers la documentation de l'indicateur courant.
 const layerSource = key => {
@@ -2439,8 +2385,6 @@ const atlasLayers = [
   {cle:'corridors',question:{fr:'Corridors et déplacements',en:'Corridors and displacement'}}
 ];
 
-
-
 const loadAtlasPage=()=>import('./PageAtlas.jsx');
 const TabAtlas=React.lazy(loadAtlasPage);
 const PageProfile=React.lazy(()=>import('./PageProfile.jsx'));
@@ -2469,7 +2413,6 @@ const continentalAvoiAvg = (() => {
 // les cinquante-trois autres, pas contre une moyenne. Les entités sans donnée sur
 // un indicateur sortent de la série de cet indicateur seulement — un pays qui n’a
 // pas de série de transferts garde son rang démographique.
-
 
 const indicatorThemes = [
   {
@@ -2594,27 +2537,14 @@ const TabHome = ({ text, lang, onCountry }) => (
 // d’angle : il s’affiche en texte et en pictogramme, sans note ordinale de robustesse.
 // ---------------------------------------------------------------------------
 
-
-
-
 // Verdict icon: categorical, not a numerical score of evidence quality.
-
-
-
 
 // Pastille de filtre : filet fin sur papier, encre pleine lorsqu’elle est retenue.
 
-
 // Dossier d’une affirmation : citation, verdict, donnees, puis l’appareil critique.
-
-
 
 // Reuse document URLs already cited elsewhere in the Hub, but only when
 // the title/year (and chapter or protocol where applicable) match exactly.
-
-
-
-
 
 function RouteChoice({href,current,onChoose,children,...props}){
   return <a href={href} aria-current={current||undefined} {...props} onClick={e=>{
@@ -2639,7 +2569,6 @@ const DataSwitch = ({lang,mode,go}) => (
 // Only adjacent previews are mounted: navigation is linear, not a competing
 // lecture/selection interface. The content and permanent ID stay shared.
 
-
 const loadEvidencePage=()=>import('./PageEvidence.jsx');
 const TabEvidenceCheck=React.lazy(loadEvidencePage);
 
@@ -2650,7 +2579,6 @@ const TabEvidenceCheck=React.lazy(loadEvidencePage);
 // Fiche d’organe specialise : sigle, intitule complet, siege et acte fondateur,
 // mandat, puis la source qui l’atteste.
 
-
 // Le filet d’accent est pose entierement en ligne : la classe Tailwind
 // border-slate-200 est reteintee avec !important dans theme.css, elle
 // ecraserait sinon la couleur de l’accent.
@@ -2659,7 +2587,6 @@ const TabEvidenceCheck=React.lazy(loadEvidencePage);
 // que porte la plateforme. Rien n’est saisi a la main ici : tout se recompute
 // si une ratification change dans les donnees.
 // ---------------------------------------------------------------------------
-
 
 // Croisement gouvernance x ouverture x ancrage. Les trois coefficients sont
 // recalcules en direct : si une ratification ou un score AVOI change dans la
@@ -2773,7 +2700,6 @@ const ReservePerimetre = ({ lang }) => {
   );
 };
 
-
 // La bande de chiffres qui ouvre une section : trois grandeurs au plus, chacune
 // avec son unité, ce qu'elle compte, et d'où elle vient.
 //
@@ -2811,16 +2737,13 @@ const BandeChiffres = ({ chiffres, lang, className = '' }) => (
 
 // Repere date/fait : une ligne de chronologie compacte dans un contrepoint.
 
-
 // ---------------------------------------------------------------------------
 // Mobilites contraintes. Tout ce qui est chiffre ici est calcule en direct
 // depuis la base pays de la plateforme : aucun total n’est saisi a la main.
 // ---------------------------------------------------------------------------
 // Analytical development stays in the reading sequence, beside the evidence.
 
-
 // Independent axes: each panel names its measure and denominator.
-
 
 function useReadingChoice(key,enabled=true){
  const [value,setValue]=useState(()=>readChoice(key,location.search));
@@ -2905,8 +2828,6 @@ const TabMobilites=React.lazy(loadMobility);
 const loadGovernance=()=>import('./PageGovernance.jsx');
 const TabGovernance=React.lazy(loadGovernance);
 
-
-
 const loadLibraryPage=()=>import('./PageLibrary.jsx');
 const TabLibrary=React.lazy(loadLibraryPage);
 
@@ -2916,7 +2837,6 @@ const TabLibrary=React.lazy(loadLibraryPage);
 // ----------------------------------------------------------------------------
 
 // Frise des cycles de recensement d’un pays (base : compilation de l’auteur d’apres l’UNSD).
-
 
 // Reperes : le b.a.-ba d’une section, avant d’entrer dans le detail.
 //
@@ -3008,8 +2928,6 @@ const Reperes = ({ lang, titre, chapeau, notions = [], colonnes = null, lignes =
 const loadDataPage=()=>import('./PageData.jsx');
 const TabDataStats=React.lazy(loadDataPage);
 
-
-
 const loadGlossaryPage=()=>import('./PageGlossary.jsx');
 const TabGlossary=React.lazy(loadGlossaryPage);
 
@@ -3038,11 +2956,6 @@ const TabGlossary=React.lazy(loadGlossaryPage);
 //
 // Les comptes sont calculés au rendu depuis la base. Aucun n'est écrit en clair.
 
-
-
-
-
-
 // ---------------------------------------------------------------------------
 // La marque, expliquee.
 //
@@ -3065,10 +2978,6 @@ const TabGlossary=React.lazy(loadGlossaryPage);
 // Chaque entree porte donc le nom de sa composante et ce qu’elle signifie, en
 // une phrase. Et la composante s’allume sur la figure entiere plutot que d’etre
 // decrite a cote : le lecteur voit ce dont on parle sans avoir a le chercher.
-
-
-
-
 
 const loadAboutPage=()=>import('./PageAbout.jsx');
 const TabAbout=React.lazy(loadAboutPage);
@@ -3373,7 +3282,6 @@ export default function App() {
   const [activeResourceTab, setActiveResourceTab] = useState(depart.tab==='about' && depart.view || 'about');
   // Le volet ouvert dans la section Mobilites : contraintes ou travail.
   const [voletMobilites, setVoletMobilites] = useState(depart.tab==='mobilites' && depart.view || 'contraintes');
-
 
   // An actual page scrolls normally, with no fixed body, backdrop or focus trap.
   // Restore the previous map viewport only when the reader actually returns to it.
@@ -4014,7 +3922,6 @@ export default function App() {
             exportIndicatorsCSV={exportIndicatorsCSV}
           /></DeferredPage>
         )}
-
 
         </AtlasNavigation.Provider></PageExports>
         {/* Un seul pied de citation pour toute la page. Il nomme le volet quand la

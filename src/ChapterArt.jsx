@@ -47,8 +47,10 @@ function Study({subject}) {
   }
 }
 
-export default function ChapterArt({subject='book'}) {
+function ChapterArt({subject='book'}) {
   return <svg className="chapter-art" aria-hidden="true" focusable="false" viewBox="0 0 320 220" fill="none" stroke="#89d4b5" strokeWidth=".85">
     <Study subject={subject}/>
   </svg>;
 }
+
+export default React.memo(ChapterArt);
