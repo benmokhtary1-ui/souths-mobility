@@ -5,13 +5,16 @@
 // Run: node scripts/composer-l-apercu.mjs
 import {statSync} from 'node:fs';
 import sharp from 'sharp';
+import {PROJECT_SLOGAN} from '../src/data/projectIdentity.js';
 import {AFRICA_DECORATIVE_PATH,AFRICA_BRAND_FIT} from '../src/africaPreview.js';
 const W=1200,H=630;
 const C={forest:'#102a24',deep:'#0c241d',jade:'#173c31',mint:'#b9e4ce',bright:'#fffdf9',gold:'#d6ab76',soft:'#d2dfd7'};
 const union=AFRICA_DECORATIVE_PATH;
+const words=lang=>PROJECT_SLOGAN[lang].split(' ');
+const lines=(lang,cuts)=>{const w=words(lang);let start=0;return cuts.map(end=>{const line=w.slice(start,end).join(' ');start=end;return line})};
 const text={
- fr:{file:'public/apercu-partage.png',kicker:'RECHERCHE INDÉPENDANTE · DONNÉES OUVERTES',lines:['Les mobilités africaines','des réalités aux politiques'],footer:'54 pays africains  ·  Données  ·  Atlas  ·  Gouvernance'},
- en:{file:'public/apercu-partage-en.png',kicker:'INDEPENDENT RESEARCH · OPEN DATA',lines:['African mobility','from realities to policy'],footer:'54 African countries  ·  Data  ·  Atlas  ·  Governance'}
+ fr:{file:'public/apercu-partage.png',kicker:'RECHERCHE INDÉPENDANTE · DONNÉES OUVERTES',lines:lines('fr',[3,6,8]),footer:'54 pays africains  ·  Données  ·  Atlas  ·  Gouvernance'},
+ en:{file:'public/apercu-partage-en.png',kicker:'INDEPENDENT RESEARCH · OPEN DATA',lines:lines('en',[1,3,6]),footer:'54 African countries  ·  Data  ·  Atlas  ·  Governance'}
 };
 const render=(lang,d)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
  <defs>
@@ -25,8 +28,7 @@ const render=(lang,d)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" hei
  <path d="M72 84 H180" stroke="${C.gold}" stroke-width="3"/>
  <text x="72" y="137" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="${C.bright}">African Mobility <tspan fill="${C.mint}">Hub</tspan></text>
  <text x="72" y="177" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="600" letter-spacing="2" fill="${C.gold}">${d.kicker}</text>
- <text x="72" y="297" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" letter-spacing="-1.5" fill="${C.bright}">${d.lines[0]}</text>
- <text x="72" y="362" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="600" letter-spacing="-1.3" fill="${C.mint}">${d.lines[1]}</text>
+ ${d.lines.map((line,i)=>'<text x="72" y="'+(252+61*i)+'" font-family="DejaVu Sans, sans-serif" font-size="'+(i===0?51:48)+'" font-weight="'+(i===0?700:600)+'" letter-spacing="-1.3" fill="'+(i===0?C.bright:C.mint)+'">'+line+'</text>').join('')}
  <path d="M72 484 H1128" stroke="#b9e4ce" stroke-opacity=".25" stroke-width="1"/>
  <text x="72" y="531" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600" fill="${C.soft}">${d.footer}</text>
  <svg x="790" y="103" width="360" height="360" viewBox="-4 -5 110 110">

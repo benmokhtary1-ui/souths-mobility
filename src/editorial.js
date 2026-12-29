@@ -1,9 +1,10 @@
+import {PROJECT_SLOGAN_PARTS} from "./data/projectIdentity.js";
 // A descriptive heading and scope statement for each view.
 // Longer interpretations stay with their evidence in the sections below.
 const intros = {
   home: [
-    ['African Mobility Hub','Les mobilités','vues d’Afrique',"Qui peut s’installer et travailler dans un pays voisin ? Explorez les recensements, les accords régionaux et les conditions de séjour dans 54 pays africains."],
-    ['African Mobility Hub','Mobility','seen from Africa',"Who can settle and work in a neighbouring country? Explore census findings, regional agreements and residence requirements across 54 African countries."],
+    ['African Mobility Hub',...PROJECT_SLOGAN_PARTS.fr,"Qui peut s’installer et travailler dans un pays voisin ? Explorez les recensements, les accords régionaux et les conditions de séjour dans 54 pays africains."],
+    ['African Mobility Hub',...PROJECT_SLOGAN_PARTS.en,"Who can settle and work in a neighbouring country? Explore census findings, regional agreements and residence requirements across 54 African countries."],
     ['African Mobility Hub']],
   atlas: [
     ['Atlas','Atlas des mobilités','africaines',"Un pays peut accueillir plus de migrants que son voisin alors qu’ils représentent une part plus faible de sa population. Passez des effectifs aux proportions pour voir comment la carte change. Chaque fiche précise la date et la source du chiffre."],

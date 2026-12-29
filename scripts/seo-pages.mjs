@@ -6,7 +6,7 @@ import {resourceMetadata} from '../src/data/structuredMetadata.js';
 import { countrySearchTitle,countrySearchDescription,claimSearchTitle,topicForPath } from '../src/data/searchTopics.js';
 import { MPFA,PAFOM } from '../src/data/governanceTopics.js';
 import {auCommonPositions,auInstitutionMechanisms,auMechanismGroups,auExternalDialogues,auProcessExample} from '../src/data/auGovernanceRegister.js';
-import {PROJECT_CONTACT_EMAIL,EDITORIAL_INDEPENDENCE} from '../src/data/projectIdentity.js';
+import {PROJECT_CONTACT_EMAIL,EDITORIAL_INDEPENDENCE,PROJECT_SLOGAN} from '../src/data/projectIdentity.js';
 import { countryData } from '../src/data/countries.js';
 import { nationalIndex } from '../src/data/nationalIndex.js';
 import { nationalValue,readBi } from '../src/data/nationalIndicators.js';
@@ -179,7 +179,7 @@ export function htmlFor(template,page,lang){
  const head='<title>'+esc(m.title)+'</title>\n    '+[
   meta('description',m.desc),meta('author','Yassine Ben Mokhtar'),
   '<link rel="canonical" href="'+esc(m.url)+'" />',hreflang,'<link rel="alternate" hreflang="x-default" href="'+esc(m.en)+'" />',
-  ...Object.entries({'og:type':m.ogType,'og:site_name':SITE,'og:title':m.title,'og:description':m.desc,'og:url':m.url,'og:locale':lang==='fr'?'fr_FR':'en_GB','og:locale:alternate':lang==='fr'?'en_GB':'fr_FR','og:image':shareImage(lang),'og:image:width':'1200','og:image:height':'630','og:image:alt':tr(lang,'African Mobility Hub — carte du continent africain','African Mobility Hub — map of the African continent')}).map(([k,v])=>meta(k,v,true)),
+  ...Object.entries({'og:type':m.ogType,'og:site_name':SITE,'og:title':m.title,'og:description':m.desc,'og:url':m.url,'og:locale':lang==='fr'?'fr_FR':'en_GB','og:locale:alternate':lang==='fr'?'en_GB':'fr_FR','og:image':shareImage(lang),'og:image:width':'1200','og:image:height':'630','og:image:alt':'African Mobility Hub — '+PROJECT_SLOGAN[lang]}).map(([k,v])=>meta(k,v,true)),
   meta('twitter:card','summary_large_image'),meta('twitter:title',m.title),meta('twitter:description',m.desc),meta('twitter:image',shareImage(lang)),
   '<script type="application/ld+json" id="amh-structured-data" data-canonical="'+esc(m.url)+'">'+JSON.stringify(m.json).replace(/</g,'\\u003c')+'</script>'
  ].join('\n    ');
@@ -194,7 +194,7 @@ export function htmlFor(template,page,lang){
    <a class="home-country" href="${tr(lang,'/fr/donnees/sources','/en/data/sources')}">${tr(lang,'Sources nationales','National sources')}</a></div></div>
    </header>${nav}` : nav+h(1,page.titles[lang]);
  const editorialSection=page.key==='home'?'home':['about','library','glossary','methodology','note'].includes(page.key)?'about':null;
- const body='<main id="secours"'+(editorialSection?' data-section="'+editorialSection+'"':'')+'>'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.')) +p(EDITORIAL_INDEPENDENCE[lang].short)+'<p>'+link(EDITORIAL_INDEPENDENCE[lang].link,tr(lang,'/fr/a-propos#auteur-du-projet','/en/about#auteur-du-projet'))+' · '+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
+ const body='<main id="secours"'+(editorialSection?' data-section="'+editorialSection+'"':'')+'>'+first+content(page,lang)+'<footer>'+p(tr(lang,'Projet indépendant de recherche de Yassine Ben Mokhtar. Les cartes et contrôles interactifs nécessitent JavaScript.','Independent research project by Yassine Ben Mokhtar. Interactive maps and controls require JavaScript.')) +p(PROJECT_SLOGAN[lang])+p(EDITORIAL_INDEPENDENCE[lang].short)+'<p>'+link(EDITORIAL_INDEPENDENCE[lang].link,tr(lang,'/fr/a-propos#auteur-du-projet','/en/about#auteur-du-projet'))+' · '+link(tr(lang,'Contact du projet','Project contact'),'mailto:'+PROJECT_CONTACT_EMAIL)+'</p></footer></main>';
  // Explicit template markers retain Vite’s built asset URLs and shared CSS.
  return template.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'">').replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,()=>"<!-- SEO_HEAD_START -->\n"+head+"\n<!-- SEO_HEAD_END -->").replace(/<!-- SEO_BODY_START -->[\s\S]*?<!-- SEO_BODY_END -->/,()=>"<!-- SEO_BODY_START -->\n"+body+"\n<!-- SEO_BODY_END -->");
 }

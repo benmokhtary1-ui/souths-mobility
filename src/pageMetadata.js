@@ -1,4 +1,5 @@
 import {resourceMetadata,pageResourceType} from './data/structuredMetadata.js';
+import {PROJECT_SLOGAN} from './data/projectIdentity.js';
 // One source of truth for the document title, descriptions and language
 // alternatives. The user-facing route may retain filters or fragments;
 // the canonical research resource is its stable path.
@@ -40,7 +41,7 @@ export function applyPageMetadata({title,description,lang,path,alternatePath,pre
  meta('name','twitter:title',title);
  meta('name','twitter:description',desc);
  meta('property','og:type',pageResourceType(new URL(canonical).pathname)==='ScholarlyArticle'?'article':'website');
- meta('property','og:image:alt',language==='fr'?'African Mobility Hub — carte du continent africain':'African Mobility Hub — map of the African continent');
+ meta('property','og:image:alt','African Mobility Hub — '+PROJECT_SLOGAN[language]);
  const shareImage=origin+(language==='en'?'/apercu-partage-en.png':'/apercu-partage.png');
  meta('property','og:image',shareImage);meta('name','twitter:image',shareImage);
  meta('property','og:title',title);

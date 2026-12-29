@@ -1,4 +1,4 @@
-import {EDITORIAL_INDEPENDENCE} from '../src/data/projectIdentity.js';
+import {EDITORIAL_INDEPENDENCE,PROJECT_SLOGAN} from '../src/data/projectIdentity.js';
 import {openingNote} from '../src/data/openingNote.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -1,5 +1,5 @@
 import {protectionRows,protectionCountry,protectionSources} from './data/protectionRecent.js';
-import {EDITORIAL_INDEPENDENCE} from './data/projectIdentity.js';
+import {EDITORIAL_INDEPENDENCE,PROJECT_SLOGAN} from './data/projectIdentity.js';
 import React from 'react';
 import {faireL,tr} from './i18n/tr.js';
 import {countryRecAffiliations} from './data/recMembers.js';
@@ -51,8 +51,8 @@ export default function PdfCountryDossier({ display, lang, text, continentalAvoi
           <BrandMark className="" tone="paper" style={{ width: '8mm', height: '8mm' }} />
           <div>
             <div style={{ fontFamily: 'Merriweather, serif', fontWeight: 700, fontSize: '10pt', letterSpacing: '.04em' }}>AFRICAN MOBILITY HUB</div>
-            <div style={{ fontSize: '6.4pt', letterSpacing: '.14em', textTransform: 'uppercase', color: '#52635e' }}>
-              {L('Savoirs & Données sur les mobilités', 'Knowledge & Data on mobility')}
+            <div style={{ fontSize: '6.4pt', letterSpacing: '.025em', color: '#52635e', maxWidth: '83mm' }}>
+              {PROJECT_SLOGAN[lang]}
             </div>
           </div>
         </div>

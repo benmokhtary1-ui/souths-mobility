@@ -18,3 +18,11 @@ export const EDITORIAL_INDEPENDENCE = {
     pdf: "Independent, politically unaffiliated and non-partisan project. Analyses are the author’s sole responsibility."
   }
 };
+
+// Approved bilingual launch slogan. The wordmark's signature is still
+// “Knowledge and Data”; this is the editorial/communication tagline.
+export const PROJECT_SLOGAN_PARTS = {
+  fr: ['Les mobilités africaines', 'à travers les données africaines.'],
+  en: ['Understanding African mobility', 'through African data.']
+};
+export const PROJECT_SLOGAN = Object.fromEntries(Object.entries(PROJECT_SLOGAN_PARTS).map(([lang,parts])=>[lang,parts.join(' ')]));

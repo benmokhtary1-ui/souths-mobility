@@ -46,3 +46,26 @@ for(const [query,anchor] of [['pafom','au-pafom'],['pofam','au-pafom'],['mpfa','
  assert.equal(rankSearchItems(idx,query,normalize)[0].aller.anchor,anchor);
 }
 console.log('Sceau original AMH, déclinaisons accessibles, partage des seules sélections publiques, contact et aperçus bilingues cohérents.');
+
+// The approved slogan remains identical across the homepage, sharing images,
+// metadata, print identity and campaign sheet. The brand signature is separate.
+const {PROJECT_SLOGAN,PROJECT_SLOGAN_PARTS}=await import('../src/data/projectIdentity.js');
+const {sectionIntro}=await import('../src/editorial.js');
+const {htmlFor}=await import('./seo-pages.mjs');
+const expectedSlogan={fr:'Les mobilités africaines à travers les données africaines.',en:'Understanding African mobility through African data.'};
+for(const lang of ['fr','en']){
+  assert.equal(PROJECT_SLOGAN[lang],expectedSlogan[lang]);
+  assert.equal(PROJECT_SLOGAN_PARTS[lang].join(' '),expectedSlogan[lang]);
+  const intro=sectionIntro('home',lang);
+  assert.equal(intro.title+' '+intro.highlight,expectedSlogan[lang]);
+  const html=htmlFor(read('index.html'),pages.find(p=>p.key==='home'),lang);
+  assert.ok(html.includes('og:image:alt" content="African Mobility Hub — '+expectedSlogan[lang]));
+  assert.ok(html.includes(intro.title+' <span>'+intro.highlight+'</span>'));
+}
+for(const [path,phrase] of [
+  ['scripts/composer-l-apercu.mjs','PROJECT_SLOGAN'],
+  ['scripts/composer-le-flyer.mjs','PROJECT_SLOGAN.fr'],
+  ['src/PdfCountryDossier.jsx','PROJECT_SLOGAN[lang]'],
+  ['src/pageMetadata.js','PROJECT_SLOGAN[language]']
+])assert.ok(read(path).includes(phrase),path);
+console.log('Slogan validé FR/EN : accueil, pied de page, métadonnées de partage, aperçus et feuille de lancement.');

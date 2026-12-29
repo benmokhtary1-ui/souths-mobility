@@ -14,6 +14,7 @@
 //   node scripts/composer-le-flyer.mjs https://mon-domaine.org
 import fs from 'node:fs';
 import QRCode from 'qrcode';
+import {PROJECT_SLOGAN} from '../src/data/projectIdentity.js';
 import { AFRICA_VIEWBOX, africaCountryPaths } from '../src/africaMapPaths.js';
 
 // --- l adresse : celle du site, pas une copie ------------------------------
@@ -196,7 +197,7 @@ const page = `<title>Feuille de lancement</title>
       <div class="oeil">Plateforme indépendante de recherche</div>
       <div class="filet"></div>
       <h1 class="nom">African<br>Mobility Hub</h1>
-      <p class="these">Les mobilités africaines, par les données africaines.</p>
+      <p class="these">${PROJECT_SLOGAN.fr}</p>
       <p class="quoi">Ce que les institutions publient sur les mobilités des Suds, réuni, daté, rendu comparable — et lu avec les définitions africaines plutôt qu’avec celles du Nord.</p>
     </div>
 

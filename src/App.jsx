@@ -96,7 +96,7 @@ import ChapterArt from './ChapterArt.jsx';
 import PagePending from './PagePending.jsx';
 import SectionSeal from './SectionSeal.jsx';
 
-import {PROJECT_CONTACT_EMAIL,EDITORIAL_INDEPENDENCE} from './data/projectIdentity.js';
+import {PROJECT_CONTACT_EMAIL,EDITORIAL_INDEPENDENCE,PROJECT_SLOGAN} from './data/projectIdentity.js';
 import Sources from './Sources.jsx';
 import { tr, faireL, appliquerLangue, catalogue } from './i18n/tr';
 import {AFRICA_DECORATIVE_PATH,AFRICA_COUNTRY_FRAMES,AFRICA_BRAND_FIT} from './africaPreview.js';
@@ -1463,7 +1463,7 @@ const t = {
 
       about: {
         intro_title: "À propos du projet",
-        intro_subtitle: "Une infrastructure ouverte pour comprendre les mobilités africaines",
+        intro_subtitle: PROJECT_SLOGAN.fr,
         intro_p1: "African Mobility Hub rassemble des données publiques sur les migrations et les déplacements dans 54 pays africains.",
         intro_p2: "Les cartes, les fiches pays et les tableaux permettent de passer d’une comparaison continentale à l’examen d’un pays.",
         intro_p3: "Les sources couvrent la démographie, le travail, les transferts de fonds, la protection, les politiques publiques et le droit.",
@@ -1675,7 +1675,7 @@ const t = {
 
       about: { 
         intro_title: "About the project",
-        intro_subtitle: "An open infrastructure to understand African mobility",
+        intro_subtitle: PROJECT_SLOGAN.en,
         intro_p1: "African Mobility Hub brings together public data on migration and displacement in 54 African countries.",
         intro_p2: "Maps, profiles and tables let readers move from comparisons across Africa to individual countries.",
         intro_p3: "Sources cover demography, labour, remittances, protection, public policy and law.",
@@ -3971,6 +3971,7 @@ export default function App() {
                 ce que la barre de navigation n'a pas. */}
             <div className="md:col-span-5">
               <BrandLockup corps={26} tone="dark" className="mb-5" />
+              <p className="text-sm font-semibold mb-2" style={{ color: 'var(--reserve)' }}>{PROJECT_SLOGAN[lang]}</p>
               <Prose className="text-sm leading-relaxed max-w-sm" style={{ color: 'var(--reserve-douce)' }} lang={lang}>{text.footer.tag}</Prose>
             </div>
 
