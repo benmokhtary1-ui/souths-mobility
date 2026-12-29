@@ -23,7 +23,7 @@ const W=595, H=842, X=39, width=W-X*2, bottom=773;
 // Resolved web editorial tokens (system.css / editorial-design.css), on paper.
 const ink='142D29', teal='0D5B44', gold='A36832', soft='EDF8F2', muted='52635E', line='D8DED4', white='FFFFFF';
 const chartBackground='F4F8F8', headerInk='102A24';
-const base='https://souths-mobility.vercel.app/';
+const base='https://afromobility.org/';
 const fonts=['Helvetica','Helvetica-Bold','Helvetica-Bold'];
 
 // The website's own emblem (BrandMark / favicon.svg): same opening, arrows,
@@ -197,7 +197,7 @@ export function renderReport(doc, tightFlow=false) {
     pages.forEach((p,i)=>{
       page=p;rect(X,787,width,.8,line);
       text('Ben Mokhtar, Y. (2026). African Mobility Hub. '+doc.title+'.',X,802,9,2,ink,433);
-      text('souths-mobility.vercel.app   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
+      text('afromobility.org   /   '+date+'   /   '+(doc.en?'EN':'FR'),X,818,8.5,1,teal,407);
       link(doc.url||base,X,805,143,16);
       text(String(i+1).padStart(2,'0')+'   /   '+pages.length,506,812,10,2,ink,51);
     });

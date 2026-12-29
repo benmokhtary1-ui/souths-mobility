@@ -43,6 +43,9 @@
   ],
   "cleanUrls": true,
   "redirects": [
+    {"source":"/:path*","has":[{"type":"host","value":"souths-mobility\\.vercel\\.app"}],"destination":"https://afromobility.org/:path*","permanent":true},
+    {"source":"/:path*","has":[{"type":"host","value":"www\\.afromobility\\.org"}],"destination":"https://afromobility.org/:path*","permanent":true},
+    {"source":"/","destination":"/en/home","permanent":true},
     {"source":"/ar/:path*","destination":"/fr/:path*","permanent":true},
     {"source":"/en","destination":"/en/home","permanent":true},
     {"source":"/en/a-propos","destination":"/en/about","permanent":true},

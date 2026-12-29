@@ -11,7 +11,7 @@ let cases=0,numerical=0,missing=0,zero=0;
 const keys=['birth','citizenship',...Object.keys(NATIONAL_METRIC_DEFINITIONS)];
 for(const lang of ['fr','en'])for(const basis of keys)for(const record of records){
  const other=records.find(r=>r.iso2==='ma');
- const rows=nationalComparisonRows([record,other],basis,lang,'https://souths-mobility.vercel.app/'+lang+'/data#national-comparison');
+ const rows=nationalComparisonRows([record,other],basis,lang,'https://afromobility.org/'+lang+'/data#national-comparison');
  const n=rows.filter(r=>r.series==='national_measure');
  assert.equal(n.length,2);
  for(const [i,r] of [record,other].entries()){

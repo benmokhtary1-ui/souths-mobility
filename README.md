@@ -9,7 +9,7 @@ Nord.
 Adossée à une thèse de doctorat en relations internationales (Yassine Ben
 Mokhtar, Université Internationale de Rabat), elle n'engage aucune institution.
 
-- **En ligne** : https://souths-mobility.vercel.app
+- **En ligne** : https://afromobility.org
 - **Langues servies** : français, anglais. L'arabe est gelé tant que le fond bouge.
 
 ## Faire tourner le site

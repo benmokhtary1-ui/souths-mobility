@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {readerNavigationTarget,rememberReadingPosition,followReadingLink} from '../src/navigationHistory.js';
 import {publicPageURL,applyPageMetadata} from '../src/pageMetadata.js';
 
-const origin='https://souths-mobility.vercel.app';
+const origin='https://afromobility.org';
 globalThis.location=new URL(origin+'/fr/accueil');
 const replace=[],push=[],events=[],scroll=[];
 globalThis.window={scrollY:1432,dispatchEvent:e=>events.push(e.type),scrollTo:v=>scroll.push(v)};

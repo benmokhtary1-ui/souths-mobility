@@ -6,7 +6,7 @@ import {countryData} from '../src/data/countries.js';
 import {pairs,prepareComparison} from '../src/data/comparisons.js';
 import {reportURL,buildReport} from '../src/pdf/reports.js';
 import {READING_CHOICES} from '../src/data/readingControls.js';
-const base='https://souths-mobility.vercel.app';
+const base='https://afromobility.org';
 let n=0;
 for(const lang of ['fr','en']){
  const mobility='/'+lang+'/'+(lang==='fr'?'mobilites':'mobilities');

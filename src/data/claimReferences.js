@@ -6,7 +6,7 @@ import {evidenceGlobalSources,evidenceGlobalContext} from './globalContext.js';
 import {IMS_SOURCE,PAIRED_LAYERS} from './pairedIndicators.js';
 import {visaSource} from './visa2026.js';
 import {claimPath} from './deepLinks.js';
-const site='https://souths-mobility.vercel.app/';
+const site='https://afromobility.org/';
 const known=new Map([
  ['UN DESA - International Migrant Stock',IMS_SOURCE.url],
  ['UN DESA - International Migrant Stock, Key Facts and Figures (2024)',IMS_SOURCE.url],

@@ -1,7 +1,7 @@
 import {readBi,nationalOriginLabel,nationalValue} from './nationalIndicators.js';
 import {nationalDocumentPortal} from './nationalSummary.js';
 
-const base='https://souths-mobility.vercel.app/';
+const base='https://afromobility.org/';
 export function observationURL(country,source,lang='fr'){
  const slug=readBi(country.name||{fr:country.countryFr,en:country.countryEn},lang).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  return base+lang+'/atlas/'+slug+'#national-observation-'+encodeURIComponent(source.observationId);

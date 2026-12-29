@@ -43,8 +43,8 @@ export function corridorPairCsvRows(selected,year){
  return [direct,reverse].map((r,i)=>({...csvRow(r),
   direction:i===0?'selected':'reverse',selected_year:year,stock_selected_year:r[at(year)],
   selected_value_status:Number.isFinite(r[at(year)])?'reported':'not_reported',
-  pair_url_fr:new URL(corridorPath('fr',r[0]+'-'+r[1],year),'https://souths-mobility.vercel.app/').href,
-  pair_url_en:new URL(corridorPath('en',r[0]+'-'+r[1],year),'https://souths-mobility.vercel.app/').href,
+  pair_url_fr:new URL(corridorPath('fr',r[0]+'-'+r[1],year),'https://afromobility.org/').href,
+  pair_url_en:new URL(corridorPath('en',r[0]+'-'+r[1],year),'https://afromobility.org/').href,
  }));
 }
 

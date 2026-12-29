@@ -5,5 +5,5 @@ export const LANGUES = {
 
 export const ACTIVES = Object.keys(LANGUES);
 export const REPLI = ACTIVES;
-export const LANGUE_DEFAUT = 'fr';
+export const LANGUE_DEFAUT = 'en';
 export const tagDe = (lang) => LANGUES[lang]?.tag || LANGUES[LANGUE_DEFAUT].tag;

@@ -26,7 +26,7 @@ import { methodConventions } from '../src/data/methodConventions.js';
 import {cartographyContext,cartographyReferences} from '../src/data/cartographyContext.js';
 import { readingGuide } from '../src/data/projectGuide.js';
 
-export const ORIGIN='https://souths-mobility.vercel.app',SITE='African Mobility Hub';
+export const ORIGIN='https://afromobility.org',SITE='African Mobility Hub';
 export const langs=['fr','en'];
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const countries=Object.values(countryData).flat();
@@ -178,7 +178,7 @@ export function htmlFor(template,page,lang){
  const hreflang=langs.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+esc(ORIGIN+page.paths[l])+'" />').join('\n    ');
  const head='<title>'+esc(m.title)+'</title>\n    '+[
   meta('description',m.desc),meta('author','Yassine Ben Mokhtar'),
-  '<link rel="canonical" href="'+esc(m.url)+'" />',hreflang,'<link rel="alternate" hreflang="x-default" href="'+esc(m.fr)+'" />',
+  '<link rel="canonical" href="'+esc(m.url)+'" />',hreflang,'<link rel="alternate" hreflang="x-default" href="'+esc(m.en)+'" />',
   ...Object.entries({'og:type':m.ogType,'og:site_name':SITE,'og:title':m.title,'og:description':m.desc,'og:url':m.url,'og:locale':lang==='fr'?'fr_FR':'en_GB','og:locale:alternate':lang==='fr'?'en_GB':'fr_FR','og:image':shareImage(lang),'og:image:width':'1200','og:image:height':'630','og:image:alt':tr(lang,'African Mobility Hub — carte du continent africain','African Mobility Hub — map of the African continent')}).map(([k,v])=>meta(k,v,true)),
   meta('twitter:card','summary_large_image'),meta('twitter:title',m.title),meta('twitter:description',m.desc),meta('twitter:image',shareImage(lang)),
   '<script type="application/ld+json" id="amh-structured-data" data-canonical="'+esc(m.url)+'">'+JSON.stringify(m.json).replace(/</g,'\\u003c')+'</script>'
@@ -199,5 +199,5 @@ export function htmlFor(template,page,lang){
  return template.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'">').replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,()=>"<!-- SEO_HEAD_START -->\n"+head+"\n<!-- SEO_HEAD_END -->").replace(/<!-- SEO_BODY_START -->[\s\S]*?<!-- SEO_BODY_END -->/,()=>"<!-- SEO_BODY_START -->\n"+body+"\n<!-- SEO_BODY_END -->");
 }
 export function sitemapXML(){
- return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+pages.flatMap(page=>langs.map(lang=>'  <url>\n    <loc>'+esc(ORIGIN+page.paths[lang])+'</loc>\n'+[...langs,'x-default'].map(l=>'    <xhtml:link rel="alternate" hreflang="'+l+'" href="'+esc(ORIGIN+page.paths[l==='x-default'?'fr':l])+'"/>').join('\n')+'\n  </url>')).join('\n')+'\n</urlset>\n';
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+pages.flatMap(page=>langs.map(lang=>'  <url>\n    <loc>'+esc(ORIGIN+page.paths[lang])+'</loc>\n'+[...langs,'x-default'].map(l=>'    <xhtml:link rel="alternate" hreflang="'+l+'" href="'+esc(ORIGIN+page.paths[l==='x-default'?'en':l])+'"/>').join('\n')+'\n  </url>')).join('\n')+'\n</urlset>\n';
 }

@@ -37,6 +37,6 @@ const x=observationCitation(ma,ma.census.sources[0],'fr');assert.match(x.text,/1
 const doc=buildReport({id:'country',iso:'ma',nationalData:ma},'fr');
 const pdf=await renderReport(doc).text();assert.ok(pdf.includes(x.hubURL));assert.ok(pdf.includes(x.sourceURL));
 const page=new URL('https://other.test/fr/a-propos/bibliotheque?q=2024+UN+DESA&type=rapports&period=recent&utm=tracker');
-assert.equal(reportURL(page,{id:'library',selection:true}),'https://souths-mobility.vercel.app/fr/a-propos/bibliotheque?q=2024+UN+DESA&type=rapports&period=recent');
-assert.equal(reportURL(page,{id:'library'}),'https://souths-mobility.vercel.app/fr/a-propos/bibliotheque');
+assert.equal(reportURL(page,{id:'library',selection:true}),'https://afromobility.org/fr/a-propos/bibliotheque?q=2024+UN+DESA&type=rapports&period=recent');
+assert.equal(reportURL(page,{id:'library'}),'https://afromobility.org/fr/a-propos/bibliotheque');
 console.log(count+' citations issues des 54 dossiers, '+precision+' valeurs de précision supérieure à trois décimales ; liens de source, des définitions PDF et sélections vérifiés.');

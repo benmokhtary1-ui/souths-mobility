@@ -14,6 +14,17 @@ assert.equal(pages.filter(p=>p.claim).length,78);
 const known=new Set(pages.flatMap(p=>langs.map(l=>p.paths[l])));
 assert.equal(known.size,pages.length*2);
 assert.equal([...sitemap.matchAll(/<loc>/g)].length,known.size);
+// Migration: the root, all canonicals and x-default use the new domain and
+// English by default. French URLs remain individually indexable.
+assert.equal(ORIGIN,'https://afromobility.org');
+const root=readFileSync('index.html','utf8');
+assert.match(root,/<html lang="en">/);
+assert.ok(root.includes('rel="canonical" href="'+ORIGIN+'/en/home"'));
+assert.ok(root.includes('hreflang="x-default" href="'+ORIGIN+'/en/home"'));
+assert.doesNotMatch(sitemap,/souths-mobility\.vercel\.app/);
+assert.ok(readFileSync('public/robots.txt','utf8').includes('Sitemap: '+ORIGIN+'/sitemap.xml'));
+for(const p of pages) assert.ok(sitemap.includes('hreflang="x-default" href="'+ORIGIN+p.paths.en+'"'));
+
 const doBuild=process.argv.includes('--dist');
 for(const file of ['apercu-partage.png','apercu-partage-en.png']){
  const png=readFileSync('public/'+file);
@@ -46,6 +57,7 @@ for(const page of pages)for(const lang of langs){
  const share=ORIGIN+(lang==='en'?'/apercu-partage-en.png':'/apercu-partage.png');
  assert.ok(html.includes('property="og:image" content="'+share+'"')&&html.includes('name="twitter:image" content="'+share+'"'));
  for(const l of langs)assert.ok(html.includes('hreflang="'+l+'" href="'+ORIGIN+page.paths[l]+'"'));
+ assert.ok(html.includes('hreflang="x-default" href="'+ORIGIN+page.paths.en+'"'));
  const data=JSON.parse(html.match(/id="amh-structured-data"[^>]*>([^<]*)<\/script>/)[1]);
  assert.ok(data['@graph'].some(n=>n.url===m.url&&n.inLanguage===lang&&n['@type']===page.type));
  const scriptTags=[...html.matchAll(/<script type="module" crossorigin src="([^"]+)"/g)].map(r=>r[1]);

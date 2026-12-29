@@ -55,6 +55,10 @@ for(const lang of langs){
 }
 const grouped=new Set(compact.flatMap(rule=>rule.expanded.map(([source])=>source)));
 export const redirectRules=[
+ // Host-scoped redirects preserve each existing route and its query.
+ {source:'/:path*',has:[{type:'host',value:'souths-mobility\\.vercel\\.app'}],destination:'https://afromobility.org/:path*',permanent:true},
+ {source:'/:path*',has:[{type:'host',value:'www\\.afromobility\\.org'}],destination:'https://afromobility.org/:path*',permanent:true},
+ {source:'/',destination:'/en/home',permanent:true},
  {source:'/ar/:path*',destination:'/fr/:path*',permanent:true},
  ...[...aliases].filter(([p])=>!grouped.has(p)).sort(([a],[b])=>a.localeCompare(b,'en')).map(([source,destination])=>({source,destination,permanent:true})),
  ...compact.map(({expanded,...rule})=>rule)

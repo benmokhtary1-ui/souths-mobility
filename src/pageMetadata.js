@@ -2,7 +2,7 @@ import {resourceMetadata,pageResourceType} from './data/structuredMetadata.js';
 // One source of truth for the document title, descriptions and language
 // alternatives. The user-facing route may retain filters or fragments;
 // the canonical research resource is its stable path.
-const origin='https://souths-mobility.vercel.app';
+const origin='https://afromobility.org';
 export function publicPageURL(path){
  const url=new URL(path,origin);
  if(url.origin!==origin)throw Error('Invalid AMH page path');
@@ -51,7 +51,7 @@ export function applyPageMetadata({title,description,lang,path,alternatePath,pre
  link('canonical',canonical);
  link('alternate',canonical,language);
  link('alternate',alternate,other);
- link('alternate',language==='fr'?canonical:alternate,'x-default');
+ link('alternate',language==='en'?canonical:alternate,'x-default');
  announceRoute();
 }
 

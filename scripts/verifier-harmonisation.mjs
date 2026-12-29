@@ -62,8 +62,11 @@ const {moroccoComparison,estimationNote,estimateReferences}=await import('../src
 assert.equal(JOURNEY_STEPS.length,4);
 for(const lang of ['fr','en']){
  const note=openingNote(lang);
- assert.match(note.home[0],lang==='fr'?/projet indépendant.*gouvernance/:/independent research.*governance/);
- assert.match(note.home[1],lang==='fr'?/recensements.*estimations internationales.*normes africaines/:/national censuses.*international estimates.*African norms/);
+ // The current editorial opening starts with a census-definition question,
+ // then explains the project, comparisons and regional governance.
+ assert.match(note.home[0],lang==='fr'?/recensement.*lieu de naissance.*nationalité/:/census.*birthplace.*citizenship/);
+ assert.match(note.home[1],lang==='fr'?/Projet indépendant.*publications nationales.*estimations internationales.*accords régionaux/:/independent project.*national publications.*international estimates.*regional agreements/);
+ assert.match(note.home[2],lang==='fr'?/date.*définition.*source/:/date.*definition.*source/);
  const historyIds=['humanOrigins','humanDispersals','caravanHistory','landMobility','colonialStatus','pastoralBorders','cairoBorders'];
  const adminIds=['euPermits2024','euPermitMethod','frontex2024','frontexMethod','euPermits2025'];
  const updateIds=['refugeeBilateral2026','cashIFAD','shasa2026','shasaEvaluation'];

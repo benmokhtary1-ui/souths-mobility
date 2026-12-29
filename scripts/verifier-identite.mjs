@@ -14,7 +14,7 @@ const {shareResourceURL}=await import('../src/data/shareResource.js');
 const {publicationYears}=await import('../src/pageMetadata.js');
 const {countryChoices}=await import('../src/data/countryChoices.js');
 const {pages}=await import('./seo-pages.mjs');
-const base='https://souths-mobility.vercel.app';
+const base='https://afromobility.org';
 assert.equal(publicationYears(new Date(2026,11,31)), '2026');
 assert.equal(publicationYears(new Date(2027,0,1)), '2026–2027');
 for(const lang of ['fr','en']){

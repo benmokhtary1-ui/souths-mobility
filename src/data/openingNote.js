@@ -42,7 +42,7 @@ const references = {
   hcpForeign:[estimateReferences[2].label,estimateReferences[2].url],
   stockFacts:[estimateReferences[3].label,estimateReferences[3].url],
   hcpLifetime:[estimateReferences[4].label,estimateReferences[4].url],
-  nationalRegister:[['AMH · Registre des sources nationales','AMH · National sources register'],'https://souths-mobility.vercel.app/en/data/sources#national-sources','https://souths-mobility.vercel.app/fr/donnees/sources#national-sources'],
+  nationalRegister:[['AMH · Registre des sources nationales','AMH · National sources register'],'https://afromobility.org/en/data/sources#national-sources','https://afromobility.org/fr/donnees/sources#national-sources'],
   tanzaniaLabour:[['Tanzanie · NBS/OCGS · RGPH 2022, Migration and Urbanization, tableau 4.1, p. 94','Tanzania · NBS/OCGS · 2022 PHC, Migration and Urbanization, Table 4.1, p. 94'],'https://www.nbs.go.tz/uploads/statistics/documents/en-1769966854-Migration%20and%20Urbanization%20in%20Tanzania.pdf#page=122'],
   ecowas1979:[['CEDEAO · Protocole A/P.1/5/79 sur la libre circulation · art. 2–4','ECOWAS · Protocol A/P.1/5/79 on Free Movement · Arts 2–4'],'https://old.comm.ecowas.int/sec/index.php?id=ap010579&lang=en'],
   kampalaClimate:[['UA · Convention de Kampala · art. V, § 4 (PDF, p. 13)','AU · Kampala Convention · Art. V(4) (PDF, p. 13)'],'https://au.int/sites/default/files/treaties/36846-treaty-kampala_convention.pdf#page=13'],

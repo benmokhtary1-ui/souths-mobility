@@ -9,12 +9,12 @@ const topicNames={
  'pacte-migrations':'migration-compact','migration-compact':'migration-compact','pacte-refugies':'refugee-compact','refugee-compact':'refugee-compact',
  'note-de-projet':'project-note','project-note':'project-note',methode:'method',method:'method',bibliotheque:'library',library:'library',glossaire:'glossary',glossary:'glossary'
 };
-function safeURL(value,base='https://souths-mobility.vercel.app'){
+function safeURL(value,base='https://afromobility.org'){
  try{return new URL(value||'/',base)}catch{return null}
 }
 export function routeDimensions(value){
  const url=safeURL(value);const parts=url?.pathname.split('/').filter(Boolean)||[];
- const lang=parts[0]==='en'?'en':'fr',section=sections[parts[1]]||'home';
+ const lang=parts[0]==='fr'?'fr':'en',section=sections[parts[1]]||'home';
  const topic=section==='atlas'&&parts[2]?'country':section==='evidence'&&parts[2]?'claim':topicNames[parts[2]]||'overview';
  return {lang,section,topic};
 }

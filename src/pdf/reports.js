@@ -60,7 +60,7 @@ const valid=v=>v!==null && v!==undefined && v!=='' && Number.isFinite(Number(v))
 const total=(items,field)=>items.reduce((s,c)=>s+(valid(c[field])?Number(c[field]):0),0);
 const deposits=c=>Object.values(c.au_treaties).filter(Boolean).length;
 const registry='https://au.int/en/treaties';
-const site='https://souths-mobility.vercel.app/';
+const site='https://afromobility.org/';
 const linkName=url=>url?.split('/')[2]?.replace(/^www\./,'') || '';
 const sources={
   survey:['Afrobarometer · African Insights 2026 · fig. 7–9',voicesURL],

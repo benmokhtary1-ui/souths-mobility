@@ -1545,7 +1545,7 @@ const t = {
         disclaimer: "African Mobility Hub est un projet indépendant en développement actif. Les contenus, fonctionnalités et jeux de données sont régulièrement enrichis afin d’améliorer la couverture, la qualité et l’accessibilité des informations disponibles.",
         
         citation_title: "Pour citer ce projet :",
-        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub. Données et analyses sur les mobilités africaines. https://souths-mobility.vercel.app/"
+        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub. Données et analyses sur les mobilités africaines. https://afromobility.org/"
       },
      footer: { tag: "Les données proviennent de recensements, d’enquêtes et de registres administratifs. Le Hub en documente le périmètre et propose ses propres calculs et analyses." },
    },
@@ -1757,7 +1757,7 @@ const t = {
         disclaimer: "African Mobility Hub is an independent project in active development. Content, features, and datasets are regularly enriched to improve the coverage, quality, and accessibility of available information.",
         
         citation_title: "To cite this project:",
-        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub. Data and analysis on African mobility. https://souths-mobility.vercel.app/"
+        citation_text: "Ben Mokhtar, Y. (2026). African Mobility Hub. Data and analysis on African mobility. https://afromobility.org/"
       },
      footer: { tag: "The data come from censuses, surveys and administrative records. The Hub documents their scope and contributes its own calculations and analysis." },
    }
@@ -3354,7 +3354,7 @@ export default function App() {
 
   const readingPath=viewPath({lang,tab:activeTab,detail:segmentDetail,rec:expandedRec,
     couche:activeTab==='atlas'?coucheAtlas:null,region:activeTab==='atlas'?activeSubRegion:null});
-  const citationURL='https://souths-mobility.vercel.app'+readingPath;
+  const citationURL='https://afromobility.org'+readingPath;
   const initialURL=useRef(true);
   const previousRoute=useRef({tab:activeTab,detail:segmentDetail});
   useEffect(() => {

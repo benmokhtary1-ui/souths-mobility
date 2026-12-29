@@ -46,7 +46,7 @@ export function mobilityAnalysis(view,lang='fr'){
         L('Avant de rapprocher un recensement de la carte, vérifiez la question posée et la date de référence. Un écart entre les deux chiffres ne suffit pas à établir une hausse ou une baisse des migrations.','Before comparing a census with the map, check the question asked and the reference date. A difference between the figures alone cannot establish whether migration increased or declined.')
       ],
       brief:L(`Le registre couvre ${dossiers.length} pays africains. Il documente le lieu de naissance dans ${birth} dossiers et la nationalité dans ${citizenship}. Les deux critères ne délimitent pas la même population.`,`The register covers ${dossiers.length} countries in Africa. It documents birthplace in ${birth} profiles and citizenship in ${citizenship}. The two criteria identify different populations.`),
-      refs:[ref(L('Registre des sources nationales','National source register'),'https://souths-mobility.vercel.app/'+(lang==='en'?'en/data/sources':'fr/donnees/sources')+'#national-sources'),IMS_SOURCE,refs.adepoju,refs.flahaux]
+      refs:[ref(L('Registre des sources nationales','National source register'),'https://afromobility.org/'+(lang==='en'?'en/data/sources':'fr/donnees/sources')+'#national-sources'),IMS_SOURCE,refs.adepoju,refs.flahaux]
     },
     travail:{
       lead:[

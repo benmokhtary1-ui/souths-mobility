@@ -57,7 +57,7 @@ const vals=countries.map(c=>e.value[idx[c.iso2.toUpperCase()]]);
 assert.ok(vals.every(Number.isFinite)); assert.equal(vals.reduce((a,b)=>a+b,0),euro.firstPermits);
 assert.equal(e.value[idx.TOTAL],euro.allFirstPermits);
 assert.equal(readFileSync('public'+euro.csv,'utf8').trim().split(/\r?\n/).length,55);
-assert.deepEqual(classifyNativeExport('https://souths-mobility.vercel.app'+euro.csv),{format:'csv',scope:'section'});
+assert.deepEqual(classifyNativeExport('https://afromobility.org'+euro.csv),{format:'csv',scope:'section'});
 for(const lang of ['fr','en']){
  const home=homeKeyFigures(lang).find(x=>x.id==='refugees');
  assert.match(home.source,/2026.*51\/54/);

@@ -3,7 +3,7 @@
 // This public site identifier is not an API key or credential.
 // Never send analytics from local development or preview domains.
 const env=import.meta.env||{};
-const supportedHosts=(env.VITE_AMH_ANALYTICS_HOSTS||'souths-mobility.vercel.app').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+const supportedHosts=[...new Set(['afromobility.org',...(env.VITE_AMH_ANALYTICS_HOSTS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)])];
 const provider=env.VITE_AMH_ANALYTICS_PROVIDER||'goatcounter';
 const gcCode=String(env.VITE_AMH_GOATCOUNTER_CODE??'africanmobilityhub').toLowerCase();
 export const analyticsConfig={
@@ -41,7 +41,7 @@ export function analyticsAvailable(config=analyticsConfig,host=globalThis.locati
 export function downloadsEnabled(config=analyticsConfig){
  return config.provider==='goatcounter'?Boolean(config.goatcounterCode):config.provider==='vercel'&&config.vercelEvents;
 }
-export function redactAnalyticsURL(raw,origin=globalThis.location?.origin||'https://souths-mobility.vercel.app'){
+export function redactAnalyticsURL(raw,origin=globalThis.location?.origin||'https://afromobility.org'){
  try{
   const url=new URL(raw,origin);
   if(url.origin!==origin)return null;
@@ -61,7 +61,7 @@ export function beforeVercelSend(event){
 const campaignSources=new Set(['linkedin','email','researchgate','bluesky','x','facebook','whatsapp','qr']);
 export function launchCampaign(value){
  try{
-  const q=new URL(value||'https://souths-mobility.vercel.app/').searchParams;
+  const q=new URL(value||'https://afromobility.org/').searchParams;
   const source=q.get('utm_source');
   return q.get('utm_campaign')==='amh_launch'&&campaignSources.has(source)?source:null;
  }catch{return null}
@@ -69,7 +69,7 @@ export function launchCampaign(value){
 const initialCampaign=launchCampaign(globalThis.location?.href);
 let campaignConsumed=false;
 let lastGoatPage=null;
-const canonicalHitPath=path=>{const p=path.replace(/\/$/,'')||'/';return p==='/'||p==='/fr'?'/fr/accueil':p==='/en'?'/en/home':p;};
+const canonicalHitPath=path=>{const p=path.replace(/\/$/,'')||'/';return p==='/fr'?'/fr/accueil':p==='/'||p==='/en'?'/en/home':p;};
 const downloadPath=/^download-(pdf|csv|zip|json)-(section|country|selection|full|archive)-(home|atlas|evidence|data|mobility|governance|about)-[a-z0-9-]+-(fr|en)$/;
 // GoatCounter documents the /count protocol for custom browser integrations:
 // https://www.goatcounter.com/help/pixel . Its official script additionally

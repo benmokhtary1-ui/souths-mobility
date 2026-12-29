@@ -264,7 +264,7 @@ export const evidenceCheckData = [
   },
   {
     id: "015",
-    source_links: [{label:"AMH · Compilation des recensements · cycle 2010",url:"https://souths-mobility.vercel.app/fr/donnees/sources#couverture-des-variables-migratoires"},{label:"UNSD · Measuring International Migration · national reporting",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"}],
+    source_links: [{label:"AMH · Compilation des recensements · cycle 2010",url:"https://afromobility.org/fr/donnees/sources#couverture-des-variables-migratoires"},{label:"UNSD · Measuring International Migration · national reporting",url:"https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/technical-report/national-reporting/MeasuringIntMig_GE_14Jun2022_Final.pdf#page=74"}],
     category: { fr: "Concepts & Aspirations", en: "Concepts & Aspirations" },
     category_icon: "🧠",
     narrative: {"fr": "On ne quitte son pays que lorsqu’on n’a plus le choix.", "en": "People only leave their country when they have no other choice."},

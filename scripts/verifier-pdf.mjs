@@ -119,7 +119,7 @@ for(const lang of ['fr','en']){
     if(input.id==='matrix'&&input.items.length>1)assert.ok(pageCount<=5,'compact stay register '+lang);
     if(input.id==='evidence'&&input.items.length>1){
       assert.ok(pageCount<=6,'compact claim register '+lang);
-      assert.ok(report.directory&&report.blocks[0].cards.every(c=>c.url?.startsWith('https://souths-mobility.vercel.app/')));
+      assert.ok(report.directory&&report.blocks[0].cards.every(c=>c.url?.startsWith('https://afromobility.org/')));
       assert.ok((s.match(/\/Subtype \/Link/g)||[]).length>=input.items.length,'one permanent link per claim');
     }
     if(input.id==='evidence'&&input.items.length===1)assert.ok(report.url?.includes(input.items[0].id),'claim-specific citation');
@@ -167,7 +167,7 @@ try {
   URL.createObjectURL=blob=>{exported=blob;return 'blob:verified';};
   globalThis.setTimeout=()=>0;
   globalThis.document={createElement:()=>({click(){clicked=true;assert.match(this.download,/African-Mobility-Hub-home-fr.pdf$/);},remove(){}}),body:{appendChild(){}}};
-  downloadReport({id:'home'},'fr',new URL('https://souths-mobility.vercel.app/fr/accueil'));
+  downloadReport({id:'home'},'fr',new URL('https://afromobility.org/fr/accueil'));
   assert.ok(clicked);
   assert.ok((await exported.text()).includes('/Type /Pages /Count 2 '));
 } finally { URL.createObjectURL=oldCreate;globalThis.setTimeout=oldTimeout;delete globalThis.document; }
@@ -182,7 +182,7 @@ try {
   URL.createObjectURL=blob=>{exported=blob;return 'blob:verified';};
   globalThis.setTimeout=()=>0;
   globalThis.document={createElement:()=>({click(){filename=this.download;},remove(){}}),body:{appendChild(){}}};
-  const page=new URL('https://souths-mobility.vercel.app/fr/atlas/maroc');
+  const page=new URL('https://afromobility.org/fr/atlas/maroc');
   await downloadReport({id:'country',iso:'ma',nationalData:nationalRecord},'fr',page);
   assert.equal(filename,'African-Mobility-Hub-country-ma-synthese-fr.pdf');
   const brief=await exported.text();

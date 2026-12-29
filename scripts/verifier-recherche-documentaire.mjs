@@ -17,7 +17,7 @@ assert.ok(find('BX.TRF.PWKR.CD.DT').some(x=>x.includes('Current US$')));
 assert.ok(glossaryData.some(g=>g.terms.some(t=>t.term==='Demandeur d’asile'&&glossaryDocumentMatches(t,g.category,'asile demandeur'))));
 const v=readDocumentView('library','?q=UN+DESA+2024&type=donnees&period=recent&collection=0','',4);
 assert.deepEqual(v,{query:'UN DESA 2024',scope:'all',collection:'0',type:'donnees',period:'recent'});
-const u=documentViewURL('library',v,'https://souths-mobility.vercel.app/fr/a-propos/bibliotheque#source-old');
+const u=documentViewURL('library',v,'https://afromobility.org/fr/a-propos/bibliotheque#source-old');
 assert.equal(u.hash,'');assert.deepEqual(readDocumentView('library',u.search,'',4),v);
 assert.equal(readDocumentView('library',u.search,'#source-exact',4).query,'');assert.equal(readDocumentView('library',u.search,'#source-exact',4).scope,'all');
 assert.equal(nationalSearchQuery('?nq=ma-census-0'),'ma-census-0');

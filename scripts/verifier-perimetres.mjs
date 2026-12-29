@@ -52,14 +52,14 @@ for(const key of Object.keys(regionLabels)){
   }
 }
 const url=reportURL(new URL('https://example.test/fr/atlas/maroc?couche=ouvre&region=af_med&q=ignored#ignored'));
-assert.equal(url,'https://souths-mobility.vercel.app/fr/atlas/maroc?couche=ouvre&region=af_med');
-assert.equal(reportURL(new URL('https://example.test/en/atlas?region=foo')),'https://souths-mobility.vercel.app/en/atlas');
+assert.equal(url,'https://afromobility.org/fr/atlas/maroc?couche=ouvre&region=af_med');
+assert.equal(reportURL(new URL('https://example.test/en/atlas?region=foo')),'https://afromobility.org/en/atlas');
 const content=await renderReport({...buildReport({id:'country',iso:'ma'},'fr'),url}).text();
 assert.ok(content.includes(url));
 console.log('54 pays, 2 langues, 5 régions, '+maps+' cartes régionales et lien de retour PDF vérifiés.');
 
 assert.equal(reportURL(new URL('https://example.test/ar/atlas/maroc?couche=ouvre')),
-  'https://souths-mobility.vercel.app/fr/atlas/maroc?couche=ouvre');
+  'https://afromobility.org/fr/atlas/maroc?couche=ouvre');
 for(const lang of ACTIVES){
   const doc=buildReport({id:'home'},lang);
   const expected=openingNote(lang);

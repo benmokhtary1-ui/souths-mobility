@@ -11,6 +11,10 @@ assert.ok(conf.cleanUrls);
 assert.equal(conf.rewrites,undefined,'Unknown URLs must not rewrite to the homepage');
 assert.deepEqual(conf,expectedVercelConfig(conf),'Regenerate public redirects: node scripts/routage-public.mjs --write');
 assert.ok(redirectRules.length<1024,'Keep redirects within deployment budget');
+assert.ok(conf.redirects.some(r=>r.source==='/'&&r.destination==='/en/home'&&r.permanent));
+assert.ok(conf.redirects.some(r=>r.has?.some(h=>h.type==='host'&&h.value==='www\\.afromobility\\.org')&&r.destination==='https://afromobility.org/:path*'&&r.permanent));
+assert.ok(conf.redirects.some(r=>r.has?.some(h=>h.type==='host'&&h.value==='souths-mobility\\.vercel\\.app')&&r.destination==='https://afromobility.org/:path*'&&r.permanent));
+
 assert.equal(canonical.size,304);
 for(const [alias,destination] of aliases){assert.ok(!canonical.has(alias));assert.ok(canonical.has(destination));}
 for(const [alias,destination] of Object.entries({

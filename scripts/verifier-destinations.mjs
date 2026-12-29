@@ -26,7 +26,7 @@ assert.equal(csv.length,7);
 for(const r of rows){const c=csv.find(l=>l.startsWith('2024,'+r.id+','));assert.ok(c);assert.ok(c.startsWith('2024,'+r.id+','+r.count+','+total+','))}
 const admin=readFileSync('public/data/amh-europe-administration-2024.csv','utf8').trim().split(/\r?\n/);
 assert.equal(admin.length,55);
-for(const name of ['amh-destinations-2024.csv','amh-europe-administration-2024.csv'])assert.deepEqual(classifyNativeExport('https://souths-mobility.vercel.app/data/'+name),{format:'csv',scope:'section'});assert.ok(admin[0].includes('detection_revision'));
+for(const name of ['amh-destinations-2024.csv','amh-europe-administration-2024.csv'])assert.deepEqual(classifyNativeExport('https://afromobility.org/data/'+name),{format:'csv',scope:'section'});assert.ok(admin[0].includes('detection_revision'));
 const sums=admin.slice(1).map(l=>l.split(',')).reduce((s,r)=>[s[0]+Number(r[2]),s[1]+Number(r[4])],[0,0]);
 assert.deepEqual(sums,[a.firstPermits,a.detections]);
 for(const lang of ['fr','en']){

@@ -20,21 +20,21 @@ Version de travail issue de la production vérifiée du 27 décembre 2026 (propr
 | `VITE_AMH_ANALYTICS_PROVIDER` | `goatcounter` | `vercel`, `goatcounter` ou `none`. |
 | `VITE_AMH_GOATCOUNTER_CODE` | `africanmobilityhub` | Identifiant public du compte GoatCounter, sans secret. |
 | `VITE_AMH_VERCEL_DOWNLOAD_EVENTS` | désactivé | `1` uniquement si un plan compatible et les coûts ont été approuvés. |
-| `VITE_AMH_ANALYTICS_HOSTS` | `souths-mobility.vercel.app` | Hôtes exacts de production (séparés par virgule). Ajouter un domaine personnalisé contrôlé si désiré. |
+| `VITE_AMH_ANALYTICS_HOSTS` | `afromobility.org` | Hôtes exacts de production (séparés par virgule). Le nouveau domaine est toujours autorisé, même après une ancienne configuration de production. |
 
 Vérifier le tableau de bord après publication et opt-in avec une consultation et un téléchargement de test identifiés. Ne pas automatiser des visites qui contamineraient les chiffres. En cas de blocage de script, les téléchargements fonctionnent quand même.
 
 ## Référencement et diffusion
 
 - Chaque adresse publique stable a un titre, une description, une URL canonique, des alternatives FR/EN, un aperçu social et un contenu de secours lisible par les navigateurs sans JavaScript. Sitemap généré à partir des routes stables, sans dupliquer les assets ni les données. Ne pas soumettre avant vérification du déploiement.
-- Domaine propre : choisir puis contrôler disponibilité, DNS, HTTPS, coût initial et renouvellement. Le site Vercel reste utilisable en attendant. Après décision, régénérer l'origine dans le sitemap, métadonnées, aperçus et citations ; vérifier redirections et propriété Search Console. Ne pas créer de compte ni acheter le domaine sans décision.
+- Domaine de production : https://afromobility.org/ ; langue par défaut anglais, routes FR préservées. Le domaine historique souths-mobility.vercel.app et le sous-domaine www.afromobility.org redirigent vers afromobility.org en conservant chemin et requête. Accès public et sur téléphone via données mobiles vérifié le 29 décembre 2026. Vérifier ensuite la propriété Search Console et soumettre le nouveau sitemap.
 - Après accord pour Search Console : vérifier la propriété URL, soumettre `/sitemap.xml`, inspecter 5 URLs (accueil, note, pays, corpus, gouvernance) ; surveiller état de l'indexation et erreurs. Aucun résultat de référencement garanti.
 - Préparer un lancement en trois vagues : vérification privée auprès de quelques lecteurs volontaires (chercheurs, décideurs/étudiants), publication publique bilingue, puis diffusion ciblée dans réseaux académiques et institutions. Aucun message externe sans autorisation de Yassine.
 - Pour distinguer les canaux de diffusion dans un fournisseur compatible, liens de campagne dédiés (exemples) :
-  - LinkedIn : https://souths-mobility.vercel.app/fr/accueil?utm_source=linkedin&utm_campaign=amh_launch
-  - Email : https://souths-mobility.vercel.app/fr/accueil?utm_source=email&utm_campaign=amh_launch
-  - ResearchGate : https://souths-mobility.vercel.app/en/home?utm_source=researchgate&utm_campaign=amh_launch
-  - WhatsApp : https://souths-mobility.vercel.app/fr/accueil?utm_source=whatsapp&utm_campaign=amh_launch
+  - LinkedIn : https://afromobility.org/en/home?utm_source=linkedin&utm_campaign=amh_launch
+  - Email : https://afromobility.org/fr/accueil?utm_source=email&utm_campaign=amh_launch
+  - ResearchGate : https://afromobility.org/en/home?utm_source=researchgate&utm_campaign=amh_launch
+  - WhatsApp : https://afromobility.org/fr/accueil?utm_source=whatsapp&utm_campaign=amh_launch
   L'intégration GoatCounter n'accepte que les intitulés de campagne prévus (en mémoire, sans requêtes libres), et uniquement si les statistiques sont acceptées. N'envoyer aucun lien avant validation de la publication.
 
 ## Technique, stabilité et consommation Vercel

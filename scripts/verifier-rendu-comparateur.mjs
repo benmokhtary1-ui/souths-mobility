@@ -16,7 +16,7 @@ try{
    const select=prepareComparison(i,region,lang),initial=select();
    for(const point of [null,initial.rows.find(r=>!initial.valid.includes(r))?.iso].filter(x=>x!==undefined)){
     const params=new URLSearchParams({comparaison:a+'-'+b,zone:region,...(point?{pays:point}:{})});
-    globalThis.location=new URL('https://souths-mobility.vercel.app'+path+'?'+params);
+    globalThis.location=new URL('https://afromobility.org'+path+'?'+params);
     globalThis.window={location:globalThis.location};
     let captured;
     const Rail=({report,children})=>{captured=report;return React.createElement('div',{'data-report':report.id},children)};
@@ -27,7 +27,7 @@ try{
     checks++;
    }
   }
-  globalThis.location=new URL('https://souths-mobility.vercel.app'+path);globalThis.window={location:globalThis.location};
+  globalThis.location=new URL('https://afromobility.org'+path);globalThis.window={location:globalThis.location};
   const html=renderToString(React.createElement(EvidenceLab,{lang,text:{regions:regionLabels},exportRows:()=>{},Exports:({children})=>React.createElement('div',null,children)}));
   assert.ok(html.includes('id="comparateur"')&&html.includes('class="barre-section-csv"'));checks++;
  }

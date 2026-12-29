@@ -2,7 +2,7 @@
 // existing pages and downloads are asserted, not a new licence or a claim
 // that search engines endorse the project's assessments.
 import {countryData} from './countries.js';
-export const SITE_ORIGIN='https://souths-mobility.vercel.app';
+export const SITE_ORIGIN='https://afromobility.org';
 export const SITE_NAME='African Mobility Hub';
 const countries=Object.values(countryData).flat();
 const nameOf=lang=>lang==='en'?1:0;

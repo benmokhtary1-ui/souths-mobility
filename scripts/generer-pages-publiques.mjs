@@ -8,7 +8,7 @@ if(!template.includes('<!-- SEO_HEAD_START -->')||!template.includes('<!-- SEO_B
 if(new Set(pages.flatMap(p=>Object.values(p.paths))).size!==pages.length*2)throw Error('Duplicate public routes');
 const write=(path,text)=>{mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text);};
 const home=pages.find(x=>x.key==='home');
-write(index,htmlFor(template,home,'fr'));
+write(index,htmlFor(template,home,'en'));
 write(mode==='source'?'public/sitemap.xml':'dist/sitemap.xml',sitemapXML());
 if(mode==='dist'){
  let bytes=0;
