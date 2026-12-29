@@ -102,7 +102,7 @@ function MarqueExpliquee({lang = 'fr'}) {
     <div>
       <span className="essay-kicker">{L("L’identité visuelle du Hub","The Hub’s visual identity")}</span>
       <h3 id="marque-sens-titre"><i lang="la">E pluribus unum</i></h3>
-      <p>{L('De plusieurs, un. Découvrez les cinq éléments de l’emblème.', 'Out of many, one. Explore the five parts of the emblem.')}</p>
+      <p>{L('De plusieurs, un. La signature « Knowledge and Data » associe les données aux connaissances nécessaires pour les interpréter. Explorez les cinq éléments de l’emblème.', 'Out of many, one. The words “Knowledge and Data” pair the figures with the knowledge needed to interpret them. Explore the five parts of the emblem.')}</p>
       <div className="study-controls">
         {[[null,['Ensemble','All']], ...MARQUE_SENS].map(([key,labels]) =>
           <button type="button" key={key || 'all'} aria-pressed={part === key} onClick={() => select(key)}>{labels[col]}</button>)}

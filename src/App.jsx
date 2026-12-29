@@ -1076,7 +1076,7 @@ const BrandLockup = ({ corps = 22, tone = "paper", ecart = 0.34, className = "",
         {avecNature && (
           <span ref={(el) => { refs.current[3] = el; }} className="whitespace-nowrap"
                 style={{ font: `italic 400 ${nature}px/1 Fraunces, Georgia, serif`, color: cNat, marginTop: `${air}px` }}>
-            Knowledge &amp; Data
+            Knowledge and Data
           </span>
         )}
       </span>
@@ -3812,13 +3812,10 @@ export default function App() {
               title={tr({ fr: 'Accueil', en: 'Home' }, lang)}
               className="marque-accueil flex items-center space-x-3 min-w-0"
             >
-              {/* Le logotype empile, ici aussi. La barre s’ouvre de 56 a 76 px
-                  pour l’accueillir : le nom sur une ligne rendait la marque
-                  differente de celle du pied de page, et une identite qui change
-                  de forme d’un bout a l’autre de la page n’en est plus une.
-                  La ligne de nature reste au pied de page — dans une barre de
-                  navigation, elle serait du remplissage. */}
-              <BrandLockup corps={19} tone="dark" nature={false} ecart={0.42} className="shrink-0" />
+              <div className="hub-signature">
+                <BrandLockup corps={16} tone="dark" nature={false} ecart={0.42} className="shrink-0" />
+                <span lang="en">Knowledge and Data</span>
+              </div>
             </RouteChoice>
             <div className="barre-outils flex items-center gap-2 shrink-0">
               {/* La recherche precede les reglages : c’est l’action, eux sont

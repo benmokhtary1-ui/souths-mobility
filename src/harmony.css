@@ -12,8 +12,8 @@
     --amh-heading-line:1.25;
     --amh-label-line:1.35;
     --amh-prose-line:1.55;
-    --amh-section-gap:clamp(.9rem,2vw,1.35rem);
-    --amh-item-gap:.65rem;
+    --amh-section-gap:clamp(1rem,1.8vw,1.45rem);
+    --amh-item-gap:.8rem;
     --amh-row-gap:.4rem;
     --amh-reading-width:68rem;
   }
@@ -256,7 +256,7 @@
   html body main#contenu[data-section] nav.section-switch.mobility-subnav {--amh-tabs:2}
 }
 @media screen and (max-width:640px) {
-  :root {--amh-section-gap:.8rem}
+  :root {--amh-section-gap:1rem}
   html body main#contenu[data-section] nav.section-switch.governance-subnav {--amh-tabs:2}
   html body main#contenu[data-section] nav.section-switch>button {padding:.35rem .25rem!important;font-size:.85rem!important}
   #contenu .editorial-columns {grid-template-columns:minmax(0,1fr)}
