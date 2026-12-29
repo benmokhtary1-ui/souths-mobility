@@ -11,6 +11,24 @@
 //
 //   node scripts/verifier-les-comptes.mjs
 import { readFileSync } from 'node:fs';
+import { libraryData } from '../src/data/library.js';
+import { corpusManifest } from '../src/data/corpusManifest.js';
+import { resourceAnchor } from '../src/data/deepLinks.js';
+import assert from 'node:assert/strict';
+
+const references=libraryData.flatMap(group=>group.items);
+assert.equal(references.length,corpusManifest.library);
+assert.equal(new Set(references.map(item=>resourceAnchor('library',item.title))).size,references.length);
+for(const item of references){
+  assert.ok(item.desc.fr.trim() && item.desc.en.trim() && item.type.fr && item.type.en,item.title);
+  assert.ok(Number.isInteger(item.year),item.title);
+  if(item.url)assert.equal(new URL(item.url).protocol,'https:',item.title);
+  else assert.ok(item.accessNote?.fr && item.accessNote?.en,item.title);
+}
+const research=libraryData.find(group=>group.readingPriority);
+assert.ok(research.items[0].essential);
+assert.match(research.items[0].title,/How Migration Really Works/);
+
 
 const src = ['App','PageGovernance','PageMobility','PageData','PageAtlas','PageEvidence','PageLibrary','PageGlossary','PageAbout','PageProfile'].map(n=>readFileSync('src/'+n+'.jsx','utf8')).join('\n').replace(/\r\n/g, '\n');
 const lire = (f) => { try { return readFileSync(f, 'utf8').replace(/\r\n/g, '\n'); } catch { return ''; } };
@@ -36,7 +54,7 @@ const COLLECTIONS = [
   { nom: 'crans de robustesse',     n: 4, mots: ['quatre crans'] },
   { nom: 'affirmations',            n: (lire('src/narrativesData.js').match(/\n    id: "\d+",/g) || []).length,
     mots: ['affirmations'] },
-  { nom: 'références (biblio)',     n: (lire('src/data/library.js').match(/\{ title: /g) || []).length,
+  { nom: 'références (biblio)',     n: references.length,
     mots: ['références sourcées'] },
   // Les compteurs de la planche d'ouverture (`ASSISE`) sont déjà calculés
   // sur les données : ils ne peuvent pas dériver. Ce relevé ne cherche que

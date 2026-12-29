@@ -386,7 +386,9 @@ export function renderReport(doc, tightFlow=false) {
   // columns preserve all entries, including long definitions, and clickable
   // links. No truncation or tiny type. A section heading repeats on a new column.
   function renderDirectory(){
-    const gap=15,colWidth=(width-gap)/2,inner=colWidth-7;
+    const gap=15,colWidth=(width-gap)/2,inner=colWidth-(doc.bibliography?1:7);
+    const titleStep=doc.bibliography?12:12.6,bodyStep=doc.bibliography?11.3:11.8;
+    const afterEntry=doc.bibliography?4:7;
     let col=0,columnTop=y,leftEnd=y;
     const x=()=>X+col*(colWidth+gap);
     const advance=()=>{
@@ -405,7 +407,7 @@ export function renderReport(doc, tightFlow=false) {
         const body=(card.paragraphs||[card.body]).map(p=>wrap(p,9.7,1,inner));
         const note=wrap(card.note,8.9,1,inner);
         const refs=(card.refs||[]).map(r=>({...r,rows:wrap(r.label,9,1,inner-9)}));
-        const h=title.length*12.6+body.reduce((n,rows)=>n+rows.length,0)*11.8+note.length*10.8+refs.reduce((sum,r)=>sum+r.rows.length*11.1+2,0)+10;
+        const h=title.length*titleStep+body.reduce((n,rows)=>n+rows.length,0)*bodyStep+note.length*10.8+refs.reduce((sum,r)=>sum+r.rows.length*11.1+2,0)+3+afterEntry;
         if(h+headH>bottom-columnTop)throw new Error('Directory entry exceeds a column');
         if(y+h+(needHeading?headH:0)>bottom){advance();needHeading=true;}
         if(needHeading){
@@ -413,12 +415,12 @@ export function renderReport(doc, tightFlow=false) {
           drawRows(head,11.8,2,teal,14,7);y+=7;needHeading=false;
         }
         rect(x(),y,colWidth,.5,line);y+=3;
-        const top=y;drawRows(title,10.5,2,teal,12.6);
+        const top=y;drawRows(title,10.5,2,teal,titleStep);
         if(card.url){text('>',x()+colWidth-7,top+10,9.5,2,gold,7);link(card.url,x(),top,colWidth,y-top+1);}
-        body.forEach(rows=>drawRows(rows,9.7,1,ink,11.8,0,true));
+        body.forEach(rows=>drawRows(rows,9.7,1,ink,bodyStep,0,true));
         if(note.length)drawRows(note,8.9,1,muted,10.8);
         for(const r of refs){y+=2;const top=y;text('>',x(),y+9,9,2,gold);drawRows(r.rows,9,1,teal,11.1,9);link(r.url,x(),top,colWidth,y-top);}
-        y+=7;
+        y+=afterEntry;
       }
     }
     if(col===1)y=Math.max(y,leftEnd);

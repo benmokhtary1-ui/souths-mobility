@@ -55,10 +55,12 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
   };
 
   const totalDocs = libraryData.reduce((sum, s) => sum + s.items.length, 0);
-  const essentials = libraryData.flatMap(s => s.items.filter(i => i.essential));
-  // Le panneau de lecture annoncait « douze essentielles » ; elles sont
-  // quatorze. Le compte se prend sur la liste, comme le total juste au-dessus.
-  const nbEssentiels = essentials.length;
+  // Keep collection IDs stable in shared URLs when changing the reading order.
+  const collections=libraryData.map((section,idx)=>({...section,idx}))
+    .sort((a,b)=>Number(!!b.readingPriority)-Number(!!a.readingPriority));
+  const items=libraryData.flatMap(section=>section.items);
+  const nbEssentiels=items.filter(item=>item.essential).length;
+  const linked=items.filter(item=>item.url).length;
 
   const query = searchTerm.trim().toLowerCase();
   const matchesSearch=(item,section)=>!query||libraryMatches(item,section,query);
@@ -75,8 +77,8 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
   const retenu = (it,section) => matchesSearch(it,section) && passeType(it) && passePeriode(it)
     && (!seulementEssentielles || it.essential);
 
-  const filteredSections = libraryData
-    .map((section, idx) => ({ ...section, idx, items: section.items.filter(it=>retenu(it,section.section)) }))
+  const filteredSections = collections
+    .map(section => ({ ...section, items: section.items.filter(it=>retenu(it,section.section)) }))
     .filter(section => (activeFilter === 'all' || activeFilter === String(section.idx)) && section.items.length > 0);
   const nbResultats = filteredSections.reduce((n, s) => n + s.items.length, 0);
 
@@ -95,7 +97,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
           <h1 className="amh-title-with-seal"><SectionSeal icon={BookOpen}/><span>{text.headers.library.title} <span className="title-tail">{text.headers.library.highlight}</span></span></h1>
           <p className="project-lead">{poserLesChiffres(text.headers.library.desc)}</p>
         </div>
-        <p className="library-access-note">{L(`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} références disposent d’un lien vers la source ou sa notice ; certains textes nécessitent un abonnement.`,`${libraryData.flatMap(s=>s.items).filter(i=>i.url).length}/${totalDocs} references link to a source or publisher’s record; some texts require a subscription.`)} <a href={L('/fr/donnees/sources','/en/data/sources')}>{L('Données et sources par pays','Country data and sources')} →</a></p>
+        <p className="library-access-note">{L(`${linked} références sur ${totalDocs} ont un lien vers le document, sa notice ou le site de l’institution. Certains textes nécessitent un abonnement.`,`${linked} of ${totalDocs} references link to the document, a catalogue record or the institution’s website. Some texts require a subscription.`)} <a href={L('/fr/donnees/sources','/en/data/sources')}>{L('Données et sources par pays','Country data and sources')} →</a></p>
       </header>
 
       <section className="library-search" aria-label={L('Rechercher dans la bibliothèque','Search the library')}>
@@ -128,7 +130,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
             <span>{L('Famille','Collection')}</span>
             <select value={activeFilter} onChange={e=>updateView({collection:e.target.value,scope:'all'})}>
               <option value="all">{L('Toutes les familles','All collections')} ({totalDocs})</option>
-              {libraryData.map((section,idx)=><option key={idx} value={String(idx)}>{tr(section.section,lang)} ({section.items.length})</option>)}
+              {collections.map(({section,idx})=><option key={idx} value={String(idx)}>{tr(section,lang)} ({libraryData[idx].items.length})</option>)}
             </select>
           </label>
           <label>
@@ -161,6 +163,10 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
               <h2 id={'library-collection-'+section.idx}>{tr(section.section,lang)}</h2>
               <span data-hors-ancre>{section.items.length}</span>
             </header>
+            {section.readingPriority&&!hasFilters&&<p className="library-access-note">{L(
+              "Commencez par How Migration Really Works de Hein de Haas. Pour examiner les trajectoires africaines, poursuivez avec Marie-Laurence Flahaux et Hein de Haas. Pour comprendre comment les États appliquent leurs engagements, lisez le chapitre de Joseph Kofi Teye et Linda Oucho.",
+              "Start with Hein de Haas’s How Migration Really Works. For a historical view of African migration, read Marie-Laurence Flahaux and Hein de Haas next. Joseph Kofi Teye and Linda Oucho examine how governments put these policies into practice."
+            )}</p>}
             <div className="library-reference-list">
               {section.items.map((item,iIdx)=><LibraryCard key={item.title+iIdx} item={item} lang={lang}/>)}
             </div>
@@ -172,7 +178,7 @@ const TabLibrary = ({ text, lang, corpus:libraryData, exportLibraryCSV, children
           <CsvButton onClick={()=>exportLibraryCSV(filteredSections,true)} label={L('Références affichées (CSV)','Shown references (CSV)')}/>
           <ReportButton lang={lang} secondary report={{id:'library',items:filteredSections,selection:true}}/>
         </>}
-        <CsvButton onClick={()=>exportLibraryCSV(libraryData)} label={L('Bibliothèque intégrale (CSV)','Full library (CSV)')}/>
+        <CsvButton onClick={()=>exportLibraryCSV(collections)} label={L('Bibliothèque intégrale (CSV)','Full library (CSV)')}/>
       </BarreSection>
     </section>
   );
